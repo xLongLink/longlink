@@ -1,7 +1,7 @@
-import { Avatar, Dropdown, Stack } from '@xlonglink/core/ui';
+import { Avatar, Dropdown, SidebarDropdownTrigger, Stack } from '@xlonglink/core/ui';
 import { useLayoutEffect } from 'react';
 
-import { AccountTrigger, ProfileLabel } from '@/components/ui/account-menu';
+import { ProfileLabel } from '@/components/ui/account-menu';
 import { getDevelopmentUser, setDevelopmentUser } from '@/solution/development';
 import type { DevelopmentUser } from '@/views/manifest';
 
@@ -29,9 +29,9 @@ export function DevelopmentProfile({ users }: { users: readonly DevelopmentUser[
     return (
         <Dropdown
             trigger={
-                <AccountTrigger aria-label={user.name} avatar={<Avatar name={user.name} size="sm" />}>
+                <SidebarDropdownTrigger aria-label={user.name} avatar={<Avatar name={user.name} size="sm" />}>
                     <ProfileLabel name={user.name} email={user.email} />
-                </AccountTrigger>
+                </SidebarDropdownTrigger>
             }
             side="top"
             align="end"

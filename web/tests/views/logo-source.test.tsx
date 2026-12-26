@@ -1,12 +1,11 @@
 // @vitest-environment happy-dom
-import { noop } from 'es-toolkit';
 import { act, useState } from 'react';
 import { expect, it, vi } from 'vitest';
 
 import { Logo } from '@/views';
 import { RequestContext } from '@/views/capabilities';
 
-import { withMounted } from '../render';
+import { waitForRender, withMounted } from '../render';
 import { logoUrls } from './logo-fixture';
 
 function fixedFrame(output: HTMLElement) {
@@ -20,8 +19,7 @@ function fixedFrame(output: HTMLElement) {
 async function failImage(frame: HTMLSpanElement | null, resolve: (blob: Blob) => void) {
     // Act
     await act(async () => resolve(new Blob(['logo'], { type: 'image/svg+xml' })));
-    await vi.waitFor(async () => {
-        await act(async () => noop());
+    await waitForRender(() => {
         expect(frame?.querySelector('img')?.getAttribute('src')).toBe('blob:logo');
     });
     const image = frame?.querySelector('img');
@@ -100,8 +98,7 @@ type Sources = ReturnType<typeof pendingLogos>;
 async function loadOwned(output: HTMLElement, { pending, revoke }: Sources) {
     // Act
     await act(async () => pending.get('/logo')?.(new Blob(['logo'], { type: 'image/svg+xml' })));
-    await vi.waitFor(async () => {
-        await act(async () => noop());
+    await waitForRender(() => {
         expect(output.querySelector('img')?.getAttribute('src')).toBe('blob:owned-logo');
     });
     await act(async () => output.querySelectorAll('button')[0]?.click());

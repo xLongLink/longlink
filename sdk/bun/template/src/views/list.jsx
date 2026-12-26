@@ -1,4 +1,4 @@
-/* global Box, Button, DataGrid, DataGridColumnHeader, DataGridPagination, DataGridScrollArea, DataGridTable, Dialog, Empty, FileType, FileViewer, Filters, Frame, Input, Stack, createFilterQuery, dataGridFeatures, flattenFilterConditions, useMemo, useState, useTable */
+/* global Box, Button, DataGrid, DataGridColumnHeader, DataGridPagination, DataGridScrollArea, DataGridTable, Dialog, Empty, FileType, FileViewer, Filters, Frame, Input, Stack, createFilterQuery, flattenFilterConditions, useMemo, useState, useTable */
 
 const files = [
     'example.png',
@@ -68,7 +68,6 @@ export default function List() {
     ];
 
     const table = useTable({
-        features: dataGridFeatures,
         data: filtered,
         columns,
         getRowId: (file) => file.filename,

@@ -4,10 +4,20 @@ import * as timers from 'node:timers/promises';
 import { Dialog } from '@xlonglink/core/ui';
 import { pick } from 'es-toolkit/compat';
 import { act } from 'react';
-import { createRoot } from 'react-dom/client';
-import { expect, it, vi } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 
-import { connectView, manifestResponse, renderPage, sourceResponse, stubFetch, unmountPage } from './solution-fixture';
+import { mountRoot, waitForRender } from '../render';
+import {
+    cleanupPage,
+    connectView,
+    manifestResponse,
+    renderPage,
+    sourceResponse,
+    stubFetch,
+    unmountPage
+} from './solution-fixture';
+
+afterEach(cleanupPage);
 
 function stubHome() {
     stubFetch((url) =>
@@ -100,7 +110,7 @@ function expectSameFrame({ output, frame, parent, frameDocument, frameWindow, so
 async function openModal(view: Layout, { html, body }: ScrollState) {
     const { port, frame, sibling } = view;
     await act(async () => port.postMessage({ type: 'modal', open: true }));
-    await vi.waitFor(() => expect(body.style.overflowY).toBe('hidden'));
+    await waitForRender(() => expect(body.style.overflowY).toBe('hidden'));
     expect(frame.getAttribute('popover')).toBe('manual');
     expect(sibling.inert).toBe(true);
     expect(html.style.overscrollBehaviorY).toBe('none');
@@ -129,7 +139,7 @@ async function expectRestored(
     { body, html, initialBody, initialHtml }: ScrollState,
     { sibling, initialInert }: Layout
 ) {
-    await vi.waitFor(() => {
+    await waitForRender(() => {
         expect(body.style.cssText).toBe(initialBody);
         expect(html.style.cssText).toBe(initialHtml);
     });
@@ -174,21 +184,15 @@ function dialogOverlay() {
     const { body } = document;
     const originalHtml = html.getAttribute('style');
     const originalBody = body.getAttribute('style');
-    const dialogContainer = document.createElement('section');
-    body.append(dialogContainer);
-    const dialogRoot = createRoot(dialogContainer);
-    let dialogMounted = true;
+    const dialogRoot = mountRoot();
     return {
         html,
         body,
         dialogRoot,
-        unmount: async () => {
-            await act(async () => dialogRoot.unmount());
-            dialogMounted = false;
-        },
+        unmount: async () => await dialogRoot.render(null),
         async [Symbol.asyncDispose]() {
-            if (dialogMounted) await act(async () => dialogRoot.unmount());
-            dialogContainer.remove();
+            await unmountPage();
+            await dialogRoot.unmount();
 
             if (originalHtml === null) html.removeAttribute('style');
             else html.setAttribute('style', originalHtml);
@@ -202,8 +206,8 @@ function dialogOverlay() {
 async function openOverlays({ body, dialogRoot }: ReturnType<typeof dialogOverlay>) {
     const { port } = await modalFrame();
     await act(async () => port.postMessage({ type: 'modal', open: true }));
-    await vi.waitFor(() => expect(body.style.overflowY).toBe('hidden'));
-    await act(async () => dialogRoot.render(<Dialog open title="Preview" />));
+    await waitForRender(() => expect(body.style.overflowY).toBe('hidden'));
+    await dialogRoot.render(<Dialog open title="Preview" />);
 }
 
 async function releaseOverlays(first: string, dialog: ReturnType<typeof dialogOverlay>) {

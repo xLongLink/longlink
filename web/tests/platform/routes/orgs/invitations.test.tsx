@@ -9,7 +9,8 @@ import { ApiErrorContext } from '@/lib/errors';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import InvitationsSection from '@/platform/routes/orgs/invitations';
 
-import { withMounted } from '../../../render';
+import { mockFetch } from '../../../http';
+import { waitForRender, withMounted } from '../../../render';
 
 const base = '/api/v1/organizations/00000000-0000-4000-8000-000000000002';
 const invitations = schemas.zOrganizationInvitationResponse.array().parse([
@@ -46,9 +47,7 @@ function failedRefresh() {
         if (reads === 2) return refresh;
         return Response.json([]);
     }
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
+    const transport = mockFetch((request, path) => {
         requests.push(`${request.method} ${path}`);
 
         if (request.method === 'GET' && path === `${base}/invitations`) {
@@ -92,10 +91,10 @@ async function revokeFirst({ first, second }: Controls, session: Refresh) {
 }
 
 async function expectRefreshError(output: HTMLElement, { first, second }: Controls, { requests }: Refresh) {
-    await vi.waitFor(() =>
+    await waitForRender(() =>
         expect(output.querySelector('[data-sonner-toast]')?.textContent).toContain('Invitation list unavailable')
     );
-    await vi.waitFor(() => expect(first.disabled).toBe(false));
+    await waitForRender(() => expect(first.disabled).toBe(false));
     expect(second.disabled).toBe(false);
     expect(first.hasAttribute('aria-busy')).toBe(false);
     expect(output.textContent).toContain('first@example.com');
@@ -112,7 +111,7 @@ async function revokeSecond(output: HTMLElement, { second }: Controls, { request
     await act(async () => second.click());
 
     // Assert
-    await vi.waitFor(() => expect(output.textContent).toContain('No data'));
+    await waitForRender(() => expect(output.textContent).toContain('No data'));
     expect(output.textContent).not.toContain('first@example.com');
     expect(output.textContent).not.toContain('second@example.com');
     expect(output.querySelector('[aria-busy="true"]')).toBeNull();
@@ -136,7 +135,7 @@ it('reports a failed post-revocation refresh without trapping the list busy and 
             </ApiBoundary>
         </ApiProvider>,
         async (output) => {
-            await vi.waitFor(() => expect(output.textContent).toContain('first@example.com'));
+            await waitForRender(() => expect(output.textContent).toContain('first@example.com'));
             const controls = revokeButtons(output);
             await revokeFirst(controls, session);
             await expectRefreshError(output, controls, session);
@@ -153,9 +152,7 @@ function revocation() {
     const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
     const requests: string[] = [];
     let deletes = 0;
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
+    const transport = mockFetch((request, path) => {
         requests.push(`${request.method} ${path}`);
 
         if (request.method === 'DELETE' && path === `${base}/invitations/${invitations[0].id}`) {

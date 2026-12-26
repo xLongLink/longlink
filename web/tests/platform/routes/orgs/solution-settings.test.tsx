@@ -1,23 +1,24 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
+import { QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
 import { act, Suspense } from 'react';
 import { expect, it, vi } from 'vitest';
 
 import { ApiProvider } from '@/components/api';
-import type { OrganizationContext } from '@/platform/hooks/use-organization';
+import { ApiErrorContext } from '@/lib/errors';
+import type { OrganizationContext } from '@/platform/layouts/organization';
 import SolutionSettings from '@/platform/routes/orgs/solution-settings';
 
-import { referencedElement, withMounted } from '../../../render';
+import { mockFetch } from '../../../http';
+import { referencedElement, waitForRender, withMounted } from '../../../render';
 import { membership } from '../../render';
+import { base, withOrganizationSettings } from './settings-fixture';
 import { solution } from './solution-fixture';
 
 /** Loads a populated settings table through the real query and response schema. */
 async function withSolutions(role: OrganizationContext['role'], check: (output: HTMLElement) => Promise<void>) {
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
-
+    using transport = mockFetch((request, path) => {
         if (request.method === 'GET' && path === `/api/v1/organizations/${membership.organization.id}/solutions`) {
             return Response.json([solution]);
         }
@@ -25,21 +26,17 @@ async function withSolutions(role: OrganizationContext['role'], check: (output: 
         throw new Error(`Unexpected request: ${request.method} ${path}`);
     });
 
-    try {
-        await withMounted(
-            <ApiProvider platformSession>
-                <Suspense fallback={<p>Loading solutions</p>}>
-                    <SolutionSettings membership={{ ...membership, role, tags: [], activeTag: undefined }} />
-                </Suspense>
-            </ApiProvider>,
-            async (output) => {
-                await vi.waitFor(() => expect(output.querySelector('tbody tr')?.textContent).toContain(solution.name));
-                await check(output);
-            }
-        );
-    } finally {
-        transport.mockRestore();
-    }
+    await withMounted(
+        <ApiProvider platformSession>
+            <Suspense fallback={<p>Loading solutions</p>}>
+                <SolutionSettings membership={{ ...membership, role, tags: [], activeTag: undefined }} />
+            </Suspense>
+        </ApiProvider>,
+        async (output) => {
+            await waitForRender(() => expect(output.querySelector('tbody tr')?.textContent).toContain(solution.name));
+            await check(output);
+        }
+    );
 }
 
 it('shows existing solutions without creation or row actions to readers', async () => {
@@ -61,18 +58,68 @@ it('shows existing solutions without creation or row actions to readers', async 
     });
 });
 
+it('reports a failed publication once and lets the owner retry without changing visibility early', async () => {
+    // Arrange
+    let published = false;
+    let attempts = 0;
+    using transport = mockFetch(async (request, path) => {
+        if (request.method === 'GET' && path === `${base}/solutions`) {
+            return Response.json([{ ...solution, public: published }]);
+        }
+        if (request.method === 'PATCH' && path === `/api/v1/solutions/${solution.id}/visibility`) {
+            attempts += 1;
+            if (attempts === 1) throw new Error('Transport details');
+            published = (await request.json()).public;
+            return new Response(null, { status: 204 });
+        }
+        throw new Error(`Unexpected request: ${request.method} ${path}`);
+    });
+
+    await withOrganizationSettings(
+        { access: membership, memberRows: [], fragment: 'solutions', expectedErrors: [expect.any(Error)] },
+        async (output, client) => {
+            const path = `/api/v1/public/solutions/${solution.id}`;
+            const page = ['api', '/api/v1/public/solutions?page=2'];
+            const source = ['api', 'solution-view', `${path}/proxy/views.json`, 'orders.jsx'];
+            const unrelated = ['api', 'solution-view', `${path}0/proxy/views.json`, 'orders.jsx'];
+            for (const key of [page, source, unrelated]) {
+                client.setQueryDefaults(key, { gcTime: Infinity });
+                client.setQueryData(key, 'cached');
+            }
+            await waitForRender(() => expect(output.querySelector('[role="switch"]')).not.toBeNull());
+            const toggle = output.querySelector<HTMLElement>('[role="switch"]');
+            if (!toggle) throw new Error('Missing visibility switch');
+
+            // Act
+            await act(async () => toggle.click());
+            const confirm = [...document.querySelectorAll<HTMLButtonElement>('[role="alertdialog"] button')].find(
+                (button) => button.textContent === 'Make public'
+            );
+            if (!confirm) throw new Error('Missing publication confirmation');
+            await act(async () => confirm.click());
+
+            // Assert
+            await waitForRender(() => expect(confirm.disabled).toBe(false));
+            expect(toggle.getAttribute('aria-checked')).toBe('false');
+            expect(document.querySelector('[role="alertdialog"] [role="alert"]')).toBeNull();
+            await act(async () => confirm.click());
+            await waitForRender(() => expect(toggle.getAttribute('aria-checked')).toBe('true'));
+            expect(document.querySelector('[role="alertdialog"]')).toBeNull();
+            expect(client.getQueryState(page)?.isInvalidated).toBe(true);
+            expect(client.getQueryState(source)?.isInvalidated).toBe(true);
+            expect(client.getQueryState(unrelated)?.isInvalidated).toBe(false);
+        }
+    );
+});
+
 const tagId = '00000000-0000-4000-8000-000000000005';
 
 function tagTransport() {
     const events = userEvent.setup();
-    const base = `/api/v1/organizations/${membership.organization.id}`;
     const writes: unknown[] = [];
     let tagIds = [tagId];
     const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
-
+    const transport = mockFetch(async (request, path) => {
         if (request.method === 'GET' && path === `${base}/solutions`) {
             if (writes.length > 0) return refresh;
             return Response.json([{ ...solution, tag_ids: tagIds }]);
@@ -100,7 +147,7 @@ function tagTransport() {
 type User = ReturnType<typeof userEvent.setup>;
 
 async function openTags(output: HTMLElement, events: User) {
-    await vi.waitFor(() => expect(output.querySelector('tbody tr')?.textContent).toContain(solution.name));
+    await waitForRender(() => expect(output.querySelector('tbody tr')?.textContent).toContain(solution.name));
     const trigger = output.querySelector<HTMLButtonElement>('tbody tr button[aria-haspopup="menu"]');
     if (!trigger) throw new Error('Missing Solution actions');
 
@@ -150,8 +197,38 @@ it('opens row tags with the existing assignment and saves edits before closing',
             // Act
             await act(async () => session.refresh());
             // Assert
-            await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
+            await waitForRender(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
         }
+    );
+});
+
+it('discards the tag editor when a refreshed solution list no longer contains its target', async () => {
+    // Arrange
+    const client = new QueryClient({ defaultOptions: { queries: { refetchOnMount: false } } });
+    const key = ['api', `/api/v1/organizations/${membership.organization.id}/solutions`];
+    client.setQueryData(key, [solution]);
+    await withMounted(
+        <ApiErrorContext
+            value={(error) => {
+                throw error;
+            }}
+        >
+            <SolutionSettings membership={{ ...membership, tags: [], activeTag: undefined }} />
+        </ApiErrorContext>,
+        async (output) => {
+            await openTags(output, userEvent.setup());
+            expect(document.querySelector('[role="dialog"]')?.textContent).toContain(`Tags for ${solution.name}`);
+
+            // Act
+            await act(async () => {
+                client.setQueryData(key, []);
+            });
+
+            // Assert
+            await waitForRender(() => expect(output.textContent).not.toContain(solution.name));
+            expect(document.querySelector('[role="dialog"]')).toBeNull();
+        },
+        { client }
     );
 });
 

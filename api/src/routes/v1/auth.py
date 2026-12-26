@@ -5,7 +5,7 @@ from src import auth
 from typing import Annotated
 from fastapi import Body, Query, Cookie, Header, Response, APIRouter, HTTPException, BackgroundTasks
 from src.utils import mail, oauth, token, cookies, passwords
-from longlink.types import Email
+from src.database import audit
 from sqlalchemy.exc import IntegrityError
 from src.models.auth import (
     EmailPayload,
@@ -17,9 +17,9 @@ from src.models.auth import (
     PasswordResetComplete,
 )
 from src.environments import env
+from src.models.types import Email
 from src.models.users import UserSummary
 from fastapi.responses import RedirectResponse
-from longlink.database import audit
 from src.database.services import users
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.database.models.users import User

@@ -66,6 +66,10 @@ const valid = (
             </Grid>
         </Stack>
         <Timestamp value="2026-01-01" />
+        <Button size="icon" aria-label="Status">
+            <Icon icon="egg-crack" size="xl" />
+        </Button>
+        <Badge variant="info">Pending</Badge>
         <Icon icon="credit-card" size="lg" tile="soft" tone="primary" />
         <Icon icon="credit-card" size="lg" tile="solid" tone="secondary" />
         <Icon icon="credit-card" tile="soft" tone="warning" />

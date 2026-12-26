@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient, useSuspenseQueries } from '@tanstack/react-query';
+import { useQueryClient, useSuspenseQueries } from '@tanstack/react-query';
 import {
     Avatar,
     Button,
@@ -19,9 +19,9 @@ import type { z } from 'zod';
 
 import { ApiBoundary } from '@/components/api';
 import { api } from '@/lib/api';
-import { useApiError } from '@/lib/errors';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { apiQueryOptions } from '@/lib/react-query';
+import { useAction } from '@/platform/hooks/use-action';
 
 interface SolutionPermissionsProps {
     onClose: () => void;
@@ -61,20 +61,16 @@ function SolutionPermissions({ solutionId, organizationId, onClose }: SolutionPe
         ]
     });
 
+    if (!settings.roles.length) return <span>Rebuild and deploy the Solution to load its roles.</span>;
+
     return (
-        <Stack gap={4}>
-            {settings.roles.length === 0 ? (
-                <span>Rebuild and deploy the Solution to load its roles.</span>
-            ) : (
-                <MemberPermissions
-                    key={`${solutionId}:${settings.revision_id}`}
-                    base={base}
-                    members={members}
-                    settings={settings}
-                    onClose={onClose}
-                />
-            )}
-        </Stack>
+        <MemberPermissions
+            key={settings.revision_id}
+            base={base}
+            members={members}
+            settings={settings}
+            onClose={onClose}
+        />
     );
 }
 
@@ -91,7 +87,6 @@ function accessPath(base: string, userId: string) {
 
 function usePermissions({ base, members, settings, onClose }: MemberProps) {
     const client = useQueryClient();
-    const reportError = useApiError();
     const [roles, setRoles] = useState(() => new Map<string, string>());
 
     // Load independent assignments together so every member appears in the table.
@@ -99,10 +94,10 @@ function usePermissions({ base, members, settings, onClose }: MemberProps) {
         queries: members.map(({ user }) => apiQueryOptions(accessPath(base, user.id), schemas.zMemberAccess))
     });
 
-    function changeRole(userId: string, original: string, value: string) {
+    function setDraft(userId: string, value?: string) {
         setRoles((current) => {
             const updated = new Map(current);
-            if (value === original) updated.delete(userId);
+            if (value === undefined) updated.delete(userId);
             else updated.set(userId, value);
             return updated;
         });
@@ -115,33 +110,24 @@ function usePermissions({ base, members, settings, onClose }: MemberProps) {
         client.setQueryData<z.output<typeof schemas.zMemberAccess>>(['api', path], (current) =>
             current ? { ...current, role } : current
         );
-        setRoles((current) => {
-            const updated = new Map(current);
-            updated.delete(userId);
-            return updated;
-        });
+        setDraft(userId);
     }
 
     // Acknowledge each saved assignment before proceeding so failed saves can be retried safely.
-    const save = useMutation({
-        retry: false,
-        networkMode: 'always',
-        mutationFn: async () => {
-            for (const { user } of members) {
-                const selected = roles.get(user.id);
-                if (selected !== undefined) await saveRole(user.id, selected);
-            }
-        },
-        onError: reportError,
-        onSuccess: onClose
+    const { run, isPending } = useAction(async () => {
+        for (const { user } of members) {
+            const selected = roles.get(user.id);
+            if (selected !== undefined) await saveRole(user.id, selected);
+        }
+        onClose();
     });
 
-    return { roles, changeRole, save, assignments };
+    return { roles, setDraft, isPending, save: run, assignments };
 }
 
 type PermissionRowsProps = ReturnType<typeof usePermissions> & Pick<MemberProps, 'members' | 'settings'>;
 
-function PermissionRows({ roles, changeRole, save, assignments, members, settings }: PermissionRowsProps) {
+function PermissionRows({ roles, setDraft, isPending, assignments, members, settings }: PermissionRowsProps) {
     const options = [{ value: '', label: 'No access' }, ...settings.roles.map((value) => ({ value, label: value }))];
 
     return (
@@ -163,11 +149,14 @@ function PermissionRows({ roles, changeRole, save, assignments, members, setting
                         </TableCell>
                         <TableCell>
                             <Select
-                                disabled={save.isPending}
+                                disabled={isPending}
                                 value={roles.get(user.id) ?? original}
                                 aria-label={`Role for ${user.name}`}
                                 options={options}
-                                onChange={(role) => changeRole(user.id, original, role ?? '')}
+                                onChange={(role) => {
+                                    const value = role ?? '';
+                                    setDraft(user.id, value === original ? undefined : value);
+                                }}
                             />
                         </TableCell>
                     </TableRow>
@@ -180,7 +169,7 @@ function PermissionRows({ roles, changeRole, save, assignments, members, setting
 /** Loads member assignments and saves only edited roles, retaining unsaved changes after a failure. */
 function MemberPermissions(props: MemberProps) {
     const state = usePermissions(props);
-    const { roles, save } = state;
+    const { roles, isPending, save } = state;
     const { members, settings, onClose } = props;
     return (
         <Stack gap={4}>
@@ -203,14 +192,14 @@ function MemberPermissions(props: MemberProps) {
                 </TableBody>
             </Table>
             <Stack direction="horizontal" gap={2} justify="end">
-                <Button size="sm" variant="ghost" disabled={save.isPending} onClick={onClose}>
+                <Button size="sm" variant="ghost" disabled={isPending} onClick={onClose}>
                     Cancel
                 </Button>
                 <Button
                     size="sm"
-                    aria-busy={save.isPending || undefined}
-                    disabled={save.isPending || roles.size === 0}
-                    onClick={() => save.mutate()}
+                    aria-busy={isPending || undefined}
+                    disabled={isPending || roles.size === 0}
+                    onClick={save}
                 >
                     Save
                 </Button>

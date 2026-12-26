@@ -2,19 +2,19 @@ import { createHash } from 'node:crypto';
 import { MessagePort } from 'node:worker_threads';
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { noop } from 'es-toolkit';
-import { act } from 'react';
-import { createRoot } from 'react-dom/client';
+import { Router } from '@xlonglink/core/router';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
-import { afterEach, expect, vi } from 'vitest';
+import { expect, vi } from 'vitest';
 
 import { ApiErrorContext, createErrorReporter } from '@/lib/errors';
 import { DevelopmentProfile } from '@/solution/profile';
 import { SolutionPage } from '@/views/host/solution-page';
 
-let root: ReturnType<typeof createRoot> | null = null;
+import { mockFetch } from '../http';
+import { mountRoot, waitForRender } from '../render';
+
+let root: ReturnType<typeof mountRoot> | null = null;
 let mountedClient: QueryClient | null = null;
-let mountedContainer: HTMLDivElement | null = null;
 
 export function pageClient() {
     if (!mountedClient) throw new Error('Page not mounted');
@@ -22,15 +22,11 @@ export function pageClient() {
 }
 
 export async function unmountPage() {
-    // Unmount before removing the container and restoring globals.
-    const mountedRoot = root;
-
-    if (mountedRoot) await act(async () => mountedRoot.unmount());
-
+    await root?.unmount();
     root = null;
 }
 
-afterEach(async () => {
+export async function cleanupPage() {
     await unmountPage();
     // Restore transport observers after the runtime has released its capabilities.
     vi.restoreAllMocks();
@@ -38,18 +34,17 @@ afterEach(async () => {
     // Clear cached queries before restoring their timers and globals.
     mountedClient?.clear();
     mountedClient = null;
-    mountedContainer?.remove();
-    mountedContainer = null;
     vi.unstubAllGlobals();
     vi.useRealTimers();
-});
+}
+
+export async function waitForView(output: HTMLElement) {
+    await waitForRender(() => expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy'));
+}
 
 /** Observes the ready frame's capability transfer without dispatching a handshake. */
 export async function observeView(output: HTMLElement) {
-    await vi.waitFor(async () => {
-        await act(async () => noop());
-        expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy');
-    });
+    await waitForView(output);
     const frame = output.querySelector('iframe');
 
     if (!frame?.contentWindow) throw new Error('Missing isolated frame');
@@ -78,48 +73,37 @@ export async function connectView(output: HTMLElement, portIndex: 0 | 1 = 0): Pr
 }
 
 /** Mounts the real page with isolated queries and routing. */
-export async function renderPage(
-    initialPath = '/',
-    viewsUrl = '/views.json',
-    fallbackTitle?: string
-): Promise<HTMLDivElement> {
-    const container = document.createElement('div');
-    mountedContainer = container;
-    document.body.append(container);
-    const mountedRoot = createRoot(container);
-    root = mountedRoot;
-    vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+export async function renderPage(initialPath = '/', viewsUrl = '/views.json', fallbackTitle?: string) {
+    root = mountRoot();
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     mountedClient = client;
 
-    await act(async () => {
-        mountedRoot.render(
-            <ApiErrorContext value={createErrorReporter(vi.fn<(message: string) => void>())}>
-                <QueryClientProvider client={client}>
-                    <MemoryRouter initialEntries={[initialPath]}>
-                        <Routes>
-                            <Route
-                                element={
-                                    <>
-                                        <Location />
-                                        <SolutionPage
-                                            developmentFooter={(users) => <DevelopmentProfile users={users} />}
-                                            breadcrumb={null}
-                                            fallbackTitle={fallbackTitle}
-                                            viewsUrl={viewsUrl}
-                                        />
-                                    </>
-                                }
-                                path="*"
-                            />
-                        </Routes>
-                    </MemoryRouter>
-                </QueryClientProvider>
-            </ApiErrorContext>
-        );
-    });
+    await root.render(
+        <ApiErrorContext value={createErrorReporter(vi.fn<(message: string) => void>())}>
+            <QueryClientProvider client={client}>
+                <MemoryRouter initialEntries={[initialPath]}>
+                    <Routes>
+                        <Route
+                            element={
+                                <Router>
+                                    <Location />
+                                    <SolutionPage
+                                        developmentFooter={(users) => <DevelopmentProfile users={users} />}
+                                        breadcrumb={null}
+                                        fallbackTitle={fallbackTitle}
+                                        viewsUrl={viewsUrl}
+                                    />
+                                </Router>
+                            }
+                            path="*"
+                        />
+                    </Routes>
+                </MemoryRouter>
+            </QueryClientProvider>
+        </ApiErrorContext>
+    );
 
-    return container;
+    return root.output;
 }
 
 /** Exposes the memory-router location for assertions. */
@@ -129,23 +113,32 @@ function Location() {
     return <output data-path={`${location.pathname}${location.search}${location.hash}`} />;
 }
 
+type ResponseHandler = (url: string, request: Request) => Response | Promise<Response>;
+
 /** Stubs fetch at the runtime's HTTP boundary. */
 export function stubFetch(
-    response: (url: string, request: Request) => Response | Promise<Response>,
-    runtimeResponse: (url: string, request: Request) => Response | Promise<Response> = () => sourceResponse('')
+    response: ResponseHandler,
+    runtimeResponse: ResponseHandler = () => sourceResponse('')
 ): void {
-    vi.stubGlobal('fetch', async (input: RequestInfo | URL, init?: RequestInit) => {
-        // Normalize standard fetch inputs without depending on Ky's argument representation.
-        const request = input instanceof Request ? input : new Request(input, init);
+    mockFetch((request, pathname) => {
         const { url } = request;
-
-        const { pathname } = new URL(url);
 
         if (pathname.endsWith('/views/runtime.js') || pathname.endsWith('/views/runtime.css'))
             return runtimeResponse(url, request);
 
         return response(url, request);
     });
+}
+
+export function stubNavigation(source: ResponseHandler, runtime?: ResponseHandler) {
+    stubFetch((url, request) => {
+        if (url.endsWith('/views.json'))
+            return manifestResponse([
+                { path: 'home.jsx', route: '/home' },
+                { path: 'settings.jsx', route: '/settings' }
+            ]);
+        return source(url, request);
+    }, runtime);
 }
 
 /** Creates a catalog pinned to the empty runtime assets supplied by the transport fixture. */

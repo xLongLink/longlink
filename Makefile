@@ -4,6 +4,7 @@
 export PATH := $(HOME)/.bun/bin:$(HOME)/.local/bin:$(PATH)
 CONFIRM :=
 RESET_SAMPLE :=
+SAMPLE_IMAGE := localhost:15000/sample:latest
 
 # Install host requirements (make, docker, k3d, helm, kubectl, uv, Bun) on Ubuntu.
 apt:
@@ -118,17 +119,14 @@ up:
 	curl --fail --silent --show-error --retry 30 --retry-all-errors --retry-delay 2 --max-time 5 --cacert "$$certificates/storage.crt" --output /dev/null https://storage.localhost:9443/health/ready
 
 
-# Build the SDK and initialize the local sample once.
+# Prepare the same Bun sample for development and deployment.
 sample: web-deps
-	cd web && bun run build:sdk
-	@if [ ! -e sdk/python/dev ]; then \
-		cd sdk/python && uv run --locked longlink init --folder dev --name sample && \
-		printf '\n\n[tool.uv.sources]\nlonglink = { path = "..", editable = true }\n' >> dev/pyproject.toml; \
-	fi
-	@test -f sdk/python/dev/pyproject.toml || { echo "Check the existing sample in sdk/python/dev." >&2; exit 1; }
+	cd sdk/bun && bun install --frozen-lockfile
+	cd sdk/bun && bun run frontend
 
 image: sample
-	cd sdk/python && uv run --locked python ../../dev/scripts/image.py
+	cd sdk/bun && bun run build --image "$(SAMPLE_IMAGE)"
+	docker push "$(SAMPLE_IMAGE)"
 
 
 # Stop local services without deleting their data.
@@ -193,8 +191,8 @@ web: web-deps
 
 
 sdk: sample
-	cd sdk/python/dev && uv run longlink dev
+	cd sdk/bun && bun run dev
 
 
 seed: api/.env image
-	cd api && uv run --locked python ../dev/scripts/seed.py $(if $(filter 1,$(RESET_SAMPLE)),--reset-sample)
+	cd api && SAMPLE_IMAGE="$(SAMPLE_IMAGE)" uv run --locked python ../dev/scripts/seed.py $(if $(filter 1,$(RESET_SAMPLE)),--reset-sample)

@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { skipToken, useQuery } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { Outlet, Route, Routes } from 'react-router';
 import { vi } from 'vitest';
@@ -7,8 +7,8 @@ import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import { zCurrentUser, zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import { currentUserKey } from '@/lib/react-query';
-import type { OrganizationContext } from '@/platform/hooks/use-organization';
 import { CurrentUserContext } from '@/platform/hooks/use-user';
+import type { OrganizationContext } from '@/platform/layouts/organization';
 
 import { renderStatic } from '../render';
 
@@ -34,7 +34,7 @@ export function TestAccountProvider({
     children: ReactNode;
     account?: typeof user | null;
 }) {
-    const currentUser = useQuery({ queryKey: currentUserKey, initialData: account, enabled: false });
+    const currentUser = useQuery({ queryKey: currentUserKey, initialData: account, queryFn: skipToken });
 
     return <CurrentUserContext value={currentUser}>{children}</CurrentUserContext>;
 }

@@ -5,8 +5,6 @@ import secrets
 import sqlalchemy
 from uuid import UUID, uuid4
 from pathlib import Path
-from datetime import UTC, datetime
-from longlink import User
 from src.utils import postgres
 from contextlib import AbstractAsyncContextManager, asynccontextmanager
 from sqlalchemy import text
@@ -17,7 +15,6 @@ from sqlalchemy.engine import URL
 from sqlalchemy.dialects import postgresql
 from sqlalchemy.ext.asyncio import AsyncConnection, create_async_engine
 from tests.kubernetes.test_tls import CERTIFICATE
-from sqlalchemy.dialects.postgresql import insert
 from testcontainers.community.postgres import PostgresContainer
 
 type RuntimeConnection = Callable[[str, str], AbstractAsyncContextManager[AsyncConnection]]
@@ -122,7 +119,9 @@ async def test_postgres_creates_idempotent_runtime_schema_with_local_users(
     """Keep runtime users writable locally and isolated from sibling Solutions."""
     # Arrange
     adapter, organization_id, solution_id = postgres_database
-    active_user = {"id": UUID(int=1), "name": "Owner User", "email": "owner@example.com", "avatar": "", "updated_at": datetime.now(UTC)}
+    active_user = {"id": UUID(int=1), "name": "Owner User"}
+    create_users = text("CREATE TABLE users (id uuid PRIMARY KEY, name text)")
+    insert_user = text("INSERT INTO users (id, name) VALUES (:id, :name)")
     await adapter.prepare_organization_database(organization_id)
     await adapter.prepare_organization_database(organization_id)
     runtime_password = secrets.token_urlsafe(32)
@@ -140,8 +139,8 @@ async def test_postgres_creates_idempotent_runtime_schema_with_local_users(
 
         # Seed sibling-owned data to detect accidental cross-schema access.
         await connection.execute(text("INSERT INTO sibling_items (id, name) VALUES (1, 'Sibling')"))
-        await connection.run_sync(User.metadata.tables["users"].create)
-        await connection.execute(insert(User).values(**{**active_user, "name": "Sibling User"}))
+        await connection.execute(create_users)
+        await connection.execute(insert_user, {**active_user, "name": "Sibling User"})
 
     # Act
     runtime_username = await adapter.solution_schema(organization_id, solution_id, runtime_password)
@@ -151,10 +150,10 @@ async def test_postgres_creates_idempotent_runtime_schema_with_local_users(
         await connection.execute(text("INSERT INTO runtime_items (id, name) VALUES (1, 'Widget')"))
         await connection.execute(text("UPDATE runtime_items SET name = 'Updated Widget' WHERE id = 1"))
         runtime_name = await connection.scalar(text("SELECT name FROM runtime_items WHERE id = 1"))
-        await connection.run_sync(User.metadata.tables["users"].create)
+        await connection.execute(create_users)
 
         # Runtime users can update their own schema's local profile table.
-        await connection.execute(insert(User).values(**active_user))
+        await connection.execute(insert_user, active_user)
         await connection.execute(text("UPDATE users SET name = 'Updated User' WHERE id = :id"), {"id": active_user["id"]})
         local_name = await connection.scalar(text("SELECT name FROM users WHERE id = :id"), {"id": active_user["id"]})
 

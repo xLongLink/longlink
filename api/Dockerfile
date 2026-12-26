@@ -5,7 +5,6 @@ COPY --chown=bun:bun web/package.json web/bun.lock ./
 COPY --chown=bun:bun web/patches/ ./patches/
 RUN bun install --frozen-lockfile
 COPY --chown=bun:bun web/ ./
-COPY --chown=bun:bun sdk/python/ /repo/sdk/python/
 COPY --chown=bun:bun sdk/shared/jsx/ /repo/sdk/shared/jsx/
 RUN bun run tsc
 ARG VERSION=v0.0.0
@@ -15,9 +14,7 @@ RUN bun run build:api
 
 FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
-FROM python:3.14.11-slim@sha256:03d49e06b761277805c529646a538515c22d7b1e2240fc62b704b0e027a2ae2e AS runtime
-
-ARG VERSION=v0.0.0
+FROM python:3.14.11-slim@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76 AS runtime
 
 LABEL org.opencontainers.image.title="longlink-api"
 LABEL org.opencontainers.image.description="LongLink backend API"
@@ -38,15 +35,10 @@ RUN /usr/local/bin/python -m pip uninstall --yes pip \
     && rm -rf /var/lib/apt/lists/*
 
 COPY api/pyproject.toml api/uv.lock /app/
-COPY sdk/python/pyproject.toml sdk/python/README.md sdk/python/LICENSE /sdk/python/
 RUN --mount=from=uv,source=/uv,target=/usr/local/bin/uv \
-    --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-dev --no-editable --no-install-local --no-install-project \
+    --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-dev --no-install-project \
     && groupadd --system --gid 10001 longlink \
     && useradd --system --uid 10001 --gid 10001 --home-dir /tmp --shell /usr/sbin/nologin longlink
-COPY sdk/python/ /sdk/python/
-COPY sdk/shared/jsx/ /sdk/python/longlink/.static/jsx/
-RUN --mount=from=uv,source=/uv,target=/usr/local/bin/uv \
-    --mount=type=cache,target=/root/.cache/uv SETUPTOOLS_SCM_PRETEND_VERSION_FOR_LONGLINK=${VERSION} uv sync --frozen --no-dev --no-editable --no-install-project
 COPY api/ /app/
 COPY --chown=10001:10001 --from=web-builder /repo/api/src/.static/web /app/src/.static/web
 

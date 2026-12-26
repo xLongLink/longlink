@@ -1,14 +1,24 @@
 // @vitest-environment happy-dom
 import { createHash } from 'node:crypto';
 
-import { noop } from 'es-toolkit';
 import Cookies from 'js-cookie';
 import { act } from 'react';
-import { expect, it, vi } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 
 import { developmentCookie } from '@/solution/development';
 
-import { manifestResponse, pageClient, renderPage, sourceResponse, stubFetch } from './solution-fixture';
+import { waitForRender } from '../render';
+import {
+    cleanupPage,
+    manifestResponse,
+    pageClient,
+    renderPage,
+    sourceResponse,
+    stubFetch,
+    waitForView
+} from './solution-fixture';
+
+afterEach(cleanupPage);
 
 it.each([
     {
@@ -35,7 +45,7 @@ it.each([
     const output = await renderPage(initialPath);
 
     // Assert
-    await act(async () => vi.waitFor(() => expect(output.querySelector('h1')?.textContent).toBe(title)));
+    await waitForRender(() => expect(output.querySelector('h1')?.textContent).toBe(title));
     expect(output.querySelector('iframe')).toBeNull();
 });
 
@@ -51,7 +61,7 @@ it('replaces a pending manifest indicator with the eventual failure without expo
     const output = await renderPage('/home');
     expectLoading(output);
     await act(async () => finish(Response.json({ detail: 'Unavailable' }, { status: 503 })));
-    await vi.waitFor(() => expect(output.querySelector('h1')?.textContent).toBe('Unable to load this solution'));
+    await waitForRender(() => expect(output.querySelector('h1')?.textContent).toBe('Unable to load this solution'));
     expect(output.querySelector('[aria-label="Loading page"]')).toBeNull();
     expect(output.querySelector('iframe')).toBeNull();
 });
@@ -83,9 +93,7 @@ it('updates titles from a pending manifest to Home and then not found', async ()
     );
 
     // Assert
-    await act(async () =>
-        vi.waitFor(() => expect(document.querySelector('title')?.textContent).toBe('Home | LongLink'))
-    );
+    await waitForRender(() => expect(document.title).toBe('Home | LongLink'));
 
     // Act
     remove();
@@ -94,7 +102,7 @@ it('updates titles from a pending manifest to Home and then not found', async ()
     });
 
     // Assert
-    await act(async () => vi.waitFor(() => expect(document.title).toBe('Page Not Found | LongLink')));
+    await waitForRender(() => expect(document.title).toBe('Page Not Found | LongLink'));
     expect(output.querySelector('h1')?.textContent).toBe("We can't find that page");
 });
 
@@ -113,12 +121,11 @@ it('redirects the solution base to the first tab', async () => {
     const output = await renderPage('/');
 
     // Assert
-    // Router navigation does not settle inside act, so observe it directly.
-    await vi.waitFor(() => expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe('/home'));
+    await waitForView(output);
+    expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe('/home');
     expect(output.querySelector('[aria-label="Section navigation"] a[aria-current="page"]')?.getAttribute('href')).toBe(
         '/home'
     );
-    await vi.waitFor(() => expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy'));
 });
 
 it.each(['available', 'empty', 'absent'] as const)(
@@ -143,7 +150,7 @@ it.each(['available', 'empty', 'absent'] as const)(
         try {
             // Act
             const output = await renderPage('/home');
-            await vi.waitFor(() => expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy'));
+            await waitForView(output);
 
             // Assert
             expect(output.querySelector('[aria-label="Reviewer"]') !== null).toBe(users === 'available');
@@ -169,11 +176,8 @@ it('honors explicit tab order and labels while resolving unlabeled tabs from Vie
     );
 
     const output = await renderPage('/');
-    await vi.waitFor(async () => {
-        await act(async () => noop());
-        expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe('/settings');
-        expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy');
-    });
+    await waitForView(output);
+    expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe('/settings');
     const links = [
         ...output.querySelectorAll<HTMLAnchorElement>(
             '[aria-label="Section navigation"] a:not([aria-label="LongLink home"])'
@@ -184,11 +188,8 @@ it('honors explicit tab order and labels while resolving unlabeled tabs from Vie
         ['/orders', 'Purchase Orders']
     ]);
     await act(async () => links[1].click());
-    await vi.waitFor(async () => {
-        await act(async () => noop());
-        expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe('/orders');
-        expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy');
-    });
+    await waitForView(output);
+    expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe('/orders');
     expect(document.title).toBe('Purchase Orders | LongLink');
 });
 
@@ -206,10 +207,7 @@ it('does not infer navigation or redirect when the manifest explicitly disables 
     );
 
     const output = await renderPage('/');
-    await vi.waitFor(async () => {
-        await act(async () => noop());
-        expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy');
-    });
+    await waitForView(output);
     expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe('/');
     expect(output.querySelector('[aria-label="Section navigation"] a:not([aria-label="LongLink home"])')).toBeNull();
 });
@@ -228,7 +226,7 @@ it('rejects an external manifest view path before fetching the view', async () =
     const output = await renderPage('/home');
 
     // Assert
-    await act(async () => vi.waitFor(() => expect(output.textContent).toContain('Unable to load this solution')));
+    await waitForRender(() => expect(output.textContent).toContain('Unable to load this solution'));
     expect(fetchRequest).toHaveBeenCalledOnce();
 });
 it('rejects unmatched routes', async () => {
@@ -244,6 +242,6 @@ it('rejects unmatched routes', async () => {
     const output = await renderPage('/missing');
 
     // Assert
-    await act(async () => vi.waitFor(() => expect(output.textContent).toContain("We can't find that page")));
+    await waitForRender(() => expect(output.textContent).toContain("We can't find that page"));
     expect(response).toHaveBeenCalledOnce();
 });

@@ -79,28 +79,27 @@ function requestHandler({ controller, channel, options: { requestBaseUrl, report
     };
 }
 
-function navigationHandlers({ channel, options: { currentLocation, urlKeys, navigate, navigationBaseUrl } }: Session) {
-    function subscribe(keys: readonly string[]) {
-        urlKeys.current = [...new Set(keys)];
-        channel.port1.postMessage(urlState(currentLocation.current.search, urlKeys.current));
-    }
+export function serveCommands(session: Session) {
+    const { channel, controller, options } = session;
+    const { context, navigate, navigationBaseUrl } = options;
+    const execute = requestHandler(session);
 
     async function selectMenu(slug: string) {
-        const { current } = currentLocation;
+        const { location } = context;
         const hash = `#${slug}`;
-        if (current.hash === hash) return;
-        currentLocation.current = { ...current, hash };
-        await navigate(`${current.pathname}${current.search}${hash}`, { preventScrollReset: true });
+        if (location.hash === hash) return;
+        context.location = { ...location, hash };
+        await navigate(`${location.pathname}${location.search}${hash}`, { preventScrollReset: true });
     }
 
     async function selectUrlKey(key: string, value: string | null) {
-        if (!urlKeys.current.includes(key)) return;
-        const { current } = currentLocation;
-        const url = new URL(`${current.pathname}${current.search}${current.hash}`, window.location.origin);
+        const { connection, location } = context;
+        if (!connection?.urlKeys.includes(key)) return;
+        const url = new URL(`${location.pathname}${location.search}${location.hash}`, window.location.origin);
         if (url.searchParams.get(key) === value) return;
         if (value === null) url.searchParams.delete(key);
         else url.searchParams.set(key, value);
-        currentLocation.current = { ...current, search: url.search };
+        context.location = { ...location, search: url.search };
         await navigate(`${url.pathname}${url.search}${url.hash}`, { preventScrollReset: true });
     }
 
@@ -113,51 +112,32 @@ function navigationHandlers({ channel, options: { currentLocation, urlKeys, navi
         }
     }
 
-    return { subscribe, selectMenu, selectUrlKey, navigateWithinSolution };
-}
-
-export function serveCommands(session: Session) {
-    const {
-        channel,
-        controller,
-        options: { setHeight, setModalOpen }
-    } = session;
-    const execute = requestHandler(session);
-    const { subscribe, selectMenu, selectUrlKey, navigateWithinSolution } = navigationHandlers(session);
-
-    type Command = ReturnType<typeof commandSchema.parse>;
-
-    async function dispatch(command: Exclude<Command, { type: 'resize' | 'modal' }>) {
-        switch (command.type) {
-            case 'menu': {
-                return await selectMenu(command.slug);
-            }
-            case 'url-subscribe': {
-                return subscribe(command.keys);
-            }
-            case 'url-select': {
-                return await selectUrlKey(command.key, command.value);
-            }
-            case 'navigate': {
-                return await navigateWithinSolution(command.path);
-            }
-            case 'download':
-            case 'request': {
-                return await execute(command);
-            }
-            default: {
-                throw new Error('Unknown View command');
-            }
-        }
-    }
-
-    listen(channel.port1, controller.signal, async (event: MessageEvent<unknown>) => {
+    listen(channel.port1, controller.signal, async (event) => {
         if (controller.signal.aborted) return;
         const parsed = commandSchema.safeParse(event.data);
         if (!parsed.success) return;
         const command = parsed.data;
-        if (command.type === 'resize') setHeight(command.height);
-        else if (command.type === 'modal') setModalOpen(command.open);
-        else await dispatch(command);
+        switch (command.type) {
+            case 'resize':
+                return options.setHeight(command.height);
+            case 'modal':
+                return options.setModalOpen(command.open);
+            case 'menu':
+                return await selectMenu(command.slug);
+            case 'url-subscribe': {
+                const { connection, location } = context;
+                if (!connection) return;
+                connection.urlKeys = [...new Set(command.keys)];
+                connection.port.postMessage(urlState(location.search, connection.urlKeys));
+                return;
+            }
+            case 'url-select':
+                return await selectUrlKey(command.key, command.value);
+            case 'navigate':
+                return await navigateWithinSolution(command.path);
+            case 'download':
+            case 'request':
+                return await execute(command);
+        }
     });
 }

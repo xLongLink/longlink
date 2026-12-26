@@ -1,6 +1,6 @@
 FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
-FROM buildpack-deps:bookworm@sha256:a6dc188ea7bceef80df11e8a750580c5cc9f4a9a05fa343365b26d8b48109eb3 AS builder
+FROM buildpack-deps:bookworm@sha256:7b33840603e93b1a5ce7bcca1ea536e8bfcc2c2916f176a361641678fb125e4a AS builder
 
 COPY --from=uv /uv /usr/local/bin/
 
@@ -23,7 +23,7 @@ COPY . /workspace
 
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked --no-dev
 
-FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 
 # Refresh certificate trust and retain network defaults and timezone data for Solution code.
 RUN apt-get update \

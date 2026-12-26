@@ -1,8 +1,9 @@
 import type userEvent from '@testing-library/user-event';
 import { act } from 'react';
-import { vi } from 'vitest';
+import { expect } from 'vitest';
 
-import { referencedElement } from '../../../render';
+import { mockFetch } from '../../../http';
+import { referencedElement, waitForRender } from '../../../render';
 
 export const revision = '00000000-0000-4000-8000-000000000001';
 export const members = [
@@ -16,10 +17,7 @@ export function permissionRequests(
     assignment: (request: Request, member: Member) => Promise<Response> | Response,
     people = members.slice(0, 1)
 ) {
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
-
+    return mockFetch((request, path) => {
         if (request.method === 'GET' && path === '/api/v1/solutions/orders/permissions') {
             return Response.json({ roles: ['read', 'write'], revision_id: revision });
         }
@@ -35,13 +33,22 @@ export function permissionRequests(
 
         const member = people.find(({ id }) => path === `/api/v1/solutions/orders/members/${id}/access`);
         if (!member) throw new Error(`Unexpected request: ${request.method} ${path}`);
-        return await assignment(request, member);
+        return assignment(request, member);
     });
-    return {
-        [Symbol.dispose]() {
-            transport.mockRestore();
-        }
-    };
+}
+
+export async function roleControls(savedRole: string | null) {
+    const dialog = document.querySelector('[role="dialog"]');
+    if (!dialog) throw new Error('Expected permissions dialog');
+    await waitForRender(() =>
+        expect(dialog.querySelector('[aria-label="Role for Alex"]')?.textContent).toBe(savedRole ?? 'No access')
+    );
+    const trigger = dialog.querySelector<HTMLButtonElement>(
+        'button[aria-label="Role for Alex"][aria-haspopup="listbox"]'
+    );
+    const save = [...dialog.querySelectorAll('button')].find((button) => button.textContent === 'Save');
+    if (!trigger || !save) throw new Error('Expected permissions controls');
+    return { dialog, trigger, save };
 }
 
 export async function chooseRole(user: ReturnType<typeof userEvent.setup>, trigger: HTMLButtonElement, role: string) {

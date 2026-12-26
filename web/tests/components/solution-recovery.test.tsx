@@ -1,9 +1,21 @@
 // @vitest-environment happy-dom
-import { noop } from 'es-toolkit';
 import { act } from 'react';
-import { expect, it, vi } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 
-import { manifestResponse, observeView, pageClient, renderPage, sourceResponse, stubFetch } from './solution-fixture';
+import { waitForRender } from '../render';
+import {
+    cleanupPage,
+    manifestResponse,
+    observeView,
+    pageClient,
+    renderPage,
+    sourceResponse,
+    stubFetch,
+    stubNavigation,
+    waitForView
+} from './solution-fixture';
+
+afterEach(cleanupPage);
 
 function pendingNavigation() {
     const previousSource = Promise.withResolvers<Response>();
@@ -11,13 +23,8 @@ function pendingNavigation() {
     const assets: Request[] = [];
     const observed: { previousRequest?: Request } = {};
     const source = 'export default function Settings() { return null; }';
-    stubFetch(
+    stubNavigation(
         async (url, request) => {
-            if (url.endsWith('/views.json'))
-                return manifestResponse([
-                    { path: 'home.jsx', route: '/home' },
-                    { path: 'settings.jsx', route: '/settings' }
-                ]);
             if (url.endsWith('/home.jsx')) {
                 observed.previousRequest = request;
 
@@ -39,7 +46,7 @@ function pendingNavigation() {
 type Navigation = ReturnType<typeof pendingNavigation>;
 
 async function changeTab(output: HTMLElement, { observed, assets }: Navigation) {
-    await vi.waitFor(() => {
+    await waitForRender(() => {
         expect(observed.previousRequest).toBeDefined();
         expect(assets).toHaveLength(2);
     });
@@ -49,7 +56,7 @@ async function changeTab(output: HTMLElement, { observed, assets }: Navigation) 
 
     // Act
     await act(async () => link.click());
-    await vi.waitFor(() => expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe('/settings'));
+    await waitForRender(() => expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe('/settings'));
 
     // Assert
     expect(observed.previousRequest?.signal.aborted).toBe(true);
@@ -77,16 +84,7 @@ it('keeps pending runtime requests alive across tab navigation without retaining
 function failedRuntime() {
     let available = false;
     const runtimeResponse = vi.fn(() => (available ? sourceResponse('') : new Response(null, { status: 503 })));
-    stubFetch(
-        (url) =>
-            url.endsWith('/views.json')
-                ? manifestResponse([
-                      { path: 'home.jsx', route: '/home' },
-                      { path: 'settings.jsx', route: '/settings' }
-                  ])
-                : sourceResponse('export default () => null;'),
-        runtimeResponse
-    );
+    stubNavigation(() => sourceResponse('export default () => null;'), runtimeResponse);
     return {
         runtimeResponse,
         restore: () => {
@@ -96,7 +94,7 @@ function failedRuntime() {
 }
 
 async function findRecovery(output: HTMLElement, recovery: string) {
-    await vi.waitFor(() => expect(output.textContent).toContain('Unable to load this View'));
+    await waitForRender(() => expect(output.textContent).toContain('Unable to load this View'));
     expect(output.querySelector('iframe')).toBeNull();
     const control =
         recovery === 'navigation'
@@ -118,7 +116,7 @@ it.each(['navigation', 'retry'])('recovers a failed runtime through %s', async (
     await act(async () => control.click());
 
     // Assert
-    await vi.waitFor(() => expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy'));
+    await waitForView(output);
     expect(runtimeResponse).toHaveBeenCalledTimes(failedRequests + 2);
     if (recovery === 'navigation')
         expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe('/settings');
@@ -147,8 +145,7 @@ function failedStartup() {
 }
 
 async function findRetry(output: HTMLElement) {
-    await vi.waitFor(async () => {
-        await act(async () => noop());
+    await waitForRender(() => {
         expect(output.querySelector('h1')?.textContent).toBe('Unable to load this view');
         expect(
             pageClient()
@@ -177,7 +174,7 @@ it('retries failed source and runtime together from the source error', async () 
     await act(async () => retry.click());
 
     // Assert
-    await vi.waitFor(() => expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy'));
+    await waitForView(output);
     expect(sourceResponseForAttempt).toHaveBeenCalledTimes(failedSourceRequests + 1);
     expect(runtimeResponse).toHaveBeenCalledTimes(failedRuntimeRequests + 2);
 });

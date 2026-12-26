@@ -1,13 +1,9 @@
-import { Dashboard } from '@xlonglink/core/layouts';
 import { Avatar, Badge, Icon, Stack, Text, Timestamp } from '@xlonglink/core/ui';
 
 import { zPageOperationResponse } from '@/lib/generated/platform-api-v1/zod.gen';
-import { useApi } from '@/lib/hooks/use-api';
-import { adminDashboard } from '@/platform/admin';
-import { ProfileMenu } from '@/platform/profile';
 
 import { Listing, type ListingColumns } from './listing';
-import { useFilters } from './use-filters';
+import { MetadataStatus } from './metadata';
 
 const kinds = {
     'solution.deploy': 'Solution deployment',
@@ -31,9 +27,7 @@ const columns: ListingColumns<OperationRow> = [
                     <Badge variant={operation.status === 'failed' ? 'destructive' : 'secondary'}>
                         {statuses[operation.status]}
                     </Badge>
-                    {operation.finished_at !== null && operation.finished_at !== '' && (
-                        <Timestamp value={operation.finished_at} />
-                    )}
+                    {operation.finished_at && <Timestamp value={operation.finished_at} />}
                 </Stack>
             </Stack>
         )
@@ -66,55 +60,26 @@ const columns: ListingColumns<OperationRow> = [
     }
 ];
 
-function OperationDetails({ metadata }: { metadata: OperationRow }) {
-    return (
-        <Stack gap={2}>
-            <Text>
-                <Text weight="bold">Operation</Text> {metadata.kind}
-            </Text>
-            <Text>
-                <Text weight="bold">Status</Text>{' '}
-                <Badge variant={metadata.status === 'failed' ? 'destructive' : 'secondary'}>{metadata.status}</Badge>
-            </Text>
-            <Text>
-                <Text weight="bold">ID</Text> {metadata.id}
-            </Text>
-            <Text>
-                <Text weight="bold">Target</Text> {metadata.target_id}
-            </Text>
-            <Text>
-                <Text weight="bold">Created</Text> <Timestamp value={metadata.created_at} />
-            </Text>
-            {metadata.finished_at !== null && metadata.finished_at !== '' && (
-                <Text>
-                    <Text weight="bold">Finished</Text> <Timestamp value={metadata.finished_at} />
-                </Text>
-            )}
-            {Boolean(metadata.failed) && (
-                <Text>
-                    <Text weight="bold">Reason</Text> {metadata.failed}
-                </Text>
-            )}
-        </Stack>
-    );
-}
-
 export default function Operations() {
-    const filters = useFilters();
-    const [operations] = useApi(`/api/v1/operations${filters.suffix}`, zPageOperationResponse);
-
     return (
-        <Dashboard {...adminDashboard} sidebarFooter={<ProfileMenu />}>
-            <Stack fill container={1056} gap={8} padding={2}>
-                <Listing
-                    title="Operations"
-                    placeholder="Search by operation kind or resource name"
-                    filters={filters}
-                    data={operations}
-                    columns={columns}
-                    metadata={{ title: 'Operation metadata', details: OperationDetails }}
-                />
-            </Stack>
-        </Dashboard>
+        <Listing
+            title="Operations"
+            placeholder="Search by operation kind or resource name"
+            path="/api/v1/operations"
+            schema={zPageOperationResponse}
+            columns={columns}
+            metadata={{
+                title: 'Operation metadata',
+                details: (operation) => ({
+                    Operation: operation.kind,
+                    Status: <MetadataStatus status={operation.status} />,
+                    ID: operation.id,
+                    Target: operation.target_id,
+                    Created: <Timestamp value={operation.created_at} />,
+                    Finished: operation.finished_at && <Timestamp value={operation.finished_at} />,
+                    Reason: operation.failed
+                })
+            }}
+        />
     );
 }

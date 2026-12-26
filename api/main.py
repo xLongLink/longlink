@@ -1,26 +1,25 @@
 import asyncio
 import logging
 import contextlib
-from src import auth, gateway
+from src import auth, errors, gateway
 from http import HTTPStatus
 from uuid import UUID
 from fastapi import FastAPI, Request, Response
 from pathlib import Path
 from src.mcp import MCPMiddleware
-from longlink import errors as solution_errors
 from pydantic import TypeAdapter
 from src.utils import jobs
+from src.logger import api_access_filter
 from src.routes import mcp
+from src.frontend import DevelopmentCORS, FrontendMiddleware
 from src.routes.v1 import runtime
 from src.kubernetes import client
 from src.operations import invoices, hibernation
 from collections.abc import Callable, Awaitable, AsyncGenerator
-from longlink.logger import api_access_filter
 from src.environments import env
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from src.utils.cookies import AUTHENTICATION_COOKIES
 from starlette.routing import Route
-from longlink.middleware import DevelopmentCORS, FrontendMiddleware
 from src.database.session import dispose_engine
 from src.database.services import public
 
@@ -68,7 +67,7 @@ UNSAFE_METHODS = frozenset({"POST", "PUT", "PATCH", "DELETE"})
 
 
 # Apply the same public contract to HTTP, validation, and unexpected failures.
-solution_errors.install_error_handlers(app)
+errors.install_error_handlers(app)
 
 
 @app.middleware("http")

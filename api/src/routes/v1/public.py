@@ -5,10 +5,10 @@ from fastapi import Depends, Response, APIRouter, HTTPException
 from collections.abc import Sequence
 from src.models.statuses import Status
 from src.routes.v1.proxy import ProxyRequest, forward
-from longlink.permissions import METHODS, READ_ONLY_METHODS
 from src.models.solutions import PublicSolution
 from src.database.services import public, permissions
 from src.models.pagination import Page, Pagination
+from src.models.permissions import METHODS, READ_ONLY_METHODS
 from src.database.models.solutions import Solution
 
 router = APIRouter(prefix="/public")
@@ -66,12 +66,12 @@ async def proxy_solution(
 
     # Resolve fresh publication state rather than inheriting a logged-in member's authority.
     await session.commit()
-    solution, registry = await public.runtime(session, solution_id)
+    solution, registry, catalog = await public.runtime(session, solution_id)
     if solution.status != Status.running:
         raise HTTPException(status_code=503, detail="Solution is not ready yet", headers={"cache-control": "no-store"})
-    definition = await permissions.catalog(session, solution)
-    if definition is None:
+    if catalog is None:
         raise HTTPException(status_code=403, detail="Solution read access unavailable")
+    definition = permissions.parse_catalog(catalog)
     access = definition.access("read")
     access.endpoints = [index for index in access.endpoints if definition.endpoints[index].method in READ_ONLY_METHODS]
     await session.commit()

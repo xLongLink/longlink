@@ -1,14 +1,10 @@
-import { Dashboard } from '@xlonglink/core/layouts';
-import { Avatar, Badge, ConfirmationProvider, Link, Stack, Text, Timestamp } from '@xlonglink/core/ui';
+import { Avatar, Link, Stack, Text, Timestamp } from '@xlonglink/core/ui';
 
 import { zPageSolutionResponse } from '@/lib/generated/platform-api-v1/zod.gen';
-import { useApi } from '@/lib/hooks/use-api';
-import { adminDashboard } from '@/platform/admin';
-import { ProfileMenu } from '@/platform/profile';
+import { StatusBadge } from '@/platform/components/status-badge';
 
-import { DeleteResource } from './delete-resource';
 import { Listing, type ListingColumns } from './listing';
-import { useFilters } from './use-filters';
+import { MetadataStatus } from './metadata';
 
 type SolutionRow = ReturnType<typeof zPageSolutionResponse.parse>['items'][number];
 
@@ -20,11 +16,7 @@ const columns: ListingColumns<SolutionRow> = [
             <Stack gap={0} align="start">
                 <Stack direction="horizontal" gap={1} align="center">
                     <Link href={`/orgs/${solution.organization.id}/solutions/${solution.id}`}>{solution.name}</Link>
-                    {solution.status !== 'running' && (
-                        <Badge variant={solution.status === 'creating' ? 'secondary' : 'destructive'}>
-                            {solution.status === 'creating' ? 'Creating' : 'Failed'}
-                        </Badge>
-                    )}
+                    <StatusBadge status={solution.status} />
                 </Stack>
                 {Boolean(solution.description) && (
                     <Text size="xs" tone="muted">
@@ -63,70 +55,28 @@ const columns: ListingColumns<SolutionRow> = [
     }
 ];
 
-function SolutionDetails({ metadata }: { metadata: SolutionRow }) {
-    return (
-        <Stack gap={2}>
-            <Text>
-                <Text weight="bold">Status</Text>{' '}
-                <Badge variant={metadata.status === 'failed' ? 'destructive' : 'secondary'}>{metadata.status}</Badge>
-            </Text>
-            <Text>
-                <Text weight="bold">Organization</Text> {metadata.organization.name}
-            </Text>
-            <Text>
-                <Text weight="bold">Desired image</Text> {metadata.image_desired}
-            </Text>
-            <Text>
-                <Text weight="bold">Desired revision</Text> {metadata.desired_revision_id ?? 'Not selected'}
-            </Text>
-            <Text>
-                <Text weight="bold">Last deployed revision</Text> {metadata.deployed_revision_id ?? 'Never deployed'}
-            </Text>
-            <Text>
-                <Text weight="bold">ID</Text> {metadata.id}
-            </Text>
-            {Boolean(metadata.description) && (
-                <Text>
-                    <Text weight="bold">Description</Text> {metadata.description}
-                </Text>
-            )}
-            <Text>
-                <Text weight="bold">Created</Text> <Timestamp value={metadata.created_at} />
-            </Text>
-        </Stack>
-    );
-}
-
 export default function Solutions() {
-    const filters = useFilters();
-    const [solutions, invalidate] = useApi(`/api/v1/solutions${filters.suffix}`, zPageSolutionResponse);
-
     return (
-        <Dashboard {...adminDashboard} sidebarFooter={<ProfileMenu />}>
-            <Stack fill container={1056} gap={8} padding={2}>
-                <ConfirmationProvider>
-                    <Listing
-                        title="Solutions"
-                        placeholder="Search by name, description, or organization"
-                        filters={filters}
-                        data={solutions}
-                        columns={columns}
-                        metadata={{
-                            title: 'Solution metadata',
-                            details: SolutionDetails,
-                            footer: (metadata, close) => (
-                                <DeleteResource
-                                    title="Delete solution"
-                                    description={`Delete solution ${metadata.name}?`}
-                                    path={`/api/v1/solutions/${metadata.id}`}
-                                    onClose={close}
-                                    invalidate={invalidate}
-                                />
-                            )
-                        }}
-                    />
-                </ConfirmationProvider>
-            </Stack>
-        </Dashboard>
+        <Listing
+            title="Solutions"
+            placeholder="Search by name, description, or organization"
+            path="/api/v1/solutions"
+            schema={zPageSolutionResponse}
+            columns={columns}
+            metadata={{
+                title: 'Solution metadata',
+                details: (solution) => ({
+                    Status: <MetadataStatus status={solution.status} />,
+                    Organization: solution.organization.name,
+                    'Desired image': solution.image_desired,
+                    'Desired revision': solution.desired_revision_id ?? 'Not selected',
+                    'Last deployed revision': solution.deployed_revision_id ?? 'Never deployed',
+                    ID: solution.id,
+                    Description: solution.description,
+                    Created: <Timestamp value={solution.created_at} />
+                }),
+                deletion: { title: 'Delete solution', description: (metadata) => `Delete solution ${metadata.name}?` }
+            }}
+        />
     );
 }

@@ -1,12 +1,12 @@
 import { type QueryClient, QueryClientProvider, QueryErrorResetBoundary } from '@tanstack/react-query';
 import { DashboardLoading } from '@xlonglink/core/layouts';
-import { Button } from '@xlonglink/core/ui';
+import { Button, ConfirmationProvider, Toaster } from '@xlonglink/core/ui';
 import { type ReactNode, Suspense, useEffect, useId, useMemo, useRef } from 'react';
 import { ErrorBoundary, type FallbackProps } from 'react-error-boundary';
 import { useLocation } from 'react-router';
-import { Toaster } from 'sonner';
 
 import { PageError } from '@/components/ui/utils';
+import { ApiError } from '@/lib/api';
 import { ApiErrorContext, useApiError } from '@/lib/errors';
 import { createNotifications, NotificationContext } from '@/lib/notifications';
 import { createQueryRuntime } from '@/lib/react-query';
@@ -52,6 +52,18 @@ export function ApiProvider({ children, platformSession }: { children: ReactNode
     );
 }
 
+export function ApiConfirmationProvider({ children }: { children: ReactNode }) {
+    const reportError = useApiError();
+
+    function onActionError(error: unknown) {
+        const showInline = error instanceof ApiError;
+        reportError(error, !showInline);
+        return !showInline;
+    }
+
+    return <ConfirmationProvider onActionError={onActionError}>{children}</ConfirmationProvider>;
+}
+
 /** Shares loading and recoverable errors, resetting failed reads on retry or navigation. */
 export function ApiBoundary({
     children,
@@ -69,7 +81,7 @@ export function ApiBoundary({
         <QueryErrorResetBoundary>
             {({ reset }) => (
                 <ErrorBoundary
-                    onError={reportError}
+                    onError={(error) => reportError(error)}
                     onReset={reset}
                     resetKeys={[location.key]}
                     fallbackRender={

@@ -2,6 +2,7 @@ import { Router } from '@xlonglink/core/router';
 import type { ComponentType } from 'react';
 import { type RouteObject, ScrollRestoration } from 'react-router';
 
+import { adminPages } from './admin';
 import { componentDocumentation, documentationPages, legalPages } from './publications';
 import PlatformRoot, { AccountLayout, HydrateFallback } from './root';
 
@@ -71,12 +72,12 @@ export default [
                 id: 'documentation',
                 lazy: page(async () => await import('./layouts/documentation')),
                 children: [
-                    ...documentationPages.map(({ url, components }) => ({
-                        path: url.slice(1),
+                    ...documentationPages.map((entry) => ({
+                        path: entry.url.slice(1),
                         handle: 'sitemap',
-                        id: url.slice(1),
+                        id: entry.url.slice(1),
                         lazy:
-                            components.length > 0
+                            'components' in entry
                                 ? page(async () => await import('./routes/docs/sdk/views'))
                                 : page(async () => await import('./routes/docs/index'))
                     })),
@@ -138,33 +139,11 @@ export default [
                     { path: 'user/settings', lazy: page(async () => await import('./routes/user/settings')) },
                     {
                         lazy: page(async () => await import('./layouts/admin-access')),
-                        children: [
-                            {
-                                id: 'admin-users',
-                                path: 'admin/users',
-                                lazy: page(async () => await import('./routes/admin/users'))
-                            },
-                            {
-                                id: 'admin-solutions',
-                                path: 'admin/solutions',
-                                lazy: page(async () => await import('./routes/admin/solutions'))
-                            },
-                            {
-                                id: 'admin-organizations',
-                                path: 'admin/organizations',
-                                lazy: page(async () => await import('./routes/admin/organizations'))
-                            },
-                            {
-                                id: 'admin-compute',
-                                path: 'admin/compute',
-                                lazy: page(async () => await import('./routes/admin/compute'))
-                            },
-                            {
-                                id: 'admin-operations',
-                                path: 'admin/operations',
-                                lazy: page(async () => await import('./routes/admin/operations'))
-                            }
-                        ]
+                        children: adminPages.map(({ path, load }) => ({
+                            id: `admin-${path}`,
+                            path: `admin/${path}`,
+                            lazy: page(load)
+                        }))
                     },
                     {
                         lazy: page(async () => await import('./layouts/organization-access')),

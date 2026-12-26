@@ -2,13 +2,15 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import userEvent from '@testing-library/user-event';
 import { act, Suspense } from 'react';
+import { Outlet, Route, Routes } from 'react-router';
 import { expect, it, vi } from 'vitest';
 
 import { ApiProvider } from '@/components/api';
-import { OrganizationSolutions } from '@/platform/routes/orgs/organization';
+import Organization from '@/platform/routes/orgs/organization';
 import SolutionSettings from '@/platform/routes/orgs/solution-settings';
 
-import { withMounted } from '../../../render';
+import { mockFetch } from '../../../http';
+import { waitForRender, withMounted } from '../../../render';
 import { membership } from '../../render';
 import { solution } from './solution-fixture';
 
@@ -17,10 +19,7 @@ function creation() {
     const base = `/api/v1/organizations/${membership.organization.id}`;
     let requests = 0;
     const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
-
+    const transport = mockFetch((request, path) => {
         if (request.method === 'GET' && path === `${base}/solutions`) {
             requests += 1;
             return requests === 1 ? Response.json([solution]) : refresh;
@@ -49,7 +48,7 @@ function creation() {
 type User = ReturnType<typeof userEvent.setup>;
 
 async function inspectImage(output: HTMLElement, events: User) {
-    await vi.waitFor(() => expect(output.textContent).toContain('New Solution'));
+    await waitForRender(() => expect(output.textContent).toContain('New Solution'));
     const open = [...output.querySelectorAll('button')].find((button) => button.textContent === 'New Solution');
     if (!open) throw new Error('Missing creation action');
 
@@ -63,7 +62,7 @@ async function inspectImage(output: HTMLElement, events: User) {
 }
 
 async function createSolution(events: User) {
-    await vi.waitFor(() => expect(document.querySelector('input[name="name"]')).not.toBeNull());
+    await waitForRender(() => expect(document.querySelector('input[name="name"]')).not.toBeNull());
     const name = document.querySelector<HTMLInputElement>('input[name="name"]');
     const create = document.querySelector<HTMLButtonElement>('[role="dialog"] button[type="submit"]');
     if (!name || !create) throw new Error('Missing creation controls');
@@ -82,7 +81,11 @@ it.each(['overview', 'settings'])(
             <ApiProvider platformSession>
                 <Suspense fallback={<p>Loading solutions</p>}>
                     {section === 'overview' ? (
-                        <OrganizationSolutions membership={{ ...membership, tags: [], activeTag: undefined }} />
+                        <Routes>
+                            <Route element={<Outlet context={{ ...membership, tags: [], activeTag: undefined }} />}>
+                                <Route index element={<Organization />} />
+                            </Route>
+                        </Routes>
                     ) : (
                         <SolutionSettings membership={{ ...membership, tags: [], activeTag: undefined }} />
                     )}
@@ -101,7 +104,7 @@ it.each(['overview', 'settings'])(
                 await act(async () => finishRefresh(Response.json([solution])));
 
                 // Assert
-                await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
+                await waitForRender(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
             }
         );
     }
@@ -114,12 +117,8 @@ it.each([
     // Arrange
     vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
     let requests = 0;
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        if (
-            request.method !== 'GET' ||
-            new URL(request.url).pathname !== `/api/v1/organizations/${membership.organization.id}/solutions`
-        ) {
+    const transport = mockFetch((request, path) => {
+        if (request.method !== 'GET' || path !== `/api/v1/organizations/${membership.organization.id}/solutions`) {
             throw new Error(`Unexpected request: ${request.method} ${request.url}`);
         }
         requests += 1;
@@ -134,14 +133,16 @@ it.each([
                 </Suspense>
             </ApiProvider>,
             async (output) => {
-                await vi.waitFor(() => expect(output.querySelector('tbody tr')?.textContent).toContain(solution.name));
+                await waitForRender(() =>
+                    expect(output.querySelector('tbody tr')?.textContent).toContain(solution.name)
+                );
                 expect(output.querySelector('tbody tr')?.textContent).not.toContain('1.2.0');
 
                 // Act
                 await act(async () => vi.advanceTimersByTimeAsync(5000));
 
                 // Assert
-                await vi.waitFor(() => expect(output.querySelector('tbody tr')?.textContent).toContain('1.2.0'));
+                await waitForRender(() => expect(output.querySelector('tbody tr')?.textContent).toContain('1.2.0'));
                 expect(requests).toBe(2);
                 await act(async () => vi.advanceTimersByTimeAsync(15_000));
                 expect(requests).toBe(2);

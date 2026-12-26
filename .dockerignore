@@ -3,8 +3,6 @@
 !api/
 !api/**
 !sdk/
-!sdk/python/
-!sdk/python/**
 !sdk/shared/
 !sdk/shared/jsx/
 !sdk/shared/jsx/components.json
@@ -17,7 +15,6 @@
 # Development-only source
 api/Dockerfile
 api/tests
-sdk/python/tests
 web/tests
 **/.codex
 **/CONTRIBUTING.md
@@ -58,9 +55,6 @@ web/tests
 
 # LongLink generated workspaces and bundles
 api/src/.static/web
-sdk/python/dev
-sdk/python/longlink/.static/web
-sdk/python/longlink/.static/jsx
 web/src/lib/generated/*
 !web/src/lib/generated/platform-api-v1/
 !web/src/lib/generated/platform-api-v1/**

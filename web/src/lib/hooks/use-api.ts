@@ -16,16 +16,16 @@ export function useApi<Schema extends StandardSchemaV1>(
             StandardSchemaV1InferOutput<Schema>,
             readonly ['api', string]
         >,
-        'refetchInterval'
+        'refetchInterval' | 'staleTime'
     >
 ): readonly [StandardSchemaV1InferOutput<Schema>, () => Promise<void>] {
     const invalidate = useApiInvalidation(path);
 
     // A configured interval owns polling notifications even while its callback pauses refetching.
     const { data } = useSuspenseQuery({
+        ...apiQueryOptions(path, schema),
         ...options,
-        meta: { polling: Boolean(options?.refetchInterval) },
-        ...apiQueryOptions(path, schema)
+        meta: { polling: Boolean(options?.refetchInterval) }
     });
 
     return [data, invalidate];

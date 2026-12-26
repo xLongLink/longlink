@@ -1,12 +1,11 @@
 // @vitest-environment happy-dom
-import { noop } from 'es-toolkit';
 import { act, useState } from 'react';
 import { expect, it, vi } from 'vitest';
 
 import { Logo } from '@/views';
 import { RequestContext } from '@/views/capabilities';
 
-import { withMounted } from '../render';
+import { waitForRender, withMounted } from '../render';
 import { logoUrls } from './logo-fixture';
 
 async function loadSupplier(output: HTMLElement, variant: 'table' | 'detail') {
@@ -172,8 +171,7 @@ it('loads dark artwork through the scoped request and releases its object URL', 
             <Logo src="blob:light" darkSrc="/dark.svg" alt="Supplier" />
         </RequestContext>,
         async (output) => {
-            await vi.waitFor(async () => {
-                await act(async () => noop());
+            await waitForRender(() => {
                 expect(output.querySelector('img[src="blob:dark"]')).not.toBeNull();
             });
             expect(output.querySelector('img[src="blob:light"]')).not.toBeNull();
@@ -195,8 +193,7 @@ it('uses a decorative unavailable fallback without exposing scoped file contents
             <Logo src="https://untrusted.example/logo.svg" alt="" />
         </RequestContext>,
         async (output) => {
-            await vi.waitFor(async () => {
-                await act(async () => noop());
+            await waitForRender(() => {
                 expect(output.querySelector('svg:not([data-slot="spinner"])')).not.toBeNull();
             });
 

@@ -1,7 +1,6 @@
 import {
     Boxes,
     Building2,
-    ChartColumn,
     Cpu,
     Database,
     FileText,
@@ -11,18 +10,12 @@ import {
     Hammer,
     Info,
     Layers,
-    LayoutGrid,
-    ListChecks,
-    Map,
-    Monitor,
-    MousePointerClick,
     Package,
     PanelsTopLeft,
     Plug,
     Route,
     Server,
-    ShieldCheck,
-    Webhook
+    ShieldCheck
 } from 'lucide-react';
 
 // Keep legal navigation and publication paths in their established reading order.
@@ -58,92 +51,97 @@ export const legalPages = [
 
 // # Views
 export const viewsUrl = '/docs/sdk/views';
-export const viewPaths = {
-    Hooks: '/docs/sdk/views/hooks',
-    Layouts: '/docs/sdk/views/layouts',
-    Action: '/docs/sdk/views/action',
-    Display: '/docs/sdk/views/display',
-    Form: '/docs/sdk/views/forms',
-    Charts: '/docs/sdk/views/charts',
-    Maps: '/docs/sdk/views/maps'
-} as const;
 
-const componentPages: { name: string; category: keyof typeof viewPaths; slug?: string }[] = [
-    { name: 'AreaChart', category: 'Charts' },
-    { name: 'BarChart', category: 'Charts' },
-    { name: 'LineChart', category: 'Charts' },
-    { name: 'PieChart', category: 'Charts' },
-    { name: 'RadarChart', category: 'Charts' },
-    { name: 'RadialBarChart', category: 'Charts', slug: 'radial-chart' },
-    { name: 'Sankey', category: 'Charts', slug: 'sankey-chart' },
-    { name: 'ChartLegend', category: 'Charts' },
-    { name: 'Map', category: 'Maps' },
-    { name: 'MapControls', category: 'Maps' },
-    { name: 'MapGeoJSON', category: 'Maps', slug: 'map-geojson' },
-    { name: 'StreetMap', category: 'Maps' },
-    { name: 'MarkerMap', category: 'Maps' },
-    { name: 'RouteMap', category: 'Maps' },
-    { name: 'ClusterMap', category: 'Maps' },
-    { name: 'ArcMap', category: 'Maps' },
-    { name: 'Avatar', category: 'Display' },
-    { name: 'Badge', category: 'Display' },
-    { name: 'Box', category: 'Layouts' },
-    { name: 'Button', category: 'Action', slug: 'buttons' },
-    { name: 'Card', category: 'Layouts' },
-    { name: 'Form', category: 'Form' },
-    { name: 'Checkbox', category: 'Form' },
-    { name: 'Currency', category: 'Display' },
-    { name: 'DataGrid', category: 'Display' },
-    { name: 'Dialog', category: 'Layouts' },
-    { name: 'Dropdown', category: 'Action' },
-    { name: 'Pagination', category: 'Action' },
-    { name: 'Empty', category: 'Display' },
-    { name: 'FileType', category: 'Display' },
-    { name: 'FileViewer', category: 'Display' },
-    { name: 'Filters', category: 'Form' },
-    { name: 'Frame', category: 'Layouts' },
-    { name: 'Grid', category: 'Layouts' },
-    { name: 'Heading', category: 'Display' },
-    { name: 'useApi', category: 'Hooks' },
-    { name: 'useConfirm', category: 'Hooks' },
-    { name: 'useForm', category: 'Hooks' },
-    { name: 'useTable', category: 'Hooks' },
-    { name: 'useState', category: 'Hooks' },
-    { name: 'useEffect', category: 'Hooks' },
-    { name: 'useMemo', category: 'Hooks' },
-    { name: 'useRef', category: 'Hooks' },
-    { name: 'Icon', category: 'Display', slug: 'icons' },
-    { name: 'Image', category: 'Display' },
-    { name: 'Logo', category: 'Display' },
-    { name: 'Input', category: 'Form' },
-    { name: 'Link', category: 'Action' },
-    { name: 'Menu', category: 'Layouts' },
-    { name: 'Progress', category: 'Display' },
-    { name: 'RadioGroup', category: 'Form' },
-    { name: 'Select', category: 'Form' },
-    { name: 'Separator', category: 'Display' },
-    { name: 'Combobox', category: 'Form' },
-    { name: 'Slider', category: 'Form' },
-    { name: 'Stack', category: 'Layouts' },
-    { name: 'Switch', category: 'Form' },
-    { name: 'Table', category: 'Display' },
-    { name: 'Tabs', category: 'Layouts' },
-    { name: 'Text', category: 'Display' },
-    { name: 'Textarea', category: 'Form' },
-    { name: 'Timestamp', category: 'Display' }
+function viewCategory<Name extends string>(
+    category: Name,
+    entries: (string | { name: string; label?: string; slug?: string })[]
+) {
+    const url = `${viewsUrl}/${category === 'Form' ? 'forms' : category.toLowerCase()}`;
+    const components = entries.map((entry) => {
+        const { name, label, slug } = typeof entry === 'string' ? { name: entry } : entry;
+        return {
+            name,
+            category,
+            path: url,
+            label: label ?? name,
+            slug: slug ?? name.replaceAll(/(?<lower>[a-z])(?<upper>[A-Z])/gu, '$<lower>-$<upper>').toLowerCase()
+        };
+    });
+    return {
+        category,
+        url,
+        title: category === 'Layouts' ? 'Layout' : category,
+        section: 'Views' as const,
+        components
+    };
+}
+
+export const viewCategories = [
+    viewCategory('Hooks', [
+        'useApi',
+        'useConfirm',
+        'useForm',
+        'useTable',
+        'useState',
+        'useEffect',
+        'useMemo',
+        'useRef'
+    ]),
+    viewCategory('Layouts', ['Box', 'Card', 'Dialog', 'Frame', 'Grid', 'Menu', 'Stack', 'Tabs']),
+    viewCategory('Action', [{ name: 'Button', label: 'Buttons', slug: 'buttons' }, 'Dropdown', 'Pagination', 'Link']),
+    viewCategory('Display', [
+        'Avatar',
+        'Badge',
+        'Currency',
+        'DataGrid',
+        'Empty',
+        'FileType',
+        'FileViewer',
+        'Heading',
+        { name: 'Icon', label: 'Icons', slug: 'icons' },
+        'Image',
+        'Logo',
+        'Progress',
+        'Separator',
+        'Table',
+        'Text',
+        'Timestamp'
+    ]),
+    viewCategory('Form', [
+        'Form',
+        'Checkbox',
+        'Filters',
+        'Input',
+        'RadioGroup',
+        'Select',
+        'Combobox',
+        'Slider',
+        'Switch',
+        'Textarea'
+    ]),
+    viewCategory('Charts', [
+        'AreaChart',
+        'BarChart',
+        'LineChart',
+        'PieChart',
+        'RadarChart',
+        { name: 'RadialBarChart', slug: 'radial-chart' },
+        { name: 'Sankey', slug: 'sankey-chart' },
+        'ChartLegend'
+    ]),
+    viewCategory('Maps', [
+        'Map',
+        'MapControls',
+        { name: 'MapGeoJSON', slug: 'map-geojson' },
+        'StreetMap',
+        'MarkerMap',
+        'RouteMap',
+        'ClusterMap',
+        'ArcMap'
+    ])
 ];
 
-export const componentDocumentation = componentPages.map((component) => ({
-    name: component.name,
-    category: component.category,
-    path: viewPaths[component.category],
-    slug:
-        component.slug ??
-        component.name
-            .replaceAll(/(?<lower>[a-z])(?<upper>[A-Z])/gu, '$<lower>-$<upper>')
-            .replaceAll(/\s+/gu, '-')
-            .toLowerCase()
-}));
+export const componentDocumentation = viewCategories.map(({ components }) => components).flat();
 
 // # Documentation
 const documentationSections = [
@@ -159,18 +157,6 @@ const documentationSections = [
             { url: viewsUrl, title: 'Views', icon: PanelsTopLeft },
             { url: '/docs/sdk/testing', title: 'Testing', icon: FlaskConical },
             { url: '/docs/sdk/building', title: 'Building', icon: Hammer }
-        ]
-    },
-    {
-        section: 'Views',
-        pages: [
-            { url: viewPaths.Hooks, title: 'Hooks', icon: Webhook },
-            { url: viewPaths.Layouts, title: 'Layout', icon: LayoutGrid },
-            { url: viewPaths.Action, title: 'Action', icon: MousePointerClick },
-            { url: viewPaths.Display, title: 'Display', icon: Monitor },
-            { url: viewPaths.Form, title: 'Form', icon: ListChecks },
-            { url: viewPaths.Charts, title: 'Charts', icon: ChartColumn },
-            { url: viewPaths.Maps, title: 'Maps', icon: Map }
         ]
     },
     {
@@ -191,16 +177,11 @@ const documentationSections = [
     }
 ] as const;
 
-export const documentationPages = documentationSections.flatMap(({ section, pages }) =>
-    pages.map((page) => ({
-        ...page,
-        section,
-        components: componentDocumentation.filter((component) => component.path === page.url)
-    }))
+export const documentationNavigation = documentationSections.flatMap(({ section, pages }) =>
+    pages.map((page) => ({ ...page, section }))
 );
 
-export const documentationNavigation = documentationPages.filter(({ section }) => section !== 'Views');
-export const viewCategories = documentationPages.filter(({ section }) => section === 'Views');
+export const documentationPages = [...documentationNavigation, ...viewCategories];
 
 export function documentationNavPath(path: string) {
     return path.startsWith(`${viewsUrl}/`) ? viewsUrl : path;

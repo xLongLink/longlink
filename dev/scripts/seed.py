@@ -43,7 +43,8 @@ class SeedSettings(BaseSettings):
     KUBECONFIG: Path = Path(__file__).resolve().parents[1] / "kubeconfig.yaml"
 
     # Sample release configuration
-    SAMPLE_ENVS: dict[str, str] = Field(default_factory=lambda: {"REQUIRED": "development"})
+    SAMPLE_IMAGE: str
+    SAMPLE_ENVS: dict[str, str] = Field(default_factory=dict)
 
     model_config = SettingsConfigDict(env_file=API_ENVIRONMENT, env_file_encoding="utf-8", extra="ignore")
 
@@ -164,15 +165,15 @@ async def create_sample(
         f"/api/v1/organizations/{organization.id}/solutions",
         json={
             "name": SAMPLE_SOLUTION,
-            "image": "localhost:15000/sample:latest",
+            "image": settings.SAMPLE_IMAGE,
             "envs": settings.SAMPLE_ENVS,
-            "description": "Track building projects and construction phases for ACME Ink.",
+            "description": "Manage projects for ACME Ink.",
         },
     )
 
     # A missing local image requires the separate image-build workflow.
     if response.status_code == 404:
-        raise RuntimeError("Sample image 'localhost:15000/sample:latest' was not found in the local registry; run 'make image' first")
+        raise RuntimeError(f"Sample image '{settings.SAMPLE_IMAGE}' was not found in the local registry; run 'make image' first")
     response.raise_for_status()
 
     # Resolve the new UUID because Solution creation returns no response body.

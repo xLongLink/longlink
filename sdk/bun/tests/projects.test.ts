@@ -142,7 +142,19 @@ async function readyClient(container: string, image: string) {
     expect(health.status).toBe(200);
     const labels =
         await $`docker image inspect --format '{{index .Config.Labels "dev.longlink.permissions"}}' ${image}`.text();
-    return projectClient(base, new Bun.CryptoHasher('sha256').update(labels.trim()).digest('hex'));
+    const digest = new Bun.CryptoHasher('sha256').update(labels.trim()).digest('hex');
+    await checkProjectTool(base, digest);
+    return projectClient(base, digest);
+}
+
+async function checkProjectTool(base: URL, digest: string) {
+    const { headers } = await signed('/mcp', digest, { endpoints: [0, 1, 2, 3] });
+    headers.set('accept', 'application/json, text/event-stream');
+    headers.set('content-type', 'application/json');
+    headers.set('mcp-protocol-version', '2025-11-25');
+    const body = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'get_projects' } });
+    const response = await fetch(new URL('/mcp', base), { method: 'POST', headers, body });
+    expect(await response.json()).toMatchObject({ result: { structuredContent: { result: [] } } });
 }
 
 async function serveProjects(container: string, image: string, env: ReturnType<typeof runtimeEnvironment>) {

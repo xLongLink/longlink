@@ -7,6 +7,7 @@ import { actor } from './audit';
 import { environmentFields, type Settings } from './settings';
 import { manifestSchema, frontend, type Tab } from './views';
 import { run } from './runtime';
+import { mcp } from './mcp';
 
 export { connect, type Database } from './database';
 export { environment, settings } from './settings';
@@ -23,16 +24,18 @@ async function authorize(
     secret: string,
     catalog: ReturnType<typeof createCatalog>
 ) {
-    const { method } = request;
     if (request.headers.has('upgrade')) return status(403, { detail: 'Upgrade unavailable' });
-    if (method === 'GET' && (route === '/health' || route === '/ready')) return { user: null };
+    if (request.method === 'GET' && (route === '/health' || route === '/ready')) return { user: null };
     const principal = await identity(request, secret);
     if (!principal) return status(401, { detail: 'Authentication required' });
     const { user, access } = principal;
-    if (!user && !isReadMethod(method)) return status(403, { detail: 'Read-only access' });
-    if (method === 'GET' && (route === '/*' || route === '/views.json')) return { user };
-    if (!catalog.allows(access, method, route)) return status(403, { detail: 'Permission denied' });
-    return { user };
+    if (request.method === 'GET' && (route === '/*' || route === '/views.json')) return { user };
+    if (!user && (!isReadMethod(request.method) || route === '/mcp'))
+        return status(403, { detail: 'Read-only access' });
+    if (route === '/mcp') {
+        return { user, canCall: catalog.allows.bind(catalog, access) };
+    }
+    return catalog.allows(access, request.method, route) ? { user } : status(403, { detail: 'Permission denied' });
 }
 
 function serveFrontend(web: Frontend, path: string) {
@@ -93,6 +96,9 @@ function application<S extends Schema>(config: Settings, database: Database<S>, 
                 catalog.profiles()
             );
             if (!profile) return status(401, { detail: 'Invalid development identity' });
+            if (route === '/mcp') {
+                return { user: profile.user, canCall: catalog.allowsRole.bind(catalog, profile.role) };
+            }
             if (!catalog.allowsRole(profile.role, request.method, route)) {
                 return status(403, { detail: 'Permission denied' });
             }
@@ -103,6 +109,8 @@ function application<S extends Schema>(config: Settings, database: Database<S>, 
         })
         .get('/health', () => ({ ok: true }), { response: ok })
         .get('/ready', async () => await ready(database), { response: { 200: ok, 503: ok } })
+        .post('/mcp', mcp(app), { parse: 'none', response: t.Any() })
+        .get('/mcp', () => new Response(null, { status: 405, headers: { Allow: 'POST' } }), { response: t.Any() })
         .get(
             '/views.json',
             () => ({

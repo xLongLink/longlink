@@ -1,4 +1,4 @@
-import { dataGridFeatures, useTable } from '@xlonglink/core/hooks';
+import { useTable } from '@xlonglink/core/hooks';
 import {
     Box,
     Button,
@@ -35,7 +35,6 @@ export function FrameExample() {
     const term = search.trim().toLowerCase();
     const data = useMemo(() => files.filter((file) => file.name.includes(term)), [term]);
     const table = useTable({
-        features: dataGridFeatures,
         data,
         columns,
         getRowId: (file) => file.name,
@@ -106,7 +105,6 @@ function Example() {
         { accessorKey: 'type', header: 'Type' }
     ];
     const table = useTable({
-        features: dataGridFeatures,
         data,
         columns,
         getRowId: (file) => file.name,

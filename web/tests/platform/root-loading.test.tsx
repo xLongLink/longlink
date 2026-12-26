@@ -8,6 +8,7 @@ import OrganizationAccess from '@/platform/layouts/organization-access';
 import PlatformRoot from '@/platform/root';
 import Organization from '@/platform/routes/orgs/organization';
 
+import { mockFetch } from '../http';
 import { withMounted } from '../render';
 import { membership, user } from './render';
 
@@ -15,11 +16,10 @@ const base = `/api/v1/organizations/${membership.organization.id}`;
 
 function loadingRequests() {
     const pending = new Map<string, (response: Response) => void>();
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
+    const transport = mockFetch((_, path) => {
         const { promise, resolve } = Promise.withResolvers<Response>();
-        pending.set(new URL(request.url).pathname, resolve);
-        return await promise;
+        pending.set(path, resolve);
+        return promise;
     });
 
     async function respond(path: string, data: unknown) {

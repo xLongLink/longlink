@@ -2,10 +2,10 @@ import aiobotocore.session
 from uuid import UUID
 from typing import TYPE_CHECKING
 from itertools import chain, batched
+from src.utils import tls
 from contextlib import nullcontext, asynccontextmanager
 from dataclasses import field, dataclass
 from collections.abc import AsyncGenerator
-from longlink.storage import tls
 from aiobotocore.config import AioConfig
 from botocore.exceptions import ClientError
 

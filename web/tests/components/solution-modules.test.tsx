@@ -2,9 +2,12 @@
 import { createHash } from 'node:crypto';
 
 import { act } from 'react';
-import { expect, it, vi } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 
-import { connectView, pageClient, renderPage, sourceResponse, stubFetch } from './solution-fixture';
+import { waitForRender } from '../render';
+import { cleanupPage, connectView, pageClient, renderPage, sourceResponse, stubFetch } from './solution-fixture';
+
+afterEach(cleanupPage);
 
 function trackModules(initial: string) {
     let source = 'export const value = 1;';
@@ -68,7 +71,7 @@ async function navigate(output: HTMLElement, path: string) {
     if (!link) throw new Error('Missing View navigation');
 
     await act(async () => link.click());
-    await vi.waitFor(() => {
+    await waitForRender(() => {
         expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe(path);
         expect(output.querySelector('iframe')).not.toBe(previousFrame);
     });
@@ -79,7 +82,7 @@ async function refresh(output: HTMLElement) {
     await act(async () => {
         await pageClient().invalidateQueries({ queryKey: ['api', '/views.json'] });
     });
-    await vi.waitFor(() => expect(output.querySelector('iframe')).not.toBe(previousFrame));
+    await waitForRender(() => expect(output.querySelector('iframe')).not.toBe(previousFrame));
 }
 
 async function revisitViews(output: HTMLElement, source: string) {

@@ -19,7 +19,7 @@ export function useApiError() {
     return reportError;
 }
 
-type ErrorReporter = (cause: unknown) => void;
+type ErrorReporter = (cause: unknown, shouldNotify?: boolean) => void;
 
 // Only backend-authored messages are suitable for direct display.
 function errorMessage(cause: unknown) {
@@ -35,9 +35,9 @@ export function createErrorReporter(notify: (message: string) => void): ErrorRep
     let lastMessage = '';
     let lastReportedAt = 0;
 
-    return (cause) => {
+    return (cause, shouldNotify = true) => {
         // The same failure may cross both request and workflow boundaries.
-        if (isCanceledRequest(cause)) return;
+        if (!shouldNotify || isCanceledRequest(cause)) return;
 
         // Object identity is useful even when a transport throws something other than an Error.
         if (typeof cause === 'object' && cause !== null) {

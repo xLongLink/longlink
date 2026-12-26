@@ -1,22 +1,12 @@
 import { Logo, Wordmark } from '@xlonglink/core/brand';
 import { useSidebar } from '@xlonglink/core/hooks';
-import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@xlonglink/core/ui';
-import { createContext, type ReactElement, type RefObject, useContext, useLayoutEffect } from 'react';
+import { type SidebarLink, SidebarMenuButton, SidebarNavigation } from '@xlonglink/core/ui';
 import { Link as RouterLink, useLocation } from 'react-router';
 
-interface NavigationTab {
-    href: string;
-    icon?: ReactElement;
-    label: string;
-    handlePrefetch?: () => void;
-}
-
-export const SidebarPreference = createContext<RefObject<boolean> | null>(null);
-
 /** Finds the longest platform tab path that matches a pathname. */
-function findActiveTab(tabs: readonly NavigationTab[], pathname: string): NavigationTab | undefined {
+function findActiveTab(tabs: readonly SidebarLink[], pathname: string) {
     const normalizedPathname = pathname.replace(/\/+$/u, '') || '/';
-    let bestTab: NavigationTab | null = null;
+    let bestTab: SidebarLink | undefined;
     let bestMatchLength = 0;
 
     // Rank normalized paths while retaining the original tab identity.
@@ -30,7 +20,7 @@ function findActiveTab(tabs: readonly NavigationTab[], pathname: string): Naviga
         }
     }
 
-    return bestTab ?? undefined;
+    return bestTab?.href;
 }
 
 export function Home({ href = '/' }: { href?: string }) {
@@ -42,52 +32,7 @@ export function Home({ href = '/' }: { href?: string }) {
     );
 }
 
-export function Navigation({ tabs, activeTab }: { tabs: readonly NavigationTab[]; activeTab?: string }) {
+export function Navigation({ tabs, activeTab }: { tabs: readonly SidebarLink[]; activeTab?: string }) {
     const { pathname } = useLocation();
-    const selected =
-        activeTab === undefined ? findActiveTab(tabs, pathname) : tabs.find((tab) => tab.href === activeTab);
-    const { open, setOpen, setOpenMobile } = useSidebar();
-    const preference = useContext(SidebarPreference);
-
-    useLayoutEffect(() => {
-        if (preference) setOpen(preference.current);
-    }, [preference, setOpen]);
-
-    useLayoutEffect(() => {
-        return () => {
-            if (preference) preference.current = open;
-        };
-    }, [preference, open]);
-    return (
-        <SidebarMenu>
-            {tabs.map((tab) => (
-                <SidebarMenuItem key={tab.href}>
-                    <SidebarMenuButton
-                        isActive={selected === tab}
-                        tooltip={tab.label}
-                        aria-label={tab.label}
-                        aria-current={selected === tab ? 'page' : undefined}
-                        onFocus={tab.handlePrefetch}
-                        onPointerEnter={tab.handlePrefetch}
-                        onClick={(event) => {
-                            if (
-                                event.defaultPrevented ||
-                                event.button !== 0 ||
-                                event.metaKey ||
-                                event.ctrlKey ||
-                                event.shiftKey ||
-                                event.altKey
-                            )
-                                return;
-                            setOpenMobile(false);
-                        }}
-                        render={<RouterLink to={tab.href} />}
-                    >
-                        {tab.icon}
-                        <span>{tab.label}</span>
-                    </SidebarMenuButton>
-                </SidebarMenuItem>
-            ))}
-        </SidebarMenu>
-    );
+    return <SidebarNavigation items={tabs} activeHref={activeTab ?? findActiveTab(tabs, pathname)} />;
 }

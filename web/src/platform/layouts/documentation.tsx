@@ -37,7 +37,6 @@ import {
     documentationNavPath,
     documentationPages,
     viewCategories,
-    viewPaths,
     viewsUrl
 } from '@/platform/publications';
 
@@ -53,13 +52,13 @@ const sketches = {
     [viewsUrl]: ViewsSketch,
     '/docs/sdk/testing': TestingSketch,
     '/docs/sdk/building': BuildingSketch,
-    [viewPaths.Hooks]: HooksSketch,
-    [viewPaths.Layouts]: LayoutsSketch,
-    [viewPaths.Action]: ActionSketch,
-    [viewPaths.Display]: DisplaySketch,
-    [viewPaths.Form]: FormSketch,
-    [viewPaths.Charts]: ChartsSketch,
-    [viewPaths.Maps]: MapsSketch,
+    Hooks: HooksSketch,
+    Layouts: LayoutsSketch,
+    Action: ActionSketch,
+    Display: DisplaySketch,
+    Form: FormSketch,
+    Charts: ChartsSketch,
+    Maps: MapsSketch,
     '/docs/api': ApiSketch,
     '/docs/api/mcp': McpSketch,
     '/docs/api/self-hosted/platform': PlatformSketch,
@@ -83,60 +82,56 @@ const sketches = {
     )
 };
 
-// # Pages
-const pages = documentationPages.map(({ url, title, section, components }) => {
-    const guide = guides[url];
-    return {
-        url,
-        Sketch: sketches[url],
-        title: guide ? `${title} | LongLink ${section} Documentation` : `${title} | LongLink Views`,
-        description: guide?.frontmatter.description ?? `${title} examples and properties for LongLink Views.`,
-        source: guide?.source ?? 'sdk/views.tsx',
-        heading: title,
-        guide,
-        components
-    };
-});
-
 export default function DocumentationLayout() {
     const { pathname, hash, search } = useLocation();
     const path = pathname.replace(/\/+$/u, '');
     if (path === viewsUrl && hash) {
-        const category = Object.entries(viewPaths).find(([name]) => `#${name.toLowerCase()}` === hash);
-        if (category) return <Navigate replace to={`${category[1]}/${search}`} />;
+        const target = viewCategories.find(({ category }) => `#${category.toLowerCase()}` === hash);
+        if (target) return <Navigate replace to={`${target.url}/${search}`} />;
     }
     const legacyHooks = path === `${viewsUrl}/react-hooks`;
     const component = componentDocumentation.find(({ slug }) => path === `${viewsUrl}/${slug}`);
-    const page = pages.find(({ url }) => url === (legacyHooks ? viewPaths.Hooks : (component?.path ?? path)));
-    if (!component && page?.components.length) {
+    const destination = legacyHooks ? `${viewsUrl}/hooks` : (component?.path ?? path);
+    const page = documentationPages.find(({ url }) => url === destination);
+    if (!page)
+        return (
+            <Reader>
+                <Outlet />
+            </Reader>
+        );
+
+    if (!component && page.section === 'Views' && (hash || legacyHooks)) {
         const anchor = hash.slice(1).toLowerCase();
         const target = page.components.find(({ slug, name }) => slug === anchor || name.toLowerCase() === anchor);
         if (target) return <Navigate replace to={`${viewsUrl}/${target.slug}/${search}`} />;
-        if (legacyHooks || anchor === 'react-hooks') return <Navigate replace to={`${viewPaths.Hooks}/${search}`} />;
+        if (legacyHooks || anchor === 'react-hooks') return <Navigate replace to={`${page.url}/${search}`} />;
     }
-    const source = component ? `sdk/views/${component.slug}.mdx` : page?.source;
-    return page ? (
+    const guide = guides[page.url];
+    const heading = component?.name ?? page.title;
+    const source = component ? `sdk/views/${component.slug}.mdx` : (guide?.source ?? 'sdk/views.tsx');
+    const Sketch = sketches[page.section === 'Views' ? page.category : page.url];
+    return (
         <Page
-            title={component ? `${component.name} | LongLink Views` : page.title}
-            description={component ? `${component.name} example and properties for LongLink Views.` : page.description}
+            title={guide ? `${page.title} | LongLink ${page.section} Documentation` : `${heading} | LongLink Views`}
+            description={guide?.frontmatter.description ?? `${heading} examples and properties for LongLink Views.`}
         >
             <Reader
                 navigation={documentationNavigation}
                 currentPath={documentationNavPath(path)}
-                updated={page.guide?.frontmatter.updated}
+                updated={guide?.frontmatter.updated}
                 edit={`https://github.com/xLongLink/longlink/edit/main/web/src/platform/routes/docs/${source}`}
             >
-                {component && <Link to={page.url}>{page.heading}</Link>}
-                <h1>{component?.name ?? page.heading}</h1>
+                {component && <Link to={page.url}>{page.title}</Link>}
+                <h1>{heading}</h1>
                 {!component && (
                     <div className="mb-6">
-                        <page.Sketch />
+                        <Sketch />
                     </div>
                 )}
                 {path === viewsUrl && (
                     <nav aria-label="View categories" className="not-prose mb-8 flex flex-wrap gap-3">
-                        {viewCategories.map(({ url, title }) => {
-                            const Sketch = sketches[url];
+                        {viewCategories.map(({ url, title, category }) => {
+                            const CategorySketch = sketches[category];
                             return (
                                 <Link
                                     key={url}
@@ -144,7 +139,7 @@ export default function DocumentationLayout() {
                                     className="border-border bg-card text-card-foreground hover:border-primary focus-visible:outline-primary flex min-w-24 flex-1 basis-[22%] flex-col items-center gap-2 rounded-xl border py-4 text-sm font-medium no-underline transition-colors focus-visible:outline-2"
                                 >
                                     <div className="w-full max-w-28">
-                                        <Sketch compact />
+                                        <CategorySketch compact />
                                     </div>
                                     {title}
                                 </Link>
@@ -152,12 +147,8 @@ export default function DocumentationLayout() {
                         })}
                     </nav>
                 )}
-                <Outlet context={component ?? page.guide ?? page.components} />
+                <Outlet context={page.section === 'Views' ? (component ?? page.components) : guide} />
             </Reader>
         </Page>
-    ) : (
-        <Reader>
-            <Outlet />
-        </Reader>
     );
 }

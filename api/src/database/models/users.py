@@ -1,6 +1,8 @@
 from uuid import UUID, uuid4
 from typing import ClassVar
+from datetime import UTC
 from sqlmodel import Field
+from src.identity import Profile
 from src.database.models.base import AuditTable
 
 
@@ -27,3 +29,12 @@ class User(AuditTable, table=True):
 
     # State
     administrator: bool = Field(default=False)
+
+    def runtime_profile(self) -> Profile:
+        """Build the signed runtime profile.
+
+        Returns:
+            The public user profile with a UTC update timestamp.
+
+        """
+        return Profile(id=self.id, name=self.name, email=self.email, avatar=self.avatar, updated_at=self.updated_at.replace(tzinfo=UTC))

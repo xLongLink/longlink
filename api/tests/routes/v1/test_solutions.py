@@ -15,15 +15,14 @@ from unittest.mock import AsyncMock
 from sqlalchemy.orm import Mapper, selectinload
 from src.models.roles import OrganizationRoles
 from src.models.types import Image
-from longlink.metadata import EnvironmentMetadata
 from sqlalchemy.engine import Connection
 from src.database.types import attr
-from src.models.metadata import LongLinkMetadata
+from src.models.metadata import LongLinkMetadata, EnvironmentMetadata
 from src.models.statuses import Status
-from longlink.permissions import Catalog
 from src.database.session import session_scope
 from src.database.services import solutions
 from src.models.operations import OperationKind
+from src.models.permissions import Catalog
 from src.database.models.users import User
 from src.database.models.solutions import Revision, Solution
 from src.database.models.operations import Operation

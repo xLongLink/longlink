@@ -6,14 +6,14 @@ import hashlib
 import logging
 import mcp_types
 from mcp import MCPError
+from src import identity
 from uuid import UUID
 from typing import Any
 from fastapi import Request, HTTPException
 from fastmcp import Client, FastMCP
-from datetime import UTC
-from longlink import identity
 from pydantic import ValidationError
 from contextlib import asynccontextmanager
+from src.database import audit
 from fastmcp.tools import Tool, ToolResult
 from src.kubernetes import namespace
 from src.models.mcp import SolutionChoice
@@ -21,7 +21,6 @@ from src.operations import hibernation
 from collections.abc import Sequence, AsyncGenerator
 from starlette.types import Send, Scope, ASGIApp, Receive
 from src.environments import env
-from longlink.database import audit, users
 from fastmcp.exceptions import ToolError, ClientError, FastMCPError
 from src.models.statuses import Status
 from starlette.responses import JSONResponse
@@ -94,8 +93,7 @@ async def upstream(solution_id: UUID) -> AsyncGenerator[tuple[Client, set[str]]]
             raise HTTPException(status_code=403, detail="Solution access required")
         if solution.status != Status.running:
             raise HTTPException(status_code=503, detail="Solution is not ready")
-        definition, role = permissions.validate_runtime_role(catalog, role)
-        access = definition.access(role)
+        definition, access = permissions.resolve_runtime_access(catalog, role)
         allowed = {definition.endpoints[index].key for index in access.endpoints}
         secret = solution.secrets.get("LONGLINK_IDENTITY_SECRET")
         if not secret:
@@ -103,7 +101,7 @@ async def upstream(solution_id: UUID) -> AsyncGenerator[tuple[Client, set[str]]]
         headers = {
             "host": namespace.solution_hostname(solution.organization_id, solution.id),
             "x-longlink-identity": identity.create_identity_token(
-                users.User.model_validate(user, update={"updated_at": user.updated_at.replace(tzinfo=UTC)}),
+                user.runtime_profile(),
                 secret,
                 access,
             ),

@@ -3,7 +3,7 @@
 import userEvent from '@testing-library/user-event';
 import { act } from 'react';
 import { Route, Routes } from 'react-router';
-import { expect, it, vi } from 'vitest';
+import { expect, it } from 'vitest';
 
 import { ApiBoundary, ApiProvider } from '@/components/api';
 import { AccountProvider } from '@/platform/account';
@@ -11,15 +11,13 @@ import { AccountLayout } from '@/platform/root';
 import Page from '@/platform/routes/auth/login';
 import Register from '@/platform/routes/auth/register';
 
-import { withMounted } from '../../../render';
+import { mockFetch } from '../../../http';
+import { waitForRender, withMounted } from '../../../render';
 
 function registrationTransport() {
     const registrations: unknown[] = [];
 
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
-
+    const transport = mockFetch(async (request, path) => {
         if (path === '/api/v1/me') return Response.json({ detail: 'Not authenticated' }, { status: 401 });
 
         if (path === '/api/v1/auth/oauth') return Response.json({ google: false, github: false });
@@ -81,7 +79,7 @@ async function rejectRegistration(
     expect(registrations).toEqual([]);
 
     await act(async () => events.click(submit));
-    await vi.waitFor(() => {
+    await waitForRender(() => {
         expect(document.body.textContent).toContain('Registration temporarily unavailable');
     });
     expect(document.body.textContent).not.toContain('Check your inbox for the registration link.');
@@ -110,7 +108,7 @@ it('keeps the email through the registration handoff, retries a rejected request
             const { email, events } = draft;
             const { submit, signIn } = await rejectRegistration(output, registrations, draft);
             await act(async () => events.click(submit));
-            await vi.waitFor(() => {
+            await waitForRender(() => {
                 const confirmation = [...document.querySelectorAll('[data-sonner-toast]')].find((notification) =>
                     notification.textContent?.includes('Check your inbox for the registration link.')
                 );

@@ -1,60 +1,55 @@
-import json
-import httpx2
-import pytest
-import hashlib
-from fastapi import Request
-from pathlib import Path
-from longlink import app
-from longlink.app import LongLink
-from longlink.database import audit
+import jwt
+from fastmcp import FastMCP
+from src.identity import Profile
+from src.models.permissions import Access, Catalog
+from starlette.applications import Starlette
+from fastmcp.server.dependencies import get_http_request
 
 
-def create_runtime(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, secret: str) -> LongLink:
-    """Route gateway requests into a real isolated SDK identity tool.
+def identity_token_data(token: str, secret: str) -> tuple[Profile | None, Access]:
+    """Verify the gateway's signed claims from the receiving side.
 
     Returns:
-        The configured isolated SDK runtime.
+        The user profile and catalog-bound grants sent by the API.
 
     """
-    # Supply a test-local frontend artifact without requiring an existing SDK build.
-    frontend = tmp_path / ".static" / "web" / "index.html"
-    frontend.parent.mkdir(parents=True)
-    frontend.write_text("<!doctype html><html></html>", encoding="utf-8")
+    data = jwt.decode(
+        token,
+        secret,
+        algorithms=["HS256"],
+        audience="longlink:identity",
+        options={"require": ["iat", "exp", "sub", "access"]},
+    )
+    profile = data["profile"]
+    user = None if profile is None else Profile.model_validate({**profile, "id": data["sub"]})
+    return user, Access.model_validate(data["access"])
 
-    # Supply the complete pinned runtime required by the SDK without building browser assets.
-    runtime = frontend.parent / "views"
-    runtime.mkdir()
-    script = "// Gateway test runtime\n"
-    styles = "/* Gateway test styles */\n"
-    (runtime / "runtime.js").write_text(script, encoding="utf-8")
-    (runtime / "runtime.css").write_text(styles, encoding="utf-8")
-    modules: dict[str, str] = {}
-    version = hashlib.sha256(f"{script}\n{styles}\n{json.dumps(modules, separators=(',', ':'))}".encode()).hexdigest()
-    (runtime / "runtime.json").write_text(json.dumps({"version": version, "modules": modules}), encoding="utf-8")
-    monkeypatch.setattr(app, "ROOT", tmp_path)
 
-    # Discover isolated Solution sources and services from the test directory and settings.
-    (tmp_path / "src" / "views").mkdir(parents=True)
-    monkeypatch.chdir(tmp_path)
-    monkeypatch.setenv("LONGLINK_ENV", "testing")
-    monkeypatch.setenv("LONGLINK_IDENTITY_SECRET", secret)
-    sdk = LongLink()
+def create_runtime(secret: str, catalog: Catalog) -> Starlette:
+    """Expose an isolated MCP tool behind the gateway transport.
 
-    @sdk.get("/api/identity", response_model=dict[str, str | None], operation_id="current_identity")
-    def current_identity(request: Request) -> dict[str, str | None]:
-        """Expose the admitted actor and credentials at the real Solution boundary.
+    Returns:
+        A server that checks the Solution's signature and endpoint grant.
+
+    """
+    server = FastMCP("Solution")
+
+    @server.tool(title="Current Identity", meta={"longlink": {"method": "GET", "path": "/api/identity"}})
+    def current_identity() -> dict[str, str | None]:
+        """Report the identity and browser credentials received by the Solution.
 
         Returns:
-            The audit actor, cookie header, and authorization header observed by the runtime.
+            The subject and any forwarded browser credentials.
+
+        Raises:
+            PermissionError: If the user lacks the identity tool grant.
 
         """
-        return {
-            "user": str(audit.current_actor.get()),
-            "cookie": request.headers.get("cookie"),
-            "authorization": request.headers.get("authorization"),
-        }
+        headers = get_http_request().headers
+        user, access = identity_token_data(headers["x-longlink-identity"], secret)
+        if user is None or access.catalog != catalog.digest or 0 not in access.endpoints:
+            msg = "Missing identity grant"
+            raise PermissionError(msg)
+        return {"user": str(user.id), "cookie": headers.get("cookie"), "authorization": headers.get("authorization")}
 
-    # Replace only gateway network I/O; retain actual proxy, MCP, and SDK route behavior.
-    transport = httpx2.ASGITransport(app=sdk)
-    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", transport.handle_async_request)
-    return sdk
+    return server.http_app(path="/mcp", json_response=True)

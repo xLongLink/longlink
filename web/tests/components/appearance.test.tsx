@@ -11,6 +11,7 @@ import { appearanceBootstrap } from '@/lib/appearance';
 
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
+import { actEnvironment } from '../act';
 import { withMounted } from '../render';
 
 function setHostTheme(html: HTMLElement) {
@@ -105,8 +106,6 @@ function saveHost() {
     const html = document.documentElement;
     const attributes = [...html.attributes].map(({ name, value }) => [name, value] as const);
     const cached = localStorage.getItem('longlink:appearance');
-    const actEnvironment = Object.getOwnPropertyDescriptor(globalThis, 'IS_REACT_ACT_ENVIRONMENT');
-    Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', { configurable: true, writable: true, value: true });
     setHostTheme(html);
     return {
         html,
@@ -117,14 +116,12 @@ function saveHost() {
 
             if (cached === null) localStorage.removeItem('longlink:appearance');
             else localStorage.setItem('longlink:appearance', cached);
-
-            if (actEnvironment) Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', actEnvironment);
-            else Reflect.deleteProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT');
         }
     };
 }
 
 it('hydrates cached appearance, follows cross-tab mode changes, and restores host styles after StrictMode cleanup', async () => {
+    using environment = actEnvironment();
     using host = saveHost();
     await using hydration = hydrateAppearance(host.html);
 

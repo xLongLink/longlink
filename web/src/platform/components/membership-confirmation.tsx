@@ -19,11 +19,11 @@ export function MembershipConfirmation({
     onClose,
     onConfirm
 }: MembershipConfirmationProps) {
-    const { isPending: pending, inFlight, run } = useAction();
-    const locked = destructive && pending;
+    const confirmation = useAction(onConfirm);
+    const locked = destructive && confirmation.isPending;
 
     function close() {
-        if (!destructive || !inFlight.current) onClose();
+        if (!destructive || !confirmation.inFlight.current) onClose();
     }
 
     const footer = (
@@ -34,9 +34,9 @@ export function MembershipConfirmation({
             <Button
                 type="button"
                 variant={destructive ? 'destructive' : 'primary'}
-                disabled={pending}
-                aria-busy={pending || undefined}
-                onClick={() => run(onConfirm)}
+                disabled={confirmation.isPending}
+                aria-busy={confirmation.isPending || undefined}
+                onClick={confirmation.run}
             >
                 {actionLabel}
             </Button>

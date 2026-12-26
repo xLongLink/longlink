@@ -9,7 +9,6 @@ from src import gateway as connector
 from http import HTTPStatus
 from uuid import UUID
 from fastapi import FastAPI
-from pathlib import Path
 from src.mcp import MCPMiddleware
 from datetime import UTC, datetime, timedelta
 from sqlmodel import col
@@ -18,18 +17,18 @@ from mcp.types import Tool
 from src.utils import passwords
 from contextlib import asynccontextmanager
 from sqlalchemy import delete, select
-from longlink.app import LongLink
+from src.frontend import DevelopmentCORS
 from urllib.parse import parse_qs, urlsplit
 from unittest.mock import AsyncMock
 from src.kubernetes import namespace
 from src.routes.mcp import router
 from collections.abc import AsyncGenerator
 from src.environments import env
-from longlink.middleware import DevelopmentCORS
 from src.models.statuses import Status
-from longlink.permissions import Catalog, Endpoint
 from src.database.session import session_scope
 from src.database.services import mcp
+from src.models.permissions import Catalog, Endpoint
+from starlette.applications import Starlette
 from src.database.models.mcp import MCPCode, MCPToken
 from src.models.organizations import DatabaseState
 from src.database.models.users import User
@@ -699,25 +698,24 @@ async def oauth_solutions(
 def oauth_runtimes(
     oauth_solutions: tuple[Solution, Solution, Solution, Solution],
     monkeypatch: pytest.MonkeyPatch,
-    tmp_path: Path,
-) -> tuple[LongLink, LongLink]:
-    """Route isolated SDK applications behind the real signed gateway boundary.
+) -> tuple[Starlette, Starlette]:
+    """Route isolated MCP applications behind the real signed gateway boundary.
 
     Returns:
-        The SDK runtimes whose lifespans belong to the calling test task.
+        The MCP servers whose lifespans belong to the calling test task.
 
     """
     solution, second, _, _ = oauth_solutions
-    sdk = gateway.create_runtime(tmp_path / "first", monkeypatch, solution.secrets["LONGLINK_IDENTITY_SECRET"])
-    other_sdk = gateway.create_runtime(tmp_path / "second", monkeypatch, second.secrets["LONGLINK_IDENTITY_SECRET"])
+    sdk = gateway.create_runtime(solution.secrets["LONGLINK_IDENTITY_SECRET"], IDENTITY_CATALOG)
+    other_sdk = gateway.create_runtime(second.secrets["LONGLINK_IDENTITY_SECRET"], IDENTITY_CATALOG)
     first_transport = httpx2.ASGITransport(app=sdk)
     second_transport = httpx2.ASGITransport(app=other_sdk)
 
     async def route(_transport: object, upstream_request: httpx2.Request) -> httpx2.Response:
-        """Retain real SDK identity and endpoint guards while replacing network I/O.
+        """Retain signed request verification while replacing network I/O.
 
         Returns:
-            The SDK response selected by the signed gateway host.
+            The MCP response selected by the signed gateway host.
 
         """
         host = upstream_request.headers["host"]
@@ -792,7 +790,7 @@ async def test_oauth_mcp_session_discovers_and_calls_real_sdk_tools(
     users: tuple[User, User, User],
     oauth_solutions: tuple[Solution, Solution, Solution, Solution],
     oauth_tool_client: httpx2.AsyncClient,
-    oauth_runtimes: tuple[LongLink, LongLink],
+    oauth_runtimes: tuple[Starlette, Starlette],
 ) -> None:
     """Invoke colliding tool names with signed user identity and no browser credentials."""
     # Arrange
@@ -824,7 +822,7 @@ async def test_oauth_mcp_session_enforces_live_consent_and_permissions(
     users: tuple[User, User, User],
     oauth_solutions: tuple[Solution, Solution, Solution, Solution],
     oauth_tool_client: httpx2.AsyncClient,
-    oauth_runtimes: tuple[LongLink, LongLink],
+    oauth_runtimes: tuple[Starlette, Starlette],
 ) -> None:
     """Apply consent narrowing and permission revocation to the same negotiated session."""
     # Arrange
@@ -872,11 +870,11 @@ async def test_oauth_mcp_session_enforces_live_consent_and_permissions(
 
 
 @pytest_asyncio.fixture
-async def mcp_gateway(users: tuple[User, User, User], tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Solution, LongLink]:
-    """Route the external gateway transport into a real isolated Solution runtime.
+async def mcp_gateway(users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch) -> tuple[Solution, Starlette]:
+    """Route the external gateway transport into a test MCP server.
 
     Returns:
-        The deployed test Solution and its isolated SDK runtime.
+        The deployed test Solution and its isolated MCP server.
 
     """
     # Create valid persisted runtime state without contacting Kubernetes.
@@ -891,15 +889,17 @@ async def mcp_gateway(users: tuple[User, User, User], tmp_path: Path, monkeypatc
         persisted.status = Status.running
         await session.commit()
 
-    # Route signed gateway requests into an isolated real SDK application.
-    sdk = gateway.create_runtime(tmp_path, monkeypatch, secret)
+    # Route signed gateway requests into an isolated MCP application.
+    sdk = gateway.create_runtime(secret, IDENTITY_CATALOG)
+    transport = httpx2.ASGITransport(app=sdk)
+    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", transport.handle_async_request)
     return solution, sdk
 
 
 async def test_mcp_proxy_supports_session_initialization_discovery_and_invocation(
     clients: tuple[httpx2.AsyncClient, httpx2.AsyncClient, httpx2.AsyncClient],
     users: tuple[User, User, User],
-    mcp_gateway: tuple[Solution, LongLink],
+    mcp_gateway: tuple[Solution, Starlette],
 ) -> None:
     """Retain the negotiated session through a complete legacy MCP tool invocation."""
     # Arrange
@@ -945,7 +945,7 @@ async def test_mcp_proxy_supports_session_initialization_discovery_and_invocatio
 async def test_mcp_proxy_supports_current_protocol_without_a_session(
     clients: tuple[httpx2.AsyncClient, httpx2.AsyncClient, httpx2.AsyncClient],
     users: tuple[User, User, User],
-    mcp_gateway: tuple[Solution, LongLink],
+    mcp_gateway: tuple[Solution, Starlette],
 ) -> None:
     """Forward single-exchange protocol metadata through discovery and tool invocation."""
     # Arrange
@@ -983,7 +983,7 @@ async def test_mcp_proxy_supports_current_protocol_without_a_session(
 
 async def test_mcp_proxy_explains_browser_navigation_without_a_session(
     clients: tuple[httpx2.AsyncClient, httpx2.AsyncClient, httpx2.AsyncClient],
-    mcp_gateway: tuple[Solution, LongLink],
+    mcp_gateway: tuple[Solution, Starlette],
 ) -> None:
     """Explain an actual uninitialized MCP GET instead of leaking its JSON-RPC error."""
     # Arrange

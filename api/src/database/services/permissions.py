@@ -1,10 +1,9 @@
 from uuid import UUID
 from fastapi import HTTPException
-from longlink import permissions
 from sqlmodel import col
 from sqlalchemy import select
-from src.models import permissions as models
-from sqlalchemy.orm import defer
+from src.models import permissions
+from sqlalchemy.orm import load_only
 from src.models.roles import OrganizationRoles
 from src.database.types import attr
 from src.database.services import organizations
@@ -13,6 +12,8 @@ from src.database.models.solutions import Solution
 from src.database.models.association import UserOrganization
 from src.database.models.permissions import PermissionCatalog, SolutionMemberAccess
 from src.database.models.organizations import Organization
+
+REDEPLOY_REQUIRED = "Rebuild and deploy the Solution to load endpoint permissions"
 
 
 async def load_solution(session: AsyncSession, solution_id: UUID, user_id: UUID) -> Solution:
@@ -39,7 +40,7 @@ async def load_solution(session: AsyncSession, solution_id: UUID, user_id: UUID)
     # Load authoritative Solution state without runtime credentials, locking administrative reads.
     statement = (
         select(Solution)
-        .options(defer(attr(Solution.secrets)))
+        .options(load_only(attr(Solution.id), attr(Solution.organization_id), attr(Solution.deployed_revision_id)))
         .where(col(Solution.id) == solution_id, col(Solution.deleted_at).is_(None))
         .execution_options(populate_existing=True)
         .with_for_update()
@@ -50,7 +51,7 @@ async def load_solution(session: AsyncSession, solution_id: UUID, user_id: UUID)
     return solution
 
 
-def _parse_catalog(catalog: dict[str, object]) -> permissions.Catalog:
+def parse_catalog(catalog: dict[str, object]) -> permissions.Catalog:
     """Reject legacy manifests before validating deployed endpoint permissions.
 
     Returns:
@@ -65,7 +66,7 @@ def _parse_catalog(catalog: dict[str, object]) -> permissions.Catalog:
     if isinstance(endpoints, list) and any(
         isinstance(endpoint, dict) and ("key" in endpoint or "summary" in endpoint) for endpoint in endpoints
     ):
-        raise HTTPException(status_code=409, detail="Rebuild and deploy the Solution to load endpoint permissions")
+        raise HTTPException(status_code=409, detail=REDEPLOY_REQUIRED)
     return permissions.Catalog.model_validate(catalog)
 
 
@@ -77,7 +78,7 @@ async def catalog(session: AsyncSession, solution: Solution) -> permissions.Cata
 
     """
     record = await session.get(PermissionCatalog, solution.deployed_revision_id) if solution.deployed_revision_id else None
-    return _parse_catalog(record.catalog) if record is not None else None
+    return parse_catalog(record.catalog) if record is not None else None
 
 
 async def member(session: AsyncSession, solution: Solution, user_id: UUID) -> dict[str, object]:
@@ -110,12 +111,12 @@ async def member(session: AsyncSession, solution: Solution, user_id: UUID) -> di
     if access is None:
         raise HTTPException(status_code=403, detail="Access required")
     if access.revision_id is None:
-        raise HTTPException(status_code=409, detail="Rebuild and deploy the Solution to load endpoint permissions")
-    _parse_catalog(access.catalog)
+        raise HTTPException(status_code=409, detail=REDEPLOY_REQUIRED)
+    parse_catalog(access.catalog)
     return {"role": access.role, "revision_id": access.revision_id}
 
 
-async def update_member(session: AsyncSession, solution: Solution, member_id: UUID, payload: models.AccessUpdate) -> None:
+async def update_member(session: AsyncSession, solution: Solution, member_id: UUID, payload: permissions.AccessUpdate) -> None:
     """Save a reviewed assignment atomically under the Solution management lock.
 
     Raises:
@@ -153,32 +154,11 @@ async def update_member(session: AsyncSession, solution: Solution, member_id: UU
         access.role = payload.role
 
 
-async def runtime_role(session: AsyncSession, solution: Solution, user_id: UUID) -> tuple[permissions.Catalog, str]:
-    """Resolve the deployed catalog and assigned role for browser and MCP requests.
-
-    Returns:
-        The validated deployed catalog and the user's assigned runtime role.
-
-    """
-    # Read only the deployed catalog and the exact caller's assignment.
-    result = await session.execute(
-        select(col(PermissionCatalog.catalog), col(SolutionMemberAccess.role))
-        .select_from(PermissionCatalog)
-        .outerjoin(
-            SolutionMemberAccess,
-            (col(SolutionMemberAccess.user_id) == user_id) & (col(SolutionMemberAccess.solution_id) == solution.id),
-        )
-        .where(col(PermissionCatalog.revision_id) == solution.deployed_revision_id),
-    )
-    access = result.one_or_none()
-    return validate_runtime_role(access.catalog if access is not None else None, access.role if access is not None else None)
-
-
-def validate_runtime_role(catalog: dict[str, object] | None, role: str | None) -> tuple[permissions.Catalog, str]:
+def resolve_runtime_access(catalog: dict[str, object] | None, role: str | None) -> tuple[permissions.Catalog, permissions.Access]:
     """Validate deployed permissions shared by browser and MCP admission.
 
     Returns:
-        The deployed catalog and a role defined by that catalog.
+        The deployed catalog and the grants for the assigned role.
 
     Raises:
         HTTPException: With status 403 if the catalog or assigned role does not grant valid Solution access.
@@ -189,8 +169,8 @@ def validate_runtime_role(catalog: dict[str, object] | None, role: str | None) -
         raise HTTPException(status_code=403, detail="Solution access required")
 
     # Reject invalid deployed catalogs before checking the assignment.
-    definition = _parse_catalog(catalog)
+    definition = parse_catalog(catalog)
     if role is None:
         raise HTTPException(status_code=403, detail="Solution access required")
 
-    return definition, role
+    return definition, definition.access(role)

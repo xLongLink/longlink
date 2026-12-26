@@ -7,8 +7,8 @@ import { expect, it, vi } from 'vitest';
 import { ApiErrorContext } from '@/lib/errors';
 import { SolutionPermissionsDialog } from '@/platform/routes/orgs/dialogs/solution-permissions';
 
-import { withMounted } from '../../../render';
-import { chooseRole, members, permissionRequests, revision } from './permission-fixture';
+import { waitForRender, withMounted } from '../../../render';
+import { chooseRole, members, permissionRequests, revision, roleControls } from './permission-fixture';
 
 function failedWrite() {
     const writes: unknown[] = [];
@@ -46,16 +46,7 @@ function failedWrite() {
 }
 
 async function assignmentControls() {
-    const dialog = document.querySelector('[role="dialog"]');
-    if (!dialog) throw new Error('Expected permissions dialog');
-    await vi.waitFor(() => expect(dialog.querySelector('button[aria-haspopup="listbox"]')?.textContent).toBe('read'));
-    const trigger = dialog.querySelector<HTMLButtonElement>('button[aria-haspopup="listbox"]');
-
-    const save = [...dialog.querySelectorAll('button')].find((button) => button.textContent === 'Save');
-
-    if (!trigger || !save) throw new Error('Expected permissions controls');
-
-    expect(trigger.getAttribute('aria-label')).toBe('Role for Alex');
+    const { dialog, trigger, save } = await roleControls('read');
     expect(dialog.querySelector('[aria-label^="Clear"]')).toBeNull();
     expect(save.disabled || save.getAttribute('aria-disabled') === 'true').toBe(true);
     return { trigger, save };
@@ -67,8 +58,11 @@ async function clearRole({ trigger, save }: Controls, { user, writes, close }: W
     await chooseRole(user, trigger, 'No access');
     expect(trigger.textContent).toBe('No access');
     expect(writes).toEqual([]);
-    await act(async () => user.click(save));
-    await vi.waitFor(() => expect(writes).toEqual([{ role: null, revision_id: revision }]));
+    await act(async () => {
+        save.click();
+        save.click();
+    });
+    await waitForRender(() => expect(writes).toEqual([{ role: null, revision_id: revision }]));
     expect(trigger.disabled).toBe(true);
     await act(async () => user.click(trigger));
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
@@ -77,9 +71,9 @@ async function clearRole({ trigger, save }: Controls, { user, writes, close }: W
 
 async function retryWrite({ trigger, save }: Controls, { user, finishFirstWrite, reportError, close, writes }: Write) {
     await act(async () => finishFirstWrite(Response.json({ detail: 'Try again' }, { status: 409 })));
-    await vi.waitFor(() => expect(reportError).toHaveBeenCalledOnce());
+    await waitForRender(() => expect(trigger.disabled).toBe(false));
+    expect(reportError).toHaveBeenCalledOnce();
     expect(trigger.textContent).toBe('No access');
-    await vi.waitFor(() => expect(trigger.disabled).toBe(false));
     expect(close).not.toHaveBeenCalled();
     await act(async () => user.click(save));
     await vi.waitFor(() => expect(close).toHaveBeenCalledOnce());
@@ -89,7 +83,7 @@ async function retryWrite({ trigger, save }: Controls, { user, finishFirstWrite,
     ]);
 }
 
-it('retains an explicit no-access draft after save failure and retries against the deployed revision', async () => {
+it('submits a no-access draft once while pending and retains it for retry against the deployed revision', async () => {
     // Only transport is replaced: queries, selection, disabled save state, and retry stay real.
     using session = failedWrite();
     const { reportError, close } = session;
@@ -153,7 +147,7 @@ type PartialSave = ReturnType<typeof partialSave>;
 async function editAssignments(user: ReturnType<typeof userEvent.setup>) {
     const dialog = document.querySelector('[role="dialog"]');
     if (!dialog) throw new Error('Expected permissions dialog');
-    await vi.waitFor(() => expect(dialog.querySelectorAll('button[aria-haspopup="listbox"]').length).toBe(3));
+    await waitForRender(() => expect(dialog.querySelectorAll('button[aria-haspopup="listbox"]')).toHaveLength(3));
 
     // Act
     for (const [name, role] of [
@@ -172,7 +166,7 @@ async function editAssignments(user: ReturnType<typeof userEvent.setup>) {
 
 async function checkPartialSave(dialog: Element, { reportError, close, writes, assignmentReads }: PartialSave) {
     // Assert
-    await vi.waitFor(() => expect(reportError).toHaveBeenCalledOnce());
+    await waitForRender(() => expect(reportError).toHaveBeenCalledOnce());
     expect(close).not.toHaveBeenCalled();
     expect(writes).toEqual([
         { memberId: members[0].id, body: { role: 'write', revision_id: revision } },

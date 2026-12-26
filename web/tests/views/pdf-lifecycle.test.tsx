@@ -1,11 +1,10 @@
 // @vitest-environment happy-dom
-import { noop } from 'es-toolkit';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
 
 import { RequestContext } from '@/views/capabilities';
 
-import { withMounted } from '../render';
+import { waitForRender, withMounted } from '../render';
 import { createWorker, getDocument, type TestDocument, workerPorts } from './pdf';
 import { RefreshableFile } from './refreshable-file';
 
@@ -43,8 +42,7 @@ function pdfDecoders() {
 type Decoders = ReturnType<typeof pdfDecoders>;
 
 async function pdfControls(output: HTMLElement) {
-    await vi.waitFor(async () => {
-        await act(async () => noop());
+    await waitForRender(() => {
         expect(output.textContent).toContain('1 / 3');
     });
     const controls = [...output.querySelectorAll('button')];
@@ -62,8 +60,7 @@ async function renameReport(output: HTMLElement, request: ReturnType<typeof pdfR
     const page = output.querySelector('[role="group"]');
     await act(async () => rename.click());
     await act(async () => reload.click());
-    await vi.waitFor(async () => {
-        await act(async () => noop());
+    await waitForRender(() => {
         expect(request).toHaveBeenCalledTimes(2);
     });
 
@@ -86,8 +83,7 @@ async function replaceReport(
 ) {
     // Act
     await act(async () => reload.click());
-    await vi.waitFor(async () => {
-        await act(async () => noop());
+    await waitForRender(() => {
         expect(ports).toHaveLength(2);
         expect(output.querySelector('[role="group"]')).toBeNull();
     });
@@ -95,8 +91,7 @@ async function replaceReport(
     expect(workers[0]).toHaveBeenCalledTimes(1);
     expect(ports[0].terminate).toHaveBeenCalledTimes(1);
     await act(async () => reload.click());
-    await vi.waitFor(async () => {
-        await act(async () => noop());
+    await waitForRender(() => {
         expect(ports).toHaveLength(3);
     });
     await act(async () => pending.resolve(document));
