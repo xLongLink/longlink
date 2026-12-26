@@ -9,10 +9,10 @@ import { z } from 'zod';
 import { RequestContext } from '@/views/capabilities';
 import { compileView } from '@/views/compiler';
 
-import analyticsFixture from '../../../../sdk/bun/template/src/assets/analytics.json';
-import geographyFixture from '../../../../sdk/bun/template/src/assets/world.json';
-import source from '../../../../sdk/bun/template/src/views/list.jsx?raw';
-import modelSource from '../../../../sdk/bun/template/src/views/models.jsx?raw';
+import analyticsFixture from '../../../../sdk/template/src/assets/analytics.json';
+import geographyFixture from '../../../../sdk/template/src/assets/world.json';
+import source from '../../../../sdk/template/src/views/list.jsx?raw';
+import modelSource from '../../../../sdk/template/src/views/models.jsx?raw';
 import { withMounted } from '../../render';
 
 const List = await compileView(source);

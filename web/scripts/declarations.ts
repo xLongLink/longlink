@@ -38,7 +38,7 @@ export async function declarations() {
     if (!bundle) throw new Error('Frontend declaration bundle is empty.');
 
     const native = nativeDeclarations(bundle, files);
-    const globals = await Bun.file(new URL('../../sdk/shared/frontend.globals.d.ts', import.meta.url)).text();
+    const globals = await Bun.file(new URL('../../sdk/frontend.globals.d.ts', import.meta.url)).text();
     const icons = iconNames.map((name) => JSON.stringify(name)).join(' | ');
     const declarations = [globals.trimEnd(), `type IconName = ${icons};`, frontendAliases(program, entry)].join('\n\n');
     return `import * as NativeFrontend from './frontend';\n\n${native}\n\ndeclare global {\n${declarations.replaceAll(/^.+$/gmu, '    $&')}\n}\n`;

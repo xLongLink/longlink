@@ -76,9 +76,9 @@ else await prerenderPlatform();
 async function packageSdk() {
     const { declarations } = await import('./declarations');
     await buildViews(`${directory}/views`);
-    await cp('../sdk/shared/jsx', `${output}/jsx`, { recursive: true });
+    await cp('../sdk/jsx', `${output}/jsx`, { recursive: true });
     await Bun.write(`${output}/jsx/frontend.d.ts`, await declarations());
-    await publishSolution(output, '../sdk/bun/dist');
+    await publishSolution(output, '../sdk/dist');
 }
 
 function pageFile(page: string) {

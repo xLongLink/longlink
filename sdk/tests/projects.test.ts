@@ -125,7 +125,7 @@ function runtimeEnvironment(ca: string) {
 }
 
 async function migrationArgs() {
-    const template = Bun.file(`${import.meta.dir}/../../../api/src/.static/kubernetes/solution.yml`);
+    const template = Bun.file(`${import.meta.dir}/../../api/src/.static/kubernetes/solution.yml`);
     const documents = Bun.YAML.parse(await template.text());
     const container = t.Object({ args: t.Array(t.String()), command: t.Optional(t.Never()) });
     const pod = t.Object({ spec: t.Object({ containers: t.Array(container) }) });

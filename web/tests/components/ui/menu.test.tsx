@@ -6,7 +6,7 @@ import { expect, it } from 'vitest';
 import { MenuNavigationContext } from '@/views/capabilities';
 import { compileView } from '@/views/compiler';
 
-import settingsSource from '../../../../sdk/bun/template/src/views/settings.jsx?raw';
+import settingsSource from '../../../../sdk/template/src/views/settings.jsx?raw';
 import { withMounted } from '../../render';
 
 async function editCompany(output: HTMLElement, user: ReturnType<typeof userEvent.setup>) {

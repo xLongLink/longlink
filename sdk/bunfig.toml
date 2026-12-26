@@ -10,7 +10,8 @@ tabWidth = 4
 trailingComma = "none"
 
 [lint]
-ignorePatterns = [".build/", "dist/", "template/migrations/", "template/src/assets/"]
+# The web build embeds this fragment in the type-checked frontend.d.ts bundle.
+ignorePatterns = [".build/", "dist/", "frontend.globals.d.ts", "template/migrations/", "template/src/assets/"]
 typeAware = true
 typeCheck = true
 

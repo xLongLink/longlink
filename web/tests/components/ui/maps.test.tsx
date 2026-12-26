@@ -13,9 +13,9 @@ import { RequestContext } from '@/views/capabilities';
 import { compileView } from '@/views/compiler';
 import { responseSchema } from '@/views/protocol';
 
-import analyticsFixture from '../../../../sdk/bun/template/src/assets/analytics.json';
-import atlas from '../../../../sdk/bun/template/src/assets/world.json';
-import modelSource from '../../../../sdk/bun/template/src/views/models.jsx?raw';
+import analyticsFixture from '../../../../sdk/template/src/assets/analytics.json';
+import atlas from '../../../../sdk/template/src/assets/world.json';
+import modelSource from '../../../../sdk/template/src/views/models.jsx?raw';
 import { withMounted } from '../../render';
 import { Engine, engines, type Source } from './map-engine';
 
