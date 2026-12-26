@@ -192,8 +192,9 @@ web: web-deps
 	cd web && bun run dev
 
 
-sdk: sample
-	cd sdk/python/dev && uv run longlink dev
+sdk: web-deps
+	cd sdk/bun && bun install --frozen-lockfile
+	cd sdk/bun && bun run dev
 
 
 seed: api/.env image
