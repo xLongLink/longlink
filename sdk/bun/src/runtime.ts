@@ -44,9 +44,7 @@ export async function run<S extends Schema = Record<string, never>>(
         process.stdout.write(`${permissions(app).catalog}\n`);
         return;
     }
-    // The Platform passes the legacy Python invocation as args to the image entrypoint.
-    const migrationJob = Bun.deepEquals(Bun.argv.slice(2), ['python', '-m', 'longlink.database.migrations']);
-    if (command === 'migrate' || migrationJob) await migrate(config, migrationsFolder);
+    if (command === 'migrate') await migrate(config, migrationsFolder);
     else if (command === '') await serve(config, migrationsFolder, { createApp, schema });
     else throw new Error(`Unknown command: ${command}`);
 }

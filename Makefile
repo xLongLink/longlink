@@ -37,7 +37,6 @@ apt:
 # Install all development dependencies.
 install: api/.env web-deps
 	cd api && uv sync --locked --extra dev
-	cd sdk/python && uv sync --locked --group dev
 	cd sdk/bun && bun install --frozen-lockfile
 
 api/.env:
@@ -59,8 +58,6 @@ main:
 check:
 	cd api && uv run --locked ruff check .
 	cd api && uv run --locked --extra dev ty check
-	cd sdk/python && uv run --locked ruff check .
-	cd sdk/python && uv run --locked --group dev ty check
 	cd sdk/bun && bun run check
 	cd sdk/bun && bun run typecheck
 	cd web && bun run check
@@ -71,7 +68,6 @@ check:
 # Format Python imports, web code, repository documentation, and plain YAML.
 format:
 	cd api && uv run --locked ruff check --select I --fix .
-	cd sdk/python && uv run --locked ruff check --select I --fix .
 	cd sdk/bun && bun run format
 	cd web && bun run format
 	cd web && bun fmt $$(git -C .. ls-files '*.md' '*.mdx' '*.yml' '*.yaml' ':!web/**' ':!k8s/chart/templates/**' ':!k8s/chart/charts/**/templates/**' | sed 's#^#../#')
@@ -86,7 +82,6 @@ build:
 test: build
 	cd web && bun run typecheck:views
 	cd api && uv run --locked --extra dev pytest --cov=main --cov=src --cov-report=term-missing
-	cd sdk/python && uv run --locked --group dev pytest --cov --cov-report=term-missing
 	cd sdk/bun && bun test tests
 	cd web && bun run test
 

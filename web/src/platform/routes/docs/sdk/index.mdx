@@ -1,6 +1,6 @@
 ---
 description: Build LongLink Solutions with Bun.
-updated: '2026-12-22'
+updated: '2026-12-26'
 ---
 
 ## Create a Solution
@@ -18,3 +18,12 @@ cd my-solution
 bun install
 bun run dev
 ```
+
+## Migrating an existing Python Solution
+
+The platform now runs the image entrypoint with `migrate` before deployment. Existing Python images cannot run this command. Prepare a Bun image before redeploying. The upgrade does not convert running containers or their data.
+
+1. Create a Bun project and copy your JSX Views and assets. Register the Views in `main.ts`.
+2. Port your [routes and roles](/docs/sdk/routes/) to Elysia and your [environment settings](/docs/sdk/environments/) to TypeBox.
+3. Map existing tables and columns in [Drizzle](/docs/sdk/database/). Back up the database and attachments. Review the migration SQL against a copy of the existing schema before deploying. Drizzle does not read Alembic history.
+4. Run `bun run typecheck` and `bun test`. [Build the image](/docs/sdk/building/) and test migrations, access controls, and stored files in a separate environment.

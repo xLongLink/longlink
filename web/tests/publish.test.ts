@@ -37,8 +37,8 @@ it.each(['success', 'staging', 'promotion'])('publishes matching SDK assets and 
 
     await stageAssets();
 
-    await fs.mkdir(path.join(root, 'new'));
-    await fs.writeFile(path.join(root, 'new', 'main.py'), 'Project template');
+    await fs.mkdir(path.join(root, 'sample'));
+    await fs.writeFile(path.join(root, 'sample', 'main.ts'), 'Project template');
     if (outcome === 'staging') await fs.rm(source, { recursive: true });
     const actual = await vi.importActual<typeof fs>('node:fs/promises');
     const failure = new Error('Promotion failed');
@@ -69,7 +69,7 @@ it.each(['success', 'staging', 'promotion'])('publishes matching SDK assets and 
             expect(await fs.readFile(path.join(root, 'jsx', 'components.json'), 'utf8')).toBe(
                 outcome === 'success' ? 'New registry' : 'Working registry'
             );
-            expect(await fs.readFile(path.join(root, 'new', 'main.py'), 'utf8')).toBe('Project template');
+            expect(await fs.readFile(path.join(root, 'sample', 'main.ts'), 'utf8')).toBe('Project template');
         }
     );
 });

@@ -30,11 +30,7 @@ spec:
             containers:
                 - name: migration
                   image: $image
-                  # Preserve the image entrypoint. Python images have only a CMD.
-                  args:
-                      - python
-                      - -m
-                      - longlink.database.migrations
+                  args: [migrate]
                   resources:
                       requests:
                           cpu: '${cpu_request_millicores}m'

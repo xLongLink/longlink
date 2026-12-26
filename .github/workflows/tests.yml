@@ -136,148 +136,6 @@ jobs:
               working-directory: api
               run: uv run --locked pytest tests --cov=main --cov=src --cov-report=term-missing
 
-    sdk-assets:
-        runs-on: ubuntu-24.04
-        timeout-minutes: 20
-
-        steps:
-            - name: Checkout repository
-              uses: actions/checkout@v7.0.1
-
-            - *setup-bun
-            - *install-web
-
-            - name: Build SDK web bundle
-              working-directory: web
-              run: |
-                  if [[ "$GITHUB_EVENT_NAME" == push && "$VERSION" != "$GITHUB_REF_NAME" ]]; then
-                      echo 'SDK version does not match the release tag.' >&2
-                      exit 1
-                  fi
-                  bun run build:sdk shared
-              env:
-                  VERSION: v${{ env.SDK_VERSION }}
-
-            - name: Check generated View declarations
-              working-directory: web
-              run: bun run typecheck:views
-
-            - name: Upload SDK browser assets
-              uses: actions/upload-artifact@v7.0.2
-              with:
-                  name: sdk-assets
-                  path: sdk/shared/dist
-                  include-hidden-files: true
-                  if-no-files-found: error
-
-    # The SDK requires Python 3.12 or newer.
-    sdk-tests:
-        name: SDK tests (Python ${{ matrix.python-version }})
-        needs: sdk-assets
-        runs-on: ubuntu-24.04
-        timeout-minutes: 30
-
-        strategy:
-            fail-fast: false
-            matrix:
-                python-version: ['3.12.13', '3.13.11', '3.14.6']
-
-        steps:
-            - name: Checkout repository
-              uses: actions/checkout@v7.0.1
-
-            - name: Setup Python environment
-              uses: astral-sh/setup-uv@v10.4.2
-              with:
-                  enable-cache: true
-                  cache-dependency-glob: sdk/python/uv.lock
-                  version: '0.13.4'
-                  python-version: ${{ matrix.python-version }}
-
-            - name: Download SDK browser assets
-              uses: actions/download-artifact@v8.0.2
-              with:
-                  name: sdk-assets
-                  path: sdk/python/longlink/.static
-
-            - name: Check SDK formatting
-              if: matrix.python-version == '3.14.6'
-              working-directory: sdk/python
-              run: uv run --locked ruff format --check .
-
-            - name: Lint SDK
-              if: matrix.python-version == '3.14.6'
-              working-directory: sdk/python
-              run: uv run --locked ruff check .
-
-            - name: Lint Solution template
-              if: matrix.python-version == '3.14.6'
-              working-directory: sdk/python/longlink/.static/new
-              run: uv run --project ../../.. --locked ruff check .
-
-            - name: Run type checks
-              working-directory: sdk/python
-              run: uv run --locked --group dev ty check
-
-            - name: Run tests
-              working-directory: sdk/python
-              run: uv run --locked pytest tests --cov --cov-report=term-missing
-
-            - name: Test Docker workspace paths
-              if: matrix.python-version == '3.14.6'
-              working-directory: sdk/python
-              env:
-                  LONGLINK_DOCKER_TESTS: '1'
-              run: uv run --locked pytest tests/cli/test_build.py::test_generated_context_copy_preserves_literal_workspace_paths
-
-            - name: Build SDK distribution
-              if: matrix.python-version == '3.14.6'
-              working-directory: sdk/python
-              env:
-                  SETUPTOOLS_SCM_PRETEND_VERSION_FOR_LONGLINK: ${{ env.SDK_VERSION }}
-              run: |
-                  set -euo pipefail
-                  uv build
-                  unzip -p dist/*.whl '*/METADATA' | grep -Fx "Version: $SDK_VERSION"
-                  tar -xOf dist/*.tar.gz "longlink-$SDK_VERSION/PKG-INFO" | grep -Fx "Version: $SDK_VERSION"
-
-            - name: Smoke test SDK wheel
-              if: matrix.python-version == '3.14.6'
-              working-directory: sdk/python
-              run: |
-                  uv run --isolated --no-project --with ./dist/*.whl python -I - <<'PY'
-                  from importlib.resources import files
-
-                  assets = files("longlink").joinpath(".static")
-                  for path in ("web/index.html", "jsx/frontend.d.ts", "jsx/components.json"):
-                      assert assets.joinpath(path).is_file(), path
-                  assert not assets.joinpath("jsx/frontend.native.d.ts").is_file()
-                  PY
-
-            - name: Build scaffold image with SDK distribution
-              if: matrix.python-version == '3.14.6'
-              run: |
-                  set -euo pipefail
-                  export SETUPTOOLS_SCM_PRETEND_VERSION_FOR_LONGLINK="$SDK_VERSION"
-
-                  uv run --locked --project sdk/python longlink init --folder "$RUNNER_TEMP/sample" --ci github
-                  mkdir "$RUNNER_TEMP/sample/sdk"
-                  tar --extract --gzip --file sdk/python/dist/*.tar.gz --directory "$RUNNER_TEMP/sample/sdk" --strip-components=1
-                  printf '\n[tool.uv.sources]\nlonglink = { path = "sdk" }\n' >> "$RUNNER_TEMP/sample/pyproject.toml"
-                  uv lock --project "$RUNNER_TEMP/sample"
-                  cd "$RUNNER_TEMP/sample"
-                  uv run --locked longlink build --tag ci
-
-            - name: Upload tested Python distributions
-              if: matrix.python-version == '3.14.6' && github.ref_type == 'tag'
-              uses: actions/upload-artifact@v7.0.2
-              with:
-                  name: python-sdk
-                  path: |
-                      sdk/python/dist/*.whl
-                      sdk/python/dist/*.tar.gz
-                  if-no-files-found: error
-
     # Build the production image independently so publishing cannot discover Docker-only failures.
     api-image:
         runs-on: ubuntu-24.04
@@ -361,7 +219,6 @@ jobs:
               run: bun run test
 
     bun-sdk-tests:
-        needs: sdk-assets
         runs-on: ubuntu-24.04
         timeout-minutes: 20
 
@@ -370,12 +227,22 @@ jobs:
               uses: actions/checkout@v7.0.1
 
             - *setup-bun
+            - *install-web
 
-            - name: Download SDK browser assets
-              uses: actions/download-artifact@v8.0.2
-              with:
-                  name: sdk-assets
-                  path: sdk/bun/dist
+            - name: Build SDK web bundle
+              working-directory: web
+              run: |
+                  if [[ "$GITHUB_EVENT_NAME" == push && "$VERSION" != "$GITHUB_REF_NAME" ]]; then
+                      echo 'SDK version does not match the release tag.' >&2
+                      exit 1
+                  fi
+                  bun run build:sdk
+              env:
+                  VERSION: v${{ env.SDK_VERSION }}
+
+            - name: Check generated View declarations
+              working-directory: web
+              run: bun run typecheck:views
 
             - name: Check Bun SDK
               working-directory: sdk/bun

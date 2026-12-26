@@ -43,7 +43,7 @@ export function Footer() {
                             </Link>
                         </li>
                         <li>
-                            <Link href="https://pypi.org/project/longlink/" aria-label="PyPI" target="_blank">
+                            <Link href="https://www.npmjs.com/package/longlink" aria-label="npm" target="_blank">
                                 <Package aria-hidden />
                             </Link>
                         </li>

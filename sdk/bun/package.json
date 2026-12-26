@@ -38,7 +38,7 @@
         "generate": "cd template && drizzle-kit generate --dialect postgresql --schema ./src/models/index.ts --out ./migrations",
         "typecheck": "tsc --noEmit",
         "integration": "bun run frontend && bun test tests && bun pm pack --quiet --filename dist/longlink.tgz && TEST_POSTGRES=1 bash scripts/smoke.sh dist/longlink.tgz",
-        "frontend": "bun run --cwd ../../web build:sdk bun",
+        "frontend": "bun run --cwd ../../web build:sdk",
         "build": "cd template && bun ../build.ts",
         "image": "bun run frontend && bun run build"
     },

@@ -63,10 +63,7 @@ TEMP
 
 # Project-specific nested ignore rules consolidated at root
 /api/src/.static/web/
-/sdk/python/longlink/.static/web/
-/sdk/python/longlink/.static/jsx/
-/sdk/shared/dist/
-/sdk/python/dev/
+/sdk/python/
 /web/logs/
 /web/coverage/
 /web/src/lib/generated/*.d.ts

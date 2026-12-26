@@ -20,7 +20,6 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/download-artifact@v8.0.2'
         - 'actions/setup-node@v7.2.0'
-        - 'astral-sh/setup-uv@v10.4.2'
         - 'azure/setup-helm@v5.1.0'
         - 'docker/build-push-action@v7.4.0'
         - 'docker/login-action@v4.8.0'
@@ -30,7 +29,6 @@ workflows:
         - 'oven-sh/setup-bun@v2.2.0'
     '.github/workflows/tests.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/download-artifact@v8.0.2'
         - 'actions/upload-artifact@v7.0.2'
         - 'astral-sh/setup-uv@v10.4.2'
         - 'azure/setup-helm@v5.1.0'

@@ -8,7 +8,7 @@
         "module": "ESNext",
         "moduleResolution": "bundler",
         "lib": ["ES2022", "DOM", "DOM.Iterable", "ESNext.Disposable"],
-        "types": ["../../../../sdk/shared/dist/jsx/frontend"]
+        "types": ["../../../../sdk/bun/dist/jsx/frontend"]
     },
     "files": ["frontend.tsx"]
 }

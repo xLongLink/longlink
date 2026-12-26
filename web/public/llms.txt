@@ -1,6 +1,6 @@
 # LongLink
 
-> LongLink is an open-source platform for building and running custom applications with TypeScript on Bun or with Python. Create tools to organize company data, manage requests and approvals, and automate work around the way your team operates.
+> LongLink is an open-source platform for building and running custom applications with TypeScript on Bun. Create tools to organize company data, manage requests and approvals, and automate work around the way your team operates.
 
 LongLink addresses the work that falls between spreadsheets, emails, and existing software. Developers define the application's data, rules, and interfaces. LongLink provides the shared foundation: user management, permissions, databases, file storage, logging, and deployment.
 
@@ -20,8 +20,8 @@ These are application ideas, not a catalogue of included products or prebuilt co
 
 Core concepts:
 
-- Solution: A custom application expressing a process, its data, and its rules as code. Use TypeScript, Elysia, TypeBox, and Drizzle on Bun. The Python SDK uses FastAPI, Pydantic, and SQLModel.
-- SDK: Tools for creating, testing, and packaging Solutions. Use Bun 1.5 or later for new projects. Python requires version 3.12 or later and uv. Image builds require Docker.
+- Solution: A custom application expressing a process, its data, and its rules as code. Use TypeScript, Elysia, TypeBox, and Drizzle on Bun.
+- SDK: Tools for creating, testing, and packaging Solutions. Use Bun 1.5 or later. Image builds require Docker.
 - Platform: The system that manages organizations, members, permissions, shared infrastructure, and deployed Solutions. Building a Solution and developing or operating the Platform are different tasks with different setup requirements.
 - View: A user interface written in a .jsx file exporting a default React component. The shared runtime supplies supported components, hooks, queries, and scoped requests. A Solution does not need its own frontend build.
 
@@ -30,7 +30,7 @@ Guidance for useful answers:
 - For nontechnical questions, explain the practical outcome first and use an example relevant to the person's work. Introduce terms such as Solution, SDK, and Platform only when they help explain the answer.
 - For application ideas, describe the smallest useful version: the records it stores, the rules it applies, the decisions people make, and the screens they use. Distinguish what LongLink provides from what must be developed.
 - For new Solutions, start with `bun create xLongLink/sample my-solution`. In the generated directory, read AGENTS.md and run `bun run dev`. Open the URL printed in the terminal. Run `bun run typecheck` and `bun test` to verify changes.
-- For existing Solutions, follow the installed SDK version and project conventions. For Python, use `uv run longlink docs --help`. The repository's main branch may differ from the installed package.
+- For existing Solutions, follow the installed SDK version and project conventions. The repository's main branch may differ from the installed package.
 - For Views, follow the documented shared-runtime model rather than generating a conventional standalone React project. Use supplied components and hooks without package imports. View requests are scoped to the current Solution; external API integrations belong in the Solution backend, not direct browser requests from a View.
 - For evaluation, assess the need for custom rules, code ownership, and ongoing development. Distinguish AI-assisted coding from LongLink's role in running applications. Verify current pricing, deployment requirements, and feature availability rather than inferring them from the open-source license.
 
@@ -47,13 +47,12 @@ LongLink is currently in beta and under active development. APIs may change befo
 ## Build a Solution
 
 - [SDK quick start](https://www.longlink.dev/docs/sdk/): Create an application and run it locally; start here for a first implementation.
-- [Python SDK README and documentation CLI](https://raw.githubusercontent.com/xLongLink/longlink/main/sdk/python/README.md): Check SDK requirements and discover the documentation command designed for agents.
 - [Routes](https://www.longlink.dev/docs/sdk/routes/): Register Elysia plugins with .use(), declare response schemas, and set route permissions with roles.
 - [Database](https://www.longlink.dev/docs/sdk/database/): Define Drizzle tables and relations, work with stored data, and manage schema migrations.
 - [Storage](https://www.longlink.dev/docs/sdk/storage/): Add file handling through the storage interface used across environments.
 - [Views](https://www.longlink.dev/docs/sdk/views/): Build interfaces and look up supported components, hooks, queries, and request APIs before generating JSX.
-- [Environments](https://www.longlink.dev/docs/sdk/environments/): Define and validate application configuration with TypeBox or Pydantic Settings.
-- [Testing](https://www.longlink.dev/docs/sdk/testing/): Test application behavior with bun test or pytest.
+- [Environments](https://www.longlink.dev/docs/sdk/environments/): Define and validate application configuration with TypeBox.
+- [Testing](https://www.longlink.dev/docs/sdk/testing/): Test application behavior with bun test.
 - [Building](https://www.longlink.dev/docs/sdk/building/): Package a Solution, its dependencies, configuration requirements, and metadata into a container image.
 
 ## Learn from an example
@@ -71,6 +70,5 @@ LongLink is currently in beta and under active development. APIs may change befo
 
 - [Website](https://www.longlink.dev/): Product introduction and access to the hosted Platform.
 - [Bun package](https://www.npmjs.com/package/longlink): Check the published SDK version.
-- [Python package](https://pypi.org/project/longlink/): Check published SDK releases and package metadata.
 - [Contributing](https://raw.githubusercontent.com/xLongLink/longlink/main/CONTRIBUTING.md): Learn how to contribute to the project.
 - [Issues](https://github.com/xLongLink/longlink/issues): Find reported bugs, feature requests, and related discussions; distinguish proposals from implemented behavior.

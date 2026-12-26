@@ -4,7 +4,7 @@ The LongLink Platform owns authentication, authorization, orchestration, storage
 
 The web package owns native TypeScript Platform pages and the isolated JSX Solution View runtime used by both Platform and SDK bundles.
 
-The SDK owns each Solution's local users table alongside Python helpers for Solution projects, project migrations, CLI commands, database helpers, and packaged JSX authoring declarations. The API sends signed user profiles with authenticated requests; Solution runtimes persist last-seen profiles in their own schemas.
+The Bun SDK provides the Solution runtime, Drizzle migrations, image build tools, and JSX declarations. The API sends signed user profiles with authenticated requests. Each Solution stores the latest profiles in its own `users` table.
 
 <br />
 

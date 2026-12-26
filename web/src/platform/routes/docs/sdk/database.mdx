@@ -1,14 +1,11 @@
 ---
 description: Define tables, track changes, and run migrations.
-updated: '2026-12-22'
+updated: '2026-12-26'
 ---
 
-Define tables with Drizzle on Bun or [SQLModel](https://sqlmodel.tiangolo.com/) in Python.
-Bun uses PGlite locally. Python uses SQLite. Both use a dedicated schema when deployed.
+Define tables with Drizzle. Each Solution uses PGlite locally and a dedicated PostgreSQL schema when deployed.
 
-:::tabs
-
-```typescript title="Bun"
+```typescript
 import { pgTable, text, uuid } from 'drizzle-orm/pg-core';
 import type { Database } from 'longlink';
 
@@ -22,32 +19,10 @@ async function createProject(database: Database) {
 }
 ```
 
-```python title="Python"
-from uuid import UUID, uuid4
-from sqlmodel import Field, SQLModel
-from longlink import Context
-
-
-class Project(SQLModel, table=True):
-    id: UUID = Field(default_factory=uuid4, primary_key=True)
-    name: str
-
-
-async def create_project(ctx: Context) -> None:
-    ctx.database.add(Project(name="Launch"))
-    await ctx.database.commit()
-```
-
-:::
-
 ## Users and audit fields
 
 Before each authorized request handler runs, LongLink updates the caller’s profile in the Solution’s `users` table.
 Profiles reflect the last request. Use organization settings to check current membership.
-
-::::tabs
-
-:::tab{label="Bun"}
 
 The starter registers `users` in `src/models/index.ts`. Older profiles cannot overwrite newer ones.
 
@@ -76,41 +51,6 @@ const rows = await database.query.projects.findMany({ with: { creator: { columns
 ```
 
 Drizzle sets audit values for inserts and updates. Raw SQL bypasses Drizzle's hooks. Keep audit fields out of request bodies.
-
-:::
-
-:::tab{label="Python"}
-
-Inherit from `Audit` to record who created or updated a row and when. Use `SQLModel` if you do not need this history.
-
-The project owner can differ from the user who creates the row.
-Set `foreign_keys` to distinguish the owner from audit relationships. Use `lazy="selectin"` to load the owner for async access.
-
-```python
-from uuid import UUID, uuid4
-from sqlmodel import Field, Relationship
-from longlink import Audit, Context, User
-
-
-class Project(Audit, table=True):
-    id: UUID = Field(default_factory=uuid4, primary_key=True)
-    name: str
-    owner_id: UUID = Field(foreign_key="users.id")
-    owner: User = Relationship(
-        sa_relationship_kwargs={"foreign_keys": "[Project.owner_id]", "lazy": "selectin"}
-    )
-
-
-async def create_project(ctx: Context, owner: User) -> Project:
-    project = Project(name="Launch", owner_id=owner.id, owner=owner)
-    ctx.database.add(project)
-    await ctx.database.flush()
-    return project
-```
-
-:::
-
-::::
 
 ## Migrations
 

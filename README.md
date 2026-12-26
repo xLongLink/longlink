@@ -35,6 +35,8 @@ bun run dev
 
 Open the URL printed by `bun run dev`. See the [sample Solution](https://github.com/xLongLink/sample) and [SDK guide](https://www.longlink.dev/docs/sdk/).
 
+Solutions now require Bun. [Migrate existing Python Solutions](https://www.longlink.dev/docs/sdk/#migrating-an-existing-python-solution) before redeploying them.
+
 <br />
 
 ## Workspaces

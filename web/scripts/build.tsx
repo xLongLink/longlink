@@ -12,10 +12,9 @@ import mdx from './mdx';
 import { publish, publishSolution } from './publish';
 import { buildViews } from './views';
 
-const [target, destination = 'all'] = Bun.argv.slice(2);
+const target = Bun.argv[2];
 if (target !== 'api' && target !== 'sdk') throw new Error('Expected api or sdk');
 const sdk = target === 'sdk';
-if (sdk && !['all', 'shared', 'bun'].includes(destination)) throw new Error('Expected all, shared or bun');
 const output = `build/${target}`;
 const directory = sdk ? `${output}/web` : output;
 const assets = sdk ? '/_longlink/assets' : '/assets';
@@ -76,13 +75,10 @@ else await prerenderPlatform();
 
 async function packageSdk() {
     const { declarations } = await import('./declarations');
-    const shared = '../sdk/shared/dist';
     await buildViews(`${directory}/views`);
     await cp('../sdk/shared/jsx', `${output}/jsx`, { recursive: true });
     await Bun.write(`${output}/jsx/frontend.d.ts`, await declarations());
-    await publish(output, shared);
-    if (destination !== 'shared') await publishSolution(shared, '../sdk/bun/dist');
-    if (destination === 'all') await publishSolution(shared, '../sdk/python/longlink/.static');
+    await publishSolution(output, '../sdk/bun/dist');
 }
 
 function pageFile(page: string) {

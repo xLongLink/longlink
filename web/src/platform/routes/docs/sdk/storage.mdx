@@ -1,15 +1,11 @@
 ---
 description: Write, preview, and download files in a Solution.
-updated: '2026-12-22'
+updated: '2026-12-26'
 ---
 
-Both SDKs use local files in development and S3 when deployed.
+Solutions use local files in development and S3 when deployed.
 
 ## Write a file
-
-::::tabs
-
-:::tab{label="Bun"}
 
 Use `storage` in a route handler. Import `t` from `elysia` in your route module.
 
@@ -25,40 +21,19 @@ app.post(
 );
 ```
 
-Use `await storage.read(path)` to read the bytes and `await storage.delete(path)` to delete the file.
-
-:::
-
-:::tab{label="Python"}
-
-```python
-from longlink import Context
-
-async def write_report(ctx: Context) -> None:
-    await ctx.storage.write("reports/example.txt", b"hello")
-```
-
-`write` creates parent directories. Use `await ctx.storage.exists(path)` to check for a file.
-`await ctx.storage.remove(path)` deletes it and succeeds if the file is already missing.
-
-:::
-
-::::
+Use `await storage.exists(path)` to check for a file and `await storage.read(path)` to read its bytes.
+`await storage.delete(path)` succeeds even if the file is already missing.
 
 ## Previews and downloads
 
-::::tabs
-
-:::tab{label="Bun"}
-
-Bun reads the whole file into memory. Set the PDF content type and handle missing files explicitly.
+Use `storage.open()` to stream a file without loading it all into memory. Set the PDF content type and handle missing files explicitly.
 
 ```typescript
 app.get(
     '/api/reports/latest',
     async ({ storage, status }) => {
         try {
-            const pdf = await storage.read('reports/latest.pdf');
+            const pdf = await storage.open('reports/latest.pdf');
             return new Response(pdf, { headers: { 'Content-Type': 'application/pdf' } });
         } catch (error) {
             if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
@@ -70,44 +45,6 @@ app.get(
     { response: { 200: t.Any(), 404: t.String() } }
 );
 ```
-
-:::
-
-:::tab{label="Python"}
-
-Check access before opening the file. The dependency opens it before streaming and closes it after the response.
-Missing files return HTTP 404 without exposing storage paths.
-
-```python
-from collections.abc import AsyncIterator
-from typing import Annotated
-from fastapi import Depends
-from fastapi.responses import StreamingResponse
-from longlink import APIRouter, Context, storage
-
-router = APIRouter()
-
-
-class PDFStreamingResponse(StreamingResponse):
-    media_type = "application/pdf"
-
-
-async def report_file(ctx: Context) -> AsyncIterator[storage.File]:
-    async with ctx.storage.open("reports/latest.pdf") as stored_file:
-        yield stored_file
-
-
-@router.get("/api/reports/latest", response_class=PDFStreamingResponse)
-async def report(
-    stored_file: Annotated[storage.File, Depends(report_file)],
-) -> AsyncIterator[bytes]:
-    while chunk := await stored_file.read(1024 * 1024):
-        yield chunk
-```
-
-:::
-
-::::
 
 Use `FileViewer` for inline previews and `Link` to download the same file.
 
