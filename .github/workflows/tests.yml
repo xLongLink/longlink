@@ -2,7 +2,6 @@ name: Tests
 
 on:
     pull_request:
-    merge_group:
     workflow_dispatch:
     workflow_call:
         inputs:
@@ -41,7 +40,7 @@ jobs:
               env:
                   GH_TOKEN: ${{ github.token }}
 
-    # Only run Compute checks for Compute changes in pull requests and merge queues.
+    # Only run Compute checks for Compute changes in pull requests.
     compute-changes:
         runs-on: ubuntu-24.04
         timeout-minutes: 5
@@ -50,18 +49,17 @@ jobs:
 
         steps:
             - name: Checkout repository
-              if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+              if: github.event_name == 'pull_request'
               uses: actions/checkout@v7.0.1
               with:
                   fetch-depth: 0
 
             - name: Detect Compute changes
-              if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+              if: github.event_name == 'pull_request'
               id: changes
               uses: dorny/paths-filter@v4.0.3
               with:
                   token: ''
-                  base: ${{ github.event.merge_group.base_sha }}
                   filters: |
                       compute:
                           - 'k8s/**'
