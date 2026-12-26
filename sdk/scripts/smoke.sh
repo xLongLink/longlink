@@ -28,6 +28,7 @@ bun test
 bun run generate
 bun run migrate
 test -s .github/workflows/solution.yml
+test -s .gitlab-ci.yml
 if [[ ${TEST_POSTGRES:-0} == 1 ]]; then
     image="longlink-smoke:$(basename "$workspace")"
     bun run build --image "$image"

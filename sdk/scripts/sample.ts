@@ -15,7 +15,8 @@ for (const file of [
 ]) {
     await cp(`template/${file}`, `${sample}/${file}`, { recursive: true });
 }
-await cp('ci', `${sample}/.github/workflows`, { recursive: true });
+await cp('ci/solution.yml', `${sample}/.github/workflows/solution.yml`);
+await cp('ci/gitlab.yml', `${sample}/.gitlab-ci.yml`);
 await cp('.gitignore', `${sample}/gitignore`);
 
 const project = {
