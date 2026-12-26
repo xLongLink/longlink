@@ -5,7 +5,7 @@ from starlette.datastructures import Headers, MutableHeaders
 from starlette.middleware.cors import CORSMiddleware
 from starlette.middleware.gzip import GZipResponder
 
-HASHED_ASSET_PATH = re.compile(r"^/_longlink/assets/.+-[A-Za-z0-9_-]{8,}\.[A-Za-z0-9]+$")
+HASHED_ASSET_PATH = re.compile(r"^/assets/.+-[A-Za-z0-9_-]{8,}\.[A-Za-z0-9]+$")
 INCOMPRESSIBLE_SUFFIXES = (".avif", ".gif", ".gz", ".ico", ".jpeg", ".jpg", ".png", ".webp", ".woff2", ".zip")
 CACHEABLE_RESPONSE_STATUSES = frozenset((200, 206, 304))
 
@@ -96,7 +96,7 @@ def _apply_headers(headers: MutableHeaders, path: str, status: int, *, compressi
         elif HASHED_ASSET_PATH.fullmatch(path) and status in CACHEABLE_RESPONSE_STATUSES:
             # Content-hashed assets remain immutable across deployments.
             headers["cache-control"] = "public, max-age=31536000, immutable"
-        elif path.startswith("/_longlink/assets/"):
+        elif path.startswith("/assets/"):
             headers["cache-control"] = "no-store" if status >= HTTPStatus.BAD_REQUEST else "no-cache"
 
         # The unversioned favicon uses bounded rather than immutable caching.
