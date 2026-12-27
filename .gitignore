@@ -28,10 +28,7 @@ coverage.xml
 !**/.env.seed.sample
 
 # IDE
-/.vscode/*
-!/.vscode/extensions.json
-!/.vscode/launch.json
-!/.vscode/settings.json
+.vscode/
 .idea/
 *.sw?
 *~
@@ -70,6 +67,4 @@ TEMP
 /web/src/lib/generated/*.js
 /web/node_modules/
 /web/*.local
-/web/.vscode/*
-!/web/.vscode/extensions.json
 /dev/bin/
