@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="dev/readme/architecture.svg" alt="LongLink architecture: Solutions on Kubernetes are in beta. Workspaces on OpenStack are planned." />
+<img src="dev/readme/architecture.svg" alt="LongLink Solutions run on Compute, which connects to a database and storage. Studio is planned." />
 
 <h3>Organize processes and data</h3>
 
@@ -23,25 +23,32 @@ Our **goal** is to reduce repetitive work, lower administrative costs and simpli
   <img src="dev/readme/solutions.webp" width="820" alt="A factory, a globe, and a pyramid represent your industry, your country, and the way you work." />
 </p>
 
-### Getting started
+<div align="center">
 
-Install [Bun](https://bun.sh/) 1.5 or later.
+**Define how work is done, validate information and coordinate processes.**
+
+</div>
+
+### Create a solution
+
+Install [Bun](https://bun.sh/) 1.5 or later. Run these commands in an empty directory:
 
 ```bash
-bun create xLongLink/sample my-solution
-cd my-solution
-bun run dev
+bun create xLongLink/sample .
+bun dev
 ```
-
-Open the URL printed by `bun run dev`. See the [sample Solution](https://github.com/xLongLink/sample) and [SDK guide](https://www.longlink.dev/docs/sdk/).
-
-Solutions now require Bun. [Migrate existing Python Solutions](https://www.longlink.dev/docs/sdk/#migrating-an-existing-python-solution) before redeploying them.
 
 <br />
 
-## Workspaces
+## Studio
+
+<div align="center">
+
+**Create, edit and manage the files and documents you work with.**
 
 TODO
+
+</div>
 
 <br />
 
@@ -72,6 +79,15 @@ make sdk
 ```
 
 <br />
+
+## Release
+
+```bash
+git fetch origin main
+git tag vX.Y.Z origin/main
+git push origin vX.Y.Z
+```
+
 <br />
 
 ---
@@ -79,7 +95,7 @@ make sdk
 <div align="center">
 LongLink 2026
 
-[License](./LICENSE) &nbsp; - &nbsp; [Contributing](./CONTRIBUTING.md) &nbsp; - &nbsp; [Code of Conduct](./CODE_OF_CONDUCT.md) &nbsp; - &nbsp; [Contact](mailto:info@longlink.dev)
+[License](./LICENSE) &nbsp; - &nbsp; [Contributing](#contribute-to-longlink) &nbsp; - &nbsp; [Contact](mailto:info@longlink.dev)
 
 </div>
 
