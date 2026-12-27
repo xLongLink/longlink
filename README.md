@@ -54,29 +54,21 @@ TODO
 
 ## Contribute to LongLink
 
-Run these commands from the repository root:
-
 ```bash
 make apt   # Ubuntu, Debian, ...
-```
 
-### Develop the Platform
-
-```bash
+# Develop the Platform
 make up     # Create or resume local infrastructure
 make api    # Start the API and leave it running
 make seed   # In another terminal, after API startup completes
 make web    # In the second terminal, after seeding finishes
 make down   # Stop local services without deleting data
+
+# Develop the SDK
+make sdk
 ```
 
 Sign in locally with `admin@admin.com` (password: `admin`) and check email in [Mailpit](http://localhost:8025/).
-
-### Develop the Bun SDK
-
-```bash
-make sdk
-```
 
 <br />
 
