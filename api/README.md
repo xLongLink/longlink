@@ -77,7 +77,7 @@ the app to verify that access is revoked.
 <div align="center">
 LongLink 2026
 
-[License](../LICENSE) &nbsp; - &nbsp; [Contributing](../CONTRIBUTING.md) &nbsp; - &nbsp; [Code of Conduct](../CODE_OF_CONDUCT.md) &nbsp; - &nbsp; [Contact](mailto:info@longlink.dev)
+[License](../LICENSE) &nbsp; - &nbsp; [Contributing](../README.md#contribute-to-longlink) &nbsp; - &nbsp; [Contact](mailto:info@longlink.dev)
 
 </div>
 
