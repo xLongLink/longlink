@@ -99,8 +99,8 @@ def _apply_headers(headers: MutableHeaders, path: str, status: int, *, compressi
         elif path.startswith("/_longlink/assets/"):
             headers["cache-control"] = "no-store" if status >= HTTPStatus.BAD_REQUEST else "no-cache"
 
-        # The unversioned favicon uses bounded rather than immutable caching.
-        elif path == "/favicon.ico" and status in CACHEABLE_RESPONSE_STATUSES:
+        # The unversioned favicons use bounded rather than immutable caching.
+        elif path in {"/favicon.ico", "/favicon.svg"} and status in CACHEABLE_RESPONSE_STATUSES:
             headers["cache-control"] = "public, max-age=86400"
 
 
