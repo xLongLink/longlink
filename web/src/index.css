@@ -1,5 +1,11 @@
 @import './theme.css';
 
+@keyframes examples {
+    to {
+        transform: translateX(-100%);
+    }
+}
+
 @keyframes technology-float {
     to {
         transform: translateY(calc(var(--spacing) * -2));

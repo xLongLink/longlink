@@ -96,7 +96,7 @@ export default function Home() {
                             <Pyramid />
                         </div>
                     </Section>
-                    <Examples items={useCases} label="Use cases" />
+                    <Examples items={useCases} label="Use cases" reverse />
                 </Stack>
             </section>
             <Section>
@@ -152,15 +152,22 @@ export default function Home() {
     );
 }
 
-function Examples({ items, label }: { items: string[]; label: string }) {
+function Examples({ items, label, reverse }: { items: string[]; label: string; reverse?: boolean }) {
     return (
-        <ul
-            aria-label={label}
-            className="flex flex-wrap justify-center gap-x-10 gap-y-3 px-5 text-center text-xl text-white/60 sm:text-3xl"
-        >
-            {items.map((item) => (
-                <li key={item}>{item}</li>
+        <div className="group flex overflow-hidden text-xl text-white/60 sm:text-3xl motion-safe:mask-x-from-80%">
+            {[0, 1].map((copy) => (
+                <ul
+                    key={copy}
+                    aria-label={copy === 0 ? label : undefined}
+                    aria-hidden={copy === 1}
+                    data-reverse={reverse}
+                    className="flex min-w-full shrink-0 justify-around gap-x-10 gap-y-3 px-5 whitespace-nowrap motion-safe:animate-[examples_48s_linear_infinite] data-[reverse=true]:[animation-direction:reverse] group-hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:aria-hidden:hidden"
+                >
+                    {items.map((item) => (
+                        <li key={item}>{item}</li>
+                    ))}
+                </ul>
             ))}
-        </ul>
+        </div>
     );
 }
