@@ -1,4 +1,4 @@
-.PHONY: install apt check format build test up image down clear api mcp stripe tunnel web web-deps sample sdk seed main
+.PHONY: install apt check format build test up image down clear api mcp stripe tunnel web web-deps sdk-deps sample sdk seed main
 
 # Keep user-installed development tools available across separate make invocations.
 export PATH := $(HOME)/.bun/bin:$(HOME)/.local/bin:$(PATH)
@@ -35,15 +35,17 @@ apt:
 	fi
 
 # Install all development dependencies.
-install: api/.env web-deps
+install: api/.env web-deps sdk-deps
 	cd api && uv sync --locked --extra dev
-	cd sdk && bun install --frozen-lockfile
 
 api/.env:
 	@umask 077; cp --update=none api/.env.sample api/.env
 
 web-deps:
 	cd web && bun install --frozen-lockfile
+
+sdk-deps:
+	cd sdk && bun install --frozen-lockfile
 
 
 # Update main without discarding local commits or edits.
@@ -115,8 +117,7 @@ up:
 
 
 # Prepare the same Bun sample for development and deployment.
-sample: web-deps
-	cd sdk && bun install --frozen-lockfile
+sample: web-deps sdk-deps
 	cd sdk && bun run frontend
 
 image: sample
@@ -146,7 +147,7 @@ api: api/.env
 
 
 mcp:
-	npx @modelcontextprotocol/inspector
+	bunx --bun -p @modelcontextprotocol/inspector inspector
 
 
 # Install the pinned Stripe CLI locally and forward card-registration webhooks.

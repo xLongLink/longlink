@@ -39,6 +39,11 @@ jobs:
               with:
                   bun-version: '1.5.0'
 
+            - uses: actions/download-artifact@v8.0.2
+              if: github.event_name == 'push'
+              with:
+                  name: bun-sdk
+
             - name: Generate scaffold
               run: |
                   set -euo pipefail
@@ -49,20 +54,20 @@ jobs:
                   fi
 
                   sdk_version="${SAMPLE_VERSION#v}"
-                  for attempt in {1..31}; do
-                      if bun add --exact "longlink@$sdk_version"; then
-                          break
-                      fi
-                      if [ "$attempt" = 31 ]; then
-                          exit 1
-                      fi
-                      sleep 10
-                  done
-                  bun create "$PWD/node_modules/longlink/dist/sample" "$RUNNER_TEMP/sample" --no-install --no-git
+                  if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+                      curl -fsSL "https://registry.npmjs.org/longlink/-/longlink-$sdk_version.tgz" -o longlink.tgz
+                  fi
+                  tar -xzf longlink.tgz package/dist/sample
+                  bun create "$PWD/package/dist/sample" "$RUNNER_TEMP/sample" --no-install --no-git
                   cd "$RUNNER_TEMP/sample"
                   test -s .gitignore
                   jq -e --arg version "$sdk_version" '.dependencies.longlink == $version' package.json
-                  bun install --lockfile-only
+                  for attempt in {1..31}; do
+                      if bun install --no-cache; then break; fi
+                      if [[ "$attempt" == 31 ]]; then exit 1; fi
+                      sleep 10
+                  done
+                  jq -e --arg version "$sdk_version" '.version == $version' node_modules/longlink/package.json
 
             - name: Validate scaffold
               working-directory: ${{ runner.temp }}/sample
@@ -72,7 +77,6 @@ jobs:
                   test -s AGENTS.md
                   test -s bunfig.toml
                   test -s .github/workflows/solution.yml
-                  bun install --frozen-lockfile
                   bun run typecheck
                   bun test
 

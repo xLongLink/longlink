@@ -1,5 +1,5 @@
 import { cp, rm } from 'node:fs/promises';
-import { dependencies, devDependencies, version } from '../package.json' with { type: 'json' };
+import { dependencies, devDependencies, scripts, version } from '../package.json' with { type: 'json' };
 
 const sample = 'dist/sample';
 await rm(sample, { recursive: true, force: true });
@@ -18,15 +18,21 @@ for (const file of [
 await cp('ci', `${sample}/.github/workflows`, { recursive: true });
 await cp('.gitignore', `${sample}/gitignore`);
 
+function templateCommand(command: string) {
+    const prefix = 'cd template && ';
+    if (!command.startsWith(prefix)) throw new Error(`Expected a template command: ${command}`);
+    return command.slice(prefix.length);
+}
+
 const project = {
     private: true,
     version,
     type: 'module',
     scripts: {
-        dev: 'LONGLINK_ENV=development bun --watch main.ts',
-        generate: 'drizzle-kit generate --dialect postgresql --schema ./src/models/index.ts --out ./migrations',
-        typecheck: 'tsc --noEmit',
-        migrate: 'LONGLINK_ENV=development bun main.ts migrate',
+        dev: templateCommand(scripts.dev),
+        generate: templateCommand(scripts.generate),
+        typecheck: scripts.typecheck,
+        migrate: templateCommand(scripts.migrate),
         build: 'bun node_modules/longlink/build.ts'
     },
     dependencies: {
