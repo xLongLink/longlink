@@ -11,6 +11,16 @@ from botocore.awsrequest import AWSRequest
 from botocore.credentials import Credentials as AwsCredentials
 
 
+def _access_key(solution: UUID) -> str:
+    """Identify a Solution's service account across provisioning and cleanup.
+
+    Returns:
+        The stable RustFS access key.
+
+    """
+    return f"solution-{solution.hex}"
+
+
 class Error(RuntimeError):
     """Describe one failed RustFS administrative request."""
 
@@ -26,7 +36,7 @@ class RustFS:
     def __init__(self, endpoint: str, credentials: s3.Credentials, client: httpx2.AsyncClient) -> None:
         """Borrow the workflow's HTTP client without owning its transport lifetime."""
         self._endpoint = endpoint
-        self._credentials = credentials
+        self._credentials = AwsCredentials(credentials.access_key, credentials.secret_key)
         self._client = client
 
     @staticmethod
@@ -89,8 +99,7 @@ class RustFS:
             data=body,
             headers={"Content-Type": "application/json", "X-Amz-Content-SHA256": sha256(body).hexdigest()},
         )
-        credentials = AwsCredentials(self._credentials.access_key, self._credentials.secret_key)
-        SigV4Auth(credentials, "s3", "us-east-1").add_auth(request)
+        SigV4Auth(self._credentials, "s3", s3.REGION).add_auth(request)
 
         # Send the signed request without merging cookies retained by the workflow's shared client.
         signed_request = httpx2.Request(method, str(request.url), content=body, headers=dict(request.headers))
@@ -112,7 +121,7 @@ class RustFS:
 
         """
         # A deploy retry can follow a failure before Platform secrets were persisted.
-        credentials = s3.Credentials(f"solution-{solution.hex}", secrets.token_hex(20))
+        credentials = s3.Credentials(_access_key(solution), secrets.token_hex(20))
         payload: dict[str, object] = {
             "accessKey": credentials.access_key,
             "secretKey": credentials.secret_key,
@@ -140,7 +149,7 @@ class RustFS:
         """
         # Missing accounts are already converged during failed provisioning and cleanup retries.
         try:
-            await self._request("DELETE", f"/rustfs/admin/v3/delete-service-account?accessKey=solution-{solution.hex}")
+            await self._request("DELETE", f"/rustfs/admin/v3/delete-service-account?accessKey={_access_key(solution)}")
 
         # Revocation is idempotent when the service account is already absent.
         except Error as error:
@@ -156,25 +165,23 @@ class RustFS:
 
         """
         # RustFS fails closed while its durable usage ledger initializes, so wait for an acknowledged value.
-        await self._request("PUT", f"/rustfs/admin/v3/quota/{bucket}", {"quota": quota_bytes, "quota_type": "HARD"})
+        path = f"/rustfs/admin/v3/quota/{bucket}"
+        await self._request("PUT", path, {"quota": quota_bytes, "quota_type": "HARD"})
         async with asyncio.timeout(300):
             while True:
                 # Wait for RustFS to publish the requested hard quota.
                 try:
-                    response = await self._request("GET", f"/rustfs/admin/v3/quota/{bucket}")
+                    response = await self._request("GET", path)
                 except Error as error:
                     # Only temporary quota unavailability should be retried.
                     if error.status_code != HTTPStatus.SERVICE_UNAVAILABLE:
                         raise
-                    await asyncio.sleep(2)
-                    continue
-
-                # Only an object acknowledging the exact byte quota completes admission.
-                if response.content:
-                    current = response.json()
-                    if not isinstance(current, dict):
-                        msg = "RustFS administration returned a non-object response"
-                        raise RuntimeError(msg)
-                    if current.get("quota") == quota_bytes:
-                        return
+                else:
+                    if response.content:
+                        current = response.json()
+                        if not isinstance(current, dict):
+                            msg = "RustFS administration returned a non-object response"
+                            raise RuntimeError(msg)
+                        if current.get("quota") == quota_bytes:
+                            return
                 await asyncio.sleep(2)

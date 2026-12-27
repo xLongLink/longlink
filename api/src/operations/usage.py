@@ -7,7 +7,6 @@ from sqlalchemy.exc import SQLAlchemyError
 from src.kubernetes import client, databases
 from botocore.exceptions import ClientError, BotoCoreError
 from src.models.statuses import Status
-from src.kubernetes.storage import Storage
 from src.models.organizations import DatabaseState, OrganizationUsageUpdate
 from src.database.models.computes import ComputeRegistry
 from kubernetes.aio.client.exceptions import ApiException
@@ -28,9 +27,8 @@ async def storage_usage(compute: ComputeRegistry, organization_id: UUID) -> int:
     # Bound provider construction and the complete bucket scan.
     try:
         async with asyncio.timeout(15):
-            credentials = s3.Credentials(compute.storage_access_key, compute.storage_secret_key)
-            storage = s3.S3(compute.storage_endpoint, credentials, compute.storage_certificate)
-            return await storage.usage(Storage.bucket_name(organization_id))
+            storage = s3.S3.from_compute(compute)
+            return await storage.usage(s3.bucket_name(organization_id))
     except (TimeoutError, BotoCoreError, ClientError) as exc:
         raise HTTPException(status_code=503, detail="Storage resources unavailable") from exc
 

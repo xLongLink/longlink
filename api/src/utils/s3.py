@@ -11,7 +11,20 @@ from botocore.exceptions import ClientError
 
 if TYPE_CHECKING:
     from types_aiobotocore_s3.client import S3Client
+    from src.database.models.computes import ComputeRegistry
     from types_aiobotocore_s3.type_defs import ObjectIdentifierTypeDef
+
+REGION = "us-east-1"
+
+
+def bucket_name(organization: UUID) -> str:
+    """Resolve the Organization's bucket name.
+
+    Returns:
+        The stable bucket name derived from the Organization UUID.
+
+    """
+    return f"longlink-{organization.hex}"
 
 
 def solution_prefix(solution: UUID) -> str:
@@ -39,8 +52,19 @@ class S3:
         """Store connection settings without opening a transport."""
         # Keep transport routing separate from the signed and TLS-verified endpoint.
         self._endpoint = endpoint
-        self._credentials = credentials
+        self.credentials = credentials
         self._certificate = certificate
+
+    @classmethod
+    def from_compute(cls, compute: "ComputeRegistry") -> "S3":
+        """Bind the controller connection for a Compute registry.
+
+        Returns:
+            The configured storage adapter without opening a transport.
+
+        """
+        credentials = Credentials(compute.storage_access_key, compute.storage_secret_key)
+        return cls(compute.storage_endpoint, credentials, compute.storage_certificate)
 
     @asynccontextmanager
     async def client(self) -> AsyncGenerator["S3Client"]:
@@ -60,11 +84,11 @@ class S3:
             async with session.create_client(
                 "s3",
                 endpoint_url=self._endpoint,
-                region_name="us-east-1",
+                region_name=REGION,
                 verify=verify,
-                aws_access_key_id=self._credentials.access_key,
+                aws_access_key_id=self.credentials.access_key,
                 # Bind both credentials to this transport instead of process-global configuration.
-                aws_secret_access_key=self._credentials.secret_key,
+                aws_secret_access_key=self.credentials.secret_key,
                 config=config,
             ) as client:
                 yield client
@@ -111,40 +135,34 @@ class S3:
             )
             return await _usage(client, bucket)
 
-    async def delete_prefix(self, bucket: str, prefix: str) -> None:
-        """Remove uploads and all object versions after runtime credentials are revoked.
+    @asynccontextmanager
+    async def _cleanup_client(self) -> AsyncGenerator["S3Client"]:
+        """Treat an already-removed bucket as successful cleanup.
+
+        Yields:
+            The owner client for one cleanup operation.
 
         Raises:
-            ClientError: If prefix cleanup fails for a reason other than an absent bucket.
+            ClientError: If cleanup fails for a reason other than an absent bucket.
 
         """
-        # Owner credentials retain cleanup access even when a Solution identity has disappeared.
         async with self.client() as client:
             try:
-                await _delete_prefix(client, bucket, prefix)
-
-            # Prefix cleanup is complete when its bucket no longer exists.
+                yield client
             except ClientError as exc:
                 if exc.response.get("Error", {}).get("Code") != "NoSuchBucket":
                     raise
+
+    async def delete_prefix(self, bucket: str, prefix: str) -> None:
+        """Remove uploads and all object versions after runtime credentials are revoked."""
+        async with self._cleanup_client() as client:
+            await _delete_prefix(client, bucket, prefix)
 
     async def delete(self, bucket: str) -> None:
-        """Remove every object and delete one bucket through a single client session.
-
-        Raises:
-            ClientError: If cleanup or deletion fails for a reason other than an absent bucket.
-
-        """
-        # Keep complete Organization cleanup in one transport lifetime after every account is revoked.
-        async with self.client() as client:
-            try:
-                await _delete_prefix(client, bucket, "")
-                await client.delete_bucket(Bucket=bucket)
-
-            # Repeated tenant deletion tolerates an already-removed bucket.
-            except ClientError as exc:
-                if exc.response.get("Error", {}).get("Code") != "NoSuchBucket":
-                    raise
+        """Remove every object and delete one bucket through a single client session."""
+        async with self._cleanup_client() as client:
+            await _delete_prefix(client, bucket, "")
+            await client.delete_bucket(Bucket=bucket)
 
 
 async def _usage(client: "S3Client", bucket: str) -> int:

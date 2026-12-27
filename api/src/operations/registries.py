@@ -67,7 +67,7 @@ async def synchronize(api: DynamicClient, organization_id: UUID) -> None:
         # Shared connection names let retained Knative revisions use rotated credentials.
         active = set()
         for connection in connections:
-            secret_name = f"registry-{connection.id}"
+            secret_name = namespace.registry_secret(connection.id)
             active.add(secret_name)
             authentication = base64.b64encode(f"{connection.username}:{connection.credential}".encode()).decode()
             await resources.apply(

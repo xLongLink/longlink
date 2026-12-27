@@ -79,9 +79,9 @@ async def deploy(revision_id: UUID) -> None:
         "LONGLINK_DATABASE_NAME": organization.id.hex,
         "LONGLINK_DATABASE_PORT": "5432",
         "LONGLINK_DATABASE_SCHEMA": solution.id.hex,
-        "LONGLINK_STORAGE_BUCKET": Storage.bucket_name(organization.id),
+        "LONGLINK_STORAGE_BUCKET": s3.bucket_name(organization.id),
         "LONGLINK_STORAGE_PREFIX": s3.solution_prefix(solution.id),
-        "LONGLINK_STORAGE_REGION": "us-east-1",
+        "LONGLINK_STORAGE_REGION": s3.REGION,
         # Workloads always reach object storage through the cluster-local TLS proxy.
         "LONGLINK_STORAGE_ENDPOINT_URL": "https://longlink-storage.rustfs.svc:443",
         "LONGLINK_DATABASE_CERTIFICATE": database_certificate,

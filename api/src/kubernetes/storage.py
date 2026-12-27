@@ -19,9 +19,7 @@ class Storage:
     def __init__(self, compute: "ComputeRegistry", cluster: "DynamicClient") -> None:
         """Bind controller connections without opening a transport."""
         # The controller identity owns bucket lifecycle and service-account administration.
-        credentials = s3.Credentials(compute.storage_access_key, compute.storage_secret_key)
-        self._storage = s3.S3(compute.storage_endpoint, credentials, compute.storage_certificate)
-        self._credentials = credentials
+        self._storage = s3.S3.from_compute(compute)
         self._cluster = cluster
 
     @asynccontextmanager
@@ -47,7 +45,7 @@ class Storage:
 
         """
         async with self._tunnel(request_timeout=30) as (endpoint, client):
-            yield rustfs.RustFS(endpoint, self._credentials, client)
+            yield rustfs.RustFS(endpoint, self._storage.credentials, client)
 
     @staticmethod
     async def controller_credentials(cluster: "DynamicClient") -> s3.Credentials:
@@ -90,16 +88,6 @@ class Storage:
             response = await readiness.get(f"{endpoint}/health/ready")
             response.raise_for_status()
 
-    @staticmethod
-    def bucket_name(organization: UUID) -> str:
-        """Resolve an Organization bucket name without provisioning it.
-
-        Returns:
-            The deterministic bucket name for the Organization UUID.
-
-        """
-        return f"longlink-{organization.hex}"
-
     async def service_account(self, organization: UUID, solution: UUID) -> s3.Credentials:
         """Create one Solution-scoped service account in the Organization bucket.
 
@@ -109,7 +97,7 @@ class Storage:
         """
         # Keep account conflict recovery inside one transport scope.
         async with self._admin() as admin:
-            return await admin.service_account(self.bucket_name(organization), solution)
+            return await admin.service_account(s3.bucket_name(organization), solution)
 
     async def delete_solution(self, organization: UUID, solution: UUID) -> None:
         """Revoke one Solution service account before removing its private objects."""
@@ -118,7 +106,7 @@ class Storage:
             await admin.revoke(solution)
 
         # Remove data only after revocation succeeds and its transport closes.
-        await self._storage.delete_prefix(self.bucket_name(organization), s3.solution_prefix(solution))
+        await self._storage.delete_prefix(s3.bucket_name(organization), s3.solution_prefix(solution))
 
     async def apply(self, organization: UUID, *, quota_bytes: int) -> None:
         """Create an Organization bucket and apply its RustFS hard byte quota.
@@ -128,7 +116,7 @@ class Storage:
 
         """
         # Organization boundaries are direct deterministic buckets, not Kubernetes claim resources.
-        name = self.bucket_name(organization)
+        name = s3.bucket_name(organization)
         if quota_bytes <= 0:
             msg = "File storage capacity must be positive"
             raise ValueError(msg)
@@ -145,7 +133,7 @@ class Storage:
     async def delete(self, organization: UUID, solutions: Sequence[UUID]) -> None:
         """Revoke all scoped credentials and remove an Organization bucket's complete contents."""
         # Revoke every known account before data removal, including tombstoned Solutions.
-        name = self.bucket_name(organization)
+        name = s3.bucket_name(organization)
         if solutions:
             async with self._admin() as admin:
                 # Revoke every workload credential before deleting tenant data.

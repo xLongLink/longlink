@@ -26,6 +26,16 @@ def compute(organization_id: UUID) -> str:
     return f"longlink-compute-{organization_id.hex}"
 
 
+def registry_secret(connection_id: UUID) -> str:
+    """Name the image pull Secret shared by revisions using this connection.
+
+    Returns:
+        The connection's stable Secret name.
+
+    """
+    return f"registry-{connection_id}"
+
+
 def database(organization_id: UUID) -> str:
     """Return the Kubernetes namespace for one Organization's database cluster.
 

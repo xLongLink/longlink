@@ -18,8 +18,8 @@ from sqlalchemy import create_engine
 from src.database import session
 from src.utils.s3 import Credentials
 from unittest.mock import AsyncMock
-from src.kubernetes import storage, organizations
 from src.kubernetes import databases as database_resources
+from src.kubernetes import organizations
 from collections.abc import AsyncIterator, AsyncGenerator
 from src.environments import env
 from kubernetes.aio.dynamic import DynamicClient
@@ -54,9 +54,6 @@ class StorageKubernetes:
 
     async def apply(self, organization: UUID, *, quota_bytes: int) -> None:
         """Accept provisioning."""
-
-    # Keep pure bucket naming identical to production while replacing external I/O.
-    bucket_name = staticmethod(storage.Storage.bucket_name)
 
     @staticmethod
     async def service_account(_organization: UUID, _solution: UUID) -> Credentials:

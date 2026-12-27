@@ -31,6 +31,13 @@ from src.database.models.organizations import Organization
 if TYPE_CHECKING:
     from sqlalchemy.engine import CursorResult
 
+_STORAGE_FIELDS = (
+    attr(ComputeRegistry.storage_endpoint),
+    attr(ComputeRegistry.storage_access_key),
+    attr(ComputeRegistry.storage_secret_key),
+    attr(ComputeRegistry.storage_certificate),
+)
+
 
 def _membership_query(user_id: UUID) -> Select[UserOrganization]:
     """Select one user's active membership with its response-ready Organization.
@@ -178,16 +185,7 @@ async def storage_infrastructure(session: AsyncSession, organization_id: UUID) -
     # Load only the Compute fields needed to inspect the Organization bucket.
     compute = await session.scalar(
         select(ComputeRegistry)
-        .options(
-            load_only(
-                attr(ComputeRegistry.id),
-                attr(ComputeRegistry.storage_endpoint),
-                attr(ComputeRegistry.storage_access_key),
-                attr(ComputeRegistry.storage_secret_key),
-                # Retain the storage endpoint's trust material with its credentials.
-                attr(ComputeRegistry.storage_certificate),
-            ),
-        )
+        .options(load_only(*_STORAGE_FIELDS))
         .join(Organization, col(Organization.compute_id) == col(ComputeRegistry.id))
         # Resolve infrastructure only through the owning Organization.
         .where(col(Organization.id) == organization_id),
@@ -209,7 +207,6 @@ async def database_infrastructure(session: AsyncSession, organization_id: UUID) 
         select(Organization, ComputeRegistry)
         .options(
             load_only(
-                attr(Organization.id),
                 attr(Organization.database_state),
                 attr(Organization.database_password),
                 attr(Organization.database_storage_bytes),
@@ -235,13 +232,9 @@ def _infrastructure_query() -> Select[Organization, ComputeRegistry]:
         select(Organization, ComputeRegistry)
         .options(
             load_only(
-                attr(ComputeRegistry.id),
                 attr(ComputeRegistry.kubeconfig),
                 attr(ComputeRegistry.database_storage_class),
-                attr(ComputeRegistry.storage_endpoint),
-                attr(ComputeRegistry.storage_access_key),
-                attr(ComputeRegistry.storage_secret_key),
-                attr(ComputeRegistry.storage_certificate),
+                *_STORAGE_FIELDS,
             ),
         )
         .join(ComputeRegistry, col(ComputeRegistry.id) == col(Organization.compute_id))
@@ -529,14 +522,7 @@ async def update_usage(session: AsyncSession, organization_id: UUID, user_id: UU
     # Check provider-observed capacity rather than assuming desired database size matches existing PVCs.
     compute_fields: list[InstrumentedAttribute[object]] = [attr(ComputeRegistry.kubeconfig)]
     if payload.storage_bytes < organization.storage_bytes:
-        compute_fields.extend(
-            [
-                attr(ComputeRegistry.storage_endpoint),
-                attr(ComputeRegistry.storage_access_key),
-                attr(ComputeRegistry.storage_secret_key),
-                attr(ComputeRegistry.storage_certificate),
-            ],
-        )
+        compute_fields.extend(_STORAGE_FIELDS)
     compute = await session.scalar(
         select(ComputeRegistry).options(load_only(*compute_fields)).where(col(ComputeRegistry.id) == organization.compute_id),
     )

@@ -172,7 +172,8 @@ async def apply(
         raise ValueError(msg)
     compute_namespace = namespace.compute(organization_id)
     solution_id = revision.solution_id
-    registry_connection_id = revision.registry_connection_id
+    connection_id = revision.registry_connection_id
+    pull_secrets = [{"name": namespace.registry_secret(connection_id)}] if connection_id is not None else []
     migrate = revision.deployed_at is None
     migration_id = f"migration-{revision.id}"
     secret_id = f"revision-{revision.id}"
@@ -186,7 +187,7 @@ async def apply(
         migration_id=migration_id,
         # Each release owns its migration and runtime credential references.
         secret_id=secret_id,
-        pull_secrets=json.dumps([{"name": f"registry-{registry_connection_id}"}] if registry_connection_id is not None else []),
+        pull_secrets=json.dumps(pull_secrets),
     )
 
     # Stop interrupted migrations before another release or fallback can use the schema.
