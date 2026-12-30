@@ -16,7 +16,7 @@ export async function build() {
     await Promise.all([
         copyRuntime('dist'),
         copyFile('LICENSE', 'dist/LICENSE'),
-        copyFile('install.sh', 'dist/install.sh'),
+        copyFile('../../ide/install.sh', 'dist/install.sh'),
         $`bash artcraft/build/install.sh dist`,
         Bun.build({ entrypoints: ['src/index.html'], outdir: 'dist', target: 'browser', minify: true, splitting: true, define: { VSWORK_DEV: 'false' } })
     ]);

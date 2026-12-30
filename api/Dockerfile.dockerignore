@@ -2,6 +2,7 @@
 **
 !api/
 !api/**
+!ide/install.sh
 !sdk/
 !sdk/jsx/
 !sdk/jsx/components.json

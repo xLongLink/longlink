@@ -8,6 +8,7 @@ COPY --chown=bun:bun web/package.json web/bun.lock ./
 COPY --chown=bun:bun web/patches/ ./patches/
 RUN bun install --frozen-lockfile
 COPY --chown=bun:bun web/ ./
+COPY --chown=bun:bun ide/install.sh /repo/ide/install.sh
 COPY --chown=bun:bun sdk/jsx/ /repo/sdk/jsx/
 RUN bun run --bun tsc
 ARG VERSION=v0.0.0
