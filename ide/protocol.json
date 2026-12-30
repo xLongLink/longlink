@@ -57,6 +57,7 @@
         "sessions": { "type": "boolean" }, "compactReads": { "type": "boolean" },
         "branchChoices": { "type": "boolean" },
         "gitSnapshots": { "type": "boolean" },
+        "gitStatus": { "type": "boolean" },
         "chats": { "enum": ["storage", "opencode"] },
         "searchFilters": { "type": "boolean" },
         "gridcraft": { "type": "boolean" },
@@ -95,7 +96,8 @@
           "title": "GitRequest", "type": "object", "additionalProperties": false, "required": ["op","action","path"],
           "properties": {
             "op": { "const": "git" },
-            "action": { "enum": ["diff","staged","head","index","history","blame","branches","branchChoices","create","switch","deleteBranch","commit","discard","fetch","pull","push","merge","ours","theirs"] },
+            "action": { "enum": ["status","stage","unstage","diff","staged","head","index","history","blame","branches","branchChoices","create","switch","deleteBranch","commit","discard","fetch","pull","push","merge","ours","theirs"] },
+            "grouped": { "type": "boolean" },
             "path": { "type": "string" },
             "outputOnly": { "type": "boolean" },
             "value": { "type": "string", "maxLength": 16384 }
@@ -187,6 +189,28 @@
         {
           "type": "object", "additionalProperties": false, "required": ["output"],
           "properties": { "output": { "type": "string" } }
+        },
+        {
+          "title": "GitStatus", "type": "object", "additionalProperties": false, "required": ["branch", "files", "count"],
+          "properties": {
+            "branch": { "type": "string" },
+            "output": { "type": "string" },
+            "count": { "type": "integer", "minimum": 0 },
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "object", "title": "GitFile", "additionalProperties": false,
+                "required": ["path","staged","state","original","modified"],
+                "properties": {
+                  "path": { "type": "string", "not": { "pattern": "(^|/)\\.\\.(/|$)" } },
+                  "staged": { "type": "boolean" },
+                  "state": { "type": "string" },
+                  "original": { "enum": ["head","index","empty"] },
+                  "modified": { "enum": ["working","index","empty"] }
+                }
+              }
+            }
+          }
         },
         {
           "title": "GitResult", "type": "object", "additionalProperties": false, "required": ["changes"],

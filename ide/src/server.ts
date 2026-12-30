@@ -136,6 +136,7 @@ const server = Bun.serve<Client['data']>({
                 ...(terminals && { terminal: true }),
                 ...(terminals && searchParams.has('branchChoices') && { branchChoices: true }),
                 ...(terminals && searchParams.has('gitSnapshots') && { gitSnapshots: true }),
+                ...(terminals && searchParams.has('gitStatus') && { gitStatus: true }),
                 ...(terminals && searchParams.has('sessions') && { sessions: true }),
                 ...(gridcraft && { gridcraft: true })
             };

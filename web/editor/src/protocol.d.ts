@@ -75,6 +75,7 @@ export type Reply =
   | {
       output: string;
     }
+  | GitStatus
   | GitResult
   | {
       limited: boolean;
@@ -148,6 +149,7 @@ export interface Workspace {
   compactReads?: boolean;
   branchChoices?: boolean;
   gitSnapshots?: boolean;
+  gitStatus?: boolean;
   chats?: "storage" | "opencode";
   searchFilters?: boolean;
   gridcraft?: boolean;
@@ -172,6 +174,9 @@ export interface ProcessRequest {
 export interface GitRequest {
   op: "git";
   action:
+    | "status"
+    | "stage"
+    | "unstage"
     | "diff"
     | "staged"
     | "head"
@@ -191,6 +196,7 @@ export interface GitRequest {
     | "merge"
     | "ours"
     | "theirs";
+  grouped?: boolean;
   path: string;
   outputOnly?: boolean;
   value?: string;
@@ -208,6 +214,19 @@ export interface WorkspaceProcess {
   exit?: number;
   rssKiB?: number;
   cpuMs?: number;
+}
+export interface GitStatus {
+  branch: string;
+  output?: string;
+  count: number;
+  files: GitFile[];
+}
+export interface GitFile {
+  path: string;
+  staged: boolean;
+  state: string;
+  original: "head" | "index" | "empty";
+  modified: "working" | "index" | "empty";
 }
 export interface GitResult {
   branch?: string;

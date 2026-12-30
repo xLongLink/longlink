@@ -165,8 +165,7 @@ export async function open(session: Session) {
             : configurationDefaults,
         workspaceFileSystem: provider,
         workspaceChats: workspaceChats(origin, secret, workspace.chats),
-        workspaceGit: workspace.terminal ? workspaceGit(connection, relative, workspace) : undefined,
-        gitSnapshots: workspace.gitSnapshots,
+        workspaceGit: workspace.gitStatus ? workspaceGit(connection, relative) : undefined,
         workspaceSearch: find,
         workspaceSymbols: workspace.searchFilters ? async (query: string) => {
             if (query.length > 256) return [];
@@ -190,6 +189,9 @@ export async function open(session: Session) {
             }
         ]
     });
+    if (workspace.terminal && !workspace.gitStatus) {
+        void engine.window.showInformationMessage('Update longlink-ide to enable source control.');
+    }
     void terminals
         ?.restore()
         .catch(() =>
