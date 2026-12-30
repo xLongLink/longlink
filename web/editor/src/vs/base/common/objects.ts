@@ -97,7 +97,8 @@ export function mixin(destination: unknown, source: unknown, overwrite: boolean 
 
     if (isDictionary(source)) {
         for (const key of Object.keys(source)) {
-            if (Reflect.has(destination, key)) {
+            if (key === '__proto__') continue;
+            if (Object.hasOwn(destination, key)) {
                 if (!overwrite) continue;
                 if (isObject(destination[key]) && isObject(source[key])) {
                     mixin(destination[key], source[key], overwrite);

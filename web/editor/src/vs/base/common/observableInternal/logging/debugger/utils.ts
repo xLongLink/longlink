@@ -44,9 +44,16 @@ export class Throttler implements IDisposable {
     }
 }
 
-export function deepAssign<T>(target: T, source: T): void {
+export function deepAssign<T extends object>(target: T, source: T): void {
     for (const key in source) {
-        if (!!target[key] && typeof target[key] === 'object' && !!source[key] && typeof source[key] === 'object') {
+        if (key === '__proto__' || !Object.hasOwn(source, key)) continue;
+        if (
+            Object.hasOwn(target, key) &&
+            !!target[key] &&
+            typeof target[key] === 'object' &&
+            !!source[key] &&
+            typeof source[key] === 'object'
+        ) {
             deepAssign(target[key], source[key]);
         } else {
             target[key] = source[key];
@@ -54,11 +61,13 @@ export function deepAssign<T>(target: T, source: T): void {
     }
 }
 
-export function deepAssignDeleteNulls<T>(target: T, source: T): void {
+export function deepAssignDeleteNulls<T extends object>(target: T, source: T): void {
     for (const key in source) {
+        if (key === '__proto__' || !Object.hasOwn(source, key)) continue;
         if (source[key] === null) {
             delete target[key];
         } else if (
+            Object.hasOwn(target, key) &&
             !!target[key] &&
             typeof target[key] === 'object' &&
             !!source[key] &&

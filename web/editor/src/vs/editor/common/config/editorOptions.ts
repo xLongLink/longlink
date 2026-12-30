@@ -1191,8 +1191,8 @@ function applyUpdate<T>(value: T | undefined, update: T): ApplyUpdateResult<T> {
     }
     let didChange = false;
     for (const key in update) {
-        if (Object.hasOwn(update, key)) {
-            const result = applyUpdate(value[key], update[key]);
+        if (key !== '__proto__' && Object.hasOwn(update, key)) {
+            const result = applyUpdate(Object.hasOwn(value, key) ? value[key] : undefined, update[key]);
             if (result.didChange) {
                 value[key] = result.newValue;
                 didChange = true;
