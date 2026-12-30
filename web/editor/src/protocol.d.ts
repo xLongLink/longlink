@@ -30,6 +30,17 @@ export type Operation =
   | {
       op: "search";
       path: string;
+      /**
+       * @maxItems 256
+       */
+      include?: string[];
+      /**
+       * @maxItems 256
+       */
+      exclude?: string[];
+      glob?: string;
+      ignoreGlobCase?: boolean;
+      limit?: number;
       symbols?: string;
       /**
        * @maxItems 32
@@ -152,6 +163,7 @@ export interface Workspace {
   gitStatus?: boolean;
   chats?: "storage" | "opencode";
   searchFilters?: boolean;
+  searchGlobs?: boolean;
   gridcraft?: boolean;
   status: "running" | "idle";
 }

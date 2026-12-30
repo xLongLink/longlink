@@ -16,7 +16,7 @@ export function endpoint(address: string) {
 }
 
 export async function discover(address: string, token: string): Promise<Workspace> {
-    const response = await fetch(`${address}/v1/workspace?sessions&compactReads&gitStatus&chats&searchFilters`, {
+    const response = await fetch(`${address}/v1/workspace?sessions&compactReads&gitStatus&chats&searchGlobs`, {
         headers: { Authorization: `Bearer ${token}` },
         signal: AbortSignal.timeout(8000),
         redirect: 'error'

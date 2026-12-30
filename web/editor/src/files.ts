@@ -67,7 +67,7 @@ export function workspaceFiles(
     root: Resource,
     session: () => Transport,
     compactReads = false,
-    searchFilters = false
+    searchGlobs = false
 ) {
     const { files } = engine;
     const changes = new engine.Emitter<Change[]>();
@@ -110,32 +110,13 @@ export function workspaceFiles(
         }
     }
 
-    async function find(
-        uri: Resource,
-        content: { pattern: string; isRegExp?: boolean; isWordMatch?: boolean; isCaseSensitive?: boolean } | undefined,
-        ignore: boolean,
-        filePattern?: string,
-        includes?: string[]
-    ) {
-        const fuzzy = compactReads && filePattern && filePattern.length < 8192 ? filePattern : undefined;
-        const extensions = searchFilters && includes?.length && includes.length <= 32 &&
-            includes.every(pattern => /^\*\*\/\*\.[A-Za-z0-9_-]{1,32}$/.test(pattern))
-            ? includes.map(pattern => pattern.slice(5)) : undefined;
-        const reply = await request({
-            op: 'search',
-            path: relative(uri),
-            fuzzy,
-            extensions,
-            pattern: content?.pattern,
-            regex: content?.isRegExp,
-            sensitive: content?.isCaseSensitive,
-            word: content?.isWordMatch,
-            ignore
-        });
+    async function find(uri: Resource, query: Omit<Extract<Operation, { op: 'search' }>, 'op' | 'path'>) {
+        if (!searchGlobs) throw new Error('Update longlink-ide to enable workspace search.');
+        const reply = await request({ ...query, op: 'search', path: relative(uri) });
         if (!('hits' in reply)) {
             throw new Error('Missing search results.');
         }
-        return { ...reply, filtered: !!fuzzy };
+        return reply;
     }
 
     async function importSpreadsheet(uri: Resource) {

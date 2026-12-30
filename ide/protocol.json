@@ -60,6 +60,7 @@
         "gitStatus": { "type": "boolean" },
         "chats": { "enum": ["storage", "opencode"] },
         "searchFilters": { "type": "boolean" },
+        "searchGlobs": { "type": "boolean" },
         "gridcraft": { "type": "boolean" },
         "status": { "enum": ["running", "idle"] }
       }
@@ -113,6 +114,11 @@
           "type": "object", "additionalProperties": false, "required": ["op", "path"],
           "properties": {
             "op": { "const": "search" }, "path": { "type": "string" },
+            "include": { "type": "array", "maxItems": 256, "items": { "type": "string", "maxLength": 2048 } },
+            "exclude": { "type": "array", "maxItems": 256, "items": { "type": "string", "maxLength": 2048 } },
+            "glob": { "type": "string", "maxLength": 8192 },
+            "ignoreGlobCase": { "type": "boolean" },
+            "limit": { "type": "integer", "minimum": 0 },
             "symbols": { "type": "string", "maxLength": 256 },
             "extensions": { "type": "array", "maxItems": 32, "items": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,32}$" } },
             "fuzzy": { "type": "string" },

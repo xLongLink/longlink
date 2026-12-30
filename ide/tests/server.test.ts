@@ -416,6 +416,24 @@ test('chat history requires authentication and rejects stale edits and disabled 
     expect(await (await fetch(address, { headers })).json()).toEqual([]);
 });
 
+test('search excludes directories before counting text matches and checking file existence', async () => {
+    await start();
+    const ws = await open();
+    const cwd = join(dir, 'project');
+    mkdirSync(join(cwd, 'vendor'));
+    writeFileSync(join(cwd, 'vendor/other.ts'), 'word '.repeat(10001));
+    writeFileSync(join(cwd, 'app.TS'), 'word word');
+    const query = { op: 'search', path: '', include: ['**/*.{js,ts}'], exclude: ['**/vendor'], ignoreGlobCase: true };
+
+    const text = await send(ws, { ...query, pattern: 'word', limit: 1 });
+    const files = await send(ws, { ...query, glob: 'app.*' });
+
+    expect(text).toMatchObject({ limited: true, hits: [{ path: 'app.TS', start: 0, end: 4 }] });
+    expect(files).toEqual({ limited: false, hits: [{ path: 'app.TS' }] });
+    expect(await send(ws, { ...query, limit: 0 })).toEqual({ limited: true, hits: [] });
+    expect(await send(ws, { ...query, limit: 0, ignoreGlobCase: false })).toEqual({ limited: false, hits: [] });
+});
+
 test('file search filters relative paths in order before returning results', async () => {
     await start();
     const ws = await open();

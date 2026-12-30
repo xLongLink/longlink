@@ -25,20 +25,9 @@ function setup(send: (request: Operation) => Promise<Reply>, compactReads = fals
     return { ...workspaceFiles(engine, uri('/root'), () => socket, compactReads, searchFilters), events, socket };
 }
 
-test('search pushes simple extension sets to capable servers and preserves mixed glob searches', async () => {
-    const filters: (string[] | undefined)[] = [];
-    async function search(request: Operation) {
-        if (request.op !== 'search') throw new Error('Expected search');
-        filters.push(request.extensions);
-        return { hits: [], limited: false };
-    }
-    const current = setup(search, true, true);
-    const legacy = setup(search);
-    const includes = ['**/*.js', '**/*.ts'];
-    await current.find(uri('/root'), undefined, true, undefined, includes);
-    await current.find(uri('/root'), undefined, true, undefined, [...includes, 'src/**']);
-    await legacy.find(uri('/root'), undefined, true, undefined, includes);
-    expect(filters).toEqual([['js', 'ts'], undefined, undefined]);
+test('old servers prompt for an upgrade before sending unsupported filters', async () => {
+    const legacy = setup(async () => { throw new Error('Unexpected request'); });
+    await expect(legacy.find(uri('/root'), { exclude: ['vendor'] })).rejects.toThrow('Update longlink-ide');
 });
 
 test('reconnect batches listings, reports missed changes and falls back for older servers', async () => {

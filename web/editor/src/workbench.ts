@@ -84,7 +84,7 @@ export async function open(session: Session) {
         folderUri,
         connection,
         workspace.compactReads,
-        workspace.searchFilters
+        workspace.searchGlobs
     );
 
     let connecting: Promise<void> | undefined;
@@ -167,7 +167,7 @@ export async function open(session: Session) {
         workspaceChats: workspaceChats(origin, secret, workspace.chats),
         workspaceGit: workspace.gitStatus ? workspaceGit(connection, relative) : undefined,
         workspaceSearch: find,
-        workspaceSymbols: workspace.searchFilters ? async (query: string) => {
+        workspaceSymbols: workspace.searchGlobs ? async (query: string) => {
             if (query.length > 256) return [];
             const result = await connection().send({ op: 'search', path: '', symbols: query });
             if (!('hits' in result)) return [];
