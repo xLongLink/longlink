@@ -179,61 +179,9 @@ jobs:
             contents: write
 
         steps:
-            - name: Checkout repository
-              uses: actions/checkout@v7.0.1
-
-            - name: Package OpenAI plugin
-              working-directory: ext/openai
-              run: zip -r "$GITHUB_WORKSPACE/longlink-openai-${GITHUB_REF_NAME}.zip" .
-
-            - name: Package Claude plugin
-              working-directory: ext/claude
-              run: zip -r "$GITHUB_WORKSPACE/longlink-claude-${GITHUB_REF_NAME}.zip" .
-
-            - name: Package Gemini CLI extension
-              working-directory: ext/gemini
-              run: |
-                  jq --arg version "${GITHUB_REF_NAME#v}" '.version = $version' gemini-extension.json > gemini-extension.json.tmp
-                  mv gemini-extension.json.tmp gemini-extension.json
-                  zip -r "$GITHUB_WORKSPACE/longlink-gemini-${GITHUB_REF_NAME}.zip" .
-
-            - name: Package Cursor plugin
-              working-directory: ext/cursor
-              run: zip -r "$GITHUB_WORKSPACE/longlink-cursor-${GITHUB_REF_NAME}.zip" .
-
-            - name: Package Kimi Code plugin
-              working-directory: ext/kimi
-              run: |
-                  jq --arg version "${GITHUB_REF_NAME#v}" '.version = $version' kimi.plugin.json > kimi.plugin.json.tmp
-                  mv kimi.plugin.json.tmp kimi.plugin.json
-                  zip -r "$GITHUB_WORKSPACE/longlink-kimi-${GITHUB_REF_NAME}.zip" .
-
-            - name: Package Grok Build plugin
-              working-directory: ext/grok
-              run: |
-                  jq --arg version "${GITHUB_REF_NAME#v}" '.version = $version' .grok-plugin/plugin.json > .grok-plugin/plugin.json.tmp
-                  mv .grok-plugin/plugin.json.tmp .grok-plugin/plugin.json
-                  zip -r "$GITHUB_WORKSPACE/longlink-grok-${GITHUB_REF_NAME}.zip" .
-
-            - name: Package GitHub Copilot integration
-              working-directory: ext/copilot
-              run: |
-                  jq --arg version "${GITHUB_REF_NAME#v}" '.version = $version' server.json > server.json.tmp
-                  mv server.json.tmp server.json
-                  zip -r "$GITHUB_WORKSPACE/longlink-copilot-${GITHUB_REF_NAME}.zip" .
-
-            - name: Package Microsoft 365 Copilot agent template
-              working-directory: ext/m365
-              run: |
-                  jq --arg version "${GITHUB_REF_NAME#v}" '.version = $version' manifest.json > manifest.json.tmp
-                  mv manifest.json.tmp manifest.json
-                  zip -r "$GITHUB_WORKSPACE/longlink-m365-${GITHUB_REF_NAME}.zip" .
-
             - name: Create GitHub release
               uses: softprops/action-gh-release@v3.1.0
               with:
                   tag_name: ${{ github.ref_name }}
                   name: ${{ github.ref_name }}
                   generate_release_notes: true
-                  files: longlink-*.zip
-                  fail_on_unmatched_files: true
