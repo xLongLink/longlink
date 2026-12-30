@@ -8,6 +8,7 @@
     "build": "bun build src/server.ts --target=bun --outdir=dist && cp LICENSE dist/LICENSE",
     "package": "bash build/package.sh",
     "check": "bun check --no-script -p tsconfig.json",
+    "typecheck": "bun run check",
     "test": "bun test ./tests",
     "contract": "json2ts -i protocol.json -o src/protocol.d.ts"
   },

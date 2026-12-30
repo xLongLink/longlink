@@ -1,4 +1,4 @@
-.PHONY: install apt check format build test up image down clear api mcp stripe tunnel web web-deps sdk-deps sample sdk seed main editor ide editor-deps contract
+.PHONY: install apt check format build test up image down clear api mcp stripe tunnel web web-deps sdk-deps sample sdk seed main editor ide editor-deps ide-deps contract test-ide test-editor
 
 # Keep user-installed development tools available across separate make invocations.
 export PATH := $(HOME)/.bun/bin:$(HOME)/.local/bin:$(PATH)
@@ -35,7 +35,7 @@ apt:
 	fi
 
 # Install all development dependencies.
-install: api/.env web-deps sdk-deps editor-deps
+install: api/.env web-deps sdk-deps editor-deps ide-deps
 	cd api && uv sync --locked --extra dev
 
 api/.env:
@@ -46,18 +46,29 @@ web-deps:
 
 editor-deps:
 	bun install --cwd web/editor --frozen-lockfile
+
+ide-deps:
 	bun install --cwd ide --frozen-lockfile
 
 editor: editor-deps
 	bun run --cwd web/editor dev
 
-ide: editor-deps
+ide: ide-deps
 	WEB_ORIGIN="$${WEB_ORIGIN:-http://127.0.0.1:5173}" LIFECYCLE="$${LIFECYCLE:-managed}" bun ide/src/server.ts "$${WORKSPACE:-$(CURDIR)}"
 
-contract: editor-deps
+contract: ide-deps
 	bun run --cwd ide contract
 	cp ide/src/protocol.d.ts web/editor/src/protocol.d.ts
 	bun ide/build/validators.ts
+
+test-ide: contract
+	bun run --cwd ide check
+	bun run --cwd ide test
+	bun run --cwd ide build
+
+test-editor: editor-deps
+	bun run --cwd web/editor check
+	bun run --cwd web/editor test
 
 sdk-deps:
 	cd sdk && bun install --frozen-lockfile
