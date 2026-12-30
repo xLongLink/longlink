@@ -16,13 +16,6 @@ try {
             }
         });
         await page.addInitScript(() => {
-            window.showDirectoryPicker = async () => {
-                const root = await navigator.storage.getDirectory();
-                const parent = await root.getDirectoryHandle(sessionStorage.getItem('fixture')!, { create: true });
-                const folder = await parent.getDirectoryHandle('local', { create: true });
-                await folder.getFileHandle(`${parent.name}.txt`, { create: true });
-                return folder;
-            };
             window.WebSocket = class extends WebSocket {
                 constructor(url: string | URL, protocols?: string | string[]) {
                     super(url, protocols);
@@ -41,7 +34,7 @@ try {
         const dark = await background();
         await page.emulateMedia({ colorScheme: 'light' });
         if ((await background()) === dark) throw new Error('Projects did not follow the browser theme.');
-        await launcher.getByRole('button', { name: 'Open Folder' }).waitFor();
+        if (await launcher.getByRole('button', { name: 'Open Folder' }).count()) throw new Error('Local project available.');
         await launcher.getByRole('button', { name: 'Connect to Server' }).click();
         await launcher.getByRole('button', { name: 'Cancel' }).click();
         await launcher.getByRole('heading', { name: 'Projects' }).waitFor();
@@ -170,18 +163,6 @@ try {
         }
         await draft.first().waitFor();
         await first.getByRole('button', { name: 'Switch Project' }).click();
-        for (const [parent, title] of [
-            ['one', 'local'],
-            ['two', 'local-1'],
-            ['one', 'local']
-        ]) {
-            await page.evaluate((name) => sessionStorage.setItem('fixture', name), parent);
-            await launcher.getByRole('button', { name: 'Open Folder' }).click();
-            const local = page.frameLocator(`iframe[title="${title} (Local)"]`);
-            await local.getByRole('treeitem', { name: `${parent}.txt` }).waitFor();
-            await local.getByRole('button', { name: 'Switch Project' }).click();
-        }
-        if ((await page.locator('iframe[title$="(Local)"]').count()) !== 2) throw new Error('Duplicate local session.');
         await launcher.getByRole('button', { name: /8788.*Connected/ }).click();
         await page.keyboard.press('F1');
         await page.keyboard.type('VSWork: Disconnect');

@@ -4,10 +4,7 @@ import { workspaceGit } from './git';
 import type { Workspace } from './protocol';
 import { workspaceTerminals } from './terminal';
 
-export type Project =
-    | { handle: FileSystemDirectoryHandle; path: string }
-    | { name: string; handle: File[]; snapshot: string }
-    | { origin: string; secret: string; workspace: Workspace };
+export type Project = { origin: string; secret: string; workspace: Workspace };
 export interface Session {
     project: Project;
     projects(): void;
@@ -53,21 +50,7 @@ export async function loadEngine(): Promise<Engine> {
 
 export async function open(session: Session) {
     const engine = await loadEngine();
-    const { project } = session;
-    if ('handle' in project) {
-        const { handle } = project;
-        const uri = engine.URI.from({
-            scheme: Array.isArray(handle) ? 'snapshot' : 'file',
-            authority: 'snapshot' in project ? project.snapshot : '',
-            path: 'path' in project ? project.path : '/' + project.name
-        });
-        start(engine, uri, session, {
-            localFolder: handle,
-            commands: [{ id: 'vswork.closeProject', label: 'VSWork: Close Project', handler: session.close }]
-        });
-        return;
-    }
-    const { origin, secret, workspace } = project;
+    const { origin, secret, workspace } = session.project;
     const { name } = workspace;
     const credentials = { token: secret, workspace: name };
     let active: Connection | undefined;
@@ -205,7 +188,7 @@ function start<T extends { commands: object[] }>(engine: Engine, folderUri: Reso
     document.querySelector('#project-styles')?.remove();
     document.body.replaceChildren();
     const switchProject = { id: 'vswork.projects', label: 'Switch Project', handler: session.projects };
-    const location = 'origin' in session.project ? folderUri.authority : folderUri.path;
+    const location = folderUri.authority;
     engine.create(document.body, {
         workspaceProvider: { workspace: { folderUri }, trusted: false, open: () => Promise.resolve(false) },
         configurationDefaults,
