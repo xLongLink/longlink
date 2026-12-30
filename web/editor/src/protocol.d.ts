@@ -69,6 +69,14 @@ export type Operation =
       to: string;
     }
   | {
+      op: "put";
+      path: string;
+      create: boolean;
+      overwrite: boolean;
+      data: string;
+      revision?: string;
+    }
+  | {
       op: "write";
       path: string;
       data: string;
@@ -169,12 +177,10 @@ export interface Workspace {
   compactReads?: boolean;
   branchChoices?: boolean;
   gitSnapshots?: boolean;
-  gitStatus?: boolean;
+  editor?: number;
   chats?: "storage" | "opencode";
   searchFilters?: boolean;
-  searchGlobs?: boolean;
   gridcraft?: boolean;
-  filmMedia?: boolean;
   status: "running" | "idle";
 }
 export interface Credentials {

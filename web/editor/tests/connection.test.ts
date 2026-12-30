@@ -110,3 +110,16 @@ test('rejects malformed discovery and file replies, then recovers on the same co
         await server.stop(true);
     }
 });
+
+test('discovery rejects older servers before workspace edits can begin', async () => {
+    const server = Bun.serve({
+        port: 0,
+        hostname: '127.0.0.1',
+        fetch: () => Response.json({ name: 'project', status: 'idle' })
+    });
+    try {
+        await expect(discover(server.url.origin, 'test')).rejects.toThrow('Update longlink-ide');
+    } finally {
+        await server.stop(true);
+    }
+});

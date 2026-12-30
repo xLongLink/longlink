@@ -8,7 +8,7 @@ function uri(path: string): Resource {
     return { authority: 'server', path, with: (change) => uri(change.path) };
 }
 
-function setup(send: (request: Operation) => Promise<Reply>, compactReads = false, searchFilters = false) {
+function setup(send: (request: Operation) => Promise<Reply>) {
     const events: unknown[] = [];
     const socket = { send };
     const engine = {
@@ -22,15 +22,10 @@ function setup(send: (request: Operation) => Promise<Reply>, compactReads = fals
             errors: {}, createError: (message: string) => new Error(message)
         }
     };
-    return { ...workspaceFiles(engine, uri('/root'), () => socket, compactReads, searchFilters), events, socket };
+    return { ...workspaceFiles(engine, uri('/root'), () => socket), events, socket };
 }
 
-test('old servers prompt for an upgrade before sending unsupported filters', async () => {
-    const legacy = setup(async () => { throw new Error('Unexpected request'); });
-    await expect(legacy.find(uri('/root'), { exclude: ['vendor'] })).rejects.toThrow('Update longlink-ide');
-});
-
-test('reconnect batches listings, reports missed changes and falls back for older servers', async () => {
+test('reconnect batches listings and reports missed changes after publishing', async () => {
     const requests: Operation[] = [];
     const { provider, refresh, socket, events } = setup(async (request) => {
         requests.push(request);
@@ -51,9 +46,6 @@ test('reconnect batches listings, reports missed changes and falls back for olde
         { resource: { path: '/root/lib/old' }, type: 3 },
         { resource: { path: '/root/src/new' }, type: 1 }
     ]);
-    requests.length = 0;
-    await refresh(socket, { entries });
-    expect(requests).toEqual([{ op: 'list', path: 'src' }]);
 });
 
 test('a directory move preserves save conflicts and frees the old path without touching siblings', async () => {
@@ -67,8 +59,8 @@ test('a directory move preserves save conflicts and frees the old path without t
             disk.set('src-other/file', 'another change');
             return { ok: true };
         }
-        if (request.op === 'write') {
-            if (request.revision !== disk.get(request.path)) throw new WorkspaceError('Conflict', 'ESTALE');
+        if (request.op === 'put') {
+            if (request.revision !== undefined && request.revision !== disk.get(request.path)) throw new WorkspaceError('Conflict', 'ESTALE');
             return { revision: 'saved' };
         }
         throw new Error('Unexpected request');
@@ -86,8 +78,11 @@ test('a watcher deletion before the rename reply still restores watches at the n
     const listed: string[] = [];
     const { provider, socket, onChange, refresh } = setup(async (request) => {
         if (request.op === 'list') {
-            listed.push(request.path);
             return { entries: [] };
+        }
+        if (request.op === 'refresh') {
+            listed.push(...request.paths);
+            return { listings: request.paths.map(() => []) };
         }
         if (request.op === 'rename') {
             onChange('before', true);
@@ -103,17 +98,17 @@ test('a watcher deletion before the rename reply still restores watches at the n
     expect(listed).toEqual(['after', 'after/sub']);
 });
 
-test('overwriting an unopened file gets only its revision when supported', async () => {
-    for (const compact of [false, true]) {
-        const requests: Operation[] = [];
-        const { provider } = setup(async (request) => {
-            requests.push(request);
-            return request.op === 'write' ? { revision: 'saved' } : { revision: 'current' };
-        }, compact);
-        await provider.writeFile(uri('/root/report'), Uint8Array.of(65), { create: true, overwrite: true });
-        expect(requests).toEqual([
-            { op: compact ? 'revision' : 'bytes', path: 'report' },
-            { op: 'write', path: 'report', data: 'QQ==', revision: 'current' }
-        ]);
-    }
+test('save as skips the preflight read and protects the next save with the returned revision', async () => {
+    const revisions: (string | undefined)[] = [];
+    const { provider } = setup(async (request) => {
+        if (request.op !== 'put') throw new Error('Unexpected preflight');
+        revisions.push(request.revision);
+        return { revision: 'saved' };
+    });
+    const options = { create: true, overwrite: true };
+
+    await provider.writeFile(uri('/root/report'), Uint8Array.of(65), options);
+    await provider.writeFile(uri('/root/report'), Uint8Array.of(66), options);
+
+    expect(revisions).toEqual([undefined, 'saved']);
 });

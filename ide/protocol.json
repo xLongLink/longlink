@@ -57,12 +57,10 @@
         "sessions": { "type": "boolean" }, "compactReads": { "type": "boolean" },
         "branchChoices": { "type": "boolean" },
         "gitSnapshots": { "type": "boolean" },
-        "gitStatus": { "type": "boolean" },
+        "editor": { "type": "integer", "minimum": 1 },
         "chats": { "enum": ["storage", "opencode"] },
         "searchFilters": { "type": "boolean" },
-        "searchGlobs": { "type": "boolean" },
         "gridcraft": { "type": "boolean" },
-        "filmMedia": { "type": "boolean" },
         "status": { "enum": ["running", "idle"] }
       }
     },
@@ -151,6 +149,15 @@
           "required": ["op", "path", "to"],
           "properties": {
             "op": { "const": "rename" }, "path": { "type": "string" }, "to": { "type": "string" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["op", "path", "data", "create", "overwrite"],
+          "properties": {
+            "op": { "const": "put" }, "path": { "type": "string" },
+            "create": { "type": "boolean" }, "overwrite": { "type": "boolean" },
+            "data": { "type": "string" }, "revision": { "type": "string" }
           }
         },
         {
