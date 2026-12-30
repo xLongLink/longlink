@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>VSWork</title>
+    <style>
+        body > iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+        .monaco-workbench > .projects-view { position: absolute; inset: 0; overflow: auto; }
+        .monaco-workbench:has(> .projects-view:not([hidden])) > .monaco-grid-view :is(.part:not(.titlebar, .banner), .monaco-sash) { visibility: hidden; interactivity: inert; }
+    </style>
+    <style id="project-styles">
+        :root, :host { color-scheme: light dark; --bg: light-dark(#f5f7fb, #181818); --panel: light-dark(white, #242424); --text: light-dark(#222b40, #e8e8e8); --line: light-dark(#ced6e4, #484848); --muted: light-dark(#536076, #b2b2b2); --accent: light-dark(#3358d9, #93b5ff); --hover: light-dark(#e9efff, #303a50); }
+        * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        body, :host { margin: 0; color: var(--text); background: var(--bg); }
+        #connection { position: absolute; top: 16px; right: 20px; display: flex; align-items: center; gap: 12px; }
+        #status { margin-left: auto; font-size: 13px; color: var(--muted); }
+        main { height: 100%; overflow: auto; display: grid; place-items: center; padding: 16px; }
+        main:has(> form:not([hidden])) { background: var(--vscode-editor-background); }
+        form {
+            width: min(420px, 100%); padding: 20px;
+            color: var(--vscode-foreground); background: var(--vscode-editorWidget-background);
+            border: 1px solid var(--vscode-widget-border, transparent);
+            border-radius: var(--vscode-cornerRadius-xLarge); box-shadow: var(--vscode-shadow-lg);
+        }
+        form h1 { font-size: 16px; font-weight: 600; margin: 0 0 16px; }
+        label { display: block; margin-top: 12px; }
+        input, button { font: inherit; border-radius: var(--vscode-cornerRadius-small); }
+        input {
+            display: block; width: 100%; margin-top: 5px; padding: 4px 6px; line-height: 18px;
+            color: var(--vscode-input-foreground); background: var(--vscode-input-background);
+            border: 1px solid var(--vscode-input-border, transparent);
+        }
+        input:focus, button:focus-visible { outline: 1px solid var(--vscode-focusBorder); }
+        input:focus { outline-offset: -1px; }
+        .actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+        button { cursor: pointer; }
+        form button {
+            padding: 4px 12px; font-size: 12px; line-height: 16px; outline-offset: 1px;
+            color: var(--vscode-button-foreground); background: var(--vscode-button-background);
+            border: 1px solid var(--vscode-button-border, transparent);
+        }
+        form button:hover { background: var(--vscode-button-hoverBackground); }
+        #cancel {
+            color: var(--vscode-button-secondaryForeground); background: var(--vscode-button-secondaryBackground);
+            border-color: var(--vscode-button-secondaryBorder, var(--vscode-button-border, transparent));
+        }
+        #cancel:hover { background: var(--vscode-button-secondaryHoverBackground); }
+        #projects { width: min(840px, 100%); text-align: center; font: 14px system-ui, sans-serif; }
+        #projects h1 { font-size: 23px; letter-spacing: -.7px; margin: 0 0 24px; }
+        #projects button { color: inherit; font-weight: 500; border-radius: 6px; }
+        #choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 124px)); justify-content: center; gap: 32px 16px; }
+        #choices button { display: flex; align-items: center; flex-direction: column; gap: 9px; background: transparent; border: none; padding: 4px; font-size: 13px; overflow-wrap: anywhere; }
+        .recent { position: relative; }
+        #choices .recent button:first-child { width: 100%; }
+        #choices .remove { position: absolute; top: 0; right: 0; padding: 0 5px; font-size: 18px; }
+        #choices i { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 15px; background: var(--panel); color: var(--accent); border: 1px solid var(--line); font: 500 30px system-ui; }
+        #choices button:is(:hover,:focus-visible) i { background: var(--hover); border-color: var(--accent); }
+        #choices svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+        #choices span { color: var(--muted); font-size: 12px; }
+        #error { position: fixed; bottom: 34px; padding: 12px 18px; background: #89243a; color: white; border-radius: 6px; max-width: 95%; }
+    </style>
+    <script type="module" src="./client.ts"></script>
+</head>
+<body>
+    <main hidden>
+        <div id="connection">
+            <span id="status" role="status"></span>
+        </div>
+        <form id="connect" hidden>
+            <h1>Connect to a server</h1>
+            <label>API address<input id="address" type="url" value="http://127.0.0.1:8787" required></label>
+            <label>Access token<input id="token" type="password" autocomplete="off" required></label>
+            <div class="actions">
+                <button>Connect</button>
+                <button type="button" id="cancel">Cancel</button>
+            </div>
+        </form>
+        <section id="projects">
+            <h1>Projects</h1>
+            <div id="choices">
+                <button id="folder"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></i>Open Folder</button>
+                <button id="remote"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8m-4-3v3M6 9l3 2-3 2m6 0h5"/></svg></i>Connect to Server</button>
+            </div>
+        </section>
+        <div id="error" role="alert" hidden></div>
+    </main>
+</body>
+</html>

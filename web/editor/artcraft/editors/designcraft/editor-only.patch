@@ -1,0 +1,240 @@
+diff --git a/apps/designcraft-web/src/web.rs b/apps/designcraft-web/src/web.rs
+index 29a91a0..8a919d0 100644
+--- a/apps/designcraft-web/src/web.rs
++++ b/apps/designcraft-web/src/web.rs
+@@ -64,5 +64,5 @@ pub fn start() {
+             create.instance_descriptor.backends = eframe::wgpu::Backends::GL;
+         }
+-        let runner = eframe::WebRunner::new();
++        let runner = RUNNER.with(Clone::clone);
+         let creator_graphics = graphics.clone();
+         let result = runner
+@@ -71,4 +71,5 @@ pub fn start() {
+                 options,
+                 Box::new(move |cc| {
++                    INITIAL_VIEW.set(Some(cc.egui_ctx.clone()));
+                     if let Some(rs) = &cc.wgpu_render_state {
+                         log::info!("designcraft-web: wgpu backend {:?}", rs.adapter.get_info().backend);
+@@ -81,5 +82,4 @@ pub fn start() {
+                     let inbox: Inbox = Inbox::default();
+                     let loose_drops = LooseDrops::default();
+-                    install_folder_drop(inbox.clone(), cc.egui_ctx.clone(), loose_drops.clone());
+                     let mut app = DesignApp::new(Session::new(), services(inbox.clone(), cc.egui_ctx.clone()));
+                     // The preferences saved by an earlier visit (as the desktop app reads prefs.json).
+@@ -97,5 +97,6 @@ pub fn start() {
+                     // one): the whole interface is the framework's, in the browser as on the desktop.
+                     app.install_framework(&cc.egui_ctx);
+-                    if has_query_flag(&query(), "sample") {
++                    app.embedded = true;
++                    if !app.embedded && has_query_flag(&query(), "sample") {
+                         let _ = app.run("file.newSample", serde_json::json!({}));
+                     }
+@@ -949,2 +950,4 @@ async fn read_dropped(roots: Vec<wasm_bindgen::JsValue>) -> (Vec<(String, Vec<u8
+     (out, partial)
+ }
++
++include!("../../../document.rs");
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index fe88927..aef23e0 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -187,4 +187,5 @@ impl DesignApp {
+             pending_window_commands: vec![],
+             native_menu: false,
++            embedded: false,
+             native_shortcuts: Default::default(),
+             keymap: crate::keys::new_keymap(craft_keymap::Overrides::new()),
+diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
+index 568a1f3..631c232 100644
+--- a/crates/ui-egui/src/app/commands.rs
++++ b/crates/ui-egui/src/app/commands.rs
+@@ -4,4 +4,7 @@ impl DesignApp {
+     /// THE entry point for every action (menus, shortcuts, palette, panels, control channel).
+     pub fn run(&mut self, id: &str, params: Value) -> Result<Value, String> {
++        if self.host_navigation(id) || (self.embedded && self.session.active().is_some() && matches!(id, "file.openBytes" | "file.openPackage")) {
++            return Err("Document navigation is managed by the host.".into());
++        }
+         if let Some(r) = menus::run_ui(self, id, &params) {
+             return r;
+diff --git a/crates/ui-egui/src/app/frame.rs b/crates/ui-egui/src/app/frame.rs
+index 1870e81..008ae1e 100644
+--- a/crates/ui-egui/src/app/frame.rs
++++ b/crates/ui-egui/src/app/frame.rs
+@@ -198,8 +198,10 @@ impl DesignApp {
+         let t = theme::Tokens::get(ui.ctx());
+         if self.session.active().is_none() {
+-            chrome::start_screen(self, ui);
++            if !self.embedded {
++                chrome::start_screen(self, ui);
++            }
+             return;
+         }
+-        if !presenting {
++        if !presenting && !self.embedded {
+             chrome::doc_tabs(self, ui);
+         }
+diff --git a/crates/ui-egui/src/chrome/app_bar.rs b/crates/ui-egui/src/chrome/app_bar.rs
+index 05ad5f2..1dab307 100644
+--- a/crates/ui-egui/src/chrome/app_bar.rs
++++ b/crates/ui-egui/src/chrome/app_bar.rs
+@@ -170,13 +170,19 @@ mod framework {
+         let lang = &app.ui.language;
+         let mut hidden = 0;
++        let mut group_visible = false;
+         for (i, it) in items.iter().enumerate() {
+             match it {
+                 Item::Sep => {
+-                    if menus::has_shown_item(app, &items[i + 1..]) {
++                    if (!app.embedded || group_visible) && menus::has_shown_item(app, &items[i + 1..]) {
+                         Divider::horizontal().show(ui);
+                     }
++                    group_visible = false;
+                 }
+                 Item::Sub(name, children) => {
+                     let sub = format!("{path}/{name}");
++                    if app.embedded && (sub == menus::OPEN_RECENT || sub == "Window/Arrange") {
++                        continue;
++                    }
++                    group_visible = true;
+                     let shown = crate::i18n::tr(lang, name).to_owned();
+                     let _ = Menu::submenu_row(ui, shown, |ui, _| {
+@@ -211,4 +217,5 @@ mod framework {
+                 Item::Cmd { label, .. } if !app.ui.show_full_menus && app.ui.hidden_menu_items.contains(&menus::menu_key(path, label)) => hidden += 1,
+                 Item::Cmd { label, id, params, .. } => {
++                    group_visible = true;
+                     let text = match id.as_str() {
+                         "window.workspace" => format!("[{}]", crate::i18n::workspace_name(lang, label)),
+@@ -422,14 +429,16 @@ mod framework {
+                 |ui, _| {
+                     app_mark(crate::channel::current()).show(ui);
+-                    let home = {
+-                        IconButton::new(IconSpec::svg(crate::icons::id("home")))
+-                            .id_salt("app_bar_home")
+-                            .label(tr("Home"))
+-                            .tooltip(tr("Home"))
+-                            .selected(no_doc)
+-                            .show(ui)
+-                    };
+-                    if home.clicked() {
+-                        asks.borrow_mut().push(Ask::Home);
++                    if !app_ref.embedded {
++                        let home = {
++                            IconButton::new(IconSpec::svg(crate::icons::id("home")))
++                                .id_salt("app_bar_home")
++                                .label(tr("Home"))
++                                .tooltip(tr("Home"))
++                                .selected(no_doc)
++                                .show(ui)
++                        };
++                        if home.clicked() {
++                            asks.borrow_mut().push(Ask::Home);
++                        }
+                     }
+                     if !native_menu {
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index df256f7..0e2ebea 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -335,4 +335,6 @@ pub struct DesignApp {
+     /// The host installed a native menu bar (macOS): don't draw menus in the window.
+     pub native_menu: bool,
++    /// The parent hosts a single document and owns document navigation.
++    pub embedded: bool,
+     /// The commands the native menu bar gives a key equivalent, with that shortcut: the egui
+     /// shortcut handler leaves that key to the bar and runs the command's other bindings itself.
+diff --git a/crates/ui-egui/src/menus/invoke.rs b/crates/ui-egui/src/menus/invoke.rs
+index 7a1e20f..28bd299 100644
+--- a/crates/ui-egui/src/menus/invoke.rs
++++ b/crates/ui-egui/src/menus/invoke.rs
+@@ -21,5 +21,5 @@ pub fn close_document(app: &mut DesignApp, index: Option<usize>) {
+ /// opens a dialog built from its parameter documentation (see [`crate::dialogs::command_fields`]).
+ pub fn activate(app: &mut DesignApp, id: &str, params: &Value) {
+-    if waits_for_ime(app, id) {
++    if app.host_navigation(id) || waits_for_ime(app, id) {
+         return;
+     }
+diff --git a/crates/ui-egui/src/menus/quick_apply.rs b/crates/ui-egui/src/menus/quick_apply.rs
+index e31ae19..b33defa 100644
+--- a/crates/ui-egui/src/menus/quick_apply.rs
++++ b/crates/ui-egui/src/menus/quick_apply.rs
+@@ -30,5 +30,5 @@ pub fn palette(app: &mut DesignApp, ctx: &egui::Context) {
+         for item in quick_apply_items(&app.session, "", crate::cjk_features(app)) {
+             let command = CommandRef::new(listed_command(&item.id));
+-            if !suggested.contains(&command) {
++            if !app.host_navigation(&command.id) && !suggested.contains(&command) {
+                 suggested.push(command);
+             }
+@@ -98,5 +98,5 @@ pub(super) fn palette_entries(app: &DesignApp, shown: &[QuickType]) -> Vec<HelpE
+     }
+     if shown.contains(&QuickType::Commands) {
+-        let commands = quick_commands().filter(|(id, _, _)| cjk || !CJK_ONLY.contains(id));
++        let commands = quick_commands().filter(|(id, _, _)| !app.host_navigation(id) && (cjk || !CJK_ONLY.contains(id)));
+         out.extend(commands.map(|(id, label, _)| {
+             HelpEntry::new(CommandRef::new(listed_command(id)), crate::i18n::tr(lang, label).to_owned())
+diff --git a/crates/ui-egui/src/menus/ui_commands.rs b/crates/ui-egui/src/menus/ui_commands.rs
+index 11518a8..34123ea 100644
+--- a/crates/ui-egui/src/menus/ui_commands.rs
++++ b/crates/ui-egui/src/menus/ui_commands.rs
+@@ -1,4 +1,32 @@
+ use super::DesignApp;
+
++impl DesignApp {
++    pub(crate) fn host_navigation(&self, id: &str) -> bool {
++        self.embedded
++            && matches!(
++                id,
++                "app.saveDialog"
++                    | "app.saveAsDialog"
++                    | "app.newDocumentDialog"
++                    | "app.openDialog"
++                    | "app.openPackageFolder"
++                    | "app.openRecent"
++                    | "app.quit"
++                    | "file.new"
++                    | "file.newSample"
++                    | "file.open"
++                    | "file.openRecent"
++                    | "file.openIdml"
++                    | "file.clearRecent"
++                    | "file.close"
++                    | "window.nextDocument"
++                    | "window.previousDocument"
++                    | "window.newWindow"
++                    | "window.split"
++                    | "window.close"
++            )
++    }
++}
++
+ /// Menu and Quick Apply entries that only CJK typesetting uses: hidden unless
+ /// [`crate::cjk_features`]. The commands still run from scripts, the control channel and MCP.
+@@ -8,4 +36,7 @@ pub const CJK_ONLY: &[&str] = &["type.tateChuYoko", "app.rubyDialog", "type.kent
+ /// ones need [`crate::cjk_features`]).
+ pub fn shown(app: &DesignApp, id: &str) -> bool {
++    if app.host_navigation(id) {
++        return false;
++    }
+     // Only a browser needs the package handed over: the desktop app looks beside the file.
+     if id == "app.openPackageFolder" {
+diff --git a/apps/designcraft-web/Cargo.toml b/apps/designcraft-web/Cargo.toml
+--- a/apps/designcraft-web/Cargo.toml
++++ b/apps/designcraft-web/Cargo.toml
+@@ -33 +33,4 @@
+ web-sys = { version = "0.3", features = ["Event", "EventTarget", "Window", "Document", "Element", "HtmlElement", "HtmlCanvasElement", "HtmlAnchorElement", "Blob", "BlobPropertyBag", "Url", "Location", "CssStyleDeclaration", "HtmlInputElement", "FileList", "File", "Storage", "MediaQueryList"] }
++
++[dependencies.vswork-artcraft]
++path = "../../../../artcraft"
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -3044,2 +3044,3 @@
+  "serde_json",
++ "vswork-artcraft",
+  "wasm-bindgen",
+@@ -8521,2 +8522,6 @@
+
++[[package]]
++name = "vswork-artcraft"
++version = "0.1.0"
++
+ [[package]]

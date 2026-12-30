@@ -1,0 +1,26 @@
+{
+	"compilerOptions": {
+		"module": "preserve",
+		"allowImportingTsExtensions": true,
+		"target": "es2024",
+		"strict": true,
+		"noUnusedParameters": false,
+		"noUnusedLocals": true,
+		"noEmit": true,
+		"skipLibCheck": true,
+		"types": [
+			"bun",
+			"node"
+		],
+		"lib": [
+			"esnext", // for #201187
+			"dom"
+		]
+	},
+	"include": ["**/*.ts", "**/*.mts"],
+	"exclude": [
+		"node_modules",
+		"out",
+		"tools"
+	]
+}

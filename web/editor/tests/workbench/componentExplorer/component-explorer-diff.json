@@ -1,0 +1,32 @@
+{
+	"screenshotDir": ".screenshots",
+	"sessions": [
+		{
+			"name": "current"
+		},
+		{
+			"name": "baseline",
+			"source": {
+				"worktree": {
+					"ref": "HEAD",
+					"install": {
+						"command": "echo 'noop'"
+					}
+				}
+			}
+		}
+	],
+	"compare": {
+		"baseline": "baseline",
+		"current": "current"
+	},
+	"server": {
+		"type": "http",
+		"cmd": "bun server.mts",
+		"cwd": ".",
+		"wait": {
+			"stdout": "http://localhost:(?<port>\\d+)/"
+		},
+		"url": "http://localhost:${var:port}"
+	}
+}

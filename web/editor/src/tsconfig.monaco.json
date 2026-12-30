@@ -1,0 +1,14 @@
+{
+    "extends": "../build/config/tsconfig.base.json",
+    "compilerOptions": {
+        "types": ["@webgpu/types", "trusted-types", "wicg-file-system-access"],
+        "skipLibCheck": true
+    },
+    "include": [
+        "vs/base/browser/css.d.ts",
+        "vs/base/common/bootstrap.d.ts",
+        "vs/base/browser/editContext.d.ts",
+        "vs/editor/monaco.d.ts",
+        "vs/**/*.ts"
+    ]
+}

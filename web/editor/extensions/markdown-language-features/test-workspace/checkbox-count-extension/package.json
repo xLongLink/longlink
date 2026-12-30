@@ -1,0 +1,44 @@
+{
+  "name": "markdown-checkbox-count-demo",
+  "displayName": "Markdown Checkbox Count Demo",
+  "description": "Demonstrates a Markdown code block editor communicating with its extension host.",
+  "version": "0.0.1",
+  "publisher": "vscode-samples",
+  "private": true,
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "main": "./dist/extension.js",
+  "scripts": {
+    "build": "bun build src/extension.ts --target=node --format=cjs --external=vscode --outfile=dist/extension.js && bun build editor/main.ts --splitting --outdir=editor/dist --chunk-naming=chunks/[name]-[hash].[ext]"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "markdown.codeBlockEditorProviders": [
+      {
+        "id": "checkboxCount",
+        "runtimeKey": "checkbox-count-v1",
+        "selector": {
+          "language": "checkbox-count"
+        },
+        "source": {
+          "kind": "exportApi",
+          "apiVersion": 2
+        },
+        "contentType": "text",
+        "initialHeight": 84
+      }
+    ]
+  },
+  "dependencies": {
+    "@vscode/web-editors": "^0.0.2-41",
+    "zod": "^4.4.3"
+  }
+}

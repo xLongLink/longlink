@@ -1,0 +1,143 @@
+diff --git a/apps/gridcraft-web/src/web.rs b/apps/gridcraft-web/src/web.rs
+index 428772f..bc39f13 100644
+--- a/apps/gridcraft-web/src/web.rs
++++ b/apps/gridcraft-web/src/web.rs
+@@ -45,5 +45,7 @@ pub fn start() {
+         let bridge = crate::host::Bridge::detect(&canvas);
+         let app_bridge = bridge.clone();
+-        let result = eframe::WebRunner::new()
++        let runner = eframe::WebRunner::new();
++        vswork_artcraft::dispose_on_close!(canvas, runner);
++        let result = runner
+             .start(
+                 canvas,
+@@ -69,5 +71,8 @@ pub fn start() {
+                     // can leave the title bar and/or the File tab undrawn (`Chrome`, #1877). An unknown value keeps
+                     // everything, as the default does.
+-                    if let Some(chrome) = query_param("chrome") {
++                    if app_bridge.is_some() {
++                        app.embedded = true;
++                        app.chrome = gridcraft_ui_egui::Chrome { title_bar: false, file_tab: false };
++                    } else if let Some(chrome) = query_param("chrome") {
+                         match chrome.as_str() {
+                             "none" => app.chrome = gridcraft_ui_egui::Chrome { title_bar: false, file_tab: false },
+@@ -145,5 +150,5 @@ impl eframe::App for WebShell {
+     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+         let dropped = ctx.input_mut(|i| std::mem::take(&mut i.raw.dropped_files));
+-        for f in dropped {
++        for f in dropped.into_iter().filter(|_| !self.app.embedded) {
+             let inbox = self.inbox.clone();
+             let ctx = ctx.clone();
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index e5480eb..4200d86 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -33,4 +33,5 @@ impl SheetApp {
+             ui: UiState::default(),
+             chrome: Chrome::default(),
++            embedded: false,
+             views: HashMap::new(),
+             editor: None,
+diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
+index 68694b0..d990c83 100644
+--- a/crates/ui-egui/src/app/commands.rs
++++ b/crates/ui-egui/src/app/commands.rs
+@@ -18,7 +18,21 @@ impl SheetApp {
+
+     pub(super) fn run_command(&mut self, id: &str, params: Json) -> Result<Json, String> {
++        if self.embedded && id == "file.save" && let Some(name) = params["path"].as_str() {
++            let result = self.run("file.saveBytes", json!({"format": "xlsx"}))?;
++            let bytes = result["base64"].as_str().and_then(gridcraft_engine::io::base64_decode).ok_or("Missing workbook")?;
++            let send = self.services.download.as_ref().ok_or("Missing host")?;
++            send(name, &bytes);
++            return Ok(Json::Null);
++        }
+         let switches_window = id.starts_with("window.")
+             || matches!(id, "view.newWindow" | "view.hideWindow" | "view.unhideWindow")
+             || (id == "view.switchWindows" && ["window", "doc"].iter().any(|k| params.get(*k).is_some_and(|d| !d.is_null())));
++        if self.embedded
++            && (switches_window
++                || matches!(id, "view.switchWindows" | "view.arrangeAll" | "file.new" | "file.close" | "file.saveAs" | "ui.backstage")
++                || (id == "file.open" && !params["base64"].is_string()))
++        {
++            return Err("The parent manages workbooks.".into());
++        }
+         if id.starts_with("file.") || switches_window {
+             self.settle_drafts()?;
+@@ -148,5 +162,5 @@ impl SheetApp {
+         // Switch Windows with no window named (key tip, command search) opens the View tab's
+         // list to choose from; programmatic callers of `run` get the list back.
+-        if id == "view.switchWindows" && ["window", "doc"].iter().all(|k| params.get(*k).is_none_or(Json::is_null)) {
++        if !self.embedded && id == "view.switchWindows" && ["window", "doc"].iter().all(|k| params.get(*k).is_none_or(Json::is_null)) {
+             self.ui.ribbon_tab = "View".into();
+             self.ui.ribbon_collapsed = false;
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index cee822b..97cfccd 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -248,4 +248,5 @@ pub struct SheetApp {
+     /// The window chrome to draw (see [`Chrome`]).
+     pub chrome: Chrome,
++    pub embedded: bool,
+     /// Scroll position per (window id, sheet uid): each sheet keeps its own when sheets are
+     /// inserted, deleted or moved.
+diff --git a/crates/ui-egui/src/ribbon/view.rs b/crates/ui-egui/src/ribbon/view.rs
+index e803d11..adc6542 100644
+--- a/crates/ui-egui/src/ribbon/view.rs
++++ b/crates/ui-egui/src/ribbon/view.rs
+@@ -71,13 +71,15 @@ pub(super) fn view(app: &mut SheetApp, ui: &mut Ui) {
+     }
+     sep(ui);
+-    let __k = big_button(ui, Icon::NewFile, "New\nWindow", "New Window", false);
+-    control_keytip(app, ui, &__k, "view.newWindow");
+-    if __k.clicked() {
+-        act(app, "view.newWindow", json!({}));
+-    }
+-    let __k = big_button(ui, Icon::Table, "Arrange\nAll", "Arrange All", false);
+-    control_keytip(app, ui, &__k, "view.arrangeAll");
+-    if __k.clicked() {
+-        app.open_dialog("arrangeAll", json!({}));
++    if !app.embedded {
++        let __k = big_button(ui, Icon::NewFile, "New\nWindow", "New Window", false);
++        control_keytip(app, ui, &__k, "view.newWindow");
++        if __k.clicked() {
++            act(app, "view.newWindow", json!({}));
++        }
++        let __k = big_button(ui, Icon::Table, "Arrange\nAll", "Arrange All", false);
++        control_keytip(app, ui, &__k, "view.arrangeAll");
++        if __k.clicked() {
++            app.open_dialog("arrangeAll", json!({}));
++        }
+     }
+     let fp = big_button(ui, Icon::Freeze, "Freeze\nPanes", "Freeze Panes", true);
+@@ -99,5 +101,7 @@ pub(super) fn view(app: &mut SheetApp, ui: &mut Ui) {
+         );
+     });
+-    switch_windows(app, ui);
++    if !app.embedded {
++        switch_windows(app, ui);
++    }
+     ui.vertical(|ui| {
+         let label_response = ui.label(lang.tr("Display theme"));
+diff --git a/apps/gridcraft-web/Cargo.toml b/apps/gridcraft-web/Cargo.toml
+--- a/apps/gridcraft-web/Cargo.toml
++++ b/apps/gridcraft-web/Cargo.toml
+@@ -33 +33,4 @@
+ web-sys = { version = "0.3", features = ["Window", "Document", "Element", "Event", "EventTarget", "HtmlElement", "HtmlCanvasElement", "HtmlAnchorElement", "HtmlIFrameElement", "Blob", "BlobPropertyBag", "Url", "Location", "CssStyleDeclaration", "Clipboard", "ClipboardItem", "Navigator", "MessageEvent", "UrlSearchParams", "AddEventListenerOptions", "Storage", "CustomEvent", "CustomEventInit"] }
++
++[dependencies.vswork-artcraft]
++path = "../../../../artcraft"
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -3070,2 +3070,3 @@
+  "serde_json",
++ "vswork-artcraft",
+  "wasm-bindgen",
+@@ -7271,2 +7272,6 @@
+
++[[package]]
++name = "vswork-artcraft"
++version = "0.1.0"
++
+ [[package]]

@@ -1,0 +1,135 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+import { Schemas } from '@vswork/core/common/network.js';
+import { isString } from '@vswork/core/common/types.js';
+import { URI } from '@vswork/core/common/uri.js';
+import { LinkComputer } from '@vswork/editor/common/languages/linkComputer.js';
+import { ITerminalBackend, ITerminalLogService } from '@vswork/platform/terminal/common/terminal.js';
+import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+import type { IBufferLine, Terminal } from '@xterm/xterm';
+
+import { ITerminalProcessManager } from '../../../terminal/common/terminal.js';
+import { ITerminalLinkDetector, ITerminalLinkResolver, ITerminalSimpleLink, TerminalBuiltinLinkType } from './links.js';
+import { TerminalLinkLine } from './terminalLinkHelpers.js';
+import { getTerminalLinkType } from './terminalLocalLinkDetector.js';
+
+const Constants = {
+    /**
+     * The maximum number of links in a line to resolve against the file system. This limit is put
+     * in place to avoid sending excessive data when remote connections are in place.
+     */
+    MaxResolvedLinksInLine: 10
+} as const;
+
+export class TerminalUriLinkDetector implements ITerminalLinkDetector {
+    static id = 'uri';
+
+    // 2048 is the maximum URL length
+    readonly maxLinkLength = 2048;
+
+    constructor(
+        readonly xterm: Terminal,
+        private readonly _processManager: Pick<
+            ITerminalProcessManager,
+            'initialCwd' | 'os' | 'remoteAuthority' | 'userHome'
+        > & { backend?: Pick<ITerminalBackend, 'getWslPath'> },
+        private readonly _linkResolver: ITerminalLinkResolver,
+        @ITerminalLogService private readonly _logService: ITerminalLogService,
+        @IUriIdentityService
+        private readonly _uriIdentityService: IUriIdentityService,
+        @IWorkspaceContextService
+        private readonly _workspaceContextService: IWorkspaceContextService
+    ) {}
+
+    async detect(lines: IBufferLine[], startLine: number): Promise<ITerminalSimpleLink[]> {
+        const links: ITerminalSimpleLink[] = [];
+
+        const linkLine = new TerminalLinkLine(lines, this.xterm.cols, startLine);
+        const computedLinks = LinkComputer.computeLinks({ getLineCount: () => 1, getLineContent: () => linkLine.text });
+
+        let resolvedLinkCount = 0;
+        this._logService.trace('terminalUriLinkDetector#detect computedLinks', computedLinks);
+        for (const computedLink of computedLinks) {
+            const bufferRange = linkLine.getBufferRange(computedLink.range);
+
+            // Check if the link is within the mouse position
+            const uri = computedLink.url
+                ? isString(computedLink.url)
+                    ? URI.parse(this._excludeLineAndColSuffix(computedLink.url))
+                    : computedLink.url
+                : undefined;
+
+            if (!uri) {
+                continue;
+            }
+
+            const text = computedLink.url?.toString() || '';
+
+            // Don't try resolve any links of excessive length
+            if (text.length > this.maxLinkLength) {
+                continue;
+            }
+
+            // Handle non-file scheme links
+            if (uri.scheme !== Schemas.file) {
+                links.push({ text, uri, bufferRange, type: TerminalBuiltinLinkType.Url });
+                continue;
+            }
+
+            // Filter out URI with unrecognized authorities
+            if (uri.authority.length !== 2 && uri.authority.endsWith(':')) {
+                continue;
+            }
+
+            // As a fallback URI, treat the authority as local to the workspace. This is required
+            // for `ls --hyperlink` support for example which includes the hostname in the URI like
+            // `file://Some-Hostname/mnt/c/foo/bar`.
+            const uriCandidates: URI[] = [uri];
+            if (uri.authority.length > 0) {
+                uriCandidates.push(URI.from({ ...uri, authority: undefined }));
+            }
+
+            // Iterate over all candidates, pushing the candidate on the first that's verified
+            this._logService.trace('terminalUriLinkDetector#detect uriCandidates', uriCandidates);
+            for (const uriCandidate of uriCandidates) {
+                const linkStat = await this._linkResolver.resolveLink(this._processManager, text, uriCandidate);
+
+                // Create the link if validated
+                if (linkStat) {
+                    const type = getTerminalLinkType(
+                        uriCandidate,
+                        linkStat.isDirectory,
+                        this._uriIdentityService,
+                        this._workspaceContextService
+                    );
+                    const simpleLink: ITerminalSimpleLink = {
+                        // Use computedLink.url if it's a string to retain the line/col suffix
+                        text: isString(computedLink.url) ? computedLink.url : linkStat.link,
+                        uri: uriCandidate,
+                        bufferRange,
+                        type
+                    };
+                    this._logService.trace('terminalUriLinkDetector#detect verified link', simpleLink);
+                    links.push(simpleLink);
+                    resolvedLinkCount++;
+                    break;
+                }
+            }
+
+            // Stop early if too many links exist in the line
+            if (++resolvedLinkCount >= Constants.MaxResolvedLinksInLine) {
+                break;
+            }
+        }
+
+        return links;
+    }
+
+    private _excludeLineAndColSuffix(path: string): string {
+        return path.replace(/:\d+(:\d+)?$/, '');
+    }
+}

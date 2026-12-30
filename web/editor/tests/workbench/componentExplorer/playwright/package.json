@@ -1,0 +1,14 @@
+{
+  "name": "code-oss-component-fixture-tests",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "bun run --bun playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "24.x"
+  }
+}

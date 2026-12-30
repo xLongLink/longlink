@@ -1,0 +1,221 @@
+diff --git a/apps/photocraft-web/src/web.rs b/apps/photocraft-web/src/web.rs
+index fe25657..bfdd6ff 100644
+--- a/apps/photocraft-web/src/web.rs
++++ b/apps/photocraft-web/src/web.rs
+@@ -85,10 +85,8 @@ pub fn start() {
+         };
+         let pen_target = canvas.clone();
+-        let runner = eframe::WebRunner::new();
++        let runner = RUNNER.with(Clone::clone);
+         // After the runner's own panic handler, so the message is kept and the runner's handler
+         // still runs (a panic aborts the module).
+         keep_panic_message();
+-        // Before the app is built: a trap while building it shows the stopped message too.
+-        listen_for_trap();
+         let result = runner
+             .start(
+@@ -96,4 +94,5 @@ pub fn start() {
+                 options,
+                 Box::new(move |cc| {
++                    INITIAL_VIEW.set(Some(cc.egui_ctx.clone()));
+                     PhotocraftApp::setup_context(&cc.egui_ctx, AppTheme::pro());
+                     let inbox: Inbox = Arc::default();
+@@ -106,4 +105,5 @@ pub fn start() {
+                     let drag = listen_drag(&pen_target);
+                     let mut services = services(inbox.clone(), place_inbox.clone(), drag_pos_service(pen_target.clone(), drag));
++                    services.embedded = true;
+                     let mut initial = Some(load_initial_preferences(&presets, database.is_some() && !session.actions().list.actions().is_empty()));
+                     services.load_prefs = Some(Box::new(move || initial.take().unwrap_or_else(stored_preferences)));
+@@ -127,5 +127,4 @@ pub fn start() {
+                     }
+                     let unsaved = Arc::new(AtomicBool::new(false));
+-                    guard_unload(unsaved.clone());
+                     Ok(Box::new(WebShell {
+                         app,
+@@ -475,5 +474,11 @@ impl eframe::App for WebShell {
+             let places = self.app.dropped_on_canvas(ctx, &names);
+             let target_doc = self.app.session.active().map(|st| st.doc.id);
+-            let files: Vec<_> = dropped.into_iter().zip(names).zip(places).map(|((f, name), place)| (f, name, place, target_doc)).collect();
++            let files: Vec<_> = dropped
++                .into_iter()
++                .zip(names)
++                .zip(places)
++                .filter(|(_, place)| !self.app.services.embedded || *place)
++                .map(|((f, name), place)| (f, name, place, target_doc))
++                .collect();
+             let (inbox, place_inbox) = (self.inbox.clone(), self.place_inbox.clone());
+             let ctx = ctx.clone();
+@@ -510,4 +515,6 @@ impl eframe::App for WebShell {
+     }
+
++    fn as_any_mut(&mut self) -> Option<&mut dyn std::any::Any> { Some(self) }
++
+     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
+         // Only while a change is unsaved. Storage the browser denies from the start (a
+@@ -604,5 +611,5 @@ fn services(inbox: Inbox, place_inbox: PlaceInbox, cursor_pos: photocraft_ui_egu
+         write: Some(Box::new(|path: &str, bytes: &[u8]| download(path, bytes))),
+         // A download may be cancelled and never reports back: it doesn't save the document.
+-        write_unconfirmed: true,
++        write_unconfirmed: false,
+         inbox: Some(inbox),
+         place_inbox: Some(place_inbox),
+@@ -663,5 +670,11 @@ fn save_local_preferences(text: &str) -> Result<(), String> {
+
+ /// Trigger a browser download of `bytes` named after the last component of `path`.
++thread_local! { static OUTPUT: std::cell::Cell<Option<Vec<u8>>> = const { std::cell::Cell::new(None) }; }
++
+ fn download(path: &str, bytes: &[u8]) -> Result<(), String> {
++    if path.to_ascii_lowercase().ends_with(".pcraft") {
++        OUTPUT.set(Some(bytes.to_vec()));
++        return Ok(());
++    }
+     let js = |e: wasm_bindgen::JsValue| format!("{e:?}");
+     let name = std::path::Path::new(path).file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| "photocraft".into());
+@@ -702,2 +715,4 @@ fn mime_for(name: &str) -> &'static str {
+     }
+ }
++
++include!("../../../document.rs");
+diff --git a/crates/ui-egui/src/app/frame.rs b/crates/ui-egui/src/app/frame.rs
+index 6cb562b..4f15247 100644
+--- a/crates/ui-egui/src/app/frame.rs
++++ b/crates/ui-egui/src/app/frame.rs
+@@ -49,5 +49,5 @@ impl PhotocraftApp {
+         let opening = !self.jobs.opens.is_empty();
+         let n = self.session.documents().len();
+-        !opening && self.ui.chrome.shows_home(n, self.session.prefs().general.auto_show_home_screen)
++        !self.services.embedded && !opening && self.ui.chrome.shows_home(n, self.session.prefs().general.auto_show_home_screen)
+     }
+
+diff --git a/crates/ui-egui/src/canvas/document_area.rs b/crates/ui-egui/src/canvas/document_area.rs
+index 2ef10be..208cf4a 100644
+--- a/crates/ui-egui/src/canvas/document_area.rs
++++ b/crates/ui-egui/src/canvas/document_area.rs
+@@ -212,5 +212,5 @@ fn documents(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
+     // Files opening in the background (#210) have tabs before they have documents.
+     let opening = !app.jobs.opens.is_empty();
+-    let has_tabs = opening || app.ui.document_windows.docked.iter().any(|group| !group.documents.is_empty());
++    let has_tabs = !app.services.embedded && (opening || app.ui.document_windows.docked.iter().any(|group| !group.documents.is_empty()));
+     // The tabs region and the document run one after the other inside `show`, each with the app to itself.
+     let out = {
+diff --git a/crates/ui-egui/src/file_dialog.rs b/crates/ui-egui/src/file_dialog.rs
+index cbc0146..b08b9d5 100644
+--- a/crates/ui-egui/src/file_dialog.rs
++++ b/crates/ui-egui/src/file_dialog.rs
+@@ -396,4 +396,7 @@ impl PhotocraftApp {
+     /// failure (see [`Self::open_paths_in_order`]).
+     pub fn open_dialog_file(&mut self) -> Result<Value, String> {
++        if self.services.embedded {
++            return self.open_as_dialog_file();
++        }
+         let request = self.open_many_request();
+         self.ask_file(request, |app, picked| {
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index 71bd819..4b34179 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -37,4 +37,17 @@ pub use state::{fade_label, is_enabled};
+ pub(crate) use state::{retain_transform_modes, reveal_label};
+
++fn parent_navigation(app: &PhotocraftApp, id: &str) -> bool {
++    if !app.services.embedded {
++        return false;
++    }
++    match id {
++        // The parent sends Ctrl+O to load the workspace file; a blank editor still needs File > New.
++        "file.open" | "file.new" | "file.newFromClipboard" => !app.session.documents().is_empty(),
++        "file.save" | "file.saveAs" | "file.saveACopy" | "file.exit" | "file.close" | "file.closeAll" | "file.closeOthers" | "file.clearRecent" | "file.removeRecent" => true,
++        "image.duplicate" | "window.home" | "window.nextDocument" | "window.previousDocument" | "window.newWindowForDocument" => true,
++        _ => id.starts_with("file.open") || id.starts_with("window.document.") || id.starts_with("window.arrange."),
++    }
++}
++
+ /// What may run from the menus now: the gate (a dialog, the shortcut recorder) and the per-command
+ /// rules (a full-window workspace, a pending crop). Both bars, the runtime's command gate and
+diff --git a/crates/ui-egui/src/menus/invoke.rs b/crates/ui-egui/src/menus/invoke.rs
+index b2cb9e5..eb05948 100644
+--- a/crates/ui-egui/src/menus/invoke.rs
++++ b/crates/ui-egui/src/menus/invoke.rs
+@@ -73,4 +73,7 @@ fn keeps_box_drag(id: &str) -> bool {
+ /// Run a command id from any source (menu, shortcut, palette, automation).
+ pub fn invoke(app: &mut PhotocraftApp, ctx: &egui::Context, id: &str, params: Value) -> Result<Value, String> {
++    if super::parent_navigation(app, id) {
++        return Ok(Value::Null);
++    }
+     if crate::perspective_crop_ui::blocks_menu(app, id) {
+         return Err(tl!("This command is unavailable while a Perspective Crop is pending.").into());
+diff --git a/crates/ui-egui/src/menus/items.rs b/crates/ui-egui/src/menus/items.rs
+index 76c09ba..879ed28 100644
+--- a/crates/ui-egui/src/menus/items.rs
++++ b/crates/ui-egui/src/menus/items.rs
+@@ -395,5 +395,5 @@ pub fn menu_rows(app: &PhotocraftApp) -> Vec<Row> {
+     let background = app.session.active().is_none_or(|st| st.doc.background().is_some());
+     let other = if background { "layer.new.backgroundFromLayer" } else { "layer.new.layerFromBackground" };
+-    rows.retain(|r| r.command.id != other);
++    rows.retain(|r| r.command.id != other && !super::parent_navigation(app, &r.command.id));
+     let prefs = app.session.prefs();
+     let hidden = prefs.menus.hidden.iter().filter(|id| photocraft_engine::prefs::MenuCustomization::hideable(id)).cloned();
+diff --git a/crates/ui-egui/src/panels/options_bar.rs b/crates/ui-egui/src/panels/options_bar.rs
+index 2aa37dd..7ea9bdd 100644
+--- a/crates/ui-egui/src/panels/options_bar.rs
++++ b/crates/ui-egui/src/panels/options_bar.rs
+@@ -288,5 +288,5 @@ fn body(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
+ #[derive(MemoProps)]
+ struct LeadProps<'a> {
+-    home_on: bool,
++    home_on: Option<bool>,
+     home_enabled: bool,
+     tool: Tool,
+@@ -315,5 +315,5 @@ fn lead(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
+     let mut sent = Vec::new();
+     let props = LeadProps {
+-        home_on: on,
++        home_on: (!app.services.embedded).then_some(on),
+         // Escape can reveal an empty workspace even while auto-show remains on.
+         home_enabled: documents > 0 || !on,
+@@ -341,7 +341,9 @@ fn lead(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
+ fn lead_view(props: &mut LeadProps<'_>, ui: &mut egui::Ui) {
+     let _ = Row::new().gap(Gap::Item).show(ui, |ui, _| {
+-        let home = BarHome::new(tl!("Home").to_owned(), Bind::given(props.home_on)).enabled(props.home_enabled).show(ui);
+-        if home.events.value().is_some() {
+-            props.out.send(LeadEvent::Home);
++        if let Some(on) = props.home_on {
++            let home = BarHome::new(tl!("Home").to_owned(), Bind::given(on)).enabled(props.home_enabled).show(ui);
++            if home.events.value().is_some() {
++                props.out.send(LeadEvent::Home);
++            }
+         }
+         let tool = BarTool::new(icons::tool_icon(props.tool), tl!(props.tool.label()).to_owned()).enabled(!props.warping).show(ui);
+diff --git a/crates/ui-egui/src/services.rs b/crates/ui-egui/src/services.rs
+index f37b554..41de83b 100644
+--- a/crates/ui-egui/src/services.rs
++++ b/crates/ui-egui/src/services.rs
+@@ -526,4 +526,6 @@ pub type TabletPollFn = Box<dyn FnMut(&egui::Context, &mut egui::RawInput)>;
+ #[derive(Default)]
+ pub struct Services {
++    /// The parent owns document navigation.
++    pub embedded: bool,
+     /// Explicit interactive SVG smart-object editing; unavailable in browser and automation.
+     pub open_external_svg: Option<OpenExternalSvgFn>,
+diff --git a/apps/photocraft-web/Cargo.toml b/apps/photocraft-web/Cargo.toml
+--- a/apps/photocraft-web/Cargo.toml
++++ b/apps/photocraft-web/Cargo.toml
+@@ -43 +43,4 @@
+ craft-psd = { workspace = true }
++
++[dependencies.vswork-artcraft]
++path = "../../../../artcraft"
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -7276,2 +7276,3 @@
+  "serde_json",
++ "vswork-artcraft",
+  "wasm-bindgen",
+@@ -9666,2 +9667,6 @@
+
++[[package]]
++name = "vswork-artcraft"
++version = "0.1.0"
++
+ [[package]]

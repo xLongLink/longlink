@@ -1,0 +1,25 @@
+{
+  "extends": "./build/config/tsconfig.base.json",
+  "compilerOptions": {
+    "strict": true,
+    "skipLibCheck": true,
+    "module": "Preserve",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "types": ["bun", "@webgpu/types", "mocha", "semver", "sinon", "trusted-types", "wicg-file-system-access"],
+    "allowJs": true,
+    "resolveJsonModule": true,
+    "noEmit": true
+  },
+  "include": [
+    "src/*.ts",
+    "src/vs/workbench/workbench.web.main.internal.ts",
+    "src/vs/editor/monaco.d.ts",
+    "src/vs/base/**/*.d.ts",
+    "src/vs/workbench/**/*.d.ts",
+    "tests/*.ts",
+    "dev.ts",
+    "build.ts",
+    "build/workbench/source-map-vlq.d.ts"
+  ]
+}

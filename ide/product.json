@@ -1,0 +1,17 @@
+{
+  "nameShort": "VSWork",
+  "nameLong": "VSWork",
+  "applicationName": "work",
+  "dataFolderName": ".vswork",
+  "licenseName": "MIT",
+  "licenseUrl": "https://github.com/xLongLink/vswork/blob/main/LICENSE",
+  "serverLicenseUrl": "https://github.com/xLongLink/vswork/blob/main/LICENSE",
+  "serverGreeting": [],
+  "serverLicense": [],
+  "serverLicensePrompt": "",
+  "serverApplicationName": "work-server",
+  "serverDataFolderName": ".vswork-server",
+  "tunnelApplicationName": "work-tunnel",
+  "reportIssueUrl": "https://github.com/xLongLink/vswork/issues/new",
+  "urlProtocol": "vswork"
+}

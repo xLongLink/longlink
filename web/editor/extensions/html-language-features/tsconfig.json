@@ -1,0 +1,9 @@
+{
+	"extends": "../../../build/tsconfig.json",
+	"compilerOptions": {
+		"typeRoots": ["../../../build/node_modules/@types"],
+		"types": ["node", "bun"],
+		"tsBuildInfoFile": "../../../.build/html-scripts.tsbuildinfo"
+	},
+	"include": ["esbuild*.mts"]
+}

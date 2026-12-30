@@ -1,0 +1,182 @@
+/* SPDX-License-Identifier: MIT */
+
+export const apps = {
+    wordcraft: { name: 'WordCraft', document: 'Word document', formats: ['docx', 'doc', 'odt', 'rtf'] },
+    gridcraft: {
+        name: 'GridCraft',
+        document: 'Spreadsheet',
+        formats: ['xlsx', 'xls', 'xlsm', 'xlsb', 'ods', 'csv', 'tsv', 'slk']
+    },
+    deckcraft: {
+        name: 'DeckCraft',
+        document: 'Presentation',
+        formats: ['pptx', 'deckcraft', 'potx', 'ppsx', 'ppt', 'pot', 'pps']
+    },
+    cadcraft: { name: 'CADCraft', document: 'CAD drawing', formats: ['dxf', 'dwg'] },
+    figcraft: { name: 'FigCraft', document: 'Interface design', formats: ['figcraft', 'fig'] },
+    pdfcraft: { name: 'PdfCraft', document: 'PDF document', formats: ['pdf'] },
+    vectorcraft: {
+        name: 'VectorCraft',
+        document: 'Vector drawing',
+        formats: ['vectorcraft', 'svg', 'svgz', 'ai', 'eps', 'emf', 'wmf', 'jxl']
+    },
+    anicraft: { name: 'AniCraft', document: 'Animation', formats: ['anicraft', 'fla', 'xfl'] },
+    designcraft: { name: 'DesignCraft', document: 'Page layout', formats: ['designcraft', 'idml', 'indd'] },
+    effectcraft: { name: 'EffectCraft', document: 'Composition', formats: ['ecproj'] },
+    filmcraft: {
+        name: 'FilmCraft',
+        document: 'Video project',
+        formats: [
+            'fcproj',
+            'mp4',
+            'm4v',
+            'mov',
+            'mkv',
+            'webm',
+            'avi',
+            'mxf',
+            'mts',
+            'm2ts',
+            'm2t',
+            'mpg',
+            'mpeg',
+            'vob',
+            'tod',
+            'm2v',
+            'm1v',
+            'mpv',
+            '3gp',
+            'y4m',
+            'apv'
+        ]
+    },
+    lightcraft: {
+        name: 'LightCraft',
+        document: 'Raw photo',
+        formats: [
+            'lightcraft',
+            'dng',
+            'nef',
+            'cr2',
+            'arw',
+            'cr3',
+            'nrw',
+            'sr2',
+            'srf',
+            'raf',
+            'orf',
+            'rw2',
+            'rwl',
+            'raw',
+            'pef',
+            'srw',
+            'iiq',
+            'crw',
+            'mrw',
+            'x3f',
+            'kdc',
+            'mos',
+            'erf',
+            '3fr',
+            'fff',
+            'mef'
+        ]
+    },
+    materialcraft: { name: 'MaterialCraft', document: 'Material graph', formats: ['mcraft', 'sbs', 'mcmat'] },
+    photocraft: {
+        name: 'PhotoCraft',
+        document: 'Image',
+        formats: [
+            'pcraft',
+            'pdn',
+            'ora',
+            'xcf',
+            'xcfgz',
+            'kra',
+            'krz',
+            'psd',
+            'psb',
+            'psdt',
+            'png',
+            'jpg',
+            'jpeg',
+            'tif',
+            'tiff',
+            'tx',
+            'webp',
+            'gif',
+            'bmp',
+            'tga',
+            'ico',
+            'qoi',
+            'exr',
+            'hdr',
+            'pbm',
+            'pgm',
+            'ppm',
+            'pam',
+            'pfm',
+            'dds',
+            'fits',
+            'fit',
+            'fts',
+            'dpx',
+            'cin',
+            'dcm',
+            'dicom',
+            'dc3',
+            'iff',
+            'lbm',
+            'ilbm',
+            'afdesign',
+            'afphoto',
+            'afpub'
+        ]
+    },
+    soundcraft: {
+        name: 'SoundCraft',
+        document: 'Audio session',
+        formats: [
+            'scraft',
+            'scraftz',
+            'wav',
+            'wave',
+            'bwf',
+            'rf64',
+            'aif',
+            'aiff',
+            'aifc',
+            'flac',
+            'mp3',
+            'mp2',
+            'mp1',
+            'mpa',
+            'ogg',
+            'oga',
+            'opus',
+            'm4a',
+            'm4b',
+            'aac',
+            'adts',
+            'ac3',
+            'eac3',
+            'ec3',
+            'caf',
+            'mka',
+            'mid',
+            'midi',
+            'smf'
+        ]
+    },
+    texturecraft: {
+        name: 'TextureCraft',
+        document: 'Texture project',
+        formats: ['tcraft', 'glb', 'gltf', 'fbx', 'dae', 'usd', 'usda', 'usdc', 'usdz', 'abc', 'obj', 'ply', 'stl']
+    }
+};
+export type AppId = keyof typeof apps;
+export const appIds = Object.keys(apps) as AppId[];
+
+export function writable(id: AppId, name: string) {
+    return name.toLowerCase().endsWith('.' + apps[id].formats[0]) || (id === 'wordcraft' && /\.(odt|rtf)$/i.test(name));
+}

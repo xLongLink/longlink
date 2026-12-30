@@ -1,0 +1,83 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+import { handleAsync } from '@vswork/core/common/errors.js';
+import { Disposable, DisposableMap, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
+import { ServicesAccessor } from '@vswork/editor/browser/editorExtensions.js';
+import { AccessibleViewType, ExtensionContentProvider } from '@vswork/platform/accessibility/browser/accessibleView.js';
+import { AccessibleViewRegistry } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
+import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
+import { Registry } from '@vswork/platform/registry/common/platform.js';
+
+import { FocusedViewContext } from '../../../common/contextkeys.js';
+import { Extensions, IViewDescriptor, IViewsRegistry } from '../../../common/views.js';
+import { IViewsService } from '../../../services/views/common/viewsService.js';
+
+export class ExtensionAccessibilityHelpDialogContribution extends Disposable {
+    static ID = 'extensionAccessibilityHelpDialogContribution';
+    private _viewHelpDialogMap = this._register(new DisposableMap<string, IDisposable>());
+    constructor(@IKeybindingService keybindingService: IKeybindingService) {
+        super();
+        this._register(
+            Registry.as<IViewsRegistry>(Extensions.ViewsRegistry).onViewsRegistered((e) => {
+                for (const view of e) {
+                    for (const viewDescriptor of view.views) {
+                        if (viewDescriptor.accessibilityHelpContent) {
+                            this._viewHelpDialogMap.set(
+                                viewDescriptor.id,
+                                registerAccessibilityHelpAction(keybindingService, viewDescriptor)
+                            );
+                        }
+                    }
+                }
+            })
+        );
+        this._register(
+            Registry.as<IViewsRegistry>(Extensions.ViewsRegistry).onViewsDeregistered((e) => {
+                for (const viewDescriptor of e.views) {
+                    if (viewDescriptor.accessibilityHelpContent) {
+                        this._viewHelpDialogMap.get(viewDescriptor.id)?.dispose();
+                    }
+                }
+            })
+        );
+    }
+}
+
+function registerAccessibilityHelpAction(
+    keybindingService: IKeybindingService,
+    viewDescriptor: IViewDescriptor
+): IDisposable {
+    const disposableStore = new DisposableStore();
+    const content = viewDescriptor.accessibilityHelpContent?.value;
+    if (!content) {
+        throw new Error('No content provided for the accessibility help dialog');
+    }
+    disposableStore.add(
+        AccessibleViewRegistry.register({
+            priority: 95,
+            name: viewDescriptor.id,
+            type: AccessibleViewType.Help,
+            when: FocusedViewContext.isEqualTo(viewDescriptor.id),
+            getProvider: (accessor: ServicesAccessor) => {
+                const viewsService = accessor.get(IViewsService);
+                return new ExtensionContentProvider(
+                    viewDescriptor.id,
+                    { type: AccessibleViewType.Help },
+                    () => content,
+                    handleAsync(() => viewsService.openView(viewDescriptor.id, true))
+                );
+            }
+        })
+    );
+
+    disposableStore.add(
+        keybindingService.onDidUpdateKeybindings(() => {
+            disposableStore.clear();
+            disposableStore.add(registerAccessibilityHelpAction(keybindingService, viewDescriptor));
+        })
+    );
+    return disposableStore;
+}

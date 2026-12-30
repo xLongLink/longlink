@@ -1,0 +1,21 @@
+{
+	"extends": "../../tsconfig.base.json",
+	"compilerOptions": {
+		"rootDir": "./src",
+		"outDir": "./out",
+		"lib": [
+			"ES2024",
+			"webworker"
+		],
+		"module": "nodenext",
+		"moduleResolution": "nodenext",
+		"types": [
+			"node"
+		]
+	},
+	"include": [
+		"src/**/*",
+		"../../../src/vs/workbench/api/vscode-dts/vscode.d.ts",
+		"../../../src/vs/workbench/api/vscode-dts/vscode.proposed.extensionsAny.d.ts"
+	]
+}

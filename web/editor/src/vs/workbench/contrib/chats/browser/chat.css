@@ -1,0 +1,106 @@
+.monaco-workbench .monaco-list-row.vswork-chat-row {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	padding: 0 12px;
+	box-sizing: border-box;
+}
+
+.vswork-chat-row .chat-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.vswork-chat {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	max-width: 780px;
+	margin: auto;
+	padding: 12px 20px;
+	box-sizing: border-box;
+	gap: 8px;
+}
+
+.vswork-chat .chat-history {
+	flex: 1;
+	overflow: auto;
+	user-select: text;
+}
+
+.vswork-chat .chat-message {
+	margin: 12px 0 12px auto;
+	width: fit-content;
+	max-width: 85%;
+	padding: 10px 14px;
+	border-radius: 12px;
+	background: var(--vscode-textBlockQuote-background);
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	line-height: 1.5;
+}
+
+.vswork-chat .chat-composer {
+	display: flex;
+	align-items: flex-end;
+	padding: 10px;
+	gap: 8px;
+	border: 1px solid var(--vscode-input-border, var(--vscode-widget-border, var(--vscode-descriptionForeground)));
+	border-radius: 8px;
+	background: var(--vscode-input-background);
+}
+
+.vswork-chat .chat-composer:focus-within {
+	border-color: var(--vscode-focusBorder);
+}
+
+.monaco-workbench .vswork-chat textarea {
+	flex: 1;
+	min-width: 0;
+	background: transparent;
+	color: var(--vscode-input-foreground);
+	border: none;
+	resize: none;
+	font: inherit;
+	line-height: 1.5;
+}
+
+.monaco-workbench .vswork-chat textarea:focus {
+	outline: none;
+}
+
+.vswork-chat .chat-composer button {
+	width: 28px;
+	height: 28px;
+	border: none;
+	border-radius: 6px;
+	cursor: pointer;
+	background: var(--vscode-button-background);
+	color: var(--vscode-button-foreground);
+}
+
+.vswork-chat .chat-composer button:disabled {
+	opacity: .5;
+	cursor: default;
+}
+
+.vswork-chat .chat-composer .save-note {
+	width: auto;
+	padding: 0 8px;
+	background: var(--vscode-button-secondaryBackground);
+	color: var(--vscode-button-secondaryForeground);
+}
+
+.vswork-chat .chat-message.answer {
+	margin-left: 0;
+	padding-left: 0;
+	background: transparent;
+}
+
+.vswork-chat .chat-status {
+	overflow-wrap: anywhere;
+	text-align: center;
+	font-size: 12px;
+	color: var(--vscode-descriptionForeground);
+}
