@@ -213,18 +213,18 @@ jobs:
             - run: bun run --cwd web/editor test
             - run: bun run --cwd web/editor build
             - run: web/editor/node_modules/.bin/playwright install --with-deps chromium
-            - run: bash web/editor/tests/browser.sh
+            - name: Package workspace server
+              run: bun run --cwd ide package
+            - name: Verify installation and browser connections
+              run: bash ide/tests/install.sh
             - run: bun run --cwd web/editor artcraft:check
             - run: bun run --cwd web/editor artcraft:lint
             - run: bun run --cwd web/editor artcraft:test
-            - name: Package workspace server
-              if: github.ref_type == 'tag'
-              run: tar -C ide/dist -czf longlink-ide.tar.gz .
             - uses: actions/upload-artifact@v7.0.2
               if: github.ref_type == 'tag'
               with:
                   name: longlink-ide
-                  path: longlink-ide.tar.gz
+                  path: ide/dist/release/*
                   if-no-files-found: error
 
     web-tests:

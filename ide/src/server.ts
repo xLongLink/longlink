@@ -42,7 +42,7 @@ if (lifecycle !== 'managed' && lifecycle !== 'persistent') {
 const managed = lifecycle === 'managed';
 const idle = Number(Bun.env.IDLE_MS ?? (managed ? 30_000 : 1_800_000));
 const token = Bun.env.VSWORK_TOKEN || crypto.randomUUID();
-const origin = new URL(Bun.env.WEB_ORIGIN ?? 'http://127.0.0.1:5173').origin;
+const origin = new URL(Bun.env.WEB_ORIGIN ?? 'https://www.longlink.dev').origin;
 let shutdown: Timer | undefined;
 if (!Number.isSafeInteger(idle) || idle < 1 || idle > 2147483647) throw new Error('Invalid IDLE_MS.');
 
@@ -101,6 +101,9 @@ const server = Bun.serve<Client['data']>({
             'Cache-Control': 'no-store'
         };
         if (req.method === 'OPTIONS') {
+            if (from === origin && req.headers.get('Access-Control-Request-Private-Network') === 'true') {
+                return new Response(null, { headers: { ...headers, 'Access-Control-Allow-Private-Network': 'true' } });
+            }
             return new Response(null, { headers });
         }
         if (path === '/v1/health') {
@@ -209,5 +212,6 @@ process.on('SIGINT', stop);
 scheduleShutdown();
 console.log(`VSWork API ${server.url}`);
 if (!Bun.env.VSWORK_TOKEN) {
+    console.log(`Open ${origin}/editor/ and choose Connect to Server.`);
     console.log(`Session token: ${token}`);
 }

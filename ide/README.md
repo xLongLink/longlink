@@ -1,4 +1,16 @@
-# VSWork workspace API
+# LongLink IDE workspace server
+
+Install the standalone executable on Linux or macOS (x64 or ARM64):
+
+```sh
+curl -fsSL https://longlink.dev/editor/install.sh | sh
+```
+
+From a trusted project directory, run `~/.local/bin/longlink-ide .`. Open [the editor](https://longlink.dev/editor), choose **Connect to Server**, leave `http://127.0.0.1:8787` selected and paste the printed session token. Allow local network access if the browser asks. Press Ctrl+C to stop the server.
+
+The installer verifies the release checksum and replaces only `~/.local/bin/longlink-ide`. Rerun it to upgrade. Bun is bundled. Install ripgrep for search and Git for source control. Terminal and Git features currently require Linux.
+
+## Build from source
 
 Run from `ide/` with Bun 1.5:
 
@@ -47,7 +59,7 @@ The first agent prompt creates a `vswork/<task>` branch and a worktree under the
 | `LIFECYCLE=managed` | The API exits after 30 seconds without an open workspace, including after startup. |
 | `IDLE_MS` | Override the idle interval in milliseconds. |
 | `PORT` | Override the listening port. |
-| `WEB_ORIGIN` | Allow this browser origin (default `http://127.0.0.1:5173`). |
+| `WEB_ORIGIN` | Allow this browser origin (default `https://www.longlink.dev`). `make ide` uses `http://127.0.0.1:5173` for development. |
 | `VSWORK_TERMINAL=0` | Disable interactive terminals, Git and process execution. Enabled by default on Linux. |
 | `VSWORK_GRIDCRAFT` | Absolute path to a trusted Linux `gridcraft-cli` (tested with 0.20.0). Enables server-side spreadsheet import. |
 
@@ -59,7 +71,7 @@ Clients on the same endpoint share one workspace. Switching projects keeps the c
 
 The API keeps up to 32 sessions in memory, evicting finished sessions first. Each retains the latest 128 KiB of PTY output. Sessions survive browser disconnects when requested. The API loses sessions on shutdown, including managed idle shutdown. Use `LIFECYCLE=persistent` for long-running jobs. Stop and restart terminate the PTY process group; separately daemonized processes can outlive it.
 
-For remote use, keep the listener on loopback. Forward the port over SSH or put an HTTPS reverse proxy on the same host with WebSocket upgrades enabled. For `https://longlink.dev/editor`, point `ide.longlink.dev` at the workspace host and use the supplied `Caddyfile`. Run `WEB_ORIGIN=https://www.longlink.dev bun run dev /absolute/path/to/project` from `ide/`. For other deployments, set `WEB_ORIGIN` to the trusted web client's origin. Use the HTTPS origin as the API address when connecting through a proxy.
+For remote use, keep the listener on loopback and forward the port over SSH. For a self-hosted editor, set `WEB_ORIGIN` to the trusted web client's origin.
 
 ## Linux container
 

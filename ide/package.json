@@ -6,6 +6,7 @@
     "cli": "bun src/server.ts",
     "dev": "bun src/server.ts",
     "build": "bun build src/server.ts --target=bun --outdir=dist && cp LICENSE dist/LICENSE",
+    "package": "bash build/package.sh",
     "check": "bun check --no-script -p tsconfig.json",
     "test": "bun test ./tests",
     "contract": "json2ts -i protocol.json -o src/protocol.d.ts"

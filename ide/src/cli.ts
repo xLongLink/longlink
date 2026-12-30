@@ -14,8 +14,8 @@ export async function workspaceRoot(args: string[]) {
         }
     });
     if (values.help) {
-        console.log(`Usage: vswork [serve] <workspace> [--port 8787] [--managed] [--no-terminal] [--opencode]
-       vswork health [--port 8787]
+        console.log(`Usage: longlink-ide [serve] <workspace> [--port 8787] [--managed] [--no-terminal] [--opencode]
+       longlink-ide health [--port 8787]
 
 --opencode allows trusted clients to run OpenCode in Git worktrees.
 Set VSWORK_TOKEN to supply a token instead of generating one.`);

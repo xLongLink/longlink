@@ -189,6 +189,21 @@ test('discovery and opening require credentials and an allowed origin', async ()
     expect(await state()).toEqual({ name: 'project', status: 'idle' });
 });
 
+test('the hosted editor can connect to the local workspace with a token', async () => {
+    await start();
+    const origin = 'https://www.longlink.dev';
+    const endpoint = url + 'v1/workspace';
+    const preflight = await fetch(endpoint, {
+        method: 'OPTIONS',
+        headers: { Origin: origin, 'Access-Control-Request-Private-Network': 'true' }
+    });
+    expect(preflight.headers.get('Access-Control-Allow-Origin')).toBe(origin);
+    expect(preflight.headers.get('Access-Control-Allow-Private-Network')).toBe('true');
+    expect((await fetch(endpoint, { headers: { Origin: origin } })).status).toBe(401);
+    const response = await fetch(endpoint, { headers: { Origin: origin, Authorization: `Bearer ${token}` } });
+    expect(await response.json()).toMatchObject({ name: 'project' });
+});
+
 test('binary file operations preserve bytes and never replace a conflicting destination', async () => {
     await start();
     const ws = await open();

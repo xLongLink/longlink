@@ -25,6 +25,10 @@
             border-radius: var(--vscode-cornerRadius-xLarge); box-shadow: var(--vscode-shadow-lg);
         }
         form h1 { font-size: 16px; font-weight: 600; margin: 0 0 16px; }
+        details { font-size: 13px; line-height: 1.5; }
+        summary { cursor: pointer; color: var(--vscode-textLink-foreground); }
+        details p { margin: 8px 0; }
+        details code { display: block; padding: 8px; background: var(--vscode-textCodeBlock-background); overflow-wrap: anywhere; user-select: all; }
         label { display: block; margin-top: 12px; }
         input, button { font: inherit; border-radius: var(--vscode-cornerRadius-small); }
         input {
@@ -70,6 +74,14 @@
         </div>
         <form id="connect" hidden>
             <h1>Connect to a server</h1>
+            <details>
+                <summary>Install the local server on Linux or macOS</summary>
+                <p>Run in a terminal:</p>
+                <code>curl -fsSL https://longlink.dev/editor/install.sh | sh</code>
+                <p>In a trusted project folder, run:</p>
+                <code>~/.local/bin/longlink-ide .</code>
+                <p>Keep the terminal open and paste the session token below. Anyone with the token can access your files.</p>
+            </details>
             <label>API address<input id="address" type="url" value="http://127.0.0.1:8787" required></label>
             <label>Access token<input id="token" type="password" autocomplete="off" required></label>
             <div class="actions">

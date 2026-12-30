@@ -52,7 +52,7 @@ editor: editor-deps
 	bun run --cwd web/editor dev
 
 ide: editor-deps
-	LIFECYCLE="$${LIFECYCLE:-managed}" bun ide/src/server.ts "$${WORKSPACE:-$(CURDIR)}"
+	WEB_ORIGIN="$${WEB_ORIGIN:-http://127.0.0.1:5173}" LIFECYCLE="$${LIFECYCLE:-managed}" bun ide/src/server.ts "$${WORKSPACE:-$(CURDIR)}"
 
 contract: editor-deps
 	bun run --cwd ide contract
