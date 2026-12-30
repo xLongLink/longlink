@@ -31,7 +31,7 @@ export const IBrowserWorkbenchEnvironmentService = refineServiceDecorator<
 >(IEnvironmentService);
 
 export function usesBuiltinWorkspace(options: IWorkbenchConstructionOptions | undefined): boolean {
-    return !!(options?.workspaceFileSystem || options?.projectsView || options?.localFolder);
+    return !!(options?.workspaceFileSystem || options?.projectsView);
 }
 
 /**
