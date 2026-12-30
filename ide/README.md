@@ -63,7 +63,7 @@ The first agent prompt creates a `vswork/<task>` branch and a worktree under the
 | `VSWORK_TERMINAL=0` | Disable interactive terminals, Git and process execution. Enabled by default on Linux. |
 | `VSWORK_GRIDCRAFT` | Absolute path to a trusted Linux `gridcraft-cli` (tested with 0.20.0). Enables server-side spreadsheet import. |
 
-The API runs GridCraft on a private temporary copy of CSV, TSV, XLS, XLSB, XLSM, ODS or SLK files and returns XLSX bytes. The original stays unchanged; use Save As to keep edits. The converter runs as the API user with a 10-second timeout. The temporary directory is not a security sandbox. Only enable it for trusted files. Without this setting the browser handles imports.
+The API runs GridCraft on a private temporary copy of CSV, TSV, XLS, XLSB, XLSM, ODS or SLK files and returns XLSX bytes. The original stays unchanged; use Save As to keep edits. The converter runs as the API user with a 10-second timeout. The temporary directory is not a security sandbox. Only enable it for trusted files. Without this setting, spreadsheet import is unavailable. Native XLSX files still open directly.
 
 Clients on the same endpoint share one workspace. Switching projects keeps the connection open. Use SIGTERM or SIGINT to stop the API. A persistent server can be run by a user service manager.
 

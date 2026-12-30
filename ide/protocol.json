@@ -62,6 +62,7 @@
         "searchFilters": { "type": "boolean" },
         "searchGlobs": { "type": "boolean" },
         "gridcraft": { "type": "boolean" },
+        "filmMedia": { "type": "boolean" },
         "status": { "enum": ["running", "idle"] }
       }
     },
@@ -131,6 +132,16 @@
           "type": "object", "additionalProperties": false,
           "required": ["op", "path"],
           "properties": {
+            "op": { "const": "filmMedia" },
+            "path": { "type": "string" },
+            "backup": { "type": "string" },
+            "revision": { "type": "string" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["op", "path"],
+          "properties": {
             "op": { "enum": ["stat", "bytes", "revision", "mkdir", "delete", "importSpreadsheet"] },
             "path": { "type": "string" }
           }
@@ -191,6 +202,10 @@
               "items": { "type": ["array","null"], "items": { "type": "string" } }
             }
           }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["clips"],
+          "properties": { "clips": { "type": "array", "items": { "type": "string", "pattern": "^[^/\\\\:\\u0000]+\\.[a-zA-Z0-9]+$" } } }
         },
         {
           "type": "object", "additionalProperties": false, "required": ["output"],

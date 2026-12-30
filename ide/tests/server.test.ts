@@ -148,6 +148,30 @@ test('revision-only reads protect overwrites without transferring file contents'
     expect(readFileSync(join(dir, 'project', path), 'utf8')).toBe('external');
 });
 
+test('film projects resolve unique sibling videos and respect the restored draft', async () => {
+    await start();
+    const ws = await open();
+    const folder = join(dir, 'project/video');
+    mkdirSync(folder);
+    writeFileSync(join(folder, 'one.MP4'), 'clip');
+    writeFileSync(join(folder, 'two.mov'), 'clip');
+    writeFileSync(join(folder, 'note.txt'), 'note');
+    symlinkSync('one.MP4', join(folder, 'alias.mp4'));
+    const film = (...paths: string[]) => JSON.stringify({
+        project: { items: paths.map(path => ({ kind: { Media: { media: { File: { path } } } } })) }
+    });
+    writeFileSync(join(folder, 'test.fcproj'), film('/one.MP4', '/one.MP4', '/alias.mp4', '/missing.mov', '/note.txt', '/../two.mov'));
+    const request = { op: 'filmMedia', path: 'video/test.fcproj' };
+
+    const saved = await send(ws, request);
+    const draft = await send(ws, { ...request, backup: Buffer.from(film('/two.mov')).toString('base64') });
+
+    expect(saved).toEqual({ clips: ['one.MP4'] });
+    expect(draft).toEqual({ clips: ['two.mov'] });
+    expect(await send(ws, { ...request, revision: 'stale' })).toMatchObject({ code: 'ESTALE' });
+    expect(await send(ws, { ...request, backup: 'bad' })).toHaveProperty('error');
+});
+
 test('spreadsheet import converts an isolated copy without altering the original', async () => {
     const engine = join(import.meta.dir, 'gridcraft-fixture.sh');
     await start('persistent', '0', engine);
