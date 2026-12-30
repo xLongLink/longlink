@@ -14,7 +14,8 @@ export function serve(port: number) {
             } catch {
                 return new Response(null, { status: 400 });
             }
-            const file = resolve(root, path === '/' ? 'index.html' : '.' + path);
+            if (!path.startsWith('/editor/')) return new Response(null, { status: 404 });
+            const file = resolve(root, path.slice('/editor/'.length) || 'index.html');
             if (file.startsWith(root + sep) && (await Bun.file(file).exists())) {
                 return new Response(Bun.file(file));
             }

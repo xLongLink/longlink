@@ -1,5 +1,5 @@
 [fmt]
-ignorePatterns = ["build/", "src/lib/generated/"]
+ignorePatterns = ["build/", "editor/", "src/lib/generated/"]
 objectWrap = "collapse"
 printWidth = 120
 singleQuote = true
@@ -9,7 +9,7 @@ tabWidth = 4
 trailingComma = "none"
 
 [lint]
-ignorePatterns = ["build/", "src/lib/generated/"]
+ignorePatterns = ["build/", "editor/", "src/lib/generated/"]
 typeAware = true
 
 [lint.categories]

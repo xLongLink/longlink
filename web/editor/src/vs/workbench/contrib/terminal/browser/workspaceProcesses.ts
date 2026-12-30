@@ -89,4 +89,4 @@ class WorkspaceProcesses extends Disposable {
     }
 }
 
-registerWorkbenchContribution2('vswork.processes', WorkspaceProcesses, WorkbenchPhase.AfterRestored);
+registerWorkbenchContribution2('vswork.processes', WorkspaceProcesses, WorkbenchPhase.BlockRestore);

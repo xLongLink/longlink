@@ -50,7 +50,12 @@ export async function develop(port: number) {
     const server = Bun.serve({
         hostname: '127.0.0.1', port,
         async fetch(request, server) {
-            const path = new URL(request.url).pathname.slice(1) || 'index.html';
+            const { pathname } = new URL(request.url);
+            if (pathname === '/' || pathname === '/editor') {
+                return Response.redirect(new URL('/editor/', request.url));
+            }
+            if (!pathname.startsWith('/editor/')) return new Response(null, { status: 404 });
+            const path = pathname.slice('/editor/'.length) || 'index.html';
             if (path === '__updates') {
                 server.timeout(request, 0);
                 let client: ReadableStreamDefaultController<string>;
@@ -86,7 +91,7 @@ export async function develop(port: number) {
             return file ? new Response(file, { headers: { 'Cache-Control': 'no-store' } }) : new Response(null, { status: 404 });
         }
     });
-    console.log(`VSWork ${server.url} (watching src/)`);
+    console.log(`VSWork ${server.url}editor/ (watching src/)`);
     await watchBuild(source, async changes => {
         if (!changes.length) return;
         const files = changes.map(file => relative(source, file).replaceAll('\\', '/'));

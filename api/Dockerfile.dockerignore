@@ -51,6 +51,14 @@ web/tests
 **/dist
 **/logs
 **/node_modules
+!web/editor/build/
+!web/editor/build/**
+!web/editor/artcraft/build/
+!web/editor/artcraft/build/**
+!web/editor/src/vs/workbench/contrib/logs/**
+web/editor/tests
+web/editor/.build
+web/editor/artcraft/target
 
 # LongLink generated workspaces and bundles
 api/src/.static/web

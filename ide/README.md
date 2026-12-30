@@ -1,6 +1,6 @@
 # VSWork workspace API
 
-Run from `api/` with Bun 1.5:
+Run from `ide/` with Bun 1.5:
 
 ```sh
 bun install --frozen-lockfile
@@ -13,7 +13,7 @@ Pass exactly one trusted directory. Run a separate API on a different port or ho
 
 ## Workspace CLI
 
-The TypeScript CLI and API share the same entry point, build and dependencies. From `api/`:
+The TypeScript CLI and API share the same entry point, build and dependencies. From `ide/`:
 
 ```sh
 bun run cli serve /absolute/path/to/project --port 8787 --managed
@@ -59,11 +59,11 @@ Clients on the same endpoint share one workspace. Switching projects keeps the c
 
 The API keeps up to 32 sessions in memory, evicting finished sessions first. Each retains the latest 128 KiB of PTY output. Sessions survive browser disconnects when requested. The API loses sessions on shutdown, including managed idle shutdown. Use `LIFECYCLE=persistent` for long-running jobs. Stop and restart terminate the PTY process group; separately daemonized processes can outlive it.
 
-For remote use, keep the listener on loopback. Forward the port over SSH or put an HTTPS reverse proxy on the same host with WebSocket upgrades enabled. Set `WEB_ORIGIN` to the trusted web client's origin. Use the HTTPS origin as the API address when connecting through a proxy.
+For remote use, keep the listener on loopback. Forward the port over SSH or put an HTTPS reverse proxy on the same host with WebSocket upgrades enabled. For `https://longlink.dev/editor`, point `ide.longlink.dev` at the workspace host and use the supplied `Caddyfile`. Run `WEB_ORIGIN=https://www.longlink.dev bun run dev /absolute/path/to/project` from `ide/`. For other deployments, set `WEB_ORIGIN` to the trusted web client's origin. Use the HTTPS origin as the API address when connecting through a proxy.
 
 ## Linux container
 
-From `api/`, build with `docker build -t vswork-api .`. Run `docker run --rm --network host --user "$(id -u):$(id -g)" -v "$PWD:/workspace" vswork-api` from the project directory. Host networking keeps the loopback listener accessible on Linux. The bind mount grants write access to the project.
+From `ide/`, build with `docker build -t vswork-api .`. Run `docker run --rm --network host --user "$(id -u):$(id -g)" -v "$PWD:/workspace" vswork-api` from the project directory. Host networking keeps the loopback listener accessible on Linux. The bind mount grants write access to the project.
 
 ## Protocol v1
 

@@ -1,6 +1,6 @@
 import type { WorkspaceFrame } from './client';
 
-const updates = new EventSource('/__updates');
+const updates = new EventSource('./__updates');
 updates.onmessage = ({ data }) => {
     const frames = [...document.querySelectorAll<WorkspaceFrame>('body > iframe')];
     if (data === 'css') {

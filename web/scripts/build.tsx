@@ -129,5 +129,6 @@ async function prerenderPlatform() {
         `${directory}/robots.txt`,
         `User-agent: *\nAllow: /\n\nSitemap: ${new URL('/sitemap.xml', siteUrl).href}\n`
     );
+    await cp('editor/dist', `${directory}/editor`, { recursive: true });
     await publish(directory, '../api/src/.static/web');
 }

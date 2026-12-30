@@ -51,7 +51,7 @@ if (import.meta.main) {
     const contents = generateApiProposalNames(existing.match(/\r?\n/)?.[0] ?? os.EOL);
     if (contents !== existing) {
         if (process.argv.includes('--check')) {
-            throw new Error('API proposal registry is out of date. Run "bun web/build/platform/apiProposalNames.ts" from the repository root.');
+            throw new Error('API proposal registry is out of date. Run "bun web/editor/build/platform/apiProposalNames.ts" from the repository root.');
         }
         fs.mkdirSync(path.dirname(registry), { recursive: true });
         fs.writeFileSync(registry, contents);

@@ -32,7 +32,7 @@ try {
                 }
             };
         });
-        await page.goto(server.url.href);
+        await page.goto(new URL('/editor/', server.url).href);
         const launcher = page.frameLocator('#projects-window');
         await launcher.getByRole('heading', { name: 'Projects' }).waitFor();
         if (await launcher.locator('.part.titlebar').isVisible()) throw new Error('Projects still has a title bar.');

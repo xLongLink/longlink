@@ -156,7 +156,7 @@ function showConnection(origin?: string) {
     } else remote.focus();
 }
 remote.onclick = () => {
-    showConnection('http://127.0.0.1:8787');
+    showConnection(location.hostname === 'www.longlink.dev' ? 'https://ide.longlink.dev' : address.defaultValue);
     address.select();
 };
 document.querySelector<HTMLButtonElement>('#cancel')!.onclick = () => showConnection();
