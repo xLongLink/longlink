@@ -34,7 +34,7 @@ try {
         const dark = await background();
         await page.emulateMedia({ colorScheme: 'light' });
         if ((await background()) === dark) throw new Error('Projects did not follow the browser theme.');
-        await launcher.getByRole('button', { name: 'Open Folder' }).waitFor();
+        if (await launcher.getByRole('button', { name: 'Open Folder' }).count()) throw new Error('Local project available.');
         await launcher.getByRole('button', { name: 'Connect to Server' }).click();
         await launcher.getByRole('button', { name: 'Cancel' }).click();
         await launcher.getByRole('heading', { name: 'Projects' }).waitFor();
@@ -163,7 +163,6 @@ try {
         }
         await draft.first().waitFor();
         await first.getByRole('button', { name: 'Switch Project' }).click();
-        if (await launcher.getByRole('button', { name: 'Open Folder' }).count()) throw new Error('Local project available.');
         await launcher.getByRole('button', { name: /8788.*Connected/ }).click();
         await page.keyboard.press('F1');
         await page.keyboard.type('VSWork: Disconnect');
