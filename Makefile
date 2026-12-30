@@ -1,4 +1,4 @@
-.PHONY: install apt check format build test up image down clear api mcp stripe tunnel web web-deps sdk-deps sample sdk seed main
+.PHONY: install apt check format build test up image down clear api mcp stripe tunnel web web-deps sdk-deps sample sdk seed main editor ide editor-deps contract
 
 # Keep user-installed development tools available across separate make invocations.
 export PATH := $(HOME)/.bun/bin:$(HOME)/.local/bin:$(PATH)
@@ -35,7 +35,7 @@ apt:
 	fi
 
 # Install all development dependencies.
-install: api/.env web-deps sdk-deps
+install: api/.env web-deps sdk-deps editor-deps
 	cd api && uv sync --locked --extra dev
 
 api/.env:
@@ -43,6 +43,21 @@ api/.env:
 
 web-deps:
 	cd web && bun install --frozen-lockfile
+
+editor-deps:
+	bun install --cwd web/editor --frozen-lockfile
+	bun install --cwd ide --frozen-lockfile
+
+editor: editor-deps
+	bun run --cwd web/editor dev
+
+ide: editor-deps
+	WEB_ORIGIN="$${WEB_ORIGIN:-http://127.0.0.1:5173}" LIFECYCLE="$${LIFECYCLE:-managed}" bun ide/src/server.ts "$${WORKSPACE:-$(CURDIR)}"
+
+contract: editor-deps
+	bun run --cwd ide contract
+	cp ide/src/protocol.d.ts web/editor/src/protocol.d.ts
+	bun ide/build/validators.ts
 
 sdk-deps:
 	cd sdk && bun install --frozen-lockfile
@@ -58,6 +73,8 @@ main:
 
 # Run lint, type, and contract checks.
 check:
+	bun run --cwd ide check
+	bun run --cwd web/editor check
 	cd api && uv run --locked ruff check .
 	cd api && uv run --locked --extra dev ty check
 	cd sdk && bun run check
@@ -77,11 +94,14 @@ format:
 
 # Typecheck and build both web bundle modes.
 build:
+	bun run --cwd ide build
 	cd web && bun run build
 
 
 # Build required bundles and run all test suites.
 test: build
+	bun run --cwd ide test
+	bun run --cwd web/editor test
 	cd web && bun run typecheck:views
 	cd api && uv run --locked --extra dev pytest --cov=main --cov=src --cov-report=term-missing
 	cd sdk && bun test tests

@@ -1,0 +1,24 @@
+[package]
+name = "vswork-artcraft"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[package.metadata.upstream]
+wordcraft = { version = "0.22.0", sha256 = "6563f30aaec6217a75fa24cd7bfc0acd34342e018314669985aa91a6d03b8d98" }
+gridcraft = { version = "0.20.0", sha256 = "5c1c5799716c3bd0ce7f4962329e7a750a1810fc2f60d0ee662960203d9b2b1a" }
+deckcraft = { version = "0.20.0", sha256 = "3eeca5e71c3ee75d050a4e6f9017921bcb59e1a643c775eabc7e33b3b54f2436" }
+cadcraft = { version = "0.22.1", sha256 = "61c3c71223d1621f3079f83a188490f9fb1f82c6357a3bb83cab5470e9896824" }
+figcraft = { version = "0.21.0", sha256 = "1a83289567de6ec860426f3020d9d572a42180b6744894024b0dc6466a112527" }
+pdfcraft = { version = "0.23.2", sha256 = "d2ddfe2f5329de2fe09cb729a03de80aa3765b89b81c132903b9851c72407541" }
+vectorcraft = { version = "0.27.0", sha256 = "228c923d52bf82a526ccecd02c706d11de34ce5bb486aaf9de986622301b7fce" }
+anicraft = { version = "0.3.0", sha256 = "a0c43156a4ee4b4c2bc541f0dca7e580c78e26ae64680b67a8e44264b3dda448" }
+texturecraft = { version = "0.7.4", sha256 = "69031c962bbae181a23007a9bb4e37d59a944dd3f224434f6f4f90729082d054" }
+designcraft = { version = "0.23.0", sha256 = "030f485826b2ffcdd15af65e1d956899cdc60f546a506e4d1467a55c7e183a21" }
+soundcraft = { version = "0.21.0", sha256 = "cb62f2802ef562a50bab5625a8829d89d36e23852d1d33ed6f4d963448f200ce" }
+effectcraft = { version = "0.27.0", sha256 = "38375a46f79e5c4c4da3036c91a98c58640b4cabbbf87f9e026a3e87149e8284" }
+filmcraft = { version = "0.21.1", sha256 = "508a630e70b96e7d187146eab0dce41887bd81262193b9bf2aba070f1e504101" }
+lightcraft = { version = "0.23.0", sha256 = "529fdfbfef1fdcce15e17ab30b82c6706dabca91b674a79a7aece9de0b5bf176" }
+materialcraft = { version = "0.5.0", sha256 = "0b3f0c69b11eb904e3b611ece4f5ca1f6a7e0a143057b86646af98d2d0634a92" }
+photocraft = { version = "0.24.6", sha256 = "d07697ebbc992b8a2bb6dc7d02c5e58aa898812ceef686131c1ecb1db519c34d" }

@@ -1,0 +1,17 @@
+{
+	"extends": "../tsconfig.base.json",
+	"compilerOptions": {
+		"module": "Node16",
+		"rootDir": "./src",
+		"outDir": "./out",
+		"types": [
+			"node",
+			"mocha"
+		]
+	},
+	"include": [
+		"src/**/*",
+		"../../src/vs/workbench/api/vscode-dts/vscode.d.ts",
+		"../../src/vs/workbench/api/vscode-dts/vscode.proposed.terminalQuickFixProvider.d.ts",
+	]
+}

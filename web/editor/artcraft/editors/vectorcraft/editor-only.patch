@@ -1,0 +1,279 @@
+diff --git a/apps/vectorcraft-web/src/web.rs b/apps/vectorcraft-web/src/web.rs
+index 76070f3..b260aee 100644
+--- a/apps/vectorcraft-web/src/web.rs
++++ b/apps/vectorcraft-web/src/web.rs
+@@ -142,4 +142,5 @@ async fn run(host: Host, canvas: web_sys::HtmlCanvasElement, moving: Option<Movi
+     let (pointers, pen_canvas) = (host.pointers.clone(), canvas.clone());
+     let bridge = host.bridge.clone();
++    vswork_artcraft::dispose_on_close!(canvas, runner);
+     let result = runner
+         .start(
+@@ -165,4 +166,5 @@ async fn run(host: Host, canvas: web_sys::HtmlCanvasElement, moving: Option<Movi
+                 let mut services = services(host.inbox.clone(), host.place_inbox.clone(), host.locks.clone(), ctx.clone());
+                 services.host_bridge = host.bridge.is_some();
++                services.embedded = services.host_bridge;
+                 let spec =
+                     vectorcraft_ui_egui::stylus::share_pen(InstallSpec::new(ShellInfo::current(), Arc::new(SystemWindows)), &mut services, Some(pen));
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index 3463e31..5c907bb 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -844,45 +844,46 @@ impl VectorcraftApp {
+         // The tab strip and the document are two closures of one panel: they take the app in
+         // turn, and a borrow that fails (a closure re-entered) skips its part.
++        let embedded = self.services.embedded;
+         let app = std::cell::RefCell::new(self);
+-        CanvasPanel::new()
+-            .opening(opening)
+-            .large_tabs(large_tabs)
+-            .tabs(|ui, _cx| {
++        let mut panel = CanvasPanel::new().opening(opening).large_tabs(large_tabs);
++        if !embedded {
++            panel = panel.tabs(|ui, _cx| {
+                 if !presenting && let Ok(mut app) = app.try_borrow_mut() {
+                     chrome::doc_tabs(&mut app, ui);
+                 }
+-            })
+-            .show(ui, |ui, _cx| {
+-                let Ok(mut app) = app.try_borrow_mut() else { return };
+-                let app: &mut VectorcraftApp = &mut app;
+-                app.canvas.windows.area = Some(ui.available_rect_before_wrap());
+-                let floats = crate::doc_windows::current_floats(app);
+-                // The current window's body is in its floating window, drawn after this pane: the pane's drop catcher
+-                // waits for it ([`crate::doc_windows::show`]).
+-                app.canvas.panes.drops = floats.then(Vec::new);
+-                // Tiled panes and a floating document do not draw through `canvas::show`.
+-                canvas::end_released_trace_hold(app, ui.ctx());
+-                if !canvas::tiled_area(app, ui) {
+-                    if floats {
+-                        let rect = ui.available_rect_before_wrap();
+-                        if let Some(w) = crate::doc_windows::tab_window(app)
+-                            && canvas::pane(app, ui, w, rect)
+-                        {
+-                            crate::doc_windows::show_window(app, w);
+-                        }
+-                    } else {
+-                        canvas::show(app, ui);
++            });
++        }
++        panel.show(ui, |ui, _cx| {
++            let Ok(mut app) = app.try_borrow_mut() else { return };
++            let app: &mut VectorcraftApp = &mut app;
++            app.canvas.windows.area = Some(ui.available_rect_before_wrap());
++            let floats = crate::doc_windows::current_floats(app);
++            // The current window's body is in its floating window, drawn after this pane: the pane's drop catcher
++            // waits for it ([`crate::doc_windows::show`]).
++            app.canvas.panes.drops = floats.then(Vec::new);
++            // Tiled panes and a floating document do not draw through `canvas::show`.
++            canvas::end_released_trace_hold(app, ui.ctx());
++            if !canvas::tiled_area(app, ui) {
++                if floats {
++                    let rect = ui.available_rect_before_wrap();
++                    if let Some(w) = crate::doc_windows::tab_window(app)
++                        && canvas::pane(app, ui, w, rect)
++                    {
++                        crate::doc_windows::show_window(app, w);
+                     }
++                } else {
++                    canvas::show(app, ui);
+                 }
+-                // Over the canvas inside the rulers, so the rulers and scroll bars stay uncovered.
+-                if !presenting
+-                    && !floats
+-                    && !menus::home_showing(app)
+-                    && let Some(view) = app.canvas_view()
+-                {
+-                    chrome::isolation_bar(app, ui, view.rect);
+-                    crate::language_packs::bar(app, ui, view.rect);
+-                }
+-            });
++            }
++            // Over the canvas inside the rulers, so the rulers and scroll bars stay uncovered.
++            if !presenting
++                && !floats
++                && !menus::home_showing(app)
++                && let Some(view) = app.canvas_view()
++            {
++                chrome::isolation_bar(app, ui, view.rect);
++                crate::language_packs::bar(app, ui, view.rect);
++            }
++        });
+     }
+
+diff --git a/crates/ui-egui/src/chrome.rs b/crates/ui-egui/src/chrome.rs
+index 309148d..e060968 100644
+--- a/crates/ui-egui/src/chrome.rs
++++ b/crates/ui-egui/src/chrome.rs
+@@ -102,14 +102,16 @@ fn leading(ui: &mut Ui, app: &mut VectorcraftApp) {
+         Picture::new(tl!("VectorCraft"), brand::BRAND_KEY, image).show(ui);
+     }
+-    let mut home = menus::home_showing(app);
+-    let before = home;
+-    // The title bar's Home has no rule after it, as an options bar's `BarHome` does. It is a small control: its square
+-    // and glyph take the small sizes (`size.control.sm`, `size.icon.glyph_sm`).
+-    ToggleButton::new(tl!("Home"), Bind::bound(&mut home)).icon(IconSpec::svg(IconId::new("home"))).icon_only().size(ControlSize::Sm).show(ui);
+-    // A second click returns to the active document; with no document open the Home screen stays.
+-    if home && !before {
+-        app.run("app.home", json!({})).ok();
+-    } else if !home && before && app.session.active().is_some() {
+-        app.ui.home = None;
++    if !app.services.embedded {
++        let mut home = menus::home_showing(app);
++        let before = home;
++        // The title bar's Home has no rule after it, as an options bar's `BarHome` does. It is a small control: its square
++        // and glyph take the small sizes (`size.control.sm`, `size.icon.glyph_sm`).
++        ToggleButton::new(tl!("Home"), Bind::bound(&mut home)).icon(IconSpec::svg(IconId::new("home"))).icon_only().size(ControlSize::Sm).show(ui);
++        // A second click returns to the active document; with no document open the Home screen stays.
++        if home && !before {
++            app.run("app.home", json!({})).ok();
++        } else if !home && before && app.session.active().is_some() {
++            app.ui.home = None;
++        }
+     }
+     // With the macOS menu bar the menus are at the top of the screen instead. General › Alt Key Selects the Menu Bar
+diff --git a/crates/ui-egui/src/control.rs b/crates/ui-egui/src/control.rs
+index b5331c5..2b438c7 100644
+--- a/crates/ui-egui/src/control.rs
++++ b/crates/ui-egui/src/control.rs
+@@ -1575,4 +1575,7 @@ fn dispatch(app: &mut VectorcraftApp, ctx: &egui::Context, method: &str, p: &Val
+         "engine.execute" | "ui.menu.invoke" | "command" => {
+             let Some(id) = s("command").or(s("id")) else { return err("missing `command`") };
++            if app.services.embedded && crate::menus::document_command(id) {
++                return err("The parent manages documents.");
++            }
+             let params = p.get("params").cloned().unwrap_or(json!({}));
+             let params = if params.is_null() { json!({}) } else { params };
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index 64b1f46..7a864f1 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -21,4 +21,27 @@ pub(crate) use craft::menu::Node;
+ pub(crate) use craft::menu::Node::Separator as Sep;
+
++pub(crate) fn document_command(id: &str) -> bool {
++    id.starts_with("window.arrange.")
++        || id.starts_with("file.openRecent")
++        || matches!(
++            id,
++            "app.home"
++                | "app.quit"
++                | "file.new"
++                | "file.newDialog"
++                | "file.newWithoutDialog"
++                | "file.newFromTemplate"
++                | "file.open"
++                | "file.openWith"
++                | "file.clearRecent"
++                | "file.reveal"
++                | "file.close"
++                | "file.closeAll"
++                | "window.newWindow"
++                | "window.nextDocument"
++                | "window.previousDocument"
++        )
++}
++
+ /// The command id of an item that is not built yet; its state is always disabled.
+ pub(crate) const TODO: &str = "todo";
+diff --git a/crates/ui-egui/src/menus/model.rs b/crates/ui-egui/src/menus/model.rs
+index a69d08f..5547f63 100644
+--- a/crates/ui-egui/src/menus/model.rs
++++ b/crates/ui-egui/src/menus/model.rs
+@@ -96,5 +96,5 @@ pub(crate) fn home_key(app: &VectorcraftApp) -> (Option<u64>, usize) {
+ /// an app with no document shows an empty window, and the Home button still opens the screen.
+ pub(crate) fn home_showing(app: &VectorcraftApp) -> bool {
+-    app.ui.home == Some(home_key(app)) || (app.session.active().is_none() && app.session.prefs.show_home_screen)
++    !app.services.embedded && (app.ui.home == Some(home_key(app)) || (app.session.active().is_none() && app.session.prefs.show_home_screen))
+ }
+
+@@ -545,12 +545,12 @@ pub(crate) fn command_input(app: &VectorcraftApp) -> CommandInput {
+ /// What the commands' gate reads: whether a file dialog is open or a shortcut is being recorded, and whether the app
+ /// presents.
+-fn gate_state(app: &VectorcraftApp) -> (bool, bool) {
+-    (app.file_dialog_open() || recording_shortcut(app), app.ui.screen_mode == 3)
++fn gate_state(app: &VectorcraftApp) -> (bool, bool, bool) {
++    (app.file_dialog_open() || recording_shortcut(app), app.ui.screen_mode == 3, app.services.embedded)
+ }
+
+ /// Whether `command` may run now: nothing while a file dialog is open or a shortcut is being recorded, and only
+ /// Presentation Mode's own toggle while presenting.
+-fn gate_open(&(blocked, presenting): &(bool, bool), command: &CommandRef) -> bool {
+-    !blocked && (!presenting || command.id == "view.presentation")
++fn gate_open(&(blocked, presenting, embedded): &(bool, bool, bool), command: &CommandRef) -> bool {
++    !blocked && (!presenting || command.id == "view.presentation") && !(embedded && (super::document_command(&command.id) || matches!(command.id.as_str(), "file.save" | "file.saveAs" | "file.saveCopy")))
+ }
+
+@@ -1129,4 +1129,7 @@ impl Build<'_> {
+             // the Scripts folder.
+             Node::Submenu { label, children, role, platforms, open_with_disabled_children, .. } => {
++                if self.app.services.embedded && label == "Open With" {
++                    return None;
++                }
+                 let named = holds_plugin_commands(&children) || crate::scripts_menu::is_folder(&children);
+                 let shown = self.title(&label, !named);
+diff --git a/crates/ui-egui/src/menus/state.rs b/crates/ui-egui/src/menus/state.rs
+index 60b5dc9..eb63956 100644
+--- a/crates/ui-egui/src/menus/state.rs
++++ b/crates/ui-egui/src/menus/state.rs
+@@ -201,4 +201,7 @@ pub(crate) fn shown_state_with(
+     why_off: &mut dyn FnMut(&str) -> Option<Option<String>>,
+ ) -> Option<(bool, Option<bool>)> {
++    if app.services.embedded && super::document_command(id) {
++        return None;
++    }
+     let en = why_off(id).is_none()
+         && (id != "ui.menuDialog"
+diff --git a/crates/ui-egui/src/palette.rs b/crates/ui-egui/src/palette.rs
+index dc5da44..44239fc 100644
+--- a/crates/ui-egui/src/palette.rs
++++ b/crates/ui-egui/src/palette.rs
+@@ -591,5 +591,5 @@ fn entries(app: &VectorcraftApp, lang: Lang) -> Vec<HelpEntry> {
+         .iter()
+         .zip(params)
+-        .filter(|(d, _)| d.id != menus::TODO)
++        .filter(|(d, _)| d.id != menus::TODO && !(app.services.embedded && menus::document_command(&d.id)))
+         .map(|(d, params)| {
+             let home = homes.get(&d.id);
+diff --git a/crates/ui-egui/src/place.rs b/crates/ui-egui/src/place.rs
+index dba8e76..8dbb121 100644
+--- a/crates/ui-egui/src/place.rs
++++ b/crates/ui-egui/src/place.rs
+@@ -932,5 +932,5 @@ impl VectorcraftApp {
+             DropSpot::Canvas(at) => (self.view().and(self.session.active()), at),
+             DropSpot::TiledCanvas { doc, at } => (self.session.documents().iter().find(|st| st.uid == doc), at),
+-            DropSpot::Unknown if !is_document(name) => {
++            _ if self.services.embedded || (matches!(spot, DropSpot::Unknown) && !is_document(name)) => {
+                 let Some(view) = self.view() else { return DropTarget::Open };
+                 (self.session.active(), view.center)
+diff --git a/crates/ui-egui/src/services.rs b/crates/ui-egui/src/services.rs
+index baf01ab..ce4d7b0 100644
+--- a/crates/ui-egui/src/services.rs
++++ b/crates/ui-egui/src/services.rs
+@@ -94,4 +94,5 @@ pub struct Services {
+     /// Web: saves go to a hosting page that keeps files by name.
+     pub host_bridge: bool,
++    pub embedded: bool,
+     /// Files that arrived asynchronously to be placed (web: dropped on the canvas).
+     pub place_inbox: Option<place::PlaceInbox>,
+diff --git a/apps/vectorcraft-web/Cargo.toml b/apps/vectorcraft-web/Cargo.toml
+--- a/apps/vectorcraft-web/Cargo.toml
++++ b/apps/vectorcraft-web/Cargo.toml
+@@ -42 +42,4 @@
+ web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlElement", "HtmlCanvasElement", "HtmlInputElement", "KeyboardEvent", "HtmlIFrameElement", "HtmlAnchorElement", "Blob", "BlobPropertyBag", "ClipboardEvent", "DataTransfer", "File", "FileList", "Url", "Location", "CssStyleDeclaration", "Event", "EventTarget", "MouseEvent", "PointerEvent", "TouchEvent", "AddEventListenerOptions", "DomRect", "DragEvent", "Storage", "Navigator", "RequestInit", "Response", "AbortController", "AbortSignal", "Node", "Worker", "MessageEvent", "ErrorEvent", "Performance"] }
++
++[dependencies.vswork-artcraft]
++path = "../../../../artcraft"
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -9242,2 +9242,3 @@
+  "vectorcraft-ui-egui",
++ "vswork-artcraft",
+  "wasm-bindgen",
+@@ -9302,2 +9303,6 @@
+
++[[package]]
++name = "vswork-artcraft"
++version = "0.1.0"
++
+ [[package]]

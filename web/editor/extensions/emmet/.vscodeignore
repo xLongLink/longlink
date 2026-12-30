@@ -1,0 +1,10 @@
+test/**
+test-workspace/**
+src/**
+out/**
+tsconfig*.json
+**/*.tsbuildinfo
+esbuild*
+CONTRIBUTING.md
+package-lock.json
+.vscode

@@ -128,7 +128,9 @@ jobs:
 
             - name: Build API web bundle
               working-directory: web
-              run: bun run build:api
+              run: |
+                  bun install --cwd editor --frozen-lockfile
+                  bun run build:api
 
             - name: Run tests
               working-directory: api
@@ -192,6 +194,38 @@ jobs:
                   done
 
                   exit 1
+
+    editor-tests:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 20
+        env:
+            ARTCRAFT_ARCHIVE: ${{ github.workspace }}/web/editor/.build/artcraft.tar.gz
+        steps:
+            - uses: actions/checkout@v7.0.1
+            - *setup-bun
+            - run: sudo apt-get update && sudo apt-get install -y ripgrep
+            - run: make contract
+            - run: git diff --exit-code -- ide/src/protocol.d.ts web/editor/src/protocol.d.ts web/editor/src/validators.js
+            - run: bun run --cwd ide check
+            - run: bun run --cwd ide test
+            - run: bun run --cwd ide build
+            - run: bun run --cwd web/editor check
+            - run: bun run --cwd web/editor test
+            - run: bun run --cwd web/editor build
+            - run: web/editor/node_modules/.bin/playwright install --with-deps chromium
+            - name: Package workspace server
+              run: bun run --cwd ide package
+            - name: Verify installation and browser connections
+              run: bash ide/tests/install.sh
+            - run: bun run --cwd web/editor artcraft:check
+            - run: bun run --cwd web/editor artcraft:lint
+            - run: bun run --cwd web/editor artcraft:test
+            - uses: actions/upload-artifact@v7.0.2
+              if: github.ref_type == 'tag'
+              with:
+                  name: longlink-ide
+                  path: ide/dist/release/*
+                  if-no-files-found: error
 
     web-tests:
         runs-on: ubuntu-24.04

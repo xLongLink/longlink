@@ -1,0 +1,207 @@
+diff --git a/src/app.rs b/src/app.rs
+index 33bd421..4cdbe87 100644
+--- a/src/app.rs
++++ b/src/app.rs
+@@ -805,5 +805,5 @@ impl App {
+         let shortcuts = keymap.table();
+         let library_sel = crate::library::first_item(&session.doc);
+-        let (recovery, recovery_err) = autosave::Recovery::start(shot_mode);
++        let (recovery, recovery_err) = autosave::Recovery::start(shot_mode || platform::WEB);
+         // Text lays out with the fonts on this computer plus the embedded interface font (so new
+         // text has the same default everywhere). Scan them now, off the UI thread.
+@@ -3815,4 +3815,7 @@ impl App {
+     /// name first when it needs one.
+     pub fn invoke(&mut self, id: &'static str) {
++        if platform::host_command(id) {
++            return;
++        }
+         // Ctrl+X/C/V act on frames when the timeline was used last and has frames to act on
+         // (Animate's Ctrl+Alt+X/C/V work anywhere).
+@@ -4352,5 +4355,5 @@ impl App {
+         // Control key on every system (⌘+Tab is the Mac's own), from anywhere.
+         let doc_step = ctx.input_mut(|i| if i.consume_key(Modifiers::CTRL | Modifiers::SHIFT, Key::Tab) { Some(false) } else if i.consume_key(Modifiers::CTRL, Key::Tab) { Some(true) } else { None });
+-        if let Some(forward) = doc_step {
++        if let Some(forward) = doc_step && !platform::embedded() {
+             crate::tabs::step(self, forward);
+         }
+@@ -4445,4 +4448,7 @@ impl App {
+         });
+         for id in fire {
++            if platform::host_command(id) {
++                continue;
++            }
+             match id {
+                 // View-state keys (Animate's), handled here rather than in the engine.
+@@ -4846,4 +4852,6 @@ impl eframe::App for App {
+     }
+
++    fn as_any_mut(&mut self) -> Option<&mut dyn std::any::Any> { Some(self) }
++
+     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
+         // Stage work on the window's device is submitted only while this frame runs (ADR 0105).
+@@ -4992,5 +5000,7 @@ impl App {
+         let bar = |fill| egui::Frame::NONE.fill(fill).inner_margin(egui::Margin::symmetric(8, 2));
+         // The open documents' tabs, above the edit bar of the one shown (ADR 0112).
+-        egui::Panel::top("document_tabs").exact_size(crate::tabs::BAR_HEIGHT).frame(egui::Frame::NONE.fill(T.chrome)).show(ui, |ui| crate::tabs::bar(self, ui));
++        if !platform::embedded() {
++            egui::Panel::top("document_tabs").exact_size(crate::tabs::BAR_HEIGHT).frame(egui::Frame::NONE.fill(T.chrome)).show(ui, |ui| crate::tabs::bar(self, ui));
++        }
+         // A tab opened here may last have been shown on a display with a different scale.
+         self.view.sync_display_scale(ui.ctx().pixels_per_point());
+diff --git a/src/autosave.rs b/src/autosave.rs
+index a185368..04a5434 100644
+--- a/src/autosave.rs
++++ b/src/autosave.rs
+@@ -83,5 +83,5 @@ impl Recovery {
+                     r.doc.saver = Some(s);
+                     r.on = true;
+-                    r.scanning = Some(false);
++                    r.scanning = (!crate::platform::embedded()).then_some(false);
+                     (r, None)
+                 }
+@@ -255,5 +255,5 @@ fn restore(app: &mut App, id: String) {
+     #[cfg(target_arch = "wasm32")]
+     {
+-        let Some((json, meta)) = crate::web::load(&id) else {
++        let Some((json, meta)) = crate::web::load_recovery(&id) else {
+             app.status_err(tr!("That autosaved copy is gone"));
+             app.recovery.discarded(&id);
+diff --git a/src/dialogs.rs b/src/dialogs.rs
+index 0d989db..373f5db 100644
+--- a/src/dialogs.rs
++++ b/src/dialogs.rs
+@@ -220,5 +220,5 @@ fn runnable(c: &CommandSpec) -> bool {
+
+ fn entries() -> Vec<Entry> {
+-    let mut v: Vec<Entry> = commands().into_iter().filter(runnable).map(Entry::Command).collect();
++    let mut v: Vec<Entry> = commands().into_iter().filter(|c| !crate::platform::host_command(c.id)).filter(runnable).map(Entry::Command).collect();
+     v.extend(Tool::ALL.iter().map(|t| Entry::Tool(*t)));
+     // English keys, translated where they are drawn (`Entry::title`).
+diff --git a/src/menus.rs b/src/menus.rs
+index 365137d..191ef17 100644
+--- a/src/menus.rs
++++ b/src/menus.rs
+@@ -131,5 +131,5 @@ impl MenuKeys {
+     /// Alt and F10 work on Windows, Linux and the web, not on a Mac (in a browser or not).
+     pub fn available() -> bool {
+-        platform::menu_bar_keys()
++        !platform::embedded() && platform::menu_bar_keys()
+     }
+
+@@ -595,4 +595,7 @@ fn ui_item(ui: &mut egui::Ui, label: &str, shortcut: &str, checked: Option<bool>
+ fn registry_items(app: &mut App, ui: &mut egui::Ui, top: &str, cmds: &[CommandSpec]) {
+     for spec in cmds.iter().filter(|c| c.menu == top) {
++        if platform::host_command(spec.id) {
++            continue;
++        }
+         item(app, ui, spec);
+         if spec.id == "file.open" {
+@@ -793,4 +796,7 @@ pub(crate) fn menu_contents(app: &mut App, ui: &mut egui::Ui, top: &str, cmds: &
+             ui.label(text(Type::Caption, tr!("Drag a panel's tab to dock it on any side, stack it with others or float it")));
+             // The open documents, as in Animate's Window menu: the shown one is ticked.
++            if platform::embedded() {
++                return;
++            }
+             ui.separator();
+             if ui_item(ui, tr!("Next Document"), "Ctrl+Tab", None) {
+diff --git a/src/platform.rs b/src/platform.rs
+index 864a625..39566c3 100644
+--- a/src/platform.rs
++++ b/src/platform.rs
+@@ -48,4 +48,17 @@ impl Os {
+ pub const WEB: bool = cfg!(target_arch = "wasm32");
+
++pub fn embedded() -> bool {
++    #[cfg(target_arch = "wasm32")]
++    return true;
++    #[cfg(not(target_arch = "wasm32"))]
++    false
++}
++
++pub fn host_command(id: &str) -> bool {
++    embedded() && (crate::tabs::opens_document(id) || matches!(id,
++        "file.save" | "file.save_as" | "file.save_all" | "file.recovery_list" | "file.recent_list" | "view.close_document" |
++        "view.close_all_documents" | "view.next_document" | "view.prev_document"))
++}
++
+ /// The language the system's interface is in, as a BCP 47 tag (`de-DE`, `pt-BR`): Windows'
+ /// user locale, macOS' preferred languages, `LC_ALL` / `LC_MESSAGES` / `LANG` on Linux and the
+diff --git a/src/tabs.rs b/src/tabs.rs
+index 239281d..85fd502 100644
+--- a/src/tabs.rs
++++ b/src/tabs.rs
+@@ -450,4 +450,7 @@ fn gives_way(app: &App) -> bool {
+ /// back.
+ pub fn open(app: &mut App, id: &str, params: Value) -> Option<Value> {
++    if platform::embedded() {
++        return None;
++    }
+     if let Some(i) = already_open(app, id, &params) {
+         if activate(app, i) {
+diff --git a/src/web.rs b/src/web.rs
+index 73d41d3..b6cfad6 100644
+--- a/src/web.rs
++++ b/src/web.rs
+@@ -60,5 +60,4 @@ pub fn start() {
+     let mac = web_sys::window().and_then(|w| w.navigator().user_agent().ok()).is_some_and(|ua| ua.contains("Mac"));
+     crate::platform::set_web_on_mac(mac);
+-    guard_leaving();
+     wasm_bindgen_futures::spawn_local(async {
+         match run().await {
+@@ -84,18 +83,14 @@ async fn run() -> Result<(), String> {
+     // Text needs a face to lay out with, and a page can't see the computer's fonts.
+     anicraft_engine::text::Fonts::register(fonts());
+-    let session = anicraft_engine::Session::new(anicraft_engine::doc::sample::demo());
++    let session = anicraft_engine::Session::new(Document::default());
+     track_drags(&canvas);
+-    eframe::WebRunner::new()
++    RUNNER.with(Clone::clone)
+         .start(
+             canvas,
+             eframe::WebOptions::default(),
+             Box::new(move |cc| {
++                INITIAL_VIEW.set(Some(cc.egui_ctx.clone()));
+                 CTX.with(|c| *c.borrow_mut() = Some(cc.egui_ctx.clone()));
+-                let mut app = crate::app::App::new(cc, session, None);
+-                // The start screen, unless it was switched off (ADR 0059).
+-                if app.prefs.start_screen {
+-                    crate::start::open(&mut app);
+-                }
+-                Ok(Box::new(app))
++                Ok(Box::new(crate::app::App::new(cc, session, None)))
+             }),
+         )
+@@ -468,5 +463,5 @@ pub fn scan(own: Option<&str>) -> Option<Vec<Entry>> {
+
+ /// The document and description of session `id`'s copy.
+-pub fn load(id: &str) -> Option<(String, RecoveryMeta)> {
++pub fn load_recovery(id: &str) -> Option<(String, RecoveryMeta)> {
+     let meta = serde_json::from_str::<RecoveryMeta>(&storage_get(&meta_key(id))?).ok()?;
+     Some((storage_get(&doc_key(id))?, meta))
+@@ -484,2 +479,4 @@ pub fn open_page(url: &str) -> Result<(), String> {
+     window.open_with_url_and_target(url, "_blank").map(|_| ()).map_err(|_| tr!("the browser didn't open {url}", url = url).to_string())
+ }
++
++include!("../document.rs");
+diff --git a/Cargo.toml b/Cargo.toml
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -239 +239,4 @@
+ opt-level = 3
++
++[dependencies.vswork-artcraft]
++path = "../../artcraft"
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -251,2 +251,3 @@
+  "sys-locale",
++ "vswork-artcraft",
+  "wasm-bindgen",
+@@ -5625,2 +5626,6 @@
+
++[[package]]
++name = "vswork-artcraft"
++version = "0.1.0"
++
+ [[package]]

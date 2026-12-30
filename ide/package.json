@@ -1,0 +1,24 @@
+{
+  "name": "vswork-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "cli": "bun src/server.ts",
+    "dev": "bun src/server.ts",
+    "build": "bun build src/server.ts --target=bun --outdir=dist && cp LICENSE dist/LICENSE",
+    "package": "bash build/package.sh",
+    "check": "bun check --no-script -p tsconfig.json",
+    "test": "bun test ./tests",
+    "contract": "json2ts -i protocol.json -o src/protocol.d.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "1.5.0",
+    "@types/node": "24.12.4",
+    "json-schema-to-typescript": "16.0.0"
+  },
+  "version": "1.151.1",
+  "packageManager": "bun@1.5.0",
+  "dependencies": {
+    "ajv": "^8"
+  }
+}

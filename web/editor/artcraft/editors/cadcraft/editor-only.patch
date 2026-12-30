@@ -1,0 +1,244 @@
+diff --git a/apps/cadcraft-web/src/main.rs b/apps/cadcraft-web/src/main.rs
+index eb44505..cda579f 100644
+--- a/apps/cadcraft-web/src/main.rs
++++ b/apps/cadcraft-web/src/main.rs
+@@ -53,6 +53,4 @@ mod web {
+             report_open_error(&mut self.0, self.2.as_ref());
+             crate::file_providers::publish(&self.0.file_providers);
+-            let drawing = self.0.session.state().ok();
+-            crate::push_title(&mut self.4, drawing.map(|d| d.title.as_str()), drawing.is_some_and(|d| d.is_dirty()), set_page_title);
+             // The crate suppresses duplicates, so reporting after every logic callback
+             // (including a hidden tab's) is idempotent and keeps the parent's guard current.
+@@ -85,5 +83,5 @@ mod web {
+                 // `take_dropped` consumes the raw list; a second pass or hidden tick cannot
+                 // re-read the same file.
+-                self.1.take_dropped(ui.ctx());
++                self.1.take_dropped(ui.ctx(), &self.0);
+             }
+             self.0.ui(ui);
+@@ -190,5 +188,7 @@ mod web {
+                 create.instance_descriptor.backends = eframe::wgpu::Backends::GL;
+             }
+-            let result = eframe::WebRunner::new()
++            let runner = eframe::WebRunner::new();
++            vswork_artcraft::dispose_on_close!(canvas, runner);
++            let result = runner
+                 .start(
+                     canvas,
+@@ -200,4 +200,5 @@ mod web {
+                         let control = crate::api::install(cc.egui_ctx.clone());
+                         let mut app = CadApp::new(session, services()).with_control(control);
++                        app.embedded = app_bridge.is_some();
+                         // The provider capability is independent of the parent and same-document host modes.
+                         // Avoid two hosts competing for the same Save command.
+diff --git a/apps/cadcraft-web/src/upload.rs b/apps/cadcraft-web/src/upload.rs
+index 33f45d0..7d81a05 100644
+--- a/apps/cadcraft-web/src/upload.rs
++++ b/apps/cadcraft-web/src/upload.rs
+@@ -93,7 +93,15 @@ impl Inbox {
+     /// Read the files dropped on the page this frame (eframe hands them over unread on the web).
+     /// The list is taken, not cloned: a later pass or hidden tick must not read the same drop.
+-    pub fn take_dropped(&self, ctx: &egui::Context) {
++    pub fn take_dropped(&self, ctx: &egui::Context, app: &CadApp) {
++        let mut has_drawing = !app.session.docs.is_empty();
+         for f in ctx.input_mut(|i| std::mem::take(&mut i.raw.dropped_files)) {
+             if let Some(file) = f.web_file() {
++                let name = file.name();
++                if app.embedded && !is_shx(&name) && !cadcraft_ui_egui::is_lisp_file(&name) {
++                    if has_drawing {
++                        continue;
++                    }
++                    has_drawing = true;
++                }
+                 self.read(file.clone());
+             }
+diff --git a/crates/ui-egui/src/chrome.rs b/crates/ui-egui/src/chrome.rs
+index 0a41b54..77ab10f 100644
+--- a/crates/ui-egui/src/chrome.rs
++++ b/crates/ui-egui/src/chrome.rs
+@@ -11,5 +11,5 @@ use crate::theme::Tokens;
+ pub mod annoscale;
+
+-const TOOLBAR: &[&[(Icon, &str, &str, Option<&str>)]] = &[
++const TOOLBAR: [&[(Icon, &str, &str, Option<&str>)]; 8] = [
+     &[
+         (Icon::New, "new", "New Drawing", Some("Cmd+N")),
+@@ -58,5 +58,5 @@ pub fn title_and_toolbar(app: &mut CadApp, ui: &mut egui::Ui) {
+     // In full screen the framework's bar shows no window buttons, so the row goes too; the macOS row is unchanged.
+     let fullscreen = ui.ctx().input(|i| i.viewport().fullscreen.unwrap_or(false));
+-    let title_h = match (app.integrated_titlebar, mac) {
++    let title_h = match (app.integrated_titlebar && !app.embedded, mac) {
+         (false, _) => 0.0,
+         (true, true) => MAC_TITLE_BAR,
+@@ -86,5 +86,6 @@ pub fn title_and_toolbar(app: &mut CadApp, ui: &mut egui::Ui) {
+             let size = 26.0;
+             let mut clicked = None;
+-            let widths: Vec<_> = TOOLBAR.iter().map(|group| group.len() as f32 * (size + 6.0) - 6.0).collect();
++            let toolbar = if app.embedded { &TOOLBAR[1..] } else { &TOOLBAR[..] };
++            let widths: Vec<_> = toolbar.iter().map(|group| group.len() as f32 * (size + 6.0) - 6.0).collect();
+             let available = (row.right() - 12.0 - x).max(0.0);
+             let items: Vec<_> = widths.iter().enumerate().map(|(i, w)| FitItem::new(*w, i as u16, FitKeep::Free)).collect();
+@@ -95,5 +96,5 @@ pub fn title_and_toolbar(app: &mut CadApp, ui: &mut egui::Ui) {
+                     egui::ScrollArea::horizontal().id_salt("toolbar_small").show(ui, |ui| {
+                         ui.horizontal(|ui| {
+-                            for group in TOOLBAR {
++                            for group in toolbar {
+                                 for (icon, cmd, tip, _) in *group {
+                                     if icons::button(ui, *icon, size, tip, false).clicked() {
+@@ -112,5 +113,5 @@ pub fn title_and_toolbar(app: &mut CadApp, ui: &mut egui::Ui) {
+             }
+             for index in &fit.shown {
+-                let Some(group) = TOOLBAR.get(*index) else { continue };
++                let Some(group) = toolbar.get(*index) else { continue };
+                 for (icon, cmd, label, shortcut) in group.iter() {
+                     let br = Rect::from_min_size(pos2(x, row.center().y - size / 2.0), vec2(size, size));
+@@ -144,5 +145,5 @@ pub fn title_and_toolbar(app: &mut CadApp, ui: &mut egui::Ui) {
+                 egui::Popup::menu(&response).show(|ui| {
+                     for (position, index) in fit.overflow.iter().enumerate() {
+-                        let Some(group) = TOOLBAR.get(*index) else { continue };
++                        let Some(group) = toolbar.get(*index) else { continue };
+                         if position > 0 {
+                             ui.separator();
+diff --git a/crates/ui-egui/src/control.rs b/crates/ui-egui/src/control.rs
+index 9ec4d13..8829bb1 100644
+--- a/crates/ui-egui/src/control.rs
++++ b/crates/ui-egui/src/control.rs
+@@ -342,4 +342,7 @@ fn handle_request(app: &mut CadApp, ctx: &egui::Context, req: &ControlRequest) -
+         "engine.execute" | "command" => {
+             let Some(id) = s("command").or(s("id")) else { return err("missing `command`") };
++            if app.embedded && crate::menus::document_command(&cadcraft_engine::cmd::resolve_alias(id)) {
++                return err("The parent manages drawings.");
++            }
+             let params = p.get("params").cloned().unwrap_or(json!({}));
+             let params = if params.is_null() { json!({}) } else { params };
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index d3e5b24..06cb74f 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -308,4 +308,5 @@ struct PendingPick {
+
+ pub struct CadApp {
++    pub embedded: bool,
+     pub system_languages: Vec<String>,
+     /// Whether the operating system shows animations, as the host reads it; `None` when the OS
+@@ -455,4 +456,5 @@ impl CadApp {
+         session.lisp_by_frames(true);
+         CadApp {
++            embedded: false,
+             system_languages: Vec::new(),
+             system_animations: None,
+@@ -779,4 +781,7 @@ impl CadApp {
+                 name
+             };
++            if self.embedded && menus::document_command(&cadcraft_engine::cmd::resolve_alias(&name)) {
++                return None;
++            }
+             if !first.is_empty() && !json_form && menus::run_ui_command(self, &name, &Value::Null).is_some() {
+                 return None;
+@@ -1397,8 +1402,8 @@ impl CadApp {
+             chrome::status_bar(self, ui);
+         }
+-        if self.ui.show_file_tabs {
++        if self.ui.show_file_tabs && !self.embedded {
+             chrome::file_tabs(self, ui);
+         }
+-        let has_doc = !self.session.docs.is_empty() && !self.ui.start_tab;
++        let has_doc = !self.session.docs.is_empty() && (self.embedded || !self.ui.start_tab);
+         if has_doc && !self.ui.show_toolsets {
+             palettes::toolsets_strip(self, ui);
+@@ -1410,5 +1415,7 @@ impl CadApp {
+             } else {
+                 self.canvas.shown = None;
+-                chrome::start_page(self, ui);
++                if !self.embedded {
++                    chrome::start_page(self, ui);
++                }
+             }
+         });
+@@ -1514,5 +1521,5 @@ pub fn now_ms() -> f64 {
+
+ /// A LISP source file, by its name.
+-fn is_lisp_file(name: impl AsRef<Path>) -> bool {
++pub fn is_lisp_file(name: impl AsRef<Path>) -> bool {
+     name.as_ref().extension().is_some_and(|e| e.eq_ignore_ascii_case("lsp"))
+ }
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index 3f9fc60..8f728e3 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -730,4 +730,28 @@ pub enum Entry {
+ }
+
++fn host_action(id: &str) -> bool {
++    document_command(id) || matches!(id, "saveas" | "ui.saveas" | "qsave")
++}
++
++pub(crate) fn document_command(id: &str) -> bool {
++    matches!(
++        id,
++        "new"
++            | "qnew"
++            | "open"
++            | "close"
++            | "closeall"
++            | "document.switch"
++            | "document.next"
++            | "document.prev"
++            | "ui.open"
++            | "ui.newtemplate"
++            | "ui.sample"
++            | "ui.start"
++            | "ui.toggle.filetabs"
++            | PROVIDER_RECENT_OPEN
++    ) || id.starts_with(RECENT_ITEM)
++}
++
+ /// The full menu tree from the command registry plus UI commands, in registration order.
+ pub fn tree(app: &CadApp) -> Vec<(String, Vec<Entry>)> {
+@@ -735,4 +759,7 @@ pub fn tree(app: &CadApp) -> Vec<(String, Vec<Entry>)> {
+     let user = &app.ui.shortcuts;
+     let mut add = |path: &[&str], label: &str, id: &str, shortcut: Option<&str>, enabled: bool| {
++        if app.embedded && host_action(id) {
++            return;
++        }
+         let Some((top, rest)) = path.split_first() else { return };
+         let Some((_, entries)) = out.iter_mut().find(|(m, _)| m == top) else { return };
+@@ -773,5 +800,7 @@ pub fn tree(app: &CadApp) -> Vec<(String, Vec<Entry>)> {
+         }
+     }
+-    if let Some((_, file)) = out.iter_mut().find(|(m, _)| m == "File") {
++    if !app.embedded
++        && let Some((_, file)) = out.iter_mut().find(|(m, _)| m == "File")
++    {
+         let at = file.iter().position(|e| matches!(e, Entry::Item { id, .. } if id == "open")).map_or(0, |i| i + 1);
+         file.insert(at, Entry::Sub { label: OPEN_RECENT.into(), children: recent_entries(app) });
+@@ -1107,4 +1136,7 @@ pub fn shortcuts(app: &mut CadApp, ctx: &egui::Context) {
+     ctx.input_mut(|i| {
+         for (s, id) in &pairs {
++            if app.embedded && host_action(id) {
++                continue;
++            }
+             if i.consume_shortcut(s) && !(pasted_table && matches!(id.as_str(), "pasteclip" | "pasteblock")) && !seen_cmds.contains(id) {
+                 seen_cmds.push(id.clone());
+diff --git a/apps/cadcraft-web/Cargo.toml b/apps/cadcraft-web/Cargo.toml
+--- a/apps/cadcraft-web/Cargo.toml
++++ b/apps/cadcraft-web/Cargo.toml
+@@ -42 +42,4 @@
+ wasm-bindgen-test = { workspace = true }
++
++[dependencies.vswork-artcraft]
++path = "../../../../artcraft"
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -989,2 +989,3 @@
+  "serde_json",
++ "vswork-artcraft",
+  "wasm-bindgen",
+@@ -7277,2 +7278,6 @@
+
++[[package]]
++name = "vswork-artcraft"
++version = "0.1.0"
++
+ [[package]]

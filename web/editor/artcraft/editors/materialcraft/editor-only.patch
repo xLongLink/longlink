@@ -1,0 +1,294 @@
+diff --git a/apps/materialcraft-web/src/web.rs b/apps/materialcraft-web/src/web.rs
+index e1114c9..f258766 100644
+--- a/apps/materialcraft-web/src/web.rs
++++ b/apps/materialcraft-web/src/web.rs
+@@ -11,5 +11,5 @@ const STATUS_ID: &str = "materialcraft_status";
+ const PROGRESS_ID: &str = "materialcraft_progress";
+ /// Where `index.html` copies the SBS library's `resources/`, relative to the page
+-const LIBRARY_URL: &str = "sbs";
++const LIBRARY_URL: &str = "/crafts/materialcraft/sbs";
+ /// How long startup waits for the library files; a response that stalls would otherwise keep the
+ /// loading screen up for good. Two minutes fits the 14 MB of bitmaps on a slow connection
+@@ -18,5 +18,4 @@ const LIBRARY_DOWNLOAD_TIMEOUT_MS: i32 = 120_000;
+ pub fn start() {
+     eframe::WebLogger::init(log::LevelFilter::Info).ok();
+-    capture_app_shortcuts();
+     wasm_bindgen_futures::spawn_local(async {
+         let Some(document) = web_sys::window().and_then(|w| w.document()) else {
+@@ -45,9 +44,11 @@
+ async fn run(canvas: web_sys::HtmlCanvasElement) -> Result<(), String> {
+-    // The WebAssembly has downloaded and compiled when this runs
+-    step(0.3, "Downloading the material library…").await;
+     download_library().await;
+-    step(0.5, "Preparing a new package…").await;
++    document_restart(canvas).await
++}
++
++#[wasm_bindgen]
++pub async fn document_restart(canvas: web_sys::HtmlCanvasElement) -> Result<(), String> {
++    // The built-in node library is shared within this module; the session and renderer are new.
+     let session = materialcraft_engine::new_session();
+-    step(0.8, "Starting the renderer…").await;
+     let mut options = eframe::WebOptions::default();
+     if query().contains("webgl")
+@@ -56,9 +57,11 @@ async fn run(canvas: web_sys::HtmlCanvasElement) -> Result<(), String> {
+         create.instance_descriptor.backends = eframe::wgpu::Backends::GL;
+     }
+-    eframe::WebRunner::new()
++    RUNNER.with(Clone::clone)
+         .start(
+             canvas,
+             options,
+             Box::new(|cc| {
++                INITIAL_VIEW.set(Some(cc.egui_ctx.clone()));
++                materialcraft_ui_egui::EMBEDDED.set(true);
+                 let mut app = MaterialCraftApp::new(cc, session, materialcraft_ui_egui::StartOptions::browser());
+
+@@ -169,2 +172,4 @@ fn query() -> String {
+     web_sys::window().and_then(|w| w.location().search().ok()).unwrap_or_default()
+ }
++
++include!("../../../document.rs");
+diff --git a/crates/ui-egui/src/commands.rs b/crates/ui-egui/src/commands.rs
+index 7e76951..b568f93 100644
+--- a/crates/ui-egui/src/commands.rs
++++ b/crates/ui-egui/src/commands.rs
+@@ -245,5 +245,6 @@ pub(crate) fn catalog(platform: Platform, entries: &[LibraryEntry], generation:
+     // The canvases' Hand takes a focused canvas's Space first; production binds Space to the node search and the 2D
+     // tiling and has no Space pan
+-    built(defs, generation).replace_defaults(craft_ui::canvas::MomentaryCommands::Hand.id(), Vec::new())
++    let catalog = built(defs, generation).replace_defaults(craft_ui::canvas::MomentaryCommands::Hand.id(), Vec::new());
++    if crate::EMBEDDED.get() { catalog.replace_defaults(craft_ui::runtime::commands::QuitCommand::Quit.id(), Vec::new()) } else { catalog }
+ }
+
+@@ -302,4 +303,7 @@ impl Now {
+ fn enabled(app: &MaterialCraftApp, now: &Now, command: &CommandRef) -> bool {
+     let id = command.id.as_str();
++    if blocked(app, id) {
++        return false;
++    }
+     if id.starts_with(NODE_ADD) {
+         return now.editor == EditorTarget::Material && now.graph;
+@@ -439,5 +443,5 @@ pub(crate) fn run(app: &mut MaterialCraftApp, ctx: &egui::Context, command: &Com
+         id => id,
+     };
+-    if !Modality::capture(app, ctx).allows(id) {
++    if blocked(app, id) || !Modality::capture(app, ctx).allows(id) {
+         return;
+     }
+@@ -474,8 +478,19 @@ fn add_at_pointer(app: &mut MaterialCraftApp, ctx: &egui::Context, entry: &str)
+ }
+
++fn blocked(app: &MaterialCraftApp, id: &str) -> bool {
++    crate::EMBEDDED.get()
++        && match id {
++            "file.open" | "file.save" | "file.saveAs" | "file.saveCopyAs" | "file.saveAll" => true,
++            "ui.newGraph" | "ui.newFunctionGraph" => !app.session.has_package(),
++            "file.newPackage" | "ui.closeAll" | "ui.quit" | "ui.home" | "package.close" | menus::EXPLORER_OPEN_DEPENDENCIES => true,
++            _ => false,
++        }
++}
++
+ /// The menu bar the shell draws, from the menu tables: every row is a command row, whose shortcut, enabled and checked
+ /// state come from the command board. `bar` is edited only when the model differs.
+ pub(crate) fn menu_bar(app: &MaterialCraftApp, modality: Modality, bar: &mut Tracked<MenuBar>) {
+-    let rows: Vec<craft_menu::Row> = CATALOG.iter().map(crate::menu_item::Row::to_craft).collect();
++    let rows: Vec<craft_menu::Row> =
++        CATALOG.iter().filter(|row| !blocked(app, row.id) && !(crate::EMBEDDED.get() && row.id == "file.open")).map(crate::menu_item::Row::to_craft).collect();
+     let tops: Vec<&str> = TOP.iter().map(|top| tr(top)).collect();
+     let mut wanted = craft_menu::from_items(&tops, &rows);
+@@ -483,4 +498,7 @@ pub(crate) fn menu_bar(app: &MaterialCraftApp, modality: Modality, bar: &mut Tra
+     // control channel's `ui.quit` closes the window the same way.
+     for menu in &mut wanted.menus {
++        if crate::EMBEDDED.get() && matches!(menu.children.last(), Some(Node::Separator)) {
++            menu.children.pop();
++        }
+         quit_row(&mut menu.children);
+     }
+diff --git a/crates/ui-egui/src/explorer.rs b/crates/ui-egui/src/explorer.rs
+index 781a063..070dfff 100644
+--- a/crates/ui-egui/src/explorer.rs
++++ b/crates/ui-egui/src/explorer.rs
+@@ -116,5 +116,7 @@ fn toolbar(app: &MaterialCraftApp, ui: &mut Ui) {
+             ("image", "file.importBitmap", "Import bitmap...", true),
+         ] {
+-            IconButton::command(IconSpec::svg(IconId::new(icon)), command).tooltip(tr(tip)).enabled(!needs_package || has_package).show(ui);
++            if !crate::EMBEDDED.get() || !matches!(command, "file.open" | "file.save") {
++                IconButton::command(IconSpec::svg(IconId::new(icon)), command).tooltip(tr(tip)).enabled(!needs_package || has_package).show(ui);
++            }
+         }
+     });
+diff --git a/crates/ui-egui/src/explorer/context_menu.rs b/crates/ui-egui/src/explorer/context_menu.rs
+index 59b4bd6..04ed040 100644
+--- a/crates/ui-egui/src/explorer/context_menu.rs
++++ b/crates/ui-egui/src/explorer/context_menu.rs
+@@ -57,4 +57,7 @@ fn listed(target: &ExplorerTarget) -> Vec<Row> {
+     };
+     rows.retain(|row| !hidden(row.id));
++    if crate::EMBEDDED.get() {
++        rows.retain(|row| !matches!(row.id, "package.close" | "file.reload" | menus::EXPLORER_OPEN_DEPENDENCIES));
++    }
+     rows
+ }
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index 9242dae..10ab947 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -47,4 +47,8 @@ pub mod state;
+ // owed by the panels and views sets: shell-w12 deletes this module; its readers move off it in their own sets.
+ pub mod theme;
++
++thread_local! {
++    pub static EMBEDDED: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
++}
+ pub mod thumbs;
+ pub mod toolbar;
+diff --git a/crates/ui-egui/src/material_craft_app.rs b/crates/ui-egui/src/material_craft_app.rs
+index 520761e..36cce78 100644
+--- a/crates/ui-egui/src/material_craft_app.rs
++++ b/crates/ui-egui/src/material_craft_app.rs
+@@ -217,5 +217,8 @@ impl MaterialCraftApp {
+         app.settings = settings;
+         app.frame = options.frame;
+-        app.ui.windows.home = app.ui.prefs.show_home;
++        app.ui.windows.home = app.ui.prefs.show_home && !crate::EMBEDDED.get();
++        if crate::EMBEDDED.get() {
++            app.run("package.closeAll", Value::Null);
++        }
+         if let Err(error) = installed {
+             app.toast(crate::i18n::trf("The interface could not start completely: {error}", &[("error", &error)]), true);
+@@ -621,5 +624,8 @@ impl eframe::App for MaterialCraftApp {
+     /// Once per frame, before its passes: hands the runtime the app's root env, command states, overrides, catalog
+     /// and Host, and takes the commands fired since the last frame for `step` to run.
+-    fn raw_input_hook(&mut self, ctx: &egui::Context, _raw: &mut egui::RawInput) {
++    fn raw_input_hook(&mut self, ctx: &egui::Context, raw: &mut egui::RawInput) {
++        if raw.screen_rect.is_some_and(|rect| !rect.is_positive()) {
++            raw.viewports.entry(egui::ViewportId::ROOT).or_default().occluded = Some(true);
++        }
+         craft_ui::shell::embed::before_input(ctx, |output| {
+             self.fired.extend(output.fired);
+@@ -640,4 +646,6 @@ impl eframe::App for MaterialCraftApp {
+     }
+
++    fn as_any_mut(&mut self) -> Option<&mut dyn std::any::Any> { Some(self) }
++
+     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
+         #[cfg(not(target_arch = "wasm32"))]
+@@ -692,5 +700,9 @@ impl MaterialCraftApp {
+         }
+         self.thumbs.configure_cache(ctx, self.ui.prefs.library_cache, self.session.library_cache_clear_epoch);
+-        let busy = self.cooker.busy() || self.session.dirty;
++        let moving = ctx.input(|input| input.pointer.time_since_last_movement() < 0.2);
++        if moving {
++            ctx.request_repaint_after(std::time::Duration::from_millis(200));
++        }
++        let busy = moving || self.cooker.busy() || self.session.dirty;
+         if let Some(error) = self.thumbs.frame(ctx, busy) {
+             self.toast(error, true);
+diff --git a/crates/ui-egui/src/new_graph_dialog.rs b/crates/ui-egui/src/new_graph_dialog.rs
+index a440548..945f0c9 100644
+--- a/crates/ui-egui/src/new_graph_dialog.rs
++++ b/crates/ui-egui/src/new_graph_dialog.rs
+@@ -259,4 +259,7 @@ impl DocumentSettings for NewGraph {
+         }
+
++        if crate::EMBEDDED.get() {
++            return;
++        }
+         let mut destinations = vec![Entry::new(None, tr("New package"))];
+         destinations.extend(values.packages.iter().map(|(id, label)| Entry::new(Some(*id), label.clone())));
+diff --git a/crates/ui-egui/src/toolbar.rs b/crates/ui-egui/src/toolbar.rs
+index 8a29dcb..21292eb 100644
+--- a/crates/ui-egui/src/toolbar.rs
++++ b/crates/ui-egui/src/toolbar.rs
+@@ -20,5 +20,6 @@ pub fn main_toolbar(_app: &mut MaterialCraftApp, ui: &mut Ui, _cx: &mut BodyCx<'
+     Bar::new(tr("Main toolbar"), BarKind::Tool).show(ui, |ui, _| {
+         for group in GROUPS {
+-            BarItems::new(group.iter().map(|&command| BarItem::new(command)).collect()).show(ui);
++            let items = group.iter().copied().filter(|&id| !crate::EMBEDDED.get() || !matches!(id, "file.open" | "file.save"));
++            BarItems::new(items.map(BarItem::new).collect()).show(ui);
+         }
+     });
+diff --git a/crates/ui-egui/src/view3d/frame.rs b/crates/ui-egui/src/view3d/frame.rs
+index dc50b32..e6cbe8c 100644
+--- a/crates/ui-egui/src/view3d/frame.rs
++++ b/crates/ui-egui/src/view3d/frame.rs
+@@ -28,7 +28,7 @@ pub const SETTLE: f64 = 0.15;
+ /// What a moving frame is drawn with, smallest first: (fraction of the view's pixels, rays per
+ /// pixel along each side). The first is the bare minimum a slow machine falls back to
+-const MOVE_LEVELS: [(f32, u32); 4] = [(0.5, 1), (0.5, 2), (0.75, 2), (1.0, 2)];
++const MOVE_LEVELS: [(f32, u32); 5] = [(0.125, 1), (0.25, 1), (0.5, 1), (0.75, 1), (1.0, 1)];
+ /// Milliseconds a moving frame may take before it is drawn smaller
+-const MOVE_BUDGET_MS: f32 = 32.0;
++const MOVE_BUDGET_MS: f32 = 12.0;
+
+ /// Rays per pixel times the pixel count, relative to the view: what a level costs
+@@ -159,4 +159,6 @@
+ pub(super) fn render(app: &mut MaterialCraftApp, ctx: &egui::Context, rect: Rect, moving: bool) {
++    // Show the interactive preview while the initial layout settles.
++    let moving = moving || app.view3d.size.is_none();
+     let now = ctx.input(|input| input.time);
+     let size = view_size(rect);
+     if moving || app.view3d.size.is_some_and(|last| last != size) {
+@@ -173,5 +175,5 @@ pub(super) fn render(app: &mut MaterialCraftApp, ctx: &egui::Context, rect: Rect
+
+     if moving {
+-        // As large as keeps the camera following the pointer, with 2×2 rays so edges are not stair-stepped
++        // Keep the synchronous browser preview within the frame budget.
+         let level = app.view3d.move_level.min(MOVE_LEVELS.len() - 1);
+         let (scale, rays) = MOVE_LEVELS[level];
+@@ -196,4 +198,8 @@ pub(super) fn render(app: &mut MaterialCraftApp, ctx: &egui::Context, rect: Rect
+     }
+
++    if ctx.input(|input| input.pointer.any_down() || input.pointer.time_since_last_movement() < SETTLE as f32) {
++        ctx.request_repaint_after(Duration::from_secs_f64(SETTLE));
++        return;
++    }
+     start_full(app, ctx, rect, key, size);
+ }
+@@ -355,5 +361,10 @@
+     if app.view3d.light.as_ref().is_none_or(|light| light.name != view.environment) {
+-        app.view3d.light = Some(Arc::new(Lighting::new(&view.environment)));
++        static DEFAULT_LIGHT: std::sync::OnceLock<Arc<Lighting>> = std::sync::OnceLock::new();
++        app.view3d.light = Some(if view.environment == View3d::default().environment {
++            DEFAULT_LIGHT.get_or_init(|| Arc::new(Lighting::new(&view.environment))).clone()
++        } else {
++            Arc::new(Lighting::new(&view.environment))
++        });
+     }
+
+     let mut settings = Settings { supersample, ..Settings::for_view(&view) };
+diff --git a/crates/ui-egui/src/web_files.rs b/crates/ui-egui/src/web_files.rs
+index ceb4e53..400fa20 100644
+--- a/crates/ui-egui/src/web_files.rs
++++ b/crates/ui-egui/src/web_files.rs
+@@ -108,4 +108,7 @@ pub fn load(app: &mut MaterialCraftApp, name: &str, bytes: Vec<u8>, bitmap: bool
+
+ pub(crate) fn load_now(app: &mut MaterialCraftApp, name: &str, bytes: &[u8]) {
++    if crate::EMBEDDED.get() && app.session.has_package() {
++        return;
++    }
+     // Browser SBS downloads contain the same directory layout in a transport ZIP
+     let path = name.strip_suffix("_sbs.zip").map_or_else(|| name.to_string(), |stem| format!("{stem}.sbs"));
+diff --git a/apps/materialcraft-web/Cargo.toml b/apps/materialcraft-web/Cargo.toml
+--- a/apps/materialcraft-web/Cargo.toml
++++ b/apps/materialcraft-web/Cargo.toml
+@@ -28 +28,4 @@
+ web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlCanvasElement", "Location", "KeyboardEvent", "EventTarget", "AddEventListenerOptions", "Response", "RequestInit", "AbortController", "AbortSignal"] }
++
++[dependencies.vswork-artcraft]
++path = "../../../../artcraft"
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -4161,2 +4161,3 @@
+  "materialcraft-ui-egui",
++ "vswork-artcraft",
+  "wasm-bindgen",
+@@ -6980,2 +6981,6 @@
+
++[[package]]
++name = "vswork-artcraft"
++version = "0.1.0"
++
+ [[package]]

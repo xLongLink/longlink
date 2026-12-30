@@ -1,0 +1,288 @@
+diff --git a/apps/wordcraft-web/src/web.rs b/apps/wordcraft-web/src/web.rs
+index ef1b50f..5482191 100644
+--- a/apps/wordcraft-web/src/web.rs
++++ b/apps/wordcraft-web/src/web.rs
+@@ -12,5 +12,5 @@ use craft::platform::appearance::SystemReader;
+ use craft::platform::browser_files::BrowserFiles;
+ use craft::platform::clipboard::{Clipboard, ClipboardError, EventClipboard, Flavor, LateOffers, TEXT};
+-use craft::platform::open::{DroppedFile, FileIntake, IntakeSender};
++use craft::platform::open::FileIntake;
+ use craft::print::spool::Spool;
+ use craft::settings::SharedSettings;
+@@ -53,5 +53,8 @@ pub fn start() {
+             create.instance_descriptor.backends = eframe::wgpu::Backends::GL;
+         }
+-        let result = eframe::WebRunner::new()
++        let runner = eframe::WebRunner::new();
++        vswork_artcraft::dispose_on_close!(canvas, runner);
++        let paste_target = canvas.clone();
++        let result = runner
+             .start(
+                 canvas,
+@@ -73,5 +76,5 @@ pub fn start() {
+                         .with_wake(waker(&ctx));
+                     let late_offers = event_clipboard.late_offers();
+-                    if let Err(e) = listen_for_pasted_pictures(late_offers) {
++                    if let Err(e) = listen_for_pasted_pictures(late_offers, &paste_target) {
+                         log::error!("pasting pictures is unavailable: {e}");
+                     }
+@@ -126,5 +129,5 @@ pub fn start() {
+                     let mut services = services(&host, ctx.clone(), dirty, messages.clone(), intake);
+                     if let Some(bridge) = &app_bridge {
+-                        bridge.connect(&mut services, sender.clone());
++                        bridge.connect(&mut services, sender);
+                     }
+                     let requests = crate::api::install(ctx.clone());
+@@ -154,5 +157,5 @@ pub fn start() {
+                         author = crate::prefs::HostAuthor::new(&app.session.author, &own);
+                     }
+-                    Ok(Box::new(WebShell { app, sender, messages, settings, author }))
++                    Ok(Box::new(WebShell { app, messages, settings, author }))
+                 }),
+             )
+@@ -199,5 +202,4 @@ fn copy_out(ctx: &egui::Context, flavors: &[Flavor]) -> Result<usize, ClipboardE
+ struct WebShell {
+     app: WordApp,
+-    sender: IntakeSender,
+     messages: Rc<RefCell<Vec<String>>>,
+     settings: SharedSettings<Prefs>,
+@@ -222,21 +224,7 @@ impl eframe::App for WebShell {
+     }
+
+-    /// Takes the browser's dropped files once per frame, before any pass, and spawns asynchronous
+-    /// byte reads into the intake (browsers can't read them synchronously); then hands the runtime's
+-    /// output to the app and gives the coming passes the app's input.
+     fn raw_input_hook(&mut self, ctx: &egui::Context, raw: &mut egui::RawInput) {
+-        for f in std::mem::take(&mut raw.dropped_files) {
+-            let sender = self.sender.clone();
+-            wasm_bindgen_futures::spawn_local(async move {
+-                let name = f.path().file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| "dropped".into());
+-                match f.bytes_async().await {
+-                    Ok(bytes) => {
+-                        let file = DroppedFile { path: None, name, bytes: Some(Arc::from(bytes)), handle: None };
+-                        sender.dropped(vec![file]);
+-                    }
+-                    Err(e) => log::error!("couldn't read dropped file {name}: {e}"),
+-                }
+-            });
+-        }
++        // Only the host bridge can open a document in this pane.
++        raw.dropped_files.clear();
+         embed::before_input(ctx, |out| self.app.frame_input(out));
+     }
+@@ -258,5 +246,5 @@
+ /// late paste; the app inserts it only when the page is the edit target (#1349). A clipboard with
+ /// text is left to eframe.
+-fn listen_for_pasted_pictures(late: LateOffers) -> Result<(), String> {
++fn listen_for_pasted_pictures(late: LateOffers, canvas: &web_sys::HtmlCanvasElement) -> Result<(), String> {
+     let document = web_sys::window().and_then(|w| w.document()).ok_or("no document")?;
+     let late = Rc::new(late);
+@@ -291,6 +279,8 @@
+     });
+     document.add_event_listener_with_callback("paste", on_paste.as_ref().unchecked_ref()).map_err(|e| format!("{e:?}"))?;
+-    // The listener lives as long as the page.
+-    on_paste.forget();
++    let stop = wasm_bindgen::closure::Closure::once_into_js(move || {
++        let _ = document.remove_event_listener_with_callback("paste", on_paste.as_ref().unchecked_ref());
++    });
++    canvas.add_event_listener_with_callback("openwork:dispose", stop.unchecked_ref()).map_err(|e| format!("{e:?}"))?;
+     Ok(())
+ }
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index 6295a55..3b90a8d 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -453,5 +453,4 @@ impl WordApp {
+         let _ = self.poll_file_dialog();
+         self.poll_open_with();
+-        self.autosave_tick(monotonic_ms());
+         if self.autosaves() && self.session.dirty {
+             ctx.request_repaint_after(std::time::Duration::from_millis(1000));
+diff --git a/crates/ui-egui/src/app/command_board.rs b/crates/ui-egui/src/app/command_board.rs
+index d25d769..6a29cf7 100644
+--- a/crates/ui-egui/src/app/command_board.rs
++++ b/crates/ui-egui/src/app/command_board.rs
+@@ -29,4 +29,8 @@ impl RibbonPainterRelease {
+ }
+
++pub(super) fn host_command(id: &str) -> bool {
++    id.starts_with("file.") || matches!(id, "ui.backstage" | "ui.quit" | "view.newWindow" | "view.switchWindows" | "view.arrangeAll")
++}
++
+ /// Whether command `id` can run now, and the engine's reason when it can't.
+ ///
+@@ -242,4 +246,7 @@ impl WordApp {
+             // warned about), so their chords go in as the set's replaced defaults (the `LINKED_EDIT` fold below).
+             for spec in registry.all().iter().filter(|spec| seen.insert(spec.id) && !LINKED_EDIT.iter().any(|c| c.id() == spec.id)) {
++                if host_command(spec.id) {
++                    continue;
++                }
+                 let mut def = CommandDef::new(CommandRef::new(spec.id), tl!(spec.label), Scope::app());
+                 // Its ribbon place is its menu path, in English: Customize Keyboard files it under the tab by name,
+@@ -266,6 +273,4 @@ impl WordApp {
+             }
+             interface(CommandRef::new("ui.resetInterfaceSize"), "Reset Interface Size", "Mod+Shift+0");
+-            // The File keytips fire it (one badge per page); without an entry it shows its id as its label.
+-            defs.push(CommandDef::new(CommandRef::new("ui.backstage"), tl!("File"), Scope::app()));
+             for (id, label) in GATED_UI_COMMANDS {
+                 defs.push(CommandDef::new(CommandRef::new(*id), tl!(*label), Scope::app()));
+diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
+index f9c5ba3..f9efac2 100644
+--- a/crates/ui-egui/src/app/commands.rs
++++ b/crates/ui-egui/src/app/commands.rs
+@@ -45,4 +45,9 @@ impl WordApp {
+     /// Save / Don't Save / Cancel, and the command runs once that is answered (`ui.saveChanges`).
+     pub fn run(&mut self, id: &str, params: Value) -> Result<Value, String> {
++        if (super::command_board::host_command(id) && !(id == "file.open" && params.get("data").is_some()))
++            || (id == "ui.tab" && params.get("tab").and_then(Value::as_str) == Some("File"))
++        {
++            return Err("Use the host editor for file commands".into());
++        }
+         if id == "file.close"
+             && let Some(result) = self.raise_closing()
+diff --git a/crates/ui-egui/src/app/frame.rs b/crates/ui-egui/src/app/frame.rs
+index aae10bc..86623e3 100644
+--- a/crates/ui-egui/src/app/frame.rs
++++ b/crates/ui-egui/src/app/frame.rs
+@@ -76,4 +76,5 @@ impl WordApp {
+     /// shell's regions; a window another command swapped in mid-draw returns none.
+     pub(super) fn paint_window(&mut self, ui: &mut egui::Ui) -> ShellRegions {
++        self.ui.backstage = false;
+         crate::announce::expose(self, ui.ctx());
+         if self.chrome.ribbon_context_menu {
+@@ -101,6 +102,4 @@ impl WordApp {
+             .dropped(Bind::given(dropped))
+             .window_title(self.window_title())
+-            .page(self.ui.backstage, crate::backstage::scope(), |_| None, crate::backstage::show)
+-            .title_bar(WordApp::title_bar_slot_version, chrome::title_bar::show)
+             .top(Slot::new("screenBar").screen_bar(), WordApp::screen_bar_slot_version, chrome::screen_bar::show)
+             // The ribbon is a tab strip over a group row: its slots are as tall as it is and stack it. A slot of the
+@@ -134,8 +133,4 @@ impl WordApp {
+                 }
+                 if !app.has_document() {
+-                    // The page area offers Blank document, Browse… and Home, so the empty window
+-                    // is not a dead end (#3126). The page itself stays empty until one is made or
+-                    // opened, as #1129 has it.
+-                    crate::canvas::empty_state(app, ui);
+                     return;
+                 }
+diff --git a/crates/ui-egui/src/ribbon.rs b/crates/ui-egui/src/ribbon.rs
+index dc4c277..ff00f47 100644
+--- a/crates/ui-egui/src/ribbon.rs
++++ b/crates/ui-egui/src/ribbon.rs
+@@ -5,5 +5,4 @@ use craft::keymap::CommandRef;
+ use craft::menu::ribbon::RibbonLook;
+ use craft::menu::{Ribbon, RibbonOutput, RibbonRow, RibbonTab};
+-use craft::theme::Variant;
+ use craft::ui::contract::{Bind, Entry};
+ use craft::ui::primitives::IconSpec;
+@@ -118,13 +117,10 @@ pub fn show(app: &mut WordApp, ui: &mut Ui) -> RibbonOutput<String> {
+         app.ui.tab = prev;
+     }
+-    // The tabs shown: File, the user's tabs in their order (Customize Ribbon, #379), then the
+-    // contextual ones (the Outlining tab right after File). A contextual tab (Table, Picture
+-    // Format) may be stored while the selection moved away, and a tab may have been hidden.
+     let user_tabs = app.session.ribbon.tabs().into_owned();
+-    let mut names: Vec<(String, bool)> = vec![("File".to_string(), false)];
++    let mut names: Vec<(String, bool)> = Vec::new();
+     names.extend(user_tabs.iter().filter(|e| !e.hidden).map(|e| (e.name.clone(), e.custom)));
+     for ct in contextual_tabs(&app.session) {
+         if ct == "Outlining" {
+-            names.insert(1.min(names.len()), (ct.to_string(), false));
++            names.insert(0, (ct.to_string(), false));
+         } else if !names.iter().any(|(n, _)| n == ct) {
+             names.push((ct.to_string(), false));
+@@ -159,14 +155,6 @@ pub fn show(app: &mut WordApp, ui: &mut Ui) -> RibbonOutput<String> {
+     ];
+     let ends = [
+-        // The strip lays these out start to end, so Share, the old strip's outermost button, comes last. Comments and
+-        // Editing are plain (ghost) buttons, as in v0.18.1; Share is a filled accent button.
+         StripEnd::command(tl!("Comments").to_string(), IconSpec::svg(IconId::new("comment")), CommandRef::new("view.commentsPane")),
+         StripEnd::menu(editing_label.to_string(), IconSpec::svg(IconId::new("wordcraft.pencil")), &modes),
+-        StripEnd::command(
+-            tl!("Share").to_string(),
+-            IconSpec::svg(IconId::new("share")),
+-            CommandRef::with_params("ui.backstage", json!({"value": true, "page": "export"})),
+-        )
+-        .variant(Variant::PRIMARY),
+     ];
+     // The context menu's body captures these, never `app`, which the row body borrows.
+diff --git a/crates/ui-egui/src/ribbon/view.rs b/crates/ui-egui/src/ribbon/view.rs
+index 0b8808e..3858540 100644
+--- a/crates/ui-egui/src/ribbon/view.rs
++++ b/crates/ui-egui/src/ribbon/view.rs
+@@ -134,52 +134,4 @@ pub(super) fn view(row: &mut RibbonRow<'_>, app: &mut WordApp) {
+     });
+     row.group(RibbonGroup::new("view.window", tl!("Window").to_string(), IconId::new("wordcraft.more").into()), |ui| {
+-        Button::command(CommandRef::new("view.newWindow"))
+-            .label(tl!("New\nWindow").to_string())
+-            .icon(IconId::new("newWindow"))
+-            .arrangement(Arrangement::Stacked)
+-            .show(ui);
+-        Button::command(CommandRef::new("view.arrangeAll"))
+-            .label(tl!("Arrange\nAll").to_string())
+-            .icon(IconId::new("arrangeAll"))
+-            .arrangement(Arrangement::Stacked)
+-            .show(ui);
+-        Button::command(CommandRef::new("view.split"))
+-            .label(tl!("Split").to_string())
+-            .icon(IconId::new("wordcraft.split"))
+-            .arrangement(Arrangement::Stacked)
+-            .show(ui);
+-        // Across the app's windows (#322; `windows`), read in this pass.
+-        let w = app.session.windows.clone();
+-        Stack::new().gap(Gap::Tight).show(ui, |ui, _| {
+-            if w.side_by_side.is_none() && w.others.len() > 1 {
+-                SplitButton::<u8>::command(
+-                    CommandRef::new("view.sideBySide"),
+-                    SplitMenu::Body(Box::new(|ui, _| window_list(ui, &w.others, "view.sideBySide"))),
+-                )
+-                .label(tl!("View Side by Side").to_string())
+-                .icon(IconId::new("sideBySide"))
+-                .show(ui);
+-            } else {
+-                ToggleButton::command(CommandRef::new("view.sideBySide"))
+-                    .label(tl!("View Side by Side").to_string())
+-                    .icon(IconId::new("sideBySide"))
+-                    .selected(w.side_by_side.is_some())
+-                    .show(ui);
+-            }
+-            ToggleButton::command(CommandRef::new("view.syncScroll"))
+-                .label(tl!("Synchronous Scrolling").to_string())
+-                .icon(IconId::new("syncScroll"))
+-                .selected(w.sync_scroll)
+-                .show(ui);
+-        });
+-        // PLAN: assumed `switch_windows_menu(ui: &mut Ui, app: &mut WordApp)` draws `MenuItem` rows (shell-w8).
+-        SplitButton::<u8>::command(
+-            CommandRef::new("view.switchWindows"),
+-            SplitMenu::Body(Box::new(|ui, _| crate::documents::switch_windows_menu(ui, app))),
+-        )
+-        .label(tl!("Switch\nWindows").to_string())
+-        .icon(IconId::new("switchWindows"))
+-        .arrangement(Arrangement::Stacked)
+-        .show(ui);
+         ToggleButton::command(CommandRef::new("view.fullScreen"))
+             .label(tl!("Full\nScreen").to_string())
+diff --git a/apps/wordcraft-web/Cargo.toml b/apps/wordcraft-web/Cargo.toml
+--- a/apps/wordcraft-web/Cargo.toml
++++ b/apps/wordcraft-web/Cargo.toml
+@@ -39 +39,4 @@
+ craft = { workspace = true, features = ["settings-testing"] }
++
++[dependencies.vswork-artcraft]
++path = "../../../artcraft"
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -8069,2 +8069,6 @@
+ [[package]]
++name = "vswork-artcraft"
++version = "0.1.0"
++
++[[package]]
+ name = "wait-timeout"
+@@ -9254,2 +9258,3 @@
+  "serde_json",
++ "vswork-artcraft",
+  "wasm-bindgen",

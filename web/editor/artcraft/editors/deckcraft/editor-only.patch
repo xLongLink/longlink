@@ -1,0 +1,250 @@
+diff --git a/apps/deckcraft-web/src/web.rs b/apps/deckcraft-web/src/web.rs
+index 86e5e65..f444346 100644
+--- a/apps/deckcraft-web/src/web.rs
++++ b/apps/deckcraft-web/src/web.rs
+@@ -41,5 +41,7 @@ pub fn start() {
+             create.instance_descriptor.backends = eframe::wgpu::Backends::GL;
+         }
+-        let result = eframe::WebRunner::new()
++        let runner = eframe::WebRunner::new();
++        vswork_artcraft::dispose_on_close!(canvas, runner);
++        let result = runner
+             .start(
+                 canvas,
+@@ -68,4 +70,5 @@ pub fn start() {
+                             log::error!("new presentation: {e}");
+                         }
++                        app.embedded = true;
+                     } else if !query_has("blank") {
+                         if let Err(e) = deckcraft_engine::sample::open_sample(&mut app.session) {
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index 845f591..8703e92 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -114,4 +114,5 @@ impl SlideApp {
+             pending_files: Vec::new(),
+             host_start: None,
++            embedded: false,
+             ime_tracker: egui::ime_context::ImeContextTracker::new(),
+             ime_pending: None,
+@@ -187,4 +188,7 @@ impl SlideApp {
+     /// Opens the File tab's view on `page` (keeping its state when it is already open).
+     pub fn open_backstage(&mut self, page: backstage::Page) {
++        if self.embedded {
++            return;
++        }
+         let key = self.docs_key();
+         match &mut self.backstage {
+@@ -207,5 +211,5 @@ impl SlideApp {
+         let has_doc = self.session.active().is_some();
+         let stale = self.backstage.as_ref().is_some_and(|b| b.docs != key);
+-        if has_doc && stale {
++        if self.embedded || (has_doc && stale) {
+             self.backstage = None;
+         } else if !has_doc && (stale || self.backstage.is_none()) {
+@@ -316,5 +320,7 @@ impl SlideApp {
+         self.keyboard(&ctx);
+         self.sync_backstage();
+-        ribbon::title_bar(self, ui);
++        if !self.embedded {
++            ribbon::title_bar(self, ui);
++        }
+         if self.backstage.is_none() && self.session.active().is_some() {
+             ribbon::show(self, ui);
+diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
+index e5c43af..39ee92f 100644
+--- a/crates/ui-egui/src/app/commands.rs
++++ b/crates/ui-egui/src/app/commands.rs
+@@ -16,7 +16,30 @@ fn grid_flag(p: &Value, key: &str) -> Result<Option<bool>, String> {
+
+ impl SlideApp {
++    pub(crate) fn parent_command(&self, id: &str) -> bool {
++        self.embedded
++            && matches!(
++                id,
++                "app.home"
++                    | "app.backstage"
++                    | "app.openDialog"
++                    | "app.saveAsDialog"
++                    | "app.closePresentation"
++                    | "file.new"
++                    | "file.open"
++                    | "file.close"
++                    | "window.next"
++                    | "view.newWindow"
++            )
++    }
++
+     /// Run a command by id (UI commands here, everything else in the engine). Errors show in the
+     /// status bar and are returned.
+     pub fn run(&mut self, id: &str, params: Value) -> Result<Value, String> {
++        if self.embedded && id == "file.save" && let Some(name) = params["path"].as_str() {
++            return self.save_to_host(Some("pptx"), Some(name)).map(Value::String);
++        }
++        if self.parent_command(id) {
++            return Err("The parent manages presentations".into());
++        }
+         let r = if UI_COMMANDS.iter().any(|c| c.0 == id) {
+             self.run_ui(id, &params)
+@@ -25,5 +48,5 @@ impl SlideApp {
+             // to the page like Ctrl+S. The engine would write to the presentation's path, which a
+             // browser can't.
+-            self.save_to_host(None).map(|name| json!({"path": name}))
++            self.save_to_host(None, None).map(|name| json!({"path": name}))
+         } else {
+             self.session.execute(id, &params).map_err(|e| e.to_string())
+diff --git a/crates/ui-egui/src/app/files.rs b/crates/ui-egui/src/app/files.rs
+index 5d2d49d..89cd69a 100644
+--- a/crates/ui-egui/src/app/files.rs
++++ b/crates/ui-egui/src/app/files.rs
+@@ -471,5 +471,5 @@ impl SlideApp {
+             }
+         } else if self.services.host_save.is_some() {
+-            let _ = self.save_to_host(Some(ext));
++            let _ = self.save_to_host(Some(ext), None);
+         } else if let Some(dl) = self.services.download.as_mut()
+             && let Some(d) = self.session.active()
+@@ -498,5 +498,5 @@ impl SlideApp {
+     pub fn save(&mut self) {
+         if self.services.host_save.is_some() {
+-            let _ = self.save_to_host(None);
++            let _ = self.save_to_host(None, None);
+             return;
+         }
+@@ -518,5 +518,5 @@ impl SlideApp {
+     /// bytes, the presentation is saved and that name is its file. Returns the name, or why it
+     /// wasn't saved (also shown in the status bar).
+-    pub(super) fn save_to_host(&mut self, ext: Option<&str>) -> Result<String, String> {
++    pub(super) fn save_to_host(&mut self, ext: Option<&str>, target: Option<&str>) -> Result<String, String> {
+         use deckcraft_engine::cmd::file::{format_for_path, mark_saved, save_bytes};
+         let Some(d) = self.session.active() else { return Err("no presentation is open".into()) };
+@@ -526,4 +526,5 @@ impl SlideApp {
+             (ext, _) => (format!("{}.{}", d.title(), ext.unwrap_or("deckcraft")), true),
+         };
++        let name = target.map(String::from).unwrap_or(name);
+         let saved = save_bytes(&d.doc, format_for_path(&name)).map_err(|e| e.to_string()).and_then(|bytes| {
+             let host = self.services.host_save.as_mut().ok_or("no page to save to")?;
+@@ -698,4 +699,5 @@ impl SlideApp {
+         let req = self.pending_files.remove(pos);
+         let cmd = match command_for(req.purpose, name, bytes) {
++            Ok("file.openBytes") if self.embedded => return,
+             Ok(cmd) => cmd,
+             Err(e) => {
+diff --git a/crates/ui-egui/src/app/keys.rs b/crates/ui-egui/src/app/keys.rs
+index 4c2769e..5e0c816 100644
+--- a/crates/ui-egui/src/app/keys.rs
++++ b/crates/ui-egui/src/app/keys.rs
+@@ -4,4 +4,8 @@ use crate::framework::widget_has_keyboard;
+
+ impl SlideApp {
++    pub(crate) fn parent_shortcut(&self, key: &str, mods: Mods) -> bool {
++        self.embedded && mods.cmd && !mods.shift && !mods.alt && matches!(deckcraft_engine::keys::key_token(key).as_str(), "n" | "o" | "w" | "`")
++    }
++
+     /// The app shortcuts that still make sense on the empty File/start screen: create, open,
+     /// the command palette, preferences and the File tab itself. Document commands (save, find,
+@@ -176,5 +180,5 @@ impl SlideApp {
+                     }
+                     let mods = Mods { shift: modifiers.shift, alt: modifiers.alt, cmd: modifiers.command || modifiers.ctrl };
+-                    if !self.session.tool.drawing_freeform() && menus::ui_shortcut(self, key, mods) {
++                    if self.parent_shortcut(key_name(key), mods) || (!self.session.tool.drawing_freeform() && menus::ui_shortcut(self, key, mods)) {
+                         continue;
+                     }
+diff --git a/crates/ui-egui/src/control.rs b/crates/ui-egui/src/control.rs
+index 8dc21d9..6868b53 100644
+--- a/crates/ui-egui/src/control.rs
++++ b/crates/ui-egui/src/control.rs
+@@ -180,5 +180,9 @@ pub fn handle(app: &mut SlideApp, ctx: &egui::Context, req: &ControlRequest) ->
+                 return ok(json!({"show": true}));
+             }
+-            wrap(app.session.key(k, mods_from(p)).map_err(|e| e.to_string()))
++            let mods = mods_from(p);
++            if app.parent_shortcut(k, mods) {
++                return ok(json!({"handled": false}));
++            }
++            wrap(app.session.key(k, mods).map_err(|e| e.to_string()))
+         }
+         "ui.text" => {
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index f866144..d422fd7 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -351,4 +351,6 @@ pub struct SlideApp {
+     /// first file the page sends takes its place.
+     host_start: Option<u64>,
++    /// The parent owns document navigation and window chrome.
++    pub embedded: bool,
+     /// Owner/generation/cause bookkeeping for the canvas text IME producer.
+     ime_tracker: egui::ime_context::ImeContextTracker,
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index 6dedc7c..8dc46b5 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -128,5 +128,6 @@ pub fn palette(app: &mut SlideApp, ctx: &egui::Context) {
+             r.request_focus();
+             let q = query.to_lowercase();
+-            let items = palette_items(&app.session, &q);
++            let mut items = palette_items(&app.session, &q);
++            items.retain(|(id, _, _)| !app.parent_command(id));
+             let (down, up, enter) =
+                 ui.input(|i| (i.key_pressed(egui::Key::ArrowDown), i.key_pressed(egui::Key::ArrowUp), i.key_pressed(egui::Key::Enter)));
+diff --git a/crates/ui-egui/src/ribbon.rs b/crates/ui-egui/src/ribbon.rs
+index 90a3869..ebaa0dd 100644
+--- a/crates/ui-egui/src/ribbon.rs
++++ b/crates/ui-egui/src/ribbon.rs
+@@ -141,5 +141,5 @@ pub fn show(app: &mut SlideApp, ui: &mut Ui) {
+         let mut x = rect.min.x + 12.0;
+         let y = rect.min.y + 2.0;
+-        {
++        if !app.embedded {
+             let w = ui.fonts_mut(|f| f.layout_no_wrap("File".to_string(), theme::font(13.0), t.text).size().x) + 18.0;
+             let r = Rect::from_min_size(pos2(x, y), vec2(w, 24.0));
+diff --git a/crates/ui-egui/src/ribbon/view.rs b/crates/ui-egui/src/ribbon/view.rs
+index c67f1c8..9913ee7 100644
+--- a/crates/ui-egui/src/ribbon/view.rs
++++ b/crates/ui-egui/src/ribbon/view.rs
+@@ -77,12 +77,14 @@ pub(super) fn view(app: &mut SlideApp, ui: &mut Ui) {
+         }
+     });
+-    group(ui, |ui| {
+-        let has = app.session.active().is_some();
+-        let on = app.doc_window.is_some();
+-        let resp = big_button_ex(ui, Icon::NewWindow, "New\nWindow", has, false, on).0;
+-        if resp.on_hover_text("Open another window on this presentation").clicked() {
+-            let _ = app.run("view.newWindow", json!({}));
+-        }
+-    });
++    if !app.embedded {
++        group(ui, |ui| {
++            let has = app.session.active().is_some();
++            let on = app.doc_window.is_some();
++            let resp = big_button_ex(ui, Icon::NewWindow, "New\nWindow", has, false, on).0;
++            if resp.on_hover_text("Open another window on this presentation").clicked() {
++                let _ = app.run("view.newWindow", json!({}));
++            }
++        });
++    }
+     group(ui, |ui| {
+         let gs = app.ui.grayscale;
+diff --git a/apps/deckcraft-web/Cargo.toml b/apps/deckcraft-web/Cargo.toml
+--- a/apps/deckcraft-web/Cargo.toml
++++ b/apps/deckcraft-web/Cargo.toml
+@@ -34 +34,4 @@
+ web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlElement", "HtmlCanvasElement", "HtmlAnchorElement", "Blob", "BlobPropertyBag", "Url", "Location", "CssStyleDeclaration", "MessageEvent", "Event", "EventTarget", "UrlSearchParams"] }
++
++[dependencies.vswork-artcraft]
++path = "../../../../artcraft"
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -2042,2 +2042,3 @@
+  "serde_json",
++ "vswork-artcraft",
+  "wasm-bindgen",
+@@ -6963,2 +6964,6 @@
+
++[[package]]
++name = "vswork-artcraft"
++version = "0.1.0"
++
+ [[package]]

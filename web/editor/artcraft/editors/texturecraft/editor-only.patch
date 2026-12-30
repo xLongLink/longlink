@@ -1,0 +1,215 @@
+diff --git a/apps/texturecraft-web/src/web.rs b/apps/texturecraft-web/src/web.rs
+index 7601f7b..373fdb6 100644
+--- a/apps/texturecraft-web/src/web.rs
++++ b/apps/texturecraft-web/src/web.rs
+@@ -15,6 +15,5 @@ const PROGRESS_ID: &str = "texturecraft_progress";
+ pub fn start() {
++    if web_sys::window().is_none() { return; }
+     eframe::WebLogger::init(log::LevelFilter::Info).ok();
+-    capture_app_shortcuts();
+-    guard_unsaved_changes();
+     wasm_bindgen_futures::spawn_local(async {
+         let Some(document) = web_sys::window().and_then(|w| w.document()) else {
+@@ -43,16 +42,10 @@
+ async fn run(canvas: web_sys::HtmlCanvasElement) -> Result<(), String> {
+-    // The WebAssembly has downloaded and compiled when this runs
+-    step(0.5, "Preparing the app…").await;
+-
+-    let icon_font = bundle_asset("Phosphor.ttf", include_bytes!("../../../vendor/egui-phosphor/res/Phosphor.ttf").len()).await?;
+-    let studio = bundle_asset("studio_small_09_512.hdr", include_bytes!("../../../assets/hdr/studio_small_09_512.hdr").len())
+-        .await
+-        .inspect_err(|error| log::warn!("{error}. Using procedural studio lighting"))
+-        .ok();
+-    texturecraft_ui_egui::web_assets::install(icon_font, studio);
++    if let Ok(bytes) = bundle_asset("/crafts/texturecraft/studio.bin", texturecraft_ui_egui::ibl::STUDIO_BYTES).await {
++        let _ = texturecraft_ui_egui::ibl::STUDIO.set(bytes);
++    }
++    texturecraft_ui_egui::web_assets::install(include_bytes!("../../../vendor/egui-phosphor/res/Phosphor.ttf").to_vec(), Some(include_bytes!("../../../assets/hdr/studio_small_09_512.hdr").to_vec()));
+
+     // The app starts with no project, like File > Close
+     let session = Session::closed().map_err(|e| e.to_string())?;
+-    step(0.8, "Starting the renderer…").await;
+     let mut options = eframe::WebOptions::default();
+     if query().contains("webgl")
+@@ -62,9 +55,11 @@ async fn run(canvas: web_sys::HtmlCanvasElement) -> Result<(), String> {
+     }
+
+-    eframe::WebRunner::new()
++    RUNNER.with(Clone::clone)
+         .start(
+             canvas,
+             options,
+             Box::new(|cc| {
++                INITIAL_VIEW.set(Some(cc.egui_ctx.clone()));
++                texturecraft_ui_egui::EMBEDDED.set(true);
+                 texturecraft_ui_egui::framework::install_headless(&cc.egui_ctx);
+                 let mut app = TextureCraftApp::new(cc, session);
+@@ -171,2 +166,4 @@ fn query() -> String {
+     web_sys::window().and_then(|w| w.location().search().ok()).unwrap_or_default()
+ }
++
++include!("../../../document.rs");
+diff --git a/crates/render/src/ibl.rs b/crates/render/src/ibl.rs
+--- a/crates/render/src/ibl.rs
++++ b/crates/render/src/ibl.rs
+@@ -20,2 +20,36 @@
++const WIDTH: u32 = environment_sky::VIEWPORT_WIDTH;
++const LEVELS: u32 = crate::renderer::ENV_LEVELS;
++const PIXEL: usize = size_of::<[f32; 3]>();
++pub const STUDIO_BYTES: usize = {
++    let mut size = 0;
++    let mut level = 1;
++    while level < LEVELS {
++        let width = (WIDTH >> level) as usize;
++        size += width * (width / 2) * PIXEL;
++        level += 1;
++    }
++    size
++};
++pub static STUDIO: std::sync::OnceLock<Vec<u8>> = std::sync::OnceLock::new();
++
++pub fn bake_studio() -> Vec<u8> {
++    let mut bytes = Vec::with_capacity(STUDIO_BYTES);
++    for mip in prefilter_owned(environment("Studio Soft", WIDTH), LEVELS).iter().skip(1) {
++        bytes.extend_from_slice(bytemuck::cast_slice(&mip.data));
++    }
++    assert_eq!(bytes.len(), STUDIO_BYTES);
++    bytes
++}
++
++pub fn studio_levels(image: EnvImage, mut bytes: &[u8]) -> Vec<EnvImage> {
++    let mut levels = vec![image];
++    for level in 1..LEVELS {
++        let width = WIDTH >> level;
++        let (data, rest) = bytes.split_at((width * width / 2) as usize * PIXEL);
++        levels.push(EnvImage { width, height: width / 2, data: data.chunks_exact(PIXEL).map(bytemuck::pod_read_unaligned).collect() });
++        bytes = rest;
++    }
++    levels
++}
+ /// Narrowest and widest built-in environment rendered
+ const BUILT_IN_WIDTH_RANGE: std::ops::RangeInclusive<u32> = 16..=4096;
+diff --git a/crates/render/src/renderer/environment_filter.rs b/crates/render/src/renderer/environment_filter.rs
+--- a/crates/render/src/renderer/environment_filter.rs
++++ b/crates/render/src/renderer/environment_filter.rs
+@@ -53,5 +53,8 @@
+         }
+-        let pyramid = ibl::filter_pyramid(&image);
+-        let levels = ibl::filter_levels(image, &pyramid, ENV_LEVELS, &cancelled)?;
+-        drop(pyramid);
++        let levels = if !is_imported && name == "Studio Soft" && let Some(bytes) = ibl::STUDIO.get() {
++            ibl::studio_levels(image, bytes)
++        } else {
++            let pyramid = ibl::filter_pyramid(&image);
++            ibl::filter_levels(image, &pyramid, ENV_LEVELS, &cancelled)?
++        };
+         let texture = Tex::environment(device, size.0, size.1);
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index 02846a7..a8a82b7 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -226,4 +226,9 @@ mod texture_set_list;
+ mod texture_set_settings;
+ pub mod theme;
++pub use texturecraft_render::ibl;
++
++thread_local! {
++    pub static EMBEDDED: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
++}
+ pub mod thumbs;
+ mod tile_edits;
+@@ -1511,4 +1516,8 @@ impl eframe::App for TextureCraftApp {
+     /// A drag that holds the pointer reads the pointer's moves as moves of a pointer no screen edge stops
+     fn raw_input_hook(&mut self, ctx: &egui::Context, raw_input: &mut egui::RawInput) {
++        // A detached workbench canvas is hidden even while the browser tab is visible.
++        if raw_input.screen_rect.is_some_and(|rect| !rect.is_positive()) {
++            raw_input.viewports.entry(egui::ViewportId::ROOT).or_default().occluded = Some(true);
++        }
+         // First, before anything uses the GPU: a driver reset saves the project for the host to restart with
+         #[cfg(not(target_arch = "wasm32"))]
+@@ -1719,4 +1728,6 @@ impl eframe::App for TextureCraftApp {
+
+     #[cfg_attr(target_arch = "wasm32", allow(unused_variables))]
++    fn as_any_mut(&mut self) -> Option<&mut dyn std::any::Any> { Some(self) }
++
+     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
+         #[cfg(not(target_arch = "wasm32"))]
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index de4a9eb..c30b0fa 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -156,6 +156,13 @@ fn tooltip_of(id: &str) -> Option<&'static str> {
+ }
+
++fn managed_by_host(id: &str) -> bool {
++    crate::EMBEDDED.get() && matches!(id, "file.save" | "file.saveAs" | "file.saveCopy" | "ui.saveReduced" | "ui.newProject" | "file.open" | "ui.recent.clear" | "project.sample" | "file.close" | "ui.quit")
++}
++
+ /// Whether an item can run now
+ pub fn enabled(app: &TextureCraftApp, id: &str) -> bool {
++    if managed_by_host(id) {
++        return false;
++    }
+     #[cfg(not(target_arch = "wasm32"))]
+     if app.save_job.is_some() && crate::manual_save::is_save(id) {
+@@ -358,5 +365,8 @@ pub fn menu_bar(app: &mut TextureCraftApp, ui: &mut egui::Ui) {
+                 ui.set_min_width(220.0);
+                 let mut current_sub: Option<&str> = None;
+-                let items: Vec<Item> = CATALOG.iter().filter(|i| i.menu == top).copied().collect();
++                let mut items: Vec<Item> = CATALOG.iter().filter(|i| i.menu == top && !managed_by_host(i.id)).skip_while(|i| i.label == "-").copied().collect();
++                if items.last().is_some_and(|item| item.label == "-") {
++                    items.pop();
++                }
+                 for item in &items {
+                     if let Some(s) = item.sub {
+diff --git a/crates/ui-egui/src/user_activity.rs b/crates/ui-egui/src/user_activity.rs
+index 5ffb71a..6b672bf 100644
+--- a/crates/ui-egui/src/user_activity.rs
++++ b/crates/ui-egui/src/user_activity.rs
+@@ -43,5 +43,5 @@ mod activity_clock;
+ pub(crate) use activity_clock::ActivityClock;
+
+-/// Input the user gave, as opposed to a hovering pointer or a window or system change
++/// Keep preview jobs off the browser thread while the pointer is moving.
+ fn is_user_input(event: &egui::Event) -> bool {
+     use egui::Event;
+@@ -49,4 +49,5 @@ fn is_user_input(event: &egui::Event) -> bool {
+         event,
+         Event::Copy
++            | Event::PointerMoved(_)
+             | Event::Cut
+             | Event::Paste(_)
+diff --git a/crates/ui-egui/src/web_files.rs b/crates/ui-egui/src/web_files.rs
+index 8a090d8..5fdccf3 100644
+--- a/crates/ui-egui/src/web_files.rs
++++ b/crates/ui-egui/src/web_files.rs
+@@ -172,4 +172,7 @@ pub fn load(app: &mut TextureCraftApp, name: &str, bytes: Vec<u8>) {
+     }
+
++    if crate::EMBEDDED.get() && app.session.project_open {
++        return;
++    }
+     let bytes = std::sync::Arc::new(bytes);
+     if crate::windows::ask_to_save(app, crate::state::Unsaved::Load(name.into(), bytes.clone())) {
+diff --git a/apps/texturecraft-web/Cargo.toml b/apps/texturecraft-web/Cargo.toml
+--- a/apps/texturecraft-web/Cargo.toml
++++ b/apps/texturecraft-web/Cargo.toml
+@@ -27 +27,4 @@
+ web-sys = { version = "0.3", features = ["Window", "Response", "Document", "Element", "HtmlCanvasElement", "Location", "KeyboardEvent", "BeforeUnloadEvent", "EventTarget", "AddEventListenerOptions"] }
++
++[dependencies.vswork-artcraft]
++path = "../../../../artcraft"
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -6658,2 +6658,3 @@
+  "texturecraft-ui-egui",
++ "vswork-artcraft",
+  "wasm-bindgen",
+@@ -7176,2 +7177,6 @@
+
++[[package]]
++name = "vswork-artcraft"
++version = "0.1.0"
++
+ [[package]]

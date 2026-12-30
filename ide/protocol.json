@@ -1,0 +1,269 @@
+{
+  "title": "WorkspaceProtocol",
+  "description": "GET /v1/workspace returns the single Workspace. The credentials must match its name. Open /v1/workspace, send credentials first, then one request per reply.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["workspace", "credentials", "request", "reply", "change", "terminal"],
+  "properties": {
+    "chatRequest": {
+      "title": "ChatRequest", "type": "object", "additionalProperties": false,
+      "required": ["id", "revision", "action", "text"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$" },
+        "revision": { "type": "integer", "minimum": 0 },
+        "action": { "enum": ["send", "agent", "rename", "delete"] },
+        "text": { "type": "string", "maxLength": 65536 }
+      }
+    },
+    "chat": {
+      "title": "WorkspaceChat", "type": "object", "additionalProperties": false,
+      "required": ["id", "revision", "title", "messages"],
+      "properties": {
+        "id": { "type": "string" }, "revision": { "type": "integer", "minimum": 1 },
+        "title": { "type": "string" }, "branch": { "type": "string" },
+        "messages": { "type": "array", "items": { "oneOf": [
+          { "type": "string" },
+          { "type": "object", "additionalProperties": false, "required": ["answer"], "properties": { "answer": { "type": "string" } } }
+        ] } }
+      }
+    },
+    "change": {
+      "title": "FileChange", "type": "object", "additionalProperties": false,
+      "required": ["changed", "deleted"],
+      "properties": { "changed": { "type": "string" }, "deleted": { "type": "boolean" } }
+    },
+    "terminal": {
+      "title": "TerminalInput",
+      "description": "After credentials on /v1/terminal. Server frames are raw terminal output.",
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["input"],
+          "properties": { "input": { "type": "string" } }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["columns", "rows"],
+          "properties": {
+            "columns": { "type": "integer", "minimum": 1, "maximum": 1000 },
+            "rows": { "type": "integer", "minimum": 1, "maximum": 1000 }
+          }
+        }
+      ]
+    },
+    "workspace": {
+      "title": "Workspace", "type": "object", "additionalProperties": false,
+      "required": ["name", "status"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[^\\\\/\\u0000]+$" }, "terminal": { "type": "boolean" },
+        "sessions": { "type": "boolean" }, "compactReads": { "type": "boolean" },
+        "branchChoices": { "type": "boolean" },
+        "gitSnapshots": { "type": "boolean" },
+        "chats": { "enum": ["storage", "opencode"] },
+        "searchFilters": { "type": "boolean" },
+        "gridcraft": { "type": "boolean" },
+        "status": { "enum": ["running", "idle"] }
+      }
+    },
+    "credentials": {
+      "title": "Credentials", "type": "object", "additionalProperties": false,
+      "required": ["token", "workspace"],
+      "properties": {
+        "token": { "type": "string" }, "workspace": { "type": "string" },
+        "session": { "type": "string", "pattern": "^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$" },
+        "resume": { "type": "boolean" },
+        "command": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      }
+    },
+    "request": {
+      "title": "Operation",
+      "oneOf": [
+        {
+          "title": "ProcessRequest", "type": "object", "additionalProperties": false, "required": ["op", "path"],
+          "properties": {
+            "op": { "const": "processes" }, "path": { "const": "" },
+            "action": { "enum": ["stop", "restart", "output"] },
+            "id": { "type": "string" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["op","paths"],
+          "properties": {
+            "op": { "const": "refresh" },
+            "paths": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        {
+          "title": "GitRequest", "type": "object", "additionalProperties": false, "required": ["op","action","path"],
+          "properties": {
+            "op": { "const": "git" },
+            "action": { "enum": ["diff","staged","head","index","history","blame","branches","branchChoices","create","switch","deleteBranch","commit","discard","fetch","pull","push","merge","ours","theirs"] },
+            "path": { "type": "string" },
+            "outputOnly": { "type": "boolean" },
+            "value": { "type": "string", "maxLength": 16384 }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["op","path"],
+          "properties": {
+            "op": { "enum": ["status", "stage", "unstage"] }, "path": { "type": "string" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["op", "path"],
+          "properties": {
+            "op": { "const": "search" }, "path": { "type": "string" },
+            "symbols": { "type": "string", "maxLength": 256 },
+            "extensions": { "type": "array", "maxItems": 32, "items": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,32}$" } },
+            "fuzzy": { "type": "string" },
+            "pattern": { "type": "string" }, "regex": { "type": "boolean" },
+            "word": { "type": "boolean" }, "sensitive": { "type": "boolean" },
+            "ignore": { "type": "boolean" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["op", "path"],
+          "properties": {
+            "op": { "enum": ["stat", "bytes", "revision", "mkdir", "delete", "importSpreadsheet"] },
+            "path": { "type": "string" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["op", "path", "to"],
+          "properties": {
+            "op": { "const": "rename" }, "path": { "type": "string" }, "to": { "type": "string" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["op", "path", "data", "revision"],
+          "properties": {
+            "op": { "const": "write" }, "path": { "type": "string" },
+            "data": { "type": "string" }, "revision": { "type": ["string", "null"] }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["op", "path"],
+          "properties": { "op": { "enum": ["list", "read"] }, "path": { "type": "string" } }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["op", "path", "text", "revision"],
+          "properties": {
+            "op": { "const": "save" }, "path": { "type": "string" },
+            "text": { "type": "string" }, "revision": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "reply": {
+      "title": "Reply",
+      "oneOf": [
+        {
+          "title": "ProcessResult", "type": "object", "additionalProperties": false, "required": ["processes"],
+          "properties": {
+            "output": { "type": "string" },
+            "processes": { "type": "array", "items": {
+              "title": "WorkspaceProcess", "type": "object", "additionalProperties": false,
+              "required": ["id","name","pid","attached","started"],
+              "properties": {
+                "id": { "type": "string" }, "name": { "type": "string" }, "pid": { "type": "integer" },
+                "attached": { "type": "boolean" }, "started": { "type": "integer" },
+                "exit": { "type": "integer" }, "rssKiB": { "type": "integer" }, "cpuMs": { "type": "integer" }
+              }
+            }}
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["listings"],
+          "properties": {
+            "listings": {
+              "type": "array",
+              "items": { "type": ["array","null"], "items": { "type": "string" } }
+            }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["output"],
+          "properties": { "output": { "type": "string" } }
+        },
+        {
+          "title": "GitResult", "type": "object", "additionalProperties": false, "required": ["changes"],
+          "properties": {
+            "branch": { "type": "string" },
+            "output": { "type": "string" },
+            "changes": {
+              "type": "array",
+              "items": {
+                "type": "object", "title": "GitChange", "additionalProperties": false,
+                "required": ["path","index","working"],
+                "properties": {
+                  "path": { "type": "string", "not": { "pattern": "(^|/)\\.\\.(/|$)" } },
+                  "index": { "type": "string" }, "working": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["hits", "limited"],
+          "properties": {
+            "limited": { "type": "boolean" },
+            "hits": {
+              "type": "array",
+              "items": {
+                "type": "object", "title": "Hit", "additionalProperties": false, "required": ["path"],
+                "dependencies": { "text": ["line", "start", "end"] },
+                "properties": {
+                  "path": { "type": "string", "not": { "pattern": "(^|/)\\.\\.(/|$)" } },
+                  "line": { "type": "integer" }, "text": { "type": "string" },
+                  "start": { "type": "integer" }, "end": { "type": "integer" }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["directory", "mtime", "ctime", "size"],
+          "properties": {
+            "directory": { "type": "boolean" }, "mtime": { "type": "number" },
+            "ctime": { "type": "number" }, "size": { "type": "number" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["revision"],
+          "properties": { "data": { "type": "string" }, "revision": { "type": "string" } }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["ok"], "properties": { "ok": { "const": true } }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["entries"],
+          "properties": {
+            "refreshLimit": { "type": "integer", "minimum": 1 },
+            "entries": {
+              "type": "array",
+              "items": {
+                "title": "Entry", "type": "object", "additionalProperties": false,
+                "required": ["name", "directory"],
+                "properties": { "name": { "type": "string" }, "directory": { "type": "boolean" } }
+              }
+            }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["text", "revision"],
+          "properties": { "text": { "type": "string" }, "revision": { "type": "string" } }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["error"],
+          "properties": { "error": { "type": "string" }, "code": { "type": "string" } }
+        }
+      ]
+    }
+  }
+}

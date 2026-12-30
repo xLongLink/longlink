@@ -1,0 +1,93 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+import { asPromise } from '@vswork/core/common/async.js';
+import { Emitter, Event } from '@vswork/core/common/event.js';
+import { CommandsRegistry, ICommandEvent, ICommandService } from '@vswork/platform/commands/common/commands.js';
+import { IResourceEditorInput } from '@vswork/platform/editor/common/editor.js';
+import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+
+import { ICodeEditor } from '../../../src/vs/editor/browser/editorBrowser.js';
+import { AbstractCodeEditorService, GlobalStyleSheet } from '../../../src/vs/editor/browser/services/abstractCodeEditorService.js';
+
+export class TestCodeEditorService extends AbstractCodeEditorService {
+    public readonly globalStyleSheet = new TestGlobalStyleSheet();
+
+    protected override _createGlobalStyleSheet(): GlobalStyleSheet {
+        return this.globalStyleSheet;
+    }
+
+    getActiveCodeEditor(): ICodeEditor | null {
+        const editors = this.listCodeEditors();
+        return editors.length > 0 ? editors[editors.length - 1] : null;
+    }
+    public lastInput?: IResourceEditorInput;
+    override openCodeEditor(
+        input: IResourceEditorInput,
+        _source: ICodeEditor | null,
+        _sideBySide?: boolean
+    ): Promise<ICodeEditor | null> {
+        this.lastInput = input;
+        return Promise.resolve(null);
+    }
+}
+
+export class TestGlobalStyleSheet extends GlobalStyleSheet {
+    public rules: string[] = [];
+
+    constructor() {
+        super(null!);
+    }
+
+    public override insertRule(selector: string, rule: string): void {
+        this.rules.unshift(`${selector} {${rule}}`);
+    }
+
+    public override removeRulesContainingSelector(ruleName: string): void {
+        for (let i = 0; i < this.rules.length; i++) {
+            if (this.rules[i].indexOf(ruleName) >= 0) {
+                this.rules.splice(i, 1);
+                i--;
+            }
+        }
+    }
+
+    public read(): string {
+        return this.rules.join('\n');
+    }
+}
+
+export class TestCommandService implements ICommandService {
+    declare readonly _serviceBrand: undefined;
+
+    private readonly _instantiationService: IInstantiationService;
+
+    private readonly _onWillExecuteCommand = new Emitter<ICommandEvent>();
+    public readonly onWillExecuteCommand: Event<ICommandEvent> = this._onWillExecuteCommand.event;
+
+    private readonly _onDidExecuteCommand = new Emitter<ICommandEvent>();
+    public readonly onDidExecuteCommand: Event<ICommandEvent> = this._onDidExecuteCommand.event;
+
+    constructor(instantiationService: IInstantiationService) {
+        this._instantiationService = instantiationService;
+    }
+
+    public executeCommand<T>(id: string, ...args: unknown[]): Promise<T> {
+        return asPromise(() => {
+            const command = CommandsRegistry.getCommand(id);
+            if (!command) {
+                throw new Error(`command '${id}' not found`);
+            }
+
+            this._onWillExecuteCommand.fire({ commandId: id, args });
+            const result = this._instantiationService.invokeFunction.apply(this._instantiationService, [
+                command.handler,
+                ...args
+            ]) as T;
+            this._onDidExecuteCommand.fire({ commandId: id, args });
+            return result;
+        });
+    }
+}

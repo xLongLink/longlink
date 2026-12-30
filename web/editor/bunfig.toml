@@ -1,0 +1,72 @@
+[run]
+bun = true
+
+[lint]
+typeAware = true
+ignorePatterns = [
+	"fixtures/", "pathCompletionFixtures/", "dist/", "out/",
+	"extensions/typescript-language-features/test-workspace/",
+	"src/vs/base/browser/dompurify/", "src/vs/base/common/lit-html/",
+	"src/vs/base/common/signals-core/", "src/vs/base/common/marked/",
+	"src/vs/base/common/semver/", "src/vs/base/common/jsonc-parser.js",
+	"src/vs/base/common/yaml-parser.js",
+]
+
+[lint.rules]
+"bun/format" = "error"
+"@typescript-eslint/no-floating-promises" = ["error", { allowForKnownSafeCalls = [{ from = "package", package = "node:test", name = ["suite", "test"] }] }]
+
+[[lint.overrides]]
+files = ["tests/workbench/services/keybinding/node/{linux,mac,win}_*.js"]
+globals = { define = "readonly" }
+
+[[lint.overrides]]
+files = ["{core,editor,extensions,platform,workbench}/**/*"]
+[lint.overrides.rules]
+"@typescript-eslint/unbound-method" = "error"
+"@typescript-eslint/restrict-template-expressions" = "error"
+"@typescript-eslint/restrict-plus-operands" = "error"
+"@typescript-eslint/only-throw-error" = "error"
+
+[fmt]
+objectWrap = "collapse"
+printWidth = 120
+singleQuote = true
+sortImports = true
+tabWidth = 4
+trailingComma = "none"
+ignorePatterns = [
+	"**/fixtures/**",
+	"**/typings/**",
+	"**/pathCompletionFixtures/**",
+	"src/vs/base/browser/dompurify/**",
+	"src/vs/base/common/marked/marked.js",
+	"src/vs/base/common/semver/semver.js",
+	"src/vs/base/common/jsonc-parser.js",
+	"src/vs/base/common/yaml-parser.js",
+	"**/codicon/**",
+	"src/vs/**/*.d.ts",
+	"src/protocol.d.ts",
+	"src/vs/editor/monaco.d.ts",
+	"src/vs/editor/common/standalone/standaloneEnums.ts",
+	"src/vs/platform/extensions/common/extensionsApiProposals.ts",
+	"src/vs/platform/endpoint/common/licenseAgreement.ts",
+	"src/vs/base/common/lit-html/**",
+	"src/vs/base/common/signals-core/**",
+	"extensions/**/*.d.ts",
+	"extensions/**/dist/**",
+	"*/dist/**",
+	"extensions/**/out*/**",
+	"extensions/**/*-out/**",
+	"extensions/typescript-language-features/test-workspace/**",
+	"extensions/typescript-language-features/resources/walkthroughs/**",
+	"extensions/typescript-language-features/package-manager/node-maintainer/**",
+	"extensions/html-language-features/server/src/modes/typescript/**",
+	"test/**/out/**",
+]
+
+[install]
+linker = "isolated"
+peer = false
+minimumReleaseAge = 604800
+minimumReleaseAgeExcludes = ["@playwright/*","@typescript/*","@vscode/*","@xterm/*","playwright*","typescript","vscode-*-languageservice","vscode-textmate"]

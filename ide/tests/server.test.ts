@@ -1,0 +1,657 @@
+import { afterEach, expect, test } from 'bun:test';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const token = crypto.randomUUID();
+const sockets: WebSocket[] = [];
+let dir: string;
+let url: string;
+let server: Bun.Subprocess;
+
+async function start(lifecycle = 'persistent', terminal?: '0' | '1', gridcraft?: string) {
+    dir = mkdtempSync(join(import.meta.dir, 'fixture-'));
+    mkdirSync(join(dir, 'project'));
+    writeFileSync(join(dir, 'project/note.txt'), 'original');
+    const child = Bun.spawn([process.execPath, join(import.meta.dir, '../src/server.ts'), join(dir, 'project')], {
+        env: {
+            PATH: Bun.env.PATH,
+            TMPDIR: dir,
+            XDG_STATE_HOME: dir,
+            PORT: '0',
+            VSWORK_TOKEN: token,
+            VSWORK_GRIDCRAFT: gridcraft,
+            IDLE_MS: '300',
+            LIFECYCLE: lifecycle,
+            VSWORK_TERMINAL: terminal
+        },
+        stdout: 'pipe'
+    });
+    server = child;
+    const { value } = await child.stdout.getReader().read();
+    url = new TextDecoder().decode(value).trim().split(' ').at(-1)!;
+}
+
+afterEach(async () => {
+    for (const socket of sockets.splice(0)) {
+        socket.close();
+    }
+    server.kill();
+    await server.exited;
+    rmSync(dir, { recursive: true, force: true });
+});
+
+async function connect(channel = 'workspace') {
+    const ws = new WebSocket(url.replace('http:', 'ws:') + 'v1/' + channel);
+    sockets.push(ws);
+    await new Promise<void>((resolve, reject) => {
+        ws.onopen = () => resolve();
+        ws.onerror = reject;
+    });
+    return ws;
+}
+
+function send(ws: WebSocket, data: object) {
+    return new Promise<unknown>((resolve, reject) => {
+        ws.onmessage = (event) => {
+            const value: unknown = JSON.parse(String(event.data));
+            if (value && typeof value === 'object' && !('changed' in value)) {
+                resolve(value);
+            }
+        };
+        ws.onclose = () => reject(new Error('closed'));
+        ws.send(JSON.stringify(data));
+    });
+}
+
+async function open() {
+    const ws = await connect();
+    expect(await send(ws, { token, workspace: 'project' })).toMatchObject({
+        entries: [{ name: 'note.txt', directory: false }]
+    });
+    return ws;
+}
+
+async function state(query = '') {
+    const response = await fetch(url + 'v1/workspace' + query, { headers: { Authorization: `Bearer ${token}` } });
+    const result: unknown = await response.json();
+    return result;
+}
+
+test('refresh restores nested watches and distinguishes missing from empty directories', async () => {
+    await start();
+    const ws = await open();
+    const root = join(dir, 'project');
+    mkdirSync(join(root, 'nested/empty'), { recursive: true });
+    expect(await send(ws, { op: 'refresh', paths: ['nested', 'missing', 'nested/empty', 'note.txt'] }))
+        .toEqual({ listings: [['empty'], null, [], null] });
+    expect(await send(ws, { op: 'refresh', paths: ['../'] })).toHaveProperty('error');
+    expect(await send(ws, { op: 'refresh', paths: Array(33).fill('nested') })).toHaveProperty('error');
+    const changed = new Promise<unknown>((resolve) => {
+        ws.onmessage = (event) => {
+            const notice: unknown = JSON.parse(String(event.data));
+            if (notice && typeof notice === 'object' && 'changed' in notice && notice.changed === 'nested/empty/new.txt') {
+                resolve(notice);
+            }
+        };
+    });
+    writeFileSync(join(root, 'nested/empty/new.txt'), 'new');
+    expect(await changed).toMatchObject({ deleted: false });
+});
+
+test('a renamed tree keeps reporting changes under its new path', async () => {
+    await start();
+    const ws = await open();
+    const root = join(dir, 'project');
+    mkdirSync(join(root, 'before/nested'), { recursive: true });
+    mkdirSync(join(root, 'before-other'));
+    await send(ws, { op: 'list', path: 'before/nested' });
+    await send(ws, { op: 'list', path: 'before-other' });
+    expect(await send(ws, { op: 'rename', path: 'before', to: 'after' })).toEqual({ ok: true });
+    const paths = new Set<string>();
+    const received = new Promise<void>((resolve) => {
+        ws.onmessage = (event) => {
+            const value: unknown = JSON.parse(String(event.data));
+            if (value && typeof value === 'object' && 'changed' in value && typeof value.changed === 'string') {
+                paths.add(value.changed);
+                if (paths.has('after/nested/a.txt') && paths.has('before-other/b.txt')) resolve();
+            }
+        };
+    });
+    writeFileSync(join(root, 'after/nested/a.txt'), 'one');
+    writeFileSync(join(root, 'before-other/b.txt'), 'two');
+    await received;
+    expect(paths.has('before/nested/a.txt')).toBe(false);
+});
+
+test('rejects mixed operation fields and unavailable capabilities before dispatch', async () => {
+    await start('persistent', '0');
+    for (const request of [
+        { op: 'delete', path: 'note.txt', to: 'other' },
+        { op: 'search', path: '', regex: 'true' },
+        { op: 'stage', path: 'note.txt' },
+        { op: 'git', action: 'history', path: '' },
+        { op: 'importSpreadsheet', path: 'note.txt' }
+    ]) {
+        await expect(send(await open(), request)).rejects.toThrow('closed');
+    }
+    expect(readFileSync(join(dir, 'project/note.txt'), 'utf8')).toBe('original');
+});
+
+test('revision-only reads protect overwrites without transferring file contents', async () => {
+    await start();
+    const ws = await open();
+    const path = 'note.txt';
+    const revision = Bun.SHA256.hash('original', 'hex');
+    expect(await send(ws, { op: 'revision', path })).toEqual({ revision });
+    writeFileSync(join(dir, 'project', path), 'external');
+    expect(await send(ws, { op: 'write', path, revision, data: 'YQ==' })).toMatchObject({ code: 'ESTALE' });
+    expect(readFileSync(join(dir, 'project', path), 'utf8')).toBe('external');
+});
+
+test('spreadsheet import converts an isolated copy without altering the original', async () => {
+    const engine = join(import.meta.dir, 'gridcraft-fixture.sh');
+    await start('persistent', '0', engine);
+    const ws = await open();
+    const csv = 'Item,Price\nTea,17\n';
+    writeFileSync(join(dir, 'project/data.csv'), csv);
+    expect(await send(ws, { op: 'importSpreadsheet', path: 'data.csv' })).toEqual({
+        revision: Bun.SHA256.hash(csv, 'hex'),
+        data: Buffer.from('converted').toString('base64')
+    });
+    expect(readFileSync(join(dir, 'project/data.csv'), 'utf8')).toBe(csv);
+    expect(await send(ws, { op: 'importSpreadsheet', path: 'note.txt' })).toHaveProperty('error');
+});
+
+test('rejects multiple roots instead of exposing another workspace', async () => {
+    await start();
+    const extra = Bun.spawn([process.execPath, join(import.meta.dir, '../src/server.ts'), dir, join(dir, 'project')], {
+        env: { PORT: '0' },
+        stderr: 'pipe',
+        timeout: 2000
+    });
+    expect(await extra.exited).toBe(1);
+    expect(await new Response(extra.stderr).text()).toContain('exactly one workspace');
+});
+
+test('discovery and opening require credentials and an allowed origin', async () => {
+    await start('persistent', '0');
+    expect((await fetch(url + 'v1/workspace')).status).toBe(401);
+    expect(
+        (
+            await fetch(url + 'v1/workspace', {
+                headers: { Origin: 'https://untrusted.example', Authorization: `Bearer ${token}` }
+            })
+        ).status
+    ).toBe(403);
+    await expect(send(await connect(), { token: 'wrong', workspace: 'project' })).rejects.toThrow('closed');
+    await expect(send(await connect(), { token, workspace: 'unknown' })).rejects.toThrow('closed');
+    await expect(connect('terminal')).rejects.toBeDefined();
+    expect(await state()).toEqual({ name: 'project', status: 'idle' });
+});
+
+test('the hosted editor can connect to the local workspace with a token', async () => {
+    await start();
+    const origin = 'https://www.longlink.dev';
+    const endpoint = url + 'v1/workspace';
+    const preflight = await fetch(endpoint, {
+        method: 'OPTIONS',
+        headers: { Origin: origin, 'Access-Control-Request-Private-Network': 'true' }
+    });
+    expect(preflight.headers.get('Access-Control-Allow-Origin')).toBe(origin);
+    expect(preflight.headers.get('Access-Control-Allow-Private-Network')).toBe('true');
+    expect((await fetch(endpoint, { headers: { Origin: origin } })).status).toBe(401);
+    const response = await fetch(endpoint, { headers: { Origin: origin, Authorization: `Bearer ${token}` } });
+    expect(await response.json()).toMatchObject({ name: 'project' });
+});
+
+test('binary file operations preserve bytes and never replace a conflicting destination', async () => {
+    await start();
+    const ws = await open();
+    const path = 'docs/book.xlsx';
+    const data = 'AAH+/w==';
+    expect(await send(ws, { op: 'mkdir', path: 'docs' })).toEqual({ ok: true });
+    const create = { op: 'write', path, data, revision: null };
+    expect(await send(ws, create)).toHaveProperty('revision');
+    expect(await send(ws, { ...create, data: '' })).toHaveProperty('error');
+    expect(await send(ws, { op: 'bytes', path })).toMatchObject({ data });
+    expect(await send(ws, { op: 'stat', path })).toMatchObject({ directory: false, size: 4 });
+    expect(await send(ws, { op: 'rename', path, to: 'note.txt' })).toHaveProperty('error');
+    expect(await send(ws, { op: 'rename', path, to: 'book.xlsx' })).toEqual({ ok: true });
+    expect(readFileSync(join(dir, 'project/book.xlsx'))).toEqual(Buffer.from([0, 1, 254, 255]));
+    expect(await send(ws, { op: 'delete', path: '' })).toHaveProperty('error');
+    expect(await send(ws, { op: 'delete', path: 'book.xlsx' })).toEqual({ ok: true });
+    expect(await send(ws, { op: 'stat', path: 'book.xlsx' })).toMatchObject({ code: 'ENOENT' });
+});
+
+test('watch notifications reach another client without a request', async () => {
+    await start();
+    const ws = await open();
+    const notice = new Promise<unknown>((resolve) => {
+        ws.onmessage = (event: MessageEvent<string>) => resolve(JSON.parse(event.data));
+    });
+    writeFileSync(join(dir, 'project/new.txt'), 'changed');
+    expect(await notice).toMatchObject({ changed: 'new.txt', deleted: false });
+});
+
+test.skipIf(process.platform === 'win32')(
+    'stages and unstages a literal path without changing file contents',
+    async () => {
+        await start();
+        const ws = await open();
+        const cwd = join(dir, 'project');
+        const git = (...args: string[]) => Bun.spawnSync(['git', ...args], { cwd }).stdout.toString();
+        git('init', '-q');
+        const path = '[notes] file.txt';
+        writeFileSync(join(cwd, path), 'draft');
+        const status = await send(ws, { op: 'stage', path });
+        if (!status || typeof status !== 'object' || !('changes' in status)) {
+            throw new Error('No status');
+        }
+        expect(status.changes).toContainEqual({ path, index: 'A', working: ' ' });
+        expect(git('ls-files')).toBe(path + '\n');
+        expect(await send(ws, { op: 'unstage', path })).toHaveProperty('changes');
+        expect(git('ls-files')).toBe('');
+        expect(readFileSync(join(cwd, path), 'utf8')).toBe('draft');
+    }
+);
+
+async function repository() {
+    await start();
+    const ws = await open();
+    const cwd = join(dir, 'project');
+    const git = (...args: string[]) => {
+        const result = Bun.spawnSync(['git', ...args], { cwd });
+        if (!result.success) throw new Error(result.stderr.toString());
+        return result.stdout.toString().trim();
+    };
+    git('init', '-q', '-b', 'main');
+    git('config', 'user.name', 'Tester');
+    git('config', 'user.email', 'test@example.com');
+    git('add', 'note.txt');
+    git('commit', '-qm', 'Original');
+    const run = (action: string, value?: string, path = '') => send(ws, { op: 'git', action, path, value });
+    return { ws, cwd, git, run, note: join(cwd, 'note.txt') };
+}
+
+test('branch choices omit HEAD and do not include working tree status', async () => {
+    const { git, run, note } = await repository();
+    git('branch', 'topic/one');
+    git('branch', 'topic/two');
+    writeFileSync(note, 'dirty');
+    expect(await run('branchChoices')).toEqual({ output: 'topic/one\ntopic/two' });
+    git('switch', '-q', 'topic/one');
+    expect(await run('branchChoices')).toEqual({ output: 'main\ntopic/two' });
+    expect(await run('branches')).toMatchObject({ changes: [{ path: 'note.txt', working: 'M' }] });
+});
+
+test('compact history skips status while legacy requests still include working changes', async () => {
+    const { ws, run, note } = await repository();
+    writeFileSync(note, 'draft');
+    const request = { op: 'git', action: 'history', path: '', outputOnly: true };
+    expect(await send(ws, request)).toEqual({ output: expect.stringContaining('Original') });
+    expect(await run('history')).toMatchObject({ changes: [{ path: 'note.txt', working: 'M' }] });
+});
+
+test('compares the index and worktree separately and commits only staged content', async () => {
+    const { cwd, git, run, note } = await repository();
+    writeFileSync(note, 'staged\n');
+    git('add', 'note.txt');
+    writeFileSync(note, 'working\n');
+    expect(await run('head', undefined, 'note.txt')).toMatchObject({ output: 'original' });
+    expect(await run('index', undefined, 'note.txt')).toMatchObject({ output: 'staged\n' });
+    expect(await run('staged', undefined, 'note.txt')).toMatchObject({ output: expect.stringContaining('+staged') });
+    expect(await run('diff', undefined, 'note.txt')).toMatchObject({
+        output: expect.stringContaining('-staged\n+working')
+    });
+    expect(await run('commit', 'Update note')).toMatchObject({ branch: 'main' });
+    expect(git('show', 'HEAD:note.txt')).toBe('staged');
+    expect(readFileSync(note, 'utf8')).toBe('working\n');
+    await run('discard', undefined, 'note.txt');
+    expect(readFileSync(note, 'utf8')).toBe('staged\n');
+    expect(await run('history', undefined, 'note.txt')).toMatchObject({
+        output: expect.stringContaining('Update note')
+    });
+    expect(await run('blame', undefined, 'note.txt')).toMatchObject({ output: expect.stringContaining('Tester') });
+    writeFileSync(join(cwd, 'new.txt'), 'new file');
+    expect(await run('diff', undefined, 'new.txt')).toMatchObject({ output: expect.stringContaining('+new file') });
+    expect(await run('discard', undefined, 'new.txt')).toHaveProperty('error');
+    expect(await run('discard', undefined, '../outside')).toHaveProperty('error');
+    expect(await run('discard', undefined, '')).toHaveProperty('error');
+    expect(await run('create', '--detach')).toHaveProperty('error');
+});
+
+test('merges local branches and leaves conflict resolution for review before staging', async () => {
+    const { git, run, note } = await repository();
+    expect(await run('create', 'topic')).toMatchObject({ branch: 'topic' });
+    writeFileSync(note, 'topic\n');
+    git('commit', '-qam', 'Incoming');
+    expect(await run('switch', 'main')).toMatchObject({ branch: 'main' });
+    expect(await run('deleteBranch', 'topic')).toHaveProperty('error');
+    writeFileSync(note, 'main\n');
+    git('commit', '-qam', 'Current');
+    expect(await run('merge', 'topic')).toHaveProperty('error');
+    expect(git('status', '--porcelain')).toBe('UU note.txt');
+    await run('ours', undefined, 'note.txt');
+    expect(readFileSync(note, 'utf8')).toBe('main\n');
+    await run('theirs', undefined, 'note.txt');
+    expect(readFileSync(note, 'utf8')).toBe('topic\n');
+    expect(git('status', '--porcelain')).toBe('UU note.txt');
+    git('add', 'note.txt');
+    await run('commit', 'Resolve');
+    expect(git('rev-parse', 'HEAD^2')).toBe(git('rev-parse', 'topic'));
+    await run('deleteBranch', 'topic');
+    expect(git('branch', '--list', 'topic')).toBe('');
+});
+
+test('pushes to origin, fetches without editing files, and fast-forwards on pull', async () => {
+    const { git, run, note } = await repository();
+    const remote = join(dir, 'remote.git');
+    git('init', '--bare', '-b', 'main', remote);
+    git('remote', 'add', 'origin', remote);
+    expect(await run('push')).toHaveProperty('changes');
+    expect(git('--git-dir', remote, 'rev-parse', 'main')).toBe(git('rev-parse', 'HEAD'));
+    const other = join(dir, 'other');
+    git('clone', remote, other);
+    writeFileSync(join(other, 'note.txt'), 'upstream');
+    git('-C', other, '-c', 'user.name=Other', '-c', 'user.email=other@example.com', 'commit', '-am', 'Update');
+    git('-C', other, 'push');
+    expect(await run('fetch')).toHaveProperty('changes');
+    expect(git('show', 'origin/main:note.txt')).toBe('upstream');
+    expect(readFileSync(note, 'utf8')).toBe('original');
+    expect(await run('pull')).toHaveProperty('changes');
+    expect(readFileSync(note, 'utf8')).toBe('upstream');
+});
+
+test('workspace symbol search filters declarations by language and returns editor positions', async () => {
+    await start();
+    const ws = await open();
+    const source = '// class Mock\nexport async function MakePost() {}\n';
+    writeFileSync(join(dir, 'project/module.ts'), source);
+    writeFileSync(join(dir, 'project/example.txt'), source);
+    expect(await send(ws, { op: 'search', path: '', extensions: ['ts', 'js'] })).toEqual({
+        hits: [{ path: 'module.ts' }], limited: false
+    });
+    expect(await send(ws, { op: 'search', path: '', symbols: 'mkp' })).toEqual({
+        hits: [{ path: 'module.ts', text: 'MakePost', line: 1, start: 22, end: 30 }],
+        limited: false
+    });
+});
+
+test('chat history requires authentication and rejects stale edits and disabled agents', async () => {
+    await start('persistent', '0');
+    const address = url + 'v1/chats';
+    const headers = { Authorization: `Bearer ${token}` };
+    expect((await fetch(address)).status).toBe(401);
+    const id = crypto.randomUUID();
+    const change = (action: string, revision: number, text = '') =>
+        fetch(address, { headers, method: 'POST', body: JSON.stringify({ id, action, revision, text }) });
+    expect((await change('agent', 0, 'hello')).status).toBe(403);
+    expect((await change('send', 0, 'hello')).status).toBe(200);
+    expect((await change('delete', 0)).status).toBe(409);
+    expect((await change('rename', 1, 'Greeting')).status).toBe(200);
+    expect(await (await fetch(address, { headers })).json()).toEqual([
+        { id, revision: 2, title: 'Greeting', messages: ['hello'] }
+    ]);
+    expect((await change('delete', 2)).status).toBe(204);
+    expect(await (await fetch(address, { headers })).json()).toEqual([]);
+});
+
+test('file search filters relative paths in order before returning results', async () => {
+    await start();
+    const ws = await open();
+    mkdirSync(join(dir, 'project/src'));
+    writeFileSync(join(dir, 'project/src/İndex.ts'), '');
+    writeFileSync(join(dir, 'project/src/exit.ts'), '');
+    expect(await send(ws, { op: 'search', path: '', fuzzy: 'SİX' })).toEqual({
+        hits: [{ path: 'src/İndex.ts' }], limited: false
+    });
+});
+
+test('search respects workspace boundaries and returns editor columns for Unicode', async () => {
+    await start();
+    const ws = await open();
+    writeFileSync(join(dir, 'project/note.txt'), 'one\n🏡 house\n');
+    const search = { op: 'search', path: '', pattern: 'house' };
+    expect(await send(ws, search)).toMatchObject({ hits: [{ path: 'note.txt', line: 1, start: 3, end: 8 }] });
+    expect(await send(ws, { ...search, path: '..' })).toHaveProperty('error');
+});
+
+test.skipIf(process.platform === 'win32')(
+    'terminal is available by default, requires authentication and starts inside the selected project',
+    async () => {
+        await start();
+        await expect(send(await connect('terminal'), { token: 'wrong', workspace: 'project' })).rejects.toThrow(
+            'closed'
+        );
+        const ws = await connect('terminal');
+        ws.binaryType = 'arraybuffer';
+        const output = new Promise<void>((resolve) => {
+            let text = '';
+            ws.onmessage = (event) => {
+                if (event.data instanceof ArrayBuffer) {
+                    text += new TextDecoder().decode(event.data);
+                }
+                if (text.includes(join(dir, 'project'))) {
+                    resolve();
+                }
+            };
+        });
+        ws.send(JSON.stringify({ token, workspace: 'project' }));
+        ws.send(JSON.stringify({ columns: 120, rows: 24 }));
+        ws.send(JSON.stringify({ input: 'pwd\r' }));
+        await output;
+        expect(await state()).toMatchObject({ status: 'running', terminal: true });
+        const closed = new Promise<number>((resolve) => {
+            ws.onclose = (event) => resolve(event.code);
+        });
+        ws.send(JSON.stringify({ columns: 1001, rows: 24 }));
+        expect(await closed).toBe(1008);
+    }
+);
+
+test.skipIf(process.platform === 'win32')(
+    'task arguments stay separate and the process exit code reaches the client',
+    async () => {
+        await start('persistent', '1');
+        const ws = await connect('terminal');
+        ws.binaryType = 'arraybuffer';
+        let output = '';
+        ws.onmessage = (event) => {
+            if (event.data instanceof ArrayBuffer) {
+                output += new TextDecoder().decode(event.data);
+            }
+        };
+        const exit = new Promise<string>((resolve) => {
+            ws.onclose = (event) => resolve(event.reason);
+        });
+        ws.send(
+            JSON.stringify({
+                token,
+                workspace: 'project',
+                command: ['/bin/sh', '-c', 'printf "%s" "$1"; exit 7', 'task', 'one $two']
+            })
+        );
+        expect(await exit).toBe('7');
+        expect(output).toBe('one $two');
+    }
+);
+
+function readUntil(ws: WebSocket, marker: string) {
+    ws.binaryType = 'arraybuffer';
+    return new Promise<string>((resolve, reject) => {
+        let text = '';
+        ws.onmessage = (event) => {
+            text += new TextDecoder().decode(event.data);
+            if (text.includes(marker)) resolve(text);
+        };
+        ws.onclose = (event) => reject(new Error(`Closed: ${event.code} ${event.reason}`));
+    });
+}
+
+function disconnect(ws: WebSocket, code = 1000) {
+    return new Promise<void>((resolve) => {
+        ws.onclose = () => resolve();
+        ws.close(code);
+    });
+}
+
+test('keeps discovery compatible with strict clients until they request session support', async () => {
+    await start();
+    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true });
+    expect(await state('?sessions&compactReads')).toMatchObject({ terminal: true, sessions: true, compactReads: true });
+});
+
+test('reattaches a detached task, replays output and preserves shell state without relaunching', async () => {
+    await start();
+    const control = await open();
+    const session = crypto.randomUUID();
+    const credentials = { token, workspace: 'project', session };
+    const first = await connect('terminal');
+    const ready = readUntil(first, 'READY');
+    first.send(
+        JSON.stringify({
+            ...credentials,
+            command: ['/bin/sh', '-c', 'echo start >> starts; echo READY; read line; echo "result:$line"; exit 7']
+        })
+    );
+    await ready;
+    await expect(send(await connect('terminal'), { ...credentials, resume: true })).rejects.toThrow('closed');
+    await disconnect(first);
+    const request = { op: 'processes', path: '' };
+    expect(await send(control, request)).toMatchObject({
+        processes: [{ id: session, attached: false, pid: expect.any(Number), rssKiB: expect.any(Number) }]
+    });
+    const second = await connect('terminal');
+    const replay = readUntil(second, 'READY');
+    second.send(JSON.stringify({ ...credentials, resume: true }));
+    await replay;
+    const result = readUntil(second, 'result:hello');
+    second.send(JSON.stringify({ input: 'hello\r' }));
+    await result;
+    const exit = await new Promise<string>((resolve) => {
+        second.onclose = (event) => resolve(event.reason);
+    });
+    expect(exit).toBe('7');
+    expect(await send(control, { ...request, action: 'output', id: session })).toMatchObject({
+        output: expect.stringContaining('result:hello'),
+        processes: [{ exit: 7 }]
+    });
+    await expect(send(await connect('terminal'), { ...credentials, resume: true })).rejects.toThrow('closed');
+    expect(readFileSync(join(dir, 'project/starts'), 'utf8')).toBe('start\n');
+});
+
+test('restarts and stops detached processes, and bounds retained output', async () => {
+    await start();
+    const control = await open();
+    const id = crypto.randomUUID();
+    const ws = await connect('terminal');
+    const ready = readUntil(ws, 'END');
+    ws.send(
+        JSON.stringify({
+            token,
+            workspace: 'project',
+            session: id,
+            command: ['/bin/sh', '-c', 'echo start >> starts; head -c 150000 /dev/zero; echo END; read line']
+        })
+    );
+    await ready;
+    await disconnect(ws);
+    const request = { op: 'processes', path: '', id };
+    const history = await send(control, { ...request, action: 'output' });
+    if (!history || typeof history !== 'object' || !('output' in history) || typeof history.output !== 'string')
+        throw new Error('Missing history');
+    expect(history.output.length).toBe(128 * 1024);
+    expect(history.output).toEndWith('END\r\n');
+    expect(await send(control, { ...request, action: 'restart' })).toMatchObject({
+        processes: [{ id, attached: false }]
+    });
+    const next = await connect('terminal');
+    const restarted = readUntil(next, 'END');
+    next.send(JSON.stringify({ token, workspace: 'project', session: id, resume: true }));
+    await restarted;
+    expect(readFileSync(join(dir, 'project/starts'), 'utf8')).toBe('start\nstart\n');
+    await disconnect(next);
+    expect(await send(control, { ...request, action: 'stop' })).toMatchObject({
+        processes: [{ exit: expect.any(Number) }]
+    });
+});
+
+test('process management is unavailable when terminal access is disabled', async () => {
+    await start('persistent', '0');
+    await expect(send(await open(), { op: 'processes', path: '' })).rejects.toThrow('closed');
+});
+
+test('explicit termination ends a shell and detached shells do not block managed shutdown', async () => {
+    await start('managed');
+    const control = await open();
+    const launch = async () => {
+        const ws = await connect('terminal');
+        const ready = readUntil(ws, 'READY');
+        ws.send(
+            JSON.stringify({
+                token,
+                workspace: 'project',
+                session: crypto.randomUUID(),
+                command: ['/bin/sh', '-c', 'echo READY; read line']
+            })
+        );
+        await ready;
+        return ws;
+    };
+    await disconnect(await launch(), 4001);
+    await disconnect(await launch());
+    expect(await send(control, { op: 'processes', path: '' })).toMatchObject({
+        processes: [{ exit: expect.any(Number) }, { attached: false }]
+    });
+    await disconnect(control);
+    expect(await server.exited).toBe(0);
+});
+
+test('two clients share updates, reject stale saves and reopen after an idle interval', async () => {
+    await start('persistent', '0');
+    const first = await open();
+    const second = await open();
+    const read = { op: 'read', path: 'note.txt' };
+    const original = await send(first, read);
+    expect(original).toMatchObject({ text: 'original' });
+    if (!original || typeof original !== 'object' || !('revision' in original)) {
+        throw new Error('Missing revision');
+    }
+    const save = { op: 'save', path: read.path, text: 'new text', revision: original.revision };
+    expect(await send(first, save)).toMatchObject({ text: 'new text' });
+    expect(await send(second, { ...save, text: 'stale' })).toHaveProperty('error');
+    expect(readFileSync(join(dir, 'project/note.txt'), 'utf8')).toBe('new text');
+    first.close();
+    await Bun.sleep(400);
+    expect(await state()).toEqual({ name: 'project', status: 'running' });
+    expect(await send(second, read)).toMatchObject({ text: 'new text' });
+    second.close();
+    await Bun.sleep(40);
+    expect(await state()).toEqual({ name: 'project', status: 'idle' });
+    await Bun.sleep(400);
+    expect(await state()).toEqual({ name: 'project', status: 'idle' });
+    expect(await send(await open(), read)).toMatchObject({ text: 'new text' });
+});
+
+test('rejects traversal, symbolic links, binary and oversized files', async () => {
+    await start();
+    const ws = await open();
+    writeFileSync(join(dir, 'private'), 'outside');
+    symlinkSync(dir, join(dir, 'project/link'), 'junction');
+    writeFileSync(join(dir, 'project/binary'), Buffer.from([0xff]));
+    writeFileSync(join(dir, 'project/large'), 'a'.repeat(1048577));
+    for (const path of ['../private', 'link/private', 'binary', 'large']) {
+        expect(await send(ws, { op: 'read', path })).toHaveProperty('error');
+    }
+});
+
+test('managed API cancels shutdown on reconnect and exits after the final disconnect', async () => {
+    await start('managed');
+    (await open()).close();
+    await Bun.sleep(80);
+    const ws = await open();
+    await Bun.sleep(400);
+    expect((await fetch(url + 'v1/health')).ok).toBe(true);
+    ws.close();
+    expect(await server.exited).toBe(0);
+});

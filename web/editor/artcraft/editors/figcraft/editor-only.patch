@@ -1,0 +1,337 @@
+diff --git a/apps/figcraft-web/src/web.rs b/apps/figcraft-web/src/web.rs
+index 754d642..767b657 100644
+--- a/apps/figcraft-web/src/web.rs
++++ b/apps/figcraft-web/src/web.rs
+@@ -79,5 +79,7 @@ pub fn start() {
+         }
+         let pen_canvas = canvas.clone();
+-        let result = eframe::WebRunner::new()
++        let runner = eframe::WebRunner::new();
++        vswork_artcraft::dispose_on_close!(canvas, runner);
++        let result = runner
+             .start(
+                 canvas,
+@@ -148,4 +150,5 @@ pub fn start() {
+                         }),
+                     );
++                    fig.ui.single_document = app_bridge.is_some();
+                     fig.note_recovered(recovered);
+                     fig.note_shortcuts_left_out(&shortcuts_left_out);
+@@ -179,5 +182,7 @@ pub fn start() {
+                         let (name, read) = fetch_prototype(&file);
+                         figcraft_ui_egui::view_only::open(&mut fig, &name, read, start);
+-                    } else if let Some(link) = crate::query::join_link(&hash) {
++                    } else if !fig.ui.single_document
++                        && let Some(link) = crate::query::join_link(&hash)
++                    {
+                         figcraft_ui_egui::live::open_invite(&mut fig, &decoded(link));
+                     }
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index cee4cc5..b9fd05f 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -372,5 +372,5 @@ impl FigApp {
+         // A presentation in a window of its own plays on whatever this window shows.
+         present::show_window(self, &ctx);
+-        if !view_only {
++        if !view_only && !self.ui.single_document {
+             tabs::tab_bar(self, ui);
+         }
+@@ -402,14 +402,17 @@ impl FigApp {
+             return;
+         }
+-        if !self.has_files() || self.ui.home {
++        if !self.has_files() || (self.ui.home && !self.ui.single_document) {
+             self.leave_return_to_instance();
+             let docs = &self.session.docs;
+             self.canvas.drop_closed(|uid| docs.iter().any(|d| d.uid == uid));
+-            home::show(self, ui);
++            if !self.ui.single_document {
++                home::show(self, ui);
++            }
+             // The shortcuts panel belongs to the canvas; it doesn't hang over the home screen
+             // (cleared after the home widgets, which may have just asked for it).
+             self.ui.shortcuts_panel = false;
+-            // The keymap runs with the canvas; here only the shortcuts that still apply are read.
+-            shortcuts::home_keys(self, &ctx);
++            if !self.ui.single_document {
++                shortcuts::home_keys(self, &ctx);
++            }
+             dialogs::keys(self, &ctx);
+             dialogs::show(self, &ctx);
+diff --git a/crates/ui-egui/src/canvas/input.rs b/crates/ui-egui/src/canvas/input.rs
+index 70c921b..29d0e86 100644
+--- a/crates/ui-egui/src/canvas/input.rs
++++ b/crates/ui-egui/src/canvas/input.rs
+@@ -129,5 +129,5 @@ fn import_dropped(app: &mut FigApp, ctx: &egui::Context, hover_pos: Option<egui:
+     for f in dropped {
+         let path = f.path().to_path_buf();
+-        if crate::is_document(&path) {
++        if !app.ui.single_document && crate::is_document(&path) {
+             crate::pending_open::open_dropped(app, &f);
+             continue;
+diff --git a/crates/ui-egui/src/control.rs b/crates/ui-egui/src/control.rs
+index aea17a7..3026ba1 100644
+--- a/crates/ui-egui/src/control.rs
++++ b/crates/ui-egui/src/control.rs
+@@ -1671,4 +1671,7 @@ fn front_only(session: &Session, front: Option<u64>, method: &str, p: &Value) ->
+ /// `file.save` doesn't take are left to the engine, which refuses them.
+ fn host_save(app: &FigApp, cmd: &str, params: &Value, p: &Value) -> Option<String> {
++    if app.ui.single_document && cmd == "file.save" && let Some(name) = params["path"].as_str() {
++        return Some(name.to_owned());
++    }
+     if cmd != "file.save" || params.get("path").is_some_and(|path| !path.is_null()) {
+         return None;
+@@ -1715,4 +1718,7 @@ fn handle_method(app: &mut FigApp, ctx: &Context, method: &str, p: &Value) -> Re
+         "engine.execute" => {
+             let cmd = p.get("command").and_then(Value::as_str).ok_or("`command` required")?;
++            if crate::menus::host_owns(app, cmd) {
++                return Err("The parent manages documents.".into());
++            }
+             let params = p.get("params").cloned().unwrap_or(json!({}));
+             if let Some(name) = host_save(app, cmd, &params, p) {
+@@ -1741,4 +1747,5 @@ fn handle_method(app: &mut FigApp, ctx: &Context, method: &str, p: &Value) -> Re
+             figcraft_engine::all_commands()
+                 .iter()
++                .filter(|c| !crate::menus::host_owns(app, c.id))
+                 .map(|c| json!({"id": c.id, "label": c.label, "params": c.params, "menu": c.menu(), "shortcut": c.shortcut(), "undoable": c.history}))
+                 .collect(),
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index b15e649..8445258 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -780,4 +780,6 @@ pub struct UiState {
+     pub opacity_digit: Option<(u32, f64)>,
+     pub home: bool,
++    /// The parent owns document navigation and sends the file to edit.
++    pub single_document: bool,
+     /// The home screen's section, and the Templates search and filter.
+     pub home_view: home::Home,
+@@ -1059,4 +1061,5 @@ impl Default for UiState {
+             opacity_digit: None,
+             home: false,
++            single_document: false,
+             home_view: home::Home::default(),
+             title_bar: TitleBar::Native,
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index 7bbd7be..2013a1b 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -100,5 +100,5 @@ pub(crate) fn copy_file_id(app: &mut FigApp, uid: u64) {
+ /// clipboard) are handled here, the rest go to the engine.
+ pub fn invoke(app: &mut FigApp, id: &str) {
+-    if dev_mode_refuses(app, id) {
++    if host_owns(app, id) || dev_mode_refuses(app, id) {
+         return;
+     }
+@@ -537,4 +537,30 @@ fn platform_hides(id: &str) -> bool {
+ }
+
++pub(crate) fn host_owns(app: &FigApp, id: &str) -> bool {
++    app.ui.single_document
++        && matches!(
++            id,
++            "doc.home"
++                | "doc.switch"
++                | "doc.nextTab"
++                | "doc.previousTab"
++                | "file.new"
++                | "file.newBoard"
++                | "file.newFromTemplate"
++                | "file.open"
++                | "file.openRecent"
++                | "file.close"
++                | "file.reopenClosed"
++                | "file.duplicate"
++                | "file.moveTab"
++                | "window.new"
++                | "help.gettingStarted"
++                | "branch.create"
++                | "branch.open"
++                | "version.duplicate"
++                | "collab.join"
++        )
++}
++
+ /// Whether this build runs plugins. The browser version has no plugin runtime (#2720): its main
+ /// menu has no Plugins menu and the plugin commands are unavailable everywhere else.
+@@ -573,5 +599,5 @@ fn menu_level(app: &mut FigApp, ui: &mut Ui, prefix: &str) -> bool {
+                 continue;
+             }
+-            if platform_hides(m.id) {
++            if platform_hides(m.id) || host_owns(app, m.id) || (app.ui.single_document && matches!(m.id, "file.save" | "file.saveAs")) {
+                 continue;
+             }
+@@ -704,5 +730,5 @@ pub fn popups(app: &mut FigApp, ctx: &egui::Context) {
+         let mut close = false;
+         let area = egui::Area::new(main_menu_id())
+-            .fixed_pos(pos2(8.0, crate::tabs::HEIGHT + 48.0))
++            .fixed_pos(pos2(8.0, if app.ui.single_document { 48.0 } else { crate::tabs::HEIGHT + 48.0 }))
+             .order(egui::Order::Foreground)
+             .constrain_to(tree::vertical_bounds(ctx))
+diff --git a/crates/ui-egui/src/menus/palette.rs b/crates/ui-egui/src/menus/palette.rs
+index 810ddd9..fe9792c 100644
+--- a/crates/ui-egui/src/menus/palette.rs
++++ b/crates/ui-egui/src/menus/palette.rs
+@@ -196,4 +196,9 @@ pub(crate) fn palette_sections(app: &FigApp, q: &str, tab: PaletteTab) -> Vec<(S
+             out.push((tr("Recents").to_string(), recents));
+             out.extend(command_sections(q));
++            if app.ui.single_document {
++                for (_, rows) in &mut out {
++                    rows.retain(|row| !row.key.strip_prefix("command:").is_some_and(|id| super::host_owns(app, id)));
++                }
++            }
+             out
+         }
+diff --git a/crates/ui-egui/src/panels/layers.rs b/crates/ui-egui/src/panels/layers.rs
+index f711441..64b5601 100644
+--- a/crates/ui-egui/src/panels/layers.rs
++++ b/crates/ui-egui/src/panels/layers.rs
+@@ -190,5 +190,5 @@ pub fn left_panel(app: &mut FigApp, ui: &mut Ui) {
+     let full = ui.max_rect();
+     // Header: file name (or "Assets") + branch menu + collapse.
+-    let (head, _) = ui.allocate_exact_size(vec2(full.width(), 64.0), Sense::hover());
++    let (head, _) = ui.allocate_exact_size(vec2(full.width(), if app.ui.single_document { 48.0 } else { 64.0 }), Sense::hover());
+     // Laid out left to right, mirrored inside the header in a right-to-left window.
+     let rtl = crate::widgets::rtl(ui);
+@@ -228,5 +228,7 @@ pub fn left_panel(app: &mut FigApp, ui: &mut Ui) {
+             }
+         }
+-        branch_header(app, ui, head, rtl);
++        if !app.ui.single_document {
++            branch_header(app, ui, head, rtl);
++        }
+     }
+     let hr = Rect::from_center_size(pos2(fx(head.max.x - 24.0), head.min.y + 24.0), vec2(24.0, 24.0));
+diff --git a/crates/ui-egui/src/panels/shortcuts_panel.rs b/crates/ui-egui/src/panels/shortcuts_panel.rs
+index b842a62..a9fbd96 100644
+--- a/crates/ui-egui/src/panels/shortcuts_panel.rs
++++ b/crates/ui-egui/src/panels/shortcuts_panel.rs
+@@ -515,5 +515,6 @@ pub fn show(app: &mut FigApp, ctx: &Context) {
+         rebind_bar(app, ui, &t, platform);
+         let searching = !app.ui.shortcuts_query.trim().is_empty();
+-        let list = rows((!searching).then_some(app.ui.shortcuts_tab), &app.ui.shortcuts_query, platform);
++        let mut list = rows((!searching).then_some(app.ui.shortcuts_tab), &app.ui.shortcuts_query, platform);
++        list.retain(|row| !row.id.is_some_and(|id| crate::menus::host_owns(app, id)));
+         let body_h = (ROW_H + 2.0) * tallest_column(columns).min(MAX_ROWS) as f32;
+         if list.is_empty() {
+diff --git a/crates/ui-egui/src/panels/versions.rs b/crates/ui-egui/src/panels/versions.rs
+index 2c98b80..4114f19 100644
+--- a/crates/ui-egui/src/panels/versions.rs
++++ b/crates/ui-egui/src/panels/versions.rs
+@@ -163,29 +163,32 @@ pub fn panel(app: &mut FigApp, ui: &mut Ui) {
+         .unwrap_or_default();
+     egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+-        if widgets::section_header(ui, tr("Branches"), &[(Icon::Plus, tr("Create branch"))], false).is_some() {
+-            action = Some(Action::NewBranch);
+-        }
+-        if let Some(f) = app.ui.versions.form.as_mut().filter(|f| f.branch) {
+-            if let Some(a) = form(ui, f, tr("Create"), 16.0) {
+-                action = Some(a);
++        if !app.ui.single_document {
++            if widgets::section_header(ui, tr("Branches"), &[(Icon::Plus, tr("Create branch"))], false).is_some() {
++                action = Some(Action::NewBranch);
+             }
+-            ui.add_space(8.0);
+-        }
+-        ui.spacing_mut().item_spacing.y = 0.0;
+-        for b in &branches {
+-            if let Some(a) = branch_row(ui, b) {
+-                action = Some(a);
++            if let Some(f) = app.ui.versions.form.as_mut().filter(|f| f.branch) {
++                if let Some(a) = form(ui, f, tr("Create"), 16.0) {
++                    action = Some(a);
++                }
++                ui.add_space(8.0);
+             }
++            ui.spacing_mut().item_spacing.y = 0.0;
++            for b in &branches {
++                if let Some(a) = branch_row(ui, b) {
++                    action = Some(a);
++                }
++            }
++            if branches.is_empty() {
++                widgets::note(
++                    ui,
++                    tr("No branches. A branch is a copy of the file to try changes in, then review and merge."),
++                    Tokens::get(ui.ctx()).text_secondary,
++                );
++            }
++            ui.add_space(8.0);
++            widgets::separator(ui);
+         }
+-        if branches.is_empty() {
+-            widgets::note(
+-                ui,
+-                tr("No branches. A branch is a copy of the file to try changes in, then review and merge."),
+-                Tokens::get(ui.ctx()).text_secondary,
+-            );
+-        }
+-        ui.add_space(8.0);
+-        widgets::separator(ui);
+         // Rows touch so the timeline is continuous.
++        ui.spacing_mut().item_spacing.y = 0.0;
+         ui.add_space(4.0);
+         if current_row(ui, !rows.is_empty(), previewing.is_none()) {
+@@ -218,5 +221,5 @@ pub fn panel(app: &mut FigApp, ui: &mut Ui) {
+             } else {
+                 let previous = rows.get(i + 1).map(|r| r.id.as_str());
+-                version_row(ui, row, previous, i == last, previewing.as_deref() == Some(row.id.as_str()))
++                version_row(ui, row, previous, i == last, previewing.as_deref() == Some(row.id.as_str()), app.ui.single_document)
+             };
+             if a.is_some() {
+@@ -426,5 +429,5 @@ fn current_row(ui: &mut Ui, more: bool, active: bool) -> bool {
+ /// more/context menu; returns the chosen preview, restore, compare, edit, duplicate or delete
+ /// action. `previous`: the version saved before this one, if any.
+-fn version_row(ui: &mut Ui, row: &Row, previous: Option<&str>, last: bool, previewing: bool) -> Option<Action> {
++fn version_row(ui: &mut Ui, row: &Row, previous: Option<&str>, last: bool, previewing: bool, single_document: bool) -> Option<Action> {
+     let t = Tokens::get(ui.ctx());
+     let w = ui.available_width();
+@@ -483,4 +486,7 @@ fn version_row(ui: &mut Ui, row: &Row, previous: Option<&str>, last: bool, previ
+         ]);
+         for (label, a) in items {
++            if single_document && matches!(a, Action::Duplicate(_)) {
++                continue;
++            }
+             if crate::right::menu_item(ui, label, "") {
+                 out = Some(a);
+@@ -669,5 +675,5 @@ mod icon_size_tests {
+         let row = Row { id: "v".into(), name: "Draft".into(), description: String::new(), time: 0, auto: false };
+         let version = painted_rects(over, |ui| {
+-            version_row(ui, &row, None, true, false);
++            version_row(ui, &row, None, true, false, false);
+         });
+         assert!(paints_icon_at_button_size(&version, Icon::Dots), "version row menu is not 16 pt");
+diff --git a/crates/ui-egui/src/toolbar.rs b/crates/ui-egui/src/toolbar.rs
+index 771f93f..4a2ec41 100644
+--- a/crates/ui-egui/src/toolbar.rs
++++ b/crates/ui-egui/src/toolbar.rs
+@@ -576,5 +576,5 @@ fn help_button(app: &mut FigApp, ui: &mut Ui, canvas: Rect, covered: Rect, t: &T
+             (tr("About FigCraft"), "help.about"),
+         ] {
+-            if c == "help.checkForUpdates" && !checks {
++            if crate::menus::host_owns(app, c) || (c == "help.checkForUpdates" && !checks) {
+                 continue;
+             }
+diff --git a/apps/figcraft-web/Cargo.toml b/apps/figcraft-web/Cargo.toml
+--- a/apps/figcraft-web/Cargo.toml
++++ b/apps/figcraft-web/Cargo.toml
+@@ -37 +37,4 @@
+ web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlCanvasElement", "HtmlElement", "HtmlAnchorElement", "Node", "Blob", "BlobPropertyBag", "Clipboard", "ClipboardEvent", "DataTransfer", "File", "FileList", "HtmlInputElement", "EventTarget", "Url", "Location", "MediaQueryList", "Navigator", "PointerEvent", "Gamepad", "GamepadButton", "GamepadMappingType", "Storage", "Event", "MessageEvent", "UrlSearchParams", "CustomEvent", "CustomEventInit", "RequestInit", "RequestMode", "RequestCredentials", "Response", "Headers", "AudioContext", "AudioContextState", "BaseAudioContext", "AudioBuffer", "AudioBufferSourceNode", "AudioScheduledSourceNode", "AudioNode", "AudioParam", "AudioDestinationNode", "GainNode"] }
++
++[dependencies.vswork-artcraft]
++path = "../../../../artcraft"
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -3481,2 +3481,3 @@
+  "serde_json",
++ "vswork-artcraft",
+  "wasm-bindgen",
+@@ -8366,2 +8367,6 @@
+
++[[package]]
++name = "vswork-artcraft"
++version = "0.1.0"
++
+ [[package]]

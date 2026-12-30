@@ -65,6 +65,8 @@ updates:
     - package-ecosystem: 'bun'
       directories:
           - '/web'
+          - '/web/editor'
+          - '/ide'
           - '/sdk'
       schedule:
           interval: 'weekly'
@@ -121,6 +123,7 @@ updates:
     - package-ecosystem: 'docker'
       directories:
           - '/api'
+          - '/ide'
           - '/sdk/docker'
       schedule:
           interval: 'weekly'

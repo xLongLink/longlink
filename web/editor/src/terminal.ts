@@ -1,0 +1,169 @@
+import type { Connection } from './connection';
+import { openSocket } from './connection';
+import type { Engine } from './files';
+import type { Credentials, ProcessRequest, TerminalInput, WorkspaceProcess } from './protocol';
+
+type Config = { executable?: string; args?: string | string[] };
+
+export function workspaceTerminals(
+    engine: Engine,
+    origin: string,
+    credentials: Credentials,
+    persistent: boolean,
+    connection: () => Connection | undefined
+) {
+    const prefix = `vswork.terminal:${origin}/${credentials.workspace}/`;
+    const attached = new Map<string, () => void>();
+    let unloading = false;
+    // Workbench shutdown disposes terminals synchronously, even before pagehide.
+    window.addEventListener(
+        'beforeunload',
+        () => {
+            unloading = true;
+            setTimeout(() => {
+                unloading = false;
+            }, 0);
+        },
+        { capture: true }
+    );
+    window.addEventListener(
+        'pagehide',
+        () => {
+            unloading = true;
+        },
+        { capture: true }
+    );
+    window.addEventListener('pageshow', () => {
+        unloading = false;
+    });
+    function remember(id: string, keep: boolean) {
+        try {
+            if (keep) sessionStorage.setItem(prefix + id, '1');
+            else sessionStorage.removeItem(prefix + id);
+        } catch {
+            // Manual attachment remains available when tab storage is disabled.
+        }
+    }
+    async function request(action?: ProcessRequest['action'], id?: string) {
+        const reply = await connection()?.send({ op: 'processes', path: '', action, id });
+        if (!reply || !('processes' in reply)) throw new Error('Workspace processes unavailable.');
+        return reply;
+    }
+    function create(config: Config = {}, resumeId?: string) {
+        const write = new engine.Emitter<string>();
+        const close = new engine.Emitter<number>();
+        const id = resumeId ?? crypto.randomUUID();
+        let socket: WebSocket | undefined;
+        let retry: ReturnType<typeof setTimeout> | undefined;
+        let finished = false;
+        let dimensions = { columns: 80, rows: 24 };
+        function send(frame: TerminalInput) {
+            if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(frame));
+        }
+        function finish(code: number) {
+            if (finished) return;
+            finished = true;
+            clearTimeout(retry);
+            attached.delete(id);
+            if (persistent && !unloading) remember(id, false);
+            close.fire(code);
+        }
+        function connect(resume: boolean, command?: Credentials['command']) {
+            const ws = openSocket(origin, 'terminal', {
+                ...credentials,
+                command,
+                ...(persistent && { session: id, resume })
+            });
+            const decoder = new TextDecoder();
+            socket = ws;
+            ws.binaryType = 'arraybuffer';
+            ws.onopen = () => {
+                send(dimensions);
+                if (persistent) remember(id, true);
+                if (resume) write.fire('\x1bc');
+            };
+            ws.onmessage = (event: MessageEvent<ArrayBuffer>) =>
+                write.fire(decoder.decode(event.data, { stream: true }));
+            ws.onclose = (event) => {
+                if (finished) return;
+                if (persistent && (event.code === 1006 || event.code === 1001)) {
+                    retry = setTimeout(() => connect(true), 1500);
+                    return;
+                }
+                if (event.code !== 1000)
+                    write.fire(`\r\nTerminal connection closed (${event.code}). ${event.reason}\r\n`);
+                finish(event.code === 1000 && /^\d+$/.test(event.reason) ? Number(event.reason) : 1);
+            };
+        }
+        return {
+            onDidWrite: write.event,
+            onDidClose: close.event,
+            async open() {
+                const args = typeof config.args === 'string' ? [config.args] : (config.args ?? []);
+                const command: Credentials['command'] = config.executable ? [config.executable, ...args] : undefined;
+                if (
+                    command &&
+                    !(await engine.window.showInformationMessage(
+                        `Run ${JSON.stringify(command)} in ${credentials.workspace}?`,
+                        'Run'
+                    ))
+                ) {
+                    finish(1);
+                    return;
+                }
+                if (finished) return;
+                attached.set(id, () => {
+                    socket?.close();
+                    finish(0);
+                });
+                connect(!!resumeId, command);
+            },
+            handleInput(input: string) {
+                send({ input });
+            },
+            setDimensions(columns: number, rows: number) {
+                if (!Number.isInteger(columns) || !Number.isInteger(rows) || columns <= 0 || rows <= 0) return;
+                dimensions = { columns, rows };
+                send(dimensions);
+            },
+            close() {
+                if (finished) return;
+                if (unloading) socket?.close();
+                else socket?.close(4001, 'Terminate');
+                finish(0);
+            }
+        };
+    }
+    function attach(item: WorkspaceProcess) {
+        return engine.window.createTerminal({ name: item.name, pty: create({}, item.id) });
+    }
+    let keys: string[] = [];
+    try {
+        if (persistent) keys = Object.keys(sessionStorage).filter((key) => key.startsWith(prefix));
+    } catch {
+        // Restoration requires tab storage.
+    }
+    async function restore() {
+        if (!keys.length) return;
+        const { processes } = await request();
+        for (const key of keys) {
+            const id = key.slice(prefix.length);
+            const item = processes.find((item) => item.id === id);
+            if (!item || item.exit !== undefined) remember(id, false);
+            else if (!item.attached && !attached.has(id)) await attach(item);
+        }
+    }
+    return {
+        create,
+        restore,
+        restoring: keys.length > 0,
+        manager: persistent
+            ? {
+                  request,
+                  attach,
+                  canDetach: (id: string) => attached.has(id),
+                  detach: (id: string) => attached.get(id)?.()
+              }
+            : undefined
+    };
+}

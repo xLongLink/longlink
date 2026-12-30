@@ -1,0 +1,21 @@
+{
+  "nameShort": "VSWork",
+  "nameLong": "VSWork",
+  "applicationName": "work",
+  "dataFolderName": ".vswork",
+  "sharedDataFolderName": ".vswork-shared",
+  "licenseName": "MIT",
+  "licenseUrl": "https://github.com/xLongLink/longlink/blob/main/web/editor/LICENSE",
+  "serverLicenseUrl": "https://github.com/xLongLink/longlink/blob/main/ide/LICENSE",
+  "serverGreeting": [],
+  "serverLicense": [],
+  "serverLicensePrompt": "",
+  "serverApplicationName": "work-server",
+  "serverDataFolderName": ".vswork-server",
+  "tunnelApplicationName": "work-tunnel",
+  "licenseFileName": "LICENSE",
+  "reportIssueUrl": "https://github.com/xLongLink/longlink/issues/new",
+  "urlProtocol": "vswork",
+  "builtInExtensionsEnabledWithAutoUpdates": [],
+  "webviewContentExternalBaseUrlTemplate": "https://{{uuid}}.vscode-cdn.net/insider/ef65ac1ba57f57f2a3961bfe94aa20481caca4c6/out/vs/workbench/contrib/webview/browser/pre/"
+}

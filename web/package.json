@@ -6,7 +6,7 @@
     "type": "module",
     "scripts": {
         "build": "bun run --bun tsc && bun run build:api && bun run build:sdk",
-        "build:api": "bun scripts/build.tsx api",
+        "build:api": "bun run --cwd editor build && bun scripts/build.tsx api",
         "build:sdk": "bun scripts/build.tsx sdk",
         "check": "bun lint --quiet && bun fmt --check",
         "typecheck": "bun run --bun tsc && bun scripts/declarations.ts && bun run typecheck:views --types ../../../build/types/frontend",
@@ -17,7 +17,7 @@
         "check:platform-api": "bun run generate:platform-api && git diff --exit-code -- ../api/openapi/v1.json src/lib/generated/platform-api-v1",
         "dev": "bun src/platform/index.html --port=5173",
         "dev:sdk": "bun src/solution/index.html --port=5173",
-        "test": "bun test --parallel=4"
+        "test": "bun test --parallel=4 ./tests"
     },
     "dependencies": {
         "@base-ui/utils": "0.6.0",

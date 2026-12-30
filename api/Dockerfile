@@ -1,6 +1,9 @@
 FROM oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8 AS web-builder
 
 WORKDIR /repo/web
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates && rm -rf /var/lib/apt/lists/*
+COPY --chown=bun:bun web/editor/package.json web/editor/bun.lock web/editor/bunfig.toml ./editor/
+RUN bun install --cwd editor --frozen-lockfile
 COPY --chown=bun:bun web/package.json web/bun.lock ./
 COPY --chown=bun:bun web/patches/ ./patches/
 RUN bun install --frozen-lockfile

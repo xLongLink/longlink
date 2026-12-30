@@ -1,0 +1,529 @@
+diff --git a/apps/pdfcraft-web/src/api.rs b/apps/pdfcraft-web/src/api.rs
+index 32d5875..56a7967 100644
+--- a/apps/pdfcraft-web/src/api.rs
++++ b/apps/pdfcraft-web/src/api.rs
+@@ -63,5 +63,5 @@ mod web {
+     /// holds the other end, `attach_control`). An existing `window.pdfcraft` keeps the functions
+     /// it already has.
+-    pub fn install(requests: Sender<ControlRequest>) {
++    pub fn install(requests: Sender<ControlRequest>, ctx: egui::Context) {
+         let request: Request = Rc::new(move |method, params| {
+             let params = if method == "ui.command" { command_params(params) } else { params };
+@@ -72,4 +72,5 @@ mod web {
+             // with "the app dropped the request".
+             let _ = requests.send(control);
++            ctx.request_repaint();
+             Box::pin(wait(replies, dispatch))
+         });
+diff --git a/apps/pdfcraft-web/src/main.rs b/apps/pdfcraft-web/src/main.rs
+index a1fe76c..1c00e28 100644
+--- a/apps/pdfcraft-web/src/main.rs
++++ b/apps/pdfcraft-web/src/main.rs
+@@ -18,5 +18,7 @@ fn main() {
+     wasm_bindgen_futures::spawn_local(async move {
+         let Some(canvas) = app_canvas() else { return };
+-        let started = eframe::WebRunner::new()
++        let runner = eframe::WebRunner::new();
++        vswork_artcraft::dispose_on_close!(canvas, runner);
++        let started = runner
+             .start(
+                 canvas,
+@@ -52,5 +54,9 @@ fn main() {
+                     app.attach_settings(settings);
+                     // `?file=<url>` opens a PDF from a URL (same-origin or CORS-enabled).
+-                    if let Some(url) = query_param("file") {
++                    let bridge = app_canvas().as_ref().and_then(host::Bridge::connect);
++                    app.embedded = bridge.is_some();
++                    if !app.embedded
++                        && let Some(url) = query_param("file")
++                    {
+                         let opens = opens.clone();
+                         let ctx = cc.egui_ctx.clone();
+@@ -75,5 +81,5 @@ fn main() {
+                     // app), or `data-host="page"` on the canvas, a host that runs the module in
+                     // its own document.
+-                    if let Some(bridge) = app_canvas().as_ref().and_then(host::Bridge::connect) {
++                    if let Some(bridge) = bridge {
+                         // `?author=`: the host's name for the user signs their comments,
+                         // unless they chose a name in PdfCraft (the web default is "Guest").
+@@ -94,8 +100,8 @@ fn main() {
+                     // `?control`: `window.pdfcraft`, the page's command API (`api`). Opt-in: the control
+                     // channel keeps the accessibility tree of every frame.
+-                    if query_param("control").is_some() {
++                    if app.embedded || query_param("control").is_some() {
+                         let (requests, receiver) = std::sync::mpsc::channel();
+                         app.attach_control(craft::automation::ControlChannel::new(receiver));
+-                        api::install(requests);
++                        api::install(requests, cc.egui_ctx.clone());
+                     }
+                     Ok(Box::new(app))
+@@ -158,5 +164,5 @@ async fn fetch_bytes(url: &str) -> Result<Vec<u8>, String> {
+ fn app_canvas() -> Option<web_sys::HtmlCanvasElement> {
+     use eframe::wasm_bindgen::JsCast;
+-    web_sys::window()?.document()?.get_element_by_id("pdfcraft").and_then(|e| e.dyn_into::<web_sys::HtmlCanvasElement>().ok())
++    web_sys::window()?.document()?.get_element_by_id("pdfcraft_canvas").and_then(|e| e.dyn_into::<web_sys::HtmlCanvasElement>().ok())
+ }
+
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index d5ff9df..c7d7f21 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -158,5 +158,5 @@ impl PdfCraftApp {
+             self.window_title = title;
+         }
+-        if page_title != self.page_title {
++        if !self.embedded && page_title != self.page_title {
+             // eframe's web runner ignores Title: set the page's own.
+             #[cfg(target_arch = "wasm32")]
+@@ -420,5 +420,7 @@ impl PdfCraftApp {
+             screen_mode: Default::default(),
+             screen_mode_before_full_screen: Default::default(),
++            embedded: false,
+             host_save: None,
++            host_save_name: None,
+             host_dirty: None,
+             os_events: None,
+diff --git a/crates/ui-egui/src/app/files.rs b/crates/ui-egui/src/app/files.rs
+index fffd09f..18bdfa4 100644
+--- a/crates/ui-egui/src/app/files.rs
++++ b/crates/ui-egui/src/app/files.rs
+@@ -120,4 +120,7 @@ impl PdfCraftApp {
+         activate: bool,
+     ) -> Result<(), String> {
++        if self.embedded && !self.views.is_empty() {
++            return Err(tl!("Open additional documents in the host application").to_string());
++        }
+         // Files opened before the first frame (the ones named at startup) are drawn once, in the
+         // interface language, rather than in English and again when the frame applies it.
+@@ -439,5 +442,5 @@ impl PdfCraftApp {
+         // Full screen is asked for, never taken: a document can't put the app in full screen on
+         // its own (the prompt is `ask_full_screen`'s).
+-        if activate && initial.full_screen {
++        if !self.embedded && activate && initial.full_screen {
+             self.ask_full_screen(id);
+         }
+diff --git a/crates/ui-egui/src/chrome.rs b/crates/ui-egui/src/chrome.rs
+index babb1ef..0d8e61c 100644
+--- a/crates/ui-egui/src/chrome.rs
++++ b/crates/ui-egui/src/chrome.rs
+@@ -59,8 +59,15 @@ pub(crate) fn shell(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
+ /// documents; the Combine files tab takes its own through its veil.
+ fn window_body(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
++    if app.embedded && app.active.is_none() {
++        return;
++    }
+     let mut dropped = None;
+     let organize = app.active_ids().is_some_and(|(index, id)| {
+         app.session.get(id).is_some_and(|doc| doc.allows_assembly()) && app.views.get(index).is_some_and(|view| view.organize)
+     });
++    if app.embedded && !organize {
++        side_panels::dock(app, ui);
++        return;
++    }
+     let veil = DropVeil::new(tl!("Drop to open the files"));
+     let veil = if organize { veil.positional() } else { veil };
+@@ -111,4 +118,7 @@ fn title_bar(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
+         })
+         .show(ui, |ui, _| {
++            if app.embedded {
++                return;
++            }
+             let home = app.active.is_none() && !app.combine_showing();
+             if IconButton::new(IconId::new(HOME_ICON)).label(tl!("Home")).selected(home).show(ui).clicked() {
+diff --git a/crates/ui-egui/src/chrome/mode_bar.rs b/crates/ui-egui/src/chrome/mode_bar.rs
+index c22a375..7e9a04b 100644
+--- a/crates/ui-egui/src/chrome/mode_bar.rs
++++ b/crates/ui-egui/src/chrome/mode_bar.rs
+@@ -57,4 +57,5 @@ pub(super) fn show(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
+         // (their commands stay in the menus and on their shortcuts) so the search never lands on the strip.
+         let document_buttons = ui.available_width() >= 200.0;
++        let show_save = !app.embedded;
+         // A tab shows its tools panel. With the panel closed, no tab is selected, so the
+         // framework can select the same workspace again by pointer, keyboard, or accessibility.
+@@ -73,5 +74,7 @@ pub(super) fn show(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
+                 if document_buttons {
+                     IconButton::command(IconId::new("info"), "file.properties").show(ui);
+-                    IconButton::command(IconId::new("save"), "file.save").show(ui);
++                    if show_save {
++                        IconButton::command(IconId::new("save"), "file.save").show(ui);
++                    }
+                     IconButton::command(IconId::new("printer"), "print.dialog").show(ui);
+                 }
+@@ -110,4 +113,7 @@ fn palette_entries(app: &PdfCraftApp, ctx: &egui::Context) -> Vec<HelpEntry> {
+     let mut entries = app.menu_bar(ctx).help_entries(crate::menus::shell_target(ctx), &crate::menus::layout_options());
+     for group in TOOL_GROUPS {
++        if !app.show_tool_group(group.id) {
++            continue;
++        }
+         if group.availability == Availability::Ready {
+             let select = CommandRef::with_params("tool.group", serde_json::json!({ "group": group.id }));
+diff --git a/crates/ui-egui/src/chrome/view_rail.rs b/crates/ui-egui/src/chrome/view_rail.rs
+index c452ebd..ff6780f 100644
+--- a/crates/ui-egui/src/chrome/view_rail.rs
++++ b/crates/ui-egui/src/chrome/view_rail.rs
+@@ -106,8 +106,10 @@ fn controls(app: &mut PdfCraftApp, ui: &mut Ui) {
+             "view.fit_visible",
+             "view.read_mode",
+-            "view.full_screen",
+         ] {
+             MenuItem::command(command).show(ui);
+         }
++        if !app.embedded {
++            MenuItem::command("view.full_screen").show(ui);
++        }
+     });
+
+diff --git a/crates/ui-egui/src/commands.rs b/crates/ui-egui/src/commands.rs
+index 76729bd..a16ccbd 100644
+--- a/crates/ui-egui/src/commands.rs
++++ b/crates/ui-egui/src/commands.rs
+@@ -74,4 +74,7 @@ impl PdfCraftApp {
+     /// command and goes through [`Self::execute`].
+     pub(crate) fn run_fired(&mut self, ctx: &egui::Context, fired: &Fired) {
++        if self.host_command(&fired.command.id) {
++            return;
++        }
+         if let Some(pasted) = &fired.pasted {
+             self.offer_clip_content(pasted);
+@@ -283,4 +286,7 @@ impl PdfCraftApp {
+     /// contents, undo history); view state it can't see is checked here.
+     pub(crate) fn command_enabled(&self, spec: &CommandSpec) -> bool {
++        if self.host_command(spec.id) {
++            return false;
++        }
+         // Undo and Redo act on the Combine files list while its tab shows.
+         if self.combine_showing() && matches!(spec.needs, commands::Needs::Undo | commands::Needs::Redo) {
+@@ -313,4 +319,30 @@ impl PdfCraftApp {
+     }
+
++    pub(crate) fn host_command(&self, id: &str) -> bool {
++        self.embedded
++            && (id.starts_with("create.")
++                || matches!(
++                    id,
++                    "file.open"
++                        | "file.open_recent"
++                        | "file.clear_recent"
++                        | "file.pin_folder"
++                        | "file.close"
++                        | "file.close_all"
++                        | "page.combine"
++                        | "view.split"
++                        | "view.full_screen"
++                        | "view.full_screen_with_menu_bar"
++                        | "view.next_tab"
++                        | "view.previous_tab"
++                        | crate::menus::DOCUMENT
++                        | crate::menus::QUIT
++                ))
++    }
++
++    pub(crate) fn show_tool_group(&self, id: &str) -> bool {
++        !self.embedded || !matches!(id, "create" | "combine")
++    }
++
+     /// Run a registered command by id. Returns `false` when the id is unknown or the command
+     /// is disabled right now (the user is told why).
+@@ -319,4 +351,7 @@ impl PdfCraftApp {
+     /// open documents, keeps running. Edits are applied to a copy, so the document is unchanged.
+     pub fn execute(&mut self, ctx: &egui::Context, id: &str) -> bool {
++        if self.host_command(id) {
++            return false;
++        }
+         let done = match pdfcraft_engine::guard(|| self.execute_unguarded(ctx, id)) {
+             Ok(done) => done,
+diff --git a/crates/ui-egui/src/commands/catalog.rs b/crates/ui-egui/src/commands/catalog.rs
+index d646a5d..2d3d82a 100644
+--- a/crates/ui-egui/src/commands/catalog.rs
++++ b/crates/ui-egui/src/commands/catalog.rs
+@@ -192,4 +192,7 @@ fn has_content(app: &PdfCraftApp, panel: crate::RightPanel) -> bool {
+ /// Whether a command can run now.
+ fn enabled(app: &PdfCraftApp, ctx: &egui::Context, command: &CommandRef) -> bool {
++    if app.host_command(&command.id) {
++        return false;
++    }
+     let view = app.active.and_then(|i| app.views.get(i));
+     let organize = view.is_some_and(|v| v.organize);
+diff --git a/crates/ui-egui/src/control/requests.rs b/crates/ui-egui/src/control/requests.rs
+index 3338b81..e78afa3 100644
+--- a/crates/ui-egui/src/control/requests.rs
++++ b/crates/ui-egui/src/control/requests.rs
+@@ -43,4 +43,10 @@ pub(super) fn handle(app: &mut PdfCraftApp, ctx: &egui::Context, method: &str, p
+         "ui.panel" | "ui.dock.reset" => app.panel(method == "ui.dock.reset", p),
+         "ui.command" if str_param("id")? == "ui.panel" => app.panel(false, p.get("params").unwrap_or(p)),
++        "ui.command" if app.embedded && str_param("id")? == "file.save" => {
++            app.host_save_name = p["params"]["path"].as_str().map(str::to_owned);
++            let result = app.command(ctx, "file.save");
++            app.host_save_name = None;
++            result
++        }
+         "ui.command" => app.command(ctx, str_param("id")?),
+         "ui.set" => {
+diff --git a/crates/ui-egui/src/dialogs/preferences.rs b/crates/ui-egui/src/dialogs/preferences.rs
+index 9544833..6f03d94 100644
+--- a/crates/ui-egui/src/dialogs/preferences.rs
++++ b/crates/ui-egui/src/dialogs/preferences.rs
+@@ -740,5 +740,5 @@ impl Prefs<'_> {
+                     "Show a basic title bar for the window buttons instead of the tab strip. GNOME doesn't draw title bars for apps, so this one doesn't follow its theme."
+                 ))
+-                .visible(self.app.system_title_bar_available(self.ctx)),
++                .visible(!self.app.embedded && self.app.system_title_bar_available(self.ctx)),
+         );
+         PageSpec::new("general", tl!("General & Interface"), rows)
+@@ -784,6 +784,8 @@ impl Prefs<'_> {
+                 .help(tl!("Hide gaps to join page edges. Margins inside the PDF remain unchanged.")),
+             RowSpec::new("view.full_screen_fill", tl!("Full screen fills the screen with one page at a time"), RowKind::Bool(d.full_screen_fill))
++                .visible(!self.app.embedded)
+                 .help(tl!("Turn off to keep the page display, such as continuous scrolling, in full screen.")),
+             RowSpec::new("view.full_screen_escape", tl!("Esc leaves full screen"), RowKind::Bool(d.full_screen_escape_exits))
++                .visible(!self.app.embedded)
+                 .help(tl!("Turn off so that only Ctrl+L (⌘L on macOS) leaves full screen, as for a kiosk display.")),
+             choice_row("view.fit", tl!("Default zoom"), v.fit, &fit_table())
+diff --git a/crates/ui-egui/src/dialogs/properties.rs b/crates/ui-egui/src/dialogs/properties.rs
+index 8395948..89ef8b3 100644
+--- a/crates/ui-egui/src/dialogs/properties.rs
++++ b/crates/ui-egui/src/dialogs/properties.rs
+@@ -390,5 +390,5 @@ impl PdfCraftApp {
+         // Each incremental update is a revision; earlier ones open as their own document.
+         let ends = doc.revision_ends();
+-        if ends.len() > 1 {
++        if !self.embedded && ends.len() > 1 {
+             let buttons = (1..ends.len())
+                 .rev()
+diff --git a/crates/ui-egui/src/editing/save.rs b/crates/ui-egui/src/editing/save.rs
+index ccf5d40..ec3052b 100644
+--- a/crates/ui-egui/src/editing/save.rs
++++ b/crates/ui-egui/src/editing/save.rs
+@@ -267,4 +267,6 @@ impl PdfCraftApp {
+         self.host_save.as_ref()?;
+         let Some((_, bytes)) = self.document_bytes(ctx, id, target, None) else { return Some(false) };
++        let requested = self.host_save_name.take();
++        let name = requested.as_deref().unwrap_or(name);
+         let result = self.host_save.as_ref()?(name, &bytes, target != SaveTarget::InPlace);
+         match result {
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index 8a35f51..0e10259 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -541,6 +541,9 @@ pub struct PdfCraftApp {
+     /// already full screen with its menu bar (F11) stays so.
+     screen_mode_before_full_screen: craft::ui::shell::ScreenMode,
++    /// The embedding page owns document navigation.
++    pub embedded: bool,
+     /// Saves documents through a connected embedding page instead of the browser picker.
+     pub host_save: Option<HostSaveFn>,
++    host_save_name: Option<String>,
+     /// Reports unsaved work, or an open OCR review, to the embedding page (web, see [`HostDirtyFn`]).
+     pub host_dirty: Option<HostDirtyFn>,
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index 45b2f02..b38e23e 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -328,4 +328,5 @@ impl PdfCraftApp {
+         let list = |ids: &[&'static str], used: &mut Vec<&'static str>| -> Vec<Node> {
+             ids.iter()
++                .filter(|id| !self.host_command(id) && !(self.embedded && matches!(**id, "file.save" | "file.save_as" | "file.revert")))
+                 .map(|&id| {
+                     if id == SEP {
+@@ -422,4 +423,7 @@ impl PdfCraftApp {
+         ])
+         .documents(self.menu_documents());
++        if self.embedded {
++            bar.menus.retain(|menu| !menu.children.is_empty());
++        }
+         for menu in &mut bar.menus {
+             menu.english = TITLES.iter().find(|t| tl!(t) == menu.title.as_str()).map(|t| (*t).to_owned());
+@@ -478,5 +482,5 @@ impl PdfCraftApp {
+         TOOL_GROUPS
+             .iter()
+-            .filter(|g| g.availability == Availability::Ready)
++            .filter(|g| g.availability == Availability::Ready && self.show_tool_group(g.id))
+             .map(|group| {
+                 let mut nodes = Vec::new();
+@@ -503,4 +507,7 @@ impl PdfCraftApp {
+     /// The open documents, in tab order, for the Window menu.
+     fn menu_documents(&self) -> Vec<Document> {
++        if self.embedded {
++            return Vec::new();
++        }
+         (0..self.views.len())
+             .filter_map(|index| {
+diff --git a/crates/ui-egui/src/panels/all_tools_ui.rs b/crates/ui-egui/src/panels/all_tools_ui.rs
+index 3b464f2..0ae869f 100644
+--- a/crates/ui-egui/src/panels/all_tools_ui.rs
++++ b/crates/ui-egui/src/panels/all_tools_ui.rs
+@@ -99,5 +99,6 @@ pub fn show(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
+             for category in TOOL_CATEGORIES {
+                 let start = shown.len();
+-                shown.extend(category.groups.iter().filter_map(|id| catalog::group(id)).filter_map(|g| matches(&matcher, g).map(|m| (g, m))));
++                let groups = category.groups.iter().filter(|id| app.show_tool_group(id)).filter_map(|id| catalog::group(id));
++                shown.extend(groups.filter_map(|g| matches(&matcher, g).map(|m| (g, m))));
+                 if shown.len() > start {
+                     spans.push((start, shown.len() - start, tl!(category.label).to_owned()));
+diff --git a/crates/ui-egui/src/panels/edit.rs b/crates/ui-egui/src/panels/edit.rs
+index f486a4e..b057d18 100644
+--- a/crates/ui-egui/src/panels/edit.rs
++++ b/crates/ui-egui/src/panels/edit.rs
+@@ -97,5 +97,5 @@ pub(super) fn edit_panel(app: &mut PdfCraftApp, ui: &mut egui::Ui, g: &'static T
+
+         Section::fixed(tl!("Other options").to_string()).show(ui, |ui, _| {
+-            for other in EDIT_OTHER_TOOLS.iter().filter_map(|id| catalog::group(id)) {
++            for other in EDIT_OTHER_TOOLS.iter().filter(|id| app.show_tool_group(id)).filter_map(|id| catalog::group(id)) {
+                 if clicked(&tool_row(ui, other.icon, tl!(other.label), other.availability, false)) {
+                     tool = Some(other.id);
+diff --git a/crates/ui-egui/src/panels/right.rs b/crates/ui-egui/src/panels/right.rs
+index 09eae73..6a3cd25 100644
+--- a/crates/ui-egui/src/panels/right.rs
++++ b/crates/ui-egui/src/panels/right.rs
+@@ -58,5 +58,5 @@ pub fn panel_body(app: &mut PdfCraftApp, ui: &mut egui::Ui, cx: &mut BodyCx<'_>,
+             }
+             RightPanel::Signatures => {
+-                sig_action = crate::sign_ui::panel(ui, &doc.signatures, sig_open);
++                sig_action = crate::sign_ui::panel(ui, &doc.signatures, sig_open, !app.embedded);
+             }
+             RightPanel::Accessibility => {
+diff --git a/crates/ui-egui/src/panels/tools.rs b/crates/ui-egui/src/panels/tools.rs
+index 8943e43..bfd4ef1 100644
+--- a/crates/ui-egui/src/panels/tools.rs
++++ b/crates/ui-egui/src/panels/tools.rs
+@@ -84,5 +84,5 @@ pub fn left_panel(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
+
+ /// One tool-group row: its icon, label, badge and the pin part.
+-fn tool_row(g: &'static ToolGroup, pinned: bool) -> ListRow<'static> {
++fn tool_row(g: &'static ToolGroup, pinned: Option<bool>) -> ListRow<'static> {
+     let mut row = ListRow::new(tl!(g.label).to_owned()).icon(IconSpec::svg(IconId::new(g.icon)));
+     row = row.hue(data_hue(g), HueTarget::Icon);
+@@ -90,4 +90,5 @@ fn tool_row(g: &'static ToolGroup, pinned: bool) -> ListRow<'static> {
+         row = row.trailing_named(tl!(b).to_owned(), tl!(b).to_owned());
+     }
++    let Some(pinned) = pinned else { return row };
+     let pin_name = if pinned { tl!("Unpin from Home") } else { tl!("Pin to Home") }.to_owned();
+     let face = TrailingFace::Icon(IconSpec::svg(IconId::new("pin")));
+@@ -114,5 +115,5 @@ pub(super) fn all_tools_width(ui: &egui::Ui, expanded: bool) -> f32 {
+         return width;
+     }
+-    let rows = visible_tools(expanded).iter().map(|group| tool_row(group, true).measure_in(ui, craft::behavior::Proposal::Ideal).x);
++    let rows = visible_tools(expanded).iter().map(|group| tool_row(group, Some(true)).measure_in(ui, craft::behavior::Proposal::Ideal).x);
+     let width = (rows.fold(0.0, f32::max) + 2.0 * env.tokens.space.pad.regular).ceil();
+     ui.data_mut(|data| data.insert_temp(cache, (std::sync::Arc::clone(&env.tokens), width)));
+@@ -128,6 +129,5 @@ fn all_tools(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
+
+ fn all_tools_body(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
+-    let shown = visible_tools(app.all_tools_expanded);
+-    let pins: Vec<bool> = shown.iter().map(|g| app.is_tool_pinned(g.id)).collect();
++    let shown: Vec<_> = visible_tools(app.all_tools_expanded).iter().filter(|g| app.show_tool_group(g.id)).collect();
+     let out = List::<usize>::new(tl!("All tools").to_owned())
+         .natural_height(true)
+@@ -135,6 +135,6 @@ fn all_tools_body(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
+         .activate(ActivateOn::Click)
+         .selection(Bind::given(Selection::default()))
+-        .show_items(ui, &Rows(shown.len()), &mut |at, _| match (shown.get(*at), pins.get(*at)) {
+-            (Some(g), Some(pinned)) => tool_row(g, *pinned),
++        .show_items(ui, &Rows(shown.len()), &mut |at, _| match shown.get(*at) {
++            Some(g) => tool_row(g, (!app.embedded).then(|| app.is_tool_pinned(g.id))),
+             _ => ListRow::spacer(),
+         });
+@@ -142,10 +142,10 @@ fn all_tools_body(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
+         match event {
+             CollectionEvent::Activate(at) => {
+-                if let Some(g) = TOOL_GROUPS.get(at) {
++                if let Some(g) = shown.get(at) {
+                     app.select_tool(ui.ctx(), g.id);
+                 }
+             }
+             CollectionEvent::Item(at, RowEvent::Trailing { part, .. }) if part == PIN => {
+-                if let Some(g) = TOOL_GROUPS.get(at) {
++                if let Some(g) = shown.get(at) {
+                     app.toggle_pin_tool(g.id);
+                 }
+diff --git a/crates/ui-egui/src/panes.rs b/crates/ui-egui/src/panes.rs
+index 4a817f1..708138e 100644
+--- a/crates/ui-egui/src/panes.rs
++++ b/crates/ui-egui/src/panes.rs
+@@ -468,5 +468,5 @@ pub(crate) fn page_area(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
+         .show_panes(ui, |ui, _, pane| {
+             let place = if pane.index == 0 { Place::Main } else { Place::Second };
+-            if place == Place::Second {
++            if place == Place::Second && !app.embedded {
+                 strip(app, ui, place);
+             }
+diff --git a/crates/ui-egui/src/tools/sign_ui/panel.rs b/crates/ui-egui/src/tools/sign_ui/panel.rs
+index 40c2ac6..879de2f 100644
+--- a/crates/ui-egui/src/tools/sign_ui/panel.rs
++++ b/crates/ui-egui/src/tools/sign_ui/panel.rs
+@@ -185,5 +185,5 @@ fn head_row(s: &SignatureInfo, open: bool) -> ListRow<'static> {
+
+ /// One line under a head. The buttons and the page link put what they ask for in `action`.
+-fn line_row<'a>(s: &SignatureInfo, child: &Child, action: &'a RefCell<Option<PanelAction>>) -> ListRow<'a> {
++fn line_row<'a>(s: &SignatureInfo, child: &Child, action: &'a RefCell<Option<PanelAction>>, allow_snapshot: bool) -> ListRow<'a> {
+     let row = |label: Label| ListRow::new(label).depth(1);
+     match child {
+@@ -230,10 +230,12 @@ fn line_row<'a>(s: &SignatureInfo, child: &Child, action: &'a RefCell<Option<Pan
+                 });
+             }
+-            let (len, revision) = (s.signed_len, s.revision);
+-            row = row.below(Button::new(tl!("View signed version")), move |out| {
+-                if out.clicked() {
+-                    *action.borrow_mut() = Some(PanelAction::ViewSigned { len, revision });
+-                }
+-            });
++            if allow_snapshot {
++                let (len, revision) = (s.signed_len, s.revision);
++                row = row.below(Button::new(tl!("View signed version")), move |out| {
++                    if out.clicked() {
++                        *action.borrow_mut() = Some(PanelAction::ViewSigned { len, revision });
++                    }
++                });
++            }
+             if let Some(c) = &s.certificate {
+                 let mut chain = vec![c.clone()];
+@@ -257,5 +259,5 @@ fn line_row<'a>(s: &SignatureInfo, child: &Child, action: &'a RefCell<Option<Pan
+
+ /// The Signatures panel body.
+-pub(crate) fn panel(ui: &mut egui::Ui, sigs: &[SignatureInfo], open: &mut OpenSet<String>) -> Option<PanelAction> {
++pub(crate) fn panel(ui: &mut egui::Ui, sigs: &[SignatureInfo], open: &mut OpenSet<String>, allow_snapshot: bool) -> Option<PanelAction> {
+     let action = RefCell::new(None);
+     Stack::new().show(ui, |ui, _| {
+@@ -289,5 +291,5 @@ pub(crate) fn panel(ui: &mut egui::Ui, sigs: &[SignatureInfo], open: &mut OpenSe
+                 },
+                 SigRow::Line(field, i) => match find(field).and_then(|(s, lines)| lines.get(*i).map(|c| (s, c))) {
+-                    Some((s, child)) => line_row(s, child, &action),
++                    Some((s, child)) => line_row(s, child, &action, allow_snapshot),
+                     None => ListRow::new(Label::Empty),
+                 },
+diff --git a/crates/ui-egui/src/workflows/files.rs b/crates/ui-egui/src/workflows/files.rs
+index d13c4ac..bc4d364 100644
+--- a/crates/ui-egui/src/workflows/files.rs
++++ b/crates/ui-egui/src/workflows/files.rs
+@@ -720,4 +720,9 @@ impl PdfCraftApp {
+     /// Open `bytes` as a new unsaved document named `name` and say `message`.
+     pub(crate) fn open_created(&mut self, name: &str, bytes: Arc<Vec<u8>>, message: &str) {
++        #[cfg(target_arch = "wasm32")]
++        if self.embedded {
++            self.download_files(&[(name.to_owned(), bytes)]);
++            return;
++        }
+         match self.open_new_document(name, bytes) {
+             Ok(()) => self.notify_tr(message),
+diff --git a/apps/pdfcraft-web/Cargo.toml b/apps/pdfcraft-web/Cargo.toml
+--- a/apps/pdfcraft-web/Cargo.toml
++++ b/apps/pdfcraft-web/Cargo.toml
+@@ -27 +27,4 @@
+ js-sys = "0.3"
++
++[dependencies.vswork-artcraft]
++path = "../../../../artcraft"
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -6742,2 +6742,3 @@
+  "serde_json",
++ "vswork-artcraft",
+  "wasm-bindgen-futures",
+@@ -9693,2 +9694,6 @@
+
++[[package]]
++name = "vswork-artcraft"
++version = "0.1.0"
++
+ [[package]]

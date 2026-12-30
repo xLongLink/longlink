@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="820" height="300" viewBox="0 0 820 300" role="img" aria-labelledby="title desc">
+  <title id="title">VSWork</title>
+  <desc id="desc">Six types of files open in one editor window, with code and a spreadsheet side by side.</desc>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <path d="M0 0V6" stroke="#ffb020" stroke-width="2" opacity=".25"/>
+    </pattern>
+    <g id="arrows" stroke="#bdbbb6" stroke-width="2">
+      <path d="M184 56Q225 55 256 89M244 87L257 90 254 78"/>
+      <path d="M184 151Q216 148 252 150M243 144L254 150 244 156"/>
+      <path d="M184 245Q225 246 256 211M244 213L257 210 254 222"/>
+    </g>
+  </defs>
+  <rect width="820" height="300" rx="12" fill="#2b2b2b"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+    <use xlink:href="#arrows"/>
+    <use xlink:href="#arrows" transform="translate(820 0) scale(-1 1)"/>
+    <g stroke="#ffb020">
+      <path fill="url(#hatch)" d="M276 54Q401 51 544 54L545 101Q412 99 275 102Z"/>
+      <path d="M276 54Q273 146 276 246Q407 248 544 245L544 54M277 56Q418 50 543 55M274 244Q408 249 545 246"/>
+      <path d="M410 102L409 245" opacity=".55"/>
+    </g>
+    <g stroke="#82caff">
+      <path stroke-width="5" d="M298 131L319 130M330 130H375M311 151L333 150M345 150H359M299 211H318"/>
+    </g>
+    <g stroke="#ede9df">
+      <path stroke-width="4" d="M324 171H368M311 191L350 190M362 190H386"/>
+    </g>
+    <g stroke="#86d9a6">
+      <path d="M430 128L524 127 523 220 429 219ZM430 151L523 150M430 174H523M430 197L523 196M460 129L461 218M493 128L492 219"/>
+      <path fill="#86d9a6" fill-opacity=".3" d="M461 174H493V197H461Z"/>
+    </g>
+  </g>
+  <g transform="translate(0 -11)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+    <path stroke="#82caff" d="M63 45L52 55 63 65M88 45L99 55 88 65M80 39L71 71"/>
+    <path stroke="#ede9df" d="M62 133L80 132 90 142 89 168 61 167ZM80 133V143H89M68 150H82M68 157H79"/>
+    <path stroke="#86d9a6" d="M58 231L93 230 94 259 57 260ZM58 240H93M58 250H94M70 231V259M82 231V259"/>
+    <g stroke="#ff9898">
+      <path d="M730 40L754 47 761 62 749 72 736 64ZM730 40L743 54M749 72L762 61 766 66 754 77Z"/>
+      <circle cx="745" cy="56" r="3"/>
+      <path d="M726 149V154M734 141V160M742 131V169M750 138V162M758 144V156M766 148V153"/>
+      <path d="M727 231L765 230 764 259 726 260ZM741 238L752 245 741 252Z"/>
+    </g>
+  </g>
+  <g transform="translate(0 -11)" text-anchor="middle" font-family="'Segoe Print', 'Comic Sans MS', sans-serif" font-size="19">
+    <text x="410" y="98" fill="#ffbd45" font-size="28" font-weight="bold">VSWork</text>
+    <text x="76" y="98" fill="#82caff">Code</text>
+    <text x="76" y="193" fill="#ede9df">Documents</text>
+    <text x="76" y="285" fill="#86d9a6">Spreadsheets</text>
+    <g fill="#ff9898">
+      <text x="746" y="98">Design</text>
+      <text x="746" y="193">Audio</text>
+      <text x="746" y="285">Video</text>
+    </g>
+  </g>
+</svg>

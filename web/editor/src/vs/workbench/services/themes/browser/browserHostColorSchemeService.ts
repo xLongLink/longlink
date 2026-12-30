@@ -1,0 +1,55 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+import { addMatchMediaChangeListener } from '@vswork/core/browser/browser.js';
+import { mainWindow } from '@vswork/core/browser/window.js';
+import { Emitter, Event } from '@vswork/core/common/event.js';
+import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
+
+import { IHostColorSchemeService } from '../common/hostColorSchemeService.js';
+
+export class BrowserHostColorSchemeService extends Disposable implements IHostColorSchemeService {
+    declare readonly _serviceBrand: undefined;
+
+    private readonly _onDidSchemeChangeEvent = this._register(new Emitter<void>());
+
+    constructor() {
+        super();
+
+        this.registerListeners();
+    }
+
+    private registerListeners(): void {
+        addMatchMediaChangeListener(mainWindow, '(prefers-color-scheme: dark)', () => {
+            this._onDidSchemeChangeEvent.fire();
+        });
+        addMatchMediaChangeListener(mainWindow, '(forced-colors: active)', () => {
+            this._onDidSchemeChangeEvent.fire();
+        });
+    }
+
+    get onDidChangeColorScheme(): Event<void> {
+        return this._onDidSchemeChangeEvent.event;
+    }
+
+    get dark(): boolean {
+        if (mainWindow.matchMedia(`(prefers-color-scheme: light)`).matches) {
+            return false;
+        } else if (mainWindow.matchMedia(`(prefers-color-scheme: dark)`).matches) {
+            return true;
+        }
+        return false;
+    }
+
+    get highContrast(): boolean {
+        if (mainWindow.matchMedia(`(forced-colors: active)`).matches) {
+            return true;
+        }
+        return false;
+    }
+}
+
+registerSingleton(IHostColorSchemeService, BrowserHostColorSchemeService, InstantiationType.Delayed);

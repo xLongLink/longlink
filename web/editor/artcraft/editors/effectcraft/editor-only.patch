@@ -1,0 +1,373 @@
+diff --git a/apps/effectcraft-web/src/app.rs b/apps/effectcraft-web/src/app.rs
+index 5851d4e..61f14e6 100644
+--- a/apps/effectcraft-web/src/app.rs
++++ b/apps/effectcraft-web/src/app.rs
+@@ -66,4 +66,5 @@ pub(crate) fn open_or_import(app: &mut EffectcraftApp, paths: Vec<String>) {
+     let (projects, media): (Vec<String>, Vec<String>) = paths.into_iter().partition(|p| p.to_ascii_lowercase().ends_with(".ecproj"));
+     if let Some(p) = projects.last()
++        && (!app.embedded || (app.session.path.is_none() && !app.session.is_dirty()))
+         && let Err(e) = app.session.execute("file.open", json!({"path": p}))
+     {
+@@ -91,6 +92,4 @@ pub struct WebApp {
+     /// last visit's project, until the user opens a project from a file or edits the demo.
+     pub demo_start: bool,
+-    /// The last title written to `document.title`.
+-    pub document_title: String,
+ }
+
+@@ -106,5 +105,8 @@ impl eframe::App for WebApp {
+         // import them again on every hidden logic tick.
+         let dropped_files = std::mem::take(&mut raw_input.dropped_files);
+-        let dropped: Vec<web_sys::File> = dropped_files.iter().filter_map(|f| f.web_file().cloned()).collect();
++        let mut dropped: Vec<web_sys::File> = dropped_files.iter().filter_map(|f| f.web_file().cloned()).collect();
++        if self.app.embedded && (self.app.session.path.is_some() || self.app.session.is_dirty()) {
++            dropped.retain(|f| !f.name().to_ascii_lowercase().ends_with(".ecproj"));
++        }
+         if !dropped.is_empty() {
+             files::read_files(dropped, |paths| post(move |app| open_or_import(app, paths)));
+@@ -125,9 +127,4 @@ impl eframe::App for WebApp {
+         // reload replaced it before the edit committed; swap it back before anything renders.
+         files::reconcile_accepted(&self.app.session.project);
+-        // eframe on the web ignores `ViewportCommand::Title`: the tab title follows the open document here.
+-        if self.app.window_title() != self.document_title {
+-            self.document_title = self.app.window_title().to_owned();
+-            set_document_title(&self.document_title);
+-        }
+         api::poll_replies();
+         // Render Queue outputs written this frame (here or by a worker) → downloads.
+@@ -153,4 +150,6 @@ impl eframe::App for WebApp {
+     }
+
++    fn as_any_mut(&mut self) -> Option<&mut dyn std::any::Any> { Some(self) }
++
+     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
+         self.app.ui(ui, frame);
+@@ -160,11 +159,4 @@ impl eframe::App for WebApp {
+ }
+
+-/// The browser tab's title.
+-fn set_document_title(title: &str) {
+-    if let Some(doc) = web_sys::window().and_then(|w| w.document()) {
+-        doc.set_title(title);
+-    }
+-}
+-
+ fn query() -> Option<web_sys::UrlSearchParams> {
+     web_sys::window().and_then(|w| w.location().search().ok()).and_then(|s| web_sys::UrlSearchParams::new_with_str(&s).ok())
+@@ -197,5 +189,5 @@ pub fn session() -> Session {
+         exporter: Some(Arc::new(worker::WebExporter)),
+         config: Some(Arc::new(persist::config())),
+-        offload: (!query_flag("noworkers")).then(|| {
++        offload: (!true).then(|| {
+             // Job workers render on a WebGPU device of their own (`?nogpuworkers`: their CPU).
+             worker::set_job_worker_gpu(!query_flag("nogpuworkers"));
+@@ -258,6 +250,7 @@ pub async fn start(canvas_id: String) -> Result<(), JsValue> {
+     let canvas: web_sys::HtmlCanvasElement = doc.get_element_by_id(&canvas_id).ok_or("no canvas")?.dyn_into()?;
+     install_canvas_shortcuts(&canvas);
+-    let empty = query_flag("empty");
+-    let home = query_flag("home");
++    let embedded = true;
++    let empty = embedded || query_flag("empty");
++    let home = !embedded && query_flag("home");
+     // Browser storage: settings, recent projects, imported media, saved projects, auto-saves and
+     // the last session come back.
+@@ -265,11 +258,5 @@ pub async fn start(canvas_id: String) -> Result<(), JsValue> {
+     // the storage-load report negative or huge.
+     let t0 = web_time::Instant::now();
+-    let stored = match persist::load(&query_value("storage").unwrap_or_default()).await {
+-        Ok(n) => n,
+-        Err(e) => {
+-            log::warn!("browser storage unavailable: {e}");
+-            0
+-        }
+-    };
++    let stored = 0;
+     api::set_info("storage", json!({"backend": persist::backend(), "entries": stored, "loadMs": t0.elapsed().as_secs_f64() * 1000.0}));
+     audio::install_unlock();
+@@ -282,5 +269,5 @@ pub async fn start(canvas_id: String) -> Result<(), JsValue> {
+     diskcache::init();
+     storage::refresh();
+-    let runner = eframe::WebRunner::new();
++    let runner = RUNNER.with(Clone::clone);
+     runner
+         .start(
+@@ -288,4 +275,5 @@ pub async fn start(canvas_id: String) -> Result<(), JsValue> {
+             eframe::WebOptions::default(),
+             Box::new(move |cc| {
++                INITIAL_VIEW.set(Some(cc.egui_ctx.clone()));
+                 effectcraft_ui_egui::framework::install_headless(&cc.egui_ctx);
+                 EffectcraftApp::install_ime_reset_hooks(&cc.egui_ctx);
+@@ -315,5 +303,5 @@ pub async fn start(canvas_id: String) -> Result<(), JsValue> {
+                 session.load_settings();
+                 // Scripts in Scripts/Startup run before a project opens.
+-                let _ = session.execute("file.runStartupScripts", json!({}));
++
+                 let recovery = session.begin_recovery();
+                 // `?empty`: a blank project; `?demo`: the demo project; otherwise what the config's
+@@ -333,7 +321,8 @@ pub async fn start(canvas_id: String) -> Result<(), JsValue> {
+                 files::reconcile_accepted(&session.project);
+                 let mut app = EffectcraftApp::new(session);
++                app.embedded = embedded;
+                 app.set_gpu_failure_bridge(gpu_failures);
+                 app.ui.start_screen = home;
+-                if let Some(r) = recovery.filter(|r| !restored && r.autosave.is_some()) {
++                if let Some(r) = recovery.filter(|r| !embedded && !restored && r.autosave.is_some()) {
+                     app.offer_recovery(r);
+                 }
+@@ -342,5 +331,5 @@ pub async fn start(canvas_id: String) -> Result<(), JsValue> {
+                 // on the page's thread), each on its own WebGPU device where the browser has
+                 // WebGPU in workers (`?nogpuworkers`: their CPU).
+-                let n = if query_flag("noworkers") { 0 } else { query_value("frameworkers").and_then(|v| v.parse().ok()).unwrap_or(2usize).min(8) };
++                let n = if true { 0 } else { query_value("frameworkers").and_then(|v| v.parse().ok()).unwrap_or(2usize).min(8) };
+                 if n > 0 {
+                     app.frames.set_remote(Some(Arc::new(frames::WebFrames::start(n, !query_flag("nogpuworkers")))));
+@@ -354,5 +343,5 @@ pub async fn start(canvas_id: String) -> Result<(), JsValue> {
+                 let backend = cc.wgpu_render_state.as_ref().map(|rs| format!("{:?}", rs.adapter.get_info().backend));
+                 api::set_info("backend", json!(backend));
+-                Ok(Box::new(WebApp { app, persist: keep_session, demo_start: !empty && !keep_session, document_title: String::new() }))
++                Ok(Box::new(WebApp { app, persist: keep_session, demo_start: !empty && !keep_session }))
+             }),
+         )
+@@ -364,2 +353,4 @@ pub async fn start(canvas_id: String) -> Result<(), JsValue> {
+     Ok(())
+ }
++
++include!("../../../document.rs");
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index 3131b07..af167a7 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -135,4 +135,5 @@ impl EffectcraftApp {
+             dialog_state: Default::default(),
+             integrated_titlebar: false,
++            embedded: false,
+             audio: None,
+             scrub: None,
+diff --git a/crates/ui-egui/src/app/frame.rs b/crates/ui-egui/src/app/frame.rs
+index e4be9eb..a7be71e 100644
+--- a/crates/ui-egui/src/app/frame.rs
++++ b/crates/ui-egui/src/app/frame.rs
+@@ -627,4 +627,7 @@ impl EffectcraftApp {
+         self.last_viewer_scale = None;
+         self.apply_prefs(&ctx);
++        if self.embedded {
++            self.ui.start_screen = false;
++        }
+         // Video Preview is a second viewport: only a real pass can update it.
+         prefs_live::frame(self, &ctx);
+diff --git a/crates/ui-egui/src/app/window.rs b/crates/ui-egui/src/app/window.rs
+index 4dabd61..b2f0680 100644
+--- a/crates/ui-egui/src/app/window.rs
++++ b/crates/ui-egui/src/app/window.rs
+@@ -17,4 +17,7 @@ impl EffectcraftApp {
+
+     pub fn set_workspace(&mut self, name: &str) {
++        if self.embedded && name == "Learn" {
++            return;
++        }
+         // Learn: the Home screen's Learn tab (tutorials) in the Composition panel. Leaving it for
+         // another workspace closes the Home screen again: it stayed over every workspace until a
+diff --git a/crates/ui-egui/src/control.rs b/crates/ui-egui/src/control.rs
+index f8db8c2..4d5f8e2 100644
+--- a/crates/ui-egui/src/control.rs
++++ b/crates/ui-egui/src/control.rs
+@@ -355,4 +355,7 @@ fn execute_command(app: &mut EffectcraftApp, ctx: &egui::Context, method: &str,
+     let s = |k: &str| p.get(k).and_then(Value::as_str);
+     let Some(id) = s("command").or(s("id")) else { return err("missing `command`") };
++    if app.embedded && crate::menus::host_command(id) {
++        return err("The parent manages projects.");
++    }
+     if let Err(e) = check_script_render(app, id) {
+         return err(e);
+@@ -386,4 +389,8 @@ fn execute_command(app: &mut EffectcraftApp, ctx: &egui::Context, method: &str,
+ fn engine_commands(app: &mut EffectcraftApp, p: &Value) -> Outcome {
+     match app.session.execute("command.list", json!({"filter": p.get("filter"), "enabledOnly": p.get("enabledOnly")})) {
++        Ok(Value::Array(mut commands)) if app.embedded => {
++            commands.retain(|c| !c["id"].as_str().is_some_and(crate::menus::host_command));
++            ok(Value::Array(commands))
++        }
+         Ok(v) => ok(v),
+         Err(e) => err(e),
+@@ -408,4 +415,7 @@ fn focus(ctx: &egui::Context) -> Outcome {
+ /// viewer value, replies with an error after the earlier fields were already applied.
+ fn set_ui(app: &mut EffectcraftApp, ctx: &egui::Context, p: &Value) -> Outcome {
++    if app.embedded && ["home", "homeTab"].iter().any(|&key| p.get(key).is_some()) {
++        return err("The parent manages projects.");
++    }
+     if let Some(name) = p.get("cpuPreview").and_then(Value::as_str) {
+         let Some(mode) = craft_preview_policy::Mode::ALL.into_iter().find(|mode| mode.label().eq_ignore_ascii_case(name)) else {
+diff --git a/crates/ui-egui/src/header.rs b/crates/ui-egui/src/header.rs
+index a085dd1..c7dad92 100644
+--- a/crates/ui-egui/src/header.rs
++++ b/crates/ui-egui/src/header.rs
+@@ -43,5 +43,5 @@ pub fn show(app: &mut EffectcraftApp, ui: &mut egui::Ui, rect: Rect) {
+             let start = ui.max_rect().min;
+             let cy = bar.center().y;
+-            let x = brand_and_home(app, ui, &p, start.x, cy);
++            let x = if app.embedded { start.x } else { brand_and_home(app, ui, &p, start.x, cy) };
+             let x = tool_slots(app, ui, &p, x, cy);
+             let x = tool_options_bar(app, ui, &p, x + 10.0, cy);
+@@ -321,4 +321,10 @@ fn snapping_toggle(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Painte
+ /// buttons continue to the right in the same scrollable row.
+ fn right_side(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Painter, right: f32, left: f32, cy: f32) -> f32 {
++    if app.embedded {
++        let end = right.max(left + 30.0);
++        let rx = workspace_menu(app, ui, p, end, cy);
++        workspace_tabs(app, ui, p, rx, left, cy);
++        return end;
++    }
+     let t = app.tokens;
+     let label = p.layout_no_wrap(tr("Discord").to_string(), Tokens::semibold(12.0), Color32::WHITE);
+@@ -440,5 +446,6 @@ fn workspace_menu(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Painter
+         widgets::open_popup(ui, egui::Id::unique("ws-pop"));
+     }
+-    let names: Vec<String> = crate::dock::WORKSPACES.iter().map(|s| crate::i18n::command_label("window.workspace", s).to_string()).collect();
++    let workspaces: Vec<_> = crate::dock::WORKSPACES.iter().copied().filter(|&s| !app.embedded || s != "Learn").collect();
++    let names: Vec<String> = workspaces.iter().map(|s| crate::i18n::command_label("window.workspace", s).to_string()).collect();
+     if let Some(i) = widgets::popup_menu(
+         ui,
+@@ -446,7 +453,7 @@ fn workspace_menu(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Painter
+         more.left_bottom() - vec2(140.0, 0.0),
+         &names,
+-        crate::dock::WORKSPACES.iter().position(|w| *w == app.ui.workspace),
++        workspaces.iter().position(|w| *w == app.ui.workspace),
+     ) {
+-        app.set_workspace(crate::dock::WORKSPACES[i]);
++        app.set_workspace(workspaces[i]);
+     }
+     more.min.x - 6.0
+@@ -459,4 +466,7 @@ fn workspace_tabs(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Painter
+     let shown = ["Standard", "Small Screen", "Learn", "Review", "Default"];
+     for name in shown {
++        if app.embedded && name == "Learn" {
++            continue;
++        }
+         let g = p.layout_no_wrap(crate::i18n::command_label("window.workspace", name).to_string(), Tokens::ui(12.0), t.text);
+         let w = g.size().x + 16.0;
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index 4bd0fb5..3eacb57 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -542,4 +542,5 @@ pub struct EffectcraftApp {
+     pub(crate) dialog_state: panels::dialogs::DialogState,
+     pub integrated_titlebar: bool,
++    pub embedded: bool,
+     /// Audio preview while playing (audio clock drives playback).
+     pub audio: Option<audio::AudioPlayback>,
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index 01907f2..cdf1d76 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -44,4 +44,35 @@ pub struct UiCommand {
+ }
+
++pub(crate) fn host_command(id: &str) -> bool {
++    matches!(
++        id,
++        "file.save"
++            | "file.saveAs"
++            | "file.saveCopy"
++            | "file.newProject"
++            | "file.newFromTemplate"
++            | "file.open"
++            | "file.openRecent"
++            | "file.clearRecent"
++            | "file.openDemoProject"
++            | "file.closeProject"
++            | "file.revert"
++            | "app.home"
++            | "app.hide"
++            | "app.hideOthers"
++            | "app.showAll"
++            | "app.quit"
++            | "window.maximizeApp"
++            | "help.inAppTutorials"
++            | "learn.start"
++    )
++}
++
++fn host_entry(e: &MenuEntry) -> bool {
++    host_command(&e.command)
++        || e.command == "file.close"
++        || (e.command == "window.workspace" && e.params.get("name").and_then(Value::as_str) == Some("Learn"))
++}
++
+ #[cfg(test)]
+ mod tests;
+diff --git a/crates/ui-egui/src/menus/bar.rs b/crates/ui-egui/src/menus/bar.rs
+index e1a4335..b203511 100644
+--- a/crates/ui-egui/src/menus/bar.rs
++++ b/crates/ui-egui/src/menus/bar.rs
+@@ -154,4 +154,6 @@ fn menu_nodes(
+     for n in nodes {
+         match n {
++            MenuNode::Item(e) if app.embedded && super::host_entry(e) => continue,
++            MenuNode::Submenu { label, .. } if app.embedded && label == "Open Recent" => continue,
+             MenuNode::Separator => {
+                 ui.separator();
+diff --git a/crates/ui-egui/src/menus/entries.rs b/crates/ui-egui/src/menus/entries.rs
+index 1887c0b..1e5d725 100644
+--- a/crates/ui-egui/src/menus/entries.rs
++++ b/crates/ui-egui/src/menus/entries.rs
+@@ -150,4 +150,5 @@ pub fn menu_items(app: &EffectcraftApp) -> Vec<MenuItem> {
+     effectcraft_engine::menus::entries()
+         .into_iter()
++        .filter(|(_, e)| !app.embedded || !super::host_entry(e))
+         .map(|(path, e)| MenuItem {
+             id: e.command.clone(),
+diff --git a/crates/ui-egui/src/menus/invoke.rs b/crates/ui-egui/src/menus/invoke.rs
+index aa6cc72..7c15170 100644
+--- a/crates/ui-egui/src/menus/invoke.rs
++++ b/crates/ui-egui/src/menus/invoke.rs
+@@ -233,4 +233,7 @@ fn before_param<'a>(params: &'a Value, command: &str) -> Result<Option<&'a str>,
+ /// Execute a UI or engine command by id.
+ pub fn invoke(app: &mut EffectcraftApp, ctx: &egui::Context, id: &str, params: Value) -> Result<Value, String> {
++    if app.embedded && super::host_command(id) {
++        return Err("The parent manages projects.".into());
++    }
+     crate::control::check_script_render(app, id)?;
+     #[cfg(not(target_arch = "wasm32"))]
+diff --git a/crates/ui-egui/src/panels/settings.rs b/crates/ui-egui/src/panels/settings.rs
+index c5ff66c..2d2267c 100644
+--- a/crates/ui-egui/src/panels/settings.rs
++++ b/crates/ui-egui/src/panels/settings.rs
+@@ -103,4 +103,6 @@ fn page_ui(app: &mut EffectcraftApp, ui: &mut egui::Ui, page: &Page, cur: &Value
+             // Appearance Mode with the light and dark theme cards (the per-mode themes are
+             // chosen on the cards).
++            Item::Setting { key: "startup.showHomeOnLaunch" | "startup.showHomeOnOpenProject", .. }
++                if app.embedded => {}
+             Item::Setting { key: "appearance.appearanceMode", .. } => appearance_ui(app, ui, cur, t, acts),
+             Item::Setting { key: "appearance.lightTheme" | "appearance.darkTheme", .. } => {}
+diff --git a/crates/ui-egui/src/prefs_live.rs b/crates/ui-egui/src/prefs_live.rs
+index b3f797d..ad4dbc7 100644
+--- a/crates/ui-egui/src/prefs_live.rs
++++ b/crates/ui-egui/src/prefs_live.rs
+@@ -207,5 +207,5 @@ pub(crate) fn home_on_open(app: &mut EffectcraftApp, ctx: &egui::Context) {
+     let Some(last) = last else { return };
+     let opened = app.session.journal.last().is_some_and(|(c, _)| matches!(c.as_str(), "file.open" | "file.openRecent" | "file.revert"));
+-    if path.is_some() && path != last && opened && app.session.prefs.startup.show_home_on_open_project {
++    if !app.embedded && path.is_some() && path != last && opened && app.session.prefs.startup.show_home_on_open_project {
+         app.ui.start_screen = true;
+     }
+diff --git a/apps/effectcraft-web/Cargo.toml b/apps/effectcraft-web/Cargo.toml
+--- a/apps/effectcraft-web/Cargo.toml
++++ b/apps/effectcraft-web/Cargo.toml
+@@ -66 +66,4 @@
+ ] }
++
++[dependencies.vswork-artcraft]
++path = "../../../../artcraft"
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -3553,2 +3553,3 @@
+  "serde_json",
++ "vswork-artcraft",
+  "wasm-bindgen",
+@@ -9493,2 +9494,6 @@
+
++[[package]]
++name = "vswork-artcraft"
++version = "0.1.0"
++
+ [[package]]

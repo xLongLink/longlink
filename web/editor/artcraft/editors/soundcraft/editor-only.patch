@@ -1,0 +1,165 @@
+diff --git a/apps/soundcraft-web/src/web.rs b/apps/soundcraft-web/src/web.rs
+index 5bf350e..a2c0648 100644
+--- a/apps/soundcraft-web/src/web.rs
++++ b/apps/soundcraft-web/src/web.rs
+@@ -42,17 +42,19 @@ pub fn start() {
+             create.instance_descriptor.backends = eframe::wgpu::Backends::GL;
+         }
+-        let result = eframe::WebRunner::new()
++        let result = RUNNER.with(Clone::clone)
+             .start(
+                 canvas,
+                 options,
+                 Box::new(move |cc| {
++                    INITIAL_VIEW.set(Some(cc.egui_ctx.clone()));
+                     if let Some(rs) = &cc.wgpu_render_state {
+                         log::info!("soundcraft-web: wgpu backend {:?}", rs.adapter.get_info().backend);
+                     }
+                     soundcraft_ui_egui::framework::install_headless(&cc.egui_ctx);
+-                    let engine = if query().contains("empty") { Engine::default() } else { soundcraft_engine::demo::demo_engine() };
++                    let engine = Engine::default();
+                     let player = soundcraft_playback::Player::new(Arc::new(engine.session().clone()));
+-                    let app = SoundApp::new(engine, Some(player), Services::default()).with_control(crate::api::install(cc.egui_ctx.clone()));
+-                    Ok(Box::new(WebShell { app, inbox: Rc::default(), samples: Rc::default() }))
++                    let mut app = SoundApp::new(engine, Some(player), Services::default()).with_control(crate::api::install(cc.egui_ctx.clone()));
++                    app.embedded = true;
++                    Ok(Box::new(WebShell { app, inbox: Rc::default(), samples: Rc::default(), initial_drop: false }))
+                 }),
+             )
+@@ -130,4 +132,5 @@ struct WebShell {
+     inbox: Inbox,
+     samples: SampleInbox,
++    initial_drop: bool,
+ }
+
+@@ -171,9 +174,14 @@ impl WebShell {
+         for f in dropped {
+             let name = f.path().file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| "Audio.wav".into());
++            let purpose = Purpose::of(&name);
++            if self.app.embedded && !self.initial_drop && matches!(purpose, Purpose::Session) {
++                continue;
++            }
++            self.initial_drop = false;
+             let (inbox, ctx) = (self.inbox.clone(), ctx.clone());
+             wasm_bindgen_futures::spawn_local(async move {
+                 match f.bytes_async().await {
+                     Ok(bytes) => {
+-                        inbox.borrow_mut().push((Purpose::of(&name), name, bytes));
++                        inbox.borrow_mut().push((purpose, name, bytes));
+                         ctx.request_repaint();
+                     }
+@@ -236,4 +244,6 @@ impl eframe::App for WebShell {
+     }
+
++    fn as_any_mut(&mut self) -> Option<&mut dyn std::any::Any> { Some(self) }
++
+     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+         self.app.ui(ui);
+@@ -276,2 +286,4 @@ fn download(name: &str, bytes: &[u8]) -> Result<(), String> {
+     Ok(())
+ }
++
++include!("../../../document.rs");
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index ca72c5c..2c9da8c 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -54,4 +54,5 @@ impl SoundApp {
+             services,
+             native_menu_bar: false,
++            embedded: false,
+             autosave_dir: None,
+             fallback_take_dir: None,
+diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
+index 8442457..224d926 100644
+--- a/crates/ui-egui/src/app/commands.rs
++++ b/crates/ui-egui/src/app/commands.rs
+@@ -4,4 +4,7 @@ impl SoundApp {
+     /// Run a command; errors go to the status line. Returns the result.
+     pub fn run(&mut self, id: &str, params: Value) -> Result<Value, String> {
++        if self.embedded && matches!(id, "session.new" | "session.open" | "session.close" | "session.revert" | "session.save" | "session.save_as" | "session.save_copy" | "app.quit") {
++            return Err("The parent manages sessions.".into());
++        }
+         let _language = crate::localization::enter(self.ui.language);
+         if matches!(id, "session.new" | "session.open" | "session.close" | "session.revert") && bounce::refuses_session_switch(self) {
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index bf15171..7428eac 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -340,4 +340,5 @@ pub struct SoundApp {
+     /// Set only by a desktop host after installing an OS menu bar.
+     pub native_menu_bar: bool,
++    pub embedded: bool,
+     /// Folder for crash-recovery autosaves (native apps set it).
+     pub autosave_dir: Option<std::path::PathBuf>,
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index 7be6eea..d6a7b0e 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -294,4 +294,7 @@ pub fn menu_bar(app: &mut SoundApp, ui: &mut egui::Ui) {
+                             let _ = app.run("window.audio_health", json!({"value": true}));
+                         }
++                        if app.embedded {
++                            return;
++                        }
+                         ui.separator();
+                         if ui.button(crate::localization::text("Quit")).clicked() {
+@@ -306,4 +309,24 @@ pub fn menu_bar(app: &mut SoundApp, ui: &mut egui::Ui) {
+                             ui.add_enabled_ui(menu_entries_enabled, |ui| {
+                                 for c in &root.children {
++                                    if app.embedded
++                                        && matches!(
++                                            c.path.as_str(),
++                                            "File > New..."
++                                                | "File > Save Session"
++                                                | "File > Save Session As..."
++                                                | "File > Save Copy In..."
++                                                | "File > Open"
++                                                | "File > Dashboard..."
++                                                | "File > Close Session"
++                                                | "File > Revert Session to Saved..."
++                                                | "Window > Arrange"
++                                                | "Window > Close Window"
++                                                | "Window > Sketch to Front"
++                                                | "Window > New Workspace"
++                                                | "Window > Workspaces"
++                                        )
++                                    {
++                                        continue;
++                                    }
+                                     menu_node(app, ui, c, &extra);
+                                     if c.path == "File > Open" {
+diff --git a/crates/ui-egui/src/shortcuts.rs b/crates/ui-egui/src/shortcuts.rs
+index b100c24..685ac49 100644
+--- a/crates/ui-egui/src/shortcuts.rs
++++ b/crates/ui-egui/src/shortcuts.rs
+@@ -119,4 +119,7 @@ pub fn handle(app: &mut SoundApp, ctx: &egui::Context) {
+ fn registered(app: &mut SoundApp, key: Key, mods: Modifiers, mac: bool) -> bool {
+     if let Some(id) = command_for(key, mods, mac) {
++        if app.embedded && matches!(id, "session.new" | "session.open" | "session.close" | "session.revert" | "session.save" | "session.save_as" | "session.save_copy" | "app.quit") {
++            return false;
++        }
+         if !crate::menus::invoke_shortcut_dialog(app, id) {
+             let _ = app.run(id, json!({}));
+diff --git a/apps/soundcraft-web/Cargo.toml b/apps/soundcraft-web/Cargo.toml
+--- a/apps/soundcraft-web/Cargo.toml
++++ b/apps/soundcraft-web/Cargo.toml
+@@ -33 +33,4 @@
+ web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlElement", "HtmlCanvasElement", "Location", "HtmlAnchorElement", "Blob", "BlobPropertyBag", "Url", "CssStyleDeclaration"] }
++
++[dependencies.vswork-artcraft]
++path = "../../../../artcraft"
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -6242,2 +6242,3 @@
+  "soundcraft-ui-egui",
++ "vswork-artcraft",
+  "wasm-bindgen",
+@@ -7131,2 +7132,6 @@
+
++[[package]]
++name = "vswork-artcraft"
++version = "0.1.0"
++
+ [[package]]

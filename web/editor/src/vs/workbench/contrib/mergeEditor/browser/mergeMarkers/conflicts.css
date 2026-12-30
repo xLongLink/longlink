@@ -1,0 +1,6 @@
+.monaco-editor .merge-current-header { background-color: var(--vscode-merge-currentHeaderBackground); }
+.monaco-editor .merge-current-content { background-color: var(--vscode-merge-currentContentBackground); }
+.monaco-editor .merge-base-header { background-color: var(--vscode-merge-commonHeaderBackground); }
+.monaco-editor .merge-base-content { background-color: var(--vscode-merge-commonContentBackground); }
+.monaco-editor .merge-incoming-header { background-color: var(--vscode-merge-incomingHeaderBackground); }
+.monaco-editor .merge-incoming-content { background-color: var(--vscode-merge-incomingContentBackground); }

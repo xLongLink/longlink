@@ -1,0 +1,210 @@
+diff --git a/apps/lightcraft-web/src/web.rs b/apps/lightcraft-web/src/web.rs
+index 31169ca..00f4167 100644
+--- a/apps/lightcraft-web/src/web.rs
++++ b/apps/lightcraft-web/src/web.rs
+@@ -520,4 +520,6 @@ async fn boot(opts: Options, bridge: Option<crate::host::Bridge>) -> Boot {
+
+ struct WebApp {
++    original: Option<(String, Arc<[u8]>)>,
++    saved: u64,
+     app: LightcraftApp,
+     originals: Originals,
+@@ -533,6 +535,4 @@ struct WebApp {
+     bench: Option<Bench>,
+     first_frame_logged: bool,
+-    /// The page title last set (`document.title`), so it is written only when it changes.
+-    title: String,
+     last_save: f64,
+     ui_written: Vec<u8>,
+@@ -588,5 +588,5 @@ impl WebApp {
+         let opened = match load_error {
+             Some(e) => Err(format!("{e}. Nothing was changed in storage")),
+-            None => session.open_library_in(stores, true).cloned().map_err(|e| e.to_string()),
++            None => session.open_library_in(stores, false).cloned().map_err(|e| e.to_string()),
+         };
+         match opened {
+@@ -629,4 +629,5 @@ impl WebApp {
+         let services = services(originals.clone(), backend.clone(), files.clone(), frozen.clone(), cc.egui_ctx.clone(), bridge.clone());
+         let mut app = LightcraftApp::new(session, services).with_chinese_font(chinese_font);
++        app.embedded = true;
+         app.try_install_framework(&cc.egui_ctx)?;
+         let ui_written = files.get("ui.json").unwrap_or_default();
+@@ -681,4 +682,6 @@ impl WebApp {
+         let origin = lightcraft_ui_egui::monotonic_ms();
+         Ok(WebApp {
++            original: None,
++            saved: 0,
+             app,
+             originals,
+@@ -692,5 +695,4 @@ impl WebApp {
+             bench: opts.bench.then(|| Bench::new(origin)),
+             first_frame_logged: false,
+-            title: String::new(),
+             last_save: 0.0,
+             ui_written,
+@@ -931,4 +933,5 @@ impl eframe::App for WebApp {
+     /// and synthetic or dropped input are applied consistently with the desktop host.
+     fn raw_input_hook(&mut self, ctx: &egui::Context, raw: &mut egui::RawInput) {
++        raw.dropped_files.clear();
+         self.app.raw_input_hook(ctx, raw);
+     }
+@@ -936,4 +939,6 @@ impl eframe::App for WebApp {
+     /// eframe's UI pass: import queued drops unless a prompt blocks input, draw the app, update the
+     /// page title, and advance the benchmark once per root pass.
++    fn as_any_mut(&mut self) -> Option<&mut dyn std::any::Any> { Some(self) }
++
+     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+         // Drops are the UI phase's: a hidden `logic`/`run_logic` tick must not import them twice.
+@@ -943,12 +948,4 @@ impl eframe::App for WebApp {
+         self.import_dropped(&ctx);
+         self.app.ui(ui);
+-        // eframe's web runner ignores `ViewportCommand::Title`: name the open photo in the page title
+-        let title = self.app.page_title(self.files.is_dirty() || self.flushing.get());
+-        if title != self.title
+-            && let Some(doc) = window().and_then(|w| w.document())
+-        {
+-            doc.set_title(&title);
+-            self.title = title;
+-        }
+         // The benchmark is a UI-phase step: a second layout pass or a hidden tick must not count a frame.
+         if ui.ctx().current_pass_index() == 0 {
+@@ -1018,5 +1015,8 @@ pub fn start(chinese_font: Vec<u8>) {
+         log::warn!("lightcraft: no Simplified Chinese font supplied; Chinese-only glyphs will show as boxes");
+     }
+-    let opts = Options::from_url();
++    let mut opts = Options::from_url();
++    opts.store = "memory".into();
++    opts.workers = Some(0);
++    opts.bench = false;
+     // `?host=parent`: a same-origin page framing LightCraft hands photos in, stores what would
+     // be downloaded and hears about unsaved changes (see `host`). `data-host="page"` on the
+@@ -1054,6 +1054,9 @@ pub fn start(chinese_font: Vec<u8>) {
+         };
+         let boot = boot(opts, bridge.clone()).await;
+-        let runner = eframe::WebRunner::new();
+-        let r = runner.start(canvas, eframe::WebOptions::default(), Box::new(move |cc| Ok(Box::new(WebApp::new(cc, boot, chinese_font)?)))).await;
++        let runner = RUNNER.with(Clone::clone);
++        let r = runner.start(canvas, eframe::WebOptions::default(), Box::new(move |cc| {
++            INITIAL_VIEW.set(Some(cc.egui_ctx.clone()));
++            Ok(Box::new(WebApp::new(cc, boot, chinese_font)?))
++        })).await;
+         match r {
+             Ok(()) => {
+@@ -1074,2 +1077,4 @@ pub fn start(chinese_font: Vec<u8>) {
+     });
+ }
++
++include!("../../../document.rs");
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index 7a97e31..5196c14 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -93,4 +93,5 @@ impl LightcraftApp {
+             window_movable: None,
+             native_menu: false,
++            embedded: false,
+             native_shortcuts: Default::default(),
+             recording_shortcut: None,
+@@ -305,4 +306,7 @@ impl LightcraftApp {
+     /// (offer a model's download, treat a cancel as one) instead of reading the message.
+     pub fn run_typed(&mut self, id: &str, params: Value) -> Result<Value, CommandError> {
++        if crate::menubar::managed_by_host(self, id) {
++            return Err("The parent manages navigation.".into());
++        }
+         // a brush stroke being painted belongs to the mask and photo it started on: picking another (also by
+         // stepping through the photos with the arrow keys) ends it first, so its next live update or its release
+diff --git a/crates/ui-egui/src/app/frame.rs b/crates/ui-egui/src/app/frame.rs
+index ae1419c..526e5cd 100644
+--- a/crates/ui-egui/src/app/frame.rs
++++ b/crates/ui-egui/src/app/frame.rs
+@@ -49,5 +49,6 @@ impl LightcraftApp {
+         // when the dialog is actually presented (`dialogs::show`), so a host that runs `logic`
+         // and quits before a visible frame does not burn the tour.
+-        if self.ui.dialog.is_none()
++        if !self.embedded
++            && self.ui.dialog.is_none()
+             && self.library_problem.as_ref().is_none_or(|p| p.dismissed)
+             && let Some(dialog) = startup::open_at_startup(self.ui.seen_version.as_deref(), self.headless_host)
+diff --git a/crates/ui-egui/src/dialogs/settings/general.rs b/crates/ui-egui/src/dialogs/settings/general.rs
+index 1d5014e..c6d6524 100644
+--- a/crates/ui-egui/src/dialogs/settings/general.rs
++++ b/crates/ui-egui/src/dialogs/settings/general.rs
+@@ -94,4 +94,7 @@ fn library_launch_section(app: &mut LightcraftApp, ui: &mut egui::Ui, t: &Tokens
+         path_label(ui, "settingsLocation", &location, egui::TextStyle::Body.resolve(ui.style()), t.text, 0.0);
+     });
++    if app.embedded {
++        return;
++    }
+     row(ui, t, "", |ui| {
+         let can = app.services.pick_folder.is_some();
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index 61a7b64..4a8138d 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -167,4 +167,5 @@ pub struct LightcraftApp {
+     /// The host installed a native menu bar (no in-window menus then).
+     pub native_menu: bool,
++    pub embedded: bool,
+     /// Shortcuts the native menu bar currently handles (`Cmd+Z`, `G`…): the egui shortcut handler
+     /// leaves them alone so nothing fires twice.
+diff --git a/crates/ui-egui/src/menus/menubar.rs b/crates/ui-egui/src/menus/menubar.rs
+index 50f5a83..aca7c9a 100644
+--- a/crates/ui-egui/src/menus/menubar.rs
++++ b/crates/ui-egui/src/menus/menubar.rs
+@@ -440,7 +440,14 @@ pub(crate) fn selection_deleted(app: &LightcraftApp) -> bool {
+ }
+
++pub(crate) fn managed_by_host(app: &LightcraftApp, id: &str) -> bool {
++    app.embedded && matches!(id, "app.newLibrary" | "app.openLibrary" | "app.quit" | "file.restoreLibrary")
++}
++
+ /// Items only some hosts have are left out of the others' menus (the web build's library backup);
+ /// Restore and Delete Permanently replace Delete for photos in Recently Deleted.
+ fn host_supports(app: &LightcraftApp, id: &str) -> bool {
++    if managed_by_host(app, id) {
++        return false;
++    }
+     match id {
+         // Nightly is updated by the ArtCraft Launcher: the Help item would query the stable feed.
+@@ -622,4 +629,7 @@ pub(crate) fn standard_build_params(settings: &crate::state::AppSettings, loupe_
+
+ pub(crate) fn expanded(app: &LightcraftApp, name: &str) -> Option<Vec<MenuNode>> {
++    if app.embedded && name == "Open Recent Library" {
++        return Some(Vec::new());
++    }
+     let active = app.session.active().and_then(|id| app.session.catalog.photo(id).cloned());
+     let has = active.is_some();
+diff --git a/crates/ui-egui/src/shortcuts.rs b/crates/ui-egui/src/shortcuts.rs
+index 26d1002..94311d1 100644
+--- a/crates/ui-egui/src/shortcuts.rs
++++ b/crates/ui-egui/src/shortcuts.rs
+@@ -921,4 +921,7 @@ fn flag_toast(app: &mut LightcraftApp, ctx: &egui::Context, flag: lightcraft_cat
+ /// Run one fired command.
+ fn fire_command(app: &mut LightcraftApp, ctx: &egui::Context, f: &str, rotate_fires: bool) {
++    if crate::menubar::managed_by_host(app, f) {
++        return;
++    }
+     // a slideshow: ←/→ step (a cut)
+     if app.ui.slideshow.is_some() && matches!(f, "library.next" | "library.previous") {
+diff --git a/apps/lightcraft-web/Cargo.toml b/apps/lightcraft-web/Cargo.toml
+--- a/apps/lightcraft-web/Cargo.toml
++++ b/apps/lightcraft-web/Cargo.toml
+@@ -89 +89,4 @@
+ lightcraft-raw = { workspace = true }
++
++[dependencies.vswork-artcraft]
++path = "../../../../artcraft"
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -6220,2 +6220,3 @@
+  "serde_json",
++ "vswork-artcraft",
+  "wasm-bindgen",
+@@ -10293,2 +10294,6 @@
+
++[[package]]
++name = "vswork-artcraft"
++version = "0.1.0"
++
+ [[package]]

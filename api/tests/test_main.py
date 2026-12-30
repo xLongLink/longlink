@@ -289,6 +289,22 @@ def test_static_web_bundle_serves_root() -> None:
     assert "text/html" in response.headers["content-type"]
 
 
+def test_editor_loads_from_its_own_directory() -> None:
+    """Resolve editor resources relative to the canonical editor URL."""
+    # Arrange
+    client = TestClient(main.app)
+
+    # Act
+    page = client.get("/editor")
+    workbench = client.get(page.url.join("out/vs/workbench/workbench.web.main.internal.js"))
+
+    # Assert
+    assert page.status_code == HTTPStatus.OK
+    assert page.url.path == "/editor/"
+    assert workbench.status_code == HTTPStatus.OK
+    assert "javascript" in workbench.headers["content-type"]
+
+
 def test_content_hashed_asset_is_cached_as_immutable() -> None:
     """Let browsers keep content-hashed Platform assets without revalidation."""
     # Arrange
