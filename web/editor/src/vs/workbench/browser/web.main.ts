@@ -29,9 +29,7 @@ import {
     BrowserResourceService,
     IBrowserResourceService
 } from '@vswork/platform/files/browser/browserResourceService.js';
-import { HTMLFileSystemProvider } from '@vswork/platform/files/browser/htmlFileSystemProvider.js';
 import { IndexedDBFileSystemProvider } from '@vswork/platform/files/browser/indexedDBFileSystemProvider.js';
-import { WebFileSystemAccess } from '@vswork/platform/files/browser/webFileSystemAccess.js';
 import { IFileService } from '@vswork/platform/files/common/files.js';
 import { FileService } from '@vswork/platform/files/common/fileService.js';
 import { InMemoryFileSystemProvider } from '@vswork/platform/files/common/inMemoryFilesystemProvider.js';
@@ -779,26 +777,6 @@ export class BrowserMain extends Disposable {
             userDataProvider = new InMemoryFileSystemProvider();
         }
         fileService.registerProvider(Schemas.vscodeUserData, userDataProvider);
-
-        // Local file access (if supported by browser)
-        const folder = this.configuration.localFolder;
-        const workspace = this.configuration.workspaceProvider?.workspace;
-        const folderUri = workspace && isFolderToOpen(workspace) ? workspace.folderUri : undefined;
-        if (Array.isArray(folder)) {
-            const provider = this._register(new InMemoryFileSystemProvider());
-            fileService.registerProvider('snapshot', provider);
-            for (const file of folder) {
-                const resource = URI.from({ scheme: 'snapshot', authority: folderUri?.authority, path: '/' + file.webkitRelativePath });
-                await fileService.writeFile(resource, VSBuffer.wrap(new Uint8Array(await file.arrayBuffer())));
-            }
-            provider.setReadOnly(true);
-        } else if (WebFileSystemAccess.supported(mainWindow)) {
-            const provider = new HTMLFileSystemProvider(indexedDB, handlesStore, logService);
-            if (folder) {
-                await provider.registerDirectoryHandle(folder, folderUri?.path);
-            }
-            fileService.registerProvider(Schemas.file, provider);
-        }
 
         // In-memory
         fileService.registerProvider(Schemas.tmp, new InMemoryFileSystemProvider());

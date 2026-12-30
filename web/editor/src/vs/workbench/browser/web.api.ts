@@ -250,7 +250,6 @@ export interface IWorkbenchConstructionOptions {
     readonly workspaceProvider?: IWorkspaceProvider;
     readonly onReady?: (hasDirty: () => boolean) => void;
     readonly projectsView?: (container: HTMLElement) => void;
-    readonly localFolder?: FileSystemDirectoryHandle | File[];
     readonly workspaceChats?: {
         agent: boolean;
         request(change?: ChatRequest): Promise<WorkspaceChat[]>;
