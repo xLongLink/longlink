@@ -1,5 +1,5 @@
 **
-!dist/solution
+!dist/solution.js
 !dist/web/**
 !src/views/**/*.jsx
 !src/assets/**

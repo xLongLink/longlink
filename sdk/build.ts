@@ -51,8 +51,8 @@ async function labels(version?: string) {
 }
 
 async function metadata() {
-    const catalog = await $`LONGLINK_ENV=development dist/solution permissions`.text();
-    const fields = await $`dist/solution environments`.text();
+    const catalog = await $`LONGLINK_ENV=development bun --no-env-file dist/solution.js permissions`.text();
+    const fields = await $`bun --no-env-file dist/solution.js environments`.text();
     if (!Value.Check(environments, JSON.parse(fields))) throw new Error('Invalid environment declarations');
     if (!Value.Check(permissions, JSON.parse(catalog))) throw new Error('Invalid permissions');
     return [
@@ -77,10 +77,17 @@ export async function build() {
     if (values['compile-only'] && (values.image !== undefined || values.version !== undefined))
         throw new Error('Compile-only does not accept image options');
     await cp(path.resolve(import.meta.dir, 'dist/web'), 'dist/web', { recursive: true });
-    await $`bun build main.ts --compile --external 'drizzle-orm/pglite*' --no-compile-autoload-dotenv --no-compile-autoload-bunfig --outfile dist/solution`;
-    if (values['compile-only']) return;
+    if (values['compile-only']) {
+        await $`bun build main.ts --compile --external 'drizzle-orm/pglite*' --no-compile-autoload-dotenv --no-compile-autoload-bunfig --outfile dist/solution`;
+        return;
+    }
+    await buildImage(image, values.version);
+}
+
+async function buildImage(image: string, version?: string) {
     if (process.platform !== 'linux' || process.arch !== 'x64') throw new Error('Build images on Linux x64');
-    const options = [...(await labels(values.version)), ...(await metadata())];
+    await $`bun build main.ts --target=bun --minify --external 'drizzle-orm/pglite*' --outfile dist/solution.js`;
+    const options = [...(await labels(version)), ...(await metadata())];
     await $`docker build --file ${dockerfile} --platform linux/amd64 ${options} --tag ${image} .`;
 }
 

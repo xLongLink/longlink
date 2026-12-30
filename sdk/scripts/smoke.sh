@@ -32,8 +32,8 @@ bun run build --image "$image"
 docker image inspect --format '{{index .Config.Labels "dev.longlink.environments"}}' "$image" |
     jq -e 'any(.name == "PROJECT_LIMIT" and .required == false)'
 (cd "$sdk" && SOLUTION_IMAGE="$image" bun test ./tests/projects.test.ts)
-dist/solution environments | jq -e 'any(.name == "PROJECT_LIMIT" and .required == false)'
-LONGLINK_ENV=development dist/solution permissions | jq -e '.endpoints | any(.path == "/api/projects")'
+docker run --rm "$image" environments | jq -e 'any(.name == "PROJECT_LIMIT" and .required == false)'
+docker run --rm -e LONGLINK_ENV=development "$image" permissions | jq -e '.endpoints | any(.path == "/api/projects")'
 
 echo 'PROJECT_LIMIT=1' > .env
 : >dev.log
