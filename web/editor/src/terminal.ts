@@ -3,7 +3,7 @@ import { openSocket } from './connection';
 import type { Engine } from './files';
 import type { Credentials, ProcessRequest, TerminalInput, WorkspaceProcess } from './protocol';
 
-type Config = { executable?: string; args?: string | string[] };
+type Config = { executable?: string; args?: string | string[]; cwd?: string | { path: string } };
 
 export function workspaceTerminals(
     engine: Engine,
@@ -49,6 +49,7 @@ export function workspaceTerminals(
         return reply;
     }
     function create(config: Config = {}, resumeId?: string) {
+        const cwd = typeof config.cwd === 'string' ? config.cwd : config.cwd?.path;
         const write = new engine.Emitter<string>();
         const close = new engine.Emitter<number>();
         const id = resumeId ?? crypto.randomUUID();
@@ -71,6 +72,7 @@ export function workspaceTerminals(
             const ws = openSocket(origin, 'terminal', {
                 ...credentials,
                 command,
+                cwd: command ? cwd : undefined,
                 session: id,
                 resume
             });
@@ -104,7 +106,7 @@ export function workspaceTerminals(
                 if (
                     command &&
                     !(await engine.window.showInformationMessage(
-                        `Run ${JSON.stringify(command)} in ${credentials.workspace}?`,
+                        `Run ${JSON.stringify(command)} in ${JSON.stringify(cwd || credentials.workspace)}?`,
                         'Run'
                     ))
                 ) {

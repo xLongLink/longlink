@@ -14,7 +14,7 @@ import {
     watch,
     writeFileSync
 } from 'node:fs';
-import { dirname, join, relative, sep } from 'node:path';
+import { basename, dirname, join, relative, sep } from 'node:path';
 
 import { filmMedia, importSpreadsheet } from './artcraft';
 import { git } from './git';
@@ -265,6 +265,15 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
 
     return {
         file,
+        taskDirectory(cwd: string) {
+            const folder = `/${basename(root)}`;
+            if (cwd === folder || cwd === '.' || !cwd) return root;
+            const path = cwd.startsWith(folder + '/') ? cwd.slice(folder.length + 1) : cwd;
+            if (path.startsWith('/')) throw new Error('Invalid task directory.');
+            const target = resolvePath(path.replace(/^\.\//, '').replace(/\/$/, ''));
+            if (!lstatSync(target).isDirectory()) throw new Error('Invalid task directory.');
+            return target;
+        },
         closeWatchers() {
             for (const { watcher } of watchers.values()) watcher.close();
             watchers.clear();

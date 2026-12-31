@@ -228,7 +228,7 @@ test('discovery and opening require credentials and an allowed origin', async ()
     await expect(send(await connect(), { token: 'wrong', workspace: 'project' })).rejects.toThrow('closed');
     await expect(send(await connect(), { token, workspace: 'unknown' })).rejects.toThrow('closed');
     await expect(connect('terminal')).rejects.toBeDefined();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 10 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 11 });
 });
 
 test('the hosted editor can connect to the local workspace with a token', async () => {
@@ -641,6 +641,14 @@ test.skipIf(process.platform === 'win32')(
     'task arguments stay separate and the process exit code reaches the client',
     async () => {
         await start('persistent', '1');
+        mkdirSync(join(dir, 'project/sub'));
+        symlinkSync(dir, join(dir, 'project/alias'));
+        for (const cwd of ['../', '/tmp', 'alias', 'note.txt']) {
+            const terminal = await connect('terminal');
+            const closed = new Promise<number>(resolve => terminal.onclose = event => resolve(event.code));
+            terminal.send(JSON.stringify({ token, workspace: 'project', cwd, command: ['/bin/true'] }));
+            expect(await closed).toBe(1011);
+        }
         const ws = await connect('terminal');
         ws.binaryType = 'arraybuffer';
         let output = '';
@@ -656,11 +664,13 @@ test.skipIf(process.platform === 'win32')(
             JSON.stringify({
                 token,
                 workspace: 'project',
-                command: ['/bin/sh', '-c', 'printf "%s" "$1"; exit 7', 'task', 'one $two']
+                cwd: '/project/sub',
+                command: ['/bin/sh', '-c', 'printf "%s" "$1"; touch ran; exit 7', 'task', 'one $two']
             })
         );
         expect(await exit).toBe('7');
         expect(output).toBe('one $two');
+        expect(await Bun.file(join(dir, 'project/sub/ran')).exists()).toBe(true);
     }
 );
 
@@ -685,7 +695,7 @@ function disconnect(ws: WebSocket, code = 1000) {
 
 test('keeps discovery compatible with strict clients until they request session support', async () => {
     await start();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 10 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 11 });
 });
 
 test('reattaches a detached task, replays output and preserves shell state without relaunching', async () => {

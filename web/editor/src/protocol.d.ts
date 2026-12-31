@@ -171,6 +171,7 @@ export interface Credentials {
   workspace: string;
   session?: string;
   resume?: boolean;
+  cwd?: string;
   /**
    * @minItems 1
    */

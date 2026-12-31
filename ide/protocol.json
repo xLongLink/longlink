@@ -81,7 +81,7 @@
       "required": ["name", "status"],
       "properties": {
         "name": { "type": "string", "pattern": "^[^\\\\/\\u0000]+$" }, "terminal": { "type": "boolean" },
-        "editor": { "type": "integer", "minimum": 1, "default": 10 },
+        "editor": { "type": "integer", "minimum": 1, "default": 11 },
         "chats": { "enum": ["storage", "opencode"] },
         "gridcraft": { "type": "boolean" },
         "status": { "enum": ["running", "idle"] }
@@ -94,6 +94,7 @@
         "token": { "type": "string" }, "workspace": { "type": "string" },
         "session": { "type": "string", "pattern": "^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$" },
         "resume": { "type": "boolean" },
+        "cwd": { "type": "string", "maxLength": 4096 },
         "command": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
       }
     },
