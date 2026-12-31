@@ -4,19 +4,14 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { Event } from '@vswork/core/common/event.js';
-import { OperatingSystem } from '@vswork/core/common/platform.js';
 import Severity from '@vswork/core/common/severity.js';
 import { URI } from '@vswork/core/common/uri.js';
-import { IMessagePassingProtocol } from '@vswork/core/parts/ipc/common/ipc.js';
 import {
     getExtensionId,
     getGalleryExtensionId
 } from '@vswork/platform/extensionManagement/common/extensionManagementUtil.js';
-import { ImplicitActivationEvents } from '@vswork/platform/extensionManagement/common/implicitActivationEvents.js';
 import {
     ExtensionIdentifier,
-    ExtensionIdentifierMap,
-    ExtensionIdentifierSet,
     ExtensionType,
     IExtension,
     IExtensionContributions,
@@ -28,7 +23,6 @@ import { createDecorator } from '@vswork/platform/instantiation/common/instantia
 import { IV8Profile } from '@vswork/platform/profiling/common/profiling.js';
 
 import { ExtensionHostKind } from './extensionHostKind.js';
-import { IExtensionDescriptionDelta, IExtensionDescriptionSnapshot } from './extensionHostProtocol.js';
 import { ExtensionRunningLocation } from './extensionRunningLocation.js';
 import { IExtensionPoint } from './extensionsRegistry.js';
 
@@ -111,245 +105,11 @@ export interface IExtensionHostProfile {
     getAggregatedTimes(): Map<ProfileSegmentId, number>;
 }
 
-export const enum ExtensionHostStartup {
-    /**
-     * The extension host should be launched immediately and doesn't require a `$startExtensionHost` call.
-     */
-    EagerAutoStart = 1,
-    /**
-     * The extension host should be launched immediately and needs a `$startExtensionHost` call.
-     */
-    EagerManualStart = 2,
-    /**
-     * The extension host should be launched lazily and only when it has extensions it needs to host. It doesn't require a `$startExtensionHost` call.
-     */
-    LazyAutoStart = 3
-}
-
 export interface IExtensionInspectInfo {
     readonly port: number;
     readonly host: string;
     readonly devtoolsUrl?: string;
     readonly devtoolsLabel?: string;
-}
-
-export interface IExtensionHost {
-    readonly pid: number | null;
-    readonly runningLocation: ExtensionRunningLocation;
-    readonly remoteAuthority: string | null;
-    /** Available after start resolves for a remote host. */
-    readonly remoteOS?: OperatingSystem;
-    readonly startup: ExtensionHostStartup;
-    /**
-     * A collection of extensions which includes information about which
-     * extension will execute or is executing on this extension host.
-     * **NOTE**: this will reflect extensions correctly only after `start()` resolves.
-     */
-    readonly extensions: ExtensionHostExtensions | null;
-    readonly onExit: Event<[number, string | null]>;
-    /**
-     * Fires `false` when the connection to the extension host is lost while the extension host
-     * keeps running, and `true` when the connection is back. Only a remote extension host has
-     * such a connection.
-     */
-    readonly onDidChangeConnection?: Event<boolean>;
-
-    start(): Promise<IMessagePassingProtocol>;
-    getInspectPort(): IExtensionInspectInfo | undefined;
-    enableInspectPort(): Promise<boolean>;
-    disconnect?(): Promise<void>;
-    dispose(): void;
-}
-
-export class ExtensionHostExtensions {
-    private _versionId: number;
-    private _allExtensions: IExtensionDescription[];
-    private _myExtensions: ExtensionIdentifier[];
-    private _myActivationEvents: Set<string> | null;
-
-    public get versionId(): number {
-        return this._versionId;
-    }
-
-    public get allExtensions(): IExtensionDescription[] {
-        return this._allExtensions;
-    }
-
-    public get myExtensions(): ExtensionIdentifier[] {
-        return this._myExtensions;
-    }
-
-    constructor(
-        versionId: number,
-        allExtensions: readonly IExtensionDescription[],
-        myExtensions: ExtensionIdentifier[]
-    ) {
-        this._versionId = versionId;
-        this._allExtensions = allExtensions.slice(0);
-        this._myExtensions = myExtensions.slice(0);
-        this._myActivationEvents = null;
-    }
-
-    toSnapshot(): IExtensionDescriptionSnapshot {
-        return {
-            versionId: this._versionId,
-            allExtensions: this._allExtensions,
-            myExtensions: this._myExtensions,
-            activationEvents: ImplicitActivationEvents.createActivationEventsMap(this._allExtensions)
-        };
-    }
-
-    public set(
-        versionId: number,
-        allExtensions: IExtensionDescription[],
-        myExtensions: ExtensionIdentifier[]
-    ): IExtensionDescriptionDelta {
-        if (this._versionId > versionId) {
-            throw new Error(`ExtensionHostExtensions: invalid versionId ${versionId} (current: ${this._versionId})`);
-        }
-        const toRemove: ExtensionIdentifier[] = [];
-        const toAdd: IExtensionDescription[] = [];
-        const myToRemove: ExtensionIdentifier[] = [];
-        const myToAdd: ExtensionIdentifier[] = [];
-
-        const oldExtensionsMap = extensionDescriptionArrayToMap(this._allExtensions);
-        const newExtensionsMap = extensionDescriptionArrayToMap(allExtensions);
-        const extensionsAreTheSame = (a: IExtensionDescription, b: IExtensionDescription) => {
-            return (
-                a.extensionLocation.toString() === b.extensionLocation.toString() ||
-                a.isBuiltin === b.isBuiltin ||
-                a.isUserBuiltin === b.isUserBuiltin ||
-                a.isUnderDevelopment === b.isUnderDevelopment
-            );
-        };
-
-        for (const oldExtension of this._allExtensions) {
-            const newExtension = newExtensionsMap.get(oldExtension.identifier);
-            if (!newExtension) {
-                toRemove.push(oldExtension.identifier);
-                oldExtensionsMap.delete(oldExtension.identifier);
-                continue;
-            }
-            if (!extensionsAreTheSame(oldExtension, newExtension)) {
-                // The new extension is different than the old one
-                // (e.g. maybe it executes in a different location)
-                toRemove.push(oldExtension.identifier);
-                oldExtensionsMap.delete(oldExtension.identifier);
-                continue;
-            }
-        }
-        for (const newExtension of allExtensions) {
-            const oldExtension = oldExtensionsMap.get(newExtension.identifier);
-            if (!oldExtension) {
-                toAdd.push(newExtension);
-                continue;
-            }
-            if (!extensionsAreTheSame(oldExtension, newExtension)) {
-                // The new extension is different than the old one
-                // (e.g. maybe it executes in a different location)
-                toRemove.push(oldExtension.identifier);
-                oldExtensionsMap.delete(oldExtension.identifier);
-                continue;
-            }
-        }
-
-        const myOldExtensionsSet = new ExtensionIdentifierSet(this._myExtensions);
-        const myNewExtensionsSet = new ExtensionIdentifierSet(myExtensions);
-        for (const oldExtensionId of this._myExtensions) {
-            if (!myNewExtensionsSet.has(oldExtensionId)) {
-                myToRemove.push(oldExtensionId);
-            }
-        }
-        for (const newExtensionId of myExtensions) {
-            if (!myOldExtensionsSet.has(newExtensionId)) {
-                myToAdd.push(newExtensionId);
-            }
-        }
-
-        const addActivationEvents = ImplicitActivationEvents.createActivationEventsMap(toAdd);
-        const delta = { versionId, toRemove, toAdd, addActivationEvents, myToRemove, myToAdd };
-        this.delta(delta);
-        return delta;
-    }
-
-    public delta(extensionsDelta: IExtensionDescriptionDelta): IExtensionDescriptionDelta | null {
-        if (this._versionId >= extensionsDelta.versionId) {
-            // ignore older deltas
-            return null;
-        }
-
-        const { toRemove, toAdd, myToRemove, myToAdd } = extensionsDelta;
-        // First handle removals
-        const toRemoveSet = new ExtensionIdentifierSet(toRemove);
-        const myToRemoveSet = new ExtensionIdentifierSet(myToRemove);
-        for (let i = 0; i < this._allExtensions.length; i++) {
-            if (toRemoveSet.has(this._allExtensions[i].identifier)) {
-                this._allExtensions.splice(i, 1);
-                i--;
-            }
-        }
-        for (let i = 0; i < this._myExtensions.length; i++) {
-            if (myToRemoveSet.has(this._myExtensions[i])) {
-                this._myExtensions.splice(i, 1);
-                i--;
-            }
-        }
-        // Then handle additions
-        for (const extension of toAdd) {
-            this._allExtensions.push(extension);
-        }
-        for (const extensionId of myToAdd) {
-            this._myExtensions.push(extensionId);
-        }
-
-        // clear cached activation events
-        this._myActivationEvents = null;
-
-        return extensionsDelta;
-    }
-
-    public containsExtension(extensionId: ExtensionIdentifier): boolean {
-        for (const myExtensionId of this._myExtensions) {
-            if (ExtensionIdentifier.equals(myExtensionId, extensionId)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public containsActivationEvent(activationEvent: string): boolean {
-        if (!this._myActivationEvents) {
-            this._myActivationEvents = this._readMyActivationEvents();
-        }
-        return this._myActivationEvents.has(activationEvent);
-    }
-
-    private _readMyActivationEvents(): Set<string> {
-        const result = new Set<string>();
-
-        for (const extensionDescription of this._allExtensions) {
-            if (!this.containsExtension(extensionDescription.identifier)) {
-                continue;
-            }
-
-            const activationEvents = ImplicitActivationEvents.readActivationEvents(extensionDescription);
-            for (const activationEvent of activationEvents) {
-                result.add(activationEvent);
-            }
-        }
-
-        return result;
-    }
-}
-
-function extensionDescriptionArrayToMap(
-    extensions: IExtensionDescription[]
-): ExtensionIdentifierMap<IExtensionDescription> {
-    const result = new ExtensionIdentifierMap<IExtensionDescription>();
-    for (const extension of extensions) {
-        result.set(extension.identifier, extension);
-    }
-    return result;
 }
 
 export function isProposedApiEnabled(extension: IExtensionDescription, proposal: ApiProposalName): boolean {
@@ -667,7 +427,7 @@ export class NullExtensionService implements IExtensionService {
         return Promise.resolve(undefined);
     }
     readExtensionPointContributions<T>(_extPoint: IExtensionPoint<T>): Promise<ExtensionPointContribution<T>[]> {
-        return Promise.resolve(Object.create(null));
+        return Promise.resolve([]);
     }
     getExtensionsStatus(): { [id: string]: IExtensionsStatus } {
         return Object.create(null) as Record<string, IExtensionsStatus>;

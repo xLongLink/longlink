@@ -125,7 +125,6 @@ import {
 import {
     ExtensionType,
     IExtension,
-    IExtensionDescription,
     IRelaxedExtensionManifest,
     TargetPlatform
 } from '@vswork/platform/extensions/common/extensions.js';
@@ -200,7 +199,6 @@ import {
 } from '@vswork/platform/quickinput/common/quickInput.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { IRemoteAgentEnvironment } from '@vswork/platform/remote/common/remoteAgentEnvironment.js';
-import { IRemoteExtensionsScannerService } from '@vswork/platform/remote/common/remoteExtensionsScanner.js';
 import {
     IRemoteSocketFactoryService,
     RemoteSocketFactoryService
@@ -3310,13 +3308,6 @@ export class TestRemoteAgentService implements IRemoteAgentService {
         return Promise.resolve(undefined);
     }
     async endConnection(): Promise<void> {}
-}
-
-export class TestRemoteExtensionsScannerService implements IRemoteExtensionsScannerService {
-    declare readonly _serviceBrand: undefined;
-    scanExtensions(): Promise<IExtensionDescription[]> {
-        throw new Error('Method not implemented.');
-    }
 }
 
 export class TestWorkbenchExtensionEnablementService implements IWorkbenchExtensionEnablementService {
