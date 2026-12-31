@@ -15,6 +15,7 @@ import {
     writeFileSync
 } from 'node:fs';
 import { basename, dirname, join, relative, sep } from 'node:path';
+import { parse } from 'jsonc-parser';
 
 import { filmMedia, importSpreadsheet } from './artcraft';
 import { detect } from './detection';
@@ -214,6 +215,23 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
             return { packages: lockedPackages(lock) };
         }
         const target = resolvePath(path);
+        if (op === 'configuration') {
+            const configuration: Extract<Reply, { configuration: unknown }>['configuration'] = {};
+            if (basename(target) !== '.vscode') return { error: 'Invalid configuration folder.' };
+            if (!lstatSync(target, { throwIfNoEntry: false })?.isDirectory()) return { configuration };
+            const entries = list(path, target);
+            for (const key of ['settings', 'tasks', 'launch', 'mcp']) {
+                const name = `${key}.json`;
+                if (!entries.some(entry => entry.name === name && entry.isFile())) continue;
+                const file = resolvePath(`${path}/${name}`);
+                if (lstatSync(file).size > binaryLimit) continue;
+                const bytes = readFileSync(file);
+                const raw: unknown = parse(bytes.toString('utf8').replace(/^\uFEFF/, ''), [], { allowTrailingComma: true });
+                const values = raw && typeof raw === 'object' && !Array.isArray(raw) ? { ...raw } : {};
+                configuration[key] = { values, revision: Bun.SHA256.hash(bytes, 'hex') };
+            }
+            return { configuration };
+        }
         if (op === 'git') {
             return git(root, request);
         }

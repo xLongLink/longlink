@@ -18,6 +18,10 @@ export type TerminalInput =
     };
 export type Operation =
   | {
+      op: "configuration";
+      path: string;
+    }
+  | {
       op: "detect";
       sample: string;
     }
@@ -62,6 +66,16 @@ export type Operation =
       to: string;
     };
 export type Reply =
+  | {
+      configuration: {
+        [k: string]: {
+          revision: string;
+          values: {
+            [k: string]: unknown;
+          };
+        };
+      };
+    }
   | {
       result: unknown;
     }

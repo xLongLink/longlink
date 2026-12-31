@@ -52,6 +52,7 @@ import { IWorkspaceFolder, IWorkspaceIdentifier, WorkbenchState } from '@vswork/
 import { IStoredWorkspaceFolder } from '@vswork/platform/workspaces/common/workspaces.js';
 
 import { IBrowserWorkbenchEnvironmentService } from '../../environment/browser/environmentService.js';
+import type { IWorkbenchConstructionOptions } from '../../../browser/web.api.js';
 import { IRemoteAgentService } from '../../remote/common/remoteAgentService.js';
 import {
     APPLICATION_SCOPES,
@@ -431,7 +432,8 @@ class FileServiceBasedConfiguration extends Disposable {
         configurationParseOptions: ConfigurationParseOptions,
         private readonly fileService: IFileService,
         private readonly uriIdentityService: IUriIdentityService,
-        private readonly logService: ILogService
+        private readonly logService: ILogService,
+        private readonly workspaceConfiguration?: IWorkbenchConstructionOptions['workspaceConfiguration']
     ) {
         super();
         this.allResources = [
@@ -507,27 +509,16 @@ class FileServiceBasedConfiguration extends Disposable {
     }
 
     async loadConfiguration(settingsConfiguration?: ConfigurationModel): Promise<ConfigurationModel> {
-        const [settingsContent, standAloneConfigurationContents] = await this.resolveContents(!!settingsConfiguration);
-
-        // reset
+        const raw = await this.workspaceConfiguration?.(this.uriIdentityService.extUri.dirname(this.settingsResource));
+        const contents = raw ? undefined : await this.resolveContents(!!settingsConfiguration);
         this._standAloneConfigurations = [];
-        this._folderSettingsModelParser.parse('', this._folderSettingsParseOptions);
-
-        // parse
-        if (settingsContent !== undefined) {
-            this._folderSettingsModelParser.parse(settingsContent, this._folderSettingsParseOptions);
-        }
-        for (let index = 0; index < standAloneConfigurationContents.length; index++) {
-            const contents = standAloneConfigurationContents[index][1];
-            if (contents !== undefined) {
-                const standAloneConfigurationModelParser = new StandaloneConfigurationModelParser(
-                    this.standAloneConfigurationResources[index][1].toString(),
-                    this.standAloneConfigurationResources[index][0],
-                    this.logService
-                );
-                standAloneConfigurationModelParser.parse(contents);
-                this._standAloneConfigurations.push(standAloneConfigurationModelParser.configurationModel);
-            }
+        if (raw) this._folderSettingsModelParser.parseRaw(raw.settings ?? {}, this._folderSettingsParseOptions);
+        else this._folderSettingsModelParser.parse(contents?.[0] ?? '', this._folderSettingsParseOptions);
+        for (const [index, [key, resource]] of this.standAloneConfigurationResources.entries()) {
+            const parser = new StandaloneConfigurationModelParser(resource.toString(), key, this.logService);
+            if (raw) parser.parseRaw(raw[key] ?? {});
+            else parser.parse(contents?.[1][index][1]);
+            this._standAloneConfigurations.push(parser.configurationModel);
         }
 
         // Consolidate (support *.json files in the workspace settings folder)
@@ -1377,7 +1368,8 @@ export class FolderConfiguration extends Disposable {
         uriIdentityService: IUriIdentityService,
         logService: ILogService,
         private readonly configurationCache: IConfigurationCache,
-        private exclude: string[] = []
+        private exclude: string[] = [],
+        private readonly workspaceConfiguration?: IWorkbenchConstructionOptions['workspaceConfiguration']
     ) {
         super();
 
@@ -1475,7 +1467,8 @@ export class FolderConfiguration extends Disposable {
             this.getParseOptions(),
             fileService,
             uriIdentityService,
-            logService
+            logService,
+            this.workspaceConfiguration
         );
     }
 
