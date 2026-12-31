@@ -39,7 +39,7 @@ export async function compileWorkbench(
             builder.onResolve({ filter: /\.(png|svg|ttf|sh)$/ }, (args) => {
                 const source =
                     args.path === './codicon.ttf' && path.basename(args.importer) === 'codicon.css'
-                        ? path.resolve(import.meta.dirname, '../../node_modules/@vscode/codicons/dist/codicon.ttf')
+                        ? require.resolve('@vscode/codicons/dist/codicon.ttf')
                         : path.resolve(path.dirname(args.importer), args.path);
                 const name = path.basename(source);
                 if (assets.has(name) && assets.get(name) !== source) {

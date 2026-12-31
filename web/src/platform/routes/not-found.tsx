@@ -1,20 +1,17 @@
-import { CardLayout } from '@xlonglink/core/layouts';
-import { Link } from '@xlonglink/core/ui';
+import { Link, Stack } from '@xlonglink/core/ui';
 
 import NotFound from '@/components/layouts/not-found';
-import { Home } from '@/components/ui/navigation';
 
 export default function NotFoundPage() {
     return (
-        <CardLayout
-            sidebarHeader={<Home />}
-            sidebarFooter={
+        <main>
+            <NotFound />
+            <Stack direction="horizontal" justify="center" gap={4}>
+                <Link href="/">LongLink home</Link>
                 <Link href="/docs/" isExternalLink>
                     Documentation
                 </Link>
-            }
-        >
-            <NotFound />
-        </CardLayout>
+            </Stack>
+        </main>
     );
 }

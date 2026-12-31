@@ -103,7 +103,7 @@ async function prerenderPlatform() {
     for (const route of pages(routes)) {
         const page = `/${route.path ?? ''}`;
         if (route.handle !== 'sitemap' && route.handle !== 'prerender') {
-            if (!route.path || route.handle === 'static') continue;
+            if (!route.path) continue;
             const pattern = page.replaceAll(/:(?<param>[^/]+)/gu, '{$<param>}');
             if (pattern.endsWith('/*')) patterns.push(pattern.slice(0, -2));
             patterns.push(pattern.replaceAll('*', '{path:path}'));
@@ -130,7 +130,5 @@ async function prerenderPlatform() {
         `User-agent: *\nAllow: /\n\nSitemap: ${new URL('/sitemap.xml', siteUrl).href}\n`
     );
     await cp('editor/dist', `${directory}/editor`, { recursive: true });
-    await cp(`${directory}/editor/index.html`, `${directory}/editor/connections.html`);
-    await cp(`${directory}/index.html`, `${directory}/editor/index.html`);
     await publish(directory, '../api/src/.static/web');
 }

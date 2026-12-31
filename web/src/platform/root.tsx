@@ -27,7 +27,6 @@ export function HydrateFallback() {
     if (navigation.some(({ url }) => url === path)) {
         return <Reader navigation={navigation} currentPath={path} />;
     }
-    if (/^\/(?:user|admin|orgs)(?:\/|$)/u.test(pathname)) return <CardLayout loading />;
     if (/^\/(?:login|auth)(?:\/|$)/u.test(pathname) || pathname === '/mcp/authorize')
         return (
             <AccountLayout>

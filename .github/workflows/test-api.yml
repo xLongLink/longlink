@@ -101,9 +101,7 @@ jobs:
 
             - name: Build API web bundle
               working-directory: web
-              run: |
-                  bun install --cwd editor --frozen-lockfile
-                  bun run build:api
+              run: bun run build:api
 
             - name: Run tests
               working-directory: api

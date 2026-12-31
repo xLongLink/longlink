@@ -40,7 +40,7 @@ it('starts invitations before memberships resolve and waits for both responses',
         await withMounted(
             <ApiErrorContext value={vi.fn<() => void>()}>
                 <ApiBoundary>
-                    <Management presentation="settings" />
+                    <Management />
                 </ApiBoundary>
             </ApiErrorContext>,
             async (output) => {
@@ -84,7 +84,7 @@ it('closes an invitation confirmation when a refresh removes the invitation', as
     client.setQueryData(['api', '/api/v1/me/organizations'], [membership]);
     await withMounted(
         <ApiErrorContext value={vi.fn()}>
-            <Management presentation="overview" />
+            <Management />
         </ApiErrorContext>,
         async (output) => {
             await openInvitation(output, 'Accept');
@@ -140,7 +140,7 @@ it.each([
             await withMounted(
                 <ApiErrorContext value={(error) => errors.push(error)}>
                     <ApiBoundary>
-                        <Management presentation="settings" />
+                        <Management />
                     </ApiBoundary>
                 </ApiErrorContext>,
                 async (output) => {
@@ -209,7 +209,7 @@ it.each(['Cancel', 'Escape'])('discards a creation draft on %s and opens a fresh
         await withMounted(
             <ApiErrorContext value={vi.fn<() => void>()}>
                 <ApiBoundary>
-                    <Management presentation="settings" />
+                    <Management />
                 </ApiBoundary>
             </ApiErrorContext>,
             async (output) => {

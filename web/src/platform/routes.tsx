@@ -148,32 +148,28 @@ export default [
                 lazy: page(async () => await import('./routes/not-found'))
             },
             ...[...accountPages, ...organizationPages].map(({ path }) => ({ path, Component: EditorRedirect })),
+            ...adminPages.map(({ path }) => ({ path: `admin/${path}`, Component: EditorRedirect })),
             {
                 lazy: page(async () => await import('./layouts/editor')),
                 children: [
-                    { path: 'editor', handle: 'static', element: null },
+                    { path: 'editor', element: null },
                     {
                         lazy: page(async () => await import('./layouts/authenticated')),
                         children: [
                             ...accountPages.map((route) => ({ ...route, path: `editor/${route.path}` })),
                             {
+                                lazy: page(async () => await import('./layouts/admin-access')),
+                                children: adminPages.map(({ path, load }) => ({
+                                    id: `admin-${path}`,
+                                    path: `editor/admin/${path}`,
+                                    lazy: page(load)
+                                }))
+                            },
+                            {
                                 lazy: page(async () => await import('./layouts/organization-access')),
                                 children: organizationPages.map((route) => ({ ...route, path: `editor/${route.path}` }))
                             }
                         ]
-                    }
-                ]
-            },
-            {
-                lazy: page(async () => await import('./layouts/authenticated')),
-                children: [
-                    {
-                        lazy: page(async () => await import('./layouts/admin-access')),
-                        children: adminPages.map(({ path, load }) => ({
-                            id: `admin-${path}`,
-                            path: `admin/${path}`,
-                            lazy: page(load)
-                        }))
                     }
                 ]
             }

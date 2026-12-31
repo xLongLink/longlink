@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Page } from '@playwright/test';
+import { Page } from 'playwright/test';
 
 export function getBaseURL(): string {
     const port = process.env.COMPONENT_EXPLORER_PORT;

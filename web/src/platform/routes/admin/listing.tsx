@@ -1,12 +1,10 @@
 import { type ColumnDef, type DataGridFeatures, useTable } from '@xlonglink/core/hooks';
-import { CardLayout } from '@xlonglink/core/layouts';
 import {
     Button,
     DataGrid,
     DataGridPagination,
     DataGridScrollArea,
     DataGridTable,
-    Frame,
     Heading,
     Icon,
     SearchInput,
@@ -19,8 +17,6 @@ import type { ComponentType } from 'react';
 import { ApiConfirmationProvider } from '@/components/api';
 import { useApi } from '@/lib/hooks/use-api';
 import { useSelection } from '@/lib/hooks/use-selection';
-import { adminDashboard } from '@/platform/admin';
-import { ProfileMenu } from '@/platform/profile';
 
 import { type Metadata, MetadataDialog } from './metadata';
 import { useFilters } from './use-filters';
@@ -76,51 +72,50 @@ export function Listing<Row extends { id: string }>(props: ListingProps<Row>) {
     const row = dialog?.kind === 'metadata' ? data.items.find((item) => item.id === dialog.id) : undefined;
     if (dialog?.kind === 'metadata' && !row) setDialog(null);
     return (
-        <CardLayout {...adminDashboard} sidebarFooter={<ProfileMenu />}>
-            <Stack fill container={1056} gap={2} padding={2}>
-                <ApiConfirmationProvider>
-                    <title>{`${title} | LongLink`}</title>
-                    <Stack gap={2} direction="horizontal" justify="between" align="center" wrap="wrap">
-                        <Heading level={1}>{title}</Heading>
-                        {action && <Button onClick={() => setDialog({ kind: 'action' })}>{action.label}</Button>}
-                    </Stack>
-                    <DataGrid
-                        table={table}
-                        tableLayout={{ dense: true, headerBackground: false, rowBorder: true }}
-                        emptyMessage="No data"
-                    >
-                        <Frame
-                            variant="ghost"
-                            dense
-                            spacing="sm"
-                            padding="none"
-                            action={
-                                <SearchInput
-                                    aria-label={`Search ${title.toLowerCase()}`}
-                                    placeholder={placeholder}
-                                    value={filters.search}
-                                    onChange={filters.setSearch}
-                                />
-                            }
-                            footer={<DataGridPagination sizes={[pagination.pageSize]} />}
-                        >
-                            <DataGridScrollArea orientation="horizontal">
-                                <DataGridTable />
-                            </DataGridScrollArea>
-                        </Frame>
-                    </DataGrid>
-                    {dialog?.kind === 'action' && action && <action.dialog onClose={close} onSuccess={invalidate} />}
-                    {row && metadata && (
-                        <MetadataDialog
-                            metadata={metadata}
-                            row={row}
-                            path={`${path}/${row.id}`}
-                            onClose={close}
-                            invalidate={invalidate}
-                        />
-                    )}
-                </ApiConfirmationProvider>
-            </Stack>
-        </CardLayout>
+        <Stack gap={4}>
+            <ApiConfirmationProvider>
+                <title>{`${title} | LongLink`}</title>
+                <Stack gap={2} direction="horizontal" justify="between" align="center" wrap="wrap">
+                    <Heading level={1}>{title}</Heading>
+                    <div className="flex min-w-0 flex-wrap items-center gap-2">
+                        <div className="w-96 max-w-full">
+                            <SearchInput
+                                aria-label={`Search ${title.toLowerCase()}`}
+                                placeholder={placeholder}
+                                value={filters.search}
+                                onChange={filters.setSearch}
+                            />
+                        </div>
+                        {action && (
+                            <Button size="sm" onClick={() => setDialog({ kind: 'action' })}>
+                                {action.label}
+                            </Button>
+                        )}
+                    </div>
+                </Stack>
+                <DataGrid
+                    table={table}
+                    tableLayout={{ dense: true, headerBackground: false, rowBorder: true }}
+                    emptyMessage="No data"
+                >
+                    <div className="min-w-0 border-y">
+                        <DataGridScrollArea orientation="horizontal">
+                            <DataGridTable />
+                        </DataGridScrollArea>
+                    </div>
+                    <DataGridPagination sizes={[pagination.pageSize]} />
+                </DataGrid>
+                {dialog?.kind === 'action' && action && <action.dialog onClose={close} onSuccess={invalidate} />}
+                {row && metadata && (
+                    <MetadataDialog
+                        metadata={metadata}
+                        row={row}
+                        path={`${path}/${row.id}`}
+                        onClose={close}
+                        invalidate={invalidate}
+                    />
+                )}
+            </ApiConfirmationProvider>
+        </Stack>
     );
 }

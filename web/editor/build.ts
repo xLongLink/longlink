@@ -2,9 +2,9 @@ import { copyFile, mkdir, rm } from 'node:fs/promises';
 
 import { $ } from 'bun';
 
-import { copyRuntime } from './build/runtime';
 import { buildBrowserLibraries } from './build/core/browserLibraries';
 import { copyCodicons } from './build/core/codicons';
+import { copyRuntime } from './build/runtime';
 import { bundleToOutput } from './build/workbench/bundle';
 
 export async function build() {
@@ -18,7 +18,13 @@ export async function build() {
         copyFile('../../LICENSE', 'dist/LICENSE'),
         copyFile('../../ide/install.sh', 'dist/install.sh'),
         $`bash artcraft/build/install.sh dist`,
-        Bun.build({ entrypoints: ['src/index.html'], outdir: 'dist', target: 'browser', minify: true, splitting: true, define: { VSWORK_DEV: 'false' } })
+        Bun.build({
+            entrypoints: ['src/workspace.html'],
+            outdir: 'dist',
+            target: 'browser',
+            minify: true,
+            define: { VSWORK_DEV: 'false' }
+        })
     ]);
 }
 

@@ -701,7 +701,7 @@ export class AccountsActivityActionViewItem extends CompositeBarActionViewItem {
                         id: 'platform.settings',
                         label: localize('platformSettings', 'Account Settings'),
                         run: () => {
-                            getWindow(this.label).open('/user/settings', '_blank', 'noopener');
+                            getWindow(this.label).open('/editor/user/settings', '_blank', 'noopener');
                         }
                     }),
                     toAction({

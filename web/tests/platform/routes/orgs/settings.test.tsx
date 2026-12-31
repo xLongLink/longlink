@@ -8,6 +8,24 @@ import { referencedElement, waitForRender } from '../../../render';
 import { membership } from '../../render';
 import { base, members, withOrganizationSettings } from './settings-fixture';
 
+it('keeps the active organization and page when creation is cancelled from the switcher', async () => {
+    // Arrange
+    await withOrganizationSettings({ access: membership, memberRows: members }, async (output) => {
+        const select = output.querySelector<HTMLSelectElement>('select[aria-label="Switch organization"]')!;
+        const events = userEvent.setup();
+
+        // Act
+        await act(async () => events.selectOptions(select, 'Create organization…'));
+        expect(document.querySelector('[role="dialog"] input[name="name"]')).not.toBeNull();
+        await act(async () => events.keyboard('{Escape}'));
+
+        // Assert
+        await waitForRender(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
+        expect(select.value).toBe(membership.organization.id);
+        expect(output.querySelector('h2')?.textContent).toBe('Members');
+    });
+});
+
 it('leaves the current settings when switching to another organization', async () => {
     // Arrange
     const other = { id: '00000000-0000-4000-8000-000000000006', name: 'Other', status: 'running' };

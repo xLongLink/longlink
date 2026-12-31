@@ -6,7 +6,6 @@ import path from 'node:path';
 
 import { file, Glob, write } from 'bun';
 
-import manifest from '../package.json' with { type: 'json' };
 import { getProductionDependencies } from './core/dependencies.ts';
 import { createGlobFilter } from './core/glob.ts';
 import { mapWithConcurrency, MAX_CONCURRENT_FILE_OPERATIONS, UTF8_BOM } from './core/transpile.ts';
@@ -33,7 +32,25 @@ export function runtimeFiles() {
         ],
         false
     );
-    const packages = getProductionDependencies(path.resolve(import.meta.dir, '..'), manifest.dependencies);
+    const packages = getProductionDependencies(path.resolve(import.meta.dir, '../..'), [
+        '@vscode/diff',
+        '@vscode/iconv-lite-umd',
+        '@vscode/tree-sitter-wasm',
+        '@xterm/addon-clipboard',
+        '@xterm/addon-image',
+        '@xterm/addon-ligatures',
+        '@xterm/addon-progress',
+        '@xterm/addon-search',
+        '@xterm/addon-serialize',
+        '@xterm/addon-unicode11',
+        '@xterm/addon-webgl',
+        '@xterm/xterm',
+        'jschardet',
+        'katex',
+        'socket.io-client',
+        'vscode-oniguruma',
+        'vscode-textmate'
+    ]);
     for (const [name, source] of packages) {
         const prefix = path.join('node_modules', name);
         for (const relative of assets.scanSync({ cwd: source })) {

@@ -1,13 +1,14 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import { Dashboard } from '@xlonglink/core/layouts';
-import { useEffect } from 'react';
-import { ErrorBoundary } from 'react-error-boundary';
+import { QueryClient } from '@tanstack/react-query';
+import { act, useEffect } from 'react';
 import { Route, Routes } from 'react-router';
 import { expect, it, vi } from 'vitest';
 
-import { adminDashboard } from '@/platform/admin';
+import { ApiBoundary } from '@/components/api';
+import { ApiErrorContext } from '@/lib/errors';
 import AdminAccess from '@/platform/layouts/admin-access';
+import Editor from '@/platform/layouts/editor';
 
 import { withMounted } from '../../render';
 import { TestAccountProvider, user } from '../render';
@@ -15,17 +16,13 @@ import { TestAccountProvider, user } from '../render';
 function ProtectedAdmin({ onMount }: { onMount: () => void }) {
     useEffect(onMount, [onMount]);
 
-    return (
-        <Dashboard {...adminDashboard}>
-            <p>Protected administration</p>
-        </Dashboard>
-    );
+    return <p>Protected administration</p>;
 }
 
 function expectHiddenAdmin(output: HTMLElement) {
     expect(output.textContent).not.toContain('Protected administration');
-    expect(output.querySelector('a[href="/admin/compute"]')).toBeNull();
-    expect(output.querySelector('nav[aria-label="Breadcrumb"]')).toBeNull();
+    expect(output.querySelector('button[aria-label="Administration"]')).toBeNull();
+    expect(output.querySelector('a[href*="/admin/compute"]')).toBeNull();
 }
 
 it.each([false, true])(
@@ -33,17 +30,24 @@ it.each([false, true])(
     async (administrator) => {
         // Arrange
         const mounted = vi.fn<() => void>();
+        const client = new QueryClient();
+        client.setQueryData(['api', '/api/v1/me/organizations'], []);
 
         // Act
         await withMounted(
             <TestAccountProvider account={{ ...user, administrator }}>
-                <ErrorBoundary fallback={<p>Unexpected error</p>}>
-                    <Routes>
-                        <Route element={<AdminAccess />}>
-                            <Route path="/admin/users" element={<ProtectedAdmin onMount={mounted} />} />
-                        </Route>
-                    </Routes>
-                </ErrorBoundary>
+                <ApiErrorContext value={vi.fn()}>
+                    <ApiBoundary>
+                        <Routes>
+                            <Route element={<Editor />}>
+                                <Route element={<AdminAccess />}>
+                                    <Route path="/editor/admin/users" element={<ProtectedAdmin onMount={mounted} />} />
+                                    <Route path="/editor/admin/compute" element={<h1>Compute</h1>} />
+                                </Route>
+                            </Route>
+                        </Routes>
+                    </ApiBoundary>
+                </ApiErrorContext>
             </TestAccountProvider>,
             async (output) => {
                 // Assert
@@ -57,10 +61,16 @@ it.each([false, true])(
 
                 expect(mounted).toHaveBeenCalledOnce();
                 expect(output.textContent).toContain('Protected administration');
-                expect(output.querySelector('nav[aria-label="Breadcrumb"] [aria-current="page"]')).not.toBeNull();
-                expect(output.querySelector('a[href="/admin/compute"]')).not.toBeNull();
+                expect(output.querySelector('nav a[aria-current="page"]')?.textContent).toBe('Users');
+                const shield = output.querySelector<HTMLButtonElement>('button[aria-label="Administration"]')!;
+                await act(async () => shield.click());
+                expect(output.querySelector('a[href*="/admin/compute"]')).toBeNull();
+                await act(async () => shield.click());
+                await act(async () => output.querySelector<HTMLAnchorElement>('a[href*="/admin/compute"]')!.click());
+                expect(output.querySelector('main h1')?.textContent).toBe('Compute');
+                expect(output.querySelector('nav a[aria-current="page"]')?.textContent).toBe('Compute');
             },
-            { path: '/admin/users' }
+            { path: '/editor/admin/users', client }
         );
     }
 );

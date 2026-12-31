@@ -42,13 +42,21 @@ jobs:
                           - 'ide/**'
                       editor:
                           - 'web/editor/**'
+                          - 'web/src/platform/workspaces/**'
+                          - 'web/src/platform/layouts/editor.tsx'
+                          - 'web/src/platform/editor.css'
+                          - 'web/package.json'
+                          - 'web/bun.lock'
+                          - 'web/bunfig.toml'
+                          - 'web/tsconfig.json'
+                          - 'web/patches/**'
                           - 'ide/protocol.json'
                           - 'LICENSE'
                           - '.github/workflows/test-web.yml'
                       artcraft:
                           - 'web/editor/artcraft/**'
-                          - 'web/editor/package.json'
-                          - 'web/editor/bun.lock'
+                          - 'web/package.json'
+                          - 'web/bun.lock'
                           - '.github/workflows/test-web.yml'
 
     web-tests:
@@ -78,7 +86,7 @@ jobs:
 
             - name: Run tests
               working-directory: web
-              run: bun run test
+              run: bun run test:platform
 
     editor-tests:
         needs: changes
@@ -94,20 +102,20 @@ jobs:
                   bun-version-file: web/package.json
             - run: sudo apt-get update && sudo apt-get install -y ripgrep
             - run: bun install --cwd ide --frozen-lockfile
-            - run: bun install --cwd web/editor --frozen-lockfile
-            - run: bun run --cwd web/editor check
+            - run: bun install --cwd web --frozen-lockfile
+            - run: bun run --cwd web typecheck:editor
               if: needs.changes.outputs.editor != 'false'
-            - run: bun run --cwd web/editor test
+            - run: bun run --cwd web test:editor
               if: needs.changes.outputs.editor != 'false'
-            - run: bun run --cwd web/editor build
-            - run: web/editor/node_modules/.bin/playwright install --with-deps chromium
+            - run: bun run --cwd web build:editor
+            - run: web/node_modules/.bin/playwright install --with-deps chromium
             - name: Build and package the IDE for installation tests
               run: bash ide/package.sh linux-x64-baseline
             - name: Verify installation and browser connections
               run: bash ide/tests/install.sh --browser
-            - run: bun run --cwd web/editor artcraft:check
+            - run: bun run --cwd web artcraft:check
               if: needs.changes.outputs.artcraft != 'false'
-            - run: bun run --cwd web/editor artcraft:lint
+            - run: bun run --cwd web artcraft:lint
               if: needs.changes.outputs.artcraft != 'false'
-            - run: bun run --cwd web/editor artcraft:test
+            - run: bun run --cwd web artcraft:test
               if: needs.changes.outputs.artcraft != 'false'

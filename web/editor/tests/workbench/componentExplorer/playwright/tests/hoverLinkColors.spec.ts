@@ -5,7 +5,7 @@
 
 import { fileURLToPath } from 'url';
 
-import { expect, test } from '@playwright/test';
+import { expect, test } from 'playwright/test';
 
 test('hover link colors preserve interaction fallbacks and apply overrides', async ({ page }) => {
     await page.setContent(`
@@ -24,13 +24,13 @@ test('hover link colors preserve interaction fallbacks and apply overrides', asy
 		</div>
 	`);
     for (const css of [
-        'web/src/vs/base/browser/ui/hover/hoverWidget.css',
-        'web/src/vs/editor/contrib/hover/browser/hover.css',
-        'web/src/vs/editor/contrib/parameterHints/browser/parameterHints.css',
-        'web/src/vs/editor/contrib/message/browser/messageController.css',
-        'web/src/vs/platform/hover/browser/hover.css'
+        'base/browser/ui/hover/hoverWidget.css',
+        'editor/contrib/hover/browser/hover.css',
+        'editor/contrib/parameterHints/browser/parameterHints.css',
+        'editor/contrib/message/browser/messageController.css',
+        'platform/hover/browser/hover.css'
     ]) {
-        await page.addStyleTag({ path: fileURLToPath(new URL(`../../../../../../${css}`, import.meta.url)) });
+        await page.addStyleTag({ path: fileURLToPath(new URL(`../../../../../src/vs/${css}`, import.meta.url)) });
     }
 
     const container = page.locator('.monaco-workbench');

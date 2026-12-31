@@ -6,7 +6,7 @@
 import path from 'path';
 
 import sm from 'source-map';
-import * as ts from 'typescript';
+import * as ts from 'typescript6';
 
 import { BuildFile as File } from '../buildFiles.ts';
 import { through } from '../streams.ts';

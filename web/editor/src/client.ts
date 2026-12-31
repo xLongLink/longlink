@@ -1,23 +1,33 @@
-import type { PlatformAccount } from './account';
-import { open, type Session } from './workbench';
+import type { WorkspaceWindow } from './session';
+import { open } from './workbench';
 
-declare global {
-    const VSWORK_DEV: boolean;
-}
+declare const VSWORK_DEV: boolean;
 
-export interface WorkspaceFrame extends HTMLIFrameElement {
-    account?: PlatformAccount;
-    boot?: (start: (session: Session) => Promise<void>) => void;
-    reload?: () => void;
-}
+const workspace: WorkspaceWindow = window;
+workspace.startWorkspace = open;
 
-// Each workbench owns window-scoped services. Switching keeps those windows alive.
-const frame = window.frameElement as WorkspaceFrame | null;
-if (frame?.boot) {
-    const boot = frame.boot;
-    delete frame.boot;
-    boot(open);
-} else {
-    await import('./projects');
-    if (VSWORK_DEV) await import('./reload');
+if (VSWORK_DEV) {
+    const updates = new EventSource('./__updates');
+    let dirty: (() => boolean) | undefined;
+    workspace.startWorkspace = async (session) => {
+        await open({
+            ...session,
+            onReady: (check) => {
+                dirty = check;
+            }
+        });
+    };
+    updates.onmessage = ({ data }) => {
+        if (data !== 'css') {
+            if (dirty && !dirty()) location.reload();
+            return;
+        }
+        const sheet = document.querySelector<HTMLLinkElement>('link[href*="workbench.web.main.internal.css"]');
+        if (!sheet) return;
+        const next = sheet.cloneNode() as HTMLLinkElement;
+        next.href = `${sheet.href.split('?')[0]}?${Date.now()}`;
+        next.onload = () => sheet.remove();
+        sheet.after(next);
+    };
+    window.addEventListener('pagehide', () => updates.close(), { once: true });
 }

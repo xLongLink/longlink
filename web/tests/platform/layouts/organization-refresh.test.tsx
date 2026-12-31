@@ -129,7 +129,7 @@ async function loadOther(output: HTMLElement, { respond, pending }: Session) {
     await respond(`/api/v1/organizations/${other}/tags`, tags);
 
     // Assert
-    await waitForRender(() => expect(output.textContent).toContain('Your Solutions'));
+    await waitForRender(() => expect(output.textContent).toContain('No solutions yet.'));
     expect(output.textContent).not.toContain('Updated orders');
 }
 

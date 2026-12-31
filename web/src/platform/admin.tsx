@@ -1,7 +1,4 @@
-import { Breadcrumbs } from '@xlonglink/core/ui';
 import { AppWindow, ArrowUpDown, Building2, Users, Wrench } from 'lucide-react';
-
-import { Home, Navigation } from '@/components/ui/navigation';
 
 export const adminPages = [
     { path: 'users', label: 'Users', icon: Users, load: async () => await import('./routes/admin/users') },
@@ -26,15 +23,11 @@ export const adminPages = [
     }
 ];
 
-export const adminNavigation = adminPages.map(({ path, label, icon: Icon }) => ({
-    type: 'link' as const,
-    href: `/admin/${path}`,
-    icon: <Icon aria-hidden size={16} />,
-    label
-}));
-
-export const adminDashboard = {
-    sidebarHeader: <Home href="/user/organizations" />,
-    navigation: <Navigation tabs={adminNavigation} />,
-    breadcrumb: <Breadcrumbs items={[{ label: 'Admin' }]} />
-};
+export function adminNavigation(search: string) {
+    return adminPages.map(({ path, label, icon: Icon }) => ({
+        type: 'link' as const,
+        href: `/editor/admin/${path}${search}`,
+        icon: <Icon aria-hidden size={16} />,
+        label
+    }));
+}

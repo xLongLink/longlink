@@ -5,7 +5,7 @@
 
 import type { RawSourceMap } from 'source-map';
 import * as vlq from 'source-map/lib/base64-vlq.js';
-import * as ts from 'typescript';
+import * as ts from 'typescript6';
 
 /**
  * Converts native ES private fields (`#foo`) into regular JavaScript properties with short,
