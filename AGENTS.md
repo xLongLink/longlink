@@ -17,6 +17,24 @@ GENERAL RULES:
 - When duplication improves clarity, PREFER explicit duplication to helpers or shared code.
 - When they simplify implementation, PREFER the standard/established library over handwritten implementations.
 
+WORKSPACE EDITOR (`web/editor` and `ide`):
+- DO use the installed IDE as the only authority for project files, workspace policy and execution.
+- DO keep typing, selection, cursor movement, scrolling, undo, redo and canvas interaction in the browser so input never waits for a network round trip.
+- DO keep rendering, accessibility, prompts, keyboard shortcuts and temporary view state in the browser.
+- DO translate IDE results into editor ranges, markers, decorations and undoable edits in `web/editor`.
+- DO keep filesystem access, revision checks, change detection, reconnect reconciliation, search, indexing and Git in `ide`.
+- DO run workspace language analysis, diagnostics, completion, formatting, refactoring and document comparisons in `ide`.
+- DO resolve workspace configuration and project dependencies in `ide`; keep display preferences in the browser.
+- DO run terminals, tasks and notebook kernels in `ide` with explicit authorization.
+- DO put document conversion, media discovery and durable workspace recovery in `ide`.
+- DON'T introduce browser filesystem access, a second workspace engine or a browser execution fallback when the IDE disconnects.
+- DO keep unsaved edits responsive locally and synchronize versioned snapshots or incremental changes over the authenticated connection.
+- DO isolate unsaved documents by client and refresh the snapshot after reconnect or a missing base version.
+- DON'T treat synchronization or recovery as permission to save a project file.
+- DO discard results for a closed document, superseded version or replaced connection before applying edits.
+- DO define shared messages in `ide/protocol.json` and regenerate bindings with `make contract`.
+- DO test workspace behavior through the IDE, browser adapters with focused tests and critical interactions against the installed binary.
+
 TESTING:
 - BE critical, test what matters.
 - DO use Arrange, Act, and Assert sections.
