@@ -1,12 +1,10 @@
 {
-  "name": "vswork-api",
+  "name": "@xlonglink/ide",
   "private": true,
   "type": "module",
   "scripts": {
-    "cli": "bun src/server.ts",
     "dev": "bun src/server.ts",
-    "build": "bun build src/server.ts --target=bun --outdir=dist && cp LICENSE dist/LICENSE",
-    "package": "bash build/package.sh",
+    "build": "bun build src/server.ts --compile --no-compile-autoload-dotenv --no-compile-autoload-bunfig --outfile dist/longlink-ide",
     "check": "bun check --no-script -p tsconfig.json",
     "typecheck": "bun run check",
     "test": "bun test ./tests",

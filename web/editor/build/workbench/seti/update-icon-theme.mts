@@ -165,7 +165,7 @@ const [font, glyphs, associations, colors, langMappings] = await Promise.all([
     readStyle('ui-variables.less'),
     getLanguageMappings()
 ]);
-const licensePath = path.resolve(import.meta.dirname, '../../../LICENSE');
+const licensePath = path.resolve(import.meta.dirname, '../../../../../LICENSE.editor');
 const license = await fs.readFile(licensePath, 'utf8');
 const section = /^(seti-ui \S+ https:\/\/github\.com\/jesseweed\/seti-ui )[a-f0-9]{40}/m;
 if (!section.test(license)) {
