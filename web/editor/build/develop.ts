@@ -3,13 +3,10 @@ import { relative, resolve, sep } from 'node:path';
 
 import { $ } from 'bun';
 
-import { version } from '../product.json';
 import { buildBrowserLibraries } from './core/browserLibraries';
 import { getGitCommitDate } from './core/date';
-import { getVersion } from './core/getVersion';
 import { watchBuild } from './core/watchBuild';
 import { runtimeFiles } from './runtime';
-import { fileContentMapperPlugin } from './workbench/plugins';
 import { getResourcePaths } from './workbench/resources';
 import { compileBrowser } from './workbench/standalone';
 
@@ -32,8 +29,7 @@ async function workspace() {
 }
 
 async function editor() {
-    const plugins = [fileContentMapperPlugin(version, getVersion(root), getGitCommitDate())];
-    const bundles = await compileBrowser(source, 'out', false, false, plugins);
+    const bundles = await compileBrowser(source, 'out', false, false, getGitCommitDate());
     const files = new Map<string, Blob>();
     for (const file of bundles.flat()) {
         const path = file.path.replaceAll('\\', '/');

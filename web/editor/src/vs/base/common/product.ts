@@ -123,15 +123,8 @@ export interface IProductConfiguration {
     readonly nameShort: string;
     readonly nameLong: string;
 
-    readonly win32AppUserModelId?: string;
-    readonly win32MutexName?: string;
-    readonly win32SetupMutexName?: string;
-    readonly win32RegValueName?: string;
-    readonly win32NameVersion?: string;
     readonly win32VersionedUpdate?: boolean;
-    readonly win32ContextMenu?: { readonly [arch: string]: { readonly clsid: string } };
     readonly applicationName: string;
-    readonly linuxDesktopName?: string;
     readonly embedderIdentifier?: string;
     readonly agentsTelemetryAppName?: string;
 
@@ -228,18 +221,10 @@ export interface IProductConfiguration {
     readonly reportIssueUrl?: string;
     readonly reportMarketplaceIssueUrl?: string;
     readonly licenseUrl?: string;
+    readonly serverLicense?: string[];
     readonly serverLicenseUrl?: string;
     readonly privacyStatementUrl?: string;
     readonly showTelemetryOptOut?: boolean;
-
-    readonly serverGreeting?: string[];
-    readonly serverLicense?: string[];
-    readonly serverLicensePrompt?: string;
-    readonly serverApplicationName: string;
-    readonly serverDataFolderName?: string;
-
-    readonly tunnelApplicationName?: string;
-    readonly tunnelApplicationConfig?: ITunnelApplicationConfig;
 
     readonly npsSurveyUrl?: string;
     readonly surveys?: readonly ISurveyData[];
@@ -276,8 +261,6 @@ export interface IProductConfiguration {
     readonly 'configurationSync.store'?: ConfigurationSyncStore;
 
     readonly 'editSessions.store'?: Omit<ConfigurationSyncStore, 'insidersUrl' | 'stableUrl'>;
-    readonly darwinUniversalAssetId?: string;
-    readonly darwinBundleIdentifier?: string;
     readonly profileTemplatesUrl?: string;
 
     readonly commonlyUsedSettings?: string[];
@@ -307,12 +290,6 @@ export interface IProductConfiguration {
      * enterprise policies deployed to the parent also apply here.
      */
     parentPolicyConfig?: { win32RegValueName?: string; darwinBundleIdentifier?: string; urlProtocol?: string };
-}
-
-export interface ITunnelApplicationConfig {
-    authenticationProviders: IStringDictionary<{ scopes: string[] }>;
-    editorWebUrl: string;
-    extension: IRemoteExtensionTip;
 }
 
 export interface IExtensionRecommendations {

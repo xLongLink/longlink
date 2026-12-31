@@ -6,12 +6,10 @@
 import {
     AppResourcePath,
     FileAccess,
-    nodeModulesAsarPath,
     nodeModulesPath,
     Schemas,
     VSCODE_AUTHORITY
 } from './base/common/network.js';
-import * as platform from './base/common/platform.js';
 import { URI } from './base/common/uri.js';
 import { generateUuid } from './base/common/uuid.js';
 
@@ -20,7 +18,6 @@ const runtime: typeof globalThis & {
     define?: Define;
     trustedTypes?: TrustedTypePolicyFactory;
     _VSCODE_WEB_PACKAGE_TTP?: Pick<TrustedTypePolicy, 'name' | 'createScriptURL'>;
-    vscode?: { context?: { configuration(): { product?: { commit?: string } } | undefined } };
 } = globalThis;
 
 interface DefineCall {
@@ -34,10 +31,6 @@ interface NodeModule {
         (name: 'fs'): { readFileSync(path: string, encoding: 'utf8'): string };
         (name: 'vm'): { Script: new (source: string) => { runInThisContext(): unknown } };
     };
-}
-
-function isBuiltProduct(): boolean {
-    return Boolean((runtime._VSCODE_PRODUCT_JSON ?? runtime.vscode?.context?.configuration()?.product)?.commit);
 }
 
 function isFactory(value: unknown): value is (...args: unknown[]) => unknown {
@@ -236,31 +229,26 @@ const cache = new Map<string, Promise<unknown>>();
  */
 export function importAMDNodeModule<T>(
     nodeModuleName: string,
-    pathInsideNodeModule: string,
-    isBuilt?: boolean
+    pathInsideNodeModule: string
 ): Promise<T>;
 export async function importAMDNodeModule(
     nodeModuleName: string,
-    pathInsideNodeModule: string,
-    isBuilt = isBuiltProduct()
+    pathInsideNodeModule: string
 ): Promise<unknown> {
     const nodeModulePath = pathInsideNodeModule ? `${nodeModuleName}/${pathInsideNodeModule}` : nodeModuleName;
     const cached = cache.get(nodeModulePath);
     if (cached) return cached;
-    const scriptSrc = /^\w[\w+.-]*:\/\//.test(nodeModulePath) ? nodeModulePath : moduleUrl(nodeModulePath, isBuilt);
+    const scriptSrc = /^\w[\w+.-]*:\/\//.test(nodeModulePath) ? nodeModulePath : moduleUrl(nodeModulePath);
     const result = AMDModuleImporter.INSTANCE.load(scriptSrc);
     cache.set(nodeModulePath, result);
     return result;
 }
 
 export function resolveAmdNodeModulePath(nodeModuleName: string, pathInsideNodeModule: string): string {
-    return moduleUrl(`${nodeModuleName}/${pathInsideNodeModule}`, isBuiltProduct());
+    return moduleUrl(`${nodeModuleName}/${pathInsideNodeModule}`);
 }
 
-function moduleUrl(nodeModulePath: string, isBuilt: boolean): string {
-    const useASAR = isBuilt && (platform.isElectron || (platform.isWebWorker && platform.hasElectronUserAgent));
-
-    const actualNodeModulesPath = useASAR ? nodeModulesAsarPath : nodeModulesPath;
-    const resourcePath: AppResourcePath = `${actualNodeModulesPath}/${nodeModulePath}`;
+function moduleUrl(nodeModulePath: string): string {
+    const resourcePath: AppResourcePath = `${nodeModulesPath}/${nodeModulePath}`;
     return FileAccess.asBrowserUri(resourcePath).toString(true);
 }
