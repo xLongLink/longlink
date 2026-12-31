@@ -2,7 +2,7 @@ import { afterAll, afterEach, beforeEach, test } from 'bun:test';
 
 import { chromium, type Page } from 'playwright';
 
-import { serve } from '../../dev';
+import { serve } from './server';
 
 const token = Bun.env.VSWORK_TOKEN!;
 const fixture = Bun.env.VSWORK_BROWSER_FIXTURE!;
@@ -32,8 +32,18 @@ beforeEach(async () => {
         };
     });
     await page.route('**/api/v1/me', (route) =>
-        route.fulfill({ json: { name: 'Editor User', email: 'editor@example.com', avatar: '' } })
+        route.fulfill({
+            json: {
+                id: '00000000-0000-4000-8000-000000000001',
+                name: 'Editor User',
+                email: 'editor@example.com',
+                avatar: '',
+                theme: 'system',
+                administrator: false
+            }
+        })
     );
+    await page.route('**/api/v1/me/organizations', (route) => route.fulfill({ json: [] }));
     await page.goto(new URL('/editor/', server.url).href);
 });
 
@@ -49,7 +59,7 @@ afterAll(async () => {
 });
 
 async function connect(port: number, secret: string) {
-    const launcher = page.locator('#launcher');
+    const launcher = page.locator('.editor-content');
     await launcher.getByRole('heading', { name: 'Connected editors' }).waitFor();
     await launcher.getByRole('button', { name: 'Connect to Server' }).click();
     await launcher.getByLabel('API address').fill(`http://127.0.0.1:${port}`);
@@ -62,8 +72,34 @@ async function connect(port: number, secret: string) {
     return project;
 }
 
+test('anonymous users can retry a rejected connection without reloading the app', async () => {
+    // Arrange
+    await page.route('**/api/v1/me', (route) => route.fulfill({ status: 401 }));
+    await page.reload();
+    await page.getByRole('link', { name: 'Sign in' }).waitFor();
+    await page.getByRole('link', { name: 'New connection' }).click();
+    await page.getByLabel('API address').fill(`http://127.0.0.1:${port}`);
+
+    // Act
+    await page.getByLabel('Access token').fill('incorrect');
+    await page.getByRole('button', { name: 'Connect', exact: true }).click();
+
+    // Assert
+    await page.getByRole('alert').filter({ hasText: 'Check your access token' }).waitFor();
+    if (await page.locator('iframe').count()) throw new Error('Rejected credentials started a workbench.');
+    await page.getByLabel('Access token').fill(token);
+    await page.getByRole('button', { name: 'Connect', exact: true }).click();
+    await page
+        .frameLocator('iframe[data-workspace]')
+        .getByRole('tab', { name: /^Explorer/ })
+        .waitFor();
+});
+
 test('merge actions apply the selected side and undo restores the unsaved conflict', async () => {
-    await Bun.write(`${fixture}/merge.txt`, '<<<<<<< HEAD\nlocal\n||||||| base\nancestor\n=======\nremote\n>>>>>>> other\n');
+    await Bun.write(
+        `${fixture}/merge.txt`,
+        '<<<<<<< HEAD\nlocal\n||||||| base\nancestor\n=======\nremote\n>>>>>>> other\n'
+    );
     const project = await connect(port, token);
     await project.getByRole('treeitem', { name: 'merge.txt' }).dblclick();
     const accept = project.getByText('Accept Both Changes', { exact: true }).first();
@@ -135,10 +171,10 @@ test('JSON and HTML diagnostics, lockfile suggestions and Emmet', async () => {
 });
 
 test('launcher, Git commit, project switching and reconnect preserve a draft', async () => {
-    const launcher = page.locator('#launcher');
+    const launcher = page.locator('.editor-content');
     await launcher.getByRole('heading', { name: 'Connected editors' }).waitFor();
-    if (await page.locator('.monaco-workbench').count()) throw new Error('Editor started before opening a workspace.');
-    const background = () => launcher.locator('main').evaluate((el) => getComputedStyle(el).backgroundColor);
+    if (await launcher.locator('iframe').count()) throw new Error('Editor started before opening a workspace.');
+    const background = () => launcher.evaluate((el) => getComputedStyle(el).backgroundColor);
     const dark = await background();
     await page.emulateMedia({ colorScheme: 'light' });
     if ((await background()) === dark) throw new Error('Projects did not follow the browser theme.');
@@ -189,6 +225,12 @@ test('launcher, Git commit, project switching and reconnect preserve a draft', a
     await launcher.getByRole('heading', { name: 'Connected editors' }).waitFor();
     const firstEditor = launcher.getByRole('button', { name: new RegExp(`${port}.*Connected`) });
     await firstEditor.waitFor();
+    await page.getByRole('button', { name: 'Personal settings' }).click();
+    await page.getByRole('link', { name: 'Account', exact: true }).click();
+    await page.getByLabel('Username').waitFor();
+    await page.getByRole('button', { name: 'Editors', exact: true }).click();
+    await page.getByRole('link', { name: 'Connected editors' }).click();
+    await firstEditor.waitFor();
     const second = await connect(other, `${token}-second`);
     await second.getByRole('treeitem', { name: 'example.txt' }).dblclick();
     await second
@@ -197,7 +239,7 @@ test('launcher, Git commit, project switching and reconnect preserve a draft', a
         .first()
         .waitFor();
     await second.getByRole('tab', { name: /^Source Control/ }).click();
-    const comparison = page.waitForResponse(response => response.url().endsWith('/v1/diff') && response.ok());
+    const comparison = page.waitForResponse((response) => response.url().endsWith('/v1/diff') && response.ok());
     await second.getByRole('treeitem', { name: /^example\.txt,/ }).click();
     const diff = second.locator('.monaco-diff-editor');
     await diff.locator('.editor.original .view-lines').filter({ hasText: 'original' }).waitFor();

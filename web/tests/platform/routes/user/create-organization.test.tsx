@@ -126,7 +126,7 @@ it('keeps submission pending until the request and memberships refresh finish', 
 
     try {
         await withMounted(
-            <OrganizationManagement presentation="settings" />,
+            <OrganizationManagement />,
             async (output) => {
                 await openCreation(output, user);
 

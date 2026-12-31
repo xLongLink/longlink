@@ -7,8 +7,6 @@ import fs from 'fs';
 import { createRequire } from 'node:module';
 import path from 'path';
 
-const root = fs.realpathSync(path.resolve(import.meta.dirname, '../..'));
-
 function dependencyNames(value: unknown, file: string): string[] {
     if (value === undefined) {
         return [];
@@ -20,26 +18,23 @@ function dependencyNames(value: unknown, file: string): string[] {
 }
 
 /** The browser ships a single flat node_modules tree, even with a nested install. */
-export function getProductionDependencies(folderPath: string, entryDependencies: Record<string, string>) {
+export function getProductionDependencies(folderPath: string, entryDependencies: readonly string[]) {
     const project = fs.realpathSync(folderPath);
     const result = new Map<string, string>();
     const queue = new Set([project]);
     for (const source of queue) {
         const file = path.join(source, 'package.json');
-        const manifest: unknown =
-            source === project
-                ? { dependencies: entryDependencies }
-                : JSON.parse(fs.readFileSync(file, 'utf8'));
+        const manifest: unknown = source === project ? {} : JSON.parse(fs.readFileSync(file, 'utf8'));
         if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) {
             throw new Error(`Invalid package manifest: ${file}`);
         }
-        const required = dependencyNames('dependencies' in manifest ? manifest.dependencies : undefined, file);
+        const required = source === project ? entryDependencies : dependencyNames('dependencies' in manifest ? manifest.dependencies : undefined, file);
         const optional = new Set(
             dependencyNames('optionalDependencies' in manifest ? manifest.optionalDependencies : undefined, file)
         );
         const locations = createRequire(file)
             .resolve.paths('package')!
-            .filter((dir) => dir.startsWith(project + path.sep) || dir.startsWith(root + path.sep));
+            .filter((dir) => dir.startsWith(project + path.sep));
         for (const name of new Set([...required, ...optional])) {
             const location = locations
                 .map((dir) => path.join(dir, name))

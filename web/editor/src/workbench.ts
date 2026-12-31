@@ -1,19 +1,10 @@
-import type { WorkspaceFrame } from './client';
 import { Connection, workspaceChats } from './connection';
 import { type Engine, type Resource, workspaceFiles } from './files';
 import { workspaceGit } from './git';
-import type { DiffRequest, Workspace } from './protocol';
+import type { DiffRequest } from './protocol';
+import type { Project, Session } from './session';
 import { workspaceTerminals } from './terminal';
 import type { ICommand } from './vs/workbench/browser/web.api';
-
-export type Project = { origin: string; secret: string; workspace: Workspace };
-export interface Session {
-    project: Project;
-    projects: () => void;
-    close: () => void;
-    connected: (value: boolean) => void;
-    onReady?: (hasDirty: () => boolean) => void;
-}
 
 export const configurationDefaults = {
     'window.autoDetectColorScheme': true,
@@ -49,8 +40,6 @@ export async function loadEngine(): Promise<Engine> {
     ) {
         throw new Error('Rebuild the VSWork browser runtime for API support.');
     }
-    document.querySelector('#project-styles')?.remove();
-    document.body.replaceChildren();
     return mod as Engine;
 }
 
@@ -187,7 +176,7 @@ function start<T extends { commands: object[] }>(engine: Engine, folderUri: Reso
     const switchProject = { id: 'vswork.projects', label: 'Switch Project', handler: session.projects };
     const location = folderUri.authority;
     engine.create(document.body, {
-        platformAccount: (window.frameElement as WorkspaceFrame | null)?.account,
+        platformAccount: session.account,
         workspaceProvider: { workspace: { folderUri }, trusted: false, open: () => Promise.resolve(false) },
         configurationDefaults,
         ...options,

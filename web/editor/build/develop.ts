@@ -3,7 +3,7 @@ import { relative, resolve, sep } from 'node:path';
 
 import { $ } from 'bun';
 
-import { version } from '../package.json';
+import { version } from '../product.json';
 import { buildBrowserLibraries } from './core/browserLibraries';
 import { getGitCommitDate } from './core/date';
 import { getVersion } from './core/getVersion';
@@ -22,9 +22,9 @@ async function installEditors() {
     await $`bash artcraft/build/install.sh .build/dev --dev`.cwd(root);
 }
 
-async function shell() {
+async function workspace() {
     const { outputs } = await Bun.build({
-        entrypoints: [resolve(source, 'index.html')],
+        entrypoints: [resolve(source, 'workspace.html')],
         target: 'browser',
         define: { VSWORK_DEV: 'true' }
     });
@@ -46,7 +46,7 @@ export async function develop() {
     const runtime = runtimeFiles();
     const clients = new Set<ReadableStreamDefaultController<string>>();
     await buildBrowserLibraries();
-    let app: Awaited<ReturnType<typeof shell>> | undefined;
+    let workspaceFiles: Awaited<ReturnType<typeof workspace>> | undefined;
     let bundles: Promise<Map<string, Blob>> | undefined;
     let editors: Promise<void> | undefined;
     let resources = new Set(getResourcePaths(source));
@@ -54,12 +54,8 @@ export async function develop() {
     async function fetch(request: Request, server: Bun.Server<undefined>) {
         const url = new URL(request.url);
         const { pathname } = url;
-        if (pathname === '/' || pathname === '/editor') {
-            url.pathname = '/editor/';
-            return Response.redirect(url);
-        }
         if (!pathname.startsWith('/editor/')) return new Response(null, { status: 404 });
-        const path = pathname.slice('/editor/'.length) || 'index.html';
+        const path = pathname.slice('/editor/'.length);
         if (path === '__updates') {
             server.timeout(request, 0);
             let client: ReadableStreamDefaultController<string>;
@@ -101,8 +97,8 @@ export async function develop() {
                 }))
             ).get(path);
         } else {
-            app ??= await shell();
-            file = app.get(path === 'connections.html' ? 'index.html' : path);
+            workspaceFiles ??= await workspace();
+            file = workspaceFiles.get(path);
         }
         return file
             ? new Response(file, { headers: { 'Cache-Control': 'no-store' } })
@@ -112,12 +108,12 @@ export async function develop() {
         if (!changes.length) return;
         const files = changes.map((file) => relative(source, file).replaceAll('\\', '/'));
         const workbenchChanged = files.some((file) => file.startsWith('vs/'));
-        const shellChanged = files.some((file) => !file.startsWith('vs/'));
-        const [nextApp, nextBundles] = await Promise.all([
-            shellChanged ? shell() : undefined,
+        const clientChanged = files.some((file) => !file.startsWith('vs/'));
+        const [nextClient, nextBundles] = await Promise.all([
+            clientChanged ? workspace() : undefined,
             workbenchChanged && (bundles || clients.size) ? editor() : undefined
         ]);
-        if (nextApp) app = nextApp;
+        if (nextClient) workspaceFiles = nextClient;
         if (nextBundles) bundles = Promise.resolve(nextBundles);
         resources = new Set(getResourcePaths(source));
         const event = files.every((file) => file.endsWith('.css')) ? 'css' : 'reload';

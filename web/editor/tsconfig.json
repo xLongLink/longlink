@@ -1,15 +1,15 @@
 {
   "extends": "./build/config/tsconfig.base.json",
   "compilerOptions": {
-    "strict": true,
-    "skipLibCheck": true,
+    "checkJs": false,
+    "erasableSyntaxOnly": false,
+    "noFallthroughCasesInSwitch": false,
+    "verbatimModuleSyntax": false,
     "module": "Preserve",
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "types": ["bun", "@webgpu/types", "mocha", "semver", "sinon", "trusted-types", "wicg-file-system-access"],
-    "allowJs": true,
-    "resolveJsonModule": true,
-    "noEmit": true
+    "resolveJsonModule": true
   },
   "include": [
     "src/*.ts",
@@ -19,7 +19,6 @@
     "src/vs/workbench/**/*.d.ts",
     "tests/*.ts",
     "tests/browser/*.ts",
-    "dev.ts",
     "build.ts",
     "build/validators.ts",
     "build/workbench/source-map-vlq.d.ts"

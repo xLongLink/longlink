@@ -84,7 +84,7 @@ it.each([
     await withMounted(
         <ApiErrorContext value={(error) => errors.push(error)}>
             <ApiBoundary>
-                <Management presentation="settings" />
+                <Management />
             </ApiBoundary>
         </ApiErrorContext>,
         async (output) => {

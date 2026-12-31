@@ -295,12 +295,13 @@ def test_editor_loads_from_its_own_directory() -> None:
     client = TestClient(main.app)
 
     # Act
-    page = client.get("/editor")
+    page = client.get("/editor?organization=example")
     workbench = client.get(page.url.join("out/vs/workbench/workbench.web.main.internal.js"))
 
     # Assert
     assert page.status_code == HTTPStatus.OK
     assert page.url.path == "/editor/"
+    assert page.url.params["organization"] == "example"
     assert workbench.status_code == HTTPStatus.OK
     assert "javascript" in workbench.headers["content-type"]
 

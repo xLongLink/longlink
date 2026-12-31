@@ -1,4 +1,4 @@
-.PHONY: install apt check format build test up image down clear api mcp stripe tunnel web web-deps sdk-deps sample sdk seed main editor ide editor-deps ide-deps contract test-contract test-ide test-editor test-browser test-artcraft
+.PHONY: install apt check format build test up image down clear api mcp stripe tunnel web web-deps sdk-deps sample sdk seed main editor ide ide-deps contract test-contract test-ide test-editor test-browser test-artcraft
 
 # Keep user-installed development tools available across separate make invocations.
 export PATH := $(HOME)/.bun/bin:$(HOME)/.local/bin:$(PATH)
@@ -35,7 +35,7 @@ apt:
 	fi
 
 # Install all development dependencies.
-install: api/.env web-deps sdk-deps editor-deps ide-deps
+install: api/.env web-deps sdk-deps ide-deps
 	cd api && uv sync --locked --extra dev
 
 api/.env:
@@ -44,19 +44,15 @@ api/.env:
 web-deps:
 	cd web && bun install --frozen-lockfile
 
-editor-deps:
-	bun install --cwd web/editor --frozen-lockfile
-
 ide-deps:
 	bun install --cwd ide --frozen-lockfile
 
-editor: editor-deps
-	bun run --cwd web/editor dev
+editor: web
 
 ide: ide-deps
 	WEB_ORIGIN="$${WEB_ORIGIN:-http://localhost:5173}" LIFECYCLE="$${LIFECYCLE:-managed}" bun ide/src/server.ts "$${WORKSPACE:-$(CURDIR)}"
 
-contract: ide-deps editor-deps
+contract: ide-deps web-deps
 	bun run --cwd ide contract
 	cp ide/src/protocol.d.ts web/editor/src/protocol.d.ts
 	bun web/editor/build/validators.ts
@@ -69,19 +65,19 @@ test-ide: ide-deps
 	bun run --cwd ide test
 	bun run --cwd ide build
 
-test-editor: editor-deps
-	bun run --cwd web/editor check
-	bun run --cwd web/editor test
+test-editor: web-deps
+	bun run --cwd web typecheck:editor
+	bun run --cwd web test:editor
 
-test-browser: ide-deps editor-deps
+test-browser: ide-deps web-deps
 	bun run --cwd ide build
-	bun run --cwd web/editor build
+	bun run --cwd web build:editor
 	bash web/editor/tests/browser.sh
 
-test-artcraft: editor-deps
-	bun run --cwd web/editor artcraft:check
-	bun run --cwd web/editor artcraft:lint
-	bun run --cwd web/editor artcraft:test
+test-artcraft: web-deps
+	bun run --cwd web artcraft:check
+	bun run --cwd web artcraft:lint
+	bun run --cwd web artcraft:test
 
 sdk-deps:
 	cd sdk && bun install --frozen-lockfile
@@ -98,7 +94,6 @@ main:
 # Run lint, type, and contract checks.
 check:
 	bun run --cwd ide check
-	bun run --cwd web/editor check
 	cd api && uv run --locked ruff check .
 	cd api && uv run --locked --extra dev ty check
 	cd sdk && bun run check
@@ -125,7 +120,6 @@ build:
 # Build required bundles and run all test suites.
 test: build
 	bun run --cwd ide test
-	bun run --cwd web/editor test
 	cd web && bun run typecheck:views
 	cd api && uv run --locked --extra dev pytest --cov=main --cov=src --cov-report=term-missing
 	cd sdk && bun test tests
@@ -226,7 +220,7 @@ tunnel:
 
 
 # Run the web development server.
-web: web-deps editor-deps
+web: web-deps
 	cd web && bun run dev
 
 

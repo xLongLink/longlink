@@ -74,7 +74,7 @@ it('advances again while the previous result page is still loading', async () =>
             await nextPage(output, user);
             expect(requests).toContain(2);
             expect(output.textContent).toContain('Resource unavailable');
-            expect(output.querySelector('main button[aria-current="page"]')?.textContent).toBe('2');
+            expect(output.querySelector('button[aria-current="page"]')?.textContent).toBe('2');
             await nextPage(output, user);
             await waitForRender(() => expect(output.textContent).toContain('Result page 3'));
         } finally {

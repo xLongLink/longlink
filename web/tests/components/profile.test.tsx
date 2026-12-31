@@ -34,7 +34,7 @@ async function openSettingsMenu(events: ReturnType<typeof userEvent.setup>, admi
     await act(async () => await events.click(button('Owner')));
     const popup = document.querySelector('[role="menu"]');
     expect(Boolean(popup?.querySelector('[aria-label="Administration"]'))).toBe(administrator);
-    expect(Boolean(popup?.querySelector('a[href="/admin/users"]'))).toBe(administrator);
+    expect(Boolean(popup?.querySelector('a[href="/editor/admin/users"]'))).toBe(administrator);
 
     const settings = popup?.querySelector<HTMLAnchorElement>('a[href="/editor/user/settings"]');
 
@@ -119,7 +119,7 @@ it.each([false, true])(
 
                 await checkDocumentation(events);
 
-                const href = administrator ? '/admin/users' : '/editor/user/settings';
+                const href = administrator ? '/editor/admin/users' : '/editor/user/settings';
                 const destination = document.querySelector<HTMLAnchorElement>(`a[href="${href}"]`);
 
                 if (!destination) throw new Error('Missing destination link');

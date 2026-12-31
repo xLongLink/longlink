@@ -10,6 +10,11 @@ import { useSingleFlight } from '@/lib/hooks/use-single-flight';
 import { adminNavigation } from '@/platform/admin';
 import { useAuthenticatedUser } from '@/platform/hooks/use-user';
 
+export async function signOutAccount() {
+    await api('/api/v1/auth/logout', { method: 'POST' });
+    clearAppearanceCache();
+}
+
 function useSignOut(setIsOpen: (open: boolean) => void) {
     const [status, setStatus] = useState<'idle' | 'pending' | 'failed'>('idle');
     const { showBoundary } = useErrorBoundary();
@@ -19,7 +24,8 @@ function useSignOut(setIsOpen: (open: boolean) => void) {
 
         // Only confirmed logout may discard the account's startup preference and authenticated page.
         try {
-            await api('/api/v1/auth/logout', { method: 'POST' });
+            await signOutAccount();
+            window.location.assign('/login');
         } catch (error) {
             if (error instanceof ApiError || isNetworkError(error) || isTimeoutError(error)) {
                 setStatus('failed');
@@ -27,22 +33,12 @@ function useSignOut(setIsOpen: (open: boolean) => void) {
             } else {
                 showBoundary(error);
             }
-
-            return;
         }
-
-        clearAppearanceCache();
-        window.location.assign('/login');
     });
 
     const labels = { idle: 'Sign out', pending: 'Signing out…', failed: 'Retry sign out' };
     return { failed: status === 'failed', pending: status === 'pending', signOut, label: labels[status] };
 }
-
-const administration: DropdownItem[] = [
-    { type: 'separator' },
-    { type: 'group', label: 'Administration', items: adminNavigation }
-];
 
 function signOutItems({ failed, pending, signOut, label }: ReturnType<typeof useSignOut>) {
     const items: DropdownItem[] = [];
@@ -76,6 +72,10 @@ export function ProfileMenu({ organization }: { organization?: string }) {
     const avatar = <Avatar size="md" src={user.avatar} name={user.name} />;
     const profile = <ProfileLabel name={user.name} email={user.email} />;
     const search = organization === undefined ? '' : `?organization=${encodeURIComponent(organization)}`;
+    const administration: DropdownItem[] = [
+        { type: 'separator' },
+        { type: 'group', label: 'Administration', items: adminNavigation(search) }
+    ];
     const items: DropdownItem[] = [
         {
             type: 'content',

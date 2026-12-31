@@ -32,6 +32,6 @@ trap 'kill "$first" "$other" 2>/dev/null || true; rm -rf "$fixture"' EXIT
 curl -fsS --retry 5 --retry-connrefused "http://127.0.0.1:$SECOND_TEST_PORT/v1/health"
 curl -fsS --retry 5 --retry-connrefused "http://127.0.0.1:$API_TEST_PORT/v1/health"
 kill -0 "$first" "$other"
-VSWORK_BROWSER_FIXTURE="$project" bun test --timeout 90000 ./web/editor/tests/browser/scenarios.test.ts
+(cd web && VSWORK_BROWSER_FIXTURE="$project" bun test --timeout 90000 ./editor/tests/browser/scenarios.test.ts)
 test "$(git -C "$second" log -1 --format=%s)" = 'Browser commit'
 test "$(git -C "$second" show HEAD:example.txt)" = 'second fixture'

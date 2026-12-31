@@ -141,6 +141,16 @@ if static_dir.exists():
         """
         return FileResponse(static_dir / "__root.html")
 
+    def redirect_editor(request: Request) -> RedirectResponse:
+        """Normalize the editor URL.
+
+        Returns:
+            A permanent redirect preserving the selected organization.
+
+        """
+        query = f"?{request.url.query}" if request.url.query else ""
+        return RedirectResponse(f"/editor/{query}", status_code=308)
+
     @app.api_route("/index.html", methods=["GET", "HEAD"], include_in_schema=False)
     def redirect_frontend_index(request: Request) -> RedirectResponse:
         """Redirect the generic frontend fallback document to the prerendered home page.
@@ -169,7 +179,8 @@ if static_dir.exists():
         # Retired links must stay missing, and root UUID routes need publication checks.
         if spa_path.startswith(("/explore/solutions", "/{organization}/{solution}")):
             continue
-        app.add_api_route(spa_path, frontend_spa, methods=["GET", "HEAD"], include_in_schema=False)
+        endpoint = redirect_editor if spa_path == "/editor" else frontend_spa
+        app.add_api_route(spa_path, endpoint, methods=["GET", "HEAD"], include_in_schema=False)
         app.add_api_route(f"{spa_path}/", frontend_spa, methods=["GET", "HEAD"], include_in_schema=False)
 
     # Serve the dedicated error URL with the same status as unknown frontend paths.

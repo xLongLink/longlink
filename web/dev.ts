@@ -7,8 +7,13 @@ const server = Bun.serve({
     port: 5173,
     development: true,
     routes: {
-        '/editor': editor,
+        '/editor': (request) => {
+            const url = new URL(request.url);
+            url.pathname = '/editor/';
+            return Response.redirect(url);
+        },
         '/editor/': platform,
+        '/editor/admin/*': platform,
         '/editor/orgs/*': platform,
         '/editor/user/*': platform,
         '/editor/*': editor,

@@ -1,22 +1,17 @@
 import { useSuspenseQueries } from '@tanstack/react-query';
 import {
     Avatar,
-    Badge,
     Button,
     Empty,
     Heading,
     Link,
-    SettingsTable,
     Stack,
     Table,
     TableBody,
     TableCell,
-    TableHead,
-    TableHeader,
     TableRow,
     Text
 } from '@xlonglink/core/ui';
-import { Plus } from 'lucide-react';
 
 import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
@@ -81,7 +76,9 @@ function InvitationActions({ row }: { row: Invitation }) {
     );
 }
 
-function OrganizationList({ presentation, create }: { presentation: 'overview' | 'settings'; create: () => void }) {
+export default function OrganizationManagement() {
+    const { isOpen, open, close } = useDialog();
+    const refresh = useApiInvalidation(membershipsPath);
     const [{ data: memberships }, { data: invitations }] = useSuspenseQueries({ queries });
     const hasInvitations = invitations.length > 0;
     const rows = [...invitations, ...memberships].map((row: Invitation | Membership) => {
@@ -96,13 +93,10 @@ function OrganizationList({ presentation, create }: { presentation: 'overview' |
                             {invited ? (
                                 <Text>{organization.name}</Text>
                             ) : (
-                                <Stack direction="horizontal" gap={1} align="center">
-                                    <Link href={`/editor/orgs/${organization.id}`}>{organization.name}</Link>
-                                    {presentation === 'settings' && <Badge variant="secondary">{role}</Badge>}
-                                </Stack>
+                                <Link href={`/editor/orgs/${organization.id}`}>{organization.name}</Link>
                             )}
                             <Text size="xs" tone="muted">
-                                {invited ? `Invitation · ${role}` : 'Organization'}
+                                {invited ? `Invitation · ${role}` : role}
                             </Text>
                         </Stack>
                     </Stack>
@@ -111,67 +105,22 @@ function OrganizationList({ presentation, create }: { presentation: 'overview' |
             </TableRow>
         );
     });
-    if (presentation === 'settings') {
-        return (
-            <SettingsTable
-                title="Organizations"
-                columns={hasInvitations ? 2 : 1}
-                action={
-                    <Button size="sm" onClick={create}>
-                        Create Organization
-                    </Button>
-                }
-            >
-                {rows}
-            </SettingsTable>
-        );
-    }
-    if (!rows.length) {
-        return (
-            <Stack fill align="center" justify="center">
-                <Empty
-                    icon="building-2"
-                    title={<h1>Your Organizations</h1>}
-                    description="Create an organization or accept an invitation to join one."
-                >
-                    <Link variant="outline" href="/docs/" isExternalLink>
-                        Read the docs
-                    </Link>
-                    <Button onClick={create}>
-                        <Plus size="1rem" aria-hidden="true" />
-                        Create organization
-                    </Button>
-                </Empty>
-            </Stack>
-        );
-    }
     return (
         <Stack gap={4}>
             <Stack direction="horizontal" wrap="wrap" align="center" justify="between">
                 <Heading level={1}>Organizations</Heading>
-                <Button onClick={create}>Create Organization</Button>
+                <Button size="sm" onClick={open}>
+                    Create Organization
+                </Button>
             </Stack>
-            <Table wrap>
-                <TableHeader>
-                    <TableRow>
-                        <TableHead>Name</TableHead>
-                        {hasInvitations && <TableHead align="end" />}
-                    </TableRow>
-                </TableHeader>
-                <TableBody>{rows}</TableBody>
-            </Table>
-        </Stack>
-    );
-}
-
-/** Owns membership loading, pending invitations, and organization creation for the overview and account settings. */
-export default function OrganizationManagement({ presentation }: { presentation: 'overview' | 'settings' }) {
-    const { isOpen, open, close } = useDialog();
-    const refresh = useApiInvalidation(membershipsPath);
-    return (
-        <>
-            <OrganizationList presentation={presentation} create={open} />
+            {rows.length ? (
+                <Table wrap>
+                    <TableBody>{rows}</TableBody>
+                </Table>
+            ) : (
+                <Empty title="Create an organization or accept an invitation to join one." />
+            )}
             {isOpen && <CreateOrganization onSaved={refresh} onClose={close} />}
-        </>
+        </Stack>
     );
 }

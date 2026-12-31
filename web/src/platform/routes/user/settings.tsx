@@ -1,15 +1,31 @@
 import { Avatar, Box, Field, Heading, Input, Separator, Stack, Text } from '@xlonglink/core/ui';
 import { useState } from 'react';
+import { Navigate, useLocation } from 'react-router';
 
 import { ApiBoundary } from '@/components/api';
-import { SettingsMenu } from '@/platform/components/settings-menu';
 import { useAuthenticatedUser, useUpdateUser } from '@/platform/hooks/use-user';
 
 import AppearanceSettings from './appearance';
 import Connections from './connections';
-import OrganizationManagement from './organization-management';
 
 export default function Settings() {
+    const { hash, search } = useLocation();
+    if (hash === '#organizations') return <Navigate replace to={{ pathname: '/editor/user/organizations', search }} />;
+    return (
+        <main data-editor-settings="">
+            <title>Account Settings | LongLink</title>
+            {hash === '#connections' ? (
+                <ApiBoundary>
+                    <Connections />
+                </ApiBoundary>
+            ) : (
+                <Account />
+            )}
+        </main>
+    );
+}
+
+function Account() {
     const user = useAuthenticatedUser();
     const [draft, setDraft] = useState<string>();
     const name = draft ?? user.name;
@@ -26,9 +42,19 @@ export default function Settings() {
         userUpdate.mutate({ name: trimmed }, { onSuccess: () => setDraft(undefined) });
     }
 
-    // Keep account editing independent of organization loading and failures.
-    const account = (
+    return (
         <Stack gap={8}>
+            <Stack direction="horizontal" align="center" gap={3}>
+                <Avatar name={name} src={user.avatar} />
+                <Stack gap={0}>
+                    <Heading level={1} size={4}>
+                        {name}
+                    </Heading>
+                    <Text size="xs" tone="muted">
+                        {user.email}
+                    </Text>
+                </Stack>
+            </Stack>
             <Stack gap={4}>
                 <Box minHeight="2rem" align="end">
                     <Heading level={2} trim>
@@ -48,49 +74,5 @@ export default function Settings() {
             </Stack>
             <AppearanceSettings />
         </Stack>
-    );
-
-    return (
-        <main data-editor-settings="">
-            <title>Account Settings | LongLink</title>
-            <Stack gap={8}>
-                <Stack direction="horizontal" align="center" gap={3}>
-                    <Avatar name={name} src={user.avatar} />
-                    <Stack gap={0}>
-                        <Heading level={1} size={4}>
-                            {name}
-                        </Heading>
-                        <Text size="xs" tone="muted">
-                            {user.email}
-                        </Text>
-                    </Stack>
-                </Stack>
-                <SettingsMenu
-                    items={[
-                        { value: 'account', label: 'Account', icon: 'user-round', content: account },
-                        {
-                            value: 'organizations',
-                            label: 'Organizations',
-                            icon: 'building-2',
-                            content: (
-                                <ApiBoundary>
-                                    <OrganizationManagement presentation="settings" />
-                                </ApiBoundary>
-                            )
-                        },
-                        {
-                            value: 'connections',
-                            label: 'Connected apps',
-                            icon: 'plug',
-                            content: (
-                                <ApiBoundary>
-                                    <Connections />
-                                </ApiBoundary>
-                            )
-                        }
-                    ]}
-                />
-            </Stack>
-        </main>
     );
 }

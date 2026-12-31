@@ -59,12 +59,12 @@ for (const file of bundle.outputs) {
         assets.set(name, file);
     }
 }
-const wasm = 'node_modules/vscode-oniguruma/release/onig.wasm';
-assets.set(`/${wasm}`, Bun.file(path.join(root, wasm)));
+const wasm = 'vscode-oniguruma/release/onig.wasm';
+assets.set(`/node_modules/${wasm}`, Bun.file(require.resolve(wasm)));
 const media = new Bun.Glob('src/vs/workbench/services/{language,themes}/media/**/*');
 for (const file of media.scanSync(root)) {
     const resource = Bun.file(path.join(root, file));
-    const url = encodeURI(`/${file.replaceAll('\\', '/')}`);
+    const url = encodeURI(`/web/${file.replaceAll('\\', '/')}`);
     assets.set(url, resource);
 }
 const html = `<!doctype html><meta charset="utf-8">

@@ -6,7 +6,7 @@
 import { dirname } from 'path';
 import { fileURLToPath } from 'url';
 
-import { defineConfig } from '@playwright/test';
+import { defineConfig } from 'playwright/test';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 

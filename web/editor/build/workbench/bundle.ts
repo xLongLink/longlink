@@ -11,7 +11,6 @@ import { getVersion } from '../core/getVersion.ts';
 import { Transpiler } from 'bun';
 import type { RawSourceMap } from 'source-map';
 
-import packageJson from '../../package.json' with { type: 'json' };
 import product from '../../product.json' with { type: 'json' };
 import { createNLSCollector, finalizeNLS, nlsPlugin, postProcessNLS } from './nls-plugin.ts';
 import { fileContentMapperPlugin } from './plugins.ts';
@@ -25,7 +24,7 @@ import { webScripts } from './targets.ts';
 const REPO_ROOT = path.resolve(import.meta.dirname, '../..');
 const commit = getVersion(REPO_ROOT);
 const quality = (product as { quality?: string }).quality;
-const version = quality && quality !== 'stable' ? `${packageJson.version}-${quality}` : packageJson.version;
+const version = quality && quality !== 'stable' ? `${product.version}-${quality}` : product.version;
 
 export async function bundleToOutput(outDir: string, doMinify = true, sourceMapBaseUrl?: string) {
     const target = 'web';

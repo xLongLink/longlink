@@ -1,12 +1,17 @@
 import { useQuery } from '@tanstack/react-query';
 import { Avatar } from '@xlonglink/core/ui';
 import { useState } from 'react';
-import { Link, Outlet, useLocation, useNavigate, useParams } from 'react-router';
+import { Link, NavLink, Outlet, useLocation, useNavigate, useParams } from 'react-router';
 
 import { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
+import { useApiInvalidation } from '@/lib/hooks/use-api-invalidation';
+import { useDialog } from '@/lib/hooks/use-selection';
 import { apiQueryOptions } from '@/lib/react-query';
+import { adminNavigation } from '@/platform/admin';
 import { useCurrentUser } from '@/platform/hooks/use-user';
 import { ProfileMenu } from '@/platform/profile';
+import CreateOrganization from '@/platform/routes/user/dialogs/create-organization';
+import Connections from '@/platform/workspaces/connections';
 
 const groups = [
     {
@@ -57,9 +62,23 @@ function Sidebar({ id, home }: { id: string; home: boolean }) {
     const panel = settings ? hash.slice(1) : 'browse';
     const matched = groups.find(({ entries }) => entries.some(([value]) => value === panel));
     const group = matched ?? groups[0];
-    const current = organization ? group.label : 'Editors';
+    const personal = pathname.startsWith('/editor/user/');
+    const organizations = pathname.replace(/\/$/u, '') === '/editor/user/organizations';
+    const current = personal
+        ? 'Personal settings'
+        : pathname.startsWith('/editor/admin/')
+          ? 'Administration'
+          : organization
+            ? group.label
+            : 'Editors';
+    const scope = `?organization=${encodeURIComponent(id)}`;
     const [open, setOpen] = useState<string>(() => (window.matchMedia('(max-width: 680px)').matches ? '' : current));
-    const activities = [{ label: 'Editors', icon: 'vm', entries: [] }, ...(id ? groups : [])];
+    const activities = [
+        { label: 'Editors', icon: 'vm', entries: [] },
+        ...(id ? groups : []),
+        ...(user ? [{ label: 'Personal settings', icon: 'settings-gear', entries: [] }] : []),
+        ...(user?.administrator ? [{ label: 'Administration', icon: 'shield', entries: [] }] : [])
+    ];
     const active = activities.find(({ label }) => label === open);
     const connection = home && hash === '#connect';
 
@@ -83,7 +102,7 @@ function Sidebar({ id, home }: { id: string; home: boolean }) {
                         <ProfileMenu organization={id} />
                     ) : (
                         <Link to="/login" aria-label="Sign in" title="Sign in">
-                            <i className="codicon codicon-account" />
+                            <i aria-hidden className="codicon codicon-account" />
                         </Link>
                     )}
                 </div>
@@ -93,12 +112,41 @@ function Sidebar({ id, home }: { id: string; home: boolean }) {
                 {active?.label === 'Editors' && (
                     <>
                         <Link to={editorsPath(id)} aria-current={home && !connection ? 'page' : undefined}>
-                            <i className="codicon codicon-vm" />
+                            <i aria-hidden className="codicon codicon-vm" />
                             Connected editors
                         </Link>
                         <Link to={`${editorsPath(id)}#connect`} aria-current={connection ? 'page' : undefined}>
-                            <i className="codicon codicon-add" />
+                            <i aria-hidden className="codicon codicon-add" />
                             New connection
+                        </Link>
+                    </>
+                )}
+                {active?.label === 'Administration' &&
+                    adminNavigation(scope).map(({ href, icon, label }) => (
+                        <NavLink key={href} to={href}>
+                            {icon}
+                            {label}
+                        </NavLink>
+                    ))}
+                {active?.label === 'Personal settings' && (
+                    <>
+                        <Link
+                            to={`/editor/user/settings${scope}`}
+                            aria-current={personal && !organizations && hash !== '#connections' ? 'page' : undefined}
+                        >
+                            <i aria-hidden className="codicon codicon-account" />
+                            Account
+                        </Link>
+                        <NavLink to={`/editor/user/organizations${scope}`}>
+                            <i aria-hidden className="codicon codicon-organization" />
+                            Organizations
+                        </NavLink>
+                        <Link
+                            to={`/editor/user/settings${scope}#connections`}
+                            aria-current={personal && !organizations && hash === '#connections' ? 'page' : undefined}
+                        >
+                            <i aria-hidden className="codicon codicon-plug" />
+                            Connected apps
                         </Link>
                     </>
                 )}
@@ -108,7 +156,7 @@ function Sidebar({ id, home }: { id: string; home: boolean }) {
                         to={value === 'browse' ? base : `${base}/settings${settings ? search : ''}#${value}`}
                         aria-current={organization && (matched ? panel : 'general') === value ? 'page' : undefined}
                     >
-                        <i className={`codicon codicon-${icon}`} />
+                        <i aria-hidden className={`codicon codicon-${icon}`} />
                         {label}
                     </Link>
                 ))}
@@ -119,6 +167,8 @@ function Sidebar({ id, home }: { id: string; home: boolean }) {
 
 export default function Editor() {
     const { data: user } = useCurrentUser();
+    const creation = useDialog();
+    const refresh = useApiInvalidation('/api/v1/me/organizations');
     const {
         data: memberships,
         error,
@@ -129,10 +179,9 @@ export default function Editor() {
         enabled: !!user
     });
     const { organization } = useParams();
-    const { pathname, search, hash, key } = useLocation();
+    const { pathname, search, key } = useLocation();
     const navigate = useNavigate();
     const home = pathname.replace(/\/$/u, '') === '/editor';
-    const [loaded, setLoaded] = useState(false);
     const requested = organization ?? new URLSearchParams(search).get('organization');
     const selected =
         user &&
@@ -156,7 +205,12 @@ export default function Editor() {
                         className="absolute inset-0 size-full cursor-pointer opacity-0"
                         onChange={(event) => {
                             const value = event.currentTarget.value;
-                            void navigate(value === 'manage' ? '/editor/user/organizations' : editorsPath(value));
+                            if (value === 'create') return creation.open();
+                            void navigate(
+                                value === 'manage'
+                                    ? `/editor/user/organizations?organization=${encodeURIComponent(id)}`
+                                    : editorsPath(value)
+                            );
                         }}
                     >
                         {memberships?.map(({ organization: org }) => (
@@ -166,29 +220,20 @@ export default function Editor() {
                         ))}
                         <option value="">This device</option>
                         <option value="manage">Manage organizations…</option>
+                        <option value="create">Create organization…</option>
                     </select>
                 </label>
                 <Sidebar key={`${key}:${id}`} id={id} home={home} />
             </aside>
             <div className="editor-content">
                 {error && user && <button onClick={() => void refetch()}>Unable to load organizations. Retry</button>}
-                {home && <title>Connected editors | LongLink</title>}
-                {(home || loaded) && (
-                    <iframe
-                        title="Connected editors"
-                        onLoad={() => setLoaded(true)}
-                        hidden={!home}
-                        src="/editor/connections.html"
-                        data-organization={id}
-                        data-organizations={memberships?.map(({ organization }) => organization.id).join(' ')}
-                        data-connect={home && hash === '#connect'}
-                        onInput={(event) => {
-                            const connect = event.currentTarget.dataset.connect === 'true';
-                            void navigate(`${editorsPath(id)}${connect ? '#connect' : ''}`, { replace: true });
-                        }}
-                    />
-                )}
+                <Connections
+                    home={home}
+                    organization={id}
+                    organizations={memberships?.map((item) => item.organization.id) ?? []}
+                />
                 {!home && <Outlet />}
+                {user && creation.isOpen && <CreateOrganization onSaved={refresh} onClose={creation.close} />}
             </div>
         </div>
     );

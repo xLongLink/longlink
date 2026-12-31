@@ -28,9 +28,9 @@ test('flattens nested and linked packages and rejects conflicting sources', (t) 
     fs.symlinkSync(linked, path.join(root, 'node_modules/@scope/pkg'), 'junction');
     install('tool', {});
 
-    assert.deepStrictEqual(new Map(getProductionDependencies(root, { a: '1', '@scope/pkg': '1' })),
+    assert.deepStrictEqual(new Map(getProductionDependencies(root, ['a', '@scope/pkg'])),
         new Map([['a', a], ['b', b], ['@scope/pkg', linked]]));
-    assert.throws(() => getProductionDependencies(root, { b: '1' }), /Missing dependency b/);
+    assert.throws(() => getProductionDependencies(root, ['b']), /Missing dependency b/);
     install('b', { version: '1' });
-    assert.throws(() => getProductionDependencies(root, { a: '1', b: '1' }), /Cannot package both .*node_modules\/b/);
+    assert.throws(() => getProductionDependencies(root, ['a', 'b']), /Cannot package both .*node_modules\/b/);
 });

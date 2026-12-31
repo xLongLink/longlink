@@ -26,7 +26,7 @@ export async function runTypeScript(
     const start = Date.now();
     const args = emit
         ? [
-              path.resolve(require.resolve('@typescript/native/package.json'), '../bin/tsc'),
+              path.resolve(require.resolve('typescript/package.json'), '../bin/tsc'),
               '--pretty',
               'false',
               '--inlineSources'

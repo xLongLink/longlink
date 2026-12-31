@@ -8,7 +8,7 @@ export default function Organizations() {
         <main data-editor-settings="">
             <title>Organizations | LongLink</title>
             <ApiBoundary>
-                <OrganizationManagement presentation="overview" />
+                <OrganizationManagement />
             </ApiBoundary>
         </main>
     );
