@@ -60,7 +60,7 @@ make ide WORKSPACE=/path/to/project
 make editor
 ```
 
-Open http://127.0.0.1:5173. From Projects, choose **Open Folder** for a browser-local project on supported browsers, or **Connect to Server** to use http://127.0.0.1:8787 with the token printed by the API. `WORKSPACE` defaults to the current directory. Only serve trusted folders. The first browser build downloads the checksum-verified ArtCraft archive.
+Open http://127.0.0.1:5173. From Projects, choose **Connect to Server** to use http://127.0.0.1:8787 with the token printed by the API. `WORKSPACE` defaults to the current directory. Only serve trusted folders. The first browser build downloads the checksum-verified ArtCraft archive.
 
 Each API serves exactly one workspace. For example, run these in separate terminals:
 
@@ -94,7 +94,7 @@ Development serves the launcher and workbench from memory on demand. Editing `sr
 
 ArtCraft installs into the development cache on first use. `bun run monaco` packages the standalone editor separately. `bun run extensions check html-language-features-server` checks an individual extension target.
 
-Open `http://127.0.0.1:5173` to see Projects. In browsers with directory access, use **Open Folder** or select a previously opened folder. Browser folders use local file permissions and have no server terminal or Git access. When the browser does not offer directory write access, **Open Folder** loads a read-only copy limited to 128 MiB and 10,000 files. Projects and the workbench follow the browser's light or dark preference by default.
+Open `http://127.0.0.1:5173` to see Projects. Each project requires a workspace server. Projects and the workbench follow the browser's light or dark preference by default.
 
 For an API workspace, choose **Connect to Server**, enter the API origin and session token, then click **Connect** to open its workspace. The API must allow the web client's origin. Remote origins require HTTPS. A loopback HTTP origin also works through an SSH tunnel.
 

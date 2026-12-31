@@ -131,6 +131,7 @@ const server = Bun.serve<Client['data']>({
                 name,
                 ...(searchParams.has('chats') && { chats: await openCodeMode(terminals) ? 'opencode' : 'storage' }),
                 ...(searchParams.has('searchFilters') && { searchFilters: true }),
+                ...(searchParams.has('editor') && { editor: 2 }),
                 ...(searchParams.has('compactReads') && { compactReads: true }),
                 status: clients.size ? 'running' : 'idle',
                 ...(terminals && { terminal: true }),

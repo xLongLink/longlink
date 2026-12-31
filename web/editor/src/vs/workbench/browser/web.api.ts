@@ -25,10 +25,10 @@ import type { IShellLaunchConfig } from '@vswork/platform/terminal/common/termin
 import type { TunnelProviderFeatures } from '@vswork/platform/tunnel/common/tunnel.js';
 import type { IFolderToOpen, IWorkspaceToOpen } from '@vswork/platform/window/common/window.js';
 
-import type { ChatRequest, GitRequest, GitResult, ProcessRequest, ProcessResult, WorkspaceChat, WorkspaceProcess } from '../../../protocol.js';
+import type { ChatRequest, GitRequest, GitStatus, ProcessRequest, ProcessResult, WorkspaceChat, WorkspaceProcess } from '../../../protocol.js';
 import type { IAuthenticationProvider } from '../services/authentication/common/authentication.js';
 import type { EditorGroupLayout } from '../services/editor/common/editorGroupsService.js';
-import type { IPatternInfo } from '../services/search/common/search.js';
+import type { Operation } from '../../../protocol.js';
 import type {
     IEmbedderTerminalOptions,
     IEmbedderTerminalPty
@@ -250,7 +250,6 @@ export interface IWorkbenchConstructionOptions {
     readonly workspaceProvider?: IWorkspaceProvider;
     readonly onReady?: (hasDirty: () => boolean) => void;
     readonly projectsView?: (container: HTMLElement) => void;
-    readonly localFolder?: FileSystemDirectoryHandle | File[];
     readonly workspaceChats?: {
         agent: boolean;
         request(change?: ChatRequest): Promise<WorkspaceChat[]>;
@@ -264,23 +263,19 @@ export interface IWorkbenchConstructionOptions {
     readonly workspaceTerminal?: (config: IShellLaunchConfig) => IEmbedderTerminalPty;
 
     readonly importSpreadsheet?: (resource: URI) => Promise<Uint8Array>;
+    readonly filmMedia?: (resource: URI, backup?: Uint8Array) => Promise<string[]>;
 
     /** Host-supplied storage for an API-backed workspace. */
     readonly workspaceFileSystem?: IFileSystemProvider;
-    readonly gitSnapshots?: boolean;
     readonly workspaceGit?: (
-        op: 'status' | 'stage' | 'unstage' | GitRequest['action'],
+        op: GitRequest['action'],
         resource?: URI,
         value?: string
-    ) => Promise<GitResult | { output: string }>;
+    ) => Promise<GitStatus | { output: string }>;
     readonly workspaceSearch?: (
         folder: URI,
-        content: IPatternInfo | undefined,
-        ignore: boolean,
-        filePattern?: string,
-        includes?: string[]
+        query: Omit<Extract<Operation, { op: 'search' }>, 'op' | 'path'>
     ) => Promise<{
-        filtered: boolean;
         hits: { path: string; line?: number; start?: number; end?: number; text?: string }[];
         limited: boolean;
     }>;

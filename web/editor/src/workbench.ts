@@ -4,10 +4,7 @@ import { workspaceGit } from './git';
 import type { Workspace } from './protocol';
 import { workspaceTerminals } from './terminal';
 
-export type Project =
-    | { handle: FileSystemDirectoryHandle; path: string }
-    | { name: string; handle: File[]; snapshot: string }
-    | { origin: string; secret: string; workspace: Workspace };
+export type Project = { origin: string; secret: string; workspace: Workspace };
 export interface Session {
     project: Project;
     projects(): void;
@@ -53,21 +50,7 @@ export async function loadEngine(): Promise<Engine> {
 
 export async function open(session: Session) {
     const engine = await loadEngine();
-    const { project } = session;
-    if ('handle' in project) {
-        const { handle } = project;
-        const uri = engine.URI.from({
-            scheme: Array.isArray(handle) ? 'snapshot' : 'file',
-            authority: 'snapshot' in project ? project.snapshot : '',
-            path: 'path' in project ? project.path : '/' + project.name
-        });
-        start(engine, uri, session, {
-            localFolder: handle,
-            commands: [{ id: 'vswork.closeProject', label: 'VSWork: Close Project', handler: session.close }]
-        });
-        return;
-    }
-    const { origin, secret, workspace } = project;
+    const { origin, secret, workspace } = session.project;
     const { name } = workspace;
     const credentials = { token: secret, workspace: name };
     let active: Connection | undefined;
@@ -79,12 +62,10 @@ export async function open(session: Session) {
         }
         return active;
     }
-    const { provider, relative, find, importSpreadsheet, onChange, refresh } = workspaceFiles(
+    const { provider, relative, find, filmMedia, importSpreadsheet, onChange, refresh } = workspaceFiles(
         engine,
         folderUri,
-        connection,
-        workspace.compactReads,
-        workspace.searchFilters
+        connection
     );
 
     let connecting: Promise<void> | undefined;
@@ -155,8 +136,8 @@ export async function open(session: Session) {
 
     await reconnect();
     if (closed) return;
-    const terminals = workspace.terminal
-        ? workspaceTerminals(engine, origin, credentials, !!workspace.sessions, () => active)
+    const terminals = workspace.sessions
+        ? workspaceTerminals(engine, origin, credentials, () => active)
         : undefined;
     start(engine, folderUri, session, {
         // Avoid launching an extra default shell while the saved panel is being restored.
@@ -165,10 +146,9 @@ export async function open(session: Session) {
             : configurationDefaults,
         workspaceFileSystem: provider,
         workspaceChats: workspaceChats(origin, secret, workspace.chats),
-        workspaceGit: workspace.terminal ? workspaceGit(connection, relative, workspace) : undefined,
-        gitSnapshots: workspace.gitSnapshots,
+        workspaceGit: workspace.terminal ? workspaceGit(connection, relative) : undefined,
         workspaceSearch: find,
-        workspaceSymbols: workspace.searchFilters ? async (query: string) => {
+        workspaceSymbols: async (query: string) => {
             if (query.length > 256) return [];
             const result = await connection().send({ op: 'search', path: '', symbols: query });
             if (!('hits' in result)) return [];
@@ -176,8 +156,9 @@ export async function open(session: Session) {
                 text && line !== undefined && start !== undefined && end !== undefined
                     ? [{ uri: engine.URI.from({ scheme: 'vswork', authority, path: `/${name}/${path}` }), name: text, line, start, end }]
                     : []);
-        } : undefined,
+        },
         importSpreadsheet: workspace.gridcraft ? importSpreadsheet : undefined,
+        filmMedia,
         workspaceTerminal: terminals?.create,
         workspaceProcesses: terminals?.manager,
         commands: [
@@ -203,7 +184,7 @@ function start<T extends { commands: object[] }>(engine: Engine, folderUri: Reso
     document.querySelector('#project-styles')?.remove();
     document.body.replaceChildren();
     const switchProject = { id: 'vswork.projects', label: 'Switch Project', handler: session.projects };
-    const location = 'origin' in session.project ? folderUri.authority : folderUri.path;
+    const location = folderUri.authority;
     engine.create(document.body, {
         workspaceProvider: { workspace: { folderUri }, trusted: false, open: () => Promise.resolve(false) },
         configurationDefaults,

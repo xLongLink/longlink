@@ -63,7 +63,7 @@ The first agent prompt creates a `vswork/<task>` branch and a worktree under the
 | `VSWORK_TERMINAL=0` | Disable interactive terminals, Git and process execution. Enabled by default on Linux. |
 | `VSWORK_GRIDCRAFT` | Absolute path to a trusted Linux `gridcraft-cli` (tested with 0.20.0). Enables server-side spreadsheet import. |
 
-The API runs GridCraft on a private temporary copy of CSV, TSV, XLS, XLSB, XLSM, ODS or SLK files and returns XLSX bytes. The original stays unchanged; use Save As to keep edits. The converter runs as the API user with a 10-second timeout. The temporary directory is not a security sandbox. Only enable it for trusted files. Without this setting the browser handles imports.
+The API runs GridCraft on a private temporary copy of CSV, TSV, XLS, XLSB, XLSM, ODS or SLK files and returns XLSX bytes. The original stays unchanged; use Save As to keep edits. The converter runs as the API user with a 10-second timeout. The temporary directory is not a security sandbox. Only enable it for trusted files. Without this setting, spreadsheet import is unavailable. Native XLSX files still open directly.
 
 Clients on the same endpoint share one workspace. Switching projects keeps the connection open. Use SIGTERM or SIGINT to stop the API. A persistent server can be run by a user service manager.
 
@@ -84,8 +84,8 @@ From `ide/`, build with `docker build -t vswork-api .`. Run `docker run --rm --n
 - Connect to `/v1/workspace` over WebSocket. Send `{"workspace":"project","token":"..."}` within five seconds. The first reply lists the root.
 - If the root listing includes `refreshLimit`, send `{"op":"refresh","paths":["src","tests"]}` to restore directory watches after reconnecting. Send at most `refreshLimit` paths per request. `listings` contains child names in request order, with `null` for missing directories and `[]` for empty ones. Older servers support individual `list` requests.
 - Send one JSON operation at a time. `list` and `read` take a relative `path` with `/` separators. `save` also requires `text` and the `revision` returned by `read`. A stale revision returns an error.
-- Request `/v1/workspace?sessions&compactReads` during discovery. When `compactReads` is true, `revision` returns just the file revision, and Git requests for `diff`, `staged`, `history` or `blame` can set `outputOnly: true` to skip repository status and receive only `output`. File searches can include `fuzzy` for a case-insensitive subsequence match on relative paths before the result limit.
-- `stat`, `bytes`, `write`, `mkdir`, `rename` and `delete` implement the workbench file provider. Binary data uses base64. Supply a null revision to create a new file. Directories must be empty before deletion.
+- The web editor requests `/v1/workspace?editor&sessions&chats` and requires `editor: 2`. Upgrade the installed server before deploying the editor. Earlier clients can still use the original v1 operations.
+- `stat`, `bytes`, `put`, `mkdir`, `rename` and `delete` implement the workbench file provider. Binary data uses base64. `put` requires `create` and `overwrite` flags. Supply the last read or saved revision when overwriting an open file. The server rejects stale revisions, including when a file has been removed. Directories must be empty before deletion.
 - `search` lists files or searches contents when `pattern` is provided. The API uses ripgrep and reports zero-based UTF-16 positions.
 - `status`, `stage` and `unstage` use the server's Git executable when terminal access is enabled. Open the repository root as the workspace. `stage` and `unstage` take a literal file path.
 - Send `{"op":"git","action":"diff","path":"note.txt"}` for a working-tree patch. Use `staged` for the index, `blame` for line attribution and `history` for up to 100 commits. The response includes `changes`, the current `branch` and optional text `output`. Each Git command has a 30-second timeout and a 4 MiB output limit.

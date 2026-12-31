@@ -16,7 +16,7 @@ import {
 } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 
-import { importSpreadsheet } from './artcraft';
+import { filmMedia, importSpreadsheet } from './artcraft';
 import { git } from './git';
 import type { FileChange, Operation, Reply } from './protocol';
 import { search } from './search';
@@ -135,19 +135,23 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
             mkdirSync(target);
             return { ok: true };
         }
-        if (op === 'write') {
+        if (op === 'write' || op === 'put') {
             const data = Buffer.from(request.data, 'base64');
             if (data.length > binaryLimit || data.toString('base64') !== request.data) {
                 return { error: 'Invalid or oversized file.' };
             }
-            if (request.revision === null) {
+            const create = op === 'put' ? request.create : request.revision === null;
+            const overwrite = op === 'put' ? request.overwrite : request.revision !== null;
+            const stat = lstatSync(target, { throwIfNoEntry: false });
+            if (!stat) {
+                if (!create || (overwrite && request.revision != null)) return { error: 'File missing.', code: 'ENOENT' };
                 return write(target, data, undefined);
             }
-            const stat = lstatSync(target);
+            if (!overwrite) return { error: 'File already exists.', code: 'EEXIST' };
             if (!stat.isFile() || stat.size > binaryLimit) {
                 return { error: 'Invalid or oversized file.' };
             }
-            if (Bun.SHA256.hash(readFileSync(target), 'hex') !== request.revision) {
+            if (request.revision != null && Bun.SHA256.hash(readFileSync(target), 'hex') !== request.revision) {
                 return { error: 'File changed on disk. Compare your edits before saving.', code: 'ESTALE' };
             }
             return write(target, data, stat.mode);
@@ -181,12 +185,21 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
             }
             return { ok: true };
         }
-        const binary = op === 'revision' || op === 'bytes' || op === 'importSpreadsheet';
+        const binary = op === 'revision' || op === 'bytes' || op === 'importSpreadsheet' || op === 'filmMedia';
         if (!stat.isFile() || stat.size > (binary ? binaryLimit : textLimit)) {
             return { error: 'File exceeds the size limit or is not a regular file.', code: 'EFBIG' };
         }
+        if (op === 'filmMedia' && request.backup !== undefined) {
+            const backup = Buffer.from(request.backup, 'base64');
+            if (backup.length > binaryLimit || backup.toString('base64') !== request.backup) return { error: 'Invalid backup.' };
+            return filmMedia(dirname(target), backup);
+        }
         const bytes = readFileSync(target);
         const revision = Bun.SHA256.hash(bytes, 'hex');
+        if (op === 'filmMedia') {
+            if (request.revision && request.revision !== revision) return { error: 'Film project changed. Reopen it.', code: 'ESTALE' };
+            return filmMedia(dirname(target), bytes);
+        }
         if (op === 'importSpreadsheet') {
             return importSpreadsheet(path, bytes, revision, binaryLimit);
         }

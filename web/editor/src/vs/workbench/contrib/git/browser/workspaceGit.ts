@@ -93,8 +93,7 @@ class WorkspaceGit extends Disposable {
         let input: ISCMInput | undefined;
         const refresh = async (op: Action, uri?: URI, value?: string) => {
             const result = await git(op, uri, value);
-            if (!('changes' in result)) throw new Error('Missing repository status.');
-            const { changes } = result;
+            if (!('files' in result)) throw new Error('Missing repository status.');
             if (this._store.isDisposed) {
                 return;
             }
@@ -120,16 +119,12 @@ class WorkspaceGit extends Disposable {
                         return tree;
                     }
                 };
-                for (const item of changes) {
-                    const conflict = ['DD', 'AU', 'UD', 'UA', 'DU', 'AA', 'UU'].includes(item.index + item.working);
-                    if (conflict && index) continue;
-                    const state = conflict ? 'U' : index ? item.index : item.working;
-                    if (state === ' ' || (index && state === '?')) {
-                        continue;
-                    }
+                for (const item of result.files) {
+                    if (item.staged !== index) continue;
+                    const { state } = item;
                     const sourceUri = joinPath(root, item.path);
-                    const original = revision(sourceUri, state === '?' || state === 'A' ? 'empty' : index ? 'head' : 'index');
-                    const modified = state === 'D' ? revision(sourceUri, 'empty') : index ? revision(sourceUri, 'index') : sourceUri;
+                    const original = revision(sourceUri, item.original);
+                    const modified = item.modified === 'working' ? sourceUri : revision(sourceUri, item.modified);
                     resources.push({
                         resourceGroup: group,
                         sourceUri,
@@ -139,9 +134,9 @@ class WorkspaceGit extends Disposable {
                         multiDiffEditorOriginalUri: undefined,
                         multiDiffEditorModifiedUri: undefined,
                         async open(preserveFocus) {
-                            if (conflict) {
+                            if (state === 'U') {
                                 await editors.openEditor({ resource: sourceUri, options: { preserveFocus } });
-                            } else if (environment.options?.gitSnapshots) {
+                            } else {
                                 await Promise.all([refreshRevision(original), refreshRevision(modified)]);
                                 await editors.openEditor({
                                     original: { resource: original },
@@ -151,8 +146,6 @@ class WorkspaceGit extends Disposable {
                                         : localize('workingDiff', '{0} (Working Tree)', basename(sourceUri)),
                                     options: { preserveFocus }
                                 });
-                            } else {
-                                await show(index ? 'staged' : 'diff', sourceUri, preserveFocus);
                             }
                         }
                     });
@@ -161,7 +154,7 @@ class WorkspaceGit extends Disposable {
                     groups.push(group);
                 }
             }
-            count.set(changes.length, undefined);
+            count.set(result.count, undefined);
             if (!input) {
                 const repository = this._register(scm.registerSCMProvider(provider));
                 input = repository.input;
@@ -170,11 +163,11 @@ class WorkspaceGit extends Disposable {
             }
             changed.fire();
         };
-        const show = async (action: 'diff' | 'staged' | 'history' | 'blame', uri: URI, preserveFocus = false) => {
+        const show = async (action: 'history' | 'blame', uri: URI) => {
             const resource = uri.with({ scheme: 'vswork-git', query: action });
             const existing = models.getModel(resource);
             if (existing) existing.setValue((await git(action, uri)).output ?? '');
-            await editors.openEditor({ resource, label: `${basename(uri)} (${action})`, options: { preserveFocus } });
+            await editors.openEditor({ resource, label: `${basename(uri)} (${action})` });
         };
         this._register(
             resolver.registerTextModelContentProvider('vswork-git', {
