@@ -229,7 +229,7 @@ test('discovery and opening require credentials and an allowed origin', async ()
     await expect(send(await connect(), { token: 'wrong', workspace: 'project' })).rejects.toThrow('closed');
     await expect(send(await connect(), { token, workspace: 'unknown' })).rejects.toThrow('closed');
     await expect(connect('terminal')).rejects.toBeDefined();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 15 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 16 });
 });
 
 test('the hosted editor can connect to the local workspace with a token', async () => {
@@ -504,7 +504,11 @@ test('document comparisons return UTF-16 offsets and can ignore indentation alon
     expect(await (await compare('🏡 old', '🏡 new', false)).json()).toMatchObject({ changes: [[3, 6, 3, 6]] });
     expect(await (await compare('  word', 'word', true)).json()).toMatchObject({ changes: [] });
     expect(await (await compare('  word', 'word', false)).json()).toMatchObject({ changes: [[0, 2, 0, 0]] });
-    expect((await compare('a'.repeat(1048577), '', false)).status).toBe(400);
+    const prefix = 'a'.repeat(1048576) + '\n';
+    expect(await (await compare(prefix + 'old', prefix + 'new', false)).json()).toMatchObject({
+        changes: [[1048577, 1048580, 1048577, 1048580]]
+    });
+    expect((await compare('a'.repeat(16 * 1024 * 1024), '', false)).status).toBe(413);
 });
 
 test('language requests isolate unsaved versions, apply edits and drop closed documents', async () => {
@@ -746,7 +750,7 @@ function disconnect(ws: WebSocket, code = 1000) {
 
 test('keeps discovery compatible with strict clients until they request session support', async () => {
     await start();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 15 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 16 });
 });
 
 test('reattaches a detached task, replays output and preserves shell state without relaunching', async () => {

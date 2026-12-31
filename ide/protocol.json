@@ -9,8 +9,8 @@
       "title": "DiffRequest", "type": "object", "additionalProperties": false,
       "required": ["original", "modified", "ignoreTrimWhitespace", "computeMoves", "maxComputationTimeMs"],
       "properties": {
-        "original": { "type": "string", "maxLength": 1048576 },
-        "modified": { "type": "string", "maxLength": 1048576 },
+        "original": { "type": "string" },
+        "modified": { "type": "string" },
         "ignoreTrimWhitespace": { "type": "boolean" },
         "computeMoves": { "type": "boolean" },
         "extendToSubwords": { "type": "boolean" },
@@ -81,7 +81,7 @@
       "required": ["name", "status"],
       "properties": {
         "name": { "type": "string", "pattern": "^[^\\\\/\\u0000]+$" }, "terminal": { "type": "boolean" },
-        "editor": { "type": "integer", "minimum": 1, "default": 15 },
+        "editor": { "type": "integer", "minimum": 1, "default": 16 },
         "chats": { "enum": ["storage", "opencode"] },
         "gridcraft": { "type": "boolean" },
         "status": { "enum": ["running", "idle"] }
