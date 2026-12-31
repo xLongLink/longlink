@@ -3,14 +3,15 @@ import { type Engine, type Resource, workspaceFiles } from './files';
 import { workspaceGit } from './git';
 import type { Workspace } from './protocol';
 import { workspaceTerminals } from './terminal';
+import type { ICommand } from './vs/workbench/browser/web.api';
 
 export type Project = { origin: string; secret: string; workspace: Workspace };
 export interface Session {
     project: Project;
-    projects(): void;
-    close(): void;
-    connected(value: boolean): void;
-    onReady?(hasDirty: () => boolean): void;
+    projects: () => void;
+    close: () => void;
+    connected: (value: boolean) => void;
+    onReady?: (hasDirty: () => boolean) => void;
 }
 
 export const configurationDefaults = {
@@ -33,7 +34,9 @@ export async function loadEngine(): Promise<Engine> {
         document.head.append(style);
     });
     const [mod] = await Promise.all([
-        import(out + 'nls.messages.js').then((): Promise<unknown> => import(out + 'vs/workbench/workbench.web.main.internal.js')),
+        import(out + 'nls.messages.js').then(
+            (): Promise<unknown> => import(out + 'vs/workbench/workbench.web.main.internal.js')
+        ),
         styles
     ]);
     if (
@@ -45,12 +48,57 @@ export async function loadEngine(): Promise<Engine> {
     ) {
         throw new Error('Rebuild the VSWork browser runtime for API support.');
     }
+    document.querySelector('#project-styles')?.remove();
+    document.body.replaceChildren();
     return mod as Engine;
 }
 
 export async function open(session: Session) {
     const engine = await loadEngine();
-    const { origin, secret, workspace } = session.project;
+    const { project } = session;
+    const remote = await connectWorkspace(engine, project, session.connected);
+    if (!remote) return;
+    const { origin, secret, workspace } = project;
+    const { folderUri, credentials, files, connection, reconnect, current } = remote;
+    const terminals = workspace.sessions ? workspaceTerminals(engine, origin, credentials, current) : undefined;
+    start(engine, folderUri, session, {
+        // Avoid launching an extra default shell while the saved panel is being restored.
+        configurationDefaults: terminals?.restoring
+            ? { ...configurationDefaults, 'terminal.integrated.hideOnStartup': 'whenEmpty' }
+            : configurationDefaults,
+        workspaceFileSystem: files.provider,
+        workspaceChats: workspaceChats(origin, secret, workspace.chats),
+        workspaceGit: workspace.terminal ? workspaceGit(connection, files.relative) : undefined,
+        filmMedia: files.filmMedia,
+        workspaceSearch: files.find,
+        workspaceSymbols: files.symbols,
+        importSpreadsheet: workspace.gridcraft ? files.importSpreadsheet : undefined,
+        workspaceTerminal: terminals?.create,
+        workspaceProcesses: terminals?.manager,
+        commands: [
+            { id: 'vswork.disconnect', label: 'VSWork: Disconnect', handler: session.close },
+            { id: 'vswork.reconnect', label: 'VSWork: Reconnect', handler: reconnect },
+            {
+                id: 'vswork.connect',
+                label: 'VSWork: Connect in New Window',
+                handler: () => window.open('./', '_blank', 'noopener')
+            }
+        ] satisfies ICommand[]
+    });
+    void terminals
+        ?.restore()
+        .catch(() =>
+            engine.window.showInformationMessage(
+                'Could not restore terminals. Use Terminal: Manage Workspace Processes to reconnect.'
+            )
+        );
+}
+
+async function connectWorkspace(
+    engine: Engine,
+    { origin, secret, workspace }: Project,
+    connected: Session['connected']
+) {
     const { name } = workspace;
     const credentials = { token: secret, workspace: name };
     let active: Connection | undefined;
@@ -62,42 +110,34 @@ export async function open(session: Session) {
         }
         return active;
     }
-    const { provider, relative, find, filmMedia, importSpreadsheet, onChange, refresh } = workspaceFiles(
-        engine,
-        folderUri,
-        connection
-    );
+    const files = workspaceFiles(engine, folderUri, connection);
 
     let connecting: Promise<void> | undefined;
     let lastRetry = 0;
-    let opened = false;
     let closed = false;
     window.addEventListener('pagehide', (event) => {
         if (event.persisted) return;
         closed = true;
     });
     function reconnect() {
-        if (active) {
-            return Promise.resolve();
-        }
-        connecting ??= connect().finally(() => {
+        if (active || closed) return Promise.resolve();
+        connecting ??= connect(true).finally(() => {
             connecting = undefined;
         });
         return connecting;
     }
 
-    async function connect() {
+    async function connect(refresh: boolean) {
         const socket = new Connection(origin, credentials, (event) => {
-            if (!closed && active === socket) {
-                active = undefined;
-                session.connected(false);
-                const message = `Workspace disconnected (${event.code}). ${event.reason}`;
-                if (event.code === 1006 && Date.now() - lastRetry > 15000) {
-                    lastRetry = Date.now();
-                    void reconnect().catch(() => offerReconnect(message));
-                } else {
-                    void offerReconnect(message);
-                }
+            if (closed || active !== socket) return;
+            active = undefined;
+            connected(false);
+            const message = `Workspace disconnected (${event.code}). ${event.reason}`;
+            if (event.code === 1006 && Date.now() - lastRetry > 15000) {
+                lastRetry = Date.now();
+                void reconnect().catch(() => offerReconnect(message));
+            } else {
+                void offerReconnect(message);
             }
         });
         try {
@@ -107,17 +147,16 @@ export async function open(session: Session) {
             if (!('entries' in initial)) {
                 throw new Error('Invalid workspace response.');
             }
-            const publish = opened && !closed ? await refresh(socket, initial) : undefined;
+            const publish = refresh && !closed ? await files.refresh(socket, initial) : undefined;
             if (closed) {
                 socket.close();
                 return;
             }
             active = socket;
-            socket.onChange = onChange;
+            socket.onChange = files.onChange;
             publish?.();
-            for (const [path, deleted] of missed) onChange(path, deleted);
-            opened = true;
-            session.connected(true);
+            for (const [path, deleted] of missed) files.onChange(path, deleted);
+            connected(true);
         } catch (error) {
             socket.close();
             throw error;
@@ -134,55 +173,12 @@ export async function open(session: Session) {
         }
     }
 
-    await reconnect();
+    await connect(false);
     if (closed) return;
-    const terminals = workspace.sessions
-        ? workspaceTerminals(engine, origin, credentials, () => active)
-        : undefined;
-    start(engine, folderUri, session, {
-        // Avoid launching an extra default shell while the saved panel is being restored.
-        configurationDefaults: terminals?.restoring
-            ? { ...configurationDefaults, 'terminal.integrated.hideOnStartup': 'whenEmpty' }
-            : configurationDefaults,
-        workspaceFileSystem: provider,
-        workspaceChats: workspaceChats(origin, secret, workspace.chats),
-        workspaceGit: workspace.terminal ? workspaceGit(connection, relative) : undefined,
-        workspaceSearch: find,
-        workspaceSymbols: async (query: string) => {
-            if (query.length > 256) return [];
-            const result = await connection().send({ op: 'search', path: '', symbols: query });
-            if (!('hits' in result)) return [];
-            return result.hits.flatMap(({ path, text, line, start, end }) =>
-                text && line !== undefined && start !== undefined && end !== undefined
-                    ? [{ uri: engine.URI.from({ scheme: 'vswork', authority, path: `/${name}/${path}` }), name: text, line, start, end }]
-                    : []);
-        },
-        importSpreadsheet: workspace.gridcraft ? importSpreadsheet : undefined,
-        filmMedia,
-        workspaceTerminal: terminals?.create,
-        workspaceProcesses: terminals?.manager,
-        commands: [
-            { id: 'vswork.disconnect', label: 'VSWork: Disconnect', handler: session.close },
-            { id: 'vswork.reconnect', label: 'VSWork: Reconnect', handler: reconnect },
-            {
-                id: 'vswork.connect',
-                label: 'VSWork: Connect in New Window',
-                handler: () => window.open('./', '_blank', 'noopener')
-            }
-        ]
-    });
-    void terminals
-        ?.restore()
-        .catch(() =>
-            engine.window.showInformationMessage(
-                'Could not restore terminals. Use Terminal: Manage Workspace Processes to reconnect.'
-            )
-        );
+    return { folderUri, credentials, files, connection, reconnect, current: () => active };
 }
 
 function start<T extends { commands: object[] }>(engine: Engine, folderUri: Resource, session: Session, options: T) {
-    document.querySelector('#project-styles')?.remove();
-    document.body.replaceChildren();
     const switchProject = { id: 'vswork.projects', label: 'Switch Project', handler: session.projects };
     const location = folderUri.authority;
     engine.create(document.body, {

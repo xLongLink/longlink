@@ -74,14 +74,8 @@ export function workspaceFiles(
     };
 
     function relative(uri: Resource) {
-        if (uri.authority === root.authority) {
-            if (uri.path === root.path) {
-                return '';
-            }
-            if (uri.path.startsWith(prefix)) {
-                return uri.path.slice(prefix.length);
-            }
-        }
+        if (uri.authority === root.authority && uri.path === root.path) return '';
+        if (uri.authority === root.authority && uri.path.startsWith(prefix)) return uri.path.slice(prefix.length);
         throw files.createError('Outside this workspace.', files.errors.FileNotFound);
     }
 
@@ -104,9 +98,25 @@ export function workspaceFiles(
         return reply;
     }
 
+    async function symbols(query: string) {
+        if (query.length > 256) return [];
+        const result = await session().send({ op: 'search', path: '', symbols: query });
+        if (!('hits' in result)) return [];
+        return result.hits.flatMap(({ path, text, line, start, end }) =>
+            text && line !== undefined && start !== undefined && end !== undefined
+                ? [{ uri: root.with({ path: prefix + path }), name: text, line, start, end }]
+                : []
+        );
+    }
+
     async function filmMedia(uri: Resource, backup?: Uint8Array) {
         const path = relative(uri);
-        const reply = await request({ op: 'filmMedia', path, backup: backup?.toBase64(), revision: revisions.get(path) });
+        const reply = await request({
+            op: 'filmMedia',
+            path,
+            backup: backup?.toBase64(),
+            revision: revisions.get(path)
+        });
         if (!('clips' in reply)) throw new Error('Missing FilmCraft media list.');
         return reply.clips;
     }
@@ -161,7 +171,11 @@ export function workspaceFiles(
         async writeFile(uri: Resource, content: Uint8Array, options: { create: boolean; overwrite: boolean }) {
             const path = relative(uri);
             const reply = await request({
-                op: 'put', path, data: content.toBase64(), create: options.create, overwrite: options.overwrite,
+                op: 'put',
+                path,
+                data: content.toBase64(),
+                create: options.create,
+                overwrite: options.overwrite,
                 revision: options.overwrite ? revisions.get(path) : undefined
             });
             if (!('revision' in reply)) {
@@ -206,15 +220,15 @@ export function workspaceFiles(
         forget(path);
         for (const key of revisions.keys()) if (under(key, path)) revisions.delete(key);
     }
-    function onChange(path: string, deleted: boolean) {
+    function change(path: string, deleted: boolean): Change {
         const type = deleted ? files.deleted : known.has(path) ? files.updated : files.added;
-        if (deleted) {
-            if (known.get(path) === 'listed') forget(path);
-            else known.delete(path);
-        } else {
-            seen(path);
-        }
-        changes.fire([{ resource: root.with({ path: prefix + path }), type }]);
+        if (deleted) known.delete(path);
+        else seen(path);
+        return { resource: root.with({ path: prefix + path }), type };
+    }
+    function onChange(path: string, deleted: boolean) {
+        if (deleted && known.get(path) === 'listed') forget(path);
+        changes.fire([change(path, deleted)]);
     }
     async function refresh(socket: Transport, { entries, refreshLimit }: Listing) {
         // Listing a directory also restores its server-side watcher.
@@ -243,20 +257,17 @@ export function workspaceFiles(
         for (const path of known.keys()) {
             if (missing.has(path) && current.has(path)) known.set(path, 'seen');
             if (path && (parents.has(parentOf(path)) || missing.has(path)) && !current.has(path)) {
-                known.delete(path);
-                pending.push({ resource: root.with({ path: prefix + path }), type: files.deleted });
+                pending.push(change(path, true));
             }
         }
         for (const path of current) {
             if (!known.has(path) || revisions.has(path)) {
-                const type = known.has(path) ? files.updated : files.added;
-                pending.push({ resource: root.with({ path: prefix + path }), type });
-                seen(path);
+                pending.push(change(path, false));
             }
         }
         return () => {
             if (pending.length) changes.fire(pending);
         };
     }
-    return { provider, relative, find, filmMedia, importSpreadsheet, onChange, refresh };
+    return { provider, relative, find, symbols, filmMedia, importSpreadsheet, onChange, refresh };
 }

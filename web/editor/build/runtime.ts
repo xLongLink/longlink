@@ -5,10 +5,10 @@ import path from 'node:path';
 
 import { file, Glob, write } from 'bun';
 
+import manifest from '../package.json' with { type: 'json' };
 import { getProductionDependencies } from './core/dependencies.ts';
 import { createGlobFilter } from './core/glob.ts';
 import { mapWithConcurrency, MAX_CONCURRENT_FILE_OPERATIONS, UTF8_BOM } from './core/transpile.ts';
-import manifest from '../package.json' with { type: 'json' };
 
 export function runtimeFiles() {
     const assets = new Glob('**/*');
@@ -51,11 +51,12 @@ export async function copyRuntime(destination: string) {
     await mapWithConcurrency([...runtimeFiles()], MAX_CONCURRENT_FILE_OPERATIONS, async ([relative, source]) => {
         const target = path.join(destination, relative);
         await mkdir(path.dirname(target), { recursive: true });
-        await copyFile(source, target);
         // Strip the UTF-8 BOM without decoding binary assets.
         const input = file(source);
         if (UTF8_BOM.equals(await input.slice(0, UTF8_BOM.length).bytes())) {
-            await write(target, await input.slice(UTF8_BOM.length).bytes());
+            await write(target, input.slice(UTF8_BOM.length));
+        } else {
+            await copyFile(source, target);
         }
     });
 }

@@ -12,13 +12,13 @@ export interface WorkspaceFrame extends HTMLIFrameElement {
 // Each workbench owns window-scoped services. Switching keeps those windows alive.
 const frame = window.frameElement as WorkspaceFrame | null;
 if (frame?.boot) {
-    frame.boot(open);
+    const boot = frame.boot;
+    delete frame.boot;
+    boot(open);
 } else if (frame?.id === 'projects-window') {
     const engine = await loadEngine();
     const view = parent.document.querySelector('main')!;
     const style = parent.document.querySelector('#project-styles')!;
-    document.body.replaceChildren();
-    document.querySelector('#project-styles')?.remove();
     engine.create(document.body, {
         configurationDefaults,
         workspaceProvider: { trusted: false, open: () => Promise.resolve(false) },
