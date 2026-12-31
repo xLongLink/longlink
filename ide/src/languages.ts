@@ -151,7 +151,10 @@ export class Languages {
         }
         try {
             if (schemas) {
-                this.schemas.clear();
+                const active = new Set(schemas.map(schema => schema.uri));
+                for (const uri of this.schemas.keys()) {
+                    if (!active.has(uri)) this.schemas.delete(uri);
+                }
                 for (const schema of schemas) {
                     if (schema.content !== undefined) this.schemas.set(schema.uri, schema.content);
                 }
@@ -179,11 +182,13 @@ export class Languages {
             if (!parsed || parsed.doc.version !== version) return { error: 'Resend document.', code: 'ESYNC' };
             this.documents.delete(uri);
             this.documents.set(uri, parsed);
-            let remaining = 8 * 1024 * 1024;
-            let slots = 32;
-            for (const [key, value] of [...this.documents].reverse()) {
-                remaining -= value.doc.getText().length;
-                if (remaining < 0 || --slots < 0) this.documents.delete(key);
+            if (text !== undefined) {
+                let remaining = 8 * 1024 * 1024;
+                let slots = 32;
+                for (const [key, value] of [...this.documents].reverse()) {
+                    remaining -= value.doc.getText().length;
+                    if (remaining < 0 || --slots < 0) this.documents.delete(key);
+                }
             }
             const result = await analyze(parsed, request, this.json);
             return { result: result ?? null };

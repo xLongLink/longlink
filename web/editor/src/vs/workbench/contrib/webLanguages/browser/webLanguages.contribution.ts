@@ -2,6 +2,7 @@
 
 import { RunOnceScheduler } from '@vswork/core/common/async.js';
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable, DisposableMap, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { emmet, isRecord, lsp } from '@vswork/core/common/webLanguages.js';
@@ -45,6 +46,7 @@ class WebLanguages extends Disposable {
         if (!environment.options?.workspaceLanguages) return;
         const remote = documents(environment.options.workspaceLanguages, schemas);
         const subscriptions = this._register(new DisposableMap<ITextModel, DisposableStore>());
+        const schemaChanges = this._register(new Emitter<void>());
         const watch = (model: ITextModel) => {
             subscriptions.deleteAndDispose(model);
             if (!shouldSynchronizeModel(model) || !languages.includes(model.getLanguageId())) return;
@@ -68,16 +70,17 @@ class WebLanguages extends Disposable {
             };
             const scheduler = store.add(new RunOnceScheduler(() => validate().catch(onUnexpectedError), 300));
             store.add(model.onDidChangeContent(() => scheduler.schedule()));
+            if (model.getLanguageId() === 'json' || model.getLanguageId() === 'jsonc') {
+                store.add(schemaChanges.event(() => scheduler.schedule()));
+            }
             store.add(toDisposable(() => markers.remove(owner, [model.uri])));
             scheduler.schedule();
         };
-        const refreshSchemas = () => {
-            remote.resetSchemas();
-            for (const model of models.getModels()) {
-                if (model.getLanguageId() === 'json' || model.getLanguageId() === 'jsonc') watch(model);
-            }
+        const refreshSchemas = (uri?: string) => {
+            remote.resetSchemas(uri);
+            schemaChanges.fire();
         };
-        this._register(schemas.onDidChangeSchemaAssociations(refreshSchemas));
+        this._register(schemas.onDidChangeSchemaAssociations(() => refreshSchemas()));
         this._register(schemas.onDidChangeSchema(refreshSchemas));
         this._register(models.onModelAdded(watch));
         this._register(models.onModelRemoved(model => subscriptions.deleteAndDispose(model)));

@@ -7,7 +7,6 @@ export const workbench = 'vs/workbench/workbench.web.main.internal';
 export const webScripts = [
     'vs/editor/common/services/editorWebWorkerMain',
     'vs/workbench/contrib/notebook/common/services/notebookWebWorkerMain',
-    'vs/workbench/services/languageDetection/browser/languageDetectionWebWorkerMain',
     'vs/workbench/contrib/output/common/outputLinkComputerMain',
     'vs/workbench/contrib/mediaPreview/browser/imageEncoderWorkerMain',
     'vs/workbench/services/textMate/browser/backgroundTokenization/worker/textMateTokenizationWorker.workerMain',

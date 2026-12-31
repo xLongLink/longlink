@@ -60,6 +60,30 @@ test('cache eviction retries only the current version and never replays a stale 
     }
 });
 
+test('schema refresh sends only changed content and keeps the document synchronized', async () => {
+    const store = new DisposableStore();
+    const model = store.add(createTextModel('{}', 'json'));
+    const schemas = Registry.as<IJSONContributionRegistry>(Extensions.JSONContribution);
+    const messages: string[] = [];
+    const socket = { async send(message: object) { messages.push(JSON.stringify(message)); return { result: [] }; } };
+    const remote = documents(() => socket, schemas);
+    remote.watch(model, store);
+    try {
+        schemas.registerSchema('test://first#', { title: 'First schema' }, store);
+        schemas.registerSchema('test://second', { title: 'Second schema' }, store);
+        await remote.query(model, { action: 'validate' });
+        schemas.registerSchema('test://first#', { title: 'Replacement' }, store);
+        remote.resetSchemas('test://first#');
+        await remote.query(model, { action: 'validate' });
+        expect(messages[0]).toContain('Second schema');
+        expect(messages[1]).toContain('Replacement');
+        expect(messages[1]).not.toContain('Second schema');
+        expect(messages[1]).not.toContain('"text":"{}"');
+    } finally {
+        store.dispose();
+    }
+});
+
 test('completion edits convert UTF-16 ranges and strip snippet placeholders', () => {
     const edit = completion({
         label: 'color', insertTextFormat: 2,

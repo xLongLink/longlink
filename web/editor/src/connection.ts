@@ -118,53 +118,56 @@ export class Connection {
         return this.enqueue(() => this.request(message));
     }
 
-    async filmMedia(path: string, revision?: string, draft?: Uint8Array) {
-        await this.queue;
+    private async http(url: URL, init: RequestInit) {
+        const headers = new Headers(init.headers);
+        headers.set('Authorization', `Bearer ${this.credentials.token}`);
+        const signals = [this.closed.signal, AbortSignal.timeout(15000)];
+        if (init.signal) signals.push(init.signal);
+        const response = await fetch(url, { ...init, headers, redirect: 'error', signal: AbortSignal.any(signals) });
+        if (response.ok) return response;
+        const error: unknown = await response.json().catch(() => null);
+        if (isReply(error) && 'error' in error) throw new WorkspaceError(error.error, error.code);
+        throw new Error(`Workspace request failed (${response.status}).`);
+    }
+
+    private fileUrl(path: string) {
         const url = new URL('/v1/file', this.address);
         url.searchParams.set('path', path);
+        return url;
+    }
+
+    async filmMedia(path: string, revision?: string, draft?: Uint8Array) {
+        await this.queue;
+        const url = this.fileUrl(path);
         url.searchParams.set('filmMedia', 'true');
-        const headers = new Headers({ Authorization: `Bearer ${this.credentials.token}` });
-        if (!draft && revision) headers.set('If-Match', `"${revision}"`);
-        const response = await fetch(url, {
-            headers, redirect: 'error',
-            signal: AbortSignal.any([this.closed.signal, AbortSignal.timeout(15000)]),
+        const response = await this.http(url, {
+            headers: !draft && revision ? { 'If-Match': `"${revision}"` } : undefined,
             ...(draft && { method: 'POST', body: new Uint8Array(draft) })
         });
         const reply: unknown = await response.json();
-        if (!isReply(reply)) throw new Error('Unexpected server response.');
-        if ('error' in reply) throw new WorkspaceError(reply.error, reply.code);
-        if (!response.ok || !('clips' in reply)) throw new Error('Missing FilmCraft media list.');
+        if (!isReply(reply) || !('clips' in reply)) throw new Error('Missing FilmCraft media list.');
         return reply.clips;
     }
 
     async diff(input: DiffRequest) {
-        const response = await fetch(`${this.address}/v1/diff`, {
-            method: 'POST',
-            headers: { Authorization: `Bearer ${this.credentials.token}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify(input),
-            redirect: 'error',
-            signal: AbortSignal.any([this.closed.signal, AbortSignal.timeout(15000)])
-        });
-        if (!response.ok) throw new Error('Cannot compare documents.');
+        const limit = 16 * 1024 * 1024;
+        if (input.original.length + input.modified.length > limit) return undefined;
+        const body = new Blob([JSON.stringify(input)], { type: 'application/json' });
+        if (body.size > limit) return undefined;
+        const response = await this.http(new URL('/v1/diff', this.address), { method: 'POST', body });
         const result: unknown = await response.json();
         if (!isDiff(result)) throw new Error('Invalid document comparison.');
         return result;
     }
 
     private async search(message: Extract<Operation, { op: 'search' }>, signal?: AbortSignal) {
-        const signals = [this.closed.signal, AbortSignal.timeout(15000)];
-        if (signal) signals.push(signal);
-        const response = await fetch(`${this.address}/v1/search`, {
-            method: 'POST',
-            headers: { Authorization: `Bearer ${this.credentials.token}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify(message),
-            redirect: 'error',
-            signal: AbortSignal.any(signals)
+        const response = await this.http(new URL('/v1/search', this.address), {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(message), signal
         });
         const reply: unknown = await response.json();
         if (!isReply(reply)) throw new Error('Unexpected server response.');
         if ('error' in reply) throw new WorkspaceError(reply.error, reply.code);
-        if (!response.ok || !('hits' in reply)) throw new Error('Unexpected server response.');
+        if (!('hits' in reply)) throw new Error('Unexpected server response.');
         return reply;
     }
 
@@ -180,25 +183,18 @@ export class Connection {
     }
 
     private async transfer(message: FileRequest) {
-        const url = new URL('/v1/file', this.address);
-        url.searchParams.set('path', message.path);
-        const headers = new Headers({ Authorization: `Bearer ${this.credentials.token}` });
+        const url = this.fileUrl(message.path);
+        const headers = new Headers();
         if (message.op === 'importSpreadsheet') url.searchParams.set('xlsx', 'true');
         if (message.op === 'put') {
             url.searchParams.set('create', String(message.create));
             url.searchParams.set('overwrite', String(message.overwrite));
             if (message.revision) headers.set('If-Match', `"${message.revision}"`);
         }
-        const response = await fetch(url, {
-            headers, redirect: 'error',
-            signal: AbortSignal.any([this.closed.signal, AbortSignal.timeout(15000)]),
+        const response = await this.http(url, {
+            headers,
             ...(message.op === 'put' && { method: 'PUT', body: new Uint8Array(message.data) })
         });
-        if (!response.ok) {
-            const error: unknown = await response.json().catch(() => null);
-            if (isReply(error) && 'error' in error) throw new WorkspaceError(error.error, error.code);
-            throw new Error(`File transfer failed (${response.status}).`);
-        }
         const revision = /^"([a-f0-9]{64})"$/.exec(response.headers.get('etag') ?? '')?.[1];
         if (!revision) throw new Error('Missing file revision.');
         return { revision, data: new Uint8Array(await response.arrayBuffer()) };

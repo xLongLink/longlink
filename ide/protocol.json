@@ -9,8 +9,8 @@
       "title": "DiffRequest", "type": "object", "additionalProperties": false,
       "required": ["original", "modified", "ignoreTrimWhitespace", "computeMoves", "maxComputationTimeMs"],
       "properties": {
-        "original": { "type": "string", "maxLength": 1048576 },
-        "modified": { "type": "string", "maxLength": 1048576 },
+        "original": { "type": "string" },
+        "modified": { "type": "string" },
         "ignoreTrimWhitespace": { "type": "boolean" },
         "computeMoves": { "type": "boolean" },
         "extendToSubwords": { "type": "boolean" },
@@ -81,7 +81,7 @@
       "required": ["name", "status"],
       "properties": {
         "name": { "type": "string", "pattern": "^[^\\\\/\\u0000]+$" }, "terminal": { "type": "boolean" },
-        "editor": { "type": "integer", "minimum": 1, "default": 11 },
+        "editor": { "type": "integer", "minimum": 1, "default": 16 },
         "chats": { "enum": ["storage", "opencode"] },
         "gridcraft": { "type": "boolean" },
         "status": { "enum": ["running", "idle"] }
@@ -101,6 +101,21 @@
     "request": {
       "title": "Operation",
       "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["op", "markers"],
+          "properties": { "op": { "const": "conflicts" }, "markers": { "type": "array", "items": {
+            "type": "object", "additionalProperties": false, "required": ["line","text"],
+            "properties": { "line": { "type": "integer", "minimum": 1 }, "text": { "type": "string" } }
+          } } }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["op", "path"],
+          "properties": { "op": { "const": "configuration" }, "path": { "type": "string" } }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["op", "sample"],
+          "properties": { "op": { "const": "detect" }, "sample": { "type": "string", "maxLength": 10000 } }
+        },
         {
           "title": "LanguageRequest", "type": "object", "additionalProperties": false,
           "required": ["op", "action", "uri", "language", "version"],
@@ -197,6 +212,31 @@
     "reply": {
       "title": "Reply",
       "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["conflicts"],
+          "properties": { "conflicts": { "type": "array", "items": {
+            "title": "Conflict", "type": "object", "additionalProperties": false, "required": ["start", "separator", "end"],
+            "properties": {
+              "start": { "type": "integer", "minimum": 1 }, "base": { "type": "integer", "minimum": 1 },
+              "separator": { "type": "integer", "minimum": 1 }, "end": { "type": "integer", "minimum": 1 }
+            }
+          } } }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["configuration"],
+          "properties": {
+            "configuration": {
+              "type": "object", "propertyNames": { "enum": ["settings","tasks","launch","mcp"] },
+              "additionalProperties": {
+                "type": "object", "additionalProperties": false, "required": ["revision","values"],
+                "properties": {
+                  "revision": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+                  "values": { "type": "object" }
+                }
+              }
+            }
+          }
+        },
         {
           "type": "object", "additionalProperties": false, "required": ["result"],
           "properties": { "result": {} }

@@ -12,7 +12,8 @@ async function start(lifecycle = 'persistent', terminal?: '0' | '1', gridcraft?:
     dir = mkdtempSync(join(import.meta.dir, 'fixture-'));
     mkdirSync(join(dir, 'project'));
     writeFileSync(join(dir, 'project/note.txt'), 'original');
-    const child = Bun.spawn([process.execPath, join(import.meta.dir, '../src/server.ts'), join(dir, 'project')], {
+    const command = Bun.env.IDE_BIN ? [Bun.env.IDE_BIN] : [process.execPath, join(import.meta.dir, '../src/server.ts')];
+    const child = Bun.spawn([...command, join(dir, 'project')], {
         env: {
             PATH: Bun.env.PATH,
             TMPDIR: dir,
@@ -228,7 +229,7 @@ test('discovery and opening require credentials and an allowed origin', async ()
     await expect(send(await connect(), { token: 'wrong', workspace: 'project' })).rejects.toThrow('closed');
     await expect(send(await connect(), { token, workspace: 'unknown' })).rejects.toThrow('closed');
     await expect(connect('terminal')).rejects.toBeDefined();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 11 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 16 });
 });
 
 test('the hosted editor can connect to the local workspace with a token', async () => {
@@ -446,6 +447,51 @@ async function searchWorkspace(query: object) {
     return response.json();
 }
 
+test('merge analysis reports unsaved conflict lines without the common ancestor in either side', async () => {
+    await start();
+    const ws = await open();
+    const analyze = (source: string) => send(ws, {
+        op: 'conflicts', markers: source.split(/\r?\n/).map((text, index) => ({ line: index + 1, text }))
+    });
+    const text = '\r\n<<<<<<< HEAD\r\nlocal\r\n||||||| base\r\nold\r\n=======\r\nremote\r\n>>>>>>> other';
+    expect(await analyze(text)).toEqual({ conflicts: [{ start: 2, base: 4, separator: 6, end: 8 }] });
+    expect(await analyze('<<<<<<<< ours\n========\nadded\n>>>>>>>> theirs'))
+        .toEqual({ conflicts: [{ start: 1, separator: 2, end: 4 }] });
+    for (const malformed of [
+        '<<<<<<< a\n<<<<<<< b\n=======\n>>>>>>> c\n=======\n>>>>>>> d',
+        '<<<<<<< a\n=======\n=======\n>>>>>>> b',
+        '<<<<<<< a\n=======\n>>>>>>>> b',
+        '<<<<<<< a\n======='
+    ]) expect(await analyze(malformed)).toEqual({ conflicts: [] });
+});
+
+test('folder configuration reads JSONC together, skips symlinks and preserves disk revision checks', async () => {
+    await start();
+    const ws = await open();
+    const request = { op: 'configuration', path: '.vscode' };
+    expect(await send(ws, request)).toEqual({ configuration: {} });
+    const folder = join(dir, 'project/.vscode');
+    mkdirSync(folder);
+    const text = '\uFEFF{ // folder override\n "editor.tabSize": 8, }';
+    writeFileSync(join(folder, 'settings.json'), text);
+    writeFileSync(join(folder, 'tasks.json'), '{"tasks":[{"label":"test"}]}');
+    symlinkSync('settings.json', join(folder, 'launch.json'));
+    const revision = (await file('.vscode/settings.json')).headers.get('etag')!.slice(1, -1);
+    expect(await send(ws, request)).toEqual({ configuration: {
+        settings: { values: { 'editor.tabSize': 8 }, revision },
+        tasks: { values: { tasks: [{ label: 'test' }] }, revision: expect.any(String) }
+    } });
+    expect(await send(ws, { ...request, path: '../.vscode' })).toHaveProperty('error');
+});
+
+test('language detection uses the unsaved sample and declines short fragments', async () => {
+    await start();
+    const ws = await open();
+    const sample = '#!/usr/bin/env python3\nimport sys\nimport os\n\ndef main():\n    print(sys.argv)\n\nif __name__ == "__main__":\n    main()\n';
+    expect(await send(ws, { op: 'detect', sample })).toMatchObject({ result: ['py'] });
+    expect(await send(ws, { op: 'detect', sample: 'x' })).toEqual({ result: [] });
+});
+
 test('document comparisons return UTF-16 offsets and can ignore indentation alone', async () => {
     await start();
     const endpoint = url + 'v1/diff';
@@ -458,7 +504,11 @@ test('document comparisons return UTF-16 offsets and can ignore indentation alon
     expect(await (await compare('🏡 old', '🏡 new', false)).json()).toMatchObject({ changes: [[3, 6, 3, 6]] });
     expect(await (await compare('  word', 'word', true)).json()).toMatchObject({ changes: [] });
     expect(await (await compare('  word', 'word', false)).json()).toMatchObject({ changes: [[0, 2, 0, 0]] });
-    expect((await compare('a'.repeat(1048577), '', false)).status).toBe(400);
+    const prefix = 'a'.repeat(1048576) + '\n';
+    expect(await (await compare(prefix + 'old', prefix + 'new', false)).json()).toMatchObject({
+        changes: [[1048577, 1048580, 1048577, 1048580]]
+    });
+    expect((await compare('a'.repeat(16 * 1024 * 1024), '', false)).status).toBe(413);
 });
 
 test('language requests isolate unsaved versions, apply edits and drop closed documents', async () => {
@@ -487,6 +537,11 @@ test('language analysis respects JSON dialects and supplied schemas without load
     expect(await send(ws, { ...query, schemas, text: '{}' })).toMatchObject({
         result: [expect.objectContaining({ message: expect.stringContaining('title') })]
     });
+    const association = { uri: schemas[0].uri, fileMatch: ['a.json'] };
+    expect(await send(ws, { ...query, base: 1, schemas: [association] })).toMatchObject({
+        result: [expect.objectContaining({ message: expect.stringContaining('title') })]
+    });
+    expect(await send(ws, { ...query, base: 1, schemas: [] })).toEqual({ result: [] });
 });
 
 test('the IDE analyzes embedded CSS, paired tags and SCSS definitions in source coordinates', async () => {
@@ -695,7 +750,7 @@ function disconnect(ws: WebSocket, code = 1000) {
 
 test('keeps discovery compatible with strict clients until they request session support', async () => {
     await start();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 11 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 16 });
 });
 
 test('reattaches a detached task, replays output and preserves shell state without relaunching', async () => {

@@ -25,6 +25,7 @@ if CORRUPT=yes HOME="$fixture" PATH="$fixture:$PATH" sh < "$installer"; then
     exit 1
 fi
 if [[ ${1:-} == --browser ]]; then
+    IDE_BIN="$binary" bun test ide/tests/server.test.ts -t 'language detection'
     cmp "$installer" web/editor/dist/install.sh
     IDE_BIN="$binary" bash web/editor/tests/browser.sh
 fi

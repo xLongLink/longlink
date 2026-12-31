@@ -859,7 +859,7 @@ export class BrowserMain extends Disposable {
         }
 
         const configurationCache = new ConfigurationCache(
-            [Schemas.file, Schemas.vscodeUserData, Schemas.tmp] /* Cache all non native resources */,
+            [Schemas.file, Schemas.vscodeUserData, Schemas.tmp, 'vswork'],
             environmentService,
             fileService
         );

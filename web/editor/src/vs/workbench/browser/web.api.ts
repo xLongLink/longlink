@@ -29,7 +29,7 @@ import type { IFolderToOpen, IWorkspaceToOpen } from '@vswork/platform/window/co
 import type { ChatRequest, GitRequest, GitStatus, ProcessRequest, ProcessResult, WorkspaceChat, WorkspaceProcess } from '../../../protocol.js';
 import type { IAuthenticationProvider } from '../services/authentication/common/authentication.js';
 import type { EditorGroupLayout } from '../services/editor/common/editorGroupsService.js';
-import type { DiffRequest, DiffResult, LanguageRequest, Operation, Reply } from '../../../protocol.js';
+import type { DiffRequest, DiffResult, Operation, Reply } from '../../../protocol.js';
 import type {
     IEmbedderTerminalOptions,
     IEmbedderTerminalPty
@@ -271,13 +271,14 @@ export interface IWorkbenchConstructionOptions {
 
     /** Host-supplied storage for an API-backed workspace. */
     readonly workspaceFileSystem?: IFileSystemProvider;
+    readonly workspaceConfiguration?: (folder: URI) => Promise<Record<string, Record<string, unknown>>>;
     readonly workspaceGit?: (
         op: GitRequest['action'],
         resource?: URI,
         value?: string
     ) => Promise<GitStatus | { output: string }>;
-    readonly workspaceDiff?: (input: DiffRequest) => Promise<DiffResult>;
-    readonly workspaceLanguages?: () => { send(message: LanguageRequest): Promise<Reply> };
+    readonly workspaceDiff?: (input: DiffRequest) => Promise<DiffResult | undefined>;
+    readonly workspaceLanguages?: () => { send(message: Extract<Operation, { op: 'language' | 'detect' | 'conflicts' }>): Promise<Reply> };
     readonly workspacePackages?: (folder: URI) => Promise<Record<string, string>>;
     readonly workspaceSearch?: (
         folder: URI,

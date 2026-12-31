@@ -20,6 +20,7 @@ function offsets(edit: StringEdit | ComputedDiff['edits'], left: number, right: 
 }
 
 export function compare(input: DiffRequest): DiffResult {
+    if (input.original === input.modified) return { quitEarly: false, changes: [], moves: [] };
     const result = computer.computeDiff(input.original, input.modified, {
         maxComputationTimeMs: Math.min(input.maxComputationTimeMs || 250, 250),
         computeMoves: input.computeMoves,

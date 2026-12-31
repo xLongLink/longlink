@@ -15,8 +15,11 @@ import {
     writeFileSync
 } from 'node:fs';
 import { basename, dirname, join, relative, sep } from 'node:path';
+import { parse } from 'jsonc-parser';
 
 import { filmMedia, importSpreadsheet } from './artcraft';
+import { parseConflicts } from './conflicts';
+import { detect } from './detection';
 import { git } from './git';
 import type { FileChange, Operation, Reply } from './protocol';
 import { search } from './search';
@@ -206,12 +209,31 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
 
     function execute(request: Exclude<Operation, { op: 'language' }>, signal?: AbortSignal): Reply | Promise<Reply> {
         if (request.op === 'refresh') return refresh(request);
+        if (request.op === 'detect') return detect(request.sample);
+        if (request.op === 'conflicts') return { conflicts: parseConflicts(request.markers) };
         const { path, op } = request;
         if (op === 'packages') {
             const lock = resolvePath(path ? `${path}/package-lock.json` : 'package-lock.json');
             return { packages: lockedPackages(lock) };
         }
         const target = resolvePath(path);
+        if (op === 'configuration') {
+            const configuration: Extract<Reply, { configuration: unknown }>['configuration'] = {};
+            if (basename(target) !== '.vscode') return { error: 'Invalid configuration folder.' };
+            if (!lstatSync(target, { throwIfNoEntry: false })?.isDirectory()) return { configuration };
+            const entries = list(path, target);
+            for (const key of ['settings', 'tasks', 'launch', 'mcp']) {
+                const name = `${key}.json`;
+                if (!entries.some(entry => entry.name === name && entry.isFile())) continue;
+                const file = resolvePath(`${path}/${name}`);
+                if (lstatSync(file).size > binaryLimit) continue;
+                const bytes = readFileSync(file);
+                const raw: unknown = parse(bytes.toString('utf8').replace(/^\uFEFF/, ''), [], { allowTrailingComma: true });
+                const values = raw && typeof raw === 'object' && !Array.isArray(raw) ? { ...raw } : {};
+                configuration[key] = { values, revision: Bun.SHA256.hash(bytes, 'hex') };
+            }
+            return { configuration };
+        }
         if (op === 'git') {
             return git(root, request);
         }

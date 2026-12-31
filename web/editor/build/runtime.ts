@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 
+import { existsSync } from 'node:fs';
 import { copyFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -26,8 +27,6 @@ export function runtimeFiles() {
             '!**/node_modules/@xterm/xterm/src/**',
             '!**/node_modules/@xterm/addon-{clipboard,image,ligatures,progress,search,unicode11,webgl}/{src,out}/**',
             '!**/node_modules/@xterm/addon-search/fixtures/**',
-            '**/node_modules/@vscode/vscode-languagedetection/model/**',
-            '**/node_modules/@vscode/tree-sitter-wasm/wasm/**',
             '!**/package-lock.json',
             '!**/{test,tests}/**',
             '!node_modules/**/node_modules/**'
@@ -39,6 +38,8 @@ export function runtimeFiles() {
         const prefix = path.join('node_modules', name);
         for (const relative of assets.scanSync({ cwd: source })) {
             const target = path.join(prefix, relative).replaceAll('\\', '/');
+            const grammar = /^node_modules\/@vscode\/tree-sitter-wasm\/wasm\/tree-sitter-(.+)\.wasm$/.exec(target);
+            if (grammar && !existsSync(path.join(import.meta.dir, '../src/vs/editor/common/languages/highlights', `${grammar[1]}.scm`))) continue;
             if (includeDependency(target)) {
                 files.set(target, path.join(source, relative));
             }

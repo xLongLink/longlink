@@ -27,10 +27,10 @@ import { StringText } from '../../common/core/text/abstractText.js';
 import { IDocumentDiff, IDocumentDiffProviderOptions } from '../../common/diff/documentDiffProvider.js';
 import { IChange } from '../../common/diff/legacyLinesDiffComputer.js';
 import { ILinesDiffComputerOptions, MovedText } from '../../common/diff/linesDiffComputer.js';
-import { DetailedLineRangeMapping, LineRangeMapping, lineRangeMappingFromRangeMappings, RangeMapping } from '../../common/diff/rangeMapping.js';
+import { DetailedLineRangeMapping, LineRangeMapping, lineRangeMappingFromRangeMappings, lineRangeMappingToChange, RangeMapping } from '../../common/diff/rangeMapping.js';
 import * as languages from '../../common/languages.js';
 import { ILanguageConfigurationService } from '../../common/languages/languageConfigurationRegistry.js';
-import { ITextModel } from '../../common/model.js';
+import { EndOfLinePreference, ITextModel } from '../../common/model.js';
 import { isCompletionsEnabledWithTextResourceConfig } from '../../common/services/completionsEnablement.js';
 import { IDiffAlgorithmOptions } from '../../common/services/diffTiming.js';
 import { EditorWorker } from '../../common/services/editorWebWorker.js';
@@ -65,6 +65,10 @@ function canSyncModel(modelService: IModelService, resource: URI): boolean {
         return false;
     }
     return true;
+}
+
+function workspaceResource(uri: URI) {
+    return uri.scheme === 'vswork' || uri.scheme === 'vswork-git';
 }
 
 export class EditorWorkerService extends Disposable implements IEditorWorkerService {
@@ -155,11 +159,10 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
     ): Promise<IDocumentDiff | null> {
         const left = this._modelService.getModel(original);
         const right = this._modelService.getModel(modified);
-        const workspace = (uri: URI) => uri.scheme === 'vswork' || uri.scheme === 'vswork-git';
-        if (this.workspaceDiff && workspace(original) && workspace(modified) && algorithm !== 'legacy' && !verify &&
-            left && right && left.getValueLength() <= 1048576 && right.getValueLength() <= 1048576) {
-            const a = new StringText(left.getLinesContent().join('\n'));
-            const b = new StringText(right.getLinesContent().join('\n'));
+        if (this.workspaceDiff && workspaceResource(original) && workspaceResource(modified) && algorithm !== 'legacy' && !verify &&
+            left && right && !left.isTooLargeForSyncing() && !right.isTooLargeForSyncing()) {
+            const a = new StringText(left.getValue(EndOfLinePreference.LF));
+            const b = new StringText(right.getValue(EndOfLinePreference.LF));
             const version = [left.getVersionId(), right.getVersionId()];
             const result = await this.workspaceDiff({
                 original: a.value, modified: b.value, computeMoves: options.computeMoves,
@@ -167,6 +170,7 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
                 maxComputationTimeMs: options.maxComputationTimeMs
             });
             if (left.isDisposed() || right.isDisposed() || left.getVersionId() !== version[0] || right.getVersionId() !== version[1]) return null;
+            if (!result) return this.computeWorkerDiff(original, modified, options, algorithm, verify);
             const mapping = ([x, y, u, v]: [number, number, number, number]) => {
                 if (x > y || u > v || y > a.value.length || v > b.value.length) throw new Error('Invalid diff range.');
                 return new RangeMapping(a.getTransformer().getRange(new OffsetRange(x, y)), b.getTransformer().getRange(new OffsetRange(u, v)));
@@ -183,6 +187,10 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
                 })
             };
         }
+        return this.computeWorkerDiff(original, modified, options, algorithm, verify);
+    }
+
+    private async computeWorkerDiff(original: URI, modified: URI, options: IDocumentDiffProviderOptions, algorithm: DiffAlgorithmName, verify?: boolean) {
         const worker = await this._workerWithResources([original, modified], /* forceLargeModels */ true);
         const result = await worker.$computeDiff(original.toString(), modified.toString(), options, algorithm, verify);
         if (!result) {
@@ -229,6 +237,12 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
         modified: URI,
         ignoreTrimWhitespace: boolean
     ): Promise<IChange[] | null> {
+        if (this.workspaceDiff && workspaceResource(original) && workspaceResource(modified)) {
+            const diff = await this.computeDiff(original, modified, {
+                ignoreTrimWhitespace, computeMoves: false, maxComputationTimeMs: 1000
+            }, 'advanced');
+            return diff ? diff.changes.map(lineRangeMappingToChange) : null;
+        }
         const options = this._diffAlgorithmRollout.start('dirtyDiff', modified);
         const sw = StopWatch.create();
         const worker = await this._workerWithResources([original, modified]);

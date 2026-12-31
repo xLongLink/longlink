@@ -65,28 +65,4 @@ export type AutomaticLanguageDetectionLikelyWrongClassification = {
     };
 };
 
-export const LanguageDetectionStatsId = 'automaticlanguagedetection.stats';
-
-export interface ILanguageDetectionStats {
-    languages: string;
-    confidences: string;
-    timeSpent: number;
-}
-
-export type LanguageDetectionStatsClassification = {
-    owner: 'TylerLeonhardt';
-    comment: 'Used to determine how definitive language detection is and how long it takes.';
-    languages: {
-        classification: 'SystemMetaData';
-        purpose: 'FeatureInsight';
-        comment: 'The languages the model supports.';
-    };
-    confidences: {
-        classification: 'SystemMetaData';
-        purpose: 'FeatureInsight';
-        comment: 'The confidences of those languages.';
-    };
-    timeSpent: { classification: 'SystemMetaData'; purpose: 'FeatureInsight'; comment: 'How long the operation took.' };
-};
-
 //#endregion
