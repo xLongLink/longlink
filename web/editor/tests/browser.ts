@@ -9,10 +9,10 @@ try {
     const server = serve(Number(Bun.env.WEB_TEST_PORT ?? 5173));
     try {
         const page = await browser.newPage({ colorScheme: 'dark' });
-        const shutdownErrors: string[] = [];
-        page.on('console', message => {
-            if (message.type() === 'error' && /join\.(stopExtensionHosts|drainExtensionLocks)/.test(message.text())) {
-                shutdownErrors.push(message.text());
+        const hostRequests: string[] = [];
+        page.on('request', request => {
+            if (/webWorkerExtensionHostIframe|extensionHostWorkerMain/.test(request.url())) {
+                hostRequests.push(request.url());
             }
         });
         await page.addInitScript(() => {
@@ -213,7 +213,7 @@ try {
         await first.getByRole('button', { name: 'Back', exact: true }).click();
         if (await address.inputValue() !== url) throw new Error('Browser did not restore the previous address.');
         await first.frameLocator('iframe[title="Simple Browser"]').getByText(/"status":"ok"/).waitFor();
-        if (shutdownErrors.length) throw new Error(shutdownErrors.join('\n'));
+        if (hostRequests.length) throw new Error(`Unexpected extension host requests: ${hostRequests.join(', ')}`);
     } finally {
         await server.stop(true);
     }
