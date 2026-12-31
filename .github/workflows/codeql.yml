@@ -20,7 +20,7 @@ on:
         - cron: '37 18 * * 0'
 
 concurrency:
-    group: codeql-${{ github.event.pull_request.number || github.run_id }}
+    group: codeql-${{ github.event_name }}-${{ github.ref }}
     cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
