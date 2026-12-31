@@ -9,7 +9,7 @@ import { workspaceRoot } from './cli';
 import { createChats, openCodeMode } from './chats';
 import { createProcesses } from './processes';
 import type { Credentials, Operation, TerminalInput, Workspace } from './protocol';
-import { createWorkspace } from './workspace';
+import { binaryLimit, createWorkspace } from './workspace';
 
 type Client = ServerWebSocket<{
     pending?: boolean;
@@ -67,8 +67,6 @@ function operation(value: unknown): value is Operation {
     switch (value.op) {
         case 'processes':
             return terminals && (!value.action || !!value.id);
-        case 'importSpreadsheet':
-            return !!gridcraft;
         case 'git':
             return terminals && (!value.value || (value.value.length <= 16384 && !value.value.includes('\0')));
         case 'search':
@@ -84,7 +82,7 @@ function operation(value: unknown): value is Operation {
 const server = Bun.serve<Client['data']>({
     hostname: '127.0.0.1',
     port: Number(Bun.env.PORT ?? 8787),
-    maxRequestBodySize: 512 * 1024,
+    maxRequestBodySize: binaryLimit,
     async fetch(req, server) {
         const { pathname: path, searchParams } = new URL(req.url);
         const from = req.headers.get('origin');
@@ -93,7 +91,9 @@ const server = Bun.serve<Client['data']>({
         }
         const headers = {
             'Access-Control-Allow-Origin': origin,
-            'Access-Control-Allow-Headers': 'Authorization',
+            'Access-Control-Allow-Headers': 'Authorization, Content-Type, If-Match',
+            'Access-Control-Allow-Methods': 'GET, PUT, POST, OPTIONS',
+            'Access-Control-Expose-Headers': 'ETag',
             'Cache-Control': 'no-store'
         };
         if (req.method === 'OPTIONS') {
@@ -112,21 +112,27 @@ const server = Bun.serve<Client['data']>({
         if (req.headers.get('authorization') !== `Bearer ${token}`) {
             return new Response(null, { status: 401, headers });
         }
-        if (path === '/v1/chats') {
-            server.timeout(req, 0);
-            chats ??= createChats(root, terminals);
+        if (path === '/v1/chats' || path === '/v1/file') {
             clearTimeout(shutdown);
             requests++;
-            return chats(req, headers).finally(() => {
+            try {
+                if (path === '/v1/file') return await workspace.file(req, searchParams, headers);
+                if (req.method === 'POST' && Number(req.headers.get('content-length') ?? Infinity) > 512 * 1024) {
+                    return new Response(null, { status: 413, headers });
+                }
+                server.timeout(req, 0);
+                chats ??= createChats(root, terminals);
+                return await chats(req, headers);
+            } finally {
                 requests--;
                 scheduleShutdown();
-            });
+            }
         }
         if (path === '/v1/workspace') {
             const info: Workspace = {
                 name,
                 ...(searchParams.has('chats') && { chats: await openCodeMode(terminals) ? 'opencode' : 'storage' }),
-                editor: 3,
+                editor: 4,
                 status: clients.size ? 'running' : 'idle',
                 ...(terminals && { terminal: true }),
                 ...(gridcraft && { gridcraft: true })

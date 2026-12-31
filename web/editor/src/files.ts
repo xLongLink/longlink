@@ -1,4 +1,4 @@
-import { Connection, WorkspaceError } from './connection';
+import { Connection, type FileRequest, WorkspaceError } from './connection';
 import type { Operation, Reply } from './protocol';
 
 export interface Resource {
@@ -53,7 +53,7 @@ async function listFolders(socket: Transport, paths: string[]): Promise<(string[
 export function workspaceFiles(
     engine: Pick<Engine, 'files' | 'Emitter' | 'Event'>,
     root: Resource,
-    session: () => Transport
+    session: () => Pick<Connection, 'send' | 'file'>
 ) {
     const { files } = engine;
     const changes = new engine.Emitter<Change[]>();
@@ -79,8 +79,11 @@ export function workspaceFiles(
         throw files.createError('Outside this workspace.', files.errors.FileNotFound);
     }
 
-    async function request(message: Operation) {
+    async function request(message: Operation | FileRequest) {
         try {
+            if (message.op === 'bytes' || message.op === 'put' || message.op === 'importSpreadsheet') {
+                return await session().file(message);
+            }
             return await session().send(message);
         } catch (error) {
             if (error instanceof WorkspaceError && error.code && errors[error.code]) {
@@ -127,7 +130,7 @@ export function workspaceFiles(
         if (!('data' in reply) || !reply.data) {
             throw new Error('Missing converted spreadsheet.');
         }
-        return Uint8Array.fromBase64(reply.data);
+        return reply.data;
     }
 
     const provider = {
@@ -166,14 +169,14 @@ export function workspaceFiles(
             }
             revisions.set(path, reply.revision);
             seen(path);
-            return Uint8Array.fromBase64(reply.data);
+            return reply.data;
         },
         async writeFile(uri: Resource, content: Uint8Array, options: { create: boolean; overwrite: boolean }) {
             const path = relative(uri);
             const reply = await request({
                 op: 'put',
                 path,
-                data: content.toBase64(),
+                data: content,
                 create: options.create,
                 overwrite: options.overwrite,
                 revision: options.overwrite ? revisions.get(path) : undefined

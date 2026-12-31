@@ -52,21 +52,13 @@ export type Operation =
       revision?: string;
     }
   | {
-      op: "stat" | "list" | "bytes" | "mkdir" | "delete" | "importSpreadsheet";
+      op: "stat" | "list" | "mkdir" | "delete";
       path: string;
     }
   | {
       op: "rename";
       path: string;
       to: string;
-    }
-  | {
-      op: "put";
-      path: string;
-      create: boolean;
-      overwrite: boolean;
-      data: string;
-      revision?: string;
     };
 export type Reply =
   | ProcessResult
@@ -89,10 +81,6 @@ export type Reply =
       mtime: number;
       ctime: number;
       size: number;
-    }
-  | {
-      data?: string;
-      revision: string;
     }
   | {
       ok: true;
