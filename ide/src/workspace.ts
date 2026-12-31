@@ -135,19 +135,23 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
             mkdirSync(target);
             return { ok: true };
         }
-        if (op === 'write') {
+        if (op === 'write' || op === 'put') {
             const data = Buffer.from(request.data, 'base64');
             if (data.length > binaryLimit || data.toString('base64') !== request.data) {
                 return { error: 'Invalid or oversized file.' };
             }
-            if (request.revision === null) {
+            const create = op === 'put' ? request.create : request.revision === null;
+            const overwrite = op === 'put' ? request.overwrite : request.revision !== null;
+            const stat = lstatSync(target, { throwIfNoEntry: false });
+            if (!stat) {
+                if (!create || (overwrite && request.revision != null)) return { error: 'File missing.', code: 'ENOENT' };
                 return write(target, data, undefined);
             }
-            const stat = lstatSync(target);
+            if (!overwrite) return { error: 'File already exists.', code: 'EEXIST' };
             if (!stat.isFile() || stat.size > binaryLimit) {
                 return { error: 'Invalid or oversized file.' };
             }
-            if (Bun.SHA256.hash(readFileSync(target), 'hex') !== request.revision) {
+            if (request.revision != null && Bun.SHA256.hash(readFileSync(target), 'hex') !== request.revision) {
                 return { error: 'File changed on disk. Compare your edits before saving.', code: 'ESTALE' };
             }
             return write(target, data, stat.mode);

@@ -228,6 +228,26 @@ test('the hosted editor can connect to the local workspace with a token', async 
     expect(await response.json()).toMatchObject({ name: 'project' });
 });
 
+test('the IDE enforces create, overwrite and stale revision policy in one operation', async () => {
+    await start();
+    const ws = await open();
+    const file = join(dir, 'project/report');
+    const put = { op: 'put', path: 'report', data: 'YQ==', create: false, overwrite: true };
+
+    expect(await send(ws, put)).toMatchObject({ code: 'ENOENT' });
+    const create = { ...put, create: true, overwrite: false };
+    expect(await send(ws, create)).toHaveProperty('revision');
+    expect(await send(ws, create)).toMatchObject({ code: 'EEXIST' });
+    expect(await send(ws, { ...put, data: 'Yg==' })).toHaveProperty('revision');
+    expect(readFileSync(file, 'utf8')).toBe('b');
+    expect(await send(ws, { ...put, revision: 'stale' })).toMatchObject({ code: 'ESTALE' });
+    expect(readFileSync(file, 'utf8')).toBe('b');
+    rmSync(file);
+    expect(await send(ws, { ...put, create: true, revision: 'stale' })).toMatchObject({ code: 'ENOENT' });
+    expect(await send(ws, { ...put, create: true })).toHaveProperty('revision');
+    expect(readFileSync(file, 'utf8')).toBe('a');
+});
+
 test('binary file operations preserve bytes and never replace a conflicting destination', async () => {
     await start();
     const ws = await open();
