@@ -33,6 +33,33 @@ test('initial sync, incremental edits, reconnect and disposal follow the live mo
     expect(messages.at(-1)).toMatchObject({ action: 'close' });
 });
 
+test('cache eviction retries only the current version and never replays a stale edit command', async () => {
+    const store = new DisposableStore();
+    const model = store.add(createTextModel('p {}', 'css'));
+    const messages: object[] = [];
+    const socket = {
+        async send(message: object) {
+            messages.push(message);
+            if ('base' in message) throw Object.assign(new Error('Resend document.'), { code: 'ESYNC' });
+            return { result: [] };
+        }
+    };
+    const remote = documents(() => socket, Registry.as<IJSONContributionRegistry>(Extensions.JSONContribution));
+    remote.watch(model, store);
+    try {
+        await remote.query(model, { action: 'validate' });
+        const edit = remote.query(model, { action: 'format' });
+        model.applyEdits([{ range: new Range(1, 1, 1, 2), text: 'main' }]);
+        await expect(edit).rejects.toMatchObject({ name: 'Canceled' });
+        expect(messages).toHaveLength(2);
+        await remote.query(model, { action: 'validate' });
+        await remote.query(model, { action: 'symbols' });
+        expect(messages.at(-1)).toMatchObject({ action: 'symbols', text: 'main {}' });
+    } finally {
+        store.dispose();
+    }
+});
+
 test('completion edits convert UTF-16 ranges and strip snippet placeholders', () => {
     const edit = completion({
         label: 'color', insertTextFormat: 2,
