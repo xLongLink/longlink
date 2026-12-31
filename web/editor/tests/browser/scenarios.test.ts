@@ -11,13 +11,13 @@ const other = Number(Bun.env.SECOND_TEST_PORT);
 const browser = await chromium.launch();
 const server = serve(Number(Bun.env.WEB_TEST_PORT));
 let page: Page;
-const shutdownErrors: string[] = [];
+const hostRequests: string[] = [];
 
 beforeEach(async () => {
     page = await browser.newPage({ colorScheme: 'dark' });
-    page.on('console', message => {
-        if (message.type() === 'error' && /join\.(stopExtensionHosts|drainExtensionLocks)/.test(message.text())) {
-            shutdownErrors.push(message.text());
+    page.on('request', request => {
+        if (/webWorkerExtensionHostIframe|extensionHostWorkerMain/.test(request.url())) {
+            hostRequests.push(request.url());
         }
     });
     await page.addInitScript(() => {
@@ -35,7 +35,7 @@ beforeEach(async () => {
 
 afterEach(async () => {
     await page.close();
-    if (shutdownErrors.length) throw new Error(shutdownErrors.splice(0).join('\n'));
+    if (hostRequests.length) throw new Error(`Unexpected extension host requests: ${hostRequests.splice(0).join(', ')}`);
 });
 
 afterAll(async () => {

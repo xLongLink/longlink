@@ -103,7 +103,6 @@ import {
     IWorkbenchExtensionManagementService
 } from '../../../../../src/vs/workbench/services/extensionManagement/common/extensionManagement.js';
 import { ExtensionManagementService } from '../../../../../src/vs/workbench/services/extensionManagement/common/extensionManagementService.js';
-import { filterEnabledExtensions } from '../../../../../src/vs/workbench/services/extensions/common/abstractExtensionService.js';
 import {
     ExtensionManifestPropertiesService,
     EXTENSIONS_SUPPORT_AGENTS_WINDOW,
@@ -2010,11 +2009,8 @@ suite('ExtensionEnablementService Test', () => {
         installed.push(typescript, browserOnly, repositories);
         testObject = disposableStore.add(new TestExtensionEnablementService(instantiationService));
         await testObject.waitUntilInitialized();
-        const descriptions = installed.map((extension) => toExtensionDescription(extension));
         const enabled = () =>
-            filterEnabledExtensions(new NullLogService(), testObject, descriptions, false).map(
-                (extension) => extension.identifier.value
-            );
+            installed.filter((extension) => testObject.isEnabled(extension)).map((extension) => extension.identifier.id);
         await trust.workspaceTrustInitialized;
         assert.strictEqual(testObject.getEnablementState(typescript), EnablementState.DisabledByTrustRequirement);
         assert.deepStrictEqual(enabled(), ['ms-vscode.remote-repositories']);
@@ -2679,12 +2675,7 @@ suite('ExtensionEnablementService Test', () => {
                 },
                 { type: ExtensionType.System }
             );
-            const enabled = filterEnabledExtensions(
-                new NullLogService(),
-                testObject,
-                [toExtensionDescription(npm)],
-                false
-            );
+            const enabled = testObject.isEnabled(npm) ? [toExtensionDescription(npm)] : [];
             const taskDefinitions = ExtensionsRegistry.getExtensionPoints().find(
                 (point) => point.name === 'taskDefinitions'
             );
