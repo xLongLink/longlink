@@ -26,7 +26,7 @@ export async function discover(address: string, token: string): Promise<Workspac
     }
     const data: unknown = await response.json();
     if (!isWorkspace(data)) throw new Error('Invalid workspace response.');
-    if (data.editor !== 4) throw new Error('Update longlink-ide and reconnect to open this workspace.');
+    if (data.editor !== 5) throw new Error('Update longlink-ide and reconnect to open this workspace.');
     return data;
 }
 
@@ -113,8 +113,26 @@ export class Connection {
         this.queue = this.initial;
     }
 
-    send(message: Operation) {
+    send(message: Operation, signal?: AbortSignal) {
+        if (message.op === 'search') return this.search(message, signal);
         return this.enqueue(() => this.request(message));
+    }
+
+    private async search(message: Extract<Operation, { op: 'search' }>, signal?: AbortSignal) {
+        const signals = [this.closed.signal, AbortSignal.timeout(15000)];
+        if (signal) signals.push(signal);
+        const response = await fetch(`${this.address}/v1/search`, {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${this.credentials.token}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify(message),
+            redirect: 'error',
+            signal: AbortSignal.any(signals)
+        });
+        const reply: unknown = await response.json();
+        if (!isReply(reply)) throw new Error('Unexpected server response.');
+        if ('error' in reply) throw new WorkspaceError(reply.error, reply.code);
+        if (!response.ok || !('hits' in reply)) throw new Error('Unexpected server response.');
+        return reply;
     }
 
     private enqueue<T>(run: () => Promise<T>) {

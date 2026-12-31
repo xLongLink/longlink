@@ -101,7 +101,7 @@ class WorkspaceSearch implements ISearchResultProvider {
                 exclude,
                 ignoreGlobCase: query.ignoreGlobCase || folder.ignoreGlobCase,
                 limit: 'exists' in query && query.exists ? 0 : query.maxResults === undefined ? undefined : query.maxResults - count
-            });
+            }, token);
             limitHit ||= found.limited;
             const matches = new Map<string, IFileMatch>();
             for (const hit of found.hits) {

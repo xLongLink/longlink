@@ -67,7 +67,7 @@ class WorkspaceSymbols extends Disposable {
         this._register(WorkspaceSymbolProviderRegistry.register({
             async provideWorkspaceSymbols(query, token) {
                 if (token.isCancellationRequested) return [];
-                const hits = await search(query);
+                const hits = await search(query, token);
                 return token.isCancellationRequested ? [] : hits.map(({ name, uri, line, start, end }) => ({
                     name, kind: SymbolKind.Object,
                     location: { uri, range: new Range(line + 1, start + 1, line + 1, end + 1) }

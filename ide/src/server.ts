@@ -112,13 +112,21 @@ const server = Bun.serve<Client['data']>({
         if (req.headers.get('authorization') !== `Bearer ${token}`) {
             return new Response(null, { status: 401, headers });
         }
-        if (path === '/v1/chats' || path === '/v1/file') {
+        if (path === '/v1/chats' || path === '/v1/file' || path === '/v1/search') {
             clearTimeout(shutdown);
             requests++;
             try {
                 if (path === '/v1/file') return await workspace.file(req, searchParams, headers);
                 if (req.method === 'POST' && Number(req.headers.get('content-length') ?? Infinity) > 512 * 1024) {
                     return new Response(null, { status: 413, headers });
+                }
+                if (path === '/v1/search') {
+                    if (req.method !== 'POST') return new Response(null, { status: 405, headers });
+                    const query: unknown = await req.json().catch(() => null);
+                    if (!operation(query) || query.op !== 'search') {
+                        return Response.json({ error: 'Invalid search.' }, { status: 400, headers });
+                    }
+                    return Response.json(await workspace.handle(query, req.signal), { headers });
                 }
                 server.timeout(req, 0);
                 chats ??= createChats(root, terminals);
@@ -132,7 +140,7 @@ const server = Bun.serve<Client['data']>({
             const info: Workspace = {
                 name,
                 ...(searchParams.has('chats') && { chats: await openCodeMode(terminals) ? 'opencode' : 'storage' }),
-                editor: 4,
+                editor: 5,
                 status: clients.size ? 'running' : 'idle',
                 ...(terminals && { terminal: true }),
                 ...(gridcraft && { gridcraft: true })
@@ -180,7 +188,7 @@ const server = Bun.serve<Client['data']>({
                         else terminal.resize(value.columns, value.rows);
                         return;
                     }
-                } else if (!client.data.pending && operation(value)) {
+                } else if (!client.data.pending && operation(value) && value.op !== 'search') {
                     void send(client, value);
                     return;
                 }

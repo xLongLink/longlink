@@ -86,13 +86,13 @@ test('rejects malformed discovery and file replies, then recovers on the same co
             if (server.upgrade(req)) {
                 return;
             }
+            if (req.method === 'POST') return Response.json({ hits: [{ path: 'a', text: 'x' }], limited: false });
             return Response.json([{ name: 9, status: 'idle' }]);
         },
         websocket: {
             message(ws, raw) {
                 if (raw.toString().includes('"stat"')) ws.send('{"directory":"false"}');
                 else if (raw.toString().includes('status')) ws.send('{"branch":"main","count":1,"files":[{"path":"a/../b","staged":true,"state":"M","original":"head","modified":"index"}]}');
-                else if (raw.toString().includes('search')) ws.send('{"hits":[{"path":"a","text":"x"}],"limited":false}');
                 else ws.send('{"entries":[]}');
             }
         }
@@ -106,6 +106,37 @@ test('rejects malformed discovery and file replies, then recovers on the same co
         await expect(socket.send({ op: 'search', path: '' })).rejects.toThrow('Unexpected server response');
         expect(await socket.send({ op: 'list', path: '' })).toEqual({ entries: [] });
     } finally {
+        socket.close();
+        await server.stop(true);
+    }
+});
+
+test('an unfinished search leaves the workspace available and can be cancelled independently', async () => {
+    const started = Promise.withResolvers<void>();
+    const stopped = Promise.withResolvers<void>();
+    const server = Bun.serve({
+        hostname: '127.0.0.1',
+        port: 0,
+        async fetch(req, server) {
+            if (server.upgrade(req)) return;
+            req.signal.addEventListener('abort', () => stopped.resolve(), { once: true });
+            started.resolve();
+            await stopped.promise;
+            return new Response(null);
+        },
+        websocket: { message(ws) { ws.send('{"entries":[]}'); } }
+    });
+    const socket = new Connection(server.url.origin, credentials, () => {});
+    const controller = new AbortController();
+    try {
+        const search = socket.send({ op: 'search', path: '' }, controller.signal);
+        await started.promise;
+        expect(await socket.send({ op: 'list', path: '' })).toEqual({ entries: [] });
+        controller.abort();
+        await expect(search).rejects.toMatchObject({ name: 'AbortError' });
+        await stopped.promise;
+    } finally {
+        stopped.resolve();
         socket.close();
         await server.stop(true);
     }
