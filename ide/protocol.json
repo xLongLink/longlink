@@ -81,7 +81,7 @@
       "required": ["name", "status"],
       "properties": {
         "name": { "type": "string", "pattern": "^[^\\\\/\\u0000]+$" }, "terminal": { "type": "boolean" },
-        "editor": { "type": "integer", "minimum": 1, "default": 11 },
+        "editor": { "type": "integer", "minimum": 1, "default": 12 },
         "chats": { "enum": ["storage", "opencode"] },
         "gridcraft": { "type": "boolean" },
         "status": { "enum": ["running", "idle"] }
@@ -101,6 +101,10 @@
     "request": {
       "title": "Operation",
       "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["op", "sample"],
+          "properties": { "op": { "const": "detect" }, "sample": { "type": "string", "maxLength": 10000 } }
+        },
         {
           "title": "LanguageRequest", "type": "object", "additionalProperties": false,
           "required": ["op", "action", "uri", "language", "version"],

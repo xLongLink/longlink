@@ -26,7 +26,6 @@ export function runtimeFiles() {
             '!**/node_modules/@xterm/xterm/src/**',
             '!**/node_modules/@xterm/addon-{clipboard,image,ligatures,progress,search,unicode11,webgl}/{src,out}/**',
             '!**/node_modules/@xterm/addon-search/fixtures/**',
-            '**/node_modules/@vscode/vscode-languagedetection/model/**',
             '**/node_modules/@vscode/tree-sitter-wasm/wasm/**',
             '!**/package-lock.json',
             '!**/{test,tests}/**',

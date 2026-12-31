@@ -12,7 +12,8 @@ async function start(lifecycle = 'persistent', terminal?: '0' | '1', gridcraft?:
     dir = mkdtempSync(join(import.meta.dir, 'fixture-'));
     mkdirSync(join(dir, 'project'));
     writeFileSync(join(dir, 'project/note.txt'), 'original');
-    const child = Bun.spawn([process.execPath, join(import.meta.dir, '../src/server.ts'), join(dir, 'project')], {
+    const command = Bun.env.IDE_BIN ? [Bun.env.IDE_BIN] : [process.execPath, join(import.meta.dir, '../src/server.ts')];
+    const child = Bun.spawn([...command, join(dir, 'project')], {
         env: {
             PATH: Bun.env.PATH,
             TMPDIR: dir,
@@ -228,7 +229,7 @@ test('discovery and opening require credentials and an allowed origin', async ()
     await expect(send(await connect(), { token: 'wrong', workspace: 'project' })).rejects.toThrow('closed');
     await expect(send(await connect(), { token, workspace: 'unknown' })).rejects.toThrow('closed');
     await expect(connect('terminal')).rejects.toBeDefined();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 11 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 12 });
 });
 
 test('the hosted editor can connect to the local workspace with a token', async () => {
@@ -445,6 +446,14 @@ async function searchWorkspace(query: object) {
     });
     return response.json();
 }
+
+test('language detection uses the unsaved sample and declines short fragments', async () => {
+    await start();
+    const ws = await open();
+    const sample = '#!/usr/bin/env python3\nimport sys\nimport os\n\ndef main():\n    print(sys.argv)\n\nif __name__ == "__main__":\n    main()\n';
+    expect(await send(ws, { op: 'detect', sample })).toMatchObject({ result: ['py'] });
+    expect(await send(ws, { op: 'detect', sample: 'x' })).toEqual({ result: [] });
+});
 
 test('document comparisons return UTF-16 offsets and can ignore indentation alone', async () => {
     await start();
@@ -695,7 +704,7 @@ function disconnect(ws: WebSocket, code = 1000) {
 
 test('keeps discovery compatible with strict clients until they request session support', async () => {
     await start();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 11 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 12 });
 });
 
 test('reattaches a detached task, replays output and preserves shell state without relaunching', async () => {

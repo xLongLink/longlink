@@ -17,6 +17,7 @@ import {
 import { basename, dirname, join, relative, sep } from 'node:path';
 
 import { filmMedia, importSpreadsheet } from './artcraft';
+import { detect } from './detection';
 import { git } from './git';
 import type { FileChange, Operation, Reply } from './protocol';
 import { search } from './search';
@@ -206,6 +207,7 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
 
     function execute(request: Exclude<Operation, { op: 'language' }>, signal?: AbortSignal): Reply | Promise<Reply> {
         if (request.op === 'refresh') return refresh(request);
+        if (request.op === 'detect') return detect(request.sample);
         const { path, op } = request;
         if (op === 'packages') {
             const lock = resolvePath(path ? `${path}/package-lock.json` : 'package-lock.json');

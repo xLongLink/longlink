@@ -17,6 +17,10 @@ export type TerminalInput =
       rows: number;
     };
 export type Operation =
+  | {
+      op: "detect";
+      sample: string;
+    }
   | LanguageRequest
   | ProcessRequest
   | {
