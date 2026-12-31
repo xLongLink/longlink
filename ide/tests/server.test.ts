@@ -292,6 +292,23 @@ test('compact history skips status while legacy requests still include working c
     expect(await run('history')).toMatchObject({ changes: [{ path: 'note.txt', working: 'M' }] });
 });
 
+test('grouped status counts paths once and selects both comparisons for a partially staged file', async () => {
+    const { ws, cwd, note } = await repository();
+    writeFileSync(note, 'staged\n');
+    const grouped = { op: 'git', grouped: true, outputOnly: true };
+    await send(ws, { ...grouped, action: 'stage', path: 'note.txt' });
+    writeFileSync(note, 'working\n');
+    writeFileSync(join(cwd, 'new.txt'), 'new');
+
+    const status = await send(ws, { ...grouped, action: 'status', path: '' });
+
+    expect(status).toMatchObject({ count: 2, files: expect.arrayContaining([
+        { path: 'note.txt', staged: true, state: 'M', original: 'head', modified: 'index' },
+        { path: 'note.txt', staged: false, state: 'M', original: 'index', modified: 'working' },
+        { path: 'new.txt', staged: false, state: '?', original: 'empty', modified: 'working' }
+    ]) });
+});
+
 test('compares the index and worktree separately and commits only staged content', async () => {
     const { cwd, git, run, note } = await repository();
     writeFileSync(note, 'staged\n');
@@ -321,7 +338,7 @@ test('compares the index and worktree separately and commits only staged content
 });
 
 test('merges local branches and leaves conflict resolution for review before staging', async () => {
-    const { git, run, note } = await repository();
+    const { ws, git, run, note } = await repository();
     expect(await run('create', 'topic')).toMatchObject({ branch: 'topic' });
     writeFileSync(note, 'topic\n');
     git('commit', '-qam', 'Incoming');
@@ -330,6 +347,9 @@ test('merges local branches and leaves conflict resolution for review before sta
     writeFileSync(note, 'main\n');
     git('commit', '-qam', 'Current');
     expect(await run('merge', 'topic')).toHaveProperty('error');
+    expect(await send(ws, { op: 'git', action: 'status', path: '', grouped: true })).toMatchObject({
+        count: 1, files: [{ path: 'note.txt', staged: false, state: 'U' }]
+    });
     expect(git('status', '--porcelain')).toBe('UU note.txt');
     await run('ours', undefined, 'note.txt');
     expect(readFileSync(note, 'utf8')).toBe('main\n');

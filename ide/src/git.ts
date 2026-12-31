@@ -1,7 +1,7 @@
 import { lstatSync } from 'node:fs';
 import { join } from 'node:path';
 
-import type { GitChange, Operation, Reply } from './protocol';
+import type { GitChange, GitFile, Operation, Reply } from './protocol';
 
 type Request = Extract<Operation, { op: 'git' | 'status' | 'stage' | 'unstage' }>;
 
@@ -137,7 +137,23 @@ export async function git(root: string, request: Request): Promise<Reply> {
         for (const item of items) {
             if (item) changes.push({ path: item.slice(3), index: item[0], working: item[1] });
         }
-        return { changes, branch, output };
+        if (request.op !== 'git' || !request.grouped) return { changes, branch, output };
+        const files: GitFile[] = [];
+        for (const { path, index, working } of changes) {
+            if (['DD', 'AU', 'UD', 'UA', 'DU', 'AA', 'UU'].includes(index + working)) {
+                files.push({ path, staged: false, state: 'U', original: 'empty', modified: 'working' });
+                continue;
+            }
+            if (index !== ' ' && index !== '?') {
+                files.push({ path, staged: true, state: index, original: index === 'A' ? 'empty' : 'head',
+                    modified: index === 'D' ? 'empty' : 'index' });
+            }
+            if (working !== ' ') {
+                files.push({ path, staged: false, state: working, original: working === '?' || working === 'A' ? 'empty' : 'index',
+                    modified: working === 'D' ? 'empty' : 'working' });
+            }
+        }
+        return { files, branch: branch ?? '', count: changes.length, output };
     } catch (error) {
         return { error: error instanceof Error ? error.message : 'Git failed.' };
     }
