@@ -144,13 +144,13 @@ async function connectWorkspace(
             }
         });
         try {
-            const missed = new Map<string, boolean>();
-            socket.onChange = (path, deleted) => missed.set(path, deleted);
+            const missed: Parameters<typeof files.onChange>[] = [];
+            socket.onChange = (...change) => missed.push(change);
             const initial = await socket.initial;
             if (!('entries' in initial)) {
                 throw new Error('Invalid workspace response.');
             }
-            const publish = refresh && !closed ? await files.refresh(socket, initial) : undefined;
+            const publish = refresh && !closed ? await files.refresh(socket) : undefined;
             if (closed) {
                 socket.close();
                 return;
@@ -158,7 +158,7 @@ async function connectWorkspace(
             active = socket;
             socket.onChange = files.onChange;
             publish?.();
-            for (const [path, deleted] of missed) files.onChange(path, deleted);
+            for (const change of missed) files.onChange(...change);
             connected(true);
         } catch (error) {
             socket.close();

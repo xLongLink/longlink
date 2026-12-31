@@ -57,19 +57,18 @@ test('symbol search resolves complete hits inside the workspace and skips oversi
     expect(queries).toEqual(['start']);
 });
 
-test('reconnect batches listings and reports missed changes after publishing', async () => {
+test('reconnect publishes the server delta only once the connection is active', async () => {
     const requests: Operation[] = [];
     const { provider, refresh, socket, events } = setup((request) => {
         requests.push(request);
         if (request.op === 'list') return { entries: [{ name: 'old', directory: false }] };
-        if (request.op === 'refresh') return { listings: [['new'], null] };
+        if (request.op === 'refresh') return { added: ['src/new'], deleted: ['src/old', 'lib', 'lib/old'], updated: [], replaced: [] };
         throw new Error('Unexpected request');
     });
     for (const path of ['src', 'lib']) await provider.readdir(uri('/root/' + path));
     requests.length = 0;
-    const entries = [{ name: 'src', directory: true }];
-    const publish = await refresh(socket, { entries, refreshLimit: 32 });
-    expect(requests).toEqual([{ op: 'refresh', paths: ['src', 'lib'] }]);
+    const publish = await refresh(socket);
+    expect(requests).toMatchObject([{ op: 'refresh', listed: ['src', 'lib'] }]);
     expect(events).toHaveLength(0);
     publish();
     expect(events[0]).toMatchObject([
@@ -120,11 +119,11 @@ test('a watcher deletion before the rename reply still restores watches at the n
             return { entries: [] };
         }
         if (request.op === 'refresh') {
-            listed.push(...request.paths);
-            return { listings: request.paths.map(() => []) };
+            listed.push(...request.listed);
+            return { added: [], deleted: [], updated: [], replaced: [] };
         }
         if (request.op === 'rename') {
-            onChange('before', true);
+            onChange('before', 'deleted');
             return { ok: true };
         }
         throw new Error('Unexpected request');
@@ -133,7 +132,7 @@ test('a watcher deletion before the rename reply still restores watches at the n
     await provider.readdir(uri('/root/before/sub'));
     await provider.rename(uri('/root/before'), uri('/root/after'));
     listed.length = 0;
-    await refresh(socket, { entries: [{ name: 'after', directory: true }] });
+    await refresh(socket);
     expect(listed).toEqual(['after', 'after/sub']);
 });
 

@@ -53,7 +53,7 @@ test('concurrent operations wait for their own reply and ignore interleaved chan
                 if (raw.toString().includes('token')) {
                     ws.send('{"entries":[]}');
                 } else if (raw.toString().includes('stat')) {
-                    ws.send('{"changed":"new.txt","deleted":false}');
+                    ws.send('{"changed":"new.txt","kind":"added"}');
                     ws.send('{"directory":false,"ctime":12,"mtime":13,"size":8}');
                 } else {
                     ws.send('{"entries":[{"name":"note","directory":false}]}');

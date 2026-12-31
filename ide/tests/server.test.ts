@@ -95,10 +95,14 @@ test('refresh restores nested watches and distinguishes missing from empty direc
     const ws = await open();
     const root = join(dir, 'project');
     mkdirSync(join(root, 'nested/empty'), { recursive: true });
-    expect(await send(ws, { op: 'refresh', paths: ['nested', 'missing', 'nested/empty', 'note.txt'] }))
-        .toEqual({ listings: [['empty'], null, [], null] });
-    expect(await send(ws, { op: 'refresh', paths: ['../'] })).toHaveProperty('error');
-    expect(await send(ws, { op: 'refresh', paths: Array(33).fill('nested') })).toHaveProperty('error');
+    const refresh = {
+        op: 'refresh', listed: ['nested', 'missing', 'nested/empty', 'note.txt'],
+        known: ['nested', 'missing', 'nested/old', 'note.txt'], read: []
+    };
+    expect(await send(ws, refresh)).toEqual({
+        added: ['nested/empty'], deleted: ['missing', 'nested/old'], updated: ['note.txt'], replaced: ['note.txt']
+    });
+    expect(await send(ws, { ...refresh, listed: ['../'] })).toHaveProperty('error');
     const changed = new Promise<unknown>((resolve) => {
         ws.onmessage = (event) => {
             const notice: unknown = JSON.parse(String(event.data));
@@ -108,7 +112,7 @@ test('refresh restores nested watches and distinguishes missing from empty direc
         };
     });
     writeFileSync(join(root, 'nested/empty/new.txt'), 'new');
-    expect(await changed).toMatchObject({ deleted: false });
+    expect(await changed).toMatchObject({ kind: 'added' });
 });
 
 test('a renamed tree keeps reporting changes under its new path', async () => {
@@ -224,7 +228,7 @@ test('discovery and opening require credentials and an allowed origin', async ()
     await expect(send(await connect(), { token: 'wrong', workspace: 'project' })).rejects.toThrow('closed');
     await expect(send(await connect(), { token, workspace: 'unknown' })).rejects.toThrow('closed');
     await expect(connect('terminal')).rejects.toBeDefined();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 7 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 8 });
 });
 
 test('the hosted editor can connect to the local workspace with a token', async () => {
@@ -285,7 +289,7 @@ test('watch notifications reach another client without a request', async () => {
         ws.onmessage = (event: MessageEvent<string>) => resolve(JSON.parse(event.data));
     });
     writeFileSync(join(dir, 'project/new.txt'), 'changed');
-    expect(await notice).toMatchObject({ changed: 'new.txt', deleted: false });
+    expect(await notice).toMatchObject({ changed: 'new.txt', kind: 'added' });
 });
 
 test.skipIf(process.platform === 'win32')(
@@ -666,7 +670,7 @@ function disconnect(ws: WebSocket, code = 1000) {
 
 test('keeps discovery compatible with strict clients until they request session support', async () => {
     await start();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 7 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 8 });
 });
 
 test('reattaches a detached task, replays output and preserves shell state without relaunching', async () => {
