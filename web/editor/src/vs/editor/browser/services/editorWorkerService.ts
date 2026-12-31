@@ -23,10 +23,11 @@ import { Position } from '../../common/core/position.js';
 import { IRange, Range } from '../../common/core/range.js';
 import { LineRange } from '../../common/core/ranges/lineRange.js';
 import { OffsetRange } from '../../common/core/ranges/offsetRange.js';
+import { StringText } from '../../common/core/text/abstractText.js';
 import { IDocumentDiff, IDocumentDiffProviderOptions } from '../../common/diff/documentDiffProvider.js';
 import { IChange } from '../../common/diff/legacyLinesDiffComputer.js';
 import { ILinesDiffComputerOptions, MovedText } from '../../common/diff/linesDiffComputer.js';
-import { DetailedLineRangeMapping, LineRangeMapping, RangeMapping } from '../../common/diff/rangeMapping.js';
+import { DetailedLineRangeMapping, LineRangeMapping, lineRangeMappingFromRangeMappings, RangeMapping } from '../../common/diff/rangeMapping.js';
 import * as languages from '../../common/languages.js';
 import { ILanguageConfigurationService } from '../../common/languages/languageConfigurationRegistry.js';
 import { ITextModel } from '../../common/model.js';
@@ -68,6 +69,7 @@ function canSyncModel(modelService: IModelService, resource: URI): boolean {
 
 export class EditorWorkerService extends Disposable implements IEditorWorkerService {
     declare readonly _serviceBrand: undefined;
+    workspaceDiff?: IEditorWorkerService['workspaceDiff'];
 
     public static readonly workerDescriptor = new WebWorkerDescriptor({
         esmModuleLocation: () => FileAccess.asBrowserUri('vs/editor/common/services/editorWebWorkerMain.js'),
@@ -151,6 +153,36 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
         algorithm: DiffAlgorithmName,
         verify?: boolean
     ): Promise<IDocumentDiff | null> {
+        const left = this._modelService.getModel(original);
+        const right = this._modelService.getModel(modified);
+        const workspace = (uri: URI) => uri.scheme === 'vswork' || uri.scheme === 'vswork-git';
+        if (this.workspaceDiff && workspace(original) && workspace(modified) && algorithm !== 'legacy' && !verify &&
+            left && right && left.getValueLength() <= 1048576 && right.getValueLength() <= 1048576) {
+            const a = new StringText(left.getLinesContent().join('\n'));
+            const b = new StringText(right.getLinesContent().join('\n'));
+            const version = [left.getVersionId(), right.getVersionId()];
+            const result = await this.workspaceDiff({
+                original: a.value, modified: b.value, computeMoves: options.computeMoves,
+                ignoreTrimWhitespace: options.ignoreTrimWhitespace, extendToSubwords: options.extendToSubwords,
+                maxComputationTimeMs: options.maxComputationTimeMs
+            });
+            if (left.isDisposed() || right.isDisposed() || left.getVersionId() !== version[0] || right.getVersionId() !== version[1]) return null;
+            const mapping = ([x, y, u, v]: [number, number, number, number]) => {
+                if (x > y || u > v || y > a.value.length || v > b.value.length) throw new Error('Invalid diff range.');
+                return new RangeMapping(a.getTransformer().getRange(new OffsetRange(x, y)), b.getTransformer().getRange(new OffsetRange(u, v)));
+            };
+            const lines = (range: Range) => new LineRange(range.startLineNumber, range.endLineNumber + (range.endColumn === 1 ? 0 : 1));
+            return {
+                identical: a.value === b.value,
+                quitEarly: result.quitEarly,
+                changes: lineRangeMappingFromRangeMappings(result.changes.map(mapping), a, b),
+                moves: result.moves.map(move => {
+                    const span = mapping(move.range);
+                    return new MovedText(new LineRangeMapping(lines(span.originalRange), lines(span.modifiedRange)),
+                        lineRangeMappingFromRangeMappings(move.changes.map(mapping), a, b, true));
+                })
+            };
+        }
         const worker = await this._workerWithResources([original, modified], /* forceLargeModels */ true);
         const result = await worker.$computeDiff(original.toString(), modified.toString(), options, algorithm, verify);
         if (!result) {

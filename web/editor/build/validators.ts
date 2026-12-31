@@ -4,7 +4,7 @@ import standaloneCode from 'ajv/dist/standalone';
 import protocol from '../../../ide/protocol.json';
 
 const ajv = new Ajv({ code: { source: true, esm: true, lines: true }, messages: false });
-const schemas = { isWorkspace: 'workspace', isReply: 'reply', isChange: 'change', isChat: 'chat' } as const;
+const schemas = { isWorkspace: 'workspace', isReply: 'reply', isChange: 'change', isChat: 'chat', isDiff: 'diffResult' } as const;
 for (const name of Object.values(schemas)) ajv.addSchema(protocol.properties[name], name);
 const source = standaloneCode(ajv, schemas);
 const version = protocol.properties.workspace.properties.editor.default;

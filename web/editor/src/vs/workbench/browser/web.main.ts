@@ -19,6 +19,7 @@ import { mark } from '@vswork/core/common/performance.js';
 import { dirname, joinPath } from '@vswork/core/common/resources.js';
 import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { localize, localize2 } from '@vswork/core/nls.js';
+import { IEditorWorkerService } from '@vswork/editor/common/services/editorWorker.js';
 import { Categories } from '@vswork/platform/action/common/actionCommonCategories.js';
 import { Action2, MenuId, registerAction2 } from '@vswork/platform/actions/common/actions.js';
 import { ICommandService } from '@vswork/platform/commands/common/commands.js';
@@ -184,6 +185,7 @@ export class BrowserMain extends Disposable {
 
         // Return API Facade
         return instantiationService.invokeFunction((accessor) => {
+            accessor.get(IEditorWorkerService).workspaceDiff = this.configuration.workspaceDiff;
             if (this.configuration.onReady) {
                 const workingCopies = accessor.get(IWorkingCopyService);
                 this.configuration.onReady(() => workingCopies.hasDirty);

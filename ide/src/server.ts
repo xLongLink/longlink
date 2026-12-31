@@ -7,9 +7,10 @@ import type { ServerWebSocket } from 'bun';
 import protocol from '../protocol.json';
 import { workspaceRoot } from './cli';
 import { createChats, openCodeMode } from './chats';
+import { compare } from './diff';
 import { createProcesses } from './processes';
 import { Languages } from './languages';
-import type { Credentials, Operation, TerminalInput, Workspace } from './protocol';
+import type { Credentials, DiffRequest, Operation, TerminalInput, Workspace } from './protocol';
 import { binaryLimit, createWorkspace } from './workspace';
 
 type Client = ServerWebSocket<{
@@ -65,6 +66,7 @@ const ajv = new Ajv();
 const credentials = ajv.compile<Credentials>(protocol.properties.credentials);
 const terminalInput = ajv.compile<TerminalInput>(protocol.properties.terminal);
 const request = ajv.compile<Operation>(protocol.properties.request);
+const diff = ajv.compile<DiffRequest>(protocol.properties.diff);
 
 function operation(value: unknown): value is Operation {
     if (!request(value)) return false;
@@ -116,11 +118,17 @@ const server = Bun.serve<Client['data']>({
         if (req.headers.get('authorization') !== `Bearer ${token}`) {
             return new Response(null, { status: 401, headers });
         }
-        if (path === '/v1/chats' || path === '/v1/file' || path === '/v1/search') {
+        if (path === '/v1/chats' || path === '/v1/file' || path === '/v1/search' || path === '/v1/diff') {
             clearTimeout(shutdown);
             requests++;
             try {
                 if (path === '/v1/file') return await workspace.file(req, searchParams, headers);
+                if (path === '/v1/diff') {
+                    if (req.method !== 'POST') return new Response(null, { status: 405, headers });
+                    const input: unknown = await req.json().catch(() => null);
+                    if (!diff(input)) return new Response(null, { status: 400, headers });
+                    return Response.json(compare(input), { headers });
+                }
                 if (req.method === 'POST' && Number(req.headers.get('content-length') ?? Infinity) > 512 * 1024) {
                     return new Response(null, { status: 413, headers });
                 }

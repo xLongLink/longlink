@@ -199,10 +199,13 @@ test('launcher, Git commit, project switching and reconnect preserve a draft', a
         .first()
         .waitFor();
     await second.getByRole('tab', { name: /^Source Control/ }).click();
+    const comparison = page.waitForResponse(response => response.url().endsWith('/v1/diff') && response.ok());
     await second.getByRole('treeitem', { name: /^example\.txt,/ }).click();
     const diff = second.locator('.monaco-diff-editor');
     await diff.locator('.editor.original .view-lines').filter({ hasText: 'original' }).waitFor();
     await diff.locator('.editor.modified .view-lines').filter({ hasText: /second\s+fixture/ }).waitFor();
+    await comparison;
+    await diff.locator('.editor.modified .char-insert').first().waitFor();
     await second.getByRole('button', { name: 'Stage Changes', exact: true }).click();
     await second.getByRole('treeitem', { name: 'Staged Changes', exact: true }).waitFor();
     await second.locator('.part.sidebar .view-line').first().click();

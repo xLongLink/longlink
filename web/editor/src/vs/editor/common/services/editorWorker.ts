@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { URI } from '@vswork/core/common/uri.js';
+import type { DiffRequest, DiffResult } from '../../../../protocol.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
 import { StringEdit } from '../core/edits/stringEdit.js';
@@ -33,6 +34,7 @@ export interface IStringDiffOptions {
 
 export interface IEditorWorkerService {
     readonly _serviceBrand: undefined;
+    workspaceDiff?: (input: DiffRequest) => Promise<DiffResult>;
 
     canComputeUnicodeHighlights(uri: URI): boolean;
     computedUnicodeHighlights(

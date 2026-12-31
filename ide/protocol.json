@@ -5,6 +5,33 @@
   "additionalProperties": false,
   "required": ["workspace", "credentials", "request", "reply", "change", "terminal"],
   "properties": {
+    "diff": {
+      "title": "DiffRequest", "type": "object", "additionalProperties": false,
+      "required": ["original", "modified", "ignoreTrimWhitespace", "computeMoves", "maxComputationTimeMs"],
+      "properties": {
+        "original": { "type": "string", "maxLength": 1048576 },
+        "modified": { "type": "string", "maxLength": 1048576 },
+        "ignoreTrimWhitespace": { "type": "boolean" },
+        "computeMoves": { "type": "boolean" },
+        "extendToSubwords": { "type": "boolean" },
+        "maxComputationTimeMs": { "type": "number", "minimum": 0 }
+      }
+    },
+    "diffResult": {
+      "title": "DiffResult", "type": "object", "additionalProperties": false,
+      "required": ["quitEarly", "changes", "moves"],
+      "properties": {
+        "quitEarly": { "type": "boolean" },
+        "changes": { "type": "array", "items": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "integer", "minimum": 0 } } },
+        "moves": { "type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["range", "changes"],
+          "properties": {
+            "range": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "integer", "minimum": 0 } },
+            "changes": { "type": "array", "items": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "integer", "minimum": 0 } } }
+          }
+        }}
+      }
+    },
     "chatRequest": {
       "title": "ChatRequest", "type": "object", "additionalProperties": false,
       "required": ["id", "revision", "action", "text"],
@@ -54,7 +81,7 @@
       "required": ["name", "status"],
       "properties": {
         "name": { "type": "string", "pattern": "^[^\\\\/\\u0000]+$" }, "terminal": { "type": "boolean" },
-        "editor": { "type": "integer", "minimum": 1, "default": 8 },
+        "editor": { "type": "integer", "minimum": 1, "default": 9 },
         "chats": { "enum": ["storage", "opencode"] },
         "gridcraft": { "type": "boolean" },
         "status": { "enum": ["running", "idle"] }
