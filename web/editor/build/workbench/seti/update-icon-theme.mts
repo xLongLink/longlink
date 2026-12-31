@@ -78,29 +78,9 @@ function isRecord(value: unknown): value is Record<string, unknown> {
     return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
-function getLanguages(manifest: unknown): unknown[] {
-    if (!isRecord(manifest) || !isRecord(manifest.contributes)) {
-        return [];
-    }
-    const { languages } = manifest.contributes;
-    return Array.isArray(languages) ? languages : [];
-}
-
-async function getLanguageMappings() {
+function getLanguageMappings() {
     const mappings = dictionary<Mapping>();
     const languages: unknown[] = builtinLanguages.flatMap((group) => group.languages);
-    for (const dir of await fs.readdir(path.resolve(import.meta.dirname, '../../../extensions'))) {
-        const file = path.resolve(import.meta.dirname, '../../../extensions', dir, 'package.json');
-        const content = await fs.readFile(file, 'utf8').catch((error: NodeJS.ErrnoException) => {
-            if (error.code !== 'ENOENT' && error.code !== 'ENOTDIR') {
-                throw error;
-            }
-        });
-        if (!content) {
-            continue;
-        }
-        languages.push(...getLanguages(JSON.parse(content)));
-    }
     for (const language of languages) {
         if (!isRecord(language) || typeof language.id !== 'string' || !language.id) {
             continue;
@@ -158,12 +138,12 @@ async function readStyle(file: string) {
     return Buffer.from(await response.arrayBuffer());
 }
 
-const [font, glyphs, associations, colors, langMappings] = await Promise.all([
+const langMappings = getLanguageMappings();
+const [font, glyphs, associations, colors] = await Promise.all([
     readStyle('_fonts/seti/seti.woff'),
     readStyle('_fonts/seti.less'),
     readStyle('components/icons/mapping.less'),
-    readStyle('ui-variables.less'),
-    getLanguageMappings()
+    readStyle('ui-variables.less')
 ]);
 const licensePath = path.resolve(import.meta.dirname, '../../../LICENSE');
 const license = await fs.readFile(licensePath, 'utf8');

@@ -71,7 +71,6 @@ TEMP
 !/ide/build/
 !/web/editor/**/build/
 !/web/editor/build/
-!/web/editor/extensions/**/.vscode/
 !/web/editor/tests/editor/monaco/dist/
 /ide/node_modules/
 /web/editor/**/node_modules/

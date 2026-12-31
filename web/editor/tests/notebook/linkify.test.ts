@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import assert from 'node:assert/strict';
 import { describe, test } from 'bun:test';
+import assert from 'node:assert/strict';
 
 import { JSDOM } from 'jsdom';
 
-import { LinkDetector, linkify } from '../../extensions/ipynb/notebook-src/renderer/linkify';
+import { LinkDetector, linkify } from '../../src/vs/workbench/contrib/notebook/browser/renderer/linkify';
 
 const dom = new JSDOM();
 global.document = dom.window.document;
