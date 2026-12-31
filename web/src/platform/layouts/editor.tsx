@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Avatar } from '@xlonglink/core/ui';
 import { useState } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigate, useParams } from 'react-router';
+import { Link, NavLink, Outlet, useLocation, useMatch, useNavigate, useParams } from 'react-router';
 
 import { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import { useApiInvalidation } from '@/lib/hooks/use-api-invalidation';
@@ -10,44 +10,9 @@ import { apiQueryOptions } from '@/lib/react-query';
 import { adminNavigation } from '@/platform/admin';
 import { useCurrentUser } from '@/platform/hooks/use-user';
 import { ProfileMenu } from '@/platform/profile';
+import { organizationGroups, settingsPanel } from '@/platform/routes/orgs/navigation';
 import CreateOrganization from '@/platform/routes/user/dialogs/create-organization';
 import Connections from '@/platform/workspaces/connections';
-
-const groups = [
-    {
-        label: 'Organization',
-        icon: 'briefcase',
-        entries: [
-            ['general', 'General', 'settings'],
-            ['private-registries', 'Private registries', 'server']
-        ]
-    },
-    {
-        label: 'Billing',
-        icon: 'credit-card',
-        entries: [
-            ['usage', 'Usage', 'graph'],
-            ['payment-methods', 'Payment methods', 'credit-card'],
-            ['invoices', 'Invoices', 'file']
-        ]
-    },
-    {
-        label: 'People',
-        icon: 'organization',
-        entries: [
-            ['members', 'Members', 'organization'],
-            ['invitations', 'Invitations', 'mail']
-        ]
-    },
-    {
-        label: 'Solutions',
-        icon: 'extensions',
-        entries: [
-            ['browse', 'Browse solutions', 'extensions'],
-            ['solutions', 'Manage solutions', 'settings-gear']
-        ]
-    }
-] as const;
 
 function editorsPath(id: string) {
     return `/editor/?organization=${encodeURIComponent(id)}`;
@@ -58,24 +23,23 @@ function Sidebar({ id, home }: { id: string; home: boolean }) {
     const { organization } = useParams();
     const { data: user } = useCurrentUser();
     const base = `/editor/orgs/${encodeURIComponent(id)}`;
-    const settings = pathname.replace(/\/$/u, '') === `${base}/settings`;
-    const panel = settings ? hash.slice(1) : 'browse';
-    const matched = groups.find(({ entries }) => entries.some(([value]) => value === panel));
-    const group = matched ?? groups[0];
+    const settings = useMatch('/editor/orgs/:organization/settings');
+    const panel = settings ? settingsPanel(hash) : 'browse';
+    const group = organizationGroups.find(({ entries }) => entries.some(([value]) => value === panel));
     const personal = pathname.startsWith('/editor/user/');
-    const organizations = pathname.replace(/\/$/u, '') === '/editor/user/organizations';
+    const organizations = useMatch('/editor/user/organizations');
     const current = personal
         ? 'Personal settings'
         : pathname.startsWith('/editor/admin/')
           ? 'Administration'
-          : organization
+          : organization && group
             ? group.label
             : 'Editors';
     const scope = `?organization=${encodeURIComponent(id)}`;
     const [open, setOpen] = useState<string>(() => (window.matchMedia('(max-width: 680px)').matches ? '' : current));
     const activities = [
         { label: 'Editors', icon: 'vm', entries: [] },
-        ...(id ? groups : []),
+        ...(id ? organizationGroups : []),
         ...(user ? [{ label: 'Personal settings', icon: 'settings-gear', entries: [] }] : []),
         ...(user?.administrator ? [{ label: 'Administration', icon: 'shield', entries: [] }] : [])
     ];
@@ -154,7 +118,7 @@ function Sidebar({ id, home }: { id: string; home: boolean }) {
                     <Link
                         key={value}
                         to={value === 'browse' ? base : `${base}/settings${settings ? search : ''}#${value}`}
-                        aria-current={organization && (matched ? panel : 'general') === value ? 'page' : undefined}
+                        aria-current={organization && panel === value ? 'page' : undefined}
                     >
                         <i aria-hidden className={`codicon codicon-${icon}`} />
                         {label}
@@ -179,9 +143,9 @@ export default function Editor() {
         enabled: !!user
     });
     const { organization } = useParams();
-    const { pathname, search, key } = useLocation();
+    const { search, key } = useLocation();
     const navigate = useNavigate();
-    const home = pathname.replace(/\/$/u, '') === '/editor';
+    const home = !!useMatch('/editor');
     const requested = organization ?? new URLSearchParams(search).get('organization');
     const selected =
         user &&

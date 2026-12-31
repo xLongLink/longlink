@@ -21,6 +21,7 @@ import {
 import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
 import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
 import { EventType as TouchEventType, GestureEvent } from '@vswork/core/browser/touch.js';
+import { mainWindow } from '@vswork/core/browser/window.js';
 import { ActionBar, ActionsOrientation } from '@vswork/core/browser/ui/actionbar/actionbar.js';
 import { IBaseActionViewItemOptions } from '@vswork/core/browser/ui/actionbar/actionViewItems.js';
 import { AnchorAlignment, AnchorAxisAlignment } from '@vswork/core/browser/ui/contextview/contextview.js';
@@ -204,7 +205,12 @@ export class AccountsActivityActionViewItem extends CompositeBarActionViewItem {
             (accessor) => accessor.get(IBrowserWorkbenchEnvironmentService).options?.platformAccount
         );
         if (this.platformAccount) {
-            this._register(addDisposableListener(this.platformAccount, 'change', () => this.updateAvatar()));
+            const subscription = this._register(
+                addDisposableListener(this.platformAccount, 'change', () => this.updateAvatar())
+            );
+            this._register(addDisposableListener(mainWindow, 'pagehide', (event: PageTransitionEvent) => {
+                if (!event.persisted) subscription.dispose();
+            }));
         }
 
         this._register(

@@ -106,8 +106,6 @@
         "jsonc-parser": "3.3.1",
         "markdown-it": "^14.3.3",
         "marked": "14.0.0",
-        "minimist": "^1.2.8",
-        "mocha": "^10.8.2",
         "playwright": "1.66.1",
         "remark-frontmatter": "^5.0.0",
         "remark-mdx-frontmatter": "^6.0.0",
