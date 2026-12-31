@@ -118,12 +118,23 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
         const fail = (status: number, error: string, code?: string) => Response.json({ error, code }, { status, headers });
         const path = params.get('path');
         if (!path) return fail(400, 'Missing file path.');
-        if (req.method !== 'GET' && req.method !== 'PUT') return fail(405, 'Unsupported file operation.');
+        const media = params.has('filmMedia');
+        if (req.method !== 'GET' && req.method !== (media ? 'POST' : 'PUT')) return fail(405, 'Unsupported file operation.');
         try {
-            const data = req.method === 'PUT' ? await req.bytes() : undefined;
+            const data = req.method === 'GET' ? undefined : await req.bytes();
             const target = resolvePath(path);
             const stat = lstatSync(target, { throwIfNoEntry: false });
             if (stat && (!stat.isFile() || stat.size > binaryLimit)) return fail(413, 'Invalid or oversized file.', 'EFBIG');
+            if (media) {
+                if (!stat) return fail(404, 'File missing.', 'ENOENT');
+                const bytes = data ? Buffer.from(data.buffer, data.byteOffset, data.byteLength) : readFileSync(target);
+                const revision = req.headers.get('If-Match');
+                if (revision && revision !== `"${Bun.SHA256.hash(bytes, 'hex')}"`) {
+                    return fail(412, 'Film project changed. Reopen it.', 'ESTALE');
+                }
+                const result = filmMedia(dirname(target), bytes);
+                return Response.json(result, { status: 'error' in result ? 422 : 200, headers });
+            }
             if (data) {
                 const create = params.get('create');
                 const overwrite = params.get('overwrite');
@@ -249,19 +260,7 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
             }
             return { ok: true };
         }
-        if (!stat.isFile() || stat.size > binaryLimit) {
-            return { error: 'File exceeds the size limit or is not a regular file.', code: 'EFBIG' };
-        }
-        if (op !== 'filmMedia') return { error: 'Unsupported file operation.' };
-        if (request.backup !== undefined) {
-            const backup = Buffer.from(request.backup, 'base64');
-            if (backup.length > binaryLimit || backup.toString('base64') !== request.backup) return { error: 'Invalid backup.' };
-            return filmMedia(dirname(target), backup);
-        }
-        const bytes = readFileSync(target);
-        const revision = Bun.SHA256.hash(bytes, 'hex');
-        if (request.revision && request.revision !== revision) return { error: 'Film project changed. Reopen it.', code: 'ESTALE' };
-        return filmMedia(dirname(target), bytes);
+        return { error: 'Unsupported file operation.' };
     }
 
     return {

@@ -81,7 +81,7 @@
       "required": ["name", "status"],
       "properties": {
         "name": { "type": "string", "pattern": "^[^\\\\/\\u0000]+$" }, "terminal": { "type": "boolean" },
-        "editor": { "type": "integer", "minimum": 1, "default": 9 },
+        "editor": { "type": "integer", "minimum": 1, "default": 10 },
         "chats": { "enum": ["storage", "opencode"] },
         "gridcraft": { "type": "boolean" },
         "status": { "enum": ["running", "idle"] }
@@ -174,16 +174,6 @@
             "pattern": { "type": "string" }, "regex": { "type": "boolean" },
             "word": { "type": "boolean" }, "sensitive": { "type": "boolean" },
             "ignore": { "type": "boolean" }
-          }
-        },
-        {
-          "type": "object", "additionalProperties": false,
-          "required": ["op", "path"],
-          "properties": {
-            "op": { "const": "filmMedia" },
-            "path": { "type": "string" },
-            "backup": { "type": "string" },
-            "revision": { "type": "string" }
           }
         },
         {

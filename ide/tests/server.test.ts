@@ -170,7 +170,6 @@ test('binary transfers require authentication and protect changes by external to
 
 test('film projects resolve unique sibling videos and respect the restored draft', async () => {
     await start();
-    const ws = await open();
     const folder = join(dir, 'project/video');
     mkdirSync(folder);
     writeFileSync(join(folder, 'one.MP4'), 'clip');
@@ -181,15 +180,16 @@ test('film projects resolve unique sibling videos and respect the restored draft
         project: { items: paths.map(path => ({ kind: { Media: { media: { File: { path } } } } })) }
     });
     writeFileSync(join(folder, 'test.fcproj'), film('/one.MP4', '/one.MP4', '/alias.mp4', '/missing.mov', '/note.txt', '/../two.mov'));
-    const request = { op: 'filmMedia', path: 'video/test.fcproj' };
+    const endpoint = url + 'v1/file?path=video/test.fcproj&filmMedia';
+    const headers = { Authorization: `Bearer ${token}` };
 
-    const saved = await send(ws, request);
-    const draft = await send(ws, { ...request, backup: Buffer.from(film('/two.mov')).toString('base64') });
+    const draft = await fetch(endpoint, { method: 'POST', headers, body: Buffer.from(film('/two.mov')) });
+    const saved = await fetch(endpoint, { headers });
 
-    expect(saved).toEqual({ clips: ['one.MP4'] });
-    expect(draft).toEqual({ clips: ['two.mov'] });
-    expect(await send(ws, { ...request, revision: 'stale' })).toMatchObject({ code: 'ESTALE' });
-    expect(await send(ws, { ...request, backup: 'bad' })).toHaveProperty('error');
+    expect(await saved.json()).toEqual({ clips: ['one.MP4'] });
+    expect(await draft.json()).toEqual({ clips: ['two.mov'] });
+    expect((await fetch(endpoint, { headers: { ...headers, 'If-Match': '"stale"' } })).status).toBe(412);
+    expect((await fetch(endpoint, { method: 'POST', headers, body: 'bad' })).status).toBe(422);
 });
 
 test('spreadsheet import converts an isolated copy without altering the original', async () => {
@@ -228,7 +228,7 @@ test('discovery and opening require credentials and an allowed origin', async ()
     await expect(send(await connect(), { token: 'wrong', workspace: 'project' })).rejects.toThrow('closed');
     await expect(send(await connect(), { token, workspace: 'unknown' })).rejects.toThrow('closed');
     await expect(connect('terminal')).rejects.toBeDefined();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 9 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 10 });
 });
 
 test('the hosted editor can connect to the local workspace with a token', async () => {
@@ -685,7 +685,7 @@ function disconnect(ws: WebSocket, code = 1000) {
 
 test('keeps discovery compatible with strict clients until they request session support', async () => {
     await start();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 9 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 10 });
 });
 
 test('reattaches a detached task, replays output and preserves shell state without relaunching', async () => {

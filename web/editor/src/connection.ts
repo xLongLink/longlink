@@ -118,6 +118,25 @@ export class Connection {
         return this.enqueue(() => this.request(message));
     }
 
+    async filmMedia(path: string, revision?: string, draft?: Uint8Array) {
+        await this.queue;
+        const url = new URL('/v1/file', this.address);
+        url.searchParams.set('path', path);
+        url.searchParams.set('filmMedia', 'true');
+        const headers = new Headers({ Authorization: `Bearer ${this.credentials.token}` });
+        if (!draft && revision) headers.set('If-Match', `"${revision}"`);
+        const response = await fetch(url, {
+            headers, redirect: 'error',
+            signal: AbortSignal.any([this.closed.signal, AbortSignal.timeout(15000)]),
+            ...(draft && { method: 'POST', body: new Uint8Array(draft) })
+        });
+        const reply: unknown = await response.json();
+        if (!isReply(reply)) throw new Error('Unexpected server response.');
+        if ('error' in reply) throw new WorkspaceError(reply.error, reply.code);
+        if (!response.ok || !('clips' in reply)) throw new Error('Missing FilmCraft media list.');
+        return reply.clips;
+    }
+
     async diff(input: DiffRequest) {
         const response = await fetch(`${this.address}/v1/diff`, {
             method: 'POST',

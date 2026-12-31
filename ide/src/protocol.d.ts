@@ -49,12 +49,6 @@ export type Operation =
       ignore?: boolean;
     }
   | {
-      op: "filmMedia";
-      path: string;
-      backup?: string;
-      revision?: string;
-    }
-  | {
       op: "stat" | "list" | "mkdir" | "delete" | "packages";
       path: string;
     }
