@@ -3,6 +3,7 @@
 import './conflicts.css';
 import { RunOnceScheduler } from '@vswork/core/common/async.js';
 import { Codicon } from '@vswork/core/common/codicons.js';
+import { CancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Disposable, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
@@ -24,7 +25,8 @@ import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../../common/contributions.js';
 import { GroupDirection, IEditorGroupsService } from '../../../../services/editor/common/editorGroupsService.js';
 import { IEditorService } from '../../../../services/editor/common/editorService.js';
-import { Conflict, parseConflicts, resolveConflict } from './conflicts.js';
+import { IBrowserWorkbenchEnvironmentService } from '../../../../services/environment/browser/environmentService.js';
+import { Conflict, resolveConflict } from './conflicts.js';
 
 Registry.as<IConfigurationRegistry>(Extensions.Configuration).registerConfiguration({
     id: 'merge-conflict',
@@ -37,26 +39,44 @@ Registry.as<IConfigurationRegistry>(Extensions.Configuration).registerConfigurat
     }
 });
 
-const cache = new WeakMap<ITextModel, { version: number; conflicts: Conflict[] }>();
-function scan(model: ITextModel) {
+const cache = new WeakMap<ITextModel, { version: number; conflicts: Promise<Conflict[]> }>();
+async function scan(model: ITextModel, environment: IBrowserWorkbenchEnvironmentService): Promise<Conflict[]> {
+    const connect = environment.options?.workspaceLanguages;
+    if (!connect || model.isTooLargeForTokenization()) return [];
     const version = model.getVersionId();
     const cached = cache.get(model);
-    if (cached?.version === version) return cached.conflicts;
-    function* markers() {
-        if (model.isTooLargeForTokenization() || !model.findMatches('<<<<<<<', false, false, true, null, false, 1).length) return;
-        for (let line = 1; line <= model.getLineCount(); line++) {
-            const text = model.getLineContent(line);
-            if ('<>=|'.includes(text[0])) yield { line, text };
-        }
+    if (cached?.version === version) return await cached.conflicts;
+    if (!model.findMatches('<<<<<<<', false, false, true, null, false, 1).length) {
+        cache.set(model, { version, conflicts: Promise.resolve([]) });
+        return [];
     }
-    const conflicts = parseConflicts(markers());
+    const socket = connect();
+    const markers = model.findMatches('^[<>=|]{7,}(?=\\s|$)', false, true, true, null, false, 300000)
+        .map(({ range }) => ({ line: range.startLineNumber, text: model.getValueInRange(range) }));
+    const conflicts = socket.send({ op: 'conflicts', markers }).then(reply => {
+        if (model.isDisposed() || model.getVersionId() !== version || connect() !== socket) throw new CancellationError();
+        if (!('conflicts' in reply)) throw new Error('Invalid merge analysis.');
+        let last = 0;
+        for (const { start, base, separator, end } of reply.conflicts) {
+            if (start <= last || start >= separator || separator >= end || end > model.getLineCount() ||
+                (base !== undefined && (base <= start || base >= separator))) throw new Error('Invalid merge range.');
+            last = end;
+        }
+        return reply.conflicts;
+    });
     cache.set(model, { version, conflicts });
-    return conflicts;
+    try {
+        return await conflicts;
+    } catch (error) {
+        if (cache.get(model)?.conflicts === conflicts) cache.delete(model);
+        throw error;
+    }
 }
 
 const count = new RawContextKey<number>('mergeConflictsCount', 0);
 class ConflictDecorations extends Disposable {
-    constructor(editor: ICodeEditor, @IConfigurationService config: IConfigurationService, @IContextKeyService context: IContextKeyService) {
+    constructor(editor: ICodeEditor, @IConfigurationService config: IConfigurationService, @IContextKeyService context: IContextKeyService,
+        @IBrowserWorkbenchEnvironmentService environment: IBrowserWorkbenchEnvironmentService) {
         super();
         const active = count.bindTo(context);
         const decorations = editor.createDecorationsCollection();
@@ -64,9 +84,10 @@ class ConflictDecorations extends Disposable {
             active.reset();
             decorations.clear();
         }));
-        const update = () => {
+        const render = async () => {
             const model = editor.getModel();
-            const conflicts = model ? scan(model) : [];
+            const conflicts = model ? await scan(model, environment) : [];
+            if (this._store.isDisposed || editor.getModel() !== model) return;
             active.set(conflicts.length);
             const items: IModelDeltaDecoration[] = [];
             function highlight(start: number, end: number, className: string) {
@@ -89,6 +110,7 @@ class ConflictDecorations extends Disposable {
             }
             decorations.set(items);
         };
+        const update = () => render().catch(onUnexpectedError);
         const refresh = this._register(new RunOnceScheduler(update, 200));
         this._register(editor.onDidChangeModelContent(() => refresh.schedule()));
         this._register(editor.onDidChangeModel(update));
@@ -122,13 +144,14 @@ class ConflictFeatures extends Disposable {
         @ILanguageFeaturesService features: ILanguageFeaturesService,
         @IConfigurationService config: IConfigurationService,
         @ITextModelService resolver: ITextModelService,
-        @IModelService models: IModelService
+        @IModelService models: IModelService,
+        @IBrowserWorkbenchEnvironmentService environment: IBrowserWorkbenchEnvironmentService
     ) {
         super();
         const lenses = this._register(new MutableDisposable());
         const registerLenses = () => features.codeLensProvider.register('*', {
-            provideCodeLenses(model) {
-                return { lenses: scan(model).flatMap(({ start }) =>
+            async provideCodeLenses(model) {
+                return { lenses: (await scan(model, environment)).flatMap(({ start }) =>
                     (['accept.current', 'accept.incoming', 'accept.both', 'compare'] as const).map(action => ({
                         range: new Range(start, 1, start, 1),
                         command: { id: 'merge-conflict.' + action, title: actions[action],
@@ -150,7 +173,7 @@ class ConflictFeatures extends Disposable {
                 if (!source) return null;
                 const [version, start, side] = resource.fragment.split(':');
                 if (source.getVersionId() !== Number(version) || (side !== 'current' && side !== 'incoming')) return null;
-                const conflict = scan(source).find(c => c.start === Number(start));
+                const conflict = (await scan(source, environment)).find(c => c.start === Number(start));
                 if (!conflict) return null;
                 return models.createModel(content(source, conflict, side), null, resource);
             }
@@ -179,7 +202,13 @@ for (const [action, label] of Object.entries(actions)) {
             const model = editor.getModel();
             const line = args.line ?? editor.getPosition()?.lineNumber;
             if (!model || !line || (args.line && (args.version !== model.getVersionId() || args.uri !== model.uri.toString()))) return;
-            const conflicts = scan(model);
+            const environment = accessor.get(IBrowserWorkbenchEnvironmentService);
+            const config = accessor.get(IConfigurationService);
+            const groups = accessor.get(IEditorGroupsService);
+            const editors = accessor.get(IEditorService);
+            const version = model.getVersionId();
+            const conflicts = await scan(model, environment);
+            if (editor.getModel() !== model || model.getVersionId() !== version) return;
             const navigate = (previous: boolean) => {
                 const target = previous
                     ? conflicts.findLast(c => c.start < line) ?? conflicts.at(-1)
@@ -189,7 +218,6 @@ for (const [action, label] of Object.entries(actions)) {
                 editor.revealLineInCenter(target.start);
             };
             if (action === 'next' || action === 'previous') return navigate(action === 'previous');
-            const config = accessor.get(IConfigurationService);
             const current = conflicts.find(c => c.start <= line && line <= c.end);
             if (action === 'compare') {
                 if (!current) return;
@@ -197,11 +225,10 @@ for (const [action, label] of Object.entries(actions)) {
                     scheme: 'merge-conflict', path: model.uri.path, query: model.uri.toString(),
                     fragment: `${model.getVersionId()}:${current.start}:${name}`
                 }) });
-                const groups = accessor.get(IEditorGroupsService);
                 const position = config.getValue<string>('merge-conflict.diffViewPosition');
                 const group = position === 'Current' ? groups.activeGroup :
                     groups.addGroup(groups.activeGroup, position === 'Below' ? GroupDirection.DOWN : GroupDirection.RIGHT);
-                await accessor.get(IEditorService).openEditor({ original: side('current'), modified: side('incoming'), label }, group);
+                await editors.openEditor({ original: side('current'), modified: side('incoming'), label }, group);
                 return;
             }
             if (editor.getOption(EditorOption.readOnly)) return;
@@ -222,7 +249,8 @@ for (const [action, label] of Object.entries(actions)) {
             editor.executeEdits('merge-conflict', edits);
             editor.pushUndoStop();
             if (targets.length === 1 && config.getValue('merge-conflict.autoNavigateNextConflict.enabled')) {
-                const remaining = scan(model);
+                const remaining = await scan(model, environment);
+                if (editor.getModel() !== model) return;
                 const next = remaining.find(c => c.start >= targets[0].start) ?? remaining[0];
                 if (next) {
                     editor.setPosition({ lineNumber: next.start, column: 1 });

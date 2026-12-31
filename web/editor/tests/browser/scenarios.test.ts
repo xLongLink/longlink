@@ -62,6 +62,19 @@ async function connect(port: number, secret: string) {
     return project;
 }
 
+test('merge actions apply the selected side and undo restores the unsaved conflict', async () => {
+    await Bun.write(`${fixture}/merge.txt`, '<<<<<<< HEAD\nlocal\n||||||| base\nancestor\n=======\nremote\n>>>>>>> other\n');
+    const project = await connect(port, token);
+    await project.getByRole('treeitem', { name: 'merge.txt' }).dblclick();
+    const accept = project.getByText('Accept Both Changes', { exact: true }).first();
+    await accept.click();
+    const lines = project.locator('.view-lines').first();
+    await lines.filter({ hasText: /local\s*remote/ }).waitFor();
+    await page.keyboard.press('Control+z');
+    await accept.waitFor();
+    await lines.filter({ hasText: 'ancestor' }).waitFor();
+});
+
 test('JSON and HTML diagnostics, lockfile suggestions and Emmet', async () => {
     await Bun.write(`${fixture}/page.html`, 'ul>li*2');
     await Bun.write(`${fixture}/invalid.json`, '{"broken":}');
