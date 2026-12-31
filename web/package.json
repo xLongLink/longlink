@@ -15,7 +15,7 @@
         "format": "bun fmt",
         "generate:platform-api": "bun run export:platform-api && bun scripts/openapi.ts",
         "check:platform-api": "bun run generate:platform-api && git diff --exit-code -- ../api/openapi/v1.json src/lib/generated/platform-api-v1",
-        "dev": "bun src/platform/index.html --port=5173",
+        "dev": "bun dev.ts",
         "dev:sdk": "bun src/solution/index.html --port=5173",
         "test": "bun test --parallel=4 ./tests"
     },

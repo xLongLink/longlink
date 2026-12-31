@@ -1,0 +1,109 @@
+:root:has([data-editor-settings]) {
+    color-scheme: light dark;
+    scrollbar-gutter: auto;
+    font:
+        13px/1.4 system-ui,
+        sans-serif;
+    --font-sans: system-ui, sans-serif;
+    --background: light-dark(white, #1f1f1f);
+    --foreground: light-dark(#333, #ccc);
+    --muted-foreground: light-dark(#606060, #aaa);
+    --muted: light-dark(#ededed, #383838);
+    --card: light-dark(#f7f7f7, #272727);
+    --border: light-dark(#ddd, #454545);
+    --row-hover: light-dark(#e8e8e8, #333);
+    --row-selected: light-dark(#dbe9f6, #094771);
+    --primary: light-dark(#0067b8, #3794ff);
+    --invert: light-dark(#0067b8, #0e639c);
+    --invert-foreground: white;
+    --ring: light-dark(#0067b8, #70b5ec);
+    --input: var(--border);
+    --input-fill: var(--muted);
+    --radius: 3px;
+    --text-sm: 13px;
+    --text-xs: 12px;
+    --text-base: 13px;
+
+    [data-slot='button'] {
+        font-size: 13px;
+        font-weight: 400;
+        min-height: 24px;
+        border-radius: 3px;
+        box-shadow: none;
+    }
+
+    [data-slot='dialog-content'],
+    [data-slot='dropdown-menu-content'] {
+        border: 1px solid var(--border);
+        border-radius: 5px;
+    }
+
+    [data-slot='dialog-title'] {
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+    [data-slot='input'] {
+        background: var(--input-fill);
+        border-radius: 2px;
+    }
+}
+
+[data-editor-settings] {
+    width: min(100%, 960px);
+    margin-inline: auto;
+    padding: 32px clamp(16px, 4vw, 48px);
+    min-width: 0;
+
+    [data-slot='heading'] {
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: normal;
+        line-height: 1.4;
+    }
+
+    h2[data-slot='heading'] {
+        font-size: 20px;
+    }
+
+    [data-slot='table-container'],
+    [data-slot='card'] {
+        background: transparent;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    [data-slot='card'] {
+        --card-spacing: 12px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    [data-slot='card-header'],
+    [data-slot='card-content'] {
+        padding-inline: 0;
+    }
+
+    [data-slot='card-title'] {
+        font-size: 14px;
+    }
+
+    [data-slot='empty-header'] {
+        align-items: flex-start;
+    }
+
+    [data-slot='empty'] {
+        align-items: flex-start;
+        padding: 8px 0;
+    }
+
+    [data-slot='empty-title'] {
+        font-size: 13px;
+        font-weight: 400;
+        letter-spacing: normal;
+        color: var(--muted-foreground);
+    }
+
+    [data-slot='table-cell']:first-child {
+        padding-left: 0;
+    }
+}

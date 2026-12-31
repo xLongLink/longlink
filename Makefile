@@ -54,7 +54,7 @@ editor: editor-deps
 	bun run --cwd web/editor dev
 
 ide: ide-deps
-	WEB_ORIGIN="$${WEB_ORIGIN:-http://127.0.0.1:5173}" LIFECYCLE="$${LIFECYCLE:-managed}" bun ide/src/server.ts "$${WORKSPACE:-$(CURDIR)}"
+	WEB_ORIGIN="$${WEB_ORIGIN:-http://localhost:5173}" LIFECYCLE="$${LIFECYCLE:-managed}" bun ide/src/server.ts "$${WORKSPACE:-$(CURDIR)}"
 
 contract: ide-deps editor-deps
 	bun run --cwd ide contract
@@ -226,7 +226,7 @@ tunnel:
 
 
 # Run the web development server.
-web: web-deps
+web: web-deps editor-deps
 	cd web && bun run dev
 
 

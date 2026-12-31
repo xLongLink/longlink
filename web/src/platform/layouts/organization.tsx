@@ -97,6 +97,19 @@ export function OrganizationDashboard({ organization, membership }: { organizati
     });
 
     const context = membership && { ...membership, tags, activeTag };
+    if (activeTab === settings && new URLSearchParams(location.search).get('view') === 'editor') {
+        return (
+            <main data-editor-settings="">
+                <ApiBoundary fallback={<DashboardLoading label="Loading settings" />}>
+                    {context ? (
+                        <Outlet key={context.role} context={context} />
+                    ) : (
+                        <DashboardLoading label="Loading organization" />
+                    )}
+                </ApiBoundary>
+            </main>
+        );
+    }
     return (
         <CardLayout
             {...organizationControls(membership?.organization ?? { id: organization })}

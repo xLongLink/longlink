@@ -25,5 +25,6 @@ export function serve(port: number) {
 }
 
 if (import.meta.main) {
-    await develop(Number(Bun.env.WEB_PORT ?? 5173));
+    const server = Bun.serve({ hostname: '127.0.0.1', port: Number(Bun.env.WEB_PORT ?? 5173), fetch: await develop() });
+    console.log(`VSWork http://localhost:${server.port}/editor/ (watching src/)`);
 }

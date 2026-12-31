@@ -15,7 +15,7 @@ const hostRequests: string[] = [];
 
 beforeEach(async () => {
     page = await browser.newPage({ colorScheme: 'dark' });
-    page.on('request', request => {
+    page.on('request', (request) => {
         if (/webWorkerExtensionHostIframe|extensionHostWorkerMain/.test(request.url())) {
             hostRequests.push(request.url());
         }
@@ -30,6 +30,17 @@ beforeEach(async () => {
             }
         };
     });
+    await page.route('**/api/v1/me', (route) =>
+        route.fulfill({ json: { name: 'Editor User', email: 'editor@example.com', avatar: '' } })
+    );
+    await page.route('**/api/v1/me/organizations', (route) =>
+        route.fulfill({
+            json: [
+                { organization: { id: 'first', name: 'First organization' } },
+                { organization: { id: 'second', name: 'Second organization' } }
+            ]
+        })
+    );
     await page.goto(new URL('/editor/', server.url).href);
 });
 
@@ -44,8 +55,8 @@ afterAll(async () => {
 });
 
 async function connect(port: number, secret: string) {
-    const launcher = page.frameLocator('#projects-window');
-    await launcher.getByRole('heading', { name: 'Projects' }).waitFor();
+    const launcher = page.locator('#launcher');
+    await launcher.getByRole('heading', { name: 'Connected editors' }).waitFor();
     await launcher.getByRole('button', { name: 'Connect to Server' }).click();
     await launcher.getByLabel('API address').fill(`http://127.0.0.1:${port}`);
     await launcher.getByLabel('Access token').fill(secret);
@@ -101,18 +112,39 @@ test('JSON and HTML diagnostics, lockfile suggestions and Emmet', async () => {
 });
 
 test('launcher, Git commit, project switching and reconnect preserve a draft', async () => {
-    const launcher = page.frameLocator('#projects-window');
-    await launcher.getByRole('heading', { name: 'Projects' }).waitFor();
-    if (await launcher.locator('.part.titlebar').isVisible()) throw new Error('Projects still has a title bar.');
-    const background = () =>
-        launcher.locator('.projects-view').evaluate((el) => getComputedStyle(el).backgroundColor);
+    const launcher = page.locator('#launcher');
+    await launcher.getByRole('heading', { name: 'Connected editors' }).waitFor();
+    const sidebar = launcher.locator('aside');
+    await sidebar.waitFor({ state: 'visible' });
+    const organization = sidebar.getByRole('combobox', { name: 'Switch organization' });
+    await organization.selectOption('first');
+    const sidebarBounds = await sidebar.boundingBox();
+    const projectBounds = await launcher.locator('main').boundingBox();
+    if (!sidebarBounds || !projectBounds || projectBounds.x < sidebarBounds.x + sidebarBounds.width) {
+        throw new Error('Project switcher overlaps the sidebar.');
+    }
+    if (await page.locator('.monaco-workbench').count())
+        throw new Error('Editor started before opening a workspace.');
+    const people = sidebar.getByRole('button', { name: 'People' });
+    await people.click();
+    await sidebar.getByRole('button', { name: 'Members' }).waitFor();
+    await people.click();
+    await sidebar.getByRole('button', { name: 'Members' }).waitFor({ state: 'hidden' });
+    await people.click();
+    await sidebar.getByRole('button', { name: 'Members' }).click();
+    if ((await launcher.locator('#settings').getAttribute('src')) !== '/orgs/first/settings?view=editor#members') {
+        throw new Error('Members opened for the wrong organization.');
+    }
+    await sidebar.getByRole('button', { name: 'Editors', exact: true }).click();
+    await sidebar.getByRole('button', { name: 'Connected editors' }).click();
+    const background = () => launcher.locator('main').evaluate((el) => getComputedStyle(el).backgroundColor);
     const dark = await background();
     await page.emulateMedia({ colorScheme: 'light' });
     if ((await background()) === dark) throw new Error('Projects did not follow the browser theme.');
     if (await launcher.getByRole('button', { name: 'Open Folder' }).count()) throw new Error('Local project available.');
     await launcher.getByRole('button', { name: 'Connect to Server' }).click();
     await launcher.getByRole('button', { name: 'Cancel' }).click();
-    await launcher.getByRole('heading', { name: 'Projects' }).waitFor();
+    await launcher.getByRole('heading', { name: 'Connected editors' }).waitFor();
     const folders = ['src', 'lib'];
     for (const folder of folders) await Bun.write(`${fixture}/${folder}/initial.txt`, 'before');
     const first = await connect(port, token);
@@ -152,7 +184,13 @@ test('launcher, Git commit, project switching and reconnect preserve a draft', a
     const draft = first.locator('.view-lines').filter({ hasText: /draft\s+browser/ });
     await draft.first().waitFor();
     await first.locator('.part.statusbar').getByRole('button', { name: 'Switch Project' }).click();
-    await launcher.getByRole('heading', { name: 'Projects' }).waitFor();
+    await launcher.getByRole('heading', { name: 'Connected editors' }).waitFor();
+    const firstEditor = launcher.getByRole('button', { name: new RegExp(`${port}.*Connected`) });
+    await firstEditor.waitFor();
+    await organization.selectOption('second');
+    await firstEditor.waitFor({ state: 'hidden' });
+    await organization.selectOption('first');
+    await firstEditor.waitFor();
     const second = await connect(other, `${token}-second`);
     await second.getByRole('treeitem', { name: 'example.txt' }).dblclick();
     await second
