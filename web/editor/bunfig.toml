@@ -5,7 +5,6 @@ bun = true
 typeAware = true
 ignorePatterns = [
 	"fixtures/", "pathCompletionFixtures/", "dist/", "out/",
-	"extensions/typescript-language-features/test-workspace/",
 	"src/vs/base/browser/dompurify/", "src/vs/base/common/lit-html/",
 	"src/vs/base/common/signals-core/", "src/vs/base/common/marked/",
 	"src/vs/base/common/semver/", "src/vs/base/common/jsonc-parser.js",
@@ -21,7 +20,7 @@ files = ["tests/workbench/services/keybinding/node/{linux,mac,win}_*.js"]
 globals = { define = "readonly" }
 
 [[lint.overrides]]
-files = ["{core,editor,extensions,platform,workbench}/**/*"]
+files = ["{core,editor,platform,workbench}/**/*"]
 [lint.overrides.rules]
 "@typescript-eslint/unbound-method" = "error"
 "@typescript-eslint/restrict-template-expressions" = "error"
@@ -53,15 +52,7 @@ ignorePatterns = [
 	"src/vs/platform/endpoint/common/licenseAgreement.ts",
 	"src/vs/base/common/lit-html/**",
 	"src/vs/base/common/signals-core/**",
-	"extensions/**/*.d.ts",
-	"extensions/**/dist/**",
 	"*/dist/**",
-	"extensions/**/out*/**",
-	"extensions/**/*-out/**",
-	"extensions/typescript-language-features/test-workspace/**",
-	"extensions/typescript-language-features/resources/walkthroughs/**",
-	"extensions/typescript-language-features/package-manager/node-maintainer/**",
-	"extensions/html-language-features/server/src/modes/typescript/**",
 	"test/**/out/**",
 ]
 

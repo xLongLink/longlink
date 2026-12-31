@@ -79,7 +79,7 @@ Linux enables terminals, Git and process tasks by default. Anyone with the API t
 
 # VSWork web client
 
-The browser client is one Bun project. `src/vs/` mirrors the runtime module paths for Monaco, the workbench and browser workers. `@vswork/` imports resolve through TypeScript aliases. Build tools and tests live in `build/` and `tests/`. Extension manifests and the standalone Monaco distribution manifest are retained for packaging.
+The browser client is one Bun project. `src/vs/` mirrors the runtime module paths for Monaco, the workbench and browser workers. `@vswork/` imports resolve through TypeScript aliases. Build tools and tests live in `build/` and `tests/`. The standalone Monaco distribution manifest is retained for packaging.
 
 The web build installs the ArtCraft editors from a checksum-verified release on each build. The first build requires Bash, curl and tar. The downloaded archive is cached in `web/editor/.build/`. For offline builds set `ARTCRAFT_ARCHIVE` to the absolute path of the release archive. The Rust sources, templates and build tools live in `web/editor/artcraft/`.
 
@@ -92,7 +92,7 @@ bun run dev
 
 Development serves the launcher and workbench from memory on demand. Editing `src/` rebuilds the affected bundles. CSS changes refresh workbench styles in place. Other changes reload clean project frames, keeping the project handles and tokens in the parent tab. Save dirty editors before triggering another reload. Reload the browser manually to update the Projects launcher when projects are open. Failed rebuilds leave the previous bundles available. Set `WEB_PORT` to change the default port.
 
-ArtCraft installs into the development cache on first use. `bun run monaco` packages the standalone editor separately. `bun run extensions check html-language-features-server` checks an individual extension target.
+ArtCraft installs into the development cache on first use. `bun run monaco` packages the standalone editor separately.
 
 Open `http://127.0.0.1:5173` to see Projects. Each project requires a workspace server. Projects and the workbench follow the browser's light or dark preference by default.
 

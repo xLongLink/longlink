@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import assert from 'node:assert/strict';
 import { describe, test } from 'bun:test';
+import assert from 'node:assert/strict';
 
-import { formatStackTrace } from '../../extensions/ipynb/notebook-src/renderer/stackTraceHelper';
+import { formatStackTrace } from '../../src/vs/workbench/contrib/notebook/browser/renderer/stackTraceHelper';
 
 // The stack frames for these tests can be retreived by using the raw json for a notebook with an error
 describe('StackTraceHelper', () => {
