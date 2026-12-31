@@ -50,7 +50,11 @@ async function connect(port: number, secret: string) {
     await launcher.getByLabel('API address').fill(`http://127.0.0.1:${port}`);
     await launcher.getByLabel('Access token').fill(secret);
     await launcher.getByRole('button', { name: 'Connect', exact: true }).click();
-    return page.frameLocator(`iframe[title="project (127.0.0.1:${port})"]`);
+    const project = page.frameLocator(`iframe[title="project (127.0.0.1:${port})"]`);
+    const explorer = project.getByRole('tab', { name: /^Explorer/ });
+    await explorer.waitFor();
+    if (await explorer.getAttribute('aria-selected') !== 'true') await explorer.click();
+    return project;
 }
 
 test('JSON and HTML diagnostics, lockfile suggestions and Emmet', async () => {
