@@ -172,4 +172,4 @@ jobs:
 
             - name: Scan API image
               if: github.event_name == 'pull_request' && github.base_ref == 'main'
-              uses: ./.github/actions/trivy
+              uses: $/.github/actions/trivy
