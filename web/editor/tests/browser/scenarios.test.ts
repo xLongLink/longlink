@@ -283,8 +283,10 @@ test('references and simple browser history', async () => {
     await first.locator('.quick-input-widget input:visible').fill(url);
     await page.keyboard.press('Enter');
     const address = first.getByRole('textbox', { name: 'Address', exact: true });
+    await first.locator(`iframe[title="Simple Browser"][src="${url}"]`).waitFor();
     await address.fill(`${url}?second`);
     await address.press('Enter');
+    await first.locator(`iframe[title="Simple Browser"][src="${url}?second"]`).waitFor();
     await first.getByRole('button', { name: 'Back', exact: true }).click();
     if ((await address.inputValue()) !== url) throw new Error('Browser did not restore the previous address.');
     await first
