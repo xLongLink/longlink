@@ -1,9 +1,0 @@
-name: Documentation
-description: Report missing, incorrect, or unclear documentation
-type: documentation
-body:
-    - type: textarea
-      id: issue
-      attributes:
-          label: Documentation issue
-          description: Describe what is missing, incorrect, or unclear and what the documentation should explain.
