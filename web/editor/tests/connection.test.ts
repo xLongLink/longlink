@@ -56,7 +56,7 @@ test('concurrent operations wait for their own reply and ignore interleaved chan
                     ws.send('{"changed":"new.txt","deleted":false}');
                     ws.send('{"directory":false,"ctime":12,"mtime":13,"size":8}');
                 } else {
-                    ws.send('{"data":"ZmlsZQ==","revision":"r1"}');
+                    ws.send('{"entries":[{"name":"note","directory":false}]}');
                 }
             }
         }
@@ -65,12 +65,12 @@ test('concurrent operations wait for their own reply and ignore interleaved chan
     const changes: string[] = [];
     socket.onChange = (path) => changes.push(path);
     try {
-        const [stat, bytes] = await Promise.all([
+        const [stat, listing] = await Promise.all([
             socket.send({ op: 'stat', path: 'note' }),
-            socket.send({ op: 'bytes', path: 'note' })
+            socket.send({ op: 'list', path: '' })
         ]);
         expect(stat).toMatchObject({ size: 8 });
-        expect(bytes).toMatchObject({ data: 'ZmlsZQ==' });
+        expect(listing).toMatchObject({ entries: [{ name: 'note' }] });
         expect(changes).toEqual(['new.txt']);
     } finally {
         socket.close();
@@ -90,7 +90,7 @@ test('rejects malformed discovery and file replies, then recovers on the same co
         },
         websocket: {
             message(ws, raw) {
-                if (raw.toString().includes('bytes')) ws.send('{"data":false,"revision":"1"}');
+                if (raw.toString().includes('"stat"')) ws.send('{"directory":"false"}');
                 else if (raw.toString().includes('status')) ws.send('{"branch":"main","count":1,"files":[{"path":"a/../b","staged":true,"state":"M","original":"head","modified":"index"}]}');
                 else if (raw.toString().includes('search')) ws.send('{"hits":[{"path":"a","text":"x"}],"limited":false}');
                 else ws.send('{"entries":[]}');
@@ -101,7 +101,7 @@ test('rejects malformed discovery and file replies, then recovers on the same co
     const socket = new Connection(url, credentials, () => {});
     try {
         await expect(discover(url, 'test')).rejects.toThrow('Invalid workspace response');
-        await expect(socket.send({ op: 'bytes', path: 'test' })).rejects.toThrow('Unexpected server response');
+        await expect(socket.send({ op: 'stat', path: 'test' })).rejects.toThrow('Unexpected server response');
         await expect(socket.send({ op: 'git', action: 'status', path: '' })).rejects.toThrow('Unexpected server response');
         await expect(socket.send({ op: 'search', path: '' })).rejects.toThrow('Unexpected server response');
         expect(await socket.send({ op: 'list', path: '' })).toEqual({ entries: [] });

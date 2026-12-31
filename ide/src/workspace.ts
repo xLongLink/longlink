@@ -21,7 +21,7 @@ import { git } from './git';
 import type { FileChange, Operation, Reply } from './protocol';
 import { search } from './search';
 
-const binaryLimit = 16 * 1024 * 1024;
+export const binaryLimit = 16 * 1024 * 1024;
 const refreshLimit = 32;
 export function createWorkspace(root: string, notify: (change: FileChange) => void) {
     const watchers = new Map<string, FSWatcher>();
@@ -69,7 +69,7 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
         return target;
     }
 
-    function write(target: string, bytes: Buffer, mode: number | undefined) {
+    function write(target: string, bytes: Uint8Array, mode: number | undefined) {
         if (mode === undefined) {
             writeFileSync(target, bytes, { flag: 'wx' });
         } else {
@@ -83,7 +83,44 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
                 rmSync(temp, { force: true });
             }
         }
-        return { revision: Bun.SHA256.hash(bytes, 'hex') };
+    }
+
+    async function file(req: Request, params: URLSearchParams, headers: Record<string, string>) {
+        const fail = (status: number, error: string, code?: string) => Response.json({ error, code }, { status, headers });
+        const path = params.get('path');
+        if (!path) return fail(400, 'Missing file path.');
+        if (req.method !== 'GET' && req.method !== 'PUT') return fail(405, 'Unsupported file operation.');
+        try {
+            const data = req.method === 'PUT' ? await req.bytes() : undefined;
+            const target = resolvePath(path);
+            const stat = lstatSync(target, { throwIfNoEntry: false });
+            if (stat && (!stat.isFile() || stat.size > binaryLimit)) return fail(413, 'Invalid or oversized file.', 'EFBIG');
+            if (data) {
+                const create = params.get('create');
+                const overwrite = params.get('overwrite');
+                const revision = req.headers.get('If-Match');
+                if ((create !== 'true' && create !== 'false') || (overwrite !== 'true' && overwrite !== 'false')) {
+                    return fail(400, 'Missing create or overwrite policy.');
+                }
+                if (!stat && (create === 'false' || revision !== null)) return fail(404, 'File missing.', 'ENOENT');
+                if (stat && overwrite === 'false') return fail(409, 'File already exists.', 'EEXIST');
+                if (revision !== null && revision !== `"${Bun.SHA256.hash(readFileSync(target), 'hex')}"`) {
+                    return fail(412, 'File changed on disk. Compare your edits before saving.', 'ESTALE');
+                }
+                write(target, data, stat?.mode);
+                return new Response(null, { status: 204, headers: { ...headers, ETag: `"${Bun.SHA256.hash(data, 'hex')}"` } });
+            }
+            if (!stat) return fail(404, 'File missing.', 'ENOENT');
+            const source = readFileSync(target);
+            const result = params.has('xlsx') ? await importSpreadsheet(path, source, binaryLimit) : { data: source };
+            if (result.data === undefined) return fail(422, result.error);
+            return new Response(result.data, {
+                headers: { ...headers, 'Content-Type': 'application/octet-stream', ETag: `"${Bun.SHA256.hash(result.data, 'hex')}"` }
+            });
+        } catch (error) {
+            const code = error instanceof Error && 'code' in error && typeof error.code === 'string' ? error.code : undefined;
+            return fail(400, 'Cannot access this file. Check its location and permissions.', code);
+        }
     }
 
     function list(path: string, target: string) {
@@ -134,26 +171,6 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
             mkdirSync(target);
             return { ok: true };
         }
-        if (op === 'put') {
-            const data = Buffer.from(request.data, 'base64');
-            if (data.length > binaryLimit || data.toString('base64') !== request.data) {
-                return { error: 'Invalid or oversized file.' };
-            }
-            const { create, overwrite } = request;
-            const stat = lstatSync(target, { throwIfNoEntry: false });
-            if (!stat) {
-                if (!create || (overwrite && request.revision != null)) return { error: 'File missing.', code: 'ENOENT' };
-                return write(target, data, undefined);
-            }
-            if (!overwrite) return { error: 'File already exists.', code: 'EEXIST' };
-            if (!stat.isFile() || stat.size > binaryLimit) {
-                return { error: 'Invalid or oversized file.' };
-            }
-            if (request.revision != null && Bun.SHA256.hash(readFileSync(target), 'hex') !== request.revision) {
-                return { error: 'File changed on disk. Compare your edits before saving.', code: 'ESTALE' };
-            }
-            return write(target, data, stat.mode);
-        }
         const stat = lstatSync(target);
         if (op === 'stat') {
             return { directory: stat.isDirectory(), mtime: stat.mtimeMs, ctime: stat.ctimeMs, size: stat.size };
@@ -186,24 +203,20 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
         if (!stat.isFile() || stat.size > binaryLimit) {
             return { error: 'File exceeds the size limit or is not a regular file.', code: 'EFBIG' };
         }
-        if (op === 'filmMedia' && request.backup !== undefined) {
+        if (op !== 'filmMedia') return { error: 'Unsupported file operation.' };
+        if (request.backup !== undefined) {
             const backup = Buffer.from(request.backup, 'base64');
             if (backup.length > binaryLimit || backup.toString('base64') !== request.backup) return { error: 'Invalid backup.' };
             return filmMedia(dirname(target), backup);
         }
         const bytes = readFileSync(target);
         const revision = Bun.SHA256.hash(bytes, 'hex');
-        if (op === 'filmMedia') {
-            if (request.revision && request.revision !== revision) return { error: 'Film project changed. Reopen it.', code: 'ESTALE' };
-            return filmMedia(dirname(target), bytes);
-        }
-        if (op === 'importSpreadsheet') {
-            return importSpreadsheet(path, bytes, revision, binaryLimit);
-        }
-        return { data: bytes.toString('base64'), revision };
+        if (request.revision && request.revision !== revision) return { error: 'Film project changed. Reopen it.', code: 'ESTALE' };
+        return filmMedia(dirname(target), bytes);
     }
 
     return {
+        file,
         closeWatchers() {
             for (const watcher of watchers.values()) watcher.close();
             watchers.clear();

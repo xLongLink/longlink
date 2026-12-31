@@ -127,7 +127,7 @@
           "type": "object", "additionalProperties": false,
           "required": ["op", "path"],
           "properties": {
-            "op": { "enum": ["stat", "list", "bytes", "mkdir", "delete", "importSpreadsheet"] },
+            "op": { "enum": ["stat", "list", "mkdir", "delete"] },
             "path": { "type": "string" }
           }
         },
@@ -136,15 +136,6 @@
           "required": ["op", "path", "to"],
           "properties": {
             "op": { "const": "rename" }, "path": { "type": "string" }, "to": { "type": "string" }
-          }
-        },
-        {
-          "type": "object", "additionalProperties": false,
-          "required": ["op", "path", "data", "create", "overwrite"],
-          "properties": {
-            "op": { "const": "put" }, "path": { "type": "string" },
-            "create": { "type": "boolean" }, "overwrite": { "type": "boolean" },
-            "data": { "type": "string" }, "revision": { "type": "string" }
           }
         }
       ]
@@ -231,11 +222,6 @@
             "directory": { "type": "boolean" }, "mtime": { "type": "number" },
             "ctime": { "type": "number" }, "size": { "type": "number" }
           }
-        },
-        {
-          "type": "object", "additionalProperties": false,
-          "required": ["revision"],
-          "properties": { "data": { "type": "string" }, "revision": { "type": "string" } }
         },
         {
           "type": "object", "additionalProperties": false,
