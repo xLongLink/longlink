@@ -34,7 +34,7 @@ export function runtimeFiles() {
         ],
         false
     );
-    const packages = getProductionDependencies(process.cwd(), manifest.dependencies);
+    const packages = getProductionDependencies(path.resolve(import.meta.dir, '..'), manifest.dependencies);
     for (const [name, source] of packages) {
         const prefix = path.join('node_modules', name);
         for (const relative of assets.scanSync({ cwd: source })) {

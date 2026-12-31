@@ -99,7 +99,6 @@ import { DefaultAccountService } from '../services/accounts/browser/defaultAccou
 import { WorkspaceService } from '../services/configuration/browser/configurationService.js';
 import { IWorkbenchConfigurationService } from '../services/configuration/common/configuration.js';
 import { ConfigurationCache } from '../services/configuration/common/configurationCache.js';
-import { IEditorService } from '../services/editor/common/editorService.js';
 import { EncryptionService } from '../services/encryption/browser/encryptionService.js';
 import {
     BrowserWorkbenchEnvironmentService,
@@ -107,7 +106,6 @@ import {
 } from '../services/environment/browser/environmentService.js';
 import { IWorkbenchEnvironmentService } from '../services/environment/common/environmentService.js';
 import { IHostService } from '../services/host/browser/host.js';
-import { IWorkbenchLayoutService } from '../services/layout/browser/layoutService.js';
 import { ILifecycleService, WillShutdownEvent } from '../services/lifecycle/common/lifecycle.js';
 import { windowLogGroup, windowLogId } from '../services/log/common/logConstants.js';
 import { DelayedLogChannel } from '../services/output/common/delayedLogChannel.js';
@@ -189,24 +187,6 @@ export class BrowserMain extends Disposable {
             if (this.configuration.onReady) {
                 const workingCopies = accessor.get(IWorkingCopyService);
                 this.configuration.onReady(() => workingCopies.hasDirty);
-            }
-            if (this.configuration.projectsView) {
-                const layout = accessor.get(IWorkbenchLayoutService);
-                const editors = accessor.get(IEditorService);
-                const container = document.createElement('div');
-                container.className = 'projects-view';
-                layout.mainContainer.append(container);
-                this.configuration.projectsView(container);
-                const position = () => {
-                    container.style.top = `${layout.mainContainerOffset.top}px`;
-                };
-                const visibility = () => {
-                    container.hidden = !!editors.activeEditor;
-                };
-                position();
-                visibility();
-                this._register(layout.onDidLayoutMainContainer(position));
-                this._register(editors.onDidActiveEditorChange(visibility));
             }
             const commandService = accessor.get(ICommandService);
             const lifecycleService = accessor.get(ILifecycleService);

@@ -2,7 +2,7 @@ import { useConfirm } from '@xlonglink/core/hooks';
 import { DashboardLoading } from '@xlonglink/core/layouts';
 import { Avatar, Box, Button, Card, Heading, Separator, Stack, Text } from '@xlonglink/core/ui';
 import type { ReactNode } from 'react';
-import { useOutletContext } from 'react-router';
+import { useLocation, useOutletContext } from 'react-router';
 
 import { ApiBoundary, ApiConfirmationProvider } from '@/components/api';
 import { api } from '@/lib/api';
@@ -79,6 +79,7 @@ function SettingsHeader({ name }: { name: string }) {
 
 /** Shares organization identity and permissions while sections own resource lifetimes. */
 export default function OrganizationSettings() {
+    const { search, hash } = useLocation();
     const membership = useOutletContext<OrganizationContext>();
     const { organization, role, tags } = membership;
     const base = `/api/v1/organizations/${organization.id}`;
@@ -103,34 +104,33 @@ export default function OrganizationSettings() {
         </Stack>
     );
 
+    const items = [
+        {
+            type: 'submenu' as const,
+            defaultOpen: true,
+            label: organizationSettings.organization.label,
+            icon: organizationSettings.organization.icon,
+            items: [
+                panel(organizationSettings.organization.value, 'General', general),
+                panel('private-registries', 'Private registries', <Registries base={base} canMaintain={canMaintain} />)
+            ]
+        },
+        billingMenu(base, isOwner),
+        peopleMenu(base, role),
+        {
+            ...panel(solutions.value, solutions.label, <SolutionSettings membership={membership} />),
+            icon: solutions.icon
+        }
+    ];
+    if (new URLSearchParams(search).get('view') === 'editor') {
+        const panels = items.flatMap((item) => (item.type === 'submenu' ? item.items : [item]));
+        return panels.find((item) => item.value === hash.slice(1))?.content ?? panels[0].content;
+    }
     return (
         <Stack gap={8}>
             <title>Organization Settings | LongLink</title>
             <SettingsHeader name={organization.name} />
-            <SettingsMenu
-                items={[
-                    {
-                        type: 'submenu',
-                        defaultOpen: true,
-                        label: organizationSettings.organization.label,
-                        icon: organizationSettings.organization.icon,
-                        items: [
-                            panel(organizationSettings.organization.value, 'General', general),
-                            panel(
-                                'private-registries',
-                                'Private registries',
-                                <Registries base={base} canMaintain={canMaintain} />
-                            )
-                        ]
-                    },
-                    billingMenu(base, isOwner),
-                    peopleMenu(base, role),
-                    {
-                        ...panel(solutions.value, solutions.label, <SolutionSettings membership={membership} />),
-                        icon: solutions.icon
-                    }
-                ]}
-            />
+            <SettingsMenu items={items} />
         </Stack>
     );
 }
