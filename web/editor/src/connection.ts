@@ -136,13 +136,6 @@ export class Connection {
         return url;
     }
 
-    private async post(path: string, input: unknown, signal?: AbortSignal): Promise<unknown> {
-        const response = await this.http(new URL(path, this.address), {
-            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input), signal
-        });
-        return await response.json();
-    }
-
     async filmMedia(path: string, revision?: string, draft?: Uint8Array) {
         await this.queue;
         const url = this.fileUrl(path);
@@ -157,13 +150,21 @@ export class Connection {
     }
 
     async diff(input: DiffRequest) {
-        const result = await this.post('/v1/diff', input);
+        const limit = 16 * 1024 * 1024;
+        if (input.original.length + input.modified.length > limit) return undefined;
+        const body = new Blob([JSON.stringify(input)], { type: 'application/json' });
+        if (body.size > limit) return undefined;
+        const response = await this.http(new URL('/v1/diff', this.address), { method: 'POST', body });
+        const result: unknown = await response.json();
         if (!isDiff(result)) throw new Error('Invalid document comparison.');
         return result;
     }
 
     private async search(message: Extract<Operation, { op: 'search' }>, signal?: AbortSignal) {
-        const reply = await this.post('/v1/search', message, signal);
+        const response = await this.http(new URL('/v1/search', this.address), {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(message), signal
+        });
+        const reply: unknown = await response.json();
         if (!isReply(reply)) throw new Error('Unexpected server response.');
         if ('error' in reply) throw new WorkspaceError(reply.error, reply.code);
         if (!('hits' in reply)) throw new Error('Unexpected server response.');

@@ -34,7 +34,7 @@ export interface IStringDiffOptions {
 
 export interface IEditorWorkerService {
     readonly _serviceBrand: undefined;
-    workspaceDiff?: (input: DiffRequest) => Promise<DiffResult>;
+    workspaceDiff?: (input: DiffRequest) => Promise<DiffResult | undefined>;
 
     canComputeUnicodeHighlights(uri: URI): boolean;
     computedUnicodeHighlights(
