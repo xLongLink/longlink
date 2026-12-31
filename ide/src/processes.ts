@@ -24,11 +24,12 @@ class Session {
     constructor(
         readonly id: string,
         readonly command: string[],
-        root: string
+        readonly cwd: string,
+        resolveDirectory: (cwd: string) => string
     ) {
         const { HOME, USER, PATH, LANG, SHELL } = Bun.env;
         this.child = Bun.spawn(command, {
-            cwd: root,
+            cwd: resolveDirectory(cwd),
             env: { HOME, USER, PATH, LANG, SHELL, TERM: 'xterm-256color' },
             terminal: {
                 data: (_, chunk) => {
@@ -92,22 +93,22 @@ class Session {
     }
 }
 
-export function createProcesses(root: string) {
+export function createProcesses(resolveDirectory: (cwd: string) => string) {
     const sessions = new Map<string, Session>();
-    function start(id: string, command: string[]) {
+    function start(id: string, command: string[], cwd: string) {
         if (sessions.size >= 32) {
             const finished = [...sessions.values()].find((item) => item.exit !== undefined && !item.stopping);
             if (!finished) throw new Error('Workspace process limit reached.');
             sessions.delete(finished.id);
         }
-        const session = new Session(id, command, root);
+        const session = new Session(id, command, cwd, resolveDirectory);
         sessions.set(id, session);
         return session;
     }
     return {
-        attach(peer: Peer, id: string, resume: boolean, command?: string[]) {
+        attach(peer: Peer, id: string, resume: boolean, command?: string[], cwd = '') {
             let session = sessions.get(id);
-            if (!resume && !session) session = start(id, command ?? [Bun.env.SHELL || '/bin/sh', '-i']);
+            if (!resume && !session) session = start(id, command ?? [Bun.env.SHELL || '/bin/sh', '-i'], cwd);
             else if (!resume || !session || session.peer || session.stopping || session.exit !== undefined) {
                 peer.close(1008, 'Session unavailable');
                 return;
@@ -138,7 +139,7 @@ export function createProcesses(root: string) {
                     session.stopping = false;
                     if (request.action === 'restart') {
                         try {
-                            sessions.set(session.id, new Session(session.id, session.command, root));
+                            sessions.set(session.id, new Session(session.id, session.command, session.cwd, resolveDirectory));
                         } catch {
                             return { error: 'Could not restart process.' };
                         }

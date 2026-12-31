@@ -31,13 +31,13 @@ let requests = 0;
 const gridcraft = Bun.env.VSWORK_GRIDCRAFT;
 if (gridcraft) Bun.env.VSWORK_GRIDCRAFT = realpathSync(gridcraft);
 const name = basename(root);
-const processes = createProcesses(root);
 const clients = new Set<Client>();
 const workspace = createWorkspace(root, (change) => {
     for (const client of clients) {
         if (!client.data.terminal) client.send(JSON.stringify(change));
     }
 });
+const processes = createProcesses(workspace.taskDirectory);
 const lifecycle = Bun.env.LIFECYCLE ?? 'persistent';
 if (lifecycle !== 'managed' && lifecycle !== 'persistent') {
     throw new Error('LIFECYCLE must be managed or persistent.');
@@ -177,15 +177,15 @@ const server = Bun.serve<Client['data']>({
                         value.workspace === name &&
                         (client.data.terminal || !value.command)
                     ) {
-                        const { session: id, resume = false, command } = value;
-                        if ((!client.data.terminal && (id || resume)) || (resume && (!id || command))) {
+                        const { session: id, resume = false, command, cwd } = value;
+                        if ((!client.data.terminal && (id || resume)) || (resume && (!id || command)) || (cwd !== undefined && !command)) {
                             client.close(1008);
                             return;
                         }
                         clearTimeout(client.data.deadline);
                         if (client.data.terminal) {
                             client.data.persistent = !!id;
-                            client.data.pty = processes.attach(client, id ?? crypto.randomUUID(), resume, command);
+                            client.data.pty = processes.attach(client, id ?? crypto.randomUUID(), resume, command, cwd);
                             if (!client.data.pty) return;
                         }
                         clearTimeout(shutdown);
