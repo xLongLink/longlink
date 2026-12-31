@@ -66,6 +66,10 @@ jobs:
 
     test-api:
         needs: validate-release
+        permissions:
+            contents: read
+            pull-requests: read
+            security-events: write
         uses: ./.github/workflows/test-api.yml
 
     test-web:
