@@ -9,8 +9,8 @@ import { DeferredPromise } from '@vswork/core/common/async.js';
 import * as errors from '@vswork/core/common/errors.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { FileQueryCacheState } from '../../../../../src/vs/workbench/contrib/search/common/cacheState.js';
-import { IFileQuery, QueryType } from '../../../../../src/vs/workbench/services/search/common/search.js';
+import { FileQueryCacheState } from '../../../../../../src/vs/workbench/contrib/search/common/cacheState.js';
+import { IFileQuery, QueryType } from '../../../../../../src/vs/workbench/services/search/common/search.js';
 
 suite('FileQueryCacheState', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

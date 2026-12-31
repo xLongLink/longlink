@@ -10,8 +10,8 @@ import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IAuxiliaryWindowService } from '../../../../../src/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
-import { IEditorWorkingSet } from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IAuxiliaryWindowService } from '../../../../../../src/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+import { IEditorWorkingSet } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
 import { createEditorParts, workbenchInstantiationService } from '../../workbenchTestServices.js';
 
 suite('EditorParts - applying working set', () => {

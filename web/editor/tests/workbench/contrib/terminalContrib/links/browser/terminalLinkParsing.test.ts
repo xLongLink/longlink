@@ -15,7 +15,7 @@ import {
     IParsedLink,
     removeLinkQueryString,
     removeLinkSuffix
-} from '../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkParsing.js';
+} from '../../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkParsing.js';
 
 interface ITestLink {
     link: string;

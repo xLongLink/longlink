@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { emptyMatches, IMatch } from '../../../src/vs/base/common/filters.js';
+import { emptyMatches, IMatch } from '../../../../src/vs/base/common/filters.js';
 import {
     escapeIcons,
     getCodiconAriaLabel,
@@ -14,7 +14,7 @@ import {
     matchesFuzzyIconAware,
     parseLabelWithIcons,
     stripIcons
-} from '../../../src/vs/base/common/iconLabels.js';
+} from '../../../../src/vs/base/common/iconLabels.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 interface IIconFilter {

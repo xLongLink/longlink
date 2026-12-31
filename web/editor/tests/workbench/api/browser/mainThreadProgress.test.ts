@@ -22,15 +22,15 @@ import {
     ProgressLocation
 } from '@vswork/platform/progress/common/progress.js';
 
-import { MainThreadProgress } from '../../../../src/vs/workbench/api/browser/mainThreadProgress.js';
+import { MainThreadProgress } from '../../../../../src/vs/workbench/api/browser/mainThreadProgress.js';
 import {
     ExtHostProgressShape,
     IProgressOptionsDto,
     IProgressStepDto
-} from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostProgress } from '../../../../src/vs/workbench/api/common/extHostProgress.js';
-import { ProgressLocation as ExtensionProgressLocation } from '../../../../src/vs/workbench/api/common/extHostTypes.js';
-import { nullExtensionDescription } from '../../../../src/vs/workbench/services/extensions/common/extensions.js';
+} from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostProgress } from '../../../../../src/vs/workbench/api/common/extHostProgress.js';
+import { ProgressLocation as ExtensionProgressLocation } from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
+import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
 
 suite('MainThreadProgress', () => {

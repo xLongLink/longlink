@@ -9,10 +9,10 @@ import {
     IIndexTreeModelSpliceOptions,
     IIndexTreeNode,
     IndexTreeModel
-} from '../../../../../src/vs/base/browser/ui/tree/indexTreeModel.js';
-import { ITreeElement, ITreeFilter, ITreeNode, TreeVisibility } from '../../../../../src/vs/base/browser/ui/tree/tree.js';
-import { timeout } from '../../../../../src/vs/base/common/async.js';
-import { DisposableStore, IDisposable } from '../../../../../src/vs/base/common/lifecycle.js';
+} from '../../../../../../src/ui/base/tree/indexTreeModel.js';
+import { ITreeElement, ITreeFilter, ITreeNode, TreeVisibility } from '../../../../../../src/ui/base/tree/tree.js';
+import { timeout } from '../../../../../../src/vs/base/common/async.js';
+import { DisposableStore, IDisposable } from '../../../../../../src/vs/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 
 function bindListToModel<T>(list: ITreeNode<T>[], model: IndexTreeModel<T>): IDisposable {

@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as dom from '@vswork/core/browser/dom.js';
-import { HoverPosition } from '@vswork/core/browser/ui/hover/hoverWidget.js';
+import { HoverPosition } from '@vswork/ui/base/hover/hoverWidget.js';
 import { Codicon } from '@vswork/core/common/codicons.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 import {
@@ -27,7 +27,7 @@ import {
     registerWorkbenchServices
 } from '../fixtureUtils.js';
 
-import '@vswork/core/browser/ui/hover/hoverWidget.css';
+import '@vswork/ui/base/hover/hoverWidget.css';
 import '@vswork/platform/actionWidget/browser/actionWidget.css';
 import '@vswork/platform/hover/browser/hover.css';
 

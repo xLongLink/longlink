@@ -4,19 +4,19 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { $ } from '@vswork/core/browser/dom.js';
-import { ActionBar } from '@vswork/core/browser/ui/actionbar/actionbar.js';
+import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
 // UI Components
 import {
     Button,
     ButtonBar,
     ButtonWithDescription,
     unthemedButtonStyles
-} from '@vswork/core/browser/ui/button/button.js';
-import { CountBadge } from '@vswork/core/browser/ui/countBadge/countBadge.js';
-import { HighlightedLabel } from '@vswork/core/browser/ui/highlightedlabel/highlightedLabel.js';
-import { InputBox, MessageType, unthemedInboxStyles } from '@vswork/core/browser/ui/inputbox/inputBox.js';
-import { ProgressBar } from '@vswork/core/browser/ui/progressbar/progressbar.js';
-import { Checkbox, Toggle, unthemedToggleStyles } from '@vswork/core/browser/ui/toggle/toggle.js';
+} from '@vswork/ui/base/button/button.js';
+import { CountBadge } from '@vswork/ui/base/countBadge/countBadge.js';
+import { HighlightedLabel } from '@vswork/ui/base/highlightedlabel/highlightedLabel.js';
+import { InputBox, MessageType, unthemedInboxStyles } from '@vswork/ui/base/inputbox/inputBox.js';
+import { ProgressBar } from '@vswork/ui/base/progressbar/progressbar.js';
+import { Checkbox, Toggle, unthemedToggleStyles } from '@vswork/ui/base/toggle/toggle.js';
 import { Action, Separator } from '@vswork/core/common/actions.js';
 import { asPromise } from '@vswork/core/common/async.js';
 import { Codicon } from '@vswork/core/common/codicons.js';

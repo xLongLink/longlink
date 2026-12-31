@@ -8,12 +8,12 @@ import { strictEqual } from 'assert';
 import { OperatingSystem, OS } from '@vswork/core/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { GeneralShellType, PosixShellType, WindowsShellType } from '../../../../src/vs/platform/terminal/common/terminal.js';
+import { GeneralShellType, PosixShellType, WindowsShellType } from '../../../../../src/vs/platform/terminal/common/terminal.js';
 import {
     collapseTildePath,
     escapeNonWindowsPath,
     sanitizeCwd
-} from '../../../../src/vs/platform/terminal/common/terminalEnvironment.js';
+} from '../../../../../src/vs/platform/terminal/common/terminalEnvironment.js';
 
 suite('terminalEnvironment', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

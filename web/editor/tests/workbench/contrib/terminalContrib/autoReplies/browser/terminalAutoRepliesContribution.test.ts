@@ -15,15 +15,15 @@ import { ConfigurationTarget } from '@vswork/platform/configuration/common/confi
 import { ITerminalBackend } from '@vswork/platform/terminal/common/terminal.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { ITerminalInstanceService } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
-import { TerminalAutoRepliesContribution } from '../../../../../../src/vs/workbench/contrib/terminalContrib/autoReplies/browser/terminal.autoReplies.contribution.js';
+import { ITerminalInstanceService } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalAutoRepliesContribution } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/autoReplies/browser/terminal.autoReplies.contribution.js';
 import {
     ILifecycleService,
     IWillShutdownEventJoiner,
     ShutdownReason,
     WillShutdownEvent,
     WillShutdownJoinerOrder
-} from '../../../../../../src/vs/workbench/services/lifecycle/common/lifecycle.js';
+} from '../../../../../../../src/vs/workbench/services/lifecycle/common/lifecycle.js';
 
 suite('TerminalAutoRepliesContribution', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

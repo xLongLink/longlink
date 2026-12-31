@@ -8,8 +8,8 @@ import { deepStrictEqual } from 'assert';
 import { Codicon } from '@vswork/core/common/codicons.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ITerminalProfile } from '../../../../src/vs/platform/terminal/common/terminal.js';
-import { createProfileSchemaEnums } from '../../../../src/vs/platform/terminal/common/terminalProfiles.js';
+import { ITerminalProfile } from '../../../../../src/vs/platform/terminal/common/terminal.js';
+import { createProfileSchemaEnums } from '../../../../../src/vs/platform/terminal/common/terminalProfiles.js';
 
 suite('terminalProfiles', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

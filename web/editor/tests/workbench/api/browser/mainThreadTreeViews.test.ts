@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { ElementsDragAndDropData } from '@vswork/core/browser/ui/list/listView.js';
+import { ElementsDragAndDropData } from '@vswork/ui/base/list/listView.js';
 import { asPromise } from '@vswork/core/common/async.js';
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { VSDataTransfer } from '@vswork/core/common/dataTransfer.js';
@@ -25,13 +25,13 @@ import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetr
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 import { TestNotificationService } from '@vswork/platform/tests/notification/common/testNotificationService.js';
 
-import { MainThreadTreeViews } from '../../../../src/vs/workbench/api/browser/mainThreadTreeViews.js';
+import { MainThreadTreeViews } from '../../../../../src/vs/workbench/api/browser/mainThreadTreeViews.js';
 import {
     DataTransferDTO,
     ExtHostTreeViewsShape,
     TreeChildrenGroupDto
-} from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { CustomTreeView, CustomTreeViewDragAndDrop } from '../../../../src/vs/workbench/browser/parts/views/treeView.js';
+} from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { CustomTreeView, CustomTreeViewDragAndDrop } from '../../../../../src/vs/workbench/browser/parts/views/treeView.js';
 import {
     Extensions,
     ITreeItem,
@@ -44,8 +44,8 @@ import {
     TreeItemCollapsibleState,
     ViewContainer,
     ViewContainerLocation
-} from '../../../../src/vs/workbench/common/views.js';
-import { ViewDescriptorService } from '../../../../src/vs/workbench/services/views/browser/viewDescriptorService.js';
+} from '../../../../../src/vs/workbench/common/views.js';
+import { ViewDescriptorService } from '../../../../../src/vs/workbench/services/views/browser/viewDescriptorService.js';
 import { TestViewsService, workbenchInstantiationService } from '../../browser/workbenchTestServices.js';
 import { TestExtensionService } from '../../common/workbenchTestServices.js';
 import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';

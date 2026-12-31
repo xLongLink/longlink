@@ -15,7 +15,7 @@ import { FileService } from '@vswork/platform/files/common/fileService.js';
 import {
     ITerminalLinkDetector,
     TerminalLinkType
-} from '../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/links.js';
+} from '../../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/links.js';
 
 export async function assertLinkHelper(
     text: string,

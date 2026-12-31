@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as dom from '@vswork/core/browser/dom.js';
-import { Radio } from '@vswork/core/browser/ui/radio/radio.js';
+import { Radio } from '@vswork/ui/base/radio/radio.js';
 
 import { ComponentFixtureContext, defineComponentFixture, defineThemedFixtureGroup } from './fixtureUtils.js';
 

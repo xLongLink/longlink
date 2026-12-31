@@ -7,9 +7,9 @@ import assert from 'assert';
 import { Constants } from '@vswork/core/common/uint.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { Range } from '../../../../src/vs/editor/common/core/range.js';
-import { DiffComputer, ICharChange, ILineChange } from '../../../../src/vs/editor/common/diff/legacyLinesDiffComputer.js';
-import { IIdentifiedSingleEditOperation, ITextModel } from '../../../../src/vs/editor/common/model.js';
+import { Range } from '../../../../../src/vs/editor/common/core/range.js';
+import { DiffComputer, ICharChange, ILineChange } from '../../../../../src/vs/editor/common/diff/legacyLinesDiffComputer.js';
+import { IIdentifiedSingleEditOperation, ITextModel } from '../../../../../src/vs/editor/common/model.js';
 import { createTextModel } from '../testTextModel.js';
 
 function assertDiff(

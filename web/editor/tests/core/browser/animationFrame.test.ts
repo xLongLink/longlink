@@ -9,10 +9,10 @@ import {
     registerWindow,
     runAtThisOrScheduleAtNextAnimationFrame,
     scheduleAtNextAnimationFrame
-} from '../../../src/vs/base/browser/dom.js';
-import { ensureCodeWindow } from '../../../src/vs/base/browser/window.js';
-import { timeout } from '../../../src/vs/base/common/async.js';
-import { toDisposable } from '../../../src/vs/base/common/lifecycle.js';
+} from '../../../../src/vs/base/browser/dom.js';
+import { ensureCodeWindow } from '../../../../src/vs/base/browser/window.js';
+import { timeout } from '../../../../src/vs/base/common/async.js';
+import { toDisposable } from '../../../../src/vs/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../common/utils.js';
 
 suite('Animation frame window lifetime', () => {

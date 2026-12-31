@@ -23,8 +23,8 @@ import {
     IFileService
 } from '@vswork/platform/files/common/files.js';
 
-import { IRemoteResourceRequest } from '../../../../../src/vs/workbench/browser/web.api.js';
-import { BrowserRemoteResourceLoader } from '../../../../../src/vs/workbench/services/remote/browser/browserRemoteResourceHandler.js';
+import { IRemoteResourceRequest } from '../../../../../../src/vs/workbench/browser/web.api.js';
+import { BrowserRemoteResourceLoader } from '../../../../../../src/vs/workbench/services/remote/browser/browserRemoteResourceHandler.js';
 
 suite('BrowserRemoteResourceLoader', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

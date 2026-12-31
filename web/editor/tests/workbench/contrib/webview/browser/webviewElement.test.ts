@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { isSafari } from '@vswork/core/browser/browser.js';
 import { $, addDisposableListener, append, registerWindow } from '@vswork/core/browser/dom.js';
-import { Orientation, Sash } from '@vswork/core/browser/ui/sash/sash.js';
+import { Orientation, Sash } from '@vswork/ui/base/sash/sash.js';
 import { ensureCodeWindow, mainWindow } from '@vswork/core/browser/window.js';
 import { Action } from '@vswork/core/common/actions.js';
 import { DeferredPromise, timeout } from '@vswork/core/common/async.js';
@@ -47,22 +47,22 @@ import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIden
 import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentityService.js';
 import sinon from 'sinon';
 
-import { SASH_GRIPPERS_HIDDEN_ATTRIBUTE, SashGrippersController } from '../../../../../src/vs/workbench/contrib/sash/browser/sash.js';
-import { WebviewThemeDataProvider } from '../../../../../src/vs/workbench/contrib/webview/browser/themeing.js';
-import { WebviewOptions } from '../../../../../src/vs/workbench/contrib/webview/browser/webview.js';
-import { WebviewElement } from '../../../../../src/vs/workbench/contrib/webview/browser/webviewElement.js';
-import { FromWebviewMessage, ToWebviewMessage } from '../../../../../src/vs/workbench/contrib/webview/browser/webviewMessages.js';
+import { SASH_GRIPPERS_HIDDEN_ATTRIBUTE, SashGrippersController } from '../../../../../../src/vs/workbench/contrib/sash/browser/sash.js';
+import { WebviewThemeDataProvider } from '../../../../../../src/vs/workbench/contrib/webview/browser/themeing.js';
+import { WebviewOptions } from '../../../../../../src/vs/workbench/contrib/webview/browser/webview.js';
+import { WebviewElement } from '../../../../../../src/vs/workbench/contrib/webview/browser/webviewElement.js';
+import { FromWebviewMessage, ToWebviewMessage } from '../../../../../../src/vs/workbench/contrib/webview/browser/webviewMessages.js';
 import {
     asWebviewUri,
     WebviewMouseActivity,
     webviewMouseActivityEvent,
     webviewRootResourceAuthority
-} from '../../../../../src/vs/workbench/contrib/webview/common/webview.js';
-import { IWorkbenchEnvironmentService } from '../../../../../src/vs/workbench/services/environment/common/environmentService.js';
+} from '../../../../../../src/vs/workbench/contrib/webview/common/webview.js';
+import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
 import {
     IRemoteAgentConnection,
     IRemoteAgentService
-} from '../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
+} from '../../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
 import { TestFileService } from '../../../common/workbenchTestServices.js';
 
 suite('WebviewElement', () => {

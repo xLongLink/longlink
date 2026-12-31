@@ -14,8 +14,8 @@ import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { RemoteSocketHalf } from '@vswork/platform/remote/common/managedSocket.js';
 
-import { MainThreadManagedSocket } from '../../../../src/vs/workbench/api/browser/mainThreadManagedSockets.js';
-import { ExtHostManagedSocketsShape } from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { MainThreadManagedSocket } from '../../../../../src/vs/workbench/api/browser/mainThreadManagedSockets.js';
+import { ExtHostManagedSocketsShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
 
 suite('MainThreadManagedSockets', () => {
     const ds = ensureNoDisposablesAreLeakedInTestSuite();

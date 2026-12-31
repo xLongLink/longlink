@@ -9,16 +9,16 @@ import { ILanguageService } from '@vswork/editor/common/languages/language.js';
 import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { MainThreadNotebookKernels } from '../../../../src/vs/workbench/api/browser/mainThreadNotebookKernels.js';
-import { INotebookEditorService } from '../../../../src/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { MainThreadNotebookKernels } from '../../../../../src/vs/workbench/api/browser/mainThreadNotebookKernels.js';
+import { INotebookEditorService } from '../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
 import {
     INotebookCellExecution,
     INotebookExecution,
     INotebookExecutionStateService
-} from '../../../../src/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
-import { INotebookKernel, INotebookKernelService } from '../../../../src/vs/workbench/contrib/notebook/common/notebookKernelService.js';
-import { INotebookService } from '../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
-import { IExtHostContext } from '../../../../src/vs/workbench/services/extensions/common/extHostCustomers.js';
+} from '../../../../../src/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookKernel, INotebookKernelService } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookService } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
+import { IExtHostContext } from '../../../../../src/vs/workbench/services/extensions/common/extHostCustomers.js';
 import { mock } from '../../common/workbenchTestServices.js';
 
 export class TestMainThreadNotebookKernels extends Disposable {

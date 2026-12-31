@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IActionViewItem } from '@vswork/core/browser/ui/actionbar/actionbar.js';
-import { IBaseActionViewItemOptions } from '@vswork/core/browser/ui/actionbar/actionViewItems.js';
-import { IToolBarResponsiveBehaviorOptions } from '@vswork/core/browser/ui/toolbar/toolbar.js';
+import { IActionViewItem } from '@vswork/ui/base/actionbar/actionbar.js';
+import { IBaseActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
+import { IToolBarResponsiveBehaviorOptions } from '@vswork/ui/base/toolbar/toolbar.js';
 import { Action, IAction } from '@vswork/core/common/actions.js';
 import { Codicon } from '@vswork/core/common/codicons.js';
 import { Event } from '@vswork/core/common/event.js';
@@ -24,10 +24,10 @@ import { IContextKeyService } from '@vswork/platform/contextkey/common/contextke
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 import { MockKeybindingService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 
-import { AuxiliaryBarPart } from '../../../../src/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarPart.js';
-import { IComposite } from '../../../../src/vs/workbench/common/composite.js';
-import { IViewDescriptorService } from '../../../../src/vs/workbench/common/views.js';
-import { ViewDescriptorService } from '../../../../src/vs/workbench/services/views/browser/viewDescriptorService.js';
+import { AuxiliaryBarPart } from '../../../../../src/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarPart.js';
+import { IComposite } from '../../../../../src/vs/workbench/common/composite.js';
+import { IViewDescriptorService } from '../../../../../src/vs/workbench/common/views.js';
+import { ViewDescriptorService } from '../../../../../src/vs/workbench/services/views/browser/viewDescriptorService.js';
 import { workbenchInstantiationService } from '../workbenchTestServices.js';
 
 const newChatMenu = MenuId.for('test.auxiliaryBar.newChat');

@@ -19,7 +19,7 @@ export async function build() {
         copyFile('../../ide/install.sh', 'dist/install.sh'),
         $`bash artcraft/build/install.sh dist`,
         Bun.build({
-            entrypoints: ['src/workspace.html'],
+            entrypoints: ['../src/workspace.html'],
             outdir: 'dist',
             target: 'browser',
             minify: true,

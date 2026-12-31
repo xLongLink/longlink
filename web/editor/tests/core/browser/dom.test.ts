@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { asCssValueWithDefault } from '../../../src/vs/base/browser/cssValue.js';
+import { asCssValueWithDefault } from '../../../../src/vs/base/browser/cssValue.js';
 import {
     $,
     addDisposableListener,
@@ -34,11 +34,11 @@ import {
     SafeTriangle,
     trackAttributes,
     triggerUpload
-} from '../../../src/vs/base/browser/dom.js';
-import { CodeWindow, ensureCodeWindow, isAuxiliaryWindow, mainWindow } from '../../../src/vs/base/browser/window.js';
-import { DeferredPromise, timeout } from '../../../src/vs/base/common/async.js';
-import { errorHandler, setUnexpectedErrorHandler } from '../../../src/vs/base/common/errors.js';
-import { DisposableStore, toDisposable } from '../../../src/vs/base/common/lifecycle.js';
+} from '../../../../src/vs/base/browser/dom.js';
+import { CodeWindow, ensureCodeWindow, isAuxiliaryWindow, mainWindow } from '../../../../src/vs/base/browser/window.js';
+import { DeferredPromise, timeout } from '../../../../src/vs/base/common/async.js';
+import { errorHandler, setUnexpectedErrorHandler } from '../../../../src/vs/base/common/errors.js';
+import { DisposableStore, toDisposable } from '../../../../src/vs/base/common/lifecycle.js';
 import { runWithFakedTimers } from '../common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../common/utils.js';
 import { registerTestIframe } from './testWindow.js';

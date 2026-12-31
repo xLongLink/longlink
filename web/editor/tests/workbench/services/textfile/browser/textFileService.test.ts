@@ -13,8 +13,8 @@ import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@vswork/cor
 import { FileOperation } from '@vswork/platform/files/common/files.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { TextFileEditorModel } from '../../../../../src/vs/workbench/services/textfile/common/textFileEditorModel.js';
-import { EncodingMode } from '../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
+import { TextFileEditorModel } from '../../../../../../src/vs/workbench/services/textfile/common/textFileEditorModel.js';
+import { EncodingMode } from '../../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
 import {
     ITestTextFileEditorModelManager,
     TestServiceAccessor,

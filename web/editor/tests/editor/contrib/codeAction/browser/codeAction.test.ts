@@ -12,16 +12,16 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { IMarkerData, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
 import { Progress } from '@vswork/platform/progress/common/progress.js';
 
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { LanguageFeatureRegistry } from '../../../../../src/vs/editor/common/languageFeatureRegistry.js';
-import * as languages from '../../../../../src/vs/editor/common/languages.js';
-import { TextModel } from '../../../../../src/vs/editor/common/model/textModel.js';
-import { getCodeActions } from '../../../../../src/vs/editor/contrib/codeAction/browser/codeAction.js';
+import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
+import { LanguageFeatureRegistry } from '../../../../../../src/vs/editor/common/languageFeatureRegistry.js';
+import * as languages from '../../../../../../src/vs/editor/common/languages.js';
+import { TextModel } from '../../../../../../src/vs/editor/common/model/textModel.js';
+import { getCodeActions } from '../../../../../../src/vs/editor/contrib/codeAction/browser/codeAction.js';
 import {
     CodeActionItem,
     CodeActionKind,
     CodeActionTriggerSource
-} from '../../../../../src/vs/editor/contrib/codeAction/common/types.js';
+} from '../../../../../../src/vs/editor/contrib/codeAction/common/types.js';
 import { createTextModel } from '../../../common/testTextModel.js';
 
 function staticCodeActionProvider(...actions: languages.CodeAction[]): languages.CodeActionProvider {

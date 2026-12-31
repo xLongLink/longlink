@@ -20,14 +20,14 @@ import { NullLogService } from '@vswork/platform/log/common/log.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import type * as vscode from 'vscode';
 
-import { MainThreadDataChannels } from '../../../../src/vs/workbench/api/browser/mainThreadDataChannels.js';
-import { ExtHostDataChannelsShape, MainThreadDataChannelsShape } from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostDataChannels } from '../../../../src/vs/workbench/api/common/extHostDataChannels.js';
+import { MainThreadDataChannels } from '../../../../../src/vs/workbench/api/browser/mainThreadDataChannels.js';
+import { ExtHostDataChannelsShape, MainThreadDataChannelsShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostDataChannels } from '../../../../../src/vs/workbench/api/common/extHostDataChannels.js';
 import {
     DataChannelService,
     LinkPresentationService
-} from '../../../../src/vs/workbench/services/dataChannel/browser/dataChannelService.js';
-import { nullExtensionDescription, NullExtensionService } from '../../../../src/vs/workbench/services/extensions/common/extensions.js';
+} from '../../../../../src/vs/workbench/services/dataChannel/browser/dataChannelService.js';
+import { nullExtensionDescription, NullExtensionService } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 import { TestStorageService } from '../../common/workbenchTestServices.js';
 import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
 

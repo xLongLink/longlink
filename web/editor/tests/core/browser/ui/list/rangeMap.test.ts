@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { consolidate, groupIntersect, RangeMap } from '../../../../../src/vs/base/browser/ui/list/rangeMap.js';
-import { Range } from '../../../../../src/vs/base/common/range.js';
+import { consolidate, groupIntersect, RangeMap } from '../../../../../../src/ui/base/list/rangeMap.js';
+import { Range } from '../../../../../../src/vs/base/common/range.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 
 suite('RangeMap', () => {

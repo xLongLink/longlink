@@ -15,7 +15,7 @@ import {
     ExtensionUrlHandlerOverrideRegistry,
     IExtensionContributedURLHandler,
     IExtensionUrlHandler
-} from '../../../../../src/vs/workbench/services/extensions/browser/extensionUrlHandler.js';
+} from '../../../../../../src/vs/workbench/services/extensions/browser/extensionUrlHandler.js';
 
 suite('ExtensionUrlHandler', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

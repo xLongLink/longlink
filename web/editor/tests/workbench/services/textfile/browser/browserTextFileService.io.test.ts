@@ -23,14 +23,14 @@ import {
     UTF8_with_bom,
     UTF16be,
     UTF16le
-} from '../../../../../src/vs/workbench/services/textfile/common/encoding.js';
-import { TextFileEditorModelManager } from '../../../../../src/vs/workbench/services/textfile/common/textFileEditorModelManager.js';
-import { ITextFileService } from '../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
+} from '../../../../../../src/vs/workbench/services/textfile/common/encoding.js';
+import { TextFileEditorModelManager } from '../../../../../../src/vs/workbench/services/textfile/common/textFileEditorModelManager.js';
+import { ITextFileService } from '../../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
 import {
     IWorkingCopyFileService,
     WorkingCopyFileService
-} from '../../../../../src/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
-import { WorkingCopyService } from '../../../../../src/vs/workbench/services/workingCopy/common/workingCopyService.js';
+} from '../../../../../../src/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
+import { WorkingCopyService } from '../../../../../../src/vs/workbench/services/workingCopy/common/workingCopyService.js';
 import {
     TestBrowserTextFileServiceWithEncodingOverrides,
     TestInMemoryFileSystemProvider,

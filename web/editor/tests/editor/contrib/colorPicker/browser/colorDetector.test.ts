@@ -9,10 +9,10 @@ import { DeferredPromise, timeout } from '@vswork/core/common/async.js';
 import { Event } from '@vswork/core/common/event.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { DocumentColorProvider } from '../../../../../src/vs/editor/common/languages.js';
-import { ILanguageFeaturesService } from '../../../../../src/vs/editor/common/services/languageFeatures.js';
-import { ColorDetector } from '../../../../../src/vs/editor/contrib/colorPicker/browser/colorDetector.js';
+import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
+import { DocumentColorProvider } from '../../../../../../src/vs/editor/common/languages.js';
+import { ILanguageFeaturesService } from '../../../../../../src/vs/editor/common/services/languageFeatures.js';
+import { ColorDetector } from '../../../../../../src/vs/editor/contrib/colorPicker/browser/colorDetector.js';
 import { ITestCodeEditor, withAsyncTestCodeEditor } from '../../../browser/testCodeEditor.js';
 import { createTextModel } from '../../../common/testTextModel.js';
 

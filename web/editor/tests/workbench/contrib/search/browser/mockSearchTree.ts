@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ITreeNavigator } from '@vswork/core/browser/ui/tree/tree.js';
+import { ITreeNavigator } from '@vswork/ui/base/tree/tree.js';
 import { Emitter } from '@vswork/core/common/event.js';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { RenderableMatch } from '../../../../../src/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+import { RenderableMatch } from '../../../../../../src/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
 
 const someEvent = new Emitter().event;
 

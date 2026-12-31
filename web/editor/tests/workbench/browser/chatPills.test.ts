@@ -7,8 +7,8 @@ import assert from 'assert';
 
 import { getWindow } from '@vswork/core/browser/dom.js';
 import { Gesture } from '@vswork/core/browser/touch.js';
-import type { IManagedHoverOptions } from '@vswork/core/browser/ui/hover/hover.js';
-import { getBaseLayerHoverDelegate, setBaseLayerHoverDelegate } from '@vswork/core/browser/ui/hover/hoverDelegate2.js';
+import type { IManagedHoverOptions } from '@vswork/ui/base/hover/hover.js';
+import { getBaseLayerHoverDelegate, setBaseLayerHoverDelegate } from '@vswork/ui/base/hover/hoverDelegate2.js';
 import { ensureCodeWindow, mainWindow } from '@vswork/core/browser/window.js';
 import { Action } from '@vswork/core/common/actions.js';
 import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
@@ -24,7 +24,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { IFileContent, IFileService } from '@vswork/platform/files/common/files.js';
 import sinon from 'sinon';
 
-import { createChatImageHoverContent } from '../../../src/vs/workbench/browser/chatImagePreview.js';
+import { createChatImageHoverContent } from '../../../../src/vs/workbench/browser/chatImagePreview.js';
 import {
     type ChatPillsCompactMode,
     ChatPillsRow,
@@ -36,9 +36,9 @@ import {
     type IChatPill,
     type IChatPillEntry,
     withChatPillHoverLabel
-} from '../../../src/vs/workbench/browser/chatPills.js';
-import { ChatResourcePillActionViewItem } from '../../../src/vs/workbench/browser/chatResourcePill.js';
-import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '../../../src/vs/workbench/browser/labels.js';
+} from '../../../../src/vs/workbench/browser/chatPills.js';
+import { ChatResourcePillActionViewItem } from '../../../../src/vs/workbench/browser/chatResourcePill.js';
+import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '../../../../src/vs/workbench/browser/labels.js';
 import { workbenchInstantiationService } from './workbenchTestServices.js';
 
 const getResourcePillHoverOptions = Reflect.get(ChatResourcePillActionViewItem.prototype, 'getHoverOptions') as (

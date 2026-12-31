@@ -17,7 +17,7 @@ import {
     GitHubCredential,
     GitHubCredentialInvalidation,
     IGitHubCredentials
-} from '../../../../src/vs/platform/github/common/githubCredentialService.js';
+} from '../../../../../src/vs/platform/github/common/githubCredentialService.js';
 import {
     PullRequestFragment,
     PullRequestRef,
@@ -25,15 +25,15 @@ import {
     PullRequestSnapshot,
     PullRequestSubscription,
     PullRequestSubscriptionOptions
-} from '../../../../src/vs/platform/github/common/githubPullRequestService.js';
-import { FetchFunction, GitHubRequestError, GitHubTransport } from '../../../../src/vs/platform/github/common/githubTransport.js';
-import { PullRequestMutationService } from '../../../../src/vs/platform/github/common/pullRequestMutationService.js';
-import { PullRequestQueryService } from '../../../../src/vs/platform/github/common/pullRequestQueryService.js';
+} from '../../../../../src/vs/platform/github/common/githubPullRequestService.js';
+import { FetchFunction, GitHubRequestError, GitHubTransport } from '../../../../../src/vs/platform/github/common/githubTransport.js';
+import { PullRequestMutationService } from '../../../../../src/vs/platform/github/common/pullRequestMutationService.js';
+import { PullRequestQueryService } from '../../../../../src/vs/platform/github/common/pullRequestQueryService.js';
 import {
     IPullRequestResources,
     PullRequestResourceService
-} from '../../../../src/vs/platform/github/common/pullRequestResourceService.js';
-import { NullLogService } from '../../../../src/vs/platform/log/common/log.js';
+} from '../../../../../src/vs/platform/github/common/pullRequestResourceService.js';
+import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
 import { FakeScheduler } from './fakeScheduler.js';
 import { nodeFetch } from './nodeFetch.js';
 import {

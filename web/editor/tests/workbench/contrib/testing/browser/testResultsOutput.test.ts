@@ -24,26 +24,26 @@ import { IWorkspaceContextService } from '@vswork/platform/workspace/common/work
 import type { Terminal } from '@xterm/xterm';
 import * as sinon from 'sinon';
 
-import { MODERN_SIDE_BAR_BACKGROUND, PANEL_BACKGROUND, SIDE_BAR_BACKGROUND } from '../../../../../src/vs/workbench/common/theme.js';
-import { IViewDescriptorService, ViewContainerLocation } from '../../../../../src/vs/workbench/common/views.js';
+import { MODERN_SIDE_BAR_BACKGROUND, PANEL_BACKGROUND, SIDE_BAR_BACKGROUND } from '../../../../../../src/vs/workbench/common/theme.js';
+import { IViewDescriptorService, ViewContainerLocation } from '../../../../../../src/vs/workbench/common/views.js';
 import {
     IDetachedTerminalInstance,
     IDetachedXTermOptions,
     IDetachedXtermTerminal,
     ITerminalService
-} from '../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
-import { writeP } from '../../../../../src/vs/workbench/contrib/terminal/browser/terminalTestHelpers.js';
-import { ITerminalFont } from '../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
-import { TerminalMessagePeek } from '../../../../../src/vs/workbench/contrib/testing/browser/testResultsView/testResultsOutput.js';
+} from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
+import { writeP } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalTestHelpers.js';
+import { ITerminalFont } from '../../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
+import { TerminalMessagePeek } from '../../../../../../src/vs/workbench/contrib/testing/browser/testResultsView/testResultsOutput.js';
 import {
     MessageSubject,
     TaskSubject,
     TestOutputSubject
-} from '../../../../../src/vs/workbench/contrib/testing/browser/testResultsView/testResultsSubject.js';
-import { LiveTestResult } from '../../../../../src/vs/workbench/contrib/testing/common/testResult.js';
-import { TestRunProfileBitset } from '../../../../../src/vs/workbench/contrib/testing/common/testTypes.js';
-import { IWorkbenchEnvironmentService } from '../../../../../src/vs/workbench/services/environment/common/environmentService.js';
-import { LayoutSettings } from '../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
+} from '../../../../../../src/vs/workbench/contrib/testing/browser/testResultsView/testResultsSubject.js';
+import { LiveTestResult } from '../../../../../../src/vs/workbench/contrib/testing/common/testResult.js';
+import { TestRunProfileBitset } from '../../../../../../src/vs/workbench/contrib/testing/common/testTypes.js';
+import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
+import { LayoutSettings } from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
 
 suite('Testing output terminal', () => {
     teardown(async () => {

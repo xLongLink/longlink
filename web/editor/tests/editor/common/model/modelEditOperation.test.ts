@@ -6,9 +6,9 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ISingleEditOperation } from '../../../../src/vs/editor/common/core/editOperation.js';
-import { Range } from '../../../../src/vs/editor/common/core/range.js';
-import { TextModel } from '../../../../src/vs/editor/common/model/textModel.js';
+import { ISingleEditOperation } from '../../../../../src/vs/editor/common/core/editOperation.js';
+import { Range } from '../../../../../src/vs/editor/common/core/range.js';
+import { TextModel } from '../../../../../src/vs/editor/common/model/textModel.js';
 import { createTextModel } from '../testTextModel.js';
 
 suite('Editor Model - Model Edit Operation', () => {

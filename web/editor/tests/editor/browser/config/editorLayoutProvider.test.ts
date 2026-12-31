@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ComputedEditorOptions } from '../../../../src/vs/editor/browser/config/editorConfiguration.js';
+import { ComputedEditorOptions } from '../../../../../src/vs/editor/browser/config/editorConfiguration.js';
 import {
     EditorLayoutInfo,
     EditorLayoutInfoComputer,
@@ -19,7 +19,7 @@ import {
     InternalEditorScrollbarOptions,
     RenderLineNumbersType,
     RenderMinimap
-} from '../../../../src/vs/editor/common/config/editorOptions.js';
+} from '../../../../../src/vs/editor/common/config/editorOptions.js';
 
 interface IEditorLayoutProviderOpts {
     readonly outerWidth: number;

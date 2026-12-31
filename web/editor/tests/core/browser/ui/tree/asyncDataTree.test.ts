@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { IIdentityProvider, IListVirtualDelegate } from '../../../../../src/vs/base/browser/ui/list/list.js';
+import { IIdentityProvider, IListVirtualDelegate } from '../../../../../../src/ui/base/list/list.js';
 import {
     AsyncDataTree,
     CompressibleAsyncDataTree,
     ITreeCompressionDelegate
-} from '../../../../../src/vs/base/browser/ui/tree/asyncDataTree.js';
-import { ICompressedTreeNode } from '../../../../../src/vs/base/browser/ui/tree/compressedObjectTreeModel.js';
-import { ICompressibleTreeRenderer } from '../../../../../src/vs/base/browser/ui/tree/objectTree.js';
-import { IAsyncDataSource, ITreeNode } from '../../../../../src/vs/base/browser/ui/tree/tree.js';
-import { asPromise, timeout } from '../../../../../src/vs/base/common/async.js';
-import { Iterable } from '../../../../../src/vs/base/common/iterator.js';
+} from '../../../../../../src/ui/base/tree/asyncDataTree.js';
+import { ICompressedTreeNode } from '../../../../../../src/ui/base/tree/compressedObjectTreeModel.js';
+import { ICompressibleTreeRenderer } from '../../../../../../src/ui/base/tree/objectTree.js';
+import { IAsyncDataSource, ITreeNode } from '../../../../../../src/ui/base/tree/tree.js';
+import { asPromise, timeout } from '../../../../../../src/vs/base/common/async.js';
+import { Iterable } from '../../../../../../src/vs/base/common/iterator.js';
 import { runWithFakedTimers } from '../../../common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 

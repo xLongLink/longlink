@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { TextLength } from '../../../../src/vs/editor/common/core/text/textLength.js';
+import { TextLength } from '../../../../../src/vs/editor/common/core/text/textLength.js';
 
 suite('TextLength', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

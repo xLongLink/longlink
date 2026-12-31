@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { $ } from '../../../../../src/vs/base/browser/dom.js';
-import { GridView, IView, Orientation, Sizing } from '../../../../../src/vs/base/browser/ui/grid/gridview.js';
-import type { IBoundarySashes } from '../../../../../src/vs/base/browser/ui/sash/sash.js';
+import { $ } from '../../../../../../src/vs/base/browser/dom.js';
+import { GridView, IView, Orientation, Sizing } from '../../../../../../src/ui/base/grid/gridview.js';
+import type { IBoundarySashes } from '../../../../../../src/ui/base/sash/sash.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 import { nodesToArrays, TestView } from './util.js';
 

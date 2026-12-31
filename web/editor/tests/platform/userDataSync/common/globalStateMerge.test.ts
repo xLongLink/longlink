@@ -7,8 +7,8 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { NullLogService } from '../../../../src/vs/platform/log/common/log.js';
-import { merge } from '../../../../src/vs/platform/userDataSync/common/globalStateMerge.js';
+import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
+import { merge } from '../../../../../src/vs/platform/userDataSync/common/globalStateMerge.js';
 
 suite('GlobalStateMerge', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

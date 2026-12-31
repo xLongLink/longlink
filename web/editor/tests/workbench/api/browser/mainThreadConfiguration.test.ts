@@ -19,8 +19,8 @@ import { TestInstantiationService } from '@vswork/platform/tests/instantiation/c
 import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
 import * as sinon from 'sinon';
 
-import { MainThreadConfiguration } from '../../../../src/vs/workbench/api/browser/mainThreadConfiguration.js';
-import { WorkspaceService } from '../../../../src/vs/workbench/services/configuration/browser/configurationService.js';
+import { MainThreadConfiguration } from '../../../../../src/vs/workbench/api/browser/mainThreadConfiguration.js';
+import { WorkspaceService } from '../../../../../src/vs/workbench/services/configuration/browser/configurationService.js';
 import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
 
 suite('MainThreadConfiguration', function () {

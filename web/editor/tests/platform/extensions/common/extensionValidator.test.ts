@@ -6,7 +6,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IExtensionManifest } from '../../../../src/vs/platform/extensions/common/extensions.js';
+import { IExtensionManifest } from '../../../../../src/vs/platform/extensions/common/extensions.js';
 import {
     INormalizedVersion,
     IParsedVersion,
@@ -15,7 +15,7 @@ import {
     isValidVersionStr,
     normalizeVersion,
     parseVersion
-} from '../../../../src/vs/platform/extensions/common/extensionValidator.js';
+} from '../../../../../src/vs/platform/extensions/common/extensionValidator.js';
 
 suite('Extension Version Validator', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

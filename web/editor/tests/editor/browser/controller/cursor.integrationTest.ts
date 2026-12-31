@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { Selection } from '../../../../src/vs/editor/common/core/selection.js';
+import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
 import { withTestCodeEditor } from '../testCodeEditor.js';
 
 suite('Editor Controller', () => {

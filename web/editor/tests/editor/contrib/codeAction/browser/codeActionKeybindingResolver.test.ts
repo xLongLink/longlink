@@ -13,9 +13,9 @@ import { IKeybindingService } from '@vswork/platform/keybinding/common/keybindin
 import { ResolvedKeybindingItem } from '@vswork/platform/keybinding/common/resolvedKeybindingItem.js';
 import { USLayoutResolvedKeybinding } from '@vswork/platform/keybinding/common/usLayoutResolvedKeybinding.js';
 
-import { organizeImportsCommandId, refactorCommandId } from '../../../../../src/vs/editor/contrib/codeAction/browser/codeAction.js';
-import { CodeActionKeybindingResolver } from '../../../../../src/vs/editor/contrib/codeAction/browser/codeActionKeybindingResolver.js';
-import { CodeActionKind } from '../../../../../src/vs/editor/contrib/codeAction/common/types.js';
+import { organizeImportsCommandId, refactorCommandId } from '../../../../../../src/vs/editor/contrib/codeAction/browser/codeAction.js';
+import { CodeActionKeybindingResolver } from '../../../../../../src/vs/editor/contrib/codeAction/browser/codeActionKeybindingResolver.js';
+import { CodeActionKind } from '../../../../../../src/vs/editor/contrib/codeAction/common/types.js';
 
 suite('CodeActionKeybindingResolver', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

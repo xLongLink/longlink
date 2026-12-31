@@ -9,8 +9,8 @@ import { CommandsRegistry, ICommandEvent, ICommandService } from '@vswork/platfo
 import { IResourceEditorInput } from '@vswork/platform/editor/common/editor.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { ICodeEditor } from '../../../src/vs/editor/browser/editorBrowser.js';
-import { AbstractCodeEditorService, GlobalStyleSheet } from '../../../src/vs/editor/browser/services/abstractCodeEditorService.js';
+import { ICodeEditor } from '../../../../src/vs/editor/browser/editorBrowser.js';
+import { AbstractCodeEditorService, GlobalStyleSheet } from '../../../../src/vs/editor/browser/services/abstractCodeEditorService.js';
 
 export class TestCodeEditorService extends AbstractCodeEditorService {
     public readonly globalStyleSheet = new TestGlobalStyleSheet();

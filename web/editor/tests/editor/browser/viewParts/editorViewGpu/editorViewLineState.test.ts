@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { EditorViewLineState } from '../../../../../src/vs/editor/browser/viewParts/editorViewGpu/editorViewLineState.js';
+import { EditorViewLineState } from '../../../../../../src/vs/editor/browser/viewParts/editorViewGpu/editorViewLineState.js';
 
 suite('EditorViewLineState', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

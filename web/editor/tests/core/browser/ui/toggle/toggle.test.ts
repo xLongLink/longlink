@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { Toggle, unthemedToggleStyles } from '../../../../../src/vs/base/browser/ui/toggle/toggle.js';
+import { Toggle, unthemedToggleStyles } from '../../../../../../src/ui/base/toggle/toggle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 
 suite('Toggle', () => {

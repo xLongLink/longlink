@@ -11,16 +11,16 @@ import { OperatingSystem, OS } from '@vswork/core/common/platform.js';
 import Severity from '@vswork/core/common/severity.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ICommandService } from '../../../../src/vs/platform/commands/common/commands.js';
+import { ICommandService } from '../../../../../src/vs/platform/commands/common/commands.js';
 import {
     ContextKeyExpr,
     ContextKeyExpression,
     IContext,
     IContextKeyService,
     IContextKeyServiceTarget
-} from '../../../../src/vs/platform/contextkey/common/contextkey.js';
-import { KeybindingResolver, ResolutionResult, ResultKind } from '../../../../src/vs/platform/keybinding/common/keybindingResolver.js';
-import { ResolvedKeybindingItem } from '../../../../src/vs/platform/keybinding/common/resolvedKeybindingItem.js';
+} from '../../../../../src/vs/platform/contextkey/common/contextkey.js';
+import { KeybindingResolver, ResolutionResult, ResultKind } from '../../../../../src/vs/platform/keybinding/common/keybindingResolver.js';
+import { ResolvedKeybindingItem } from '../../../../../src/vs/platform/keybinding/common/resolvedKeybindingItem.js';
 import {
     INotification,
     INotificationService,
@@ -28,7 +28,7 @@ import {
     IPromptOptions,
     IStatusMessageOptions,
     NoOpNotification
-} from '../../../../src/vs/platform/notification/common/notification.js';
+} from '../../../../../src/vs/platform/notification/common/notification.js';
 import { createContext } from '../../contextkey/common/testContext.js';
 import { createUSLayoutResolvedKeybinding, TestKeybindingService } from './keybindingsTestUtils.js';
 

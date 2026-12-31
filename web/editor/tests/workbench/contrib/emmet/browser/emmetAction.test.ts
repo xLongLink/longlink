@@ -10,7 +10,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { ILanguageService } from '@vswork/editor/common/languages/language.js';
 import { withTestCodeEditor } from '@vswork/editor/tests/browser/testCodeEditor.js';
 
-import { EmmetEditorAction, IGrammarContributions } from '../../../../../src/vs/workbench/contrib/emmet/browser/emmetActions.js';
+import { EmmetEditorAction, IGrammarContributions } from '../../../../../../src/vs/workbench/contrib/emmet/browser/emmetActions.js';
 
 class MockGrammarContributions implements IGrammarContributions {
     private scopeName: string;

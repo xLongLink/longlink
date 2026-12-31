@@ -9,11 +9,11 @@ import { asPromise } from '@vswork/core/common/async.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ConfigurationTarget } from '../../../../src/vs/platform/configuration/common/configuration.js';
-import { AgentNetworkFilterService } from '../../../../src/vs/platform/networkFilter/common/networkFilterService.js';
-import { AgentNetworkDomainSettingId } from '../../../../src/vs/platform/networkFilter/common/settings.js';
-import { ISandboxNetworkRestrictions } from '../../../../src/vs/platform/sandbox/common/sandboxSettingsResolutionHelper.js';
-import { AgentSandboxEnabledValue, AgentSandboxSettingId } from '../../../../src/vs/platform/sandbox/common/settings.js';
+import { ConfigurationTarget } from '../../../../../src/vs/platform/configuration/common/configuration.js';
+import { AgentNetworkFilterService } from '../../../../../src/vs/platform/networkFilter/common/networkFilterService.js';
+import { AgentNetworkDomainSettingId } from '../../../../../src/vs/platform/networkFilter/common/settings.js';
+import { ISandboxNetworkRestrictions } from '../../../../../src/vs/platform/sandbox/common/sandboxSettingsResolutionHelper.js';
+import { AgentSandboxEnabledValue, AgentSandboxSettingId } from '../../../../../src/vs/platform/sandbox/common/settings.js';
 import { TestConfigurationService } from '../../configuration/common/testConfigurationService.js';
 
 suite('AgentNetworkFilterService', () => {

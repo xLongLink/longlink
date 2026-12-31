@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { ISingleEditOperation } from '../../../../src/vs/editor/common/core/editOperation.js';
-import { Position } from '../../../../src/vs/editor/common/core/position.js';
-import { EndOfLinePreference, EndOfLineSequence } from '../../../../src/vs/editor/common/model.js';
-import { MirrorTextModel } from '../../../../src/vs/editor/common/model/mirrorTextModel.js';
-import { TextModel } from '../../../../src/vs/editor/common/model/textModel.js';
-import { IModelContentChangedEvent } from '../../../../src/vs/editor/common/textModelEvents.js';
+import { ISingleEditOperation } from '../../../../../src/vs/editor/common/core/editOperation.js';
+import { Position } from '../../../../../src/vs/editor/common/core/position.js';
+import { EndOfLinePreference, EndOfLineSequence } from '../../../../../src/vs/editor/common/model.js';
+import { MirrorTextModel } from '../../../../../src/vs/editor/common/model/mirrorTextModel.js';
+import { TextModel } from '../../../../../src/vs/editor/common/model/textModel.js';
+import { IModelContentChangedEvent } from '../../../../../src/vs/editor/common/textModelEvents.js';
 import { createTextModel } from '../testTextModel.js';
 
 export function testApplyEditsWithSyncedModels(

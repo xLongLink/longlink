@@ -8,8 +8,8 @@ import assert from 'assert';
 import { toDisposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { MainThreadShare } from '../../../../src/vs/workbench/api/browser/mainThreadShare.js';
-import { IShareProvider, IShareService } from '../../../../src/vs/workbench/contrib/share/common/share.js';
+import { MainThreadShare } from '../../../../../src/vs/workbench/api/browser/mainThreadShare.js';
+import { IShareProvider, IShareService } from '../../../../../src/vs/workbench/contrib/share/common/share.js';
 import { mock } from '../../common/workbenchTestServices.js';
 import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
 

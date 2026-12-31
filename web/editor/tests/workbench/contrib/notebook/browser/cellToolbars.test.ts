@@ -28,8 +28,8 @@ import {
     IActiveNotebookEditorDelegate,
     ICellViewModel,
     INotebookEditorDelegate
-} from '../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { CellTitleToolbarPart } from '../../../../../src/vs/workbench/contrib/notebook/browser/view/cellParts/cellToolbars.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CellTitleToolbarPart } from '../../../../../../src/vs/workbench/contrib/notebook/browser/view/cellParts/cellToolbars.js';
 import { setupInstantiationService } from './testNotebookEditor.js';
 
 suite('Notebook cell toolbars', () => {

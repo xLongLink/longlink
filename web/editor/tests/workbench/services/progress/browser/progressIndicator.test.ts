@@ -5,20 +5,20 @@
 
 import assert from 'assert';
 
-import { ProgressBar } from '@vswork/core/browser/ui/progressbar/progressbar.js';
+import { ProgressBar } from '@vswork/ui/base/progressbar/progressbar.js';
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { upcastPartial } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IEditorGroupView } from '../../../../../src/vs/workbench/browser/parts/editor/editor.js';
-import { GroupModelChangeKind } from '../../../../../src/vs/workbench/common/editor.js';
-import { IGroupModelChangeEvent } from '../../../../../src/vs/workbench/common/editor/editorGroupModel.js';
+import { IEditorGroupView } from '../../../../../../src/vs/workbench/browser/parts/editor/editor.js';
+import { GroupModelChangeKind } from '../../../../../../src/vs/workbench/common/editor.js';
+import { IGroupModelChangeEvent } from '../../../../../../src/vs/workbench/common/editor/editorGroupModel.js';
 import {
     AbstractProgressScope,
     EditorProgressIndicator,
     ScopedProgressIndicator
-} from '../../../../../src/vs/workbench/services/progress/browser/progressIndicator.js';
+} from '../../../../../../src/vs/workbench/services/progress/browser/progressIndicator.js';
 
 class TestProgressBar extends ProgressBar {
     fTotal: number = 0;

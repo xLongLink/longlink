@@ -25,8 +25,8 @@ import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeS
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { PaneCompositeRegistry } from '../../../../../src/vs/workbench/browser/panecomposite.js';
-import { getEnabledViewContainerContextKey, LayoutModeContext } from '../../../../../src/vs/workbench/common/contextkeys.js';
+import { PaneCompositeRegistry } from '../../../../../../src/vs/workbench/browser/panecomposite.js';
+import { getEnabledViewContainerContextKey, LayoutModeContext } from '../../../../../../src/vs/workbench/common/contextkeys.js';
 import {
     IView,
     IViewContainerModel,
@@ -34,12 +34,12 @@ import {
     IViewPaneContainer,
     ViewContainer,
     ViewContainerLocation
-} from '../../../../../src/vs/workbench/common/views.js';
-import { IEditorService } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IExtensionService, NullExtensionService } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { IWorkbenchLayoutService } from '../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
-import { IPaneCompositePartService } from '../../../../../src/vs/workbench/services/panecomposite/browser/panecomposite.js';
-import { ViewsService } from '../../../../../src/vs/workbench/services/views/browser/viewsService.js';
+} from '../../../../../../src/vs/workbench/common/views.js';
+import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { IExtensionService, NullExtensionService } from '../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+import { IWorkbenchLayoutService } from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
+import { IPaneCompositePartService } from '../../../../../../src/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { ViewsService } from '../../../../../../src/vs/workbench/services/views/browser/viewsService.js';
 import { TestContextService, TestStorageService } from '../../../common/workbenchTestServices.js';
 
 const paneCompositesRegistryId = 'test.viewsService.paneComposites';

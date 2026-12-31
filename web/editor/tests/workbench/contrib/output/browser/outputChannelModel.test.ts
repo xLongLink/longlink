@@ -20,7 +20,7 @@ import { TestInstantiationService } from '@vswork/platform/tests/instantiation/c
 import {
     AbstractFileOutputChannelModel,
     parseLogEntryAt
-} from '../../../../../src/vs/workbench/contrib/output/common/outputChannelModel.js';
+} from '../../../../../../src/vs/workbench/contrib/output/common/outputChannelModel.js';
 import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 
 suite('Logs Parsing', () => {

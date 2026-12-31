@@ -40,7 +40,7 @@ import { IUserInteractionService } from '@vswork/platform/userInteraction/browse
 
 import '@vswork/editor/contrib/inlineCompletions/browser/hintsWidget/inlineCompletionsHintsWidget.css';
 import '@vswork/editor/contrib/inlineCompletions/browser/view/inlineEdits/view.css';
-import '@vswork/core/browser/ui/codicons/codiconStyles.js';
+import '@vswork/ui/base/codicons/codiconStyles.js';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 
 const SAMPLE_CODE = `function fibonacci(n: number): number {

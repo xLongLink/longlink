@@ -7,7 +7,7 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 
-const root = path.resolve(import.meta.dirname, '../../src/vs');
+const root = path.resolve(import.meta.dirname, '../../../src/vs');
 const apiDeclarations = path.join(root, 'workbench/api/vscode-dts');
 const registry = path.join(root, 'platform/extensions/common/extensionsApiProposals.ts');
 

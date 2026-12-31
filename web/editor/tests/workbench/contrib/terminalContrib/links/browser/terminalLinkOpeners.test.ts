@@ -32,25 +32,25 @@ import { TestXtermLogger } from '@vswork/platform/tests/terminal/common/terminal
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 import type { Terminal } from '@xterm/xterm';
 
-import { IEditorIdentifier } from '../../../../../../src/vs/workbench/common/editor.js';
-import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { TerminalBuiltinLinkType } from '../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/links.js';
+import { IEditorIdentifier } from '../../../../../../../src/vs/workbench/common/editor.js';
+import { EditorInput } from '../../../../../../../src/vs/workbench/common/editor/editorInput.js';
+import { TerminalBuiltinLinkType } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/links.js';
 import {
     TerminalLocalFileLinkOpener,
     TerminalLocalFolderInWorkspaceLinkOpener,
     TerminalLocalFolderOutsideWorkspaceLinkOpener,
     TerminalSearchLinkOpener,
     TerminalUrlLinkOpener
-} from '../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkOpeners.js';
+} from '../../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkOpeners.js';
 import {
     IEditorGroup,
     IEditorGroupsService,
     IEditorPart
-} from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService, PreferredGroup } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
-import { IFileQuery, ISearchComplete, ISearchService } from '../../../../../../src/vs/workbench/services/search/common/search.js';
-import { SearchService } from '../../../../../../src/vs/workbench/services/search/common/searchService.js';
+} from '../../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService, PreferredGroup } from '../../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '../../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
+import { IFileQuery, ISearchComplete, ISearchService } from '../../../../../../../src/vs/workbench/services/search/common/search.js';
+import { SearchService } from '../../../../../../../src/vs/workbench/services/search/common/searchService.js';
 import { TestContextService } from '../../../../common/workbenchTestServices.js';
 import { TestFileService } from './linkTestUtils.js';
 

@@ -7,10 +7,10 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IPosition } from '../../../../../src/vs/editor/common/core/position.js';
-import { ITextModel } from '../../../../../src/vs/editor/common/model.js';
-import { CompletionItem } from '../../../../../src/vs/editor/contrib/suggest/browser/suggest.js';
-import { LRUMemory, Memory, NoMemory, PrefixMemory } from '../../../../../src/vs/editor/contrib/suggest/browser/suggestMemory.js';
+import { IPosition } from '../../../../../../src/vs/editor/common/core/position.js';
+import { ITextModel } from '../../../../../../src/vs/editor/common/model.js';
+import { CompletionItem } from '../../../../../../src/vs/editor/contrib/suggest/browser/suggest.js';
+import { LRUMemory, Memory, NoMemory, PrefixMemory } from '../../../../../../src/vs/editor/contrib/suggest/browser/suggestMemory.js';
 import { createTextModel } from '../../../common/testTextModel.js';
 import { createSuggestItem } from './completionModel.test.js';
 

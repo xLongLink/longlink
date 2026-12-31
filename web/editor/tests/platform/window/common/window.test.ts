@@ -16,7 +16,7 @@ import {
     isValidCopilotCliSessionId,
     parseExternalAgentsWindowNewSessionLinkUri,
     WindowControlsStyle
-} from '../../../../src/vs/platform/window/common/window.js';
+} from '../../../../../src/vs/platform/window/common/window.js';
 import { TestConfigurationService } from '../../configuration/common/testConfigurationService.js';
 
 suite('window', () => {

@@ -88,11 +88,11 @@ import {
 } from '@vswork/platform/workspace/common/workspaceTrust.js';
 import * as sinon from 'sinon';
 
-import { ExtensionEnablementWorkspaceTrustTransitionParticipant } from '../../../../../src/vs/workbench/contrib/extensions/browser/extensionEnablementWorkspaceTrustTransitionParticipant.js';
-import { parse, TaskConfigSource } from '../../../../../src/vs/workbench/contrib/tasks/common/taskConfiguration.js';
-import { ShellExecutionSupportedContext } from '../../../../../src/vs/workbench/contrib/tasks/common/taskService.js';
-import { IWorkbenchEnvironmentService } from '../../../../../src/vs/workbench/services/environment/common/environmentService.js';
-import { ExtensionEnablementService } from '../../../../../src/vs/workbench/services/extensionManagement/browser/extensionEnablementService.js';
+import { ExtensionEnablementWorkspaceTrustTransitionParticipant } from '../../../../../../src/vs/workbench/contrib/extensions/browser/extensionEnablementWorkspaceTrustTransitionParticipant.js';
+import { parse, TaskConfigSource } from '../../../../../../src/vs/workbench/contrib/tasks/common/taskConfiguration.js';
+import { ShellExecutionSupportedContext } from '../../../../../../src/vs/workbench/contrib/tasks/common/taskService.js';
+import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
+import { ExtensionEnablementService } from '../../../../../../src/vs/workbench/services/extensionManagement/browser/extensionEnablementService.js';
 import {
     DidChangeProfileEvent,
     EnablementState,
@@ -101,25 +101,25 @@ import {
     IExtensionManagementServerService,
     IProfileAwareExtensionManagementService,
     IWorkbenchExtensionManagementService
-} from '../../../../../src/vs/workbench/services/extensionManagement/common/extensionManagement.js';
-import { ExtensionManagementService } from '../../../../../src/vs/workbench/services/extensionManagement/common/extensionManagementService.js';
+} from '../../../../../../src/vs/workbench/services/extensionManagement/common/extensionManagement.js';
+import { ExtensionManagementService } from '../../../../../../src/vs/workbench/services/extensionManagement/common/extensionManagementService.js';
 import {
     ExtensionManifestPropertiesService,
     EXTENSIONS_SUPPORT_AGENTS_WINDOW,
     IExtensionManifestPropertiesService
-} from '../../../../../src/vs/workbench/services/extensions/common/extensionManifestPropertiesService.js';
-import { IExtensionService, toExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+} from '../../../../../../src/vs/workbench/services/extensions/common/extensionManifestPropertiesService.js';
+import { IExtensionService, toExtensionDescription } from '../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 import {
     ExtensionMessageCollector,
     ExtensionsRegistry
-} from '../../../../../src/vs/workbench/services/extensions/common/extensionsRegistry.js';
-import { IHostService } from '../../../../../src/vs/workbench/services/host/browser/host.js';
-import { ILifecycleService } from '../../../../../src/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { CanonicalUriService } from '../../../../../src/vs/workbench/services/workspaces/common/canonicalUriService.js';
+} from '../../../../../../src/vs/workbench/services/extensions/common/extensionsRegistry.js';
+import { IHostService } from '../../../../../../src/vs/workbench/services/host/browser/host.js';
+import { ILifecycleService } from '../../../../../../src/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { CanonicalUriService } from '../../../../../../src/vs/workbench/services/workspaces/common/canonicalUriService.js';
 import {
     WORKSPACE_TRUST_STORAGE_KEY,
     WorkspaceTrustManagementService
-} from '../../../../../src/vs/workbench/services/workspaces/common/workspaceTrust.js';
+} from '../../../../../../src/vs/workbench/services/workspaces/common/workspaceTrust.js';
 import { TestLifecycleService } from '../../../browser/workbenchTestServices.js';
 import {
     TestContextService,

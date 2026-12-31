@@ -12,7 +12,7 @@ import { join } from '@vswork/core/common/path.js';
 import { upcastPartial } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { WebviewMouseActivity } from '../../../../../src/vs/workbench/contrib/webview/common/webview.js';
+import { WebviewMouseActivity } from '../../../../../../src/vs/workbench/contrib/webview/common/webview.js';
 import { runWebviewScript as runShell } from './webviewScript.js';
 
 suite('Webview shell messaging', () => {

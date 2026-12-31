@@ -20,22 +20,22 @@ import {
     ITokenStyle
 } from '@vswork/platform/theme/common/themeService.js';
 
-import { LanguageId, MetadataConsts } from '../../../../src/vs/editor/common/encodedTokenAttributes.js';
-import { IState, Token } from '../../../../src/vs/editor/common/languages.js';
-import { TokenTheme } from '../../../../src/vs/editor/common/languages/supports/tokenization.js';
-import { LanguageService } from '../../../../src/vs/editor/common/services/languageService.js';
+import { LanguageId, MetadataConsts } from '../../../../../src/vs/editor/common/encodedTokenAttributes.js';
+import { IState, Token } from '../../../../../src/vs/editor/common/languages.js';
+import { TokenTheme } from '../../../../../src/vs/editor/common/languages/supports/tokenization.js';
+import { LanguageService } from '../../../../../src/vs/editor/common/services/languageService.js';
 import {
     ILineTokens,
     IToken,
     score,
     TokenizationSupportAdapter,
     TokensProvider
-} from '../../../../src/vs/editor/standalone/browser/standaloneLanguages.js';
+} from '../../../../../src/vs/editor/standalone/browser/standaloneLanguages.js';
 import {
     IStandaloneTheme,
     IStandaloneThemeData,
     IStandaloneThemeService
-} from '../../../../src/vs/editor/standalone/common/standaloneTheme.js';
+} from '../../../../../src/vs/editor/standalone/common/standaloneTheme.js';
 
 suite('LanguageSelector', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

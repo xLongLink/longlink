@@ -5,7 +5,7 @@
 
 import { Event } from '@vswork/core/common/event.js';
 
-import { AccessibilitySupport, IAccessibilityService } from '../../../../src/vs/platform/accessibility/common/accessibility.js';
+import { AccessibilitySupport, IAccessibilityService } from '../../../../../src/vs/platform/accessibility/common/accessibility.js';
 
 export class TestAccessibilityService implements IAccessibilityService {
     declare readonly _serviceBrand: undefined;

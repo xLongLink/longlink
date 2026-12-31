@@ -8,14 +8,14 @@ import assert from 'assert';
 import { DisposableStore, disposeOnReturn } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { StandardTokenType } from '../../../../../src/vs/editor/common/encodedTokenAttributes.js';
-import { TokenizationRegistry } from '../../../../../src/vs/editor/common/languages.js';
-import { ILanguageService } from '../../../../../src/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { TextModel } from '../../../../../src/vs/editor/common/model/textModel.js';
-import { BracketPairInfo } from '../../../../../src/vs/editor/common/textModelBracketPairs.js';
+import { Position } from '../../../../../../src/vs/editor/common/core/position.js';
+import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
+import { StandardTokenType } from '../../../../../../src/vs/editor/common/encodedTokenAttributes.js';
+import { TokenizationRegistry } from '../../../../../../src/vs/editor/common/languages.js';
+import { ILanguageService } from '../../../../../../src/vs/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '../../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { TextModel } from '../../../../../../src/vs/editor/common/model/textModel.js';
+import { BracketPairInfo } from '../../../../../../src/vs/editor/common/textModelBracketPairs.js';
 import { createModelServices, instantiateTextModel } from '../../testTextModel.js';
 import { TokenInfo, TokenizedDocument } from './tokenizer.test.js';
 

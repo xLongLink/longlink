@@ -11,7 +11,7 @@ import {
     toWorkspaceFolder,
     Workspace as BaseWorkspace,
     WorkspaceFolder
-} from '../../../../src/vs/platform/workspace/common/workspace.js';
+} from '../../../../../src/vs/platform/workspace/common/workspace.js';
 
 export class Workspace extends BaseWorkspace {
     constructor(

@@ -8,11 +8,11 @@ import assert from 'assert';
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import type { ICodeEditor } from '../../../../../src/vs/editor/browser/editorBrowser.js';
-import { EditorAction } from '../../../../../src/vs/editor/browser/editorExtensions.js';
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
-import { ExpandLineSelectionAction } from '../../../../../src/vs/editor/contrib/lineSelection/browser/lineSelection.js';
+import type { ICodeEditor } from '../../../../../../src/vs/editor/browser/editorBrowser.js';
+import { EditorAction } from '../../../../../../src/vs/editor/browser/editorExtensions.js';
+import { Position } from '../../../../../../src/vs/editor/common/core/position.js';
+import { Selection } from '../../../../../../src/vs/editor/common/core/selection.js';
+import { ExpandLineSelectionAction } from '../../../../../../src/vs/editor/contrib/lineSelection/browser/lineSelection.js';
 import { withTestCodeEditor } from '../../../browser/testCodeEditor.js';
 
 function executeAction(action: EditorAction, editor: ICodeEditor): void {

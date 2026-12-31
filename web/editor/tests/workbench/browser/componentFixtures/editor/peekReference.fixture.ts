@@ -32,7 +32,7 @@ import {
 
 import '@vswork/editor/contrib/peekView/browser/media/peekViewWidget.css';
 import '@vswork/editor/contrib/gotoSymbol/browser/peek/referencesWidget.css';
-import '@vswork/core/browser/ui/codicons/codiconStyles.js';
+import '@vswork/ui/base/codicons/codiconStyles.js';
 
 const SAMPLE_CODE = `import { readFile, writeFile } from 'fs';
 

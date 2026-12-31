@@ -6,12 +6,12 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { EditorOptions } from '../../../../../src/vs/editor/common/config/editorOptions.js';
-import { IPosition } from '../../../../../src/vs/editor/common/core/position.js';
-import * as languages from '../../../../../src/vs/editor/common/languages.js';
-import { CompletionModel } from '../../../../../src/vs/editor/contrib/suggest/browser/completionModel.js';
-import { CompletionItem, defaultComparator } from '../../../../../src/vs/editor/contrib/suggest/browser/suggest.js';
-import { WordDistance } from '../../../../../src/vs/editor/contrib/suggest/browser/wordDistance.js';
+import { EditorOptions } from '../../../../../../src/vs/editor/common/config/editorOptions.js';
+import { IPosition } from '../../../../../../src/vs/editor/common/core/position.js';
+import * as languages from '../../../../../../src/vs/editor/common/languages.js';
+import { CompletionModel } from '../../../../../../src/vs/editor/contrib/suggest/browser/completionModel.js';
+import { CompletionItem, defaultComparator } from '../../../../../../src/vs/editor/contrib/suggest/browser/suggest.js';
+import { WordDistance } from '../../../../../../src/vs/editor/contrib/suggest/browser/wordDistance.js';
 
 export function createSuggestItem(
     label: string | languages.CompletionItemLabel,

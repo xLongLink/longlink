@@ -11,8 +11,8 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { CodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
 import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
 
-import { SuggestEnabledInput } from '../../../../../src/vs/workbench/contrib/codeEditor/browser/suggestEnabledInput/suggestEnabledInput.js';
-import { SettingsSearchFilterDropdownMenuActionViewItem } from '../../../../../src/vs/workbench/contrib/preferences/browser/settingsSearchMenu.js';
+import { SuggestEnabledInput } from '../../../../../../src/vs/workbench/contrib/codeEditor/browser/suggestEnabledInput/suggestEnabledInput.js';
+import { SettingsSearchFilterDropdownMenuActionViewItem } from '../../../../../../src/vs/workbench/contrib/preferences/browser/settingsSearchMenu.js';
 
 suite('SettingsSearchFilterDropdownMenuActionViewItem', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

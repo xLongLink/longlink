@@ -8,8 +8,8 @@ import assert from 'assert';
 import { upcastPartial } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { GitHubActor } from '../../../../src/vs/platform/github/common/githubPullRequestService.js';
-import { isCopilotReviewAuthor, isPullRequestFeedbackAuthor } from '../../../../src/vs/platform/github/common/pullRequestFeedback.js';
+import { GitHubActor } from '../../../../../src/vs/platform/github/common/githubPullRequestService.js';
+import { isCopilotReviewAuthor, isPullRequestFeedbackAuthor } from '../../../../../src/vs/platform/github/common/pullRequestFeedback.js';
 
 suite('PullRequestFeedback', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

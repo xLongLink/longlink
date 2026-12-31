@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { asPromise } from '../../../src/vs/base/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '../../../src/vs/base/common/cancellation.js';
-import { IIterativePage, IIterativePager, IterativePagedModel } from '../../../src/vs/base/common/paging.js';
+import { asPromise } from '../../../../src/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '../../../../src/vs/base/common/cancellation.js';
+import { IIterativePage, IIterativePager, IterativePagedModel } from '../../../../src/vs/base/common/paging.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 function createTestPager(pageSize: number, maxPages: number): IIterativePager<number> {

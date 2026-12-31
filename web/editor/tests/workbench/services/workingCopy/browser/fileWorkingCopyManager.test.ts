@@ -15,12 +15,12 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import {
     FileWorkingCopyManager,
     IFileWorkingCopyManager
-} from '../../../../../src/vs/workbench/services/workingCopy/common/fileWorkingCopyManager.js';
+} from '../../../../../../src/vs/workbench/services/workingCopy/common/fileWorkingCopyManager.js';
 import {
     IStoredFileWorkingCopy,
     StoredFileWorkingCopy
-} from '../../../../../src/vs/workbench/services/workingCopy/common/storedFileWorkingCopy.js';
-import { UntitledFileWorkingCopy } from '../../../../../src/vs/workbench/services/workingCopy/common/untitledFileWorkingCopy.js';
+} from '../../../../../../src/vs/workbench/services/workingCopy/common/storedFileWorkingCopy.js';
+import { UntitledFileWorkingCopy } from '../../../../../../src/vs/workbench/services/workingCopy/common/untitledFileWorkingCopy.js';
 import {
     TestInMemoryFileSystemProvider,
     TestServiceAccessor,

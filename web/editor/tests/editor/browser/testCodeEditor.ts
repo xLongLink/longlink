@@ -51,35 +51,35 @@ import {
     MockUserInteractionService
 } from '@vswork/platform/userInteraction/browser/userInteractionService.js';
 
-import { EditorConfiguration } from '../../../src/vs/editor/browser/config/editorConfiguration.js';
-import { IActiveCodeEditor, ICodeEditor } from '../../../src/vs/editor/browser/editorBrowser.js';
-import { ICodeEditorService } from '../../../src/vs/editor/browser/services/codeEditorService.js';
+import { EditorConfiguration } from '../../../../src/vs/editor/browser/config/editorConfiguration.js';
+import { IActiveCodeEditor, ICodeEditor } from '../../../../src/vs/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '../../../../src/vs/editor/browser/services/codeEditorService.js';
 import {
     IInlineCompletionsService,
     InlineCompletionsService
-} from '../../../src/vs/editor/browser/services/inlineCompletionsService.js';
-import { View } from '../../../src/vs/editor/browser/view.js';
-import { CodeEditorWidget, ICodeEditorWidgetOptions } from '../../../src/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import * as editorOptions from '../../../src/vs/editor/common/config/editorOptions.js';
-import { IEditorContribution } from '../../../src/vs/editor/common/editorCommon.js';
-import { ILanguageService } from '../../../src/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { ITextBufferFactory, ITextModel } from '../../../src/vs/editor/common/model.js';
-import { IEditorWorkerService } from '../../../src/vs/editor/common/services/editorWorker.js';
-import { InMemoryTextModelService } from '../../../src/vs/editor/common/services/inMemoryTextModelService.js';
+} from '../../../../src/vs/editor/browser/services/inlineCompletionsService.js';
+import { View } from '../../../../src/vs/editor/browser/view.js';
+import { CodeEditorWidget, ICodeEditorWidgetOptions } from '../../../../src/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import * as editorOptions from '../../../../src/vs/editor/common/config/editorOptions.js';
+import { IEditorContribution } from '../../../../src/vs/editor/common/editorCommon.js';
+import { ILanguageService } from '../../../../src/vs/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { ITextBufferFactory, ITextModel } from '../../../../src/vs/editor/common/model.js';
+import { IEditorWorkerService } from '../../../../src/vs/editor/common/services/editorWorker.js';
+import { InMemoryTextModelService } from '../../../../src/vs/editor/common/services/inMemoryTextModelService.js';
 import {
     ILanguageFeatureDebounceService,
     LanguageFeatureDebounceService
-} from '../../../src/vs/editor/common/services/languageFeatureDebounce.js';
-import { ILanguageFeaturesService } from '../../../src/vs/editor/common/services/languageFeatures.js';
-import { LanguageFeaturesService } from '../../../src/vs/editor/common/services/languageFeaturesService.js';
-import { LanguageService } from '../../../src/vs/editor/common/services/languageService.js';
-import { IModelService } from '../../../src/vs/editor/common/services/model.js';
-import { ModelService } from '../../../src/vs/editor/common/services/modelService.js';
-import { ITextModelService } from '../../../src/vs/editor/common/services/resolverService.js';
-import { ITextResourcePropertiesService } from '../../../src/vs/editor/common/services/textResourceConfiguration.js';
-import { ITreeSitterLibraryService } from '../../../src/vs/editor/common/services/treeSitter/treeSitterLibraryService.js';
-import { ViewModel } from '../../../src/vs/editor/common/viewModel/viewModelImpl.js';
+} from '../../../../src/vs/editor/common/services/languageFeatureDebounce.js';
+import { ILanguageFeaturesService } from '../../../../src/vs/editor/common/services/languageFeatures.js';
+import { LanguageFeaturesService } from '../../../../src/vs/editor/common/services/languageFeaturesService.js';
+import { LanguageService } from '../../../../src/vs/editor/common/services/languageService.js';
+import { IModelService } from '../../../../src/vs/editor/common/services/model.js';
+import { ModelService } from '../../../../src/vs/editor/common/services/modelService.js';
+import { ITextModelService } from '../../../../src/vs/editor/common/services/resolverService.js';
+import { ITextResourcePropertiesService } from '../../../../src/vs/editor/common/services/textResourceConfiguration.js';
+import { ITreeSitterLibraryService } from '../../../../src/vs/editor/common/services/treeSitter/treeSitterLibraryService.js';
+import { ViewModel } from '../../../../src/vs/editor/common/viewModel/viewModelImpl.js';
 import { TestLanguageConfigurationService } from '../common/modes/testLanguageConfigurationService.js';
 import { TestEditorWorkerService } from '../common/services/testEditorWorkerService.js';
 import { TestTextResourcePropertiesService } from '../common/services/testTextResourcePropertiesService.js';

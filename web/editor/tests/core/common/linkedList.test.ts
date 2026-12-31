@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { LinkedList } from '../../../src/vs/base/common/linkedList.js';
+import { LinkedList } from '../../../../src/vs/base/common/linkedList.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 suite('LinkedList', function () {

@@ -16,7 +16,7 @@ import {
 } from '@vswork/platform/theme/common/colorRegistry.js';
 import { ColorScheme } from '@vswork/platform/theme/common/theme.js';
 import { IColorTheme } from '@vswork/platform/theme/common/themeService.js';
-import '../../../../../src/vs/editor/contrib/suggest/browser/suggestWidget.js';
+import '../../../../../../src/vs/editor/contrib/suggest/browser/suggestWidget.js';
 
 const colorRegistry = Registry.as<IColorRegistry>(ThemingExtensions.ColorContribution);
 

@@ -17,8 +17,8 @@ import { GitHubCommit } from '@vswork/platform/github/common/githubQueryService.
 import { IGitHubClient } from '@vswork/platform/github/common/githubService.js';
 import { ILogService, NullLogService } from '@vswork/platform/log/common/log.js';
 
-import { GitHubCommitResolver } from '../../../../../src/vs/workbench/contrib/github/browser/githubCommitResolver.js';
-import { IWorkbenchGitHubService } from '../../../../../src/vs/workbench/services/github/common/githubService.js';
+import { GitHubCommitResolver } from '../../../../../../src/vs/workbench/contrib/github/browser/githubCommitResolver.js';
+import { IWorkbenchGitHubService } from '../../../../../../src/vs/workbench/services/github/common/githubService.js';
 
 suite('GitHubCommitResolver', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

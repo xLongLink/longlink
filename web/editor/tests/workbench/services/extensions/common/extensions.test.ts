@@ -17,7 +17,7 @@ import { ApiProposalName } from '@vswork/platform/extensions/common/extensionsAp
 import {
     checkProposedApiEnabled,
     isProposedApiEnabled
-} from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+} from '../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 
 suite('Proposed API checks', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IContextViewProvider } from '@vswork/core/browser/ui/contextview/contextview.js';
+import { IContextViewProvider } from '@vswork/ui/base/contextview/contextview.js';
 import { URI } from '@vswork/core/common/uri.js';
 import {
     CodeEditorWidget,
@@ -26,7 +26,7 @@ import {
 } from '../fixtureUtils.js';
 
 import '@vswork/editor/contrib/find/browser/findWidget.css';
-import '@vswork/core/browser/ui/codicons/codiconStyles.js';
+import '@vswork/ui/base/codicons/codiconStyles.js';
 
 const SAMPLE_CODE = `import { useState } from 'react';
 

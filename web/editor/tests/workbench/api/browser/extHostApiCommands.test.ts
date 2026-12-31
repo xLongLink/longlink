@@ -29,18 +29,18 @@ import { IMarkerService } from '@vswork/platform/markers/common/markers.js';
 import { MarkerService } from '@vswork/platform/markers/common/markerService.js';
 import type * as vscode from 'vscode';
 
-import { MainThreadCommands } from '../../../../src/vs/workbench/api/browser/mainThreadCommands.js';
-import { MainThreadLanguageFeatures } from '../../../../src/vs/workbench/api/browser/mainThreadLanguageFeatures.js';
-import { ExtHostContext, MainContext } from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostApiCommands } from '../../../../src/vs/workbench/api/common/extHostApiCommands.js';
-import { ExtHostCommands } from '../../../../src/vs/workbench/api/common/extHostCommands.js';
-import { ExtHostDiagnostics } from '../../../../src/vs/workbench/api/common/extHostDiagnostics.js';
-import { ExtHostDocuments } from '../../../../src/vs/workbench/api/common/extHostDocuments.js';
-import { ExtHostDocumentsAndEditors } from '../../../../src/vs/workbench/api/common/extHostDocumentsAndEditors.js';
-import { ExtHostLanguageFeatures } from '../../../../src/vs/workbench/api/common/extHostLanguageFeatures.js';
-import * as types from '../../../../src/vs/workbench/api/common/extHostTypes.js';
+import { MainThreadCommands } from '../../../../../src/vs/workbench/api/browser/mainThreadCommands.js';
+import { MainThreadLanguageFeatures } from '../../../../../src/vs/workbench/api/browser/mainThreadLanguageFeatures.js';
+import { ExtHostContext, MainContext } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostApiCommands } from '../../../../../src/vs/workbench/api/common/extHostApiCommands.js';
+import { ExtHostCommands } from '../../../../../src/vs/workbench/api/common/extHostCommands.js';
+import { ExtHostDiagnostics } from '../../../../../src/vs/workbench/api/common/extHostDiagnostics.js';
+import { ExtHostDocuments } from '../../../../../src/vs/workbench/api/common/extHostDocuments.js';
+import { ExtHostDocumentsAndEditors } from '../../../../../src/vs/workbench/api/common/extHostDocumentsAndEditors.js';
+import { ExtHostLanguageFeatures } from '../../../../../src/vs/workbench/api/common/extHostLanguageFeatures.js';
+import * as types from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
 import { TestRPCProtocol } from '../common/testRPCProtocol.js';
-import '../../../../src/vs/workbench/contrib/search/browser/search.contribution.js';
+import '../../../../../src/vs/workbench/contrib/search/browser/search.contribution.js';
 import { asPromise, timeout } from '@vswork/core/common/async.js';
 import { dispose, ImmortalReference } from '@vswork/core/common/lifecycle.js';
 import { assertType } from '@vswork/core/common/types.js';
@@ -70,11 +70,11 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { NullApiDeprecationService } from '../../../../src/vs/workbench/api/common/extHostApiDeprecationService.js';
-import { IExtHostFileSystemInfo } from '../../../../src/vs/workbench/api/common/extHostFileSystemInfo.js';
-import { IExtHostTelemetry } from '../../../../src/vs/workbench/api/common/extHostTelemetry.js';
-import { URITransformerService } from '../../../../src/vs/workbench/api/common/extHostUriTransformerService.js';
-import { IExtensionService, nullExtensionDescription } from '../../../../src/vs/workbench/services/extensions/common/extensions.js';
+import { NullApiDeprecationService } from '../../../../../src/vs/workbench/api/common/extHostApiDeprecationService.js';
+import { IExtHostFileSystemInfo } from '../../../../../src/vs/workbench/api/common/extHostFileSystemInfo.js';
+import { IExtHostTelemetry } from '../../../../../src/vs/workbench/api/common/extHostTelemetry.js';
+import { URITransformerService } from '../../../../../src/vs/workbench/api/common/extHostUriTransformerService.js';
+import { IExtensionService, nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 
 function assertRejects(fn: () => Promise<unknown>, message: string = 'Expected rejection') {
     return fn().then(

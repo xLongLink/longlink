@@ -14,7 +14,7 @@ import {
     getPatternLabel,
     isUrlApproved,
     IUrlApprovalSettings
-} from '../../../../src/vs/platform/url/common/urlApprovalPatterns.js';
+} from '../../../../../src/vs/platform/url/common/urlApprovalPatterns.js';
 
 suite('ChatUrlFetchingPatterns', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

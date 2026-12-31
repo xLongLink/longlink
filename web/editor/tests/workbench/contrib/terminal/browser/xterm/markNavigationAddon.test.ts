@@ -14,7 +14,7 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import { TestXtermLogger } from '@vswork/platform/tests/terminal/common/terminalTestHelpers.js';
 import type { IMarker, Terminal } from '@xterm/xterm';
 
-import { MarkNavigationAddon } from '../../../../../../src/vs/workbench/contrib/terminal/browser/xterm/markNavigationAddon.js';
+import { MarkNavigationAddon } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/xterm/markNavigationAddon.js';
 import { workbenchInstantiationService } from '../../../../browser/workbenchTestServices.js';
 
 class TestBufferMarkCapability extends BufferMarkCapability {

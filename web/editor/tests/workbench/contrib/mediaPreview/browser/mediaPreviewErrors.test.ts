@@ -16,11 +16,11 @@ import {
     IEditorIdentifier,
     isResourceEditorInput,
     IUntypedEditorInput
-} from '../../../../../src/vs/workbench/common/editor.js';
-import { DiffEditorInput } from '../../../../../src/vs/workbench/common/editor/diffEditorInput.js';
-import { ImagePreviewEditorInput } from '../../../../../src/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditorInput.js';
-import { reopenInTextEditor } from '../../../../../src/vs/workbench/contrib/mediaPreview/browser/mediaPreviewErrors.js';
-import { IEditorService, IUntypedEditorReplacement } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
+} from '../../../../../../src/vs/workbench/common/editor.js';
+import { DiffEditorInput } from '../../../../../../src/vs/workbench/common/editor/diffEditorInput.js';
+import { ImagePreviewEditorInput } from '../../../../../../src/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditorInput.js';
+import { reopenInTextEditor } from '../../../../../../src/vs/workbench/contrib/mediaPreview/browser/mediaPreviewErrors.js';
+import { IEditorService, IUntypedEditorReplacement } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
 import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 
 function describe(input: IUntypedEditorInput): object {

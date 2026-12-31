@@ -14,8 +14,8 @@ import {
     repositoryPath,
     toRepositoryRef,
     withQuery
-} from '../../../../src/vs/platform/github/common/client/routing.js';
-import { GitHubRequestError } from '../../../../src/vs/platform/github/common/githubTypes.js';
+} from '../../../../../src/vs/platform/github/common/client/routing.js';
+import { GitHubRequestError } from '../../../../../src/vs/platform/github/common/githubTypes.js';
 
 suite('GitHub client routing', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -7,9 +7,9 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IdentityCoordinatesConverter } from '../../../../src/vs/editor/common/coordinatesConverter.js';
-import { Range } from '../../../../src/vs/editor/common/core/range.js';
-import { IModelDecoration, IModelDecorationOptions, InjectedTextOptions } from '../../../../src/vs/editor/common/model.js';
+import { IdentityCoordinatesConverter } from '../../../../../src/vs/editor/common/coordinatesConverter.js';
+import { Range } from '../../../../../src/vs/editor/common/core/range.js';
+import { IModelDecoration, IModelDecorationOptions, InjectedTextOptions } from '../../../../../src/vs/editor/common/model.js';
 import {
     IInjectedTextInlineDecorationsComputerContext,
     IInlineModelDecorationsComputerContext,
@@ -17,7 +17,7 @@ import {
     InlineDecoration,
     InlineDecorationType,
     InlineModelDecorationsComputer
-} from '../../../../src/vs/editor/common/viewModel/inlineDecorations.js';
+} from '../../../../../src/vs/editor/common/viewModel/inlineDecorations.js';
 import { createTextModel } from '../testTextModel.js';
 
 function createModelDecoration(id: string, range: Range, options: IModelDecorationOptions): IModelDecoration {

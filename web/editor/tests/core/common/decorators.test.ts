@@ -7,8 +7,8 @@ import assert from 'assert';
 
 import * as sinon from 'sinon';
 
-import { memoize, throttle } from '../../../src/vs/base/common/decorators.js';
-import { toDisposable } from '../../../src/vs/base/common/lifecycle.js';
+import { memoize, throttle } from '../../../../src/vs/base/common/decorators.js';
+import { toDisposable } from '../../../../src/vs/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 suite('Decorators', () => {

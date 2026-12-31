@@ -17,9 +17,9 @@ import { TestInstantiationService } from '@vswork/platform/tests/instantiation/c
 import { TestXtermLogger } from '@vswork/platform/tests/terminal/common/terminalTestHelpers.js';
 import type { Terminal } from '@xterm/xterm';
 
-import { TerminalBuiltinLinkType } from '../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/links.js';
-import { TerminalLinkResolver } from '../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkResolver.js';
-import { TerminalUriLinkDetector } from '../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/terminalUriLinkDetector.js';
+import { TerminalBuiltinLinkType } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/links.js';
+import { TerminalLinkResolver } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkResolver.js';
+import { TerminalUriLinkDetector } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/terminalUriLinkDetector.js';
 import { createFileStat } from '../../../../common/workbenchTestServices.js';
 import { assertLinkHelper } from './linkTestUtils.js';
 

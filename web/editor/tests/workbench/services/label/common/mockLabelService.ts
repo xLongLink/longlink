@@ -19,7 +19,7 @@ import {
 } from '@vswork/platform/label/common/label.js';
 import { IWorkspace, IWorkspaceIdentifier } from '@vswork/platform/workspace/common/workspace.js';
 
-import { ResourceLabelTemplate } from '../../../../../src/vs/workbench/services/label/common/resourceLabelTemplate.js';
+import { ResourceLabelTemplate } from '../../../../../../src/vs/workbench/services/label/common/resourceLabelTemplate.js';
 
 function isTemplateFormatter(
     formatter: ResourceLabelFormatter | ResourceLabelTemplateFormatter

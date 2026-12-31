@@ -11,10 +11,10 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
-import { MainThreadTaskShape } from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { WorkerExtHostTask } from '../../../../src/vs/workbench/api/common/extHostTask.js';
-import { CustomExecution, Task, TaskScope } from '../../../../src/vs/workbench/api/common/extHostTypes.js';
-import { nullExtensionDescription } from '../../../../src/vs/workbench/services/extensions/common/extensions.js';
+import { MainThreadTaskShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { WorkerExtHostTask } from '../../../../../src/vs/workbench/api/common/extHostTask.js';
+import { CustomExecution, Task, TaskScope } from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
+import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
 
 suite('ExtHostTask', () => {

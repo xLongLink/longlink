@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as DOM from '@vswork/core/browser/dom.js';
-import { IListRenderer, IListVirtualDelegate } from '@vswork/core/browser/ui/list/list.js';
+import { IListRenderer, IListVirtualDelegate } from '@vswork/ui/base/list/list.js';
 import { mainWindow } from '@vswork/core/browser/window.js';
 import { asPromise } from '@vswork/core/common/async.js';
 import { VSBuffer } from '@vswork/core/common/buffer.js';
@@ -49,8 +49,8 @@ import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
 import { UndoRedoService } from '@vswork/platform/undoRedo/common/undoRedoService.js';
 import { IWorkspaceTrustRequestService } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { EditorInput } from '../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { EditorModel } from '../../../../../src/vs/workbench/common/editor/editorModel.js';
+import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
+import { EditorModel } from '../../../../../../src/vs/workbench/common/editor/editorModel.js';
 import {
     CellFindMatchWithIndex,
     CellFocusMode,
@@ -58,35 +58,35 @@ import {
     IBaseCellEditorOptions,
     ICellViewModel,
     INotebookEditorDelegate
-} from '../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookOptions } from '../../../../../src/vs/workbench/contrib/notebook/browser/notebookOptions.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookOptions } from '../../../../../../src/vs/workbench/contrib/notebook/browser/notebookOptions.js';
 import {
     NotebookCellStateChangedEvent,
     NotebookLayoutInfo
-} from '../../../../../src/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
-import { NotebookCellStatusBarService } from '../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookCellStatusBarServiceImpl.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
+import { NotebookCellStatusBarService } from '../../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookCellStatusBarServiceImpl.js';
 import {
     ListViewInfoAccessor,
     NotebookCellList
-} from '../../../../../src/vs/workbench/contrib/notebook/browser/view/notebookCellList.js';
-import { BaseCellRenderTemplate } from '../../../../../src/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
-import { NotebookEventDispatcher } from '../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/eventDispatcher.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/browser/view/notebookCellList.js';
+import { BaseCellRenderTemplate } from '../../../../../../src/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
+import { NotebookEventDispatcher } from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/eventDispatcher.js';
 import {
     INotebookCellOutlineDataSourceFactory,
     NotebookCellOutlineDataSourceFactory
-} from '../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineDataSourceFactory.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineDataSourceFactory.js';
 import {
     INotebookOutlineEntryFactory,
     NotebookOutlineEntryFactory
-} from '../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineEntryFactory.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineEntryFactory.js';
 import {
     CellViewModel,
     NotebookViewModel
-} from '../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
-import { ViewContext } from '../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/viewContext.js';
-import { NotebookCellTextModel } from '../../../../../src/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
-import { NotebookTextModel } from '../../../../../src/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
-import { INotebookCellStatusBarService } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookCellStatusBarService.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+import { ViewContext } from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/viewContext.js';
+import { NotebookCellTextModel } from '../../../../../../src/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { NotebookTextModel } from '../../../../../../src/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { INotebookCellStatusBarService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCellStatusBarService.js';
 import {
     CellKind,
     CellUri,
@@ -99,7 +99,7 @@ import {
     NotebookCellExecutionState,
     NotebookCellMetadata,
     SelectionStateType
-} from '../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     ICellExecuteUpdate,
     ICellExecutionComplete,
@@ -109,13 +109,13 @@ import {
     INotebookExecution,
     INotebookExecutionStateService,
     INotebookFailStateChangedEvent
-} from '../../../../../src/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
-import { INotebookLoggingService } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
-import { ICellRange } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookRange.js';
-import { ILanguageDetectionService } from '../../../../../src/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
-import { IOutlineService } from '../../../../../src/vs/workbench/services/outline/browser/outline.js';
-import { TextModelResolverService } from '../../../../../src/vs/workbench/services/textmodelResolver/common/textModelResolverService.js';
-import { IWorkingCopySaveEvent } from '../../../../../src/vs/workbench/services/workingCopy/common/workingCopy.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookLoggingService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { ICellRange } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { ILanguageDetectionService } from '../../../../../../src/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
+import { IOutlineService } from '../../../../../../src/vs/workbench/services/outline/browser/outline.js';
+import { TextModelResolverService } from '../../../../../../src/vs/workbench/services/textmodelResolver/common/textModelResolverService.js';
+import { IWorkingCopySaveEvent } from '../../../../../../src/vs/workbench/services/workingCopy/common/workingCopy.js';
 import { TestLayoutService } from '../../../browser/workbenchTestServices.js';
 import {
     TestStorageService,

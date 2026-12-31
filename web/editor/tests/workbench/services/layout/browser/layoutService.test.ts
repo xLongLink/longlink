@@ -24,7 +24,7 @@ import {
     type PanelAlignment,
     Parts,
     Position
-} from '../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
+} from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
 import { TestLayoutService } from '../../../browser/workbenchTestServices.js';
 
 suite('LayoutService - isFloatingTopEdgeExposed', () => {

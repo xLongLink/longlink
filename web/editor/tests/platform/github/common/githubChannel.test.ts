@@ -15,19 +15,19 @@ import { mock } from '@vswork/core/tests/common/mock.js';
 import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { parseGraphQLRequest } from '../../../../src/vs/platform/github/common/client/graphql.js';
-import { PaginationLimitError } from '../../../../src/vs/platform/github/common/client/pagination.js';
-import { ApiRequest, PaginationOptions } from '../../../../src/vs/platform/github/common/client/request.js';
-import { parse, SchemaError } from '../../../../src/vs/platform/github/common/client/schema.js';
-import { CoreClient } from '../../../../src/vs/platform/github/common/core/coreClient.js';
-import { PullRequestListItem } from '../../../../src/vs/platform/github/common/core/pullRequests.js';
-import { ReviewThread, ReviewThreadSummary, ThreadComment } from '../../../../src/vs/platform/github/common/core/reviews.js';
-import { PullRequestSearchItem } from '../../../../src/vs/platform/github/common/core/search.js';
+import { parseGraphQLRequest } from '../../../../../src/vs/platform/github/common/client/graphql.js';
+import { PaginationLimitError } from '../../../../../src/vs/platform/github/common/client/pagination.js';
+import { ApiRequest, PaginationOptions } from '../../../../../src/vs/platform/github/common/client/request.js';
+import { parse, SchemaError } from '../../../../../src/vs/platform/github/common/client/schema.js';
+import { CoreClient } from '../../../../../src/vs/platform/github/common/core/coreClient.js';
+import { PullRequestListItem } from '../../../../../src/vs/platform/github/common/core/pullRequests.js';
+import { ReviewThread, ReviewThreadSummary, ThreadComment } from '../../../../../src/vs/platform/github/common/core/reviews.js';
+import { PullRequestSearchItem } from '../../../../../src/vs/platform/github/common/core/search.js';
 import {
     ApiRequestProviders,
     GitHubService,
     IGitHubRequestProviderScope
-} from '../../../../src/vs/platform/github/common/githubService.js';
+} from '../../../../../src/vs/platform/github/common/githubService.js';
 import {
     GitHubAuthorizationContext,
     GitHubClientOptions,
@@ -37,20 +37,20 @@ import {
     GitHubRequestTimeoutError,
     IGitHubCredentialProvider,
     MissingCommitError
-} from '../../../../src/vs/platform/github/common/githubTypes.js';
+} from '../../../../../src/vs/platform/github/common/githubTypes.js';
 import {
     ApiRequestMessage,
     ApiResponseMessage,
     IGitHubCredentialBroker,
     parseAuthorization
-} from '../../../../src/vs/platform/github/common/remote/ipc.js';
-import { GitHubChannelClient, RemoteApiRequestProvider } from '../../../../src/vs/platform/github/common/remote/ipcClient.js';
-import { registerGitHubChannel } from '../../../../src/vs/platform/github/common/remote/ipcServer.js';
-import { parseClientResponse } from '../../../../src/vs/platform/github/common/remote/serialization.js';
-import { RequestFetch } from '../../../../src/vs/platform/github/common/types.js';
-import { ILogService, NullLogService } from '../../../../src/vs/platform/log/common/log.js';
-import { ITelemetryData, ITelemetryService, TelemetryLevel } from '../../../../src/vs/platform/telemetry/common/telemetry.js';
-import { NullTelemetryService } from '../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
+} from '../../../../../src/vs/platform/github/common/remote/ipc.js';
+import { GitHubChannelClient, RemoteApiRequestProvider } from '../../../../../src/vs/platform/github/common/remote/ipcClient.js';
+import { registerGitHubChannel } from '../../../../../src/vs/platform/github/common/remote/ipcServer.js';
+import { parseClientResponse } from '../../../../../src/vs/platform/github/common/remote/serialization.js';
+import { RequestFetch } from '../../../../../src/vs/platform/github/common/types.js';
+import { ILogService, NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
+import { ITelemetryData, ITelemetryService, TelemetryLevel } from '../../../../../src/vs/platform/telemetry/common/telemetry.js';
+import { NullTelemetryService } from '../../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
 import { jsonBody, requestUrl } from './fetchRequest.js';
 import { TestConnection } from './testConnection.js';
 

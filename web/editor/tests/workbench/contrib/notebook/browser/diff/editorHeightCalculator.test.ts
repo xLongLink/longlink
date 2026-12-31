@@ -19,9 +19,9 @@ import { IResolvedTextEditorModel, ITextModelService } from '@vswork/editor/comm
 import { createTextModel as createTextModelWithText } from '@vswork/editor/tests/common/testTextModel.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { getEditorPadding } from '../../../../../../src/vs/workbench/contrib/notebook/browser/diff/diffCellEditorOptions.js';
-import { HeightOfHiddenLinesRegionInDiffEditor } from '../../../../../../src/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
-import { DiffEditorHeightCalculatorService } from '../../../../../../src/vs/workbench/contrib/notebook/browser/diff/editorHeightCalculator.js';
+import { getEditorPadding } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/diff/diffCellEditorOptions.js';
+import { HeightOfHiddenLinesRegionInDiffEditor } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
+import { DiffEditorHeightCalculatorService } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/diff/editorHeightCalculator.js';
 
 suite('NotebookDiff EditorHeightCalculator', () => {
     ['Hide Unchanged Regions', 'Show Unchanged Regions'].forEach((suiteTitle) => {

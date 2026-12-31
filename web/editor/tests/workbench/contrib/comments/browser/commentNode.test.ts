@@ -19,10 +19,10 @@ import { IMenuService } from '@vswork/platform/actions/common/actions.js';
 import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
 import { IMarkdownRendererService } from '@vswork/platform/markdown/browser/markdownRenderer.js';
 
-import { CommentMenus } from '../../../../../src/vs/workbench/contrib/comments/browser/commentMenus.js';
-import { CommentNode } from '../../../../../src/vs/workbench/contrib/comments/browser/commentNode.js';
-import { ICommentService } from '../../../../../src/vs/workbench/contrib/comments/browser/commentService.js';
-import { ICommentThreadWidget } from '../../../../../src/vs/workbench/contrib/comments/common/commentThreadWidget.js';
+import { CommentMenus } from '../../../../../../src/vs/workbench/contrib/comments/browser/commentMenus.js';
+import { CommentNode } from '../../../../../../src/vs/workbench/contrib/comments/browser/commentNode.js';
+import { ICommentService } from '../../../../../../src/vs/workbench/contrib/comments/browser/commentService.js';
+import { ICommentThreadWidget } from '../../../../../../src/vs/workbench/contrib/comments/common/commentThreadWidget.js';
 import { TestMenuService } from '../../../browser/workbenchTestServices.js';
 
 suite('CommentNode', () => {

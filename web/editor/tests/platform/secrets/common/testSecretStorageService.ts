@@ -6,7 +6,7 @@
 import { asPromise } from '@vswork/core/common/async.js';
 import { Emitter } from '@vswork/core/common/event.js';
 
-import { ISecretStorageService } from '../../../../src/vs/platform/secrets/common/secrets.js';
+import { ISecretStorageService } from '../../../../../src/vs/platform/secrets/common/secrets.js';
 
 export class TestSecretStorageService implements ISecretStorageService {
     declare readonly _serviceBrand: undefined;

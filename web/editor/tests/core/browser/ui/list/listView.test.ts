@@ -9,11 +9,11 @@ import {
     CachedListVirtualDelegate,
     IListRenderer,
     IListVirtualDelegate
-} from '../../../../../src/vs/base/browser/ui/list/list.js';
-import { ListView } from '../../../../../src/vs/base/browser/ui/list/listView.js';
-import { range } from '../../../../../src/vs/base/common/arrays.js';
-import { DisposableStore, toDisposable } from '../../../../../src/vs/base/common/lifecycle.js';
-import { IRange } from '../../../../../src/vs/base/common/range.js';
+} from '../../../../../../src/ui/base/list/list.js';
+import { ListView } from '../../../../../../src/ui/base/list/listView.js';
+import { range } from '../../../../../../src/vs/base/common/arrays.js';
+import { DisposableStore, toDisposable } from '../../../../../../src/vs/base/common/lifecycle.js';
+import { IRange } from '../../../../../../src/vs/base/common/range.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 
 suite('ListView', function () {

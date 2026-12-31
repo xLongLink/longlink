@@ -6,8 +6,8 @@
 import assert from 'assert';
 
 import { $ } from '@vswork/core/browser/dom.js';
-import { AsyncDataTree } from '@vswork/core/browser/ui/tree/asyncDataTree.js';
-import { ITreeNode } from '@vswork/core/browser/ui/tree/tree.js';
+import { AsyncDataTree } from '@vswork/ui/base/tree/asyncDataTree.js';
+import { ITreeNode } from '@vswork/ui/base/tree/tree.js';
 import { asPromise } from '@vswork/core/common/async.js';
 import { constObservable } from '@vswork/core/common/observable.js';
 import { basename } from '@vswork/core/common/path.js';
@@ -22,8 +22,8 @@ import {
     SCMHistoryTreeDataSource,
     SCMHistoryTreeIdentityProvider,
     SCMHistoryTreeSorter
-} from '../../../../../src/vs/workbench/contrib/scm/browser/scmHistoryViewPane.js';
-import { isSCMHistoryItemChangeViewModelTreeElement } from '../../../../../src/vs/workbench/contrib/scm/browser/util.js';
+} from '../../../../../../src/vs/workbench/contrib/scm/browser/scmHistoryViewPane.js';
+import { isSCMHistoryItemChangeViewModelTreeElement } from '../../../../../../src/vs/workbench/contrib/scm/browser/util.js';
 import {
     ISCMHistoryItemChange,
     ISCMHistoryItemViewModel,
@@ -31,14 +31,14 @@ import {
     SCMHistoryItemChangeViewModelTreeElement,
     SCMHistoryItemLoadMoreTreeElement,
     SCMHistoryItemViewModelTreeElement
-} from '../../../../../src/vs/workbench/contrib/scm/common/history.js';
-import { ISCMProvider, ISCMRepository, ViewMode } from '../../../../../src/vs/workbench/contrib/scm/common/scm.js';
+} from '../../../../../../src/vs/workbench/contrib/scm/common/history.js';
+import { ISCMProvider, ISCMRepository, ViewMode } from '../../../../../../src/vs/workbench/contrib/scm/common/scm.js';
 import {
     isSCMStructuralDiffElement,
     SCMStructuralDiffElement,
     SCMStructuralDiffNode,
     StructuralDiffModel
-} from '../../../../../src/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
+} from '../../../../../../src/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
 
 type TreeElement =
     | SCMHistoryItemViewModelTreeElement

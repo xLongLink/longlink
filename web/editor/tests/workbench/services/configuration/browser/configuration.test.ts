@@ -14,9 +14,9 @@ import { NullLogService } from '@vswork/platform/log/common/log.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { restoreConfigurationRegistryAfterSuite } from '@vswork/platform/tests/configuration/common/configurationRegistryTestUtils.js';
 
-import { DefaultConfiguration } from '../../../../../src/vs/workbench/services/configuration/browser/configuration.js';
-import { ConfigurationKey, IConfigurationCache } from '../../../../../src/vs/workbench/services/configuration/common/configuration.js';
-import { BrowserWorkbenchEnvironmentService } from '../../../../../src/vs/workbench/services/environment/browser/environmentService.js';
+import { DefaultConfiguration } from '../../../../../../src/vs/workbench/services/configuration/browser/configuration.js';
+import { ConfigurationKey, IConfigurationCache } from '../../../../../../src/vs/workbench/services/configuration/common/configuration.js';
+import { BrowserWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/browser/environmentService.js';
 import { TestEnvironmentService } from '../../../browser/workbenchTestServices.js';
 import { TestProductService } from '../../../common/workbenchTestServices.js';
 

@@ -11,9 +11,9 @@ import { upcastPartial } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { IMarker, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
 
-import { TaskProblemMonitor } from '../../../../../src/vs/workbench/contrib/tasks/browser/taskProblemMonitor.js';
-import { AbstractProblemCollector } from '../../../../../src/vs/workbench/contrib/tasks/common/problemCollectors.js';
-import { ITerminalInstance } from '../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TaskProblemMonitor } from '../../../../../../src/vs/workbench/contrib/tasks/browser/taskProblemMonitor.js';
+import { AbstractProblemCollector } from '../../../../../../src/vs/workbench/contrib/tasks/common/problemCollectors.js';
+import { ITerminalInstance } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
 
 suite('TaskProblemMonitor', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -8,18 +8,18 @@ import assert from 'assert';
 import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IUserDataProfilesService } from '../../../../src/vs/platform/userDataProfile/common/userDataProfile.js';
-import { isSyncData } from '../../../../src/vs/platform/userDataSync/common/abstractSynchronizer.js';
+import { IUserDataProfilesService } from '../../../../../src/vs/platform/userDataProfile/common/userDataProfile.js';
+import { isSyncData } from '../../../../../src/vs/platform/userDataSync/common/abstractSynchronizer.js';
 import {
     parseUserDataProfilesManifest,
     UserDataProfilesManifestSynchroniser
-} from '../../../../src/vs/platform/userDataSync/common/userDataProfilesManifestSync.js';
+} from '../../../../../src/vs/platform/userDataSync/common/userDataProfilesManifestSync.js';
 import {
     ISyncUserDataProfile,
     IUserDataSyncStoreService,
     SyncResource,
     SyncStatus
-} from '../../../../src/vs/platform/userDataSync/common/userDataSync.js';
+} from '../../../../../src/vs/platform/userDataSync/common/userDataSync.js';
 import { UserDataSyncClient, UserDataSyncTestServer } from './userDataSyncClient.js';
 
 suite('UserDataProfilesManifestSync', () => {

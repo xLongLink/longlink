@@ -14,8 +14,8 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import {
     SearchEditorModel,
     searchEditorModelFactory
-} from '../../../../../src/vs/workbench/contrib/searchEditor/browser/searchEditorModel.js';
-import '../../../../../src/vs/workbench/contrib/searchEditor/browser/media/searchEditor.css';
+} from '../../../../../../src/vs/workbench/contrib/searchEditor/browser/searchEditorModel.js';
+import '../../../../../../src/vs/workbench/contrib/searchEditor/browser/media/searchEditor.css';
 
 suite('SearchEditorModel', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

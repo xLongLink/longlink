@@ -18,17 +18,17 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 import * as sinon from 'sinon';
 
-import { INotebookEditorService } from '../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
-import { INotebookService } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
-import { TextSearchQuickAccess } from '../../../../../src/vs/workbench/contrib/search/browser/quickTextSearch/textSearchQuickAccess.js';
-import { INotebookSearchService } from '../../../../../src/vs/workbench/contrib/search/common/notebookSearch.js';
+import { INotebookEditorService } from '../../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { INotebookService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
+import { TextSearchQuickAccess } from '../../../../../../src/vs/workbench/contrib/search/browser/quickTextSearch/textSearchQuickAccess.js';
+import { INotebookSearchService } from '../../../../../../src/vs/workbench/contrib/search/common/notebookSearch.js';
 import {
     ISearchComplete,
     ISearchService,
     OneLineRange,
     TextSearchMatch
-} from '../../../../../src/vs/workbench/services/search/common/search.js';
-import { IViewsService } from '../../../../../src/vs/workbench/services/views/common/viewsService.js';
+} from '../../../../../../src/vs/workbench/services/search/common/search.js';
+import { IViewsService } from '../../../../../../src/vs/workbench/services/views/common/viewsService.js';
 import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 
 suite('TextSearchQuickAccess', () => {

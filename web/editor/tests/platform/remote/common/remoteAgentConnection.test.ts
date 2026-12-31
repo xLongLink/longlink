@@ -17,16 +17,16 @@ import {
 } from '@vswork/core/parts/ipc/common/ipc.net.js';
 import sinon from 'sinon';
 
-import { NullLogService } from '../../../../src/vs/platform/log/common/log.js';
+import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
 import {
     ConnectionType,
     IConnectionOptions,
     PersistentConnection,
     PersistentConnectionEventType
-} from '../../../../src/vs/platform/remote/common/remoteAgentConnection.js';
-import { WebSocketRemoteConnection } from '../../../../src/vs/platform/remote/common/remoteAuthorityResolver.js';
-import { RemoteSocketFactoryService } from '../../../../src/vs/platform/remote/common/remoteSocketFactoryService.js';
-import { IMessage, ISignService } from '../../../../src/vs/platform/sign/common/sign.js';
+} from '../../../../../src/vs/platform/remote/common/remoteAgentConnection.js';
+import { WebSocketRemoteConnection } from '../../../../../src/vs/platform/remote/common/remoteAuthorityResolver.js';
+import { RemoteSocketFactoryService } from '../../../../../src/vs/platform/remote/common/remoteSocketFactoryService.js';
+import { IMessage, ISignService } from '../../../../../src/vs/platform/sign/common/sign.js';
 
 class TestSocket implements ISocket {
     private readonly _onData = new Emitter<VSBuffer>();

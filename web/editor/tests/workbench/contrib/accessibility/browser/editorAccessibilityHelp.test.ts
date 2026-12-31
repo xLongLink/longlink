@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { getEditorGroupKeyRepeatInfo } from '../../../../../src/vs/workbench/contrib/accessibility/browser/editorAccessibilityHelp.js';
+import { getEditorGroupKeyRepeatInfo } from '../../../../../../src/vs/workbench/contrib/accessibility/browser/editorAccessibilityHelp.js';
 
 suite('EditorAccessibilityHelp', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

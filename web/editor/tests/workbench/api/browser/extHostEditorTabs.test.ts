@@ -17,9 +17,9 @@ import {
     MainThreadEditorTabsShape,
     TabInputKind,
     TabModelOperationKind
-} from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostEditorTabs } from '../../../../src/vs/workbench/api/common/extHostEditorTabs.js';
-import { TextMergeTabInput, TextTabInput } from '../../../../src/vs/workbench/api/common/extHostTypes.js';
+} from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostEditorTabs } from '../../../../../src/vs/workbench/api/common/extHostEditorTabs.js';
+import { TextMergeTabInput, TextTabInput } from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
 import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
 
 suite('ExtHostEditorTabs', function () {

@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { IContextMenuDelegate, IContextMenuProvider } from '../../../../../src/vs/base/browser/contextmenu.js';
-import { $ } from '../../../../../src/vs/base/browser/dom.js';
+import { IContextMenuDelegate, IContextMenuProvider } from '../../../../../../src/vs/base/browser/contextmenu.js';
+import { $ } from '../../../../../../src/vs/base/browser/dom.js';
 import {
     CONTEXT_VIEW_MENU_MOTION_CLASS,
     contextViewMenuCloseAnimation,
     IContextViewCloseAnimation
-} from '../../../../../src/vs/base/browser/ui/contextview/contextview.js';
-import { DropdownMenu } from '../../../../../src/vs/base/browser/ui/dropdown/dropdown.js';
-import { toDisposable } from '../../../../../src/vs/base/common/lifecycle.js';
+} from '../../../../../../src/ui/base/contextview/contextview.js';
+import { DropdownMenu } from '../../../../../../src/ui/base/dropdown/dropdown.js';
+import { toDisposable } from '../../../../../../src/vs/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 
 suite('DropdownMenu', () => {

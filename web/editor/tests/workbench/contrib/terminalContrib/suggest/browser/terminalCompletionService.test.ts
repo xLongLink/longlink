@@ -34,17 +34,17 @@ import { TestInstantiationService } from '@vswork/platform/tests/instantiation/c
 import {
     ITerminalCompletion,
     TerminalCompletionItemKind
-} from '../../../../../../src/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionItem.js';
+} from '../../../../../../../src/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionItem.js';
 import {
     type ITerminalCompletionProvider,
     TerminalCompletionResourceOptions,
     TerminalCompletionService
-} from '../../../../../../src/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.js';
+} from '../../../../../../../src/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.js';
 import {
     gitBashToWindowsPath,
     windowsToGitBashPath
-} from '../../../../../../src/vs/workbench/contrib/terminalContrib/suggest/browser/terminalGitBashHelpers.js';
-import { TerminalSuggestSettingId } from '../../../../../../src/vs/workbench/contrib/terminalContrib/suggest/common/terminalSuggestConfiguration.js';
+} from '../../../../../../../src/vs/workbench/contrib/terminalContrib/suggest/browser/terminalGitBashHelpers.js';
+import { TerminalSuggestSettingId } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/suggest/common/terminalSuggestConfiguration.js';
 import { TestPathService, workbenchInstantiationService } from '../../../../browser/workbenchTestServices.js';
 import { createFileStat } from '../../../../common/workbenchTestServices.js';
 

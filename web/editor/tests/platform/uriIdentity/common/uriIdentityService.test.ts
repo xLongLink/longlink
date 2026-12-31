@@ -15,8 +15,8 @@ import {
     IFileService,
     IFileSystemProvider,
     IFileSystemProviderCapabilitiesChangeEvent
-} from '../../../../src/vs/platform/files/common/files.js';
-import { UriIdentityService } from '../../../../src/vs/platform/uriIdentity/common/uriIdentityService.js';
+} from '../../../../../src/vs/platform/files/common/files.js';
+import { UriIdentityService } from '../../../../../src/vs/platform/uriIdentity/common/uriIdentityService.js';
 
 suite('URI Identity', function () {
     class FakeFileService extends mock<IFileService>() {

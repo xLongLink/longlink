@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { Orientation, Sash } from '../../../../../src/vs/base/browser/ui/sash/sash.js';
+import { Orientation, Sash } from '../../../../../../src/ui/base/sash/sash.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 
 suite('Sash', () => {

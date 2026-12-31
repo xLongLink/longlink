@@ -22,7 +22,7 @@ import {
 } from '../fixtureUtils.js';
 
 import '@vswork/editor/contrib/rename/browser/renameWidget.css';
-import '@vswork/core/browser/ui/codicons/codiconStyles.js';
+import '@vswork/ui/base/codicons/codiconStyles.js';
 
 const SAMPLE_CODE = `class UserService {
 	private _users: Map<string, User> = new Map();

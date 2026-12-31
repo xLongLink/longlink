@@ -23,7 +23,7 @@ import {
     INamedProblemMatcher,
     IProblemPattern,
     ProblemMatcher
-} from '../../../../../src/vs/workbench/contrib/tasks/common/problemMatcher.js';
+} from '../../../../../../src/vs/workbench/contrib/tasks/common/problemMatcher.js';
 import {
     ICustomTask,
     IExternalTaskRunnerConfiguration,
@@ -37,9 +37,9 @@ import {
     TaskConfigSource,
     TaskParser,
     UUIDMap
-} from '../../../../../src/vs/workbench/contrib/tasks/common/taskConfiguration.js';
-import { ITaskDefinitionRegistry } from '../../../../../src/vs/workbench/contrib/tasks/common/taskDefinitionRegistry.js';
-import * as Tasks from '../../../../../src/vs/workbench/contrib/tasks/common/tasks.js';
+} from '../../../../../../src/vs/workbench/contrib/tasks/common/taskConfiguration.js';
+import { ITaskDefinitionRegistry } from '../../../../../../src/vs/workbench/contrib/tasks/common/taskDefinitionRegistry.js';
+import * as Tasks from '../../../../../../src/vs/workbench/contrib/tasks/common/tasks.js';
 
 const workspaceFolder: WorkspaceFolder = new WorkspaceFolder({
     uri: URI.file('/workspace/folderOne'),

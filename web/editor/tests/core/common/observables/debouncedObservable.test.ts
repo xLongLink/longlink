@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { autorun, debouncedObservable, observableValue } from '../../../../src/vs/base/common/observable.js';
+import { autorun, debouncedObservable, observableValue } from '../../../../../src/vs/base/common/observable.js';
 import { runWithFakedTimers } from '../timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../utils.js';
 

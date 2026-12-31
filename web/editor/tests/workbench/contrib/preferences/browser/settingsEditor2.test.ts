@@ -6,9 +6,9 @@
 import assert from 'assert';
 
 import * as DOM from '@vswork/core/browser/dom.js';
-import { setARIAContainer } from '@vswork/core/browser/ui/aria/aria.js';
-import { SplitView } from '@vswork/core/browser/ui/splitview/splitview.js';
-import { ITreeElement } from '@vswork/core/browser/ui/tree/tree.js';
+import { setARIAContainer } from '@vswork/ui/base/aria/aria.js';
+import { SplitView } from '@vswork/ui/base/splitview/splitview.js';
+import { ITreeElement } from '@vswork/ui/base/tree/tree.js';
 import { asPromise, Delayer, timeout } from '@vswork/core/common/async.js';
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { toDisposable } from '@vswork/core/common/lifecycle.js';
@@ -45,38 +45,38 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import { IUserDataSyncEnablementService } from '@vswork/platform/userDataSync/common/userDataSync.js';
 import * as sinon from 'sinon';
 
-import { SuggestEnabledInputWithHistory } from '../../../../../src/vs/workbench/contrib/codeEditor/browser/suggestEnabledInput/suggestEnabledInput.js';
+import { SuggestEnabledInputWithHistory } from '../../../../../../src/vs/workbench/contrib/codeEditor/browser/suggestEnabledInput/suggestEnabledInput.js';
 import {
     SettingsTarget,
     SettingsTargetsWidget
-} from '../../../../../src/vs/workbench/contrib/preferences/browser/preferencesWidgets.js';
+} from '../../../../../../src/vs/workbench/contrib/preferences/browser/preferencesWidgets.js';
 import {
     isSettingsSearchUpToDate,
     SettingsEditor2
-} from '../../../../../src/vs/workbench/contrib/preferences/browser/settingsEditor2.js';
-import { SettingsTree, SettingTreeRenderers } from '../../../../../src/vs/workbench/contrib/preferences/browser/settingsTree.js';
+} from '../../../../../../src/vs/workbench/contrib/preferences/browser/settingsEditor2.js';
+import { SettingsTree, SettingTreeRenderers } from '../../../../../../src/vs/workbench/contrib/preferences/browser/settingsTree.js';
 import {
     parseQuery,
     SettingsTreeElement,
     SettingsTreeModel,
     SettingsTreeSettingElement
-} from '../../../../../src/vs/workbench/contrib/preferences/browser/settingsTreeModels.js';
-import { TOCTree, TOCTreeModel } from '../../../../../src/vs/workbench/contrib/preferences/browser/tocTree.js';
-import { IPreferencesSearchService } from '../../../../../src/vs/workbench/contrib/preferences/common/preferences.js';
-import { ILayoutSettings } from '../../../../../src/vs/workbench/services/configuration/common/configuration.js';
+} from '../../../../../../src/vs/workbench/contrib/preferences/browser/settingsTreeModels.js';
+import { TOCTree, TOCTreeModel } from '../../../../../../src/vs/workbench/contrib/preferences/browser/tocTree.js';
+import { IPreferencesSearchService } from '../../../../../../src/vs/workbench/contrib/preferences/common/preferences.js';
+import { ILayoutSettings } from '../../../../../../src/vs/workbench/services/configuration/common/configuration.js';
 import {
     IManagedSettingsPresentationService,
     ManagedSettingsPresentationService
-} from '../../../../../src/vs/workbench/services/configuration/common/managedSettingsPresentation.js';
-import { IEditorGroupsService } from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '../../../../../../src/vs/workbench/services/configuration/common/managedSettingsPresentation.js';
+import { IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     IPreferencesService,
     ISetting,
     ISettingsGroup,
     SettingValueType
-} from '../../../../../src/vs/workbench/services/preferences/common/preferences.js';
-import { Settings2EditorModel } from '../../../../../src/vs/workbench/services/preferences/common/preferencesModels.js';
-import { IUserDataSyncWorkbenchService } from '../../../../../src/vs/workbench/services/userDataSync/common/userDataSync.js';
+} from '../../../../../../src/vs/workbench/services/preferences/common/preferences.js';
+import { Settings2EditorModel } from '../../../../../../src/vs/workbench/services/preferences/common/preferencesModels.js';
+import { IUserDataSyncWorkbenchService } from '../../../../../../src/vs/workbench/services/userDataSync/common/userDataSync.js';
 import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 import { sandboxSettings } from './sandboxSettings.js';
 

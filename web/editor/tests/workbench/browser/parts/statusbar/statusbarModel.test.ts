@@ -10,8 +10,8 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import {
     IStatusbarViewModelEntry,
     StatusbarViewModel
-} from '../../../../../src/vs/workbench/browser/parts/statusbar/statusbarModel.js';
-import { StatusbarAlignment } from '../../../../../src/vs/workbench/services/statusbar/browser/statusbar.js';
+} from '../../../../../../src/vs/workbench/browser/parts/statusbar/statusbarModel.js';
+import { StatusbarAlignment } from '../../../../../../src/vs/workbench/services/statusbar/browser/statusbar.js';
 import { TestStorageService } from '../../../common/workbenchTestServices.js';
 
 suite('Workbench status bar model', () => {

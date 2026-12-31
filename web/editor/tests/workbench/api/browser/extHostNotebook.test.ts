@@ -21,21 +21,21 @@ import {
     MainThreadNotebookShape,
     NotebookCellsChangedEventDto,
     NotebookOutputItemDto
-} from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostCommands } from '../../../../src/vs/workbench/api/common/extHostCommands.js';
-import { ExtHostDocuments } from '../../../../src/vs/workbench/api/common/extHostDocuments.js';
-import { ExtHostDocumentsAndEditors } from '../../../../src/vs/workbench/api/common/extHostDocumentsAndEditors.js';
-import { ExtHostConsumerFileSystem } from '../../../../src/vs/workbench/api/common/extHostFileSystemConsumer.js';
-import { ExtHostFileSystemInfo } from '../../../../src/vs/workbench/api/common/extHostFileSystemInfo.js';
-import { ExtHostNotebookController } from '../../../../src/vs/workbench/api/common/extHostNotebook.js';
-import { ExtHostNotebookDocument } from '../../../../src/vs/workbench/api/common/extHostNotebookDocument.js';
-import { ExtHostNotebookDocuments } from '../../../../src/vs/workbench/api/common/extHostNotebookDocuments.js';
-import { ExtHostSearch } from '../../../../src/vs/workbench/api/common/extHostSearch.js';
-import { IExtHostTelemetry } from '../../../../src/vs/workbench/api/common/extHostTelemetry.js';
-import { URITransformerService } from '../../../../src/vs/workbench/api/common/extHostUriTransformerService.js';
-import { CellKind, CellUri, NotebookCellsChangeType } from '../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { nullExtensionDescription } from '../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { SerializableObjectWithBuffers } from '../../../../src/vs/workbench/services/extensions/common/proxyIdentifier.js';
+} from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostCommands } from '../../../../../src/vs/workbench/api/common/extHostCommands.js';
+import { ExtHostDocuments } from '../../../../../src/vs/workbench/api/common/extHostDocuments.js';
+import { ExtHostDocumentsAndEditors } from '../../../../../src/vs/workbench/api/common/extHostDocumentsAndEditors.js';
+import { ExtHostConsumerFileSystem } from '../../../../../src/vs/workbench/api/common/extHostFileSystemConsumer.js';
+import { ExtHostFileSystemInfo } from '../../../../../src/vs/workbench/api/common/extHostFileSystemInfo.js';
+import { ExtHostNotebookController } from '../../../../../src/vs/workbench/api/common/extHostNotebook.js';
+import { ExtHostNotebookDocument } from '../../../../../src/vs/workbench/api/common/extHostNotebookDocument.js';
+import { ExtHostNotebookDocuments } from '../../../../../src/vs/workbench/api/common/extHostNotebookDocuments.js';
+import { ExtHostSearch } from '../../../../../src/vs/workbench/api/common/extHostSearch.js';
+import { IExtHostTelemetry } from '../../../../../src/vs/workbench/api/common/extHostTelemetry.js';
+import { URITransformerService } from '../../../../../src/vs/workbench/api/common/extHostUriTransformerService.js';
+import { CellKind, CellUri, NotebookCellsChangeType } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+import { SerializableObjectWithBuffers } from '../../../../../src/vs/workbench/services/extensions/common/proxyIdentifier.js';
 import { TestRPCProtocol } from '../common/testRPCProtocol.js';
 
 suite('NotebookCell#Document', function () {

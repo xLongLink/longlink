@@ -14,12 +14,12 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { FileChangesEvent, FileChangeType } from '@vswork/platform/files/common/files.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IRevertOptions, ISaveOptions } from '../../../../../src/vs/workbench/common/editor.js';
-import { ResourceWorkingCopy } from '../../../../../src/vs/workbench/services/workingCopy/common/resourceWorkingCopy.js';
+import { IRevertOptions, ISaveOptions } from '../../../../../../src/vs/workbench/common/editor.js';
+import { ResourceWorkingCopy } from '../../../../../../src/vs/workbench/services/workingCopy/common/resourceWorkingCopy.js';
 import {
     IWorkingCopyBackup,
     WorkingCopyCapabilities
-} from '../../../../../src/vs/workbench/services/workingCopy/common/workingCopy.js';
+} from '../../../../../../src/vs/workbench/services/workingCopy/common/workingCopy.js';
 import { TestServiceAccessor, workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 
 suite('ResourceWorkingCopy', function () {

@@ -6,14 +6,14 @@
 import assert from 'assert';
 
 import * as dom from '@vswork/core/browser/dom.js';
-import { Button, unthemedButtonStyles } from '@vswork/core/browser/ui/button/button.js';
+import { Button, unthemedButtonStyles } from '@vswork/ui/base/button/button.js';
 import { mainWindow } from '@vswork/core/browser/window.js';
 import { toDisposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import '@vswork/core/browser/ui/inputbox/inputBox.css';
+import '@vswork/ui/base/inputbox/inputBox.css';
 import '@vswork/editor/contrib/placeholderText/browser/placeholderText.css';
-import '../../../../../src/vs/workbench/browser/media/style.css';
-import '../../../../../src/vs/workbench/contrib/comments/browser/media/review.css';
+import '../../../../../../src/vs/workbench/browser/media/style.css';
+import '../../../../../../src/vs/workbench/contrib/comments/browser/media/review.css';
 
 suite('Floating comment reply styles', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

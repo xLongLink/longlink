@@ -30,8 +30,8 @@ jobs:
                       ide:
                           - 'ide/**'
                           - 'web/editor/build/validators.ts'
-                          - 'web/editor/src/protocol.d.ts'
-                          - 'web/editor/src/validators.js'
+                          - 'web/src/protocol.d.ts'
+                          - 'web/src/validators.js'
                           - 'web/package.json'
                           - 'web/bun.lock'
                           - 'web/bunfig.toml'
@@ -52,9 +52,9 @@ jobs:
             - run: bun install --cwd ide --frozen-lockfile
             - run: bun install --cwd web --frozen-lockfile
             - run: bun run --cwd ide contract
-            - run: cp ide/src/protocol.d.ts web/editor/src/protocol.d.ts
+            - run: cp ide/src/protocol.d.ts web/src/protocol.d.ts
             - run: bun web/editor/build/validators.ts
-            - run: git diff --exit-code -- ide/src/protocol.d.ts web/editor/src/protocol.d.ts web/editor/src/validators.js
+            - run: git diff --exit-code -- ide/src/protocol.d.ts web/src/protocol.d.ts web/src/validators.js
             - run: bun run --cwd ide check
             - run: bun run --cwd ide test
             - name: Build and package the IDE for releases

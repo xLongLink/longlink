@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { CharCode } from '../../../src/vs/base/common/charCode.js';
-import * as extpath from '../../../src/vs/base/common/extpath.js';
-import { isWindows } from '../../../src/vs/base/common/platform.js';
+import { CharCode } from '../../../../src/vs/base/common/charCode.js';
+import * as extpath from '../../../../src/vs/base/common/extpath.js';
+import { isWindows } from '../../../../src/vs/base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 suite('Paths', () => {

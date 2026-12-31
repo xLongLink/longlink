@@ -6,7 +6,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { EditorWhitespace, LinesLayout } from '../../../../src/vs/editor/common/viewLayout/linesLayout.js';
+import { EditorWhitespace, LinesLayout } from '../../../../../src/vs/editor/common/viewLayout/linesLayout.js';
 
 suite('Editor ViewLayout - LinesLayout', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

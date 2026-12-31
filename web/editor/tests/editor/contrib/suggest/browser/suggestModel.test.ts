@@ -27,14 +27,14 @@ import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetr
 import { MockKeybindingService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { CoreEditingCommands, CoreNavigationCommands } from '../../../../../src/vs/editor/browser/coreCommands.js';
-import { IEditorOptions } from '../../../../../src/vs/editor/common/config/editorOptions.js';
-import { EditOperation } from '../../../../../src/vs/editor/common/core/editOperation.js';
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
-import { Handler } from '../../../../../src/vs/editor/common/editorCommon.js';
-import { MetadataConsts } from '../../../../../src/vs/editor/common/encodedTokenAttributes.js';
+import { CoreEditingCommands, CoreNavigationCommands } from '../../../../../../src/vs/editor/browser/coreCommands.js';
+import { IEditorOptions } from '../../../../../../src/vs/editor/common/config/editorOptions.js';
+import { EditOperation } from '../../../../../../src/vs/editor/common/core/editOperation.js';
+import { Position } from '../../../../../../src/vs/editor/common/core/position.js';
+import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
+import { Selection } from '../../../../../../src/vs/editor/common/core/selection.js';
+import { Handler } from '../../../../../../src/vs/editor/common/editorCommon.js';
+import { MetadataConsts } from '../../../../../../src/vs/editor/common/encodedTokenAttributes.js';
 import {
     CompletionItemKind,
     CompletionItemProvider,
@@ -44,21 +44,21 @@ import {
     InlineCompletionsProvider,
     IState,
     TokenizationRegistry
-} from '../../../../../src/vs/editor/common/languages.js';
-import { ILanguageService } from '../../../../../src/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { NullState } from '../../../../../src/vs/editor/common/languages/nullTokenize.js';
-import { ITextModel } from '../../../../../src/vs/editor/common/model.js';
-import { TextModel } from '../../../../../src/vs/editor/common/model/textModel.js';
-import { IEditorWorkerService } from '../../../../../src/vs/editor/common/services/editorWorker.js';
-import { ILanguageFeaturesService } from '../../../../../src/vs/editor/common/services/languageFeatures.js';
-import { LanguageFeaturesService } from '../../../../../src/vs/editor/common/services/languageFeaturesService.js';
-import { InlineCompletionsController } from '../../../../../src/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
-import { InlineSuggestionsView } from '../../../../../src/vs/editor/contrib/inlineCompletions/browser/view/inlineSuggestionsView.js';
-import { SuggestController } from '../../../../../src/vs/editor/contrib/suggest/browser/suggestController.js';
-import { ISuggestMemoryService } from '../../../../../src/vs/editor/contrib/suggest/browser/suggestMemory.js';
-import { LineContext, SuggestModel } from '../../../../../src/vs/editor/contrib/suggest/browser/suggestModel.js';
-import { ISelectedSuggestion } from '../../../../../src/vs/editor/contrib/suggest/browser/suggestWidget.js';
+} from '../../../../../../src/vs/editor/common/languages.js';
+import { ILanguageService } from '../../../../../../src/vs/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '../../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { NullState } from '../../../../../../src/vs/editor/common/languages/nullTokenize.js';
+import { ITextModel } from '../../../../../../src/vs/editor/common/model.js';
+import { TextModel } from '../../../../../../src/vs/editor/common/model/textModel.js';
+import { IEditorWorkerService } from '../../../../../../src/vs/editor/common/services/editorWorker.js';
+import { ILanguageFeaturesService } from '../../../../../../src/vs/editor/common/services/languageFeatures.js';
+import { LanguageFeaturesService } from '../../../../../../src/vs/editor/common/services/languageFeaturesService.js';
+import { InlineCompletionsController } from '../../../../../../src/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
+import { InlineSuggestionsView } from '../../../../../../src/vs/editor/contrib/inlineCompletions/browser/view/inlineSuggestionsView.js';
+import { SuggestController } from '../../../../../../src/vs/editor/contrib/suggest/browser/suggestController.js';
+import { ISuggestMemoryService } from '../../../../../../src/vs/editor/contrib/suggest/browser/suggestMemory.js';
+import { LineContext, SuggestModel } from '../../../../../../src/vs/editor/contrib/suggest/browser/suggestModel.js';
+import { ISelectedSuggestion } from '../../../../../../src/vs/editor/contrib/suggest/browser/suggestWidget.js';
 import { createTestCodeEditor, ITestCodeEditor, withAsyncTestCodeEditor } from '../../../browser/testCodeEditor.js';
 import { createModelServices, createTextModel, instantiateTextModel } from '../../../common/testTextModel.js';
 

@@ -17,13 +17,13 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { ExtensionLockQueue, IExtensionLockService } from '@vswork/platform/extensions/common/extensionLock.js';
 import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
 
-import { MainThreadExtensionLocks } from '../../../../src/vs/workbench/api/browser/mainThreadExtensionLocks.js';
+import { MainThreadExtensionLocks } from '../../../../../src/vs/workbench/api/browser/mainThreadExtensionLocks.js';
 import {
     ExtHostExtensionServiceShape,
     MainThreadExtensionServiceShape
-} from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostExtensionLocks } from '../../../../src/vs/workbench/api/common/extHostExtensionLockService.js';
-import { IHostUtils } from '../../../../src/vs/workbench/api/common/extHostExtensionService.js';
+} from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostExtensionLocks } from '../../../../../src/vs/workbench/api/common/extHostExtensionLockService.js';
+import { IHostUtils } from '../../../../../src/vs/workbench/api/common/extHostExtensionService.js';
 import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
 
 /**

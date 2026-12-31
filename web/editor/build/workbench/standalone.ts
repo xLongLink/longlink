@@ -6,6 +6,7 @@
 import * as path from 'path';
 
 import { build, type BuildConfig } from 'bun';
+import tailwind from 'bun-plugin-tailwind';
 import type { RawSourceMap } from 'source-map';
 import { getVersion } from '../core/getVersion.ts';
 import { webScripts, workbench } from './targets.ts';
@@ -58,7 +59,7 @@ export async function compileWorkbench(
         minify,
         entrypoints: [path.join(root, `${entry}.ts`)],
         target: 'browser',
-        plugins: [...plugins, assetPlugin],
+        plugins: [...plugins, assetPlugin, tailwind],
         define,
         cssTarget: 'esnext'
     });
@@ -81,6 +82,7 @@ export async function compileLocalizedScripts(
     >
 ) {
     const { outputs, logs, success } = await build({
+        tsconfig: path.resolve(import.meta.dirname, '../../tsconfig.json'),
         ...options,
         external: options.cssTarget ? [] : ['*.css'],
         packages: 'external',

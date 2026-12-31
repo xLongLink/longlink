@@ -7,7 +7,7 @@ import { deepStrictEqual, ok } from 'assert';
 
 import { importAMDNodeModule } from '@vswork/core/amdX.js';
 import { $, getWindow } from '@vswork/core/browser/dom.js';
-import { Orientation, SplitView } from '@vswork/core/browser/ui/splitview/splitview.js';
+import { Orientation, SplitView } from '@vswork/ui/base/splitview/splitview.js';
 import { Event } from '@vswork/core/common/event.js';
 import { toDisposable } from '@vswork/core/common/lifecycle.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
@@ -24,15 +24,15 @@ import { TestXtermLogger } from '@vswork/platform/tests/terminal/common/terminal
 import type { Terminal } from '@xterm/xterm';
 import { SinonFakeTimersConfig, useFakeTimers } from 'sinon';
 
-import { IViewDescriptorService, ViewContainerLocation } from '../../../../../../src/vs/workbench/common/views.js';
-import { ITerminalInstance, IXtermTerminal } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
-import { ITerminalContributionContext } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
-import { XtermAddonImporter } from '../../../../../../src/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
-import { TerminalStickyScrollContribution } from '../../../../../../src/vs/workbench/contrib/terminalContrib/stickyScroll/browser/terminalStickyScrollContribution.js';
+import { IViewDescriptorService, ViewContainerLocation } from '../../../../../../../src/vs/workbench/common/views.js';
+import { ITerminalInstance, IXtermTerminal } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
+import { ITerminalContributionContext } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
+import { XtermAddonImporter } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
+import { TerminalStickyScrollContribution } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/stickyScroll/browser/terminalStickyScrollContribution.js';
 import { workbenchInstantiationService } from '../../../../browser/workbenchTestServices.js';
-import '../../../../../../src/vs/workbench/contrib/terminal/browser/media/terminal.css';
-import '../../../../../../src/vs/workbench/contrib/terminal/browser/media/xterm.css';
-import '../../../../../../src/vs/workbench/contrib/modernUI/browser/media/padding.css';
+import '../../../../../../../src/vs/workbench/contrib/terminal/browser/media/terminal.css';
+import '../../../../../../../src/vs/workbench/contrib/terminal/browser/media/xterm.css';
+import '../../../../../../../src/vs/workbench/contrib/modernUI/browser/media/padding.css';
 
 suite('TerminalStickyScrollOverlay', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

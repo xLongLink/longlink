@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { rewriteMarkdownLinks } from '../../../src/vs/base/common/markdownLinks.js';
+import { rewriteMarkdownLinks } from '../../../../src/vs/base/common/markdownLinks.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 suite('rewriteMarkdownLinks', () => {

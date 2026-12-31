@@ -12,7 +12,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { ResolvedKeybindingItem } from '@vswork/platform/keybinding/common/resolvedKeybindingItem.js';
 import { createUSLayoutResolvedKeybinding } from '@vswork/platform/tests/keybinding/common/keybindingsTestUtils.js';
 
-import { KeybindingIO, OutputBuilder } from '../../../../../src/vs/workbench/services/keybinding/common/keybindingIO.js';
+import { KeybindingIO, OutputBuilder } from '../../../../../../src/vs/workbench/services/keybinding/common/keybindingIO.js';
 
 suite('keybindingIO', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

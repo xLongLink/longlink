@@ -15,13 +15,13 @@ import { ServiceCollection } from '@vswork/platform/instantiation/common/service
 import { IMarkdownRendererService } from '@vswork/platform/markdown/browser/markdownRenderer.js';
 import { InMemoryStorageService, IStorageService } from '@vswork/platform/storage/common/storage.js';
 
-import { CodeEditorWidget } from '../../../../../src/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { EditorOption } from '../../../../../src/vs/editor/common/config/editorOptions.js';
-import { CompletionItemKind, CompletionItemProvider } from '../../../../../src/vs/editor/common/languages.js';
-import { CompletionModel } from '../../../../../src/vs/editor/contrib/suggest/browser/completionModel.js';
-import { CompletionItem } from '../../../../../src/vs/editor/contrib/suggest/browser/suggest.js';
-import { SuggestWidget } from '../../../../../src/vs/editor/contrib/suggest/browser/suggestWidget.js';
-import { WordDistance } from '../../../../../src/vs/editor/contrib/suggest/browser/wordDistance.js';
+import { CodeEditorWidget } from '../../../../../../src/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { EditorOption } from '../../../../../../src/vs/editor/common/config/editorOptions.js';
+import { CompletionItemKind, CompletionItemProvider } from '../../../../../../src/vs/editor/common/languages.js';
+import { CompletionModel } from '../../../../../../src/vs/editor/contrib/suggest/browser/completionModel.js';
+import { CompletionItem } from '../../../../../../src/vs/editor/contrib/suggest/browser/suggest.js';
+import { SuggestWidget } from '../../../../../../src/vs/editor/contrib/suggest/browser/suggestWidget.js';
+import { WordDistance } from '../../../../../../src/vs/editor/contrib/suggest/browser/wordDistance.js';
 import { createCodeEditorServices } from '../../../browser/testCodeEditor.js';
 import { createTextModel } from '../../../common/testTextModel.js';
 

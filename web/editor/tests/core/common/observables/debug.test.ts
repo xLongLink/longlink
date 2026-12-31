@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { autorun, derived, observableValue } from '../../../../src/vs/base/common/observable.js';
-import { formatValue } from '../../../../src/vs/base/common/observableInternal/logging/consoleObservableLogger.js';
-import { debugGetObservableGraph } from '../../../../src/vs/base/common/observableInternal/logging/debugGetDependencyGraph.js';
+import { autorun, derived, observableValue } from '../../../../../src/vs/base/common/observable.js';
+import { formatValue } from '../../../../../src/vs/base/common/observableInternal/logging/consoleObservableLogger.js';
+import { debugGetObservableGraph } from '../../../../../src/vs/base/common/observableInternal/logging/debugGetDependencyGraph.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../utils.js';
 
 suite('debug', () => {

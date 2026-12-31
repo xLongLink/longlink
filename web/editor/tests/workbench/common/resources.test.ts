@@ -12,7 +12,7 @@ import { IConfigurationChangeEvent } from '@vswork/platform/configuration/common
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { ExcludeResourceGlobMatcher, ResourceGlobMatcher } from '../../../src/vs/workbench/common/resources.js';
+import { ExcludeResourceGlobMatcher, ResourceGlobMatcher } from '../../../../src/vs/workbench/common/resources.js';
 import { TestContextService } from './workbenchTestServices.js';
 
 suite('ResourceGlobMatcher', () => {

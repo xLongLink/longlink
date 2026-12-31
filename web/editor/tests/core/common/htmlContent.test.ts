@@ -9,8 +9,8 @@ import {
     escapeMarkdownLinkLabel,
     escapeMarkdownSyntaxTokens,
     escapeUntrustedMarkdown
-} from '../../../src/vs/base/common/htmlContent.js';
-import { marked } from '../../../src/vs/base/common/marked/marked.js';
+} from '../../../../src/vs/base/common/htmlContent.js';
+import { marked } from '../../../../src/vs/base/common/marked/marked.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 suite('htmlContent', () => {

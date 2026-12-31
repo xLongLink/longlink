@@ -25,17 +25,17 @@ import {
     EditorInputCapabilities,
     IEditorFactoryRegistry,
     Verbosity
-} from '../../../../../src/vs/workbench/common/editor.js';
-import { BinaryEditorModel } from '../../../../../src/vs/workbench/common/editor/binaryEditorModel.js';
-import { FileEditorInputSerializer } from '../../../../../src/vs/workbench/contrib/files/browser/editors/fileEditorHandler.js';
-import { FileEditorInput } from '../../../../../src/vs/workbench/contrib/files/browser/editors/fileEditorInput.js';
-import { TextEditorService } from '../../../../../src/vs/workbench/services/textfile/common/textEditorService.js';
-import { TextFileEditorModel } from '../../../../../src/vs/workbench/services/textfile/common/textFileEditorModel.js';
+} from '../../../../../../src/vs/workbench/common/editor.js';
+import { BinaryEditorModel } from '../../../../../../src/vs/workbench/common/editor/binaryEditorModel.js';
+import { FileEditorInputSerializer } from '../../../../../../src/vs/workbench/contrib/files/browser/editors/fileEditorHandler.js';
+import { FileEditorInput } from '../../../../../../src/vs/workbench/contrib/files/browser/editors/fileEditorInput.js';
+import { TextEditorService } from '../../../../../../src/vs/workbench/services/textfile/common/textEditorService.js';
+import { TextFileEditorModel } from '../../../../../../src/vs/workbench/services/textfile/common/textFileEditorModel.js';
 import {
     EncodingMode,
     TextFileOperationError,
     TextFileOperationResult
-} from '../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
+} from '../../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
 import {
     getLastResolvedFileStat,
     TestServiceAccessor,

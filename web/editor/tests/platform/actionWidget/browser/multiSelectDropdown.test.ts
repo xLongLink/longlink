@@ -11,18 +11,18 @@ import { toDisposable } from '@vswork/core/common/lifecycle.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ActionWidgetService, IActionWidgetService } from '../../../../src/vs/platform/actionWidget/browser/actionWidget.js';
+import { ActionWidgetService, IActionWidgetService } from '../../../../../src/vs/platform/actionWidget/browser/actionWidget.js';
 import {
     IMultiSelectDropdownOptions,
     MultiSelectDropdown
-} from '../../../../src/vs/platform/actionWidget/browser/multiSelectDropdown.js';
-import { IContextKeyService } from '../../../../src/vs/platform/contextkey/common/contextkey.js';
-import { IContextViewService } from '../../../../src/vs/platform/contextview/browser/contextView.js';
-import { ContextViewService } from '../../../../src/vs/platform/contextview/browser/contextViewService.js';
-import { IHoverService } from '../../../../src/vs/platform/hover/browser/hover.js';
-import { IKeybindingService } from '../../../../src/vs/platform/keybinding/common/keybinding.js';
-import { ILayoutService } from '../../../../src/vs/platform/layout/browser/layoutService.js';
-import { IOpenerService } from '../../../../src/vs/platform/opener/common/opener.js';
+} from '../../../../../src/vs/platform/actionWidget/browser/multiSelectDropdown.js';
+import { IContextKeyService } from '../../../../../src/vs/platform/contextkey/common/contextkey.js';
+import { IContextViewService } from '../../../../../src/vs/platform/contextview/browser/contextView.js';
+import { ContextViewService } from '../../../../../src/vs/platform/contextview/browser/contextViewService.js';
+import { IHoverService } from '../../../../../src/vs/platform/hover/browser/hover.js';
+import { IKeybindingService } from '../../../../../src/vs/platform/keybinding/common/keybinding.js';
+import { ILayoutService } from '../../../../../src/vs/platform/layout/browser/layoutService.js';
+import { IOpenerService } from '../../../../../src/vs/platform/opener/common/opener.js';
 import { NullHoverService } from '../../hover/browser/nullHoverService.js';
 import { TestInstantiationService } from '../../instantiation/common/instantiationServiceMock.js';
 import { MockContextKeyService, MockKeybindingService } from '../../keybinding/common/mockKeybindingService.js';

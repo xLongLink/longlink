@@ -25,7 +25,7 @@ import { WorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js'
 import {
     Configuration,
     StandaloneConfigurationModelParser
-} from '../../../../../src/vs/workbench/services/configuration/common/configurationModels.js';
+} from '../../../../../../src/vs/workbench/services/configuration/common/configurationModels.js';
 
 suite('FolderSettingsModelParser', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -23,32 +23,32 @@ import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptor
 import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { CoreEditingCommands, CoreNavigationCommands } from '../../../../../src/vs/editor/browser/coreCommands.js';
-import { IBulkEditService } from '../../../../../src/vs/editor/browser/services/bulkEditService.js';
+import { CoreEditingCommands, CoreNavigationCommands } from '../../../../../../src/vs/editor/browser/coreCommands.js';
+import { IBulkEditService } from '../../../../../../src/vs/editor/browser/services/bulkEditService.js';
 import {
     IRenameSymbolTrackerService,
     NullRenameSymbolTrackerService
-} from '../../../../../src/vs/editor/browser/services/renameSymbolTrackerService.js';
-import { TextEdit } from '../../../../../src/vs/editor/common/core/edits/textEdit.js';
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { PositionOffsetTransformer } from '../../../../../src/vs/editor/common/core/text/positionToOffset.js';
+} from '../../../../../../src/vs/editor/browser/services/renameSymbolTrackerService.js';
+import { TextEdit } from '../../../../../../src/vs/editor/common/core/edits/textEdit.js';
+import { Position } from '../../../../../../src/vs/editor/common/core/position.js';
+import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
+import { PositionOffsetTransformer } from '../../../../../../src/vs/editor/common/core/text/positionToOffset.js';
 import {
     IInlineCompletionChangeHint,
     InlineCompletion,
     InlineCompletionContext,
     InlineCompletions,
     InlineCompletionsProvider
-} from '../../../../../src/vs/editor/common/languages.js';
-import { ITextModel } from '../../../../../src/vs/editor/common/model.js';
-import { ILanguageFeaturesService } from '../../../../../src/vs/editor/common/services/languageFeatures.js';
-import { LanguageFeaturesService } from '../../../../../src/vs/editor/common/services/languageFeaturesService.js';
-import { IModelService } from '../../../../../src/vs/editor/common/services/model.js';
-import { IResolvedTextEditorModel, ITextModelService } from '../../../../../src/vs/editor/common/services/resolverService.js';
-import { ViewModel } from '../../../../../src/vs/editor/common/viewModel/viewModelImpl.js';
-import { InlineCompletionsController } from '../../../../../src/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
-import { InlineCompletionsModel } from '../../../../../src/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
-import { InlineSuggestionsView } from '../../../../../src/vs/editor/contrib/inlineCompletions/browser/view/inlineSuggestionsView.js';
+} from '../../../../../../src/vs/editor/common/languages.js';
+import { ITextModel } from '../../../../../../src/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '../../../../../../src/vs/editor/common/services/languageFeatures.js';
+import { LanguageFeaturesService } from '../../../../../../src/vs/editor/common/services/languageFeaturesService.js';
+import { IModelService } from '../../../../../../src/vs/editor/common/services/model.js';
+import { IResolvedTextEditorModel, ITextModelService } from '../../../../../../src/vs/editor/common/services/resolverService.js';
+import { ViewModel } from '../../../../../../src/vs/editor/common/viewModel/viewModelImpl.js';
+import { InlineCompletionsController } from '../../../../../../src/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
+import { InlineCompletionsModel } from '../../../../../../src/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
+import { InlineSuggestionsView } from '../../../../../../src/vs/editor/contrib/inlineCompletions/browser/view/inlineSuggestionsView.js';
 import {
     ITestCodeEditor,
     TestCodeEditorInstantiationOptions,

@@ -13,13 +13,13 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import {
     INotebookVariableElement,
     NotebookVariableDataSource
-} from '../../../../../src/vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariablesDataSource.js';
-import { NotebookTextModel } from '../../../../../src/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariablesDataSource.js';
+import { NotebookTextModel } from '../../../../../../src/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     INotebookKernel,
     INotebookKernelService,
     VariablesResult
-} from '../../../../../src/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookKernelService.js';
 
 suite('NotebookVariableDataSource', () => {
     let dataSource: NotebookVariableDataSource;

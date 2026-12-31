@@ -17,10 +17,10 @@ import {
 } from '@vswork/platform/terminal/common/environmentVariable.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { IEnvironmentVariableCollectionWithPersistence } from '../../../../../src/vs/workbench/contrib/terminal/common/environmentVariable.js';
-import { EnvironmentVariableService } from '../../../../../src/vs/workbench/contrib/terminal/common/environmentVariableService.js';
-import { IExtensionService } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { IHistoryService } from '../../../../../src/vs/workbench/services/history/common/history.js';
+import { IEnvironmentVariableCollectionWithPersistence } from '../../../../../../src/vs/workbench/contrib/terminal/common/environmentVariable.js';
+import { EnvironmentVariableService } from '../../../../../../src/vs/workbench/contrib/terminal/common/environmentVariableService.js';
+import { IExtensionService } from '../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+import { IHistoryService } from '../../../../../../src/vs/workbench/services/history/common/history.js';
 import { TestExtensionService, TestHistoryService, TestStorageService } from '../../../common/workbenchTestServices.js';
 
 class TestEnvironmentVariableService extends EnvironmentVariableService {

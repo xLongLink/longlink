@@ -9,8 +9,8 @@ import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { CommandsRegistry, ICommandService } from '@vswork/platform/commands/common/commands.js';
 
-import { MainThreadCommands } from '../../../../src/vs/workbench/api/browser/mainThreadCommands.js';
-import { IExtensionService } from '../../../../src/vs/workbench/services/extensions/common/extensions.js';
+import { MainThreadCommands } from '../../../../../src/vs/workbench/api/browser/mainThreadCommands.js';
+import { IExtensionService } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
 
 suite('MainThreadCommands', function () {

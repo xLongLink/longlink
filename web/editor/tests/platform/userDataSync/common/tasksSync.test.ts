@@ -9,17 +9,17 @@ import { VSBuffer } from '@vswork/core/common/buffer.js';
 import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IFileService } from '../../../../src/vs/platform/files/common/files.js';
-import { ILogService } from '../../../../src/vs/platform/log/common/log.js';
-import { IUserDataProfilesService } from '../../../../src/vs/platform/userDataProfile/common/userDataProfile.js';
-import { getTasksContentFromSyncContent, TasksSynchroniser } from '../../../../src/vs/platform/userDataSync/common/tasksSync.js';
+import { IFileService } from '../../../../../src/vs/platform/files/common/files.js';
+import { ILogService } from '../../../../../src/vs/platform/log/common/log.js';
+import { IUserDataProfilesService } from '../../../../../src/vs/platform/userDataProfile/common/userDataProfile.js';
+import { getTasksContentFromSyncContent, TasksSynchroniser } from '../../../../../src/vs/platform/userDataSync/common/tasksSync.js';
 import {
     Change,
     IUserDataSyncStoreService,
     MergeState,
     SyncResource,
     SyncStatus
-} from '../../../../src/vs/platform/userDataSync/common/userDataSync.js';
+} from '../../../../../src/vs/platform/userDataSync/common/userDataSync.js';
 import { UserDataSyncClient, UserDataSyncTestServer } from './userDataSyncClient.js';
 
 suite('TasksSync', () => {

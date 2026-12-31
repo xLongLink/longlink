@@ -22,8 +22,8 @@ import * as sinon from 'sinon';
 import {
     createTerminalLanguageVirtualUri,
     LspTerminalModelContentProvider
-} from '../../../../../../src/vs/workbench/contrib/terminalContrib/suggest/browser/lspTerminalModelContentProvider.js';
-import { VSCODE_LSP_TERMINAL_PROMPT_TRACKER } from '../../../../../../src/vs/workbench/contrib/terminalContrib/suggest/browser/lspTerminalUtil.js';
+} from '../../../../../../../src/vs/workbench/contrib/terminalContrib/suggest/browser/lspTerminalModelContentProvider.js';
+import { VSCODE_LSP_TERMINAL_PROMPT_TRACKER } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/suggest/browser/lspTerminalUtil.js';
 
 suite('LspTerminalModelContentProvider', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

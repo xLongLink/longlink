@@ -17,8 +17,8 @@ import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.j
 import { NullTelemetryServiceShape } from '@vswork/platform/telemetry/common/telemetryUtils.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { CommentService, ICommentController } from '../../../../../src/vs/workbench/contrib/comments/browser/commentService.js';
-import { COMMENTS_THREAD_EXPERIMENTAL_STYLE_SETTING } from '../../../../../src/vs/workbench/contrib/comments/common/commentsConfiguration.js';
+import { CommentService, ICommentController } from '../../../../../../src/vs/workbench/contrib/comments/browser/commentService.js';
+import { COMMENTS_THREAD_EXPERIMENTAL_STYLE_SETTING } from '../../../../../../src/vs/workbench/contrib/comments/common/commentsConfiguration.js';
 import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 
 suite('CommentService', () => {

@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { ElementsDragAndDropData } from '@vswork/core/browser/ui/list/listView.js';
+import { ElementsDragAndDropData } from '@vswork/ui/base/list/listView.js';
 import { asPromise, DeferredPromise } from '@vswork/core/common/async.js';
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { createStringDataTransferItem, VSDataTransfer } from '@vswork/core/common/dataTransfer.js';
@@ -16,8 +16,8 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { ILabelService } from '@vswork/platform/label/common/label.js';
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 
-import { CustomTreeViewDragAndDrop } from '../../../src/vs/workbench/browser/parts/views/treeView.js';
-import { ITreeItem, TreeItemCollapsibleState } from '../../../src/vs/workbench/common/views.js';
+import { CustomTreeViewDragAndDrop } from '../../../../src/vs/workbench/browser/parts/views/treeView.js';
+import { ITreeItem, TreeItemCollapsibleState } from '../../../../src/vs/workbench/common/views.js';
 
 suite('CustomTreeViewDragAndDrop', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

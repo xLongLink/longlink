@@ -13,8 +13,8 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { IResolvedFolderLocation } from '@vswork/platform/workspace/common/folderLocations.js';
 import { UNKNOWN_EMPTY_WINDOW_WORKSPACE, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
 
-import { DidEnterWorkspaceEvent } from '../../../../../src/vs/workbench/services/workspaces/browser/abstractWorkspaceEditingService.js';
-import { BrowserWorkspaceEditingService } from '../../../../../src/vs/workbench/services/workspaces/browser/workspaceEditingService.js';
+import { DidEnterWorkspaceEvent } from '../../../../../../src/vs/workbench/services/workspaces/browser/abstractWorkspaceEditingService.js';
+import { BrowserWorkspaceEditingService } from '../../../../../../src/vs/workbench/services/workspaces/browser/workspaceEditingService.js';
 
 suite('WorkspaceEditingService', () => {
     suite('DidEnterWorkspaceEvent', () => {

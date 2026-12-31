@@ -1,6 +1,19 @@
 {
     "compilerOptions": {
-        "paths": { "@/*": ["./src/*"] },
+        "paths": {
+            "@/*": ["./src/*"],
+            "@vswork/ui/*": ["./src/ui/*"],
+            "@vswork/core/nls.js": ["./src/vs/nls.ts"],
+            "@vswork/core/amdX.js": ["./src/vs/amdX.ts"],
+            "@vswork/core/*": ["./src/vs/base/*"],
+            "@vswork/platform/*": ["./src/vs/platform/*"],
+            "@vswork/editor/*": ["./src/vs/editor/*"],
+            "@vswork/workbench/*": ["./src/vs/workbench/*"],
+            "@vswork/core/tests/*": ["./editor/tests/core/*"],
+            "@vswork/platform/tests/*": ["./editor/tests/platform/*"],
+            "@vswork/editor/tests/*": ["./editor/tests/editor/*"],
+            "@vswork/workbench/tests/*": ["./editor/tests/workbench/*"]
+        },
         "target": "ES2023",
         "lib": ["ES2023", "ES2024.Promise", "DOM", "DOM.Iterable", "ESNext.Disposable"],
         "module": "ESNext",
@@ -19,5 +32,16 @@
         "noUncheckedSideEffectImports": true
     },
     "include": ["src", "scripts", "tests"],
-    "exclude": ["tests/views/fixtures"]
+    "exclude": [
+        "tests/views/fixtures",
+        "src/vs",
+        "src/ui",
+        "src/client.ts",
+        "src/connection.ts",
+        "src/files.ts",
+        "src/git.ts",
+        "src/terminal.ts",
+        "src/validators.js",
+        "src/workbench.ts"
+    ]
 }

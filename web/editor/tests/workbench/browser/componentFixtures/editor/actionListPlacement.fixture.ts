@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as dom from '@vswork/core/browser/dom.js';
-import { Button } from '@vswork/core/browser/ui/button/button.js';
+import { Button } from '@vswork/ui/base/button/button.js';
 import { toAction } from '@vswork/core/common/actions.js';
 import { Codicon } from '@vswork/core/common/codicons.js';
 import { Event } from '@vswork/core/common/event.js';
@@ -18,7 +18,7 @@ import { ContextViewService } from '@vswork/platform/contextview/browser/context
 import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
 import { defaultButtonStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 
-import { createPullRequestResourceHover } from '../../../../../src/vs/workbench/contrib/github/browser/githubResourceHover.js';
+import { createPullRequestResourceHover } from '../../../../../../src/vs/workbench/contrib/github/browser/githubResourceHover.js';
 import { createEditorServices, defineComponentFixture, defineThemedFixtureGroup } from '../fixtureUtils.js';
 
 function collectionFixture(

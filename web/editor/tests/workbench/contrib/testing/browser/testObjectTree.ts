@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ObjectTree } from '@vswork/core/browser/ui/tree/objectTree.js';
-import { ITreeRenderer, ITreeSorter } from '@vswork/core/browser/ui/tree/tree.js';
+import { ObjectTree } from '@vswork/ui/base/tree/objectTree.js';
+import { ITreeRenderer, ITreeSorter } from '@vswork/ui/base/tree/tree.js';
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Emitter } from '@vswork/core/common/event.js';
 import { FuzzyScore } from '@vswork/core/common/filters.js';
@@ -17,10 +17,10 @@ import {
     TestExplorerTreeElement,
     TestItemTreeElement,
     TestTreeErrorMessage
-} from '../../../../../src/vs/workbench/contrib/testing/browser/explorerProjections/index.js';
-import { MainThreadTestCollection } from '../../../../../src/vs/workbench/contrib/testing/common/mainThreadTestCollection.js';
-import { ITestService } from '../../../../../src/vs/workbench/contrib/testing/common/testService.js';
-import { TestsDiff, TestsDiffOp } from '../../../../../src/vs/workbench/contrib/testing/common/testTypes.js';
+} from '../../../../../../src/vs/workbench/contrib/testing/browser/explorerProjections/index.js';
+import { MainThreadTestCollection } from '../../../../../../src/vs/workbench/contrib/testing/common/mainThreadTestCollection.js';
+import { ITestService } from '../../../../../../src/vs/workbench/contrib/testing/common/testService.js';
+import { TestsDiff, TestsDiffOp } from '../../../../../../src/vs/workbench/contrib/testing/common/testTypes.js';
 import { testStubs } from '../common/testStubs.js';
 
 type SerializedTree = { e: string; children?: SerializedTree[]; data?: string };

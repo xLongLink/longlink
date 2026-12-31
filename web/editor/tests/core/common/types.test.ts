@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import * as types from '../../../src/vs/base/common/types.js';
-import { assertDefined, isOneOf, typeCheck } from '../../../src/vs/base/common/types.js';
+import * as types from '../../../../src/vs/base/common/types.js';
+import { assertDefined, isOneOf, typeCheck } from '../../../../src/vs/base/common/types.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 suite('Types', () => {

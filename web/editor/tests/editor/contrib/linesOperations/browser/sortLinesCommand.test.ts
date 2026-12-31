@@ -5,8 +5,8 @@
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
-import { SortLinesCommand } from '../../../../../src/vs/editor/contrib/linesOperations/browser/sortLinesCommand.js';
+import { Selection } from '../../../../../../src/vs/editor/common/core/selection.js';
+import { SortLinesCommand } from '../../../../../../src/vs/editor/contrib/linesOperations/browser/sortLinesCommand.js';
 import { testCommand } from '../../../browser/testCommand.js';
 
 function testSortLinesAscendingCommand(

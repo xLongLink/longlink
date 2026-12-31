@@ -8,8 +8,8 @@ import { DeferredPromise } from '@vswork/core/common/async.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { NullLogService } from '../../../../src/vs/platform/log/common/log.js';
-import { IAddressProvider } from '../../../../src/vs/platform/remote/common/remoteAgentConnection.js';
+import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
+import { IAddressProvider } from '../../../../../src/vs/platform/remote/common/remoteAgentConnection.js';
 import {
     AbstractTunnelService,
     extractLocalHostUriMetaDataForPortMapping,
@@ -18,7 +18,7 @@ import {
     ITunnelProvider,
     RemoteTunnel,
     TunnelPrivacyId
-} from '../../../../src/vs/platform/tunnel/common/tunnel.js';
+} from '../../../../../src/vs/platform/tunnel/common/tunnel.js';
 import { TestConfigurationService } from '../../configuration/common/testConfigurationService.js';
 
 suite('Tunnel', () => {

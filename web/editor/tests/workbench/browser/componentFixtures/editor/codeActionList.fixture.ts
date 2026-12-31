@@ -23,7 +23,7 @@ import {
 } from '../fixtureUtils.js';
 
 import '@vswork/platform/actionWidget/browser/actionWidget.css';
-import '@vswork/core/browser/ui/codicons/codiconStyles.js';
+import '@vswork/ui/base/codicons/codiconStyles.js';
 import '@vswork/editor/contrib/symbolIcons/browser/symbolIcons.js';
 
 interface CodeActionFixtureOptions extends ComponentFixtureContext {

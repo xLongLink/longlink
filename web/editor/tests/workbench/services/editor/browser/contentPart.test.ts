@@ -22,24 +22,24 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 import { MockScopableContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 
-import { ContentPart } from '../../../../../src/vs/workbench/browser/parts/editor/contentPart.js';
-import { EditorPart } from '../../../../../src/vs/workbench/browser/parts/editor/editorPart.js';
-import { EditorExtensions, IEditorFactoryRegistry } from '../../../../../src/vs/workbench/common/editor.js';
-import { SideBySideEditorInput } from '../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { ContentPart } from '../../../../../../src/vs/workbench/browser/parts/editor/contentPart.js';
+import { EditorPart } from '../../../../../../src/vs/workbench/browser/parts/editor/editorPart.js';
+import { EditorExtensions, IEditorFactoryRegistry } from '../../../../../../src/vs/workbench/common/editor.js';
+import { SideBySideEditorInput } from '../../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
 import {
     BeforeAuxiliaryWindowUnloadEvent,
     IAuxiliaryWindow,
     IAuxiliaryWindowService
-} from '../../../../../src/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
-import { bindEditorPartsToWindow } from '../../../../../src/vs/workbench/services/editor/browser/editorPartWindowBinding.js';
+} from '../../../../../../src/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+import { bindEditorPartsToWindow } from '../../../../../../src/vs/workbench/services/editor/browser/editorPartWindowBinding.js';
 import {
     GroupDirection,
     GroupsOrder,
     IContentPart,
     IEditorGroupsService,
     IEditorPart
-} from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { ILifecycleService } from '../../../../../src/vs/workbench/services/lifecycle/common/lifecycle.js';
+} from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+import { ILifecycleService } from '../../../../../../src/vs/workbench/services/lifecycle/common/lifecycle.js';
 import {
     createEditorParts,
     registerTestEditor,

@@ -8,7 +8,7 @@ import assert from 'assert';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { LengthEdit, LengthReplacement } from '@vswork/editor/common/core/edits/lengthEdit.js';
 
-import { MonotonousIndexTransformer } from '../../../../../src/vs/workbench/services/textMate/browser/indexTransformer.js';
+import { MonotonousIndexTransformer } from '../../../../../../src/vs/workbench/services/textMate/browser/indexTransformer.js';
 
 suite('array operation', () => {
     function seq(start: number, end: number) {

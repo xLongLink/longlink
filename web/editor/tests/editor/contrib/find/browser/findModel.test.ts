@@ -7,14 +7,14 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { CoreNavigationCommands } from '../../../../../src/vs/editor/browser/coreCommands.js';
-import { IActiveCodeEditor, ICodeEditor } from '../../../../../src/vs/editor/browser/editorBrowser.js';
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
-import { PieceTreeTextBufferBuilder } from '../../../../../src/vs/editor/common/model/pieceTreeTextBuffer/pieceTreeTextBufferBuilder.js';
-import { FindModelBoundToEditorModel } from '../../../../../src/vs/editor/contrib/find/browser/findModel.js';
-import { FindReplaceState } from '../../../../../src/vs/editor/contrib/find/browser/findState.js';
+import { CoreNavigationCommands } from '../../../../../../src/vs/editor/browser/coreCommands.js';
+import { IActiveCodeEditor, ICodeEditor } from '../../../../../../src/vs/editor/browser/editorBrowser.js';
+import { Position } from '../../../../../../src/vs/editor/common/core/position.js';
+import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
+import { Selection } from '../../../../../../src/vs/editor/common/core/selection.js';
+import { PieceTreeTextBufferBuilder } from '../../../../../../src/vs/editor/common/model/pieceTreeTextBuffer/pieceTreeTextBufferBuilder.js';
+import { FindModelBoundToEditorModel } from '../../../../../../src/vs/editor/contrib/find/browser/findModel.js';
+import { FindReplaceState } from '../../../../../../src/vs/editor/contrib/find/browser/findState.js';
 import { withTestCodeEditor } from '../../../browser/testCodeEditor.js';
 
 suite('FindModel', () => {

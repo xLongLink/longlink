@@ -10,25 +10,25 @@ import { Event } from '@vswork/core/common/event.js';
 import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IConfigurationService } from '../../../../src/vs/platform/configuration/common/configuration.js';
+import { IConfigurationService } from '../../../../../src/vs/platform/configuration/common/configuration.js';
 import {
     ConfigurationScope,
     Extensions,
     IConfigurationRegistry
-} from '../../../../src/vs/platform/configuration/common/configurationRegistry.js';
-import { IFileService } from '../../../../src/vs/platform/files/common/files.js';
-import { Registry } from '../../../../src/vs/platform/registry/common/platform.js';
-import { IUserDataProfile, IUserDataProfilesService } from '../../../../src/vs/platform/userDataProfile/common/userDataProfile.js';
-import { isSyncData } from '../../../../src/vs/platform/userDataSync/common/abstractSynchronizer.js';
-import { parseSettingsSyncContent, SettingsSynchroniser } from '../../../../src/vs/platform/userDataSync/common/settingsSync.js';
-import { isSyncObject } from '../../../../src/vs/platform/userDataSync/common/syncData.js';
+} from '../../../../../src/vs/platform/configuration/common/configurationRegistry.js';
+import { IFileService } from '../../../../../src/vs/platform/files/common/files.js';
+import { Registry } from '../../../../../src/vs/platform/registry/common/platform.js';
+import { IUserDataProfile, IUserDataProfilesService } from '../../../../../src/vs/platform/userDataProfile/common/userDataProfile.js';
+import { isSyncData } from '../../../../../src/vs/platform/userDataSync/common/abstractSynchronizer.js';
+import { parseSettingsSyncContent, SettingsSynchroniser } from '../../../../../src/vs/platform/userDataSync/common/settingsSync.js';
+import { isSyncObject } from '../../../../../src/vs/platform/userDataSync/common/syncData.js';
 import {
     IUserDataSyncStoreService,
     SyncResource,
     SyncStatus,
     UserDataSyncError,
     UserDataSyncErrorCode
-} from '../../../../src/vs/platform/userDataSync/common/userDataSync.js';
+} from '../../../../../src/vs/platform/userDataSync/common/userDataSync.js';
 import { UserDataSyncClient, UserDataSyncTestServer } from './userDataSyncClient.js';
 
 suite('SettingsSync - Auto', () => {

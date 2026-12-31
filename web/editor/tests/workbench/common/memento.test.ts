@@ -8,7 +8,7 @@ import assert from 'assert';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { Memento } from '../../../src/vs/workbench/common/memento.js';
+import { Memento } from '../../../../src/vs/workbench/common/memento.js';
 import { TestStorageService } from './workbenchTestServices.js';
 
 suite('Memento', () => {

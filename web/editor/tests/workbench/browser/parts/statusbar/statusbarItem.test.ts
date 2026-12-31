@@ -18,12 +18,12 @@ import { IHoverService, WorkbenchHoverDelegate } from '@vswork/platform/hover/br
 import { HoverService } from '@vswork/platform/hover/browser/hoverService.js';
 import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
 
-import { StatusbarEntryItem } from '../../../../../src/vs/workbench/browser/parts/statusbar/statusbarItem.js';
+import { StatusbarEntryItem } from '../../../../../../src/vs/workbench/browser/parts/statusbar/statusbarItem.js';
 import {
     IStatusbarEntry,
     ShowTooltipCommand,
     ToggleTooltipCommand
-} from '../../../../../src/vs/workbench/services/statusbar/browser/statusbar.js';
+} from '../../../../../../src/vs/workbench/services/statusbar/browser/statusbar.js';
 import { workbenchInstantiationService } from '../../workbenchTestServices.js';
 
 suite('StatusbarEntryItem', () => {

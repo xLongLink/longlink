@@ -11,29 +11,29 @@ import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import * as sinon from 'sinon';
 
-import { IEnvironmentService } from '../../../../src/vs/platform/environment/common/environment.js';
+import { IEnvironmentService } from '../../../../../src/vs/platform/environment/common/environment.js';
 import {
     AbstractExtensionsProfileScannerService,
     ProfileExtensionsEvent
-} from '../../../../src/vs/platform/extensionManagement/common/extensionsProfileScannerService.js';
+} from '../../../../../src/vs/platform/extensionManagement/common/extensionsProfileScannerService.js';
 import {
     ExtensionType,
     IExtension,
     IExtensionManifest,
     TargetPlatform
-} from '../../../../src/vs/platform/extensions/common/extensions.js';
-import { IFileService } from '../../../../src/vs/platform/files/common/files.js';
-import { FileService } from '../../../../src/vs/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '../../../../src/vs/platform/files/common/inMemoryFilesystemProvider.js';
-import { ILogService, NullLogService } from '../../../../src/vs/platform/log/common/log.js';
-import { ITelemetryService } from '../../../../src/vs/platform/telemetry/common/telemetry.js';
-import { NullTelemetryService } from '../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
-import { IUriIdentityService } from '../../../../src/vs/platform/uriIdentity/common/uriIdentity.js';
-import { UriIdentityService } from '../../../../src/vs/platform/uriIdentity/common/uriIdentityService.js';
+} from '../../../../../src/vs/platform/extensions/common/extensions.js';
+import { IFileService } from '../../../../../src/vs/platform/files/common/files.js';
+import { FileService } from '../../../../../src/vs/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '../../../../../src/vs/platform/files/common/inMemoryFilesystemProvider.js';
+import { ILogService, NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
+import { ITelemetryService } from '../../../../../src/vs/platform/telemetry/common/telemetry.js';
+import { NullTelemetryService } from '../../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
+import { IUriIdentityService } from '../../../../../src/vs/platform/uriIdentity/common/uriIdentity.js';
+import { UriIdentityService } from '../../../../../src/vs/platform/uriIdentity/common/uriIdentityService.js';
 import {
     IUserDataProfilesService,
     UserDataProfilesService
-} from '../../../../src/vs/platform/userDataProfile/common/userDataProfile.js';
+} from '../../../../../src/vs/platform/userDataProfile/common/userDataProfile.js';
 import { TestInstantiationService } from '../../instantiation/common/instantiationServiceMock.js';
 
 class TestObject extends AbstractExtensionsProfileScannerService {}

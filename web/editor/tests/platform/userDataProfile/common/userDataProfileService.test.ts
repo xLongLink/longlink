@@ -14,16 +14,16 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import {
     AbstractNativeEnvironmentService,
     INativeEnvironmentPaths
-} from '../../../../src/vs/platform/environment/common/environmentService.js';
-import { FileService } from '../../../../src/vs/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '../../../../src/vs/platform/files/common/inMemoryFilesystemProvider.js';
-import { NullLogService } from '../../../../src/vs/platform/log/common/log.js';
-import product from '../../../../src/vs/platform/product/common/product.js';
-import { UriIdentityService } from '../../../../src/vs/platform/uriIdentity/common/uriIdentityService.js';
+} from '../../../../../src/vs/platform/environment/common/environmentService.js';
+import { FileService } from '../../../../../src/vs/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '../../../../../src/vs/platform/files/common/inMemoryFilesystemProvider.js';
+import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
+import product from '../../../../../src/vs/platform/product/common/product.js';
+import { UriIdentityService } from '../../../../../src/vs/platform/uriIdentity/common/uriIdentityService.js';
 import {
     InMemoryUserDataProfilesService,
     UserDataProfilesService
-} from '../../../../src/vs/platform/userDataProfile/common/userDataProfile.js';
+} from '../../../../../src/vs/platform/userDataProfile/common/userDataProfile.js';
 
 const ROOT = URI.file('tests').with({ scheme: 'vscode-tests' });
 

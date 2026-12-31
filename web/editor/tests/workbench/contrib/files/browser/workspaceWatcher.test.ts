@@ -27,8 +27,8 @@ import {
     WorkbenchState
 } from '@vswork/platform/workspace/common/workspace.js';
 
-import { WorkspaceWatcher } from '../../../../../src/vs/workbench/contrib/files/browser/workspaceWatcher.js';
-import { IHostService } from '../../../../../src/vs/workbench/services/host/browser/host.js';
+import { WorkspaceWatcher } from '../../../../../../src/vs/workbench/contrib/files/browser/workspaceWatcher.js';
+import { IHostService } from '../../../../../../src/vs/workbench/services/host/browser/host.js';
 
 suite('WorkspaceWatcher', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

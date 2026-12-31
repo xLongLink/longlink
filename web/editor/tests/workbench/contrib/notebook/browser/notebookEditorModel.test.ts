@@ -20,21 +20,21 @@ import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.j
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { NotebookTextModel } from '../../../../../src/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { NotebookTextModel } from '../../../../../../src/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     CellKind,
     IOutputDto,
     NotebookData,
     NotebookSetting,
     TransientOptions
-} from '../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { NotebookFileWorkingCopyModel } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookEditorModel.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { NotebookFileWorkingCopyModel } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookEditorModel.js';
 import {
     INotebookSerializer,
     INotebookService,
     SimpleNotebookProviderInfo
-} from '../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
-import { SnapshotContext } from '../../../../../src/vs/workbench/services/workingCopy/common/fileWorkingCopy.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
+import { SnapshotContext } from '../../../../../../src/vs/workbench/services/workingCopy/common/fileWorkingCopy.js';
 import { setupInstantiationService } from './testNotebookEditor.js';
 
 suite('NotebookFileWorkingCopyModel', function () {

@@ -8,8 +8,8 @@ import assert from 'assert';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { isURLDomainTrusted, normalizeURL } from '../../../../src/vs/platform/url/common/trustedDomains.js';
-import { normalizeURLPathSeparators, testUrlMatchesGlob } from '../../../../src/vs/platform/url/common/urlGlob.js';
+import { isURLDomainTrusted, normalizeURL } from '../../../../../src/vs/platform/url/common/trustedDomains.js';
+import { normalizeURLPathSeparators, testUrlMatchesGlob } from '../../../../../src/vs/platform/url/common/urlGlob.js';
 
 suite('URL effective path normalization', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

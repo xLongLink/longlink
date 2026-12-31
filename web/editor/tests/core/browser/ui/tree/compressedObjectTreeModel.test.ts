@@ -11,11 +11,11 @@ import {
     decompress,
     ICompressedTreeElement,
     ICompressedTreeNode
-} from '../../../../../src/vs/base/browser/ui/tree/compressedObjectTreeModel.js';
-import { IObjectTreeModelSetChildrenOptions } from '../../../../../src/vs/base/browser/ui/tree/objectTreeModel.js';
-import { ITreeModel, ITreeNode } from '../../../../../src/vs/base/browser/ui/tree/tree.js';
-import { Iterable } from '../../../../../src/vs/base/common/iterator.js';
-import { IDisposable } from '../../../../../src/vs/base/common/lifecycle.js';
+} from '../../../../../../src/ui/base/tree/compressedObjectTreeModel.js';
+import { IObjectTreeModelSetChildrenOptions } from '../../../../../../src/ui/base/tree/objectTreeModel.js';
+import { ITreeModel, ITreeNode } from '../../../../../../src/ui/base/tree/tree.js';
+import { Iterable } from '../../../../../../src/vs/base/common/iterator.js';
+import { IDisposable } from '../../../../../../src/vs/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 
 interface IResolvedCompressedTreeElement<T> extends ICompressedTreeElement<T> {

@@ -6,9 +6,9 @@
 import assert from 'assert';
 
 import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { IAnchor } from '@vswork/core/browser/ui/contextview/contextview.js';
-import { CheckBoxAccessibleState } from '@vswork/core/browser/ui/list/listView.js';
-import { IListAccessibilityProvider } from '@vswork/core/browser/ui/list/listWidget.js';
+import { IAnchor } from '@vswork/ui/base/contextview/contextview.js';
+import { CheckBoxAccessibleState } from '@vswork/ui/base/list/listView.js';
+import { IListAccessibilityProvider } from '@vswork/ui/base/list/listWidget.js';
 import { mainWindow } from '@vswork/core/browser/window.js';
 import { IAction, toAction } from '@vswork/core/common/actions.js';
 import { Codicon } from '@vswork/core/common/codicons.js';
@@ -16,23 +16,23 @@ import { Emitter, IValueWithChangeEvent } from '@vswork/core/common/event.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ActionWidgetDropdownActionViewItem } from '../../../../src/vs/platform/actions/browser/actionWidgetDropdownActionViewItem.js';
+import { ActionWidgetDropdownActionViewItem } from '../../../../../src/vs/platform/actions/browser/actionWidgetDropdownActionViewItem.js';
 import {
     IActionListCloseAnimation,
     IActionListDelegate,
     IActionListItem,
     IActionListOptions,
     IActionListUpdateOptions
-} from '../../../../src/vs/platform/actionWidget/browser/actionList.js';
-import { IActionWidgetService } from '../../../../src/vs/platform/actionWidget/browser/actionWidget.js';
+} from '../../../../../src/vs/platform/actionWidget/browser/actionList.js';
+import { IActionWidgetService } from '../../../../../src/vs/platform/actionWidget/browser/actionWidget.js';
 import {
     ACTION_WIDGET_DROPDOWN_MOTION_CLASS,
     ActionWidgetDropdown,
     actionWidgetDropdownCloseAnimation,
     IActionWidgetDropdownAction,
     withActionWidgetDropdownMotion
-} from '../../../../src/vs/platform/actionWidget/browser/actionWidgetDropdown.js';
-import { NullTelemetryService } from '../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
+} from '../../../../../src/vs/platform/actionWidget/browser/actionWidgetDropdown.js';
+import { NullTelemetryService } from '../../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
 import { MockContextKeyService, MockKeybindingService } from '../../keybinding/common/mockKeybindingService.js';
 
 interface ICapturedAction {

@@ -17,12 +17,12 @@ import { IMenu, IMenuService } from '@vswork/platform/actions/common/actions.js'
 import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { insertCellAtIndex } from '../../../../../src/vs/workbench/contrib/notebook/browser/controller/cellOperations.js';
-import { NotebookExecutionService } from '../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookExecutionServiceImpl.js';
-import { NotebookExecutionStateService } from '../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookExecutionStateServiceImpl.js';
-import { NotebookKernelService } from '../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookKernelServiceImpl.js';
-import { NotebookViewModel } from '../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
-import { NotebookTextModel } from '../../../../../src/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { insertCellAtIndex } from '../../../../../../src/vs/workbench/contrib/notebook/browser/controller/cellOperations.js';
+import { NotebookExecutionService } from '../../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookExecutionServiceImpl.js';
+import { NotebookExecutionStateService } from '../../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookExecutionStateServiceImpl.js';
+import { NotebookKernelService } from '../../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookKernelServiceImpl.js';
+import { NotebookViewModel } from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+import { NotebookTextModel } from '../../../../../../src/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     CellEditType,
     CellKind,
@@ -30,22 +30,22 @@ import {
     IOutputDto,
     NotebookCellMetadata,
     NotebookExecutionState
-} from '../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     CellExecutionUpdateType,
     INotebookExecutionService
-} from '../../../../../src/vs/workbench/contrib/notebook/common/notebookExecutionService.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookExecutionService.js';
 import {
     INotebookExecutionStateService,
     NotebookExecutionType
-} from '../../../../../src/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
 import {
     INotebookKernel,
     INotebookKernelService,
     VariablesResult
-} from '../../../../../src/vs/workbench/contrib/notebook/common/notebookKernelService.js';
-import { INotebookLoggingService } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
-import { INotebookService } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookLoggingService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { INotebookService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
 import { setupInstantiationService, withTestNotebook as _withTestNotebook } from './testNotebookEditor.js';
 
 suite('NotebookExecutionStateService', () => {

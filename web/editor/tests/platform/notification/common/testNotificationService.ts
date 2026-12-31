@@ -19,7 +19,7 @@ import {
     NotificationMessage,
     NotificationsFilter,
     Severity
-} from '../../../../src/vs/platform/notification/common/notification.js';
+} from '../../../../../src/vs/platform/notification/common/notification.js';
 
 export class TestNotificationService implements INotificationService {
     readonly onDidChangeFilter: Event<void> = Event.None;

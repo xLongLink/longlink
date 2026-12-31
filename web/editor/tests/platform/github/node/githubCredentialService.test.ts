@@ -12,10 +12,10 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { BackoffPolicy } from '../../../../src/vs/platform/github/common/backoff.js';
-import { GitHubCredentialService } from '../../../../src/vs/platform/github/common/githubCredentialService.js';
-import { GitHubRequestError, GitHubTransport } from '../../../../src/vs/platform/github/common/githubTransport.js';
-import { IGitHubTokenProvider } from '../../../../src/vs/platform/github/common/githubTypes.js';
+import { BackoffPolicy } from '../../../../../src/vs/platform/github/common/backoff.js';
+import { GitHubCredentialService } from '../../../../../src/vs/platform/github/common/githubCredentialService.js';
+import { GitHubRequestError, GitHubTransport } from '../../../../../src/vs/platform/github/common/githubTransport.js';
+import { IGitHubTokenProvider } from '../../../../../src/vs/platform/github/common/githubTypes.js';
 import { FakeScheduler } from './fakeScheduler.js';
 import { nodeFetch } from './nodeFetch.js';
 import {

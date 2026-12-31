@@ -10,11 +10,11 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import {
     EditorViewDecorationResolver,
     parseContentStrings
-} from '../../../../../src/vs/editor/browser/viewParts/editorViewGpu/editorViewDecorations.js';
-import { createBareFontInfoFromRawSettings } from '../../../../../src/vs/editor/common/config/fontInfoFromSettings.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { ModelDecorationOptions } from '../../../../../src/vs/editor/common/model/textModel.js';
-import { ViewModelDecoration } from '../../../../../src/vs/editor/common/viewModel/viewModelDecoration.js';
+} from '../../../../../../src/vs/editor/browser/viewParts/editorViewGpu/editorViewDecorations.js';
+import { createBareFontInfoFromRawSettings } from '../../../../../../src/vs/editor/common/config/fontInfoFromSettings.js';
+import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
+import { ModelDecorationOptions } from '../../../../../../src/vs/editor/common/model/textModel.js';
+import { ViewModelDecoration } from '../../../../../../src/vs/editor/common/viewModel/viewModelDecoration.js';
 
 suite('EditorViewDecorationResolver', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -16,12 +16,12 @@ import { IRemoteAgentEnvironment } from '@vswork/platform/remote/common/remoteAg
 import {
     CustomEditorInput,
     getCustomEditorWindowMoveVeto
-} from '../../../../../src/vs/workbench/contrib/customEditor/browser/customEditorInput.js';
-import { ICustomEditorService } from '../../../../../src/vs/workbench/contrib/customEditor/common/customEditor.js';
-import { IOverlayWebview } from '../../../../../src/vs/workbench/contrib/webview/browser/webview.js';
-import { IWebviewWorkbenchService } from '../../../../../src/vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.js';
-import { LabelService } from '../../../../../src/vs/workbench/services/label/common/labelService.js';
-import { IRemoteAgentService } from '../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
+} from '../../../../../../src/vs/workbench/contrib/customEditor/browser/customEditorInput.js';
+import { ICustomEditorService } from '../../../../../../src/vs/workbench/contrib/customEditor/common/customEditor.js';
+import { IOverlayWebview } from '../../../../../../src/vs/workbench/contrib/webview/browser/webview.js';
+import { IWebviewWorkbenchService } from '../../../../../../src/vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.js';
+import { LabelService } from '../../../../../../src/vs/workbench/services/label/common/labelService.js';
+import { IRemoteAgentService } from '../../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
 import { TestRemoteAgentService, workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 
 suite('CustomEditorInput', () => {

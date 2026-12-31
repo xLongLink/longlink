@@ -13,7 +13,7 @@ import { IMarkerData } from '@vswork/platform/markers/common/markers.js';
 import { MarkerService } from '@vswork/platform/markers/common/markerService.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { MainThreadDiagnostics } from '../../../../src/vs/workbench/api/browser/mainThreadDiagnostics.js';
+import { MainThreadDiagnostics } from '../../../../../src/vs/workbench/api/browser/mainThreadDiagnostics.js';
 import { mock } from '../../common/workbenchTestServices.js';
 import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
 

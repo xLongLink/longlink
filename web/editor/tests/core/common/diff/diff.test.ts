@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { IDiffChange, LcsDiff, stringDiff, StringDiffSequence } from '../../../../src/vs/base/common/diff/diff.js';
+import { IDiffChange, LcsDiff, stringDiff, StringDiffSequence } from '../../../../../src/vs/base/common/diff/diff.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../utils.js';
 
 function createArray<T>(length: number, value: T): T[] {

@@ -10,21 +10,21 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
 
-import { NavigationCommandRevealType } from '../../../../src/vs/editor/browser/coreCommands.js';
-import { ViewController } from '../../../../src/vs/editor/browser/view/viewController.js';
-import { ViewUserInputEvents } from '../../../../src/vs/editor/browser/view/viewUserInputEvents.js';
-import { Position } from '../../../../src/vs/editor/common/core/position.js';
-import { MetadataConsts, StandardTokenType } from '../../../../src/vs/editor/common/encodedTokenAttributes.js';
+import { NavigationCommandRevealType } from '../../../../../src/vs/editor/browser/coreCommands.js';
+import { ViewController } from '../../../../../src/vs/editor/browser/view/viewController.js';
+import { ViewUserInputEvents } from '../../../../../src/vs/editor/browser/view/viewUserInputEvents.js';
+import { Position } from '../../../../../src/vs/editor/common/core/position.js';
+import { MetadataConsts, StandardTokenType } from '../../../../../src/vs/editor/common/encodedTokenAttributes.js';
 import {
     EncodedTokenizationResult,
     ITokenizationSupport,
     TokenizationRegistry
-} from '../../../../src/vs/editor/common/languages.js';
-import { ILanguageService } from '../../../../src/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { NullState } from '../../../../src/vs/editor/common/languages/nullTokenize.js';
-import { MonospaceLineBreaksComputerFactory } from '../../../../src/vs/editor/common/viewModel/monospaceLineBreaksComputer.js';
-import { ViewModel } from '../../../../src/vs/editor/common/viewModel/viewModelImpl.js';
+} from '../../../../../src/vs/editor/common/languages.js';
+import { ILanguageService } from '../../../../../src/vs/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { NullState } from '../../../../../src/vs/editor/common/languages/nullTokenize.js';
+import { MonospaceLineBreaksComputerFactory } from '../../../../../src/vs/editor/common/viewModel/monospaceLineBreaksComputer.js';
+import { ViewModel } from '../../../../../src/vs/editor/common/viewModel/viewModelImpl.js';
 import { TestLanguageConfigurationService } from '../../common/modes/testLanguageConfigurationService.js';
 import { instantiateTextModel } from '../../common/testTextModel.js';
 import { TestConfiguration } from '../config/testConfiguration.js';

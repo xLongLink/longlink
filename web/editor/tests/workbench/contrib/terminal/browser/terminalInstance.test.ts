@@ -6,7 +6,7 @@
 import { deepStrictEqual, ok, strictEqual } from 'assert';
 
 import { Dimension } from '@vswork/core/browser/dom.js';
-import { DomScrollableElement } from '@vswork/core/browser/ui/scrollbar/scrollableElement.js';
+import { DomScrollableElement } from '@vswork/ui/base/scrollbar/scrollableElement.js';
 import { asPromise, AutoOpenBarrier, timeout } from '@vswork/core/common/async.js';
 import { Codicon } from '@vswork/core/common/codicons.js';
 import { Emitter, Event } from '@vswork/core/common/event.js';
@@ -55,29 +55,29 @@ import { IWorkspaceContextService, IWorkspaceFolder } from '@vswork/platform/wor
 import { IWorkspaceTrustRequestService } from '@vswork/platform/workspace/common/workspaceTrust.js';
 import { createSandbox } from 'sinon';
 
-import { IViewDescriptorService } from '../../../../../src/vs/workbench/common/views.js';
+import { IViewDescriptorService } from '../../../../../../src/vs/workbench/common/views.js';
 import {
     ITerminalConfigurationService,
     ITerminalInstance,
     ITerminalInstanceService,
     ITerminalService
-} from '../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
-import { TerminalConfigurationService } from '../../../../../src/vs/workbench/contrib/terminal/browser/terminalConfigurationService.js';
-import { TerminalIconPicker } from '../../../../../src/vs/workbench/contrib/terminal/browser/terminalIconPicker.js';
+} from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalConfigurationService } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalConfigurationService.js';
+import { TerminalIconPicker } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalIconPicker.js';
 import {
     parseExitResult,
     TerminalInstance,
     TerminalLabelComputer
-} from '../../../../../src/vs/workbench/contrib/terminal/browser/terminalInstance.js';
-import { writeP } from '../../../../../src/vs/workbench/contrib/terminal/browser/terminalTestHelpers.js';
-import { IEnvironmentVariableService } from '../../../../../src/vs/workbench/contrib/terminal/common/environmentVariable.js';
-import { EnvironmentVariableService } from '../../../../../src/vs/workbench/contrib/terminal/common/environmentVariableService.js';
+} from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalInstance.js';
+import { writeP } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalTestHelpers.js';
+import { IEnvironmentVariableService } from '../../../../../../src/vs/workbench/contrib/terminal/common/environmentVariable.js';
+import { EnvironmentVariableService } from '../../../../../../src/vs/workbench/contrib/terminal/common/environmentVariableService.js';
 import {
     DEFAULT_COMMANDS_TO_SKIP_SHELL,
     ITerminalProfileResolverService,
     ProcessState
-} from '../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
-import { IViewsService } from '../../../../../src/vs/workbench/services/views/common/viewsService.js';
+} from '../../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
+import { IViewsService } from '../../../../../../src/vs/workbench/services/views/common/viewsService.js';
 import {
     TestTerminalProfileResolverService,
     TestViewsService,

@@ -7,9 +7,9 @@ import { AccessibilitySupport } from '@vswork/platform/accessibility/common/acce
 import { MenuId } from '@vswork/platform/actions/common/actions.js';
 import { TestAccessibilityService } from '@vswork/platform/tests/accessibility/common/testAccessibilityService.js';
 
-import { EditorConfiguration, IEnvConfiguration } from '../../../../src/vs/editor/browser/config/editorConfiguration.js';
-import { EditorFontLigatures, EditorFontVariations } from '../../../../src/vs/editor/common/config/editorOptions.js';
-import { BareFontInfo, FontInfo } from '../../../../src/vs/editor/common/config/fontInfo.js';
+import { EditorConfiguration, IEnvConfiguration } from '../../../../../src/vs/editor/browser/config/editorConfiguration.js';
+import { EditorFontLigatures, EditorFontVariations } from '../../../../../src/vs/editor/common/config/editorOptions.js';
+import { BareFontInfo, FontInfo } from '../../../../../src/vs/editor/common/config/fontInfo.js';
 import { TestCodeEditorCreationOptions } from '../testCodeEditor.js';
 
 export class TestConfiguration extends EditorConfiguration {

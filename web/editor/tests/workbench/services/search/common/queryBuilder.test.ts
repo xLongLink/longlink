@@ -14,7 +14,7 @@ import { IWorkspaceContextService } from '@vswork/platform/workspace/common/work
 import {
     escapeGlobPattern,
     resolveResourcesForSearchIncludes
-} from '../../../../../src/vs/workbench/services/search/common/queryBuilder.js';
+} from '../../../../../../src/vs/workbench/services/search/common/queryBuilder.js';
 import { TestContextService } from '../../../common/workbenchTestServices.js';
 
 suite('QueryBuilderCommon', () => {

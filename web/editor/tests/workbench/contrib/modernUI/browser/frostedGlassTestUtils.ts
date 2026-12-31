@@ -4,25 +4,25 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { getWindow } from '@vswork/core/browser/dom.js';
-import { Menu } from '@vswork/core/browser/ui/menu/menu.js';
+import { Menu } from '@vswork/ui/base/menu/menu.js';
 import { Action } from '@vswork/core/common/actions.js';
 import { Color, RGBA } from '@vswork/core/common/color.js';
 import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { ACTION_WIDGET_ANIMATED_CLASS } from '@vswork/platform/actionWidget/browser/actionWidgetMotion.js';
 import { defaultMenuStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
-import '@vswork/core/browser/ui/contextview/contextview.css';
-import '@vswork/core/browser/ui/dialog/dialog.css';
-import '@vswork/core/browser/ui/hover/hoverWidget.css';
+import '@vswork/ui/base/contextview/contextview.css';
+import '@vswork/ui/base/dialog/dialog.css';
+import '@vswork/ui/base/hover/hoverWidget.css';
 import '@vswork/editor/contrib/hover/browser/hover.css';
 import '@vswork/platform/actionWidget/browser/actionWidget.css';
 import '@vswork/platform/hover/browser/hover.css';
 import '@vswork/platform/quickinput/browser/media/quickInput.css';
-import '../../../../../src/vs/workbench/browser/parts/notifications/media/notificationsCenter.css';
-import '../../../../../src/vs/workbench/browser/parts/notifications/media/notificationsToasts.css';
-import '../../../../../src/vs/workbench/browser/parts/notifications/media/notificationsList.css';
-import '../../../../../src/vs/workbench/contrib/comments/browser/media/review.css';
-import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/roundedCorners.css';
-import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/frostedGlass.css';
+import '../../../../../../src/vs/workbench/browser/parts/notifications/media/notificationsCenter.css';
+import '../../../../../../src/vs/workbench/browser/parts/notifications/media/notificationsToasts.css';
+import '../../../../../../src/vs/workbench/browser/parts/notifications/media/notificationsList.css';
+import '../../../../../../src/vs/workbench/contrib/comments/browser/media/review.css';
+import '../../../../../../src/vs/workbench/contrib/modernUI/browser/media/roundedCorners.css';
+import '../../../../../../src/vs/workbench/contrib/modernUI/browser/media/frostedGlass.css';
 
 export function append(parent: HTMLElement | ShadowRoot, className: string): HTMLElement {
     const element = document.createElement('div');

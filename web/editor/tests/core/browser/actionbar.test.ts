@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { $, append } from '../../../src/vs/base/browser/dom.js';
-import { ActionBar, prepareActions } from '../../../src/vs/base/browser/ui/actionbar/actionbar.js';
-import { ActionViewItem } from '../../../src/vs/base/browser/ui/actionbar/actionViewItems.js';
+import { $, append } from '../../../../src/vs/base/browser/dom.js';
+import { ActionBar, prepareActions } from '../../../../src/ui/base/actionbar/actionbar.js';
+import { ActionViewItem } from '../../../../src/ui/base/actionbar/actionViewItems.js';
 import {
     createToggleActionViewItemProvider,
     ToggleActionViewItem,
     unthemedToggleStyles
-} from '../../../src/vs/base/browser/ui/toggle/toggle.js';
-import { Action, Separator } from '../../../src/vs/base/common/actions.js';
-import { toDisposable } from '../../../src/vs/base/common/lifecycle.js';
+} from '../../../../src/ui/base/toggle/toggle.js';
+import { Action, Separator } from '../../../../src/vs/base/common/actions.js';
+import { toDisposable } from '../../../../src/vs/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../common/utils.js';
 
 suite('Actionbar', () => {

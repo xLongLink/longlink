@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import * as Formatter from '../../../src/vs/base/common/jsonFormatter.js';
+import * as Formatter from '../../../../src/vs/base/common/jsonFormatter.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 suite('JSON - formatter', () => {

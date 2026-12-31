@@ -8,15 +8,15 @@ import assert from 'assert';
 import { Color } from '@vswork/core/common/color.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { Registry } from '../../../../src/vs/platform/registry/common/platform.js';
+import { Registry } from '../../../../../src/vs/platform/registry/common/platform.js';
 import {
     chartsOrange,
     ColorIdentifier,
     Extensions as ThemingExtensions,
     IColorRegistry
-} from '../../../../src/vs/platform/theme/common/colorRegistry.js';
-import { ColorScheme } from '../../../../src/vs/platform/theme/common/theme.js';
-import { IColorTheme } from '../../../../src/vs/platform/theme/common/themeService.js';
+} from '../../../../../src/vs/platform/theme/common/colorRegistry.js';
+import { ColorScheme } from '../../../../../src/vs/platform/theme/common/theme.js';
+import { IColorTheme } from '../../../../../src/vs/platform/theme/common/themeService.js';
 
 const colorRegistry = Registry.as<IColorRegistry>(ThemingExtensions.ColorContribution);
 

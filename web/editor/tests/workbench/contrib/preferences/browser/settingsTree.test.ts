@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { ToolBar } from '@vswork/core/browser/ui/toolbar/toolbar.js';
-import { ITreeNode } from '@vswork/core/browser/ui/tree/tree.js';
+import { ToolBar } from '@vswork/ui/base/toolbar/toolbar.js';
+import { ITreeNode } from '@vswork/ui/base/tree/tree.js';
 import { IAction } from '@vswork/core/common/actions.js';
 import { Event } from '@vswork/core/common/event.js';
 import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
@@ -42,25 +42,25 @@ import { AgentSandboxSettingId } from '@vswork/platform/sandbox/common/settings.
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { IUserDataSyncEnablementService } from '@vswork/platform/userDataSync/common/userDataSync.js';
 
-import { SettingsTarget } from '../../../../../src/vs/workbench/contrib/preferences/browser/preferencesWidgets.js';
+import { SettingsTarget } from '../../../../../../src/vs/workbench/contrib/preferences/browser/preferencesWidgets.js';
 import {
     AbstractSettingRenderer,
     ISettingChangeEvent,
     SettingTreeRenderers
-} from '../../../../../src/vs/workbench/contrib/preferences/browser/settingsTree.js';
+} from '../../../../../../src/vs/workbench/contrib/preferences/browser/settingsTree.js';
 import {
     SettingsTreeElement,
     SettingsTreeGroupElement,
     SettingsTreeModel,
     SettingsTreeSettingElement
-} from '../../../../../src/vs/workbench/contrib/preferences/browser/settingsTreeModels.js';
-import { APPLY_ALL_PROFILES_SETTING } from '../../../../../src/vs/workbench/services/configuration/common/configuration.js';
+} from '../../../../../../src/vs/workbench/contrib/preferences/browser/settingsTreeModels.js';
+import { APPLY_ALL_PROFILES_SETTING } from '../../../../../../src/vs/workbench/services/configuration/common/configuration.js';
 import {
     IManagedSettingsPresentationService,
     ManagedSettingsPresentationService
-} from '../../../../../src/vs/workbench/services/configuration/common/managedSettingsPresentation.js';
-import { IWorkbenchEnvironmentService } from '../../../../../src/vs/workbench/services/environment/common/environmentService.js';
-import { ISetting } from '../../../../../src/vs/workbench/services/preferences/common/preferences.js';
+} from '../../../../../../src/vs/workbench/services/configuration/common/managedSettingsPresentation.js';
+import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
+import { ISetting } from '../../../../../../src/vs/workbench/services/preferences/common/preferences.js';
 import { TestContextMenuService, workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 import { networkSettings } from './networkSettings.js';
 import { sandboxSettings } from './sandboxSettings.js';

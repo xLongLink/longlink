@@ -15,9 +15,9 @@ import {
     isResourceSideBySideEditorInput,
     isSideBySideEditorInput,
     IUntypedEditorInput
-} from '../../../../../src/vs/workbench/common/editor.js';
-import { EditorInput } from '../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { SideBySideEditorInput } from '../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
+} from '../../../../../../src/vs/workbench/common/editor.js';
+import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '../../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
 import { TestFileEditorInput, workbenchInstantiationService } from '../../workbenchTestServices.js';
 
 suite('SideBySideEditorInput', () => {

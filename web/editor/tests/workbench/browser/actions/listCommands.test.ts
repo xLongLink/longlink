@@ -11,15 +11,15 @@ import {
     IListRenderer,
     IListVirtualDelegate,
     NotSelectableGroupId
-} from '@vswork/core/browser/ui/list/list.js';
-import { IListAccessibilityProvider } from '@vswork/core/browser/ui/list/listWidget.js';
-import { ITreeRenderer } from '@vswork/core/browser/ui/tree/tree.js';
+} from '@vswork/ui/base/list/list.js';
+import { IListAccessibilityProvider } from '@vswork/ui/base/list/listWidget.js';
+import { ITreeRenderer } from '@vswork/ui/base/tree/tree.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
 import { IListService, WorkbenchList, WorkbenchObjectTree } from '@vswork/platform/list/browser/listService.js';
 
 import { TestListService, workbenchInstantiationService } from '../workbenchTestServices.js';
-import '../../../../src/vs/workbench/browser/actions/listCommands.js';
+import '../../../../../src/vs/workbench/browser/actions/listCommands.js';
 
 suite('List commands', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

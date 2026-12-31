@@ -12,7 +12,7 @@ import {
     ConstantTimePrefixSumComputer,
     PrefixSumComputer,
     PrefixSumIndexOfResult
-} from '../../../../src/vs/editor/common/model/prefixSumComputer.js';
+} from '../../../../../src/vs/editor/common/model/prefixSumComputer.js';
 
 interface IPrefixSumComputer {
     getTotalSum(): number;

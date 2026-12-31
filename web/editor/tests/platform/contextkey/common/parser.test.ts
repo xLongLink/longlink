@@ -6,7 +6,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { Parser } from '../../../../src/vs/platform/contextkey/common/contextkey.js';
+import { Parser } from '../../../../../src/vs/platform/contextkey/common/contextkey.js';
 
 function parseToStr(input: string): string {
     const parser = new Parser();

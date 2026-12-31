@@ -8,11 +8,11 @@ import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
-import { ILanguageService } from '../../../../../src/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { BracketMatchingController } from '../../../../../src/vs/editor/contrib/bracketMatching/browser/bracketMatching.js';
+import { Position } from '../../../../../../src/vs/editor/common/core/position.js';
+import { Selection } from '../../../../../../src/vs/editor/common/core/selection.js';
+import { ILanguageService } from '../../../../../../src/vs/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '../../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { BracketMatchingController } from '../../../../../../src/vs/editor/contrib/bracketMatching/browser/bracketMatching.js';
 import { createCodeEditorServices, instantiateTestCodeEditor } from '../../../browser/testCodeEditor.js';
 import { instantiateTextModel } from '../../../common/testTextModel.js';
 

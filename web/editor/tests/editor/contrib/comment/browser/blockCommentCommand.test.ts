@@ -7,11 +7,11 @@ import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
-import { ICommand } from '../../../../../src/vs/editor/common/editorCommon.js';
-import { ILanguageService } from '../../../../../src/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { BlockCommentCommand } from '../../../../../src/vs/editor/contrib/comment/browser/blockCommentCommand.js';
+import { Selection } from '../../../../../../src/vs/editor/common/core/selection.js';
+import { ICommand } from '../../../../../../src/vs/editor/common/editorCommon.js';
+import { ILanguageService } from '../../../../../../src/vs/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '../../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { BlockCommentCommand } from '../../../../../../src/vs/editor/contrib/comment/browser/blockCommentCommand.js';
 import { testCommand } from '../../../browser/testCommand.js';
 
 function _testCommentCommand(

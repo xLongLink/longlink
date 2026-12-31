@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { $ } from '../../../../../src/vs/base/browser/dom.js';
-import { CenteredViewLayout } from '../../../../../src/vs/base/browser/ui/centered/centeredViewLayout.js';
-import { IView } from '../../../../../src/vs/base/browser/ui/grid/grid.js';
-import { GridView, Orientation } from '../../../../../src/vs/base/browser/ui/grid/gridview.js';
+import { $ } from '../../../../../../src/vs/base/browser/dom.js';
+import { CenteredViewLayout } from '../../../../../../src/ui/base/centered/centeredViewLayout.js';
+import { IView } from '../../../../../../src/ui/base/grid/grid.js';
+import { GridView, Orientation } from '../../../../../../src/ui/base/grid/gridview.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 import { TestView } from '../grid/util.js';
 

@@ -12,7 +12,7 @@ import {
     CellEditType,
     CellKind,
     SelectionStateType
-} from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
+} from '../../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import { createNotebookCellList, withTestNotebook } from '../testNotebookEditor.js';
 
 suite('Notebook Undo/Redo', () => {

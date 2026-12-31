@@ -30,7 +30,7 @@ import {
     IExternalOpenerProvider,
     IExternalUriOpener,
     ILinkHandler
-} from '../../../../../src/vs/workbench/contrib/externalUriOpener/common/externalUriOpenerService.js';
+} from '../../../../../../src/vs/workbench/contrib/externalUriOpener/common/externalUriOpenerService.js';
 
 class MockQuickInputService implements Partial<IQuickInputService> {
     constructor(private readonly pickIndex: number) {}

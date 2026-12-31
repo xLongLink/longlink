@@ -16,18 +16,18 @@ import {
     MainContext,
     MainThreadCommandsShape,
     MainThreadNotebookShape
-} from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostCommands } from '../../../../src/vs/workbench/api/common/extHostCommands.js';
-import { ExtHostDocuments } from '../../../../src/vs/workbench/api/common/extHostDocuments.js';
-import { ExtHostDocumentsAndEditors } from '../../../../src/vs/workbench/api/common/extHostDocumentsAndEditors.js';
-import { ExtHostConsumerFileSystem } from '../../../../src/vs/workbench/api/common/extHostFileSystemConsumer.js';
-import { ExtHostFileSystemInfo } from '../../../../src/vs/workbench/api/common/extHostFileSystemInfo.js';
-import { ExtHostNotebookController } from '../../../../src/vs/workbench/api/common/extHostNotebook.js';
-import { ExtHostSearch } from '../../../../src/vs/workbench/api/common/extHostSearch.js';
-import { IExtHostTelemetry } from '../../../../src/vs/workbench/api/common/extHostTelemetry.js';
-import { NotebookData } from '../../../../src/vs/workbench/api/common/extHostTypes.js';
-import { URITransformerService } from '../../../../src/vs/workbench/api/common/extHostUriTransformerService.js';
-import { nullExtensionDescription } from '../../../../src/vs/workbench/services/extensions/common/extensions.js';
+} from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostCommands } from '../../../../../src/vs/workbench/api/common/extHostCommands.js';
+import { ExtHostDocuments } from '../../../../../src/vs/workbench/api/common/extHostDocuments.js';
+import { ExtHostDocumentsAndEditors } from '../../../../../src/vs/workbench/api/common/extHostDocumentsAndEditors.js';
+import { ExtHostConsumerFileSystem } from '../../../../../src/vs/workbench/api/common/extHostFileSystemConsumer.js';
+import { ExtHostFileSystemInfo } from '../../../../../src/vs/workbench/api/common/extHostFileSystemInfo.js';
+import { ExtHostNotebookController } from '../../../../../src/vs/workbench/api/common/extHostNotebook.js';
+import { ExtHostSearch } from '../../../../../src/vs/workbench/api/common/extHostSearch.js';
+import { IExtHostTelemetry } from '../../../../../src/vs/workbench/api/common/extHostTelemetry.js';
+import { NotebookData } from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
+import { URITransformerService } from '../../../../../src/vs/workbench/api/common/extHostUriTransformerService.js';
+import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 import { TestRPCProtocol } from '../common/testRPCProtocol.js';
 
 suite('ExtHostNotebookSerializer', () => {

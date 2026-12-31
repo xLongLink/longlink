@@ -9,12 +9,12 @@ import { ServiceCollection } from '@vswork/platform/instantiation/common/service
 import { InMemoryStorageService, IStorageService } from '@vswork/platform/storage/common/storage.js';
 import * as sinon from 'sinon';
 
-import { EditorOption } from '../../../../../src/vs/editor/common/config/editorOptions.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
-import { Handler } from '../../../../../src/vs/editor/common/editorCommon.js';
-import { EndOfLineSequence } from '../../../../../src/vs/editor/common/model.js';
-import { CommonFindController } from '../../../../../src/vs/editor/contrib/find/browser/findController.js';
+import { EditorOption } from '../../../../../../src/vs/editor/common/config/editorOptions.js';
+import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
+import { Selection } from '../../../../../../src/vs/editor/common/core/selection.js';
+import { Handler } from '../../../../../../src/vs/editor/common/editorCommon.js';
+import { EndOfLineSequence } from '../../../../../../src/vs/editor/common/model.js';
+import { CommonFindController } from '../../../../../../src/vs/editor/contrib/find/browser/findController.js';
 import {
     AddSelectionToNextFindMatchAction,
     AddSelectionToPreviousFindMatchAction,
@@ -25,7 +25,7 @@ import {
     MultiCursorSelectionController,
     SelectHighlightsAction,
     SelectionHighlighter
-} from '../../../../../src/vs/editor/contrib/multicursor/browser/multicursor.js';
+} from '../../../../../../src/vs/editor/contrib/multicursor/browser/multicursor.js';
 import {
     ITestCodeEditor,
     TestCodeEditor,

@@ -11,11 +11,11 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { IMenuService } from '@vswork/platform/actions/common/actions.js';
 import { IMarker, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
 
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { IMarkerDecorationsService } from '../../../../../src/vs/editor/common/services/markerDecorations.js';
-import { EditorHoverStatusBar } from '../../../../../src/vs/editor/contrib/hover/browser/contentHoverStatusBar.js';
-import { IEditorHoverRenderContext } from '../../../../../src/vs/editor/contrib/hover/browser/hoverTypes.js';
-import { MarkerHover, MarkerHoverParticipant } from '../../../../../src/vs/editor/contrib/hover/browser/markerHoverParticipant.js';
+import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
+import { IMarkerDecorationsService } from '../../../../../../src/vs/editor/common/services/markerDecorations.js';
+import { EditorHoverStatusBar } from '../../../../../../src/vs/editor/contrib/hover/browser/contentHoverStatusBar.js';
+import { IEditorHoverRenderContext } from '../../../../../../src/vs/editor/contrib/hover/browser/hoverTypes.js';
+import { MarkerHover, MarkerHoverParticipant } from '../../../../../../src/vs/editor/contrib/hover/browser/markerHoverParticipant.js';
 import { withTestCodeEditor } from '../../../browser/testCodeEditor.js';
 
 suite('Marker Hover Participant', () => {

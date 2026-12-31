@@ -10,8 +10,8 @@ import { joinPath } from '@vswork/core/common/resources.js';
 import { upcastPartial } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { HTMLFileSystemProvider } from '../../../../src/vs/platform/files/browser/htmlFileSystemProvider.js';
-import { NullLogService } from '../../../../src/vs/platform/log/common/log.js';
+import { HTMLFileSystemProvider } from '../../../../../src/vs/platform/files/browser/htmlFileSystemProvider.js';
+import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
 
 suite('HTMLFileSystemProvider', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

@@ -2,8 +2,9 @@ import { Button, Empty, Heading, Stack, Text } from '@xlonglink/core/ui';
 import { Fragment, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
-import { discover } from '../../../editor/src/discovery';
-import type { Project } from '../../../editor/src/session';
+import { discover } from '@/discovery';
+import type { Project } from '@/session';
+
 import { useWorkspaceAccount } from './account';
 import ConnectionForm from './connection-form';
 import { useRecentServers } from './recent-servers';

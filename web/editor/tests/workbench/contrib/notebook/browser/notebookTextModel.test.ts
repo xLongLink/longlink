@@ -15,7 +15,7 @@ import { ILanguageService } from '@vswork/editor/common/languages/language.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
 
-import { NotebookTextModel } from '../../../../../src/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { NotebookTextModel } from '../../../../../../src/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     CellEditType,
     CellKind,
@@ -24,7 +24,7 @@ import {
     NotebookTextModelChangedEvent,
     NotebookTextModelWillAddRemoveEvent,
     SelectionStateType
-} from '../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import { setupInstantiationService, TestCell, valueBytesFromString, withTestNotebook } from './testNotebookEditor.js';
 
 suite('NotebookTextModel', () => {

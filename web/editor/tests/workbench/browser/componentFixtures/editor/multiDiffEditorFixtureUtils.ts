@@ -33,11 +33,11 @@ import { testIWorkspace } from '@vswork/platform/tests/workspace/common/testWork
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 import { IWorkspace, IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { ResourceLabel } from '../../../../../src/vs/workbench/browser/labels.js';
-import { ISCMViewService } from '../../../../../src/vs/workbench/contrib/scm/common/scm.js';
-import { IDecorationsService } from '../../../../../src/vs/workbench/services/decorations/common/decorations.js';
-import { INotebookDocumentService } from '../../../../../src/vs/workbench/services/notebook/common/notebookDocumentService.js';
-import { ITextFileService } from '../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
+import { ResourceLabel } from '../../../../../../src/vs/workbench/browser/labels.js';
+import { ISCMViewService } from '../../../../../../src/vs/workbench/contrib/scm/common/scm.js';
+import { IDecorationsService } from '../../../../../../src/vs/workbench/services/decorations/common/decorations.js';
+import { INotebookDocumentService } from '../../../../../../src/vs/workbench/services/notebook/common/notebookDocumentService.js';
+import { ITextFileService } from '../../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
 import {
     ComponentFixtureContext,
     createEditorServices,

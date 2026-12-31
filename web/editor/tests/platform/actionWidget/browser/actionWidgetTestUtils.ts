@@ -6,13 +6,13 @@
 import * as dom from '@vswork/core/browser/dom.js';
 import { OS } from '@vswork/core/common/platform.js';
 
-import { CommandsRegistry } from '../../../../src/vs/platform/commands/common/commands.js';
-import { IContextKeyService } from '../../../../src/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '../../../../src/vs/platform/instantiation/common/instantiation.js';
-import { KeybindingResolver, ResultKind } from '../../../../src/vs/platform/keybinding/common/keybindingResolver.js';
-import { KeybindingsRegistry } from '../../../../src/vs/platform/keybinding/common/keybindingsRegistry.js';
-import { ResolvedKeybindingItem } from '../../../../src/vs/platform/keybinding/common/resolvedKeybindingItem.js';
-import { USLayoutResolvedKeybinding } from '../../../../src/vs/platform/keybinding/common/usLayoutResolvedKeybinding.js';
+import { CommandsRegistry } from '../../../../../src/vs/platform/commands/common/commands.js';
+import { IContextKeyService } from '../../../../../src/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '../../../../../src/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingResolver, ResultKind } from '../../../../../src/vs/platform/keybinding/common/keybindingResolver.js';
+import { KeybindingsRegistry } from '../../../../../src/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { ResolvedKeybindingItem } from '../../../../../src/vs/platform/keybinding/common/resolvedKeybindingItem.js';
+import { USLayoutResolvedKeybinding } from '../../../../../src/vs/platform/keybinding/common/usLayoutResolvedKeybinding.js';
 
 /** Routes the real action-widget keybindings in tests and fixtures without a workbench keybinding service. */
 export function registerActionWidgetTestKeybindings(

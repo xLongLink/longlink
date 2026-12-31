@@ -14,7 +14,7 @@ import { IEditorWorkerService } from '@vswork/editor/common/services/editorWorke
 import { IModelService } from '@vswork/editor/common/services/model.js';
 import { createTextModel } from '@vswork/editor/tests/common/testTextModel.js';
 
-import { MainThreadDocumentContentProviders } from '../../../../src/vs/workbench/api/browser/mainThreadDocumentContentProviders.js';
+import { MainThreadDocumentContentProviders } from '../../../../../src/vs/workbench/api/browser/mainThreadDocumentContentProviders.js';
 import { TestRPCProtocol } from '../common/testRPCProtocol.js';
 
 suite('MainThreadDocumentContentProviders', function () {

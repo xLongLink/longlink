@@ -35,38 +35,38 @@ import {
 } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { EditorPaneDescriptor, IEditorPaneRegistry } from '../../../../../src/vs/workbench/browser/editor.js';
-import { IEditorGroupView } from '../../../../../src/vs/workbench/browser/parts/editor/editor.js';
-import { CLOSE_MODAL_EDITOR_COMMAND_ID } from '../../../../../src/vs/workbench/browser/parts/editor/editorCommands.js';
-import { EditorPane } from '../../../../../src/vs/workbench/browser/parts/editor/editorPane.js';
+import { EditorPaneDescriptor, IEditorPaneRegistry } from '../../../../../../src/vs/workbench/browser/editor.js';
+import { IEditorGroupView } from '../../../../../../src/vs/workbench/browser/parts/editor/editor.js';
+import { CLOSE_MODAL_EDITOR_COMMAND_ID } from '../../../../../../src/vs/workbench/browser/parts/editor/editorCommands.js';
+import { EditorPane } from '../../../../../../src/vs/workbench/browser/parts/editor/editorPane.js';
 import {
     EditorPartModalCanMaximizeContext,
     EditorPartModalVisibleContext
-} from '../../../../../src/vs/workbench/common/contextkeys.js';
+} from '../../../../../../src/vs/workbench/common/contextkeys.js';
 import {
     EditorExtensions,
     EditorInputCapabilities,
     IEditorFactoryRegistry,
     IEditorOpenContext
-} from '../../../../../src/vs/workbench/common/editor.js';
-import { EditorInput } from '../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { SideBySideEditorInput } from '../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { Memento } from '../../../../../src/vs/workbench/common/memento.js';
-import { EditorService } from '../../../../../src/vs/workbench/services/editor/browser/editorService.js';
-import { findGroup } from '../../../../../src/vs/workbench/services/editor/common/editorGroupFinder.js';
+} from '../../../../../../src/vs/workbench/common/editor.js';
+import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '../../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { Memento } from '../../../../../../src/vs/workbench/common/memento.js';
+import { EditorService } from '../../../../../../src/vs/workbench/services/editor/browser/editorService.js';
+import { findGroup } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupFinder.js';
 import {
     GroupsOrder,
     IEditorGroup,
     IEditorGroupsService,
     IModalEditorPart
-} from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     IEditorService,
     MODAL_GROUP,
     MODAL_GROUP_TYPE,
     UseModalEditorMode
-} from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IWorkbenchLayoutService, Parts } from '../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
+} from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchLayoutService, Parts } from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
 import {
     createEditorParts,
     registerTestEditor,

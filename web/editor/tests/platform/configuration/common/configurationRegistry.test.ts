@@ -13,8 +13,8 @@ import {
     IConfigurationNode,
     IConfigurationRegistry,
     isConfigurationDefaultSourceEquals
-} from '../../../../src/vs/platform/configuration/common/configurationRegistry.js';
-import { Registry } from '../../../../src/vs/platform/registry/common/platform.js';
+} from '../../../../../src/vs/platform/configuration/common/configurationRegistry.js';
+import { Registry } from '../../../../../src/vs/platform/registry/common/platform.js';
 import {
     recordConfigurationRegistry,
     restoreConfigurationRegistryAfterSuite

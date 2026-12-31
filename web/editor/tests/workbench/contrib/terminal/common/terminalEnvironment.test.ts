@@ -23,7 +23,7 @@ import {
     mergeEnvironments,
     preparePathForShell,
     shouldSetLangEnvVariable
-} from '../../../../../src/vs/workbench/contrib/terminal/common/terminalEnvironment.js';
+} from '../../../../../../src/vs/workbench/contrib/terminal/common/terminalEnvironment.js';
 import { TestContextService, TestHistoryService } from '../../../common/workbenchTestServices.js';
 
 const wslPathBackend = {

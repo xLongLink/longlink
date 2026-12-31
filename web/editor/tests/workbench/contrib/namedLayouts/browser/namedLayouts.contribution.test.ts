@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { Menu, unthemedMenuStyles } from '@vswork/core/browser/ui/menu/menu.js';
+import { Menu, unthemedMenuStyles } from '@vswork/ui/base/menu/menu.js';
 import { mainWindow } from '@vswork/core/browser/window.js';
 import { asPromise } from '@vswork/core/common/async.js';
 import { Emitter } from '@vswork/core/common/event.js';
@@ -29,18 +29,18 @@ import {
     PanelVisibleContext,
     SecondarySideBarVisibleContext,
     SideBarVisibleContext
-} from '../../../../../src/vs/workbench/common/contextkeys.js';
+} from '../../../../../../src/vs/workbench/common/contextkeys.js';
 import {
     NamedLayoutsContribution,
     NamedLayoutsMenu,
     validateLayoutName
-} from '../../../../../src/vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution.js';
+} from '../../../../../../src/vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution.js';
 import {
     DEFAULT_NAMED_LAYOUT_ID,
     INamedLayout,
     INamedLayoutsService
-} from '../../../../../src/vs/workbench/contrib/namedLayouts/browser/namedLayouts.js';
-import { LayoutSettings } from '../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
+} from '../../../../../../src/vs/workbench/contrib/namedLayouts/browser/namedLayouts.js';
+import { LayoutSettings } from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
 
 suite('NamedLayoutsContribution', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

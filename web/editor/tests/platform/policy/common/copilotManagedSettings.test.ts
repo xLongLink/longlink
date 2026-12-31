@@ -57,8 +57,8 @@ import {
     projectManagedSettings,
     requiresCopilotAgentHost,
     resolveForceRemoteSettingsRefresh
-} from '../../../../src/vs/platform/policy/common/copilotManagedSettings.js';
-import { PolicyDefinition } from '../../../../src/vs/platform/policy/common/policy.js';
+} from '../../../../../src/vs/platform/policy/common/copilotManagedSettings.js';
+import { PolicyDefinition } from '../../../../../src/vs/platform/policy/common/policy.js';
 import { TestConfigurationService } from '../../configuration/common/testConfigurationService.js';
 
 suite('Copilot managed settings projection', () => {

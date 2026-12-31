@@ -6,7 +6,7 @@
 import assert from 'assert';
 
 import { $, append, Dimension } from '@vswork/core/browser/dom.js';
-import { PaneView } from '@vswork/core/browser/ui/splitview/paneview.js';
+import { PaneView } from '@vswork/ui/base/splitview/paneview.js';
 import { mainWindow } from '@vswork/core/browser/window.js';
 import { Codicon } from '@vswork/core/common/codicons.js';
 import { Event } from '@vswork/core/common/event.js';
@@ -17,18 +17,18 @@ import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptor
 import { IConstructorSignature } from '@vswork/platform/instantiation/common/instantiation.js';
 import { spy } from 'sinon';
 
-import { IViewPaneOptions, ViewPane } from '../../../../../src/vs/workbench/browser/parts/views/viewPane.js';
-import { ViewPaneContainer } from '../../../../../src/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { IViewPaneOptions, ViewPane } from '../../../../../../src/vs/workbench/browser/parts/views/viewPane.js';
+import { ViewPaneContainer } from '../../../../../../src/vs/workbench/browser/parts/views/viewPaneContainer.js';
 import {
     IViewContainerModel,
     IViewDescriptorService,
     ViewContainer,
     ViewContainerLocation
-} from '../../../../../src/vs/workbench/common/views.js';
-import { ActivityService } from '../../../../../src/vs/workbench/services/activity/browser/activityService.js';
-import { IActivityService } from '../../../../../src/vs/workbench/services/activity/common/activity.js';
-import { IExtensionService } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { IWorkbenchLayoutService, Position } from '../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
+} from '../../../../../../src/vs/workbench/common/views.js';
+import { ActivityService } from '../../../../../../src/vs/workbench/services/activity/browser/activityService.js';
+import { IActivityService } from '../../../../../../src/vs/workbench/services/activity/common/activity.js';
+import { IExtensionService } from '../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+import { IWorkbenchLayoutService, Position } from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
 import { TestLayoutService, workbenchInstantiationService } from '../../workbenchTestServices.js';
 
 suite('ViewPaneContainer', () => {

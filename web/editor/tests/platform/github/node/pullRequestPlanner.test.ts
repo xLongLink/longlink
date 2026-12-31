@@ -7,10 +7,10 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { GitHubHostCapabilities } from '../../../../src/vs/platform/github/common/githubTypes.js';
-import { unionPullRequestInterests } from '../../../../src/vs/platform/github/common/pullRequestInterests.js';
-import { PullRequestRequestPlanner } from '../../../../src/vs/platform/github/common/pullRequestRequestPlanner.js';
-import { PullRequestScheduler } from '../../../../src/vs/platform/github/common/pullRequestScheduler.js';
+import { GitHubHostCapabilities } from '../../../../../src/vs/platform/github/common/githubTypes.js';
+import { unionPullRequestInterests } from '../../../../../src/vs/platform/github/common/pullRequestInterests.js';
+import { PullRequestRequestPlanner } from '../../../../../src/vs/platform/github/common/pullRequestRequestPlanner.js';
+import { PullRequestScheduler } from '../../../../../src/vs/platform/github/common/pullRequestScheduler.js';
 import { FakeScheduler } from './fakeScheduler.js';
 
 suite('PullRequest planning', () => {

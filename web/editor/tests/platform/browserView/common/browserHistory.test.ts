@@ -13,7 +13,7 @@ import {
     BrowserHistoryStore,
     ISerializedBrowserFaviconsSnapshot,
     ISerializedBrowserHistoryEntriesSnapshot
-} from '../../../../src/vs/platform/browserView/common/browserHistory.js';
+} from '../../../../../src/vs/platform/browserView/common/browserHistory.js';
 
 suite('BrowserHistoryEntriesStore', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

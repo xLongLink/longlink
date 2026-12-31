@@ -14,10 +14,10 @@ import {
     Extensions,
     IConfigurationNode,
     IConfigurationRegistry
-} from '../../../../src/vs/platform/configuration/common/configurationRegistry.js';
-import { DefaultConfiguration } from '../../../../src/vs/platform/configuration/common/configurations.js';
-import { NullLogService } from '../../../../src/vs/platform/log/common/log.js';
-import { Registry } from '../../../../src/vs/platform/registry/common/platform.js';
+} from '../../../../../src/vs/platform/configuration/common/configurationRegistry.js';
+import { DefaultConfiguration } from '../../../../../src/vs/platform/configuration/common/configurations.js';
+import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
+import { Registry } from '../../../../../src/vs/platform/registry/common/platform.js';
 import { restoreConfigurationRegistryAfterSuite } from './configurationRegistryTestUtils.js';
 
 suite('DefaultConfiguration', () => {

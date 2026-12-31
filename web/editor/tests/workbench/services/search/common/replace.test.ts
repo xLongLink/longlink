@@ -6,7 +6,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ReplacePattern } from '../../../../../src/vs/workbench/services/search/common/replace.js';
+import { ReplacePattern } from '../../../../../../src/vs/workbench/services/search/common/replace.js';
 
 suite('Replace Pattern test', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

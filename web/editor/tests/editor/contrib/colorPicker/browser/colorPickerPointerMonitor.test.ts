@@ -9,13 +9,13 @@ import { Color } from '@vswork/core/common/color.js';
 import { DisposableTracker, setDisposableTracker } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ColorPickerModel } from '../../../../../src/vs/editor/contrib/colorPicker/browser/colorPickerModel.js';
-import { ColorPickerWidgetType } from '../../../../../src/vs/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
-import { SaturationBox } from '../../../../../src/vs/editor/contrib/colorPicker/browser/colorPickerParts/colorPickerSaturationBox.js';
+import { ColorPickerModel } from '../../../../../../src/vs/editor/contrib/colorPicker/browser/colorPickerModel.js';
+import { ColorPickerWidgetType } from '../../../../../../src/vs/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
+import { SaturationBox } from '../../../../../../src/vs/editor/contrib/colorPicker/browser/colorPickerParts/colorPickerSaturationBox.js';
 import {
     HueStrip,
     OpacityStrip
-} from '../../../../../src/vs/editor/contrib/colorPicker/browser/colorPickerParts/colorPickerStrip.js';
+} from '../../../../../../src/vs/editor/contrib/colorPicker/browser/colorPickerParts/colorPickerStrip.js';
 
 suite('Color picker pointer monitors', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

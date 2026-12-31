@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { IListRenderer, IListVirtualDelegate } from '@vswork/core/browser/ui/list/list.js';
-import { List } from '@vswork/core/browser/ui/list/listWidget.js';
+import { IListRenderer, IListVirtualDelegate } from '@vswork/ui/base/list/list.js';
+import { List } from '@vswork/ui/base/list/listWidget.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { findFirstDirtyEditor } from '../../../../../src/vs/workbench/contrib/files/browser/views/openEditorsView.js';
-import { OpenEditor } from '../../../../../src/vs/workbench/contrib/files/common/files.js';
+import { findFirstDirtyEditor } from '../../../../../../src/vs/workbench/contrib/files/browser/views/openEditorsView.js';
+import { OpenEditor } from '../../../../../../src/vs/workbench/contrib/files/common/files.js';
 import { TestEditorGroupView, TestEditorInput } from '../../../browser/workbenchTestServices.js';
 
 suite('Files - OpenEditorsView', () => {

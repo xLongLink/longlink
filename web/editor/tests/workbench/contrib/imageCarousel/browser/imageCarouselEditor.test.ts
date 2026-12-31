@@ -27,19 +27,19 @@ import {
 import { IWebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerService.js';
 import * as sinon from 'sinon';
 
-import { EditorInput } from '../../../../../src/vs/workbench/common/editor/editorInput.js';
+import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
 import {
     ImageCarouselEditor,
     ImageCarouselMarkingUpContext
-} from '../../../../../src/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditor.js';
-import { ImageCarouselEditorInput } from '../../../../../src/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditorInput.js';
+} from '../../../../../../src/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditor.js';
+import { ImageCarouselEditorInput } from '../../../../../../src/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditorInput.js';
 import {
     ICarouselImage,
     IImageCarouselMarkUp,
     IImageCarouselMarkUpResult
-} from '../../../../../src/vs/workbench/contrib/imageCarousel/browser/imageCarouselTypes.js';
-import { IWebviewService } from '../../../../../src/vs/workbench/contrib/webview/browser/webview.js';
-import { IEditorGroup } from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '../../../../../../src/vs/workbench/contrib/imageCarousel/browser/imageCarouselTypes.js';
+import { IWebviewService } from '../../../../../../src/vs/workbench/contrib/webview/browser/webview.js';
+import { IEditorGroup } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
 import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 
 interface ImageCarouselEditorTestAccessor {

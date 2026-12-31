@@ -22,13 +22,13 @@ import { TestNotificationService } from '@vswork/platform/tests/notification/com
 import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
 import type * as vscode from 'vscode';
 
-import { MainThreadUriOpeners } from '../../../../src/vs/workbench/api/browser/mainThreadUriOpeners.js';
-import { ExtHostContext, MainContext } from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ViewColumn } from '../../../../src/vs/workbench/api/common/extHostTypes.js';
-import { ExtHostUriOpeners } from '../../../../src/vs/workbench/api/common/extHostUriOpener.js';
-import { ExternalUriOpenerService } from '../../../../src/vs/workbench/contrib/externalUriOpener/common/externalUriOpenerService.js';
-import { IHostService } from '../../../../src/vs/workbench/services/host/browser/host.js';
-import { IPreferencesService } from '../../../../src/vs/workbench/services/preferences/common/preferences.js';
+import { MainThreadUriOpeners } from '../../../../../src/vs/workbench/api/browser/mainThreadUriOpeners.js';
+import { ExtHostContext, MainContext } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { ViewColumn } from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
+import { ExtHostUriOpeners } from '../../../../../src/vs/workbench/api/common/extHostUriOpener.js';
+import { ExternalUriOpenerService } from '../../../../../src/vs/workbench/contrib/externalUriOpener/common/externalUriOpenerService.js';
+import { IHostService } from '../../../../../src/vs/workbench/services/host/browser/host.js';
+import { IPreferencesService } from '../../../../../src/vs/workbench/services/preferences/common/preferences.js';
 import { TestExtensionService, TestStorageService } from '../../common/workbenchTestServices.js';
 import { TestRPCProtocol } from '../common/testRPCProtocol.js';
 

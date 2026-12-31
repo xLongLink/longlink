@@ -12,18 +12,18 @@ import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelSchedule
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { CoreEditingCommands } from '../../../../../src/vs/editor/browser/coreCommands.js';
-import { ISingleEditOperation } from '../../../../../src/vs/editor/common/core/editOperation.js';
-import { IPosition, Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { IRange, Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { USUAL_WORD_SEPARATORS } from '../../../../../src/vs/editor/common/core/wordHelper.js';
-import { Handler } from '../../../../../src/vs/editor/common/editorCommon.js';
-import { ILanguageConfigurationService } from '../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { ITextModel } from '../../../../../src/vs/editor/common/model.js';
-import { ILanguageFeaturesService } from '../../../../../src/vs/editor/common/services/languageFeatures.js';
-import { DeleteAllLeftAction } from '../../../../../src/vs/editor/contrib/linesOperations/browser/linesOperations.js';
-import { LinkedEditingContribution } from '../../../../../src/vs/editor/contrib/linkedEditing/browser/linkedEditing.js';
-import { DeleteWordLeft } from '../../../../../src/vs/editor/contrib/wordOperations/browser/wordOperations.js';
+import { CoreEditingCommands } from '../../../../../../src/vs/editor/browser/coreCommands.js';
+import { ISingleEditOperation } from '../../../../../../src/vs/editor/common/core/editOperation.js';
+import { IPosition, Position } from '../../../../../../src/vs/editor/common/core/position.js';
+import { IRange, Range } from '../../../../../../src/vs/editor/common/core/range.js';
+import { USUAL_WORD_SEPARATORS } from '../../../../../../src/vs/editor/common/core/wordHelper.js';
+import { Handler } from '../../../../../../src/vs/editor/common/editorCommon.js';
+import { ILanguageConfigurationService } from '../../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { ITextModel } from '../../../../../../src/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '../../../../../../src/vs/editor/common/services/languageFeatures.js';
+import { DeleteAllLeftAction } from '../../../../../../src/vs/editor/contrib/linesOperations/browser/linesOperations.js';
+import { LinkedEditingContribution } from '../../../../../../src/vs/editor/contrib/linkedEditing/browser/linkedEditing.js';
+import { DeleteWordLeft } from '../../../../../../src/vs/editor/contrib/wordOperations/browser/wordOperations.js';
 import {
     createCodeEditorServices,
     instantiateTestCodeEditor,

@@ -8,12 +8,12 @@ import assert from 'assert';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { TestColorTheme } from '@vswork/platform/tests/theme/common/testThemeService.js';
 
-import { DynamicViewOverlay } from '../../../../src/vs/editor/browser/view/dynamicViewOverlay.js';
-import { IViewLines, RenderingContext } from '../../../../src/vs/editor/browser/view/renderingContext.js';
-import { ContentViewOverlays } from '../../../../src/vs/editor/browser/view/viewOverlays.js';
-import { Selection } from '../../../../src/vs/editor/common/core/selection.js';
-import { ViewportData } from '../../../../src/vs/editor/common/viewLayout/viewLinesViewportData.js';
-import { ViewContext } from '../../../../src/vs/editor/common/viewModel/viewContext.js';
+import { DynamicViewOverlay } from '../../../../../src/vs/editor/browser/view/dynamicViewOverlay.js';
+import { IViewLines, RenderingContext } from '../../../../../src/vs/editor/browser/view/renderingContext.js';
+import { ContentViewOverlays } from '../../../../../src/vs/editor/browser/view/viewOverlays.js';
+import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
+import { ViewportData } from '../../../../../src/vs/editor/common/viewLayout/viewLinesViewportData.js';
+import { ViewContext } from '../../../../../src/vs/editor/common/viewModel/viewContext.js';
 import { testViewModel } from '../viewModel/testViewModel.js';
 
 const LINE_HEIGHT = 19;

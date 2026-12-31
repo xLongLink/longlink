@@ -9,7 +9,7 @@ import { MarkdownString } from '@vswork/core/common/htmlContent.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 
-import { MessageController } from '../../../../../src/vs/editor/contrib/message/browser/messageController.js';
+import { MessageController } from '../../../../../../src/vs/editor/contrib/message/browser/messageController.js';
 import { withTestCodeEditor } from '../../../browser/testCodeEditor.js';
 
 suite('MessageController', () => {

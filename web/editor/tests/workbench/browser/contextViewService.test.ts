@@ -6,7 +6,7 @@
 import assert from 'assert';
 
 import { $, isShadowRoot } from '@vswork/core/browser/dom.js';
-import { ContextViewDOMPosition, IContextViewRenderContext } from '@vswork/core/browser/ui/contextview/contextview.js';
+import { ContextViewDOMPosition, IContextViewRenderContext } from '@vswork/ui/base/contextview/contextview.js';
 import { errorHandler, setUnexpectedErrorHandler } from '@vswork/core/common/errors.js';
 import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';

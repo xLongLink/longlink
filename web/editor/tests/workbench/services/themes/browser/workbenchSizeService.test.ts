@@ -8,8 +8,8 @@ import assert from 'assert';
 import { $, append, getWindow } from '@vswork/core/browser/dom.js';
 import { cloneGlobalStylesheets, createStyleSheet } from '@vswork/core/browser/domStylesheets.js';
 import { OverlayLayoutElement } from '@vswork/core/browser/overlayLayoutElement.js';
-import { Button, unthemedButtonStyles } from '@vswork/core/browser/ui/button/button.js';
-import { InputBox, unthemedInboxStyles } from '@vswork/core/browser/ui/inputbox/inputBox.js';
+import { Button, unthemedButtonStyles } from '@vswork/ui/base/button/button.js';
+import { InputBox, unthemedInboxStyles } from '@vswork/ui/base/inputbox/inputBox.js';
 import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { ConfigurationTarget } from '@vswork/platform/configuration/common/configuration.js';
@@ -34,23 +34,23 @@ import {
 } from '@vswork/platform/theme/common/sizeRegistry.js';
 import { SIZE_CUSTOMIZATIONS_SETTING } from '@vswork/platform/theme/common/sizeService.js';
 
-import { PartOverlayCorners } from '../../../../../src/vs/workbench/browser/part.js';
+import { PartOverlayCorners } from '../../../../../../src/vs/workbench/browser/part.js';
 import {
     getFloatingEditorVerticalMargins,
     getFloatingPaneCompositeHorizontalMargins,
     getFloatingPanelOuterMargin,
     Parts,
     Position
-} from '../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
-import { generateColorThemeCSS } from '../../../../../src/vs/workbench/services/themes/browser/colorThemeCss.js';
-import { WorkbenchSizeService } from '../../../../../src/vs/workbench/services/themes/browser/workbenchSizeService.js';
+} from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
+import { generateColorThemeCSS } from '../../../../../../src/vs/workbench/services/themes/browser/colorThemeCss.js';
+import { WorkbenchSizeService } from '../../../../../../src/vs/workbench/services/themes/browser/workbenchSizeService.js';
 import { TestLayoutService } from '../../../browser/workbenchTestServices.js';
-import '../../../../../src/vs/workbench/services/themes/common/themeConfiguration.js';
-import '../../../../../src/vs/workbench/browser/media/floatingPanels.css';
-import '../../../../../src/vs/workbench/browser/media/part.css';
-import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/editorBorder.css';
-import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/roundedCorners.css';
-import '@vswork/core/browser/ui/dialog/dialog.css';
+import '../../../../../../src/vs/workbench/services/themes/common/themeConfiguration.js';
+import '../../../../../../src/vs/workbench/browser/media/floatingPanels.css';
+import '../../../../../../src/vs/workbench/browser/media/part.css';
+import '../../../../../../src/vs/workbench/contrib/modernUI/browser/media/editorBorder.css';
+import '../../../../../../src/vs/workbench/contrib/modernUI/browser/media/roundedCorners.css';
+import '@vswork/ui/base/dialog/dialog.css';
 import '@vswork/platform/quickinput/browser/media/quickInput.css';
 import { registerTestIframe } from '@vswork/core/tests/browser/testWindow.js';
 

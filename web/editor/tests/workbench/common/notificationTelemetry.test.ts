@@ -26,7 +26,7 @@ import {
 } from '@vswork/platform/notification/common/notificationTelemetry.js';
 import { InMemoryStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { ChoiceAction } from '../../../src/vs/workbench/common/notifications.js';
+import { ChoiceAction } from '../../../../src/vs/workbench/common/notifications.js';
 import {
     logNotificationAction,
     logNotificationExpansion,
@@ -36,8 +36,8 @@ import {
     NotificationInteractionEvent,
     NotificationShownClassification,
     NotificationShownEvent
-} from '../../../src/vs/workbench/common/notificationTelemetry.js';
-import { NotificationService } from '../../../src/vs/workbench/services/notification/common/notificationService.js';
+} from '../../../../src/vs/workbench/common/notificationTelemetry.js';
+import { NotificationService } from '../../../../src/vs/workbench/services/notification/common/notificationService.js';
 import { TestNotificationTelemetryService } from './testNotificationTelemetry.js';
 
 suite('Notification telemetry contract', () => {

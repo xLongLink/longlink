@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ILine, RenderedLinesCollection } from '../../../../src/vs/editor/browser/view/viewLayer.js';
+import { ILine, RenderedLinesCollection } from '../../../../../src/vs/editor/browser/view/viewLayer.js';
 
 class TestLine implements ILine {
     _pinged = false;

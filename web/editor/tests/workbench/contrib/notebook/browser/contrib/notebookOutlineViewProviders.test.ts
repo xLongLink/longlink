@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { IDataSource } from '@vswork/core/browser/ui/tree/tree.js';
+import { IDataSource } from '@vswork/ui/base/tree/tree.js';
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { IReference } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
@@ -22,12 +22,12 @@ import {
     NotebookCellOutline,
     NotebookOutlinePaneProvider,
     NotebookQuickPickProvider
-} from '../../../../../../src/vs/workbench/contrib/notebook/browser/contrib/outline/notebookOutline.js';
-import { ICellViewModel } from '../../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { INotebookCellOutlineDataSource } from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineDataSource.js';
-import { NotebookOutlineEntryFactory } from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineEntryFactory.js';
-import { OutlineEntry } from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/OutlineEntry.js';
-import { INotebookExecutionStateService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+} from '../../../../../../../src/vs/workbench/contrib/notebook/browser/contrib/outline/notebookOutline.js';
+import { ICellViewModel } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { INotebookCellOutlineDataSource } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineDataSource.js';
+import { NotebookOutlineEntryFactory } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineEntryFactory.js';
+import { OutlineEntry } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/OutlineEntry.js';
+import { INotebookExecutionStateService } from '../../../../../../../src/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
 import { MockDocumentSymbol } from '../testNotebookEditor.js';
 
 suite('Notebook Outline View Providers', function () {

@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { KeyCodeChord, ScanCodeChord } from '../../../src/vs/base/common/keybindings.js';
-import { KeyCode, ScanCode } from '../../../src/vs/base/common/keyCodes.js';
+import { KeyCodeChord, ScanCodeChord } from '../../../../src/vs/base/common/keybindings.js';
+import { KeyCode, ScanCode } from '../../../../src/vs/base/common/keyCodes.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 suite('keyCodes', () => {

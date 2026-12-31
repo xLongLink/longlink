@@ -12,19 +12,19 @@ import { assertDefined } from '@vswork/core/common/types.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IEnvironmentService } from '../../../../src/vs/platform/environment/common/environment.js';
-import { IFileService } from '../../../../src/vs/platform/files/common/files.js';
-import { IUserDataProfile, IUserDataProfilesService } from '../../../../src/vs/platform/userDataProfile/common/userDataProfile.js';
-import { isSyncData } from '../../../../src/vs/platform/userDataSync/common/abstractSynchronizer.js';
-import { PromptsSynchronizer } from '../../../../src/vs/platform/userDataSync/common/promptsSync/promptsSync.js';
-import { parseStringDictionary } from '../../../../src/vs/platform/userDataSync/common/syncData.js';
+import { IEnvironmentService } from '../../../../../src/vs/platform/environment/common/environment.js';
+import { IFileService } from '../../../../../src/vs/platform/files/common/files.js';
+import { IUserDataProfile, IUserDataProfilesService } from '../../../../../src/vs/platform/userDataProfile/common/userDataProfile.js';
+import { isSyncData } from '../../../../../src/vs/platform/userDataSync/common/abstractSynchronizer.js';
+import { PromptsSynchronizer } from '../../../../../src/vs/platform/userDataSync/common/promptsSync/promptsSync.js';
+import { parseStringDictionary } from '../../../../../src/vs/platform/userDataSync/common/syncData.js';
 import {
     IResourcePreview,
     IUserDataSyncStoreService,
     PREVIEW_DIR_NAME,
     SyncResource,
     SyncStatus
-} from '../../../../src/vs/platform/userDataSync/common/userDataSync.js';
+} from '../../../../../src/vs/platform/userDataSync/common/userDataSync.js';
 import { UserDataSyncClient, UserDataSyncTestServer } from './userDataSyncClient.js';
 
 const PROMPT1_TEXT = 'Write a poem about a programmer who falls in love with their code.';

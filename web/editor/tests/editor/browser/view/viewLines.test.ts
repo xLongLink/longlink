@@ -14,14 +14,14 @@ import {
     HorizontalRange,
     ILinesVisibleRangesRequest,
     LineVisibleRanges
-} from '../../../../src/vs/editor/browser/view/renderingContext.js';
-import { IViewLinesTextRenderer, ViewLines } from '../../../../src/vs/editor/browser/viewParts/viewLines/viewLines.js';
-import { Position } from '../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../src/vs/editor/common/core/range.js';
-import { Selection } from '../../../../src/vs/editor/common/core/selection.js';
-import { ViewportData } from '../../../../src/vs/editor/common/viewLayout/viewLinesViewportData.js';
-import { ViewContext } from '../../../../src/vs/editor/common/viewModel/viewContext.js';
-import { ViewModel } from '../../../../src/vs/editor/common/viewModel/viewModelImpl.js';
+} from '../../../../../src/vs/editor/browser/view/renderingContext.js';
+import { IViewLinesTextRenderer, ViewLines } from '../../../../../src/vs/editor/browser/viewParts/viewLines/viewLines.js';
+import { Position } from '../../../../../src/vs/editor/common/core/position.js';
+import { Range } from '../../../../../src/vs/editor/common/core/range.js';
+import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
+import { ViewportData } from '../../../../../src/vs/editor/common/viewLayout/viewLinesViewportData.js';
+import { ViewContext } from '../../../../../src/vs/editor/common/viewModel/viewContext.js';
+import { ViewModel } from '../../../../../src/vs/editor/common/viewModel/viewModelImpl.js';
 import { testViewModel } from '../viewModel/testViewModel.js';
 
 suite('ViewLines', () => {

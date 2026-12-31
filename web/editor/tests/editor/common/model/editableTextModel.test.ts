@@ -8,11 +8,11 @@ import assert from 'assert';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ISingleEditOperation } from '../../../../src/vs/editor/common/core/editOperation.js';
-import { Range } from '../../../../src/vs/editor/common/core/range.js';
-import { EndOfLinePreference, EndOfLineSequence } from '../../../../src/vs/editor/common/model.js';
-import { MirrorTextModel } from '../../../../src/vs/editor/common/model/mirrorTextModel.js';
-import { IModelContentChangedEvent } from '../../../../src/vs/editor/common/textModelEvents.js';
+import { ISingleEditOperation } from '../../../../../src/vs/editor/common/core/editOperation.js';
+import { Range } from '../../../../../src/vs/editor/common/core/range.js';
+import { EndOfLinePreference, EndOfLineSequence } from '../../../../../src/vs/editor/common/model.js';
+import { MirrorTextModel } from '../../../../../src/vs/editor/common/model/mirrorTextModel.js';
+import { IModelContentChangedEvent } from '../../../../../src/vs/editor/common/textModelEvents.js';
 import { createTextModel } from '../testTextModel.js';
 import { assertSyncedModels, testApplyEditsWithSyncedModels } from './editableTextModelTestUtils.js';
 

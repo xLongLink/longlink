@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { IIdentityProvider, IListVirtualDelegate } from '../../../../../src/vs/base/browser/ui/list/list.js';
-import { DataTree } from '../../../../../src/vs/base/browser/ui/tree/dataTree.js';
-import { IDataSource, ITreeNode, ITreeRenderer } from '../../../../../src/vs/base/browser/ui/tree/tree.js';
+import { IIdentityProvider, IListVirtualDelegate } from '../../../../../../src/ui/base/list/list.js';
+import { DataTree } from '../../../../../../src/ui/base/tree/dataTree.js';
+import { IDataSource, ITreeNode, ITreeRenderer } from '../../../../../../src/ui/base/tree/tree.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 
 interface E {

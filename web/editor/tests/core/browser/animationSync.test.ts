@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { pauseCSSAnimationsWhenHidden, synchronizeCSSAnimations } from '../../../src/vs/base/browser/animationSync.js';
-import { mainWindow } from '../../../src/vs/base/browser/window.js';
-import { toDisposable } from '../../../src/vs/base/common/lifecycle.js';
+import { pauseCSSAnimationsWhenHidden, synchronizeCSSAnimations } from '../../../../src/vs/base/browser/animationSync.js';
+import { mainWindow } from '../../../../src/vs/base/browser/window.js';
+import { toDisposable } from '../../../../src/vs/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../common/utils.js';
 
 async function waitForAnimationFrames(count: number): Promise<void> {

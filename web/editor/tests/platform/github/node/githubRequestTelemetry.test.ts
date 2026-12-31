@@ -12,19 +12,19 @@ import { Emitter } from '@vswork/core/common/event.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { GitHubRequestTelemetry } from '../../../../src/vs/platform/github/common/githubRequestTelemetry.js';
-import { GitHubRestRequest, GitHubTransport } from '../../../../src/vs/platform/github/common/githubTransport.js';
-import { GitHubRequestError } from '../../../../src/vs/platform/github/common/githubTypes.js';
-import { RequestQueue } from '../../../../src/vs/platform/github/common/requestQueue.js';
+import { GitHubRequestTelemetry } from '../../../../../src/vs/platform/github/common/githubRequestTelemetry.js';
+import { GitHubRestRequest, GitHubTransport } from '../../../../../src/vs/platform/github/common/githubTransport.js';
+import { GitHubRequestError } from '../../../../../src/vs/platform/github/common/githubTypes.js';
+import { RequestQueue } from '../../../../../src/vs/platform/github/common/requestQueue.js';
 import {
     AccountHandle,
     gitHubRequestDomains,
     RequestContext,
     RequestOptions,
     requestOutcome
-} from '../../../../src/vs/platform/github/common/types.js';
-import { NullLogService } from '../../../../src/vs/platform/log/common/log.js';
-import { ITelemetryData, ITelemetryService, TelemetryLevel } from '../../../../src/vs/platform/telemetry/common/telemetry.js';
+} from '../../../../../src/vs/platform/github/common/types.js';
+import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
+import { ITelemetryData, ITelemetryService, TelemetryLevel } from '../../../../../src/vs/platform/telemetry/common/telemetry.js';
 import { FakeScheduler } from './fakeScheduler.js';
 
 class RecordingTelemetryService extends mock<ITelemetryService>() {

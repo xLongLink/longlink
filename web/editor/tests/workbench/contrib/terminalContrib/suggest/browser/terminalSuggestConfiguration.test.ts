@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { registerTerminalSuggestProvidersConfiguration } from '../../../../../../src/vs/workbench/contrib/terminalContrib/suggest/common/terminalSuggestConfiguration.js';
+import { registerTerminalSuggestProvidersConfiguration } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/suggest/common/terminalSuggestConfiguration.js';
 
 suite('Terminal Suggest Dynamic Configuration', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

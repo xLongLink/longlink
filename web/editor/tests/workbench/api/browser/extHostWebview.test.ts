@@ -14,15 +14,15 @@ import { IExtensionDescription } from '@vswork/platform/extensions/common/extens
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
-import { MainThreadWebviewManager } from '../../../../src/vs/workbench/api/browser/mainThreadWebviewManager.js';
-import { IWebviewContentOptions } from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { NullApiDeprecationService } from '../../../../src/vs/workbench/api/common/extHostApiDeprecationService.js';
-import { IExtHostRpcService } from '../../../../src/vs/workbench/api/common/extHostRpcService.js';
-import { ExtHostWebviews } from '../../../../src/vs/workbench/api/common/extHostWebview.js';
-import { ExtHostWebviewPanels } from '../../../../src/vs/workbench/api/common/extHostWebviewPanels.js';
-import { IExtHostWorkspace } from '../../../../src/vs/workbench/api/common/extHostWorkspace.js';
-import { decodeAuthority, webviewResourceBaseHost } from '../../../../src/vs/workbench/contrib/webview/common/webview.js';
-import { IExtHostContext } from '../../../../src/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { MainThreadWebviewManager } from '../../../../../src/vs/workbench/api/browser/mainThreadWebviewManager.js';
+import { IWebviewContentOptions } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { NullApiDeprecationService } from '../../../../../src/vs/workbench/api/common/extHostApiDeprecationService.js';
+import { IExtHostRpcService } from '../../../../../src/vs/workbench/api/common/extHostRpcService.js';
+import { ExtHostWebviews } from '../../../../../src/vs/workbench/api/common/extHostWebview.js';
+import { ExtHostWebviewPanels } from '../../../../../src/vs/workbench/api/common/extHostWebviewPanels.js';
+import { IExtHostWorkspace } from '../../../../../src/vs/workbench/api/common/extHostWorkspace.js';
+import { decodeAuthority, webviewResourceBaseHost } from '../../../../../src/vs/workbench/contrib/webview/common/webview.js';
+import { IExtHostContext } from '../../../../../src/vs/workbench/services/extensions/common/extHostCustomers.js';
 import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
 
 suite('ExtHostWebview', () => {

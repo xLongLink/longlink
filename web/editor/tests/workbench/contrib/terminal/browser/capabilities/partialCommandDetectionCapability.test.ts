@@ -12,7 +12,7 @@ import { PartialCommandDetectionCapability } from '@vswork/platform/terminal/com
 import { TestXtermLogger } from '@vswork/platform/tests/terminal/common/terminalTestHelpers.js';
 import type { IMarker, Terminal } from '@xterm/xterm';
 
-import { writeP } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalTestHelpers.js';
+import { writeP } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/terminalTestHelpers.js';
 
 suite('PartialCommandDetectionCapability', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

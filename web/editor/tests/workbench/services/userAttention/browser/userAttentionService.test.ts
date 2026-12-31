@@ -14,7 +14,7 @@ import * as sinon from 'sinon';
 import {
     UserAttentionService,
     UserAttentionServiceEnv
-} from '../../../../../src/vs/workbench/services/userAttention/browser/userAttentionBrowser.js';
+} from '../../../../../../src/vs/workbench/services/userAttention/browser/userAttentionBrowser.js';
 
 suite('UserAttentionService', () => {
     let userAttentionService: UserAttentionService;

@@ -10,8 +10,8 @@ import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/
 import { isCancellationError } from '@vswork/core/common/errors.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { GitHubHostCapabilitiesService } from '../../../../src/vs/platform/github/common/githubHostCapabilitiesService.js';
-import { GitHubTransport } from '../../../../src/vs/platform/github/common/githubTransport.js';
+import { GitHubHostCapabilitiesService } from '../../../../../src/vs/platform/github/common/githubHostCapabilitiesService.js';
+import { GitHubTransport } from '../../../../../src/vs/platform/github/common/githubTransport.js';
 import { TestWarningLogService } from '../../log/common/testWarningLogService.js';
 import { FakeScheduler } from './fakeScheduler.js';
 import { nodeFetch } from './nodeFetch.js';

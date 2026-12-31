@@ -12,13 +12,13 @@ import { isEqual } from '@vswork/core/common/resources.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { FileChangeFilter, FileChangesEvent, FileChangeType, IFileChange } from '../../../../src/vs/platform/files/common/files.js';
+import { FileChangeFilter, FileChangesEvent, FileChangeType, IFileChange } from '../../../../../src/vs/platform/files/common/files.js';
 import {
     coalesceEvents,
     isFiltered,
     parseWatcherPatterns,
     reviveFileChanges
-} from '../../../../src/vs/platform/files/common/watcher.js';
+} from '../../../../../src/vs/platform/files/common/watcher.js';
 
 class TestFileWatcher extends Disposable {
     private readonly _onDidFilesChange: Emitter<{ raw: IFileChange[]; event: FileChangesEvent }>;

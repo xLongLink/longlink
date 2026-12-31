@@ -5,19 +5,19 @@
 
 import { URI } from '@vswork/core/common/uri.js';
 
-import { StringEdit } from '../../../../src/vs/editor/common/core/edits/stringEdit.js';
-import { IRange } from '../../../../src/vs/editor/common/core/range.js';
-import { IDocumentDiff, IDocumentDiffProviderOptions } from '../../../../src/vs/editor/common/diff/documentDiffProvider.js';
-import { IChange } from '../../../../src/vs/editor/common/diff/legacyLinesDiffComputer.js';
-import { IColorInformation, IInplaceReplaceSupportResult, TextEdit } from '../../../../src/vs/editor/common/languages.js';
+import { StringEdit } from '../../../../../src/vs/editor/common/core/edits/stringEdit.js';
+import { IRange } from '../../../../../src/vs/editor/common/core/range.js';
+import { IDocumentDiff, IDocumentDiffProviderOptions } from '../../../../../src/vs/editor/common/diff/documentDiffProvider.js';
+import { IChange } from '../../../../../src/vs/editor/common/diff/legacyLinesDiffComputer.js';
+import { IColorInformation, IInplaceReplaceSupportResult, TextEdit } from '../../../../../src/vs/editor/common/languages.js';
 import {
     DiffAlgorithmName,
     IEditorWorkerService,
     IStringDiffOptions,
     IStringEditFromDiff,
     IUnicodeHighlightsResult
-} from '../../../../src/vs/editor/common/services/editorWorker.js';
-import { SectionHeader } from '../../../../src/vs/editor/common/services/findSectionHeaders.js';
+} from '../../../../../src/vs/editor/common/services/editorWorker.js';
+import { SectionHeader } from '../../../../../src/vs/editor/common/services/findSectionHeaders.js';
 
 export class TestEditorWorkerService implements IEditorWorkerService {
     declare readonly _serviceBrand: undefined;

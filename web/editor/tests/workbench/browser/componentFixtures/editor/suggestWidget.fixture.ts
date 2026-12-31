@@ -38,7 +38,7 @@ import {
 // CSS imports for the suggest widget
 import '@vswork/editor/contrib/suggest/browser/media/suggest.css';
 import '@vswork/editor/contrib/symbolIcons/browser/symbolIcons.js';
-import '@vswork/core/browser/ui/codicons/codiconStyles.js';
+import '@vswork/ui/base/codicons/codiconStyles.js';
 
 interface SuggestFixtureOptions extends ComponentFixtureContext {
     code: string;

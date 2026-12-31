@@ -11,7 +11,7 @@ import { MarkdownString } from '@vswork/core/common/htmlContent.js';
 import { assertSnapshot } from '@vswork/core/tests/common/snapshot.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { MarkedKatexSupport } from '../../../../../src/vs/workbench/contrib/markdown/browser/markedKatexSupport.js';
+import { MarkedKatexSupport } from '../../../../../../src/vs/workbench/contrib/markdown/browser/markedKatexSupport.js';
 
 suite('Markdown Katex Support Test', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

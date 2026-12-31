@@ -18,27 +18,27 @@ import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIden
 import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentityService.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { INotebookEditorService } from '../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
-import { NotebookCompatibleFileMatch } from '../../../../../src/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModel.js';
-import { INotebookFileInstanceMatch } from '../../../../../src/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModelBase.js';
-import { searchComparer, searchMatchComparer } from '../../../../../src/vs/workbench/contrib/search/browser/searchCompare.js';
-import { FolderMatchImpl } from '../../../../../src/vs/workbench/contrib/search/browser/searchTreeModel/folderMatch.js';
-import { MatchImpl } from '../../../../../src/vs/workbench/contrib/search/browser/searchTreeModel/match.js';
-import { SearchModelImpl } from '../../../../../src/vs/workbench/contrib/search/browser/searchTreeModel/searchModel.js';
+import { INotebookEditorService } from '../../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { NotebookCompatibleFileMatch } from '../../../../../../src/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModel.js';
+import { INotebookFileInstanceMatch } from '../../../../../../src/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModelBase.js';
+import { searchComparer, searchMatchComparer } from '../../../../../../src/vs/workbench/contrib/search/browser/searchCompare.js';
+import { FolderMatchImpl } from '../../../../../../src/vs/workbench/contrib/search/browser/searchTreeModel/folderMatch.js';
+import { MatchImpl } from '../../../../../../src/vs/workbench/contrib/search/browser/searchTreeModel/match.js';
+import { SearchModelImpl } from '../../../../../../src/vs/workbench/contrib/search/browser/searchTreeModel/searchModel.js';
 import {
     FILE_MATCH_PREFIX,
     ISearchResult,
     ISearchTreeFolderMatch,
     ITextSearchHeading,
     MATCH_PREFIX
-} from '../../../../../src/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+} from '../../../../../../src/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
 import {
     IFileMatch,
     ITextSearchMatch,
     OneLineRange,
     QueryType,
     SearchSortOrder
-} from '../../../../../src/vs/workbench/services/search/common/search.js';
+} from '../../../../../../src/vs/workbench/services/search/common/search.js';
 import { TestContextService } from '../../../common/workbenchTestServices.js';
 import { MockLabelService } from '../../../services/label/common/mockLabelService.js';
 import {

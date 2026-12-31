@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { ContextView, ContextViewDOMPosition } from '@vswork/core/browser/ui/contextview/contextview.js';
+import { ContextView, ContextViewDOMPosition } from '@vswork/ui/base/contextview/contextview.js';
 import { mainWindow } from '@vswork/core/browser/window.js';
 import { asPromise, timeout } from '@vswork/core/common/async.js';
 import { Emitter, Event } from '@vswork/core/common/event.js';
@@ -17,8 +17,8 @@ import { TestInstantiationService } from '@vswork/platform/tests/instantiation/c
 import {
     IInlineEditInputBoxOptions,
     InlineEditInputBox
-} from '../../../../../src/vs/workbench/browser/parts/views/inlineEditInputBox.js';
-import { IEditableData } from '../../../../../src/vs/workbench/common/views.js';
+} from '../../../../../../src/vs/workbench/browser/parts/views/inlineEditInputBox.js';
+import { IEditableData } from '../../../../../../src/vs/workbench/common/views.js';
 
 suite('InlineEditInputBox', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

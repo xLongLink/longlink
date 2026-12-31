@@ -10,10 +10,10 @@ import * as strings from '@vswork/core/common/strings.js';
 import { assertSnapshot } from '@vswork/core/tests/common/snapshot.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { OffsetRange } from '../../../../src/vs/editor/common/core/ranges/offsetRange.js';
-import { MetadataConsts } from '../../../../src/vs/editor/common/encodedTokenAttributes.js';
-import { IViewLineTokens } from '../../../../src/vs/editor/common/tokens/lineTokens.js';
-import { LineDecoration } from '../../../../src/vs/editor/common/viewLayout/lineDecorations.js';
+import { OffsetRange } from '../../../../../src/vs/editor/common/core/ranges/offsetRange.js';
+import { MetadataConsts } from '../../../../../src/vs/editor/common/encodedTokenAttributes.js';
+import { IViewLineTokens } from '../../../../../src/vs/editor/common/tokens/lineTokens.js';
+import { LineDecoration } from '../../../../../src/vs/editor/common/viewLayout/lineDecorations.js';
 import {
     CharacterMapping,
     DomPosition,
@@ -21,8 +21,8 @@ import {
     RenderLineInput,
     RenderLineOutput2,
     renderViewLine2 as renderViewLine
-} from '../../../../src/vs/editor/common/viewLayout/viewLineRenderer.js';
-import { InlineDecorationType } from '../../../../src/vs/editor/common/viewModel/inlineDecorations.js';
+} from '../../../../../src/vs/editor/common/viewLayout/viewLineRenderer.js';
+import { InlineDecorationType } from '../../../../../src/vs/editor/common/viewModel/inlineDecorations.js';
 import { TestLineToken, TestLineTokens } from '../core/testLineToken.js';
 
 const HTML_EXTENSION = { extension: 'html' };

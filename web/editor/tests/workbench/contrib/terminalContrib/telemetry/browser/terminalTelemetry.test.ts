@@ -20,9 +20,9 @@ import {
     ITerminalEditorService,
     type ITerminalInstance,
     ITerminalService
-} from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
-import { TerminalTelemetryContribution } from '../../../../../../src/vs/workbench/contrib/terminalContrib/telemetry/browser/terminalTelemetry.js';
-import { ILifecycleService, type WillShutdownEvent } from '../../../../../../src/vs/workbench/services/lifecycle/common/lifecycle.js';
+} from '../../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalTelemetryContribution } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/telemetry/browser/terminalTelemetry.js';
+import { ILifecycleService, type WillShutdownEvent } from '../../../../../../../src/vs/workbench/services/lifecycle/common/lifecycle.js';
 
 suite('TerminalTelemetryContribution', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

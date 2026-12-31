@@ -9,11 +9,11 @@ import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IWorkingCopy } from '../../../../../src/vs/workbench/services/workingCopy/common/workingCopy.js';
+import { IWorkingCopy } from '../../../../../../src/vs/workbench/services/workingCopy/common/workingCopy.js';
 import {
     IWorkingCopySaveEvent,
     WorkingCopyService
-} from '../../../../../src/vs/workbench/services/workingCopy/common/workingCopyService.js';
+} from '../../../../../../src/vs/workbench/services/workingCopy/common/workingCopyService.js';
 import { TestWorkingCopy } from '../../../common/workbenchTestServices.js';
 
 suite('WorkingCopyService', () => {

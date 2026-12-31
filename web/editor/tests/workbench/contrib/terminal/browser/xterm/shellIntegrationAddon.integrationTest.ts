@@ -21,8 +21,8 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import { TestXtermLogger } from '@vswork/platform/tests/terminal/common/terminalTestHelpers.js';
 import type { Terminal } from '@xterm/xterm';
 
-import { ITerminalConfigurationService } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
-import type { ITerminalConfiguration } from '../../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
+import { ITerminalConfigurationService } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
+import type { ITerminalConfiguration } from '../../../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
 import {
     type TestTerminalConfigurationService,
     workbenchInstantiationService

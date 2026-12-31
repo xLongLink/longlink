@@ -11,8 +11,8 @@ import {
     GitHubAuthorizationContext,
     GitHubRequestError,
     isEqualAuthorization
-} from '../../../../src/vs/platform/github/common/githubTypes.js';
-import { RequestError, RequestRateLimitError } from '../../../../src/vs/platform/github/common/types.js';
+} from '../../../../../src/vs/platform/github/common/githubTypes.js';
+import { RequestError, RequestRateLimitError } from '../../../../../src/vs/platform/github/common/types.js';
 
 suite('GitHub request error predicates', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

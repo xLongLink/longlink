@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { IView } from '../../../../../src/vs/base/browser/ui/grid/grid.js';
-import { GridNode, isGridBranchNode } from '../../../../../src/vs/base/browser/ui/grid/gridview.js';
-import { Emitter, Event } from '../../../../../src/vs/base/common/event.js';
+import { IView } from '../../../../../../src/ui/base/grid/grid.js';
+import { GridNode, isGridBranchNode } from '../../../../../../src/ui/base/grid/gridview.js';
+import { Emitter, Event } from '../../../../../../src/vs/base/common/event.js';
 
 export class TestView implements IView {
     private readonly _onDidChange = new Emitter<{ width: number; height: number } | undefined>();

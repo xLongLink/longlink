@@ -7,9 +7,9 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { MetadataConsts } from '../../../../src/vs/editor/common/encodedTokenAttributes.js';
-import { LanguageIdCodec } from '../../../../src/vs/editor/common/services/languagesRegistry.js';
-import { IViewLineTokens, LineTokens } from '../../../../src/vs/editor/common/tokens/lineTokens.js';
+import { MetadataConsts } from '../../../../../src/vs/editor/common/encodedTokenAttributes.js';
+import { LanguageIdCodec } from '../../../../../src/vs/editor/common/services/languagesRegistry.js';
+import { IViewLineTokens, LineTokens } from '../../../../../src/vs/editor/common/tokens/lineTokens.js';
 
 suite('LineTokens', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

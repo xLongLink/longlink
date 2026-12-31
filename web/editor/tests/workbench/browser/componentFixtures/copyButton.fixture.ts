@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as dom from '@vswork/core/browser/dom.js';
-import { CopyButton } from '@vswork/core/browser/ui/button/copyButton.js';
+import { CopyButton } from '@vswork/ui/base/button/copyButton.js';
 
 import { ComponentFixtureContext, defineComponentFixture, defineThemedFixtureGroup } from './fixtureUtils.js';
 

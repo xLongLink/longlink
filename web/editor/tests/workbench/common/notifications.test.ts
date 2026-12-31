@@ -28,7 +28,7 @@ import {
     NotificationViewItem,
     NotificationViewItemContentChangeKind,
     StatusMessageChangeType
-} from '../../../src/vs/workbench/common/notifications.js';
+} from '../../../../src/vs/workbench/common/notifications.js';
 
 suite('Notifications', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

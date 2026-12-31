@@ -1,7 +1,7 @@
 import { Button, Field, Heading, Input, Stack, Text } from '@xlonglink/core/ui';
 import { useEffect, useState } from 'react';
 
-import { endpoint } from '../../../editor/src/discovery';
+import { endpoint } from '@/discovery';
 
 interface FormProps {
     address?: string;

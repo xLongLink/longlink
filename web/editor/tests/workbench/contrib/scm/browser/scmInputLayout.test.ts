@@ -6,9 +6,9 @@
 import assert from 'assert';
 
 import { $, append } from '@vswork/core/browser/dom.js';
-import { IListVirtualDelegate } from '@vswork/core/browser/ui/list/list.js';
-import { ObjectTree } from '@vswork/core/browser/ui/tree/objectTree.js';
-import { ITreeNode, ITreeRenderer } from '@vswork/core/browser/ui/tree/tree.js';
+import { IListVirtualDelegate } from '@vswork/ui/base/list/list.js';
+import { ObjectTree } from '@vswork/ui/base/tree/objectTree.js';
+import { ITreeNode, ITreeRenderer } from '@vswork/ui/base/tree/tree.js';
 import { retry } from '@vswork/core/common/async.js';
 import { Event } from '@vswork/core/common/event.js';
 import { toDisposable } from '@vswork/core/common/lifecycle.js';
@@ -22,11 +22,11 @@ import {
     MockUserInteractionService
 } from '@vswork/platform/userInteraction/browser/userInteractionService.js';
 
-import { SCMInputWidget } from '../../../../../src/vs/workbench/contrib/scm/browser/scmInput.js';
-import { ISCMInput, ISCMProvider, ISCMRepository, ISCMViewService } from '../../../../../src/vs/workbench/contrib/scm/common/scm.js';
+import { SCMInputWidget } from '../../../../../../src/vs/workbench/contrib/scm/browser/scmInput.js';
+import { ISCMInput, ISCMProvider, ISCMRepository, ISCMViewService } from '../../../../../../src/vs/workbench/contrib/scm/common/scm.js';
 import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
-import '../../../../../src/vs/workbench/browser/parts/views/media/views.css';
-import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/padding.css';
+import '../../../../../../src/vs/workbench/browser/parts/views/media/views.css';
+import '../../../../../../src/vs/workbench/contrib/modernUI/browser/media/padding.css';
 
 suite('SCM input layout', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

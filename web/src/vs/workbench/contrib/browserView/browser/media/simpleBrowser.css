@@ -1,0 +1,18 @@
+.simple-browser {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    height: 100%;
+}
+.simple-browser iframe { flex: 1; border: 0; }
+.simple-browser .focus-indicator {
+    pointer-events: none;
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    background: var(--vscode-editorWidget-background);
+    color: var(--vscode-editorWidget-foreground);
+    padding: 4px 8px;
+    border: 1px solid var(--vscode-focusBorder);
+}
+.simple-browser iframe:not(:focus) + .focus-indicator { display: none; }

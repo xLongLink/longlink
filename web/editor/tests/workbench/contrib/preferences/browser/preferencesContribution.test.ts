@@ -11,15 +11,15 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { ConfigurationTarget } from '@vswork/platform/configuration/common/configuration.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { isEditorInputWithOptionsAndGroup } from '../../../../../src/vs/workbench/common/editor.js';
-import { PreferencesContribution } from '../../../../../src/vs/workbench/contrib/preferences/common/preferencesContribution.js';
-import { IEditorGroupsService } from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorResolverService } from '../../../../../src/vs/workbench/services/editor/common/editorResolverService.js';
+import { isEditorInputWithOptionsAndGroup } from '../../../../../../src/vs/workbench/common/editor.js';
+import { PreferencesContribution } from '../../../../../../src/vs/workbench/contrib/preferences/common/preferencesContribution.js';
+import { IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorResolverService } from '../../../../../../src/vs/workbench/services/editor/common/editorResolverService.js';
 import {
     IPreferencesService,
     ISettingsEditorOptions
-} from '../../../../../src/vs/workbench/services/preferences/common/preferences.js';
-import { SplitSettingsEditorInput } from '../../../../../src/vs/workbench/services/preferences/common/preferencesEditorInput.js';
+} from '../../../../../../src/vs/workbench/services/preferences/common/preferences.js';
+import { SplitSettingsEditorInput } from '../../../../../../src/vs/workbench/services/preferences/common/preferencesEditorInput.js';
 import { TestFileEditorInput, workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 
 suite('PreferencesContribution', () => {

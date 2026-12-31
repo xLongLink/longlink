@@ -35,17 +35,17 @@ import { TestInstantiationService } from '@vswork/platform/tests/instantiation/c
 import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ITerminalInstanceService } from '../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
+import { ITerminalInstanceService } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
 import {
     IProfileQuickPickItem,
     TerminalProfileQuickpick
-} from '../../../../../src/vs/workbench/contrib/terminal/browser/terminalProfileQuickpick.js';
-import { TerminalProfileService } from '../../../../../src/vs/workbench/contrib/terminal/browser/terminalProfileService.js';
-import { ITerminalConfiguration, ITerminalProfileService } from '../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
-import { ITerminalContributionService } from '../../../../../src/vs/workbench/contrib/terminal/common/terminalExtensionPoints.js';
-import { IWorkbenchEnvironmentService } from '../../../../../src/vs/workbench/services/environment/common/environmentService.js';
-import { IExtensionService } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { IRemoteAgentService } from '../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
+} from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalProfileQuickpick.js';
+import { TerminalProfileService } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalProfileService.js';
+import { ITerminalConfiguration, ITerminalProfileService } from '../../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
+import { ITerminalContributionService } from '../../../../../../src/vs/workbench/contrib/terminal/common/terminalExtensionPoints.js';
+import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+import { IRemoteAgentService } from '../../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
 import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 import { TestExtensionService } from '../../../common/workbenchTestServices.js';
 
@@ -121,7 +121,7 @@ class TestTerminalExtensionService extends TestExtensionService {
 class TestTerminalContributionService implements ITerminalContributionService {
     _serviceBrand: undefined;
     terminalProfiles: readonly IExtensionTerminalProfile[] = [];
-    terminalCompletionProviders: readonly import('../../../../../src/vs/workbench/contrib/terminal/common/terminalExtensionPoints.js').IExtensionTerminalCompletionProvider[] =
+    terminalCompletionProviders: readonly import('../../../../../../src/vs/workbench/contrib/terminal/common/terminalExtensionPoints.js').IExtensionTerminalCompletionProvider[] =
         [];
     private _onDidChangeTerminalCompletionProviders = new Emitter<void>();
     readonly onDidChangeTerminalCompletionProviders = this._onDidChangeTerminalCompletionProviders.event;

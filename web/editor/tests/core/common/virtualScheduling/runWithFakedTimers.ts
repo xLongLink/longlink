@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationTokenSource } from '../../../../src/vs/base/common/cancellation.js';
+import { CancellationTokenSource } from '../../../../../src/vs/base/common/cancellation.js';
 import { drainMicrotasksEmbedding } from './embedding.js';
 import { pushGlobalTimeApi } from './globalTimeApi.js';
 import { untilToken, VirtualTimeProcessor } from './processor.js';

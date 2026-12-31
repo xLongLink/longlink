@@ -17,15 +17,15 @@ import { IMenu, IMenuService } from '@vswork/platform/actions/common/actions.js'
 import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { NotebookKernelService } from '../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookKernelServiceImpl.js';
-import { NotebookTextModel } from '../../../../../src/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
-import { TransientOptions } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { NotebookKernelService } from '../../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookKernelServiceImpl.js';
+import { NotebookTextModel } from '../../../../../../src/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { TransientOptions } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     INotebookKernel,
     INotebookKernelService,
     VariablesResult
-} from '../../../../../src/vs/workbench/contrib/notebook/common/notebookKernelService.js';
-import { INotebookService } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
 import { setupInstantiationService } from './testNotebookEditor.js';
 
 suite('NotebookKernelService', () => {

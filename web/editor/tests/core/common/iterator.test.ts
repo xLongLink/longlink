@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { Iterable } from '../../../src/vs/base/common/iterator.js';
+import { Iterable } from '../../../../src/vs/base/common/iterator.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 suite('Iterable', function () {

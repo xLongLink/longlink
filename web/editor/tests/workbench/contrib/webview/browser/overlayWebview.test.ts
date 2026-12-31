@@ -16,12 +16,12 @@ import { TestInstantiationService } from '@vswork/platform/tests/instantiation/c
 import { ISizeService } from '@vswork/platform/theme/common/sizeService.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { OverlayWebview } from '../../../../../src/vs/workbench/contrib/webview/browser/overlayWebview.js';
-import { IWebviewService } from '../../../../../src/vs/workbench/contrib/webview/browser/webview.js';
-import { IWorkbenchLayoutService } from '../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
-import '../../../../../src/vs/workbench/browser/media/style.css';
-import '../../../../../src/vs/workbench/browser/media/floatingPanels.css';
-import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/editorBorder.css';
+import { OverlayWebview } from '../../../../../../src/vs/workbench/contrib/webview/browser/overlayWebview.js';
+import { IWebviewService } from '../../../../../../src/vs/workbench/contrib/webview/browser/webview.js';
+import { IWorkbenchLayoutService } from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
+import '../../../../../../src/vs/workbench/browser/media/style.css';
+import '../../../../../../src/vs/workbench/browser/media/floatingPanels.css';
+import '../../../../../../src/vs/workbench/contrib/modernUI/browser/media/editorBorder.css';
 import { registerTestIframe } from '@vswork/core/tests/browser/testWindow.js';
 
 suite('OverlayWebview', () => {

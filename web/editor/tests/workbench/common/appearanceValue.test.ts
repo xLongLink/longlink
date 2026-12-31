@@ -13,7 +13,7 @@ import {
     isSingleEmoji,
     normalizeHexColor,
     toSingleEmoji
-} from '../../../src/vs/workbench/common/appearanceCustomization/appearanceValue.js';
+} from '../../../../src/vs/workbench/common/appearanceCustomization/appearanceValue.js';
 
 suite('Appearance values', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

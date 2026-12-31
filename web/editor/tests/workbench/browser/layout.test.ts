@@ -6,18 +6,18 @@
 import assert from 'assert';
 
 import { $, append } from '@vswork/core/browser/dom.js';
-import { Direction, Grid, Orientation } from '@vswork/core/browser/ui/grid/grid.js';
+import { Direction, Grid, Orientation } from '@vswork/ui/base/grid/grid.js';
 import { mainWindow } from '@vswork/core/browser/window.js';
 import { Event } from '@vswork/core/common/event.js';
 import { toDisposable } from '@vswork/core/common/lifecycle.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { Layout } from '../../../src/vs/workbench/browser/layout.js';
-import { Part, updateSashEndpoints } from '../../../src/vs/workbench/browser/part.js';
-import { PanelAlignment, Parts, Position } from '../../../src/vs/workbench/services/layout/browser/layoutService.js';
-import '../../../src/vs/workbench/browser/media/floatingPanels.css';
-import '../../../src/vs/workbench/browser/parts/panel/media/panelpart.css';
+import { Layout } from '../../../../src/vs/workbench/browser/layout.js';
+import { Part, updateSashEndpoints } from '../../../../src/vs/workbench/browser/part.js';
+import { PanelAlignment, Parts, Position } from '../../../../src/vs/workbench/services/layout/browser/layoutService.js';
+import '../../../../src/vs/workbench/browser/media/floatingPanels.css';
+import '../../../../src/vs/workbench/browser/parts/panel/media/panelpart.css';
 
 suite('Workbench layout sash endpoints', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

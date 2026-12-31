@@ -17,15 +17,15 @@ import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { MockScopableContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 
-import { MainThreadEditorTabs } from '../../../../src/vs/workbench/api/browser/mainThreadEditorTabs.js';
-import { IEditorTabGroupDto, TabOperation } from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { EditorExtensions, IEditorFactoryRegistry } from '../../../../src/vs/workbench/common/editor.js';
-import { SideBySideEditorInput } from '../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { IAuxiliaryWindowService } from '../../../../src/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
-import { EditorService } from '../../../../src/vs/workbench/services/editor/browser/editorService.js';
-import { IContentPart, IEditorGroupsService } from '../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IStatusbarService } from '../../../../src/vs/workbench/services/statusbar/browser/statusbar.js';
+import { MainThreadEditorTabs } from '../../../../../src/vs/workbench/api/browser/mainThreadEditorTabs.js';
+import { IEditorTabGroupDto, TabOperation } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { EditorExtensions, IEditorFactoryRegistry } from '../../../../../src/vs/workbench/common/editor.js';
+import { SideBySideEditorInput } from '../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { IAuxiliaryWindowService } from '../../../../../src/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+import { EditorService } from '../../../../../src/vs/workbench/services/editor/browser/editorService.js';
+import { IContentPart, IEditorGroupsService } from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { IStatusbarService } from '../../../../../src/vs/workbench/services/statusbar/browser/statusbar.js';
 import {
     createEditorParts,
     registerTestEditor,

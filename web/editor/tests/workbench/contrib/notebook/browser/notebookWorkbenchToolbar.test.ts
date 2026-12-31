@@ -11,7 +11,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import {
     workbenchCalculateActions,
     workbenchDynamicCalculateActions
-} from '../../../../../src/vs/workbench/contrib/notebook/browser/viewParts/notebookEditorToolbar.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewParts/notebookEditorToolbar.js';
 
 interface IActionModel {
     action: IAction;

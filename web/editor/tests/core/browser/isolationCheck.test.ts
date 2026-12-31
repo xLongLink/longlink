@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '../../../src/vs/base/browser/window.js';
-import { onUnexpectedError } from '../../../src/vs/base/common/errors.js';
+import { mainWindow } from '../../../../src/vs/base/browser/window.js';
+import { onUnexpectedError } from '../../../../src/vs/base/common/errors.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../common/utils.js';
 import {
     createAnimationFrameQueueDetector,

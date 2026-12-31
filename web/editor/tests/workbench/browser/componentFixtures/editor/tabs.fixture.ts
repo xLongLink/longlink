@@ -30,41 +30,41 @@ import { listErrorForeground, listWarningForeground } from '@vswork/platform/the
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { BreadcrumbsService, IBreadcrumbsService } from '../../../../../src/vs/workbench/browser/parts/editor/breadcrumbs.js';
+import { BreadcrumbsService, IBreadcrumbsService } from '../../../../../../src/vs/workbench/browser/parts/editor/breadcrumbs.js';
 import {
     DEFAULT_EDITOR_PART_OPTIONS,
     IEditorGroupMenuIds,
     IEditorGroupsView,
     IEditorGroupView,
     IEditorPartsView
-} from '../../../../../src/vs/workbench/browser/parts/editor/editor.js';
-import { EditorTitleControl } from '../../../../../src/vs/workbench/browser/parts/editor/editorTitleControl.js';
+} from '../../../../../../src/vs/workbench/browser/parts/editor/editor.js';
+import { EditorTitleControl } from '../../../../../../src/vs/workbench/browser/parts/editor/editorTitleControl.js';
 import {
     EditorInputCapabilities,
     EditorsOrder,
     IEditorPartOptions,
     IToolbarActions,
     Verbosity
-} from '../../../../../src/vs/workbench/common/editor.js';
-import { EditorGroupModel } from '../../../../../src/vs/workbench/common/editor/editorGroupModel.js';
-import { EditorInput } from '../../../../../src/vs/workbench/common/editor/editorInput.js';
+} from '../../../../../../src/vs/workbench/common/editor.js';
+import { EditorGroupModel } from '../../../../../../src/vs/workbench/common/editor/editorGroupModel.js';
+import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
 import {
     EDITOR_GROUP_HEADER_NO_TABS_BACKGROUND,
     EDITOR_GROUP_HEADER_TABS_BACKGROUND
-} from '../../../../../src/vs/workbench/common/theme.js';
-import { DecorationsService } from '../../../../../src/vs/workbench/services/decorations/browser/decorationsService.js';
+} from '../../../../../../src/vs/workbench/common/theme.js';
+import { DecorationsService } from '../../../../../../src/vs/workbench/services/decorations/browser/decorationsService.js';
 import {
     IDecorationData,
     IDecorationsProvider,
     IDecorationsService
-} from '../../../../../src/vs/workbench/services/decorations/common/decorations.js';
-import '../../../../../src/vs/workbench/services/themes/browser/modernTabColorCustomizations.js';
-import { LayoutSettings, ModernUIEditorTabStyle } from '../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
+} from '../../../../../../src/vs/workbench/services/decorations/common/decorations.js';
+import '../../../../../../src/vs/workbench/services/themes/browser/modernTabColorCustomizations.js';
+import { LayoutSettings, ModernUIEditorTabStyle } from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
 import {
     INotebookDocumentService,
     NotebookDocumentWorkbenchService
-} from '../../../../../src/vs/workbench/services/notebook/common/notebookDocumentService.js';
-import { IOutlineService } from '../../../../../src/vs/workbench/services/outline/browser/outline.js';
+} from '../../../../../../src/vs/workbench/services/notebook/common/notebookDocumentService.js';
+import { IOutlineService } from '../../../../../../src/vs/workbench/services/outline/browser/outline.js';
 import { TestContextService } from '../../../common/workbenchTestServices.js';
 import { workbenchInstantiationService } from '../../workbenchTestServices.js';
 import {
@@ -75,9 +75,9 @@ import {
     defineThemedFixtureGroup,
     waitForFixtureCondition
 } from '../fixtureUtils.js';
-import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/tabs.css';
-import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/editorBorder.css';
-import '../../../../../src/vs/workbench/contrib/modernUI/browser/connectedEditorTabs.js';
+import '../../../../../../src/vs/workbench/contrib/modernUI/browser/media/tabs.css';
+import '../../../../../../src/vs/workbench/contrib/modernUI/browser/media/editorBorder.css';
+import '../../../../../../src/vs/workbench/contrib/modernUI/browser/connectedEditorTabs.js';
 
 // ============================================================================
 // Fixture editor input

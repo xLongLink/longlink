@@ -67,8 +67,8 @@ import {
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { DefaultAccountService } from '../../../../../src/vs/workbench/services/accounts/browser/defaultAccount.js';
-import { adaptManagedSettings } from '../../../../../src/vs/workbench/services/accounts/browser/managedSettings.js';
+import { DefaultAccountService } from '../../../../../../src/vs/workbench/services/accounts/browser/defaultAccount.js';
+import { adaptManagedSettings } from '../../../../../../src/vs/workbench/services/accounts/browser/managedSettings.js';
 import {
     AccountPolicyGateState,
     AccountPolicyGateUnsatisfiedReason,
@@ -76,7 +76,7 @@ import {
     APPROVED_ACCOUNT_ORGANIZATIONS_POLICY_NAME,
     IAccountPolicyGateInfo,
     whenAccountPolicySettled
-} from '../../../../../src/vs/workbench/services/policies/common/accountPolicyService.js';
+} from '../../../../../../src/vs/workbench/services/policies/common/accountPolicyService.js';
 
 const BASE_DEFAULT_ACCOUNT: IDefaultAccount = {
     authenticationProvider: { id: 'github', name: 'GitHub', enterprise: false },

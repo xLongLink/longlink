@@ -10,12 +10,12 @@ import { toDisposable } from '@vswork/core/common/lifecycle.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IViewBadge, IViewDescriptorService, ViewContainerLocation } from '../../../../../src/vs/workbench/common/views.js';
-import { IWebviewService } from '../../../../../src/vs/workbench/contrib/webview/browser/webview.js';
-import { WebviewViewPane } from '../../../../../src/vs/workbench/contrib/webviewView/browser/webviewViewPane.js';
-import { IWebviewViewService } from '../../../../../src/vs/workbench/contrib/webviewView/browser/webviewViewService.js';
-import { IActivityService } from '../../../../../src/vs/workbench/services/activity/common/activity.js';
-import { IViewsService } from '../../../../../src/vs/workbench/services/views/common/viewsService.js';
+import { IViewBadge, IViewDescriptorService, ViewContainerLocation } from '../../../../../../src/vs/workbench/common/views.js';
+import { IWebviewService } from '../../../../../../src/vs/workbench/contrib/webview/browser/webview.js';
+import { WebviewViewPane } from '../../../../../../src/vs/workbench/contrib/webviewView/browser/webviewViewPane.js';
+import { IWebviewViewService } from '../../../../../../src/vs/workbench/contrib/webviewView/browser/webviewViewService.js';
+import { IActivityService } from '../../../../../../src/vs/workbench/services/activity/common/activity.js';
+import { IViewsService } from '../../../../../../src/vs/workbench/services/views/common/viewsService.js';
 import { TestViewsService, workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 
 class TestViewDescriptorService extends mock<IViewDescriptorService>() {

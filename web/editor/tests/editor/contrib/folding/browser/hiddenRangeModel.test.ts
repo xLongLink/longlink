@@ -6,10 +6,10 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IRange } from '../../../../../src/vs/editor/common/core/range.js';
-import { FoldingModel } from '../../../../../src/vs/editor/contrib/folding/browser/foldingModel.js';
-import { HiddenRangeModel } from '../../../../../src/vs/editor/contrib/folding/browser/hiddenRangeModel.js';
-import { computeRanges } from '../../../../../src/vs/editor/contrib/folding/browser/indentRangeProvider.js';
+import { IRange } from '../../../../../../src/vs/editor/common/core/range.js';
+import { FoldingModel } from '../../../../../../src/vs/editor/contrib/folding/browser/foldingModel.js';
+import { HiddenRangeModel } from '../../../../../../src/vs/editor/contrib/folding/browser/hiddenRangeModel.js';
+import { computeRanges } from '../../../../../../src/vs/editor/contrib/folding/browser/indentRangeProvider.js';
 import { createTextModel } from '../../../common/testTextModel.js';
 import { TestDecorationProvider } from './foldingModel.test.js';
 

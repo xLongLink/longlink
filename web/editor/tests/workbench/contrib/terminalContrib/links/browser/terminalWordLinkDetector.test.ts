@@ -15,8 +15,8 @@ import type { Terminal } from '@xterm/xterm';
 import {
     ITerminalSimpleLink,
     TerminalBuiltinLinkType
-} from '../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/links.js';
-import { TerminalWordLinkDetector } from '../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/terminalWordLinkDetector.js';
+} from '../../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/links.js';
+import { TerminalWordLinkDetector } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/terminalWordLinkDetector.js';
 import { TestProductService } from '../../../../common/workbenchTestServices.js';
 import { assertLinkHelper } from './linkTestUtils.js';
 

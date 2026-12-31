@@ -15,7 +15,7 @@ import { IContextKeyService } from '@vswork/platform/contextkey/common/contextke
 import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 
-import { CommentFormActions } from '../../../../../src/vs/workbench/contrib/comments/browser/commentFormActions.js';
+import { CommentFormActions } from '../../../../../../src/vs/workbench/contrib/comments/browser/commentFormActions.js';
 
 suite('CommentFormActions', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

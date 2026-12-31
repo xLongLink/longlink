@@ -11,7 +11,7 @@ import {
     ColorZone,
     OverviewRulerZone,
     OverviewZoneManager
-} from '../../../../src/vs/editor/common/viewModel/overviewZoneManager.js';
+} from '../../../../../src/vs/editor/common/viewModel/overviewZoneManager.js';
 
 suite('Editor View - OverviewZoneManager', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

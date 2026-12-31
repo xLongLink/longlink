@@ -8,15 +8,15 @@ import assert from 'assert';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { EditOperation } from '../../../../src/vs/editor/common/core/editOperation.js';
-import { Range } from '../../../../src/vs/editor/common/core/range.js';
+import { EditOperation } from '../../../../../src/vs/editor/common/core/editOperation.js';
+import { Range } from '../../../../../src/vs/editor/common/core/range.js';
 import {
     InternalModelContentChangeEvent,
     ModelInjectedTextChangedEvent,
     ModelRawChange,
     RawContentChangedType
-} from '../../../../src/vs/editor/common/textModelEvents.js';
-import { IViewModel } from '../../../../src/vs/editor/common/viewModel.js';
+} from '../../../../../src/vs/editor/common/textModelEvents.js';
+import { IViewModel } from '../../../../../src/vs/editor/common/viewModel.js';
 import { createTextModel } from '../testTextModel.js';
 
 suite('Editor Model - Injected Text Events', () => {

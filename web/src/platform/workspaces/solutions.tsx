@@ -13,8 +13,7 @@ import { apiQueryOptions } from '@/lib/react-query';
 import { useAuthenticatedUser, useCurrentUser } from '@/platform/hooks/use-user';
 import { canMaintain } from '@/platform/permissions';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
-
-import type { Project } from '../../../editor/src/session';
+import type { Project } from '@/session';
 
 export type Membership = z.output<typeof zUserOrganizationMembership>;
 

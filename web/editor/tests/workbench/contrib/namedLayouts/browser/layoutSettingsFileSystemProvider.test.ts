@@ -13,8 +13,8 @@ import { StorageScope, StorageTarget } from '@vswork/platform/storage/common/sto
 import {
     getLayoutSettingsResource,
     LayoutSettingsFileSystemProvider
-} from '../../../../../src/vs/workbench/contrib/namedLayouts/browser/layoutSettingsFileSystemProvider.js';
-import { NamedLayoutSettingsStore } from '../../../../../src/vs/workbench/contrib/namedLayouts/browser/namedLayoutsService.js';
+} from '../../../../../../src/vs/workbench/contrib/namedLayouts/browser/layoutSettingsFileSystemProvider.js';
+import { NamedLayoutSettingsStore } from '../../../../../../src/vs/workbench/contrib/namedLayouts/browser/namedLayoutsService.js';
 import { TestStorageService } from '../../../common/workbenchTestServices.js';
 
 suite('LayoutSettingsFileSystemProvider', () => {

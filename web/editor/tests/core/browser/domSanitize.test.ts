@@ -5,8 +5,8 @@
 
 import * as assert from 'assert';
 
-import { convertTagToPlaintext, sanitizeHtml, sanitizeSurvivingStalePolicy } from '../../../src/vs/base/browser/domSanitize.js';
-import { Schemas } from '../../../src/vs/base/common/network.js';
+import { convertTagToPlaintext, sanitizeHtml, sanitizeSurvivingStalePolicy } from '../../../../src/vs/base/browser/domSanitize.js';
+import { Schemas } from '../../../../src/vs/base/common/network.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../common/utils.js';
 
 /** Derived from the function under test, since dompurify may not be imported directly. */

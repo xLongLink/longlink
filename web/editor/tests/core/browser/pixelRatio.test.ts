@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { registerWindow } from '../../../src/vs/base/browser/dom.js';
-import { PixelRatio } from '../../../src/vs/base/browser/pixelRatio.js';
-import { ensureCodeWindow, mainWindow } from '../../../src/vs/base/browser/window.js';
-import { toDisposable } from '../../../src/vs/base/common/lifecycle.js';
+import { registerWindow } from '../../../../src/vs/base/browser/dom.js';
+import { PixelRatio } from '../../../../src/vs/base/browser/pixelRatio.js';
+import { ensureCodeWindow, mainWindow } from '../../../../src/vs/base/browser/window.js';
+import { toDisposable } from '../../../../src/vs/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../common/utils.js';
 
 suite('PixelRatio', () => {

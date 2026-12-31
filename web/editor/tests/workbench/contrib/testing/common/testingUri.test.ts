@@ -12,7 +12,7 @@ import {
     ParsedTestUri,
     parseTestUri,
     TestUriType
-} from '../../../../../src/vs/workbench/contrib/testing/common/testingUri.js';
+} from '../../../../../../src/vs/workbench/contrib/testing/common/testingUri.js';
 
 suite('Workbench - Testing URIs', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

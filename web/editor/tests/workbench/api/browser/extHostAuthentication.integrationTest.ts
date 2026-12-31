@@ -46,48 +46,48 @@ import type {
     AuthenticationSession
 } from 'vscode';
 
-import { MainThreadAuthentication } from '../../../../src/vs/workbench/api/browser/mainThreadAuthentication.js';
-import { MainThreadWindow } from '../../../../src/vs/workbench/api/browser/mainThreadWindow.js';
+import { MainThreadAuthentication } from '../../../../../src/vs/workbench/api/browser/mainThreadAuthentication.js';
+import { MainThreadWindow } from '../../../../../src/vs/workbench/api/browser/mainThreadWindow.js';
 import {
     ExtHostContext,
     MainContext,
     MainThreadAuthenticationShape
-} from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { DynamicAuthProvider, ExtHostAuthentication } from '../../../../src/vs/workbench/api/common/extHostAuthentication.js';
-import { IExtHostInitDataService } from '../../../../src/vs/workbench/api/common/extHostInitDataService.js';
-import { ExtHostProgress, IExtHostProgress } from '../../../../src/vs/workbench/api/common/extHostProgress.js';
-import { ExtHostUrls, IExtHostUrlsService } from '../../../../src/vs/workbench/api/common/extHostUrls.js';
-import { ExtHostWindow, IExtHostWindow } from '../../../../src/vs/workbench/api/common/extHostWindow.js';
-import { IActivityService } from '../../../../src/vs/workbench/services/activity/common/activity.js';
+} from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { DynamicAuthProvider, ExtHostAuthentication } from '../../../../../src/vs/workbench/api/common/extHostAuthentication.js';
+import { IExtHostInitDataService } from '../../../../../src/vs/workbench/api/common/extHostInitDataService.js';
+import { ExtHostProgress, IExtHostProgress } from '../../../../../src/vs/workbench/api/common/extHostProgress.js';
+import { ExtHostUrls, IExtHostUrlsService } from '../../../../../src/vs/workbench/api/common/extHostUrls.js';
+import { ExtHostWindow, IExtHostWindow } from '../../../../../src/vs/workbench/api/common/extHostWindow.js';
+import { IActivityService } from '../../../../../src/vs/workbench/services/activity/common/activity.js';
 import {
     AuthenticationAccessService,
     IAuthenticationAccessService
-} from '../../../../src/vs/workbench/services/authentication/browser/authenticationAccessService.js';
-import { AuthenticationExtensionsService } from '../../../../src/vs/workbench/services/authentication/browser/authenticationExtensionsService.js';
-import { AuthenticationService } from '../../../../src/vs/workbench/services/authentication/browser/authenticationService.js';
+} from '../../../../../src/vs/workbench/services/authentication/browser/authenticationAccessService.js';
+import { AuthenticationExtensionsService } from '../../../../../src/vs/workbench/services/authentication/browser/authenticationExtensionsService.js';
+import { AuthenticationService } from '../../../../../src/vs/workbench/services/authentication/browser/authenticationService.js';
 import {
     IAccountUsage,
     IAuthenticationUsageService
-} from '../../../../src/vs/workbench/services/authentication/browser/authenticationUsageService.js';
-import { DynamicAuthenticationProviderStorageService } from '../../../../src/vs/workbench/services/authentication/browser/dynamicAuthenticationProviderStorageService.js';
+} from '../../../../../src/vs/workbench/services/authentication/browser/authenticationUsageService.js';
+import { DynamicAuthenticationProviderStorageService } from '../../../../../src/vs/workbench/services/authentication/browser/dynamicAuthenticationProviderStorageService.js';
 import {
     IAuthenticationExtensionsService,
     IAuthenticationProviderSessionOptions,
     IAuthenticationService
-} from '../../../../src/vs/workbench/services/authentication/common/authentication.js';
-import { IDynamicAuthenticationProviderStorageService } from '../../../../src/vs/workbench/services/authentication/common/dynamicAuthenticationProviderStorage.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../../../src/vs/workbench/services/environment/browser/environmentService.js';
+} from '../../../../../src/vs/workbench/services/authentication/common/authentication.js';
+import { IDynamicAuthenticationProviderStorageService } from '../../../../../src/vs/workbench/services/authentication/common/dynamicAuthenticationProviderStorage.js';
+import { IBrowserWorkbenchEnvironmentService } from '../../../../../src/vs/workbench/services/environment/browser/environmentService.js';
 import {
     IExtensionService,
     nullExtensionDescription as extensionDescription
-} from '../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { Proxied } from '../../../../src/vs/workbench/services/extensions/common/proxyIdentifier.js';
-import { IHostService } from '../../../../src/vs/workbench/services/host/browser/host.js';
-import { IRemoteAgentService } from '../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
+} from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+import { Proxied } from '../../../../../src/vs/workbench/services/extensions/common/proxyIdentifier.js';
+import { IHostService } from '../../../../../src/vs/workbench/services/host/browser/host.js';
+import { IRemoteAgentService } from '../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
 import {
     IUserActivityService,
     UserActivityService
-} from '../../../../src/vs/workbench/services/userActivity/common/userActivityService.js';
+} from '../../../../../src/vs/workbench/services/userActivity/common/userActivityService.js';
 import {
     TestEnvironmentService,
     TestHostService,

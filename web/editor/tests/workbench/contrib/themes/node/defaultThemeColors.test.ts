@@ -48,9 +48,9 @@ import {
     TAB_BORDER,
     TAB_DIVIDER,
     TAB_INACTIVE_FOREGROUND
-} from '../../../../../src/vs/workbench/common/theme.js';
-import { ColorThemeData } from '../../../../../src/vs/workbench/services/themes/common/colorThemeData.js';
-import { resolveTabDividerBorderCustomization } from '../../../../../src/vs/workbench/services/themes/common/tabDividerColor.js';
+} from '../../../../../../src/vs/workbench/common/theme.js';
+import { ColorThemeData } from '../../../../../../src/vs/workbench/services/themes/common/colorThemeData.js';
+import { resolveTabDividerBorderCustomization } from '../../../../../../src/vs/workbench/services/themes/common/tabDividerColor.js';
 
 suite('Default theme colors', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

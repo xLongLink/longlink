@@ -23,11 +23,11 @@ import { ITextModel } from '@vswork/editor/common/model.js';
 import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
 import { TestDiffProviderFactoryService } from '@vswork/editor/tests/browser/diff/testDiffProviderFactoryService.js';
 
-import { MultiDiffEditorWithFileListWidget } from '../../../../../src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorWithFileListWidget.js';
+import { MultiDiffEditorWithFileListWidget } from '../../../../../../src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorWithFileListWidget.js';
 import {
     MultiDiffEditorFileListPosition,
     MultiDiffEditorFileListViewMode
-} from '../../../../../src/vs/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
+} from '../../../../../../src/vs/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
 import {
     ComponentFixtureContext,
     defineComponentFixture,

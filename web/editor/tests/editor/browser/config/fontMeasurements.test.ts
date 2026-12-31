@@ -12,10 +12,10 @@ import { toDisposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import sinon from 'sinon';
 
-import { CharWidthRequest } from '../../../../src/vs/editor/browser/config/charWidthReader.js';
-import { FontMeasurementsImpl, ISerializedFontInfo } from '../../../../src/vs/editor/browser/config/fontMeasurements.js';
-import { EditorFontLigatures } from '../../../../src/vs/editor/common/config/editorOptions.js';
-import { FontInfo, SERIALIZED_FONT_INFO_VERSION } from '../../../../src/vs/editor/common/config/fontInfo.js';
+import { CharWidthRequest } from '../../../../../src/vs/editor/browser/config/charWidthReader.js';
+import { FontMeasurementsImpl, ISerializedFontInfo } from '../../../../../src/vs/editor/browser/config/fontMeasurements.js';
+import { EditorFontLigatures } from '../../../../../src/vs/editor/common/config/editorOptions.js';
+import { FontInfo, SERIALIZED_FONT_INFO_VERSION } from '../../../../../src/vs/editor/common/config/fontInfo.js';
 
 suite('FontMeasurements', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

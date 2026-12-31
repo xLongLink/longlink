@@ -8,7 +8,7 @@ import { strictEqual } from 'assert';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { GeneralShellType, PosixShellType, WindowsShellType } from '@vswork/platform/terminal/common/terminal.js';
 
-import { isInlineCompletionSupported } from '../../../../../../src/vs/workbench/contrib/terminalContrib/suggest/browser/terminalSuggestAddon.js';
+import { isInlineCompletionSupported } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/suggest/browser/terminalSuggestAddon.js';
 
 suite('Terminal Suggest Addon - Inline Completion, Shell Type Support', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

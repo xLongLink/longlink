@@ -15,15 +15,15 @@ import { KeyCode } from '@vswork/core/common/keyCodes.js';
 import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
 import { OperatingSystem, OS } from '@vswork/core/common/platform.js';
 
-import { ICommandService } from '../../../../src/vs/platform/commands/common/commands.js';
-import { IContextKeyService } from '../../../../src/vs/platform/contextkey/common/contextkey.js';
-import { AbstractKeybindingService } from '../../../../src/vs/platform/keybinding/common/abstractKeybindingService.js';
-import { IKeyboardEvent } from '../../../../src/vs/platform/keybinding/common/keybinding.js';
-import { KeybindingResolver, ResolutionResult } from '../../../../src/vs/platform/keybinding/common/keybindingResolver.js';
-import { USLayoutResolvedKeybinding } from '../../../../src/vs/platform/keybinding/common/usLayoutResolvedKeybinding.js';
-import { NullLogService } from '../../../../src/vs/platform/log/common/log.js';
-import { INotificationService } from '../../../../src/vs/platform/notification/common/notification.js';
-import { NullTelemetryService } from '../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
+import { ICommandService } from '../../../../../src/vs/platform/commands/common/commands.js';
+import { IContextKeyService } from '../../../../../src/vs/platform/contextkey/common/contextkey.js';
+import { AbstractKeybindingService } from '../../../../../src/vs/platform/keybinding/common/abstractKeybindingService.js';
+import { IKeyboardEvent } from '../../../../../src/vs/platform/keybinding/common/keybinding.js';
+import { KeybindingResolver, ResolutionResult } from '../../../../../src/vs/platform/keybinding/common/keybindingResolver.js';
+import { USLayoutResolvedKeybinding } from '../../../../../src/vs/platform/keybinding/common/usLayoutResolvedKeybinding.js';
+import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
+import { INotificationService } from '../../../../../src/vs/platform/notification/common/notification.js';
+import { NullTelemetryService } from '../../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
 
 export function createUSLayoutResolvedKeybinding(
     encodedKeybinding: number | number[],

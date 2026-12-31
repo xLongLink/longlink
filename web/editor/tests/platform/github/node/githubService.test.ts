@@ -13,20 +13,20 @@ import { mock } from '@vswork/core/tests/common/mock.js';
 import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { GitHubCredentialService } from '../../../../src/vs/platform/github/common/githubCredentialService.js';
-import { GitHubQueryService } from '../../../../src/vs/platform/github/common/githubQueryServiceImpl.js';
-import { GitHubService } from '../../../../src/vs/platform/github/common/githubService.js';
-import { GitHubTransport } from '../../../../src/vs/platform/github/common/githubTransport.js';
+import { GitHubCredentialService } from '../../../../../src/vs/platform/github/common/githubCredentialService.js';
+import { GitHubQueryService } from '../../../../../src/vs/platform/github/common/githubQueryServiceImpl.js';
+import { GitHubService } from '../../../../../src/vs/platform/github/common/githubService.js';
+import { GitHubTransport } from '../../../../../src/vs/platform/github/common/githubTransport.js';
 import {
     GitHubClientOptions,
     GitHubCredentialChange,
     GitHubServiceOptions
-} from '../../../../src/vs/platform/github/common/githubTypes.js';
-import { PullRequestMutationService } from '../../../../src/vs/platform/github/common/pullRequestMutationService.js';
-import { PullRequestResourceService } from '../../../../src/vs/platform/github/common/pullRequestResourceService.js';
-import { NullLogService } from '../../../../src/vs/platform/log/common/log.js';
-import { ITelemetryData, ITelemetryService, TelemetryLevel } from '../../../../src/vs/platform/telemetry/common/telemetry.js';
-import { NullTelemetryService } from '../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
+} from '../../../../../src/vs/platform/github/common/githubTypes.js';
+import { PullRequestMutationService } from '../../../../../src/vs/platform/github/common/pullRequestMutationService.js';
+import { PullRequestResourceService } from '../../../../../src/vs/platform/github/common/pullRequestResourceService.js';
+import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
+import { ITelemetryData, ITelemetryService, TelemetryLevel } from '../../../../../src/vs/platform/telemetry/common/telemetry.js';
+import { NullTelemetryService } from '../../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
 import { requestUrl } from '../common/fetchRequest.js';
 import { getGitHubClientInternals } from '../common/githubClientTestUtils.js';
 import { nodeFetch } from './nodeFetch.js';

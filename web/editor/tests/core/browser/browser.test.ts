@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { isMacintosh, isWindows } from '../../../src/vs/base/common/platform.js';
+import { isMacintosh, isWindows } from '../../../../src/vs/base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../common/utils.js';
 
 suite('Browsers', () => {

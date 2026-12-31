@@ -22,17 +22,17 @@ import {
     ITerminalEditorService,
     ITerminalInstance,
     ITerminalService
-} from '../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
+} from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
 import {
     TerminalEditor,
     TerminalEditorDropdownWithPrimaryActionViewItem
-} from '../../../../../src/vs/workbench/contrib/terminal/browser/terminalEditor.js';
-import { TerminalEditorInput } from '../../../../../src/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
+} from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalEditor.js';
+import { TerminalEditorInput } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
 import {
     ITerminalProfileResolverService,
     ITerminalProfileService,
     TerminalCommandId
-} from '../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
+} from '../../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
 import { TestEditorGroupView, workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 
 suite('TerminalEditor', () => {

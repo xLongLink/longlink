@@ -6,7 +6,7 @@
 import {
     IAutoClosingPair,
     IAutoClosingPairConditional
-} from '../../../../../src/vs/editor/common/languages/languageConfiguration.js';
+} from '../../../../../../src/vs/editor/common/languages/languageConfiguration.js';
 
 export const javascriptAutoClosingPairsRules: IAutoClosingPairConditional[] = [
     { open: '{', close: '}' },

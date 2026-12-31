@@ -9,13 +9,13 @@ import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { EditorService } from '../../../../../src/vs/workbench/services/editor/browser/editorService.js';
-import { IEditorGroupsService } from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { UntitledTextEditorInput } from '../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
+import { EditorService } from '../../../../../../src/vs/workbench/services/editor/browser/editorService.js';
+import { IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+import { UntitledTextEditorInput } from '../../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
 import {
     IWorkingCopyEditorHandler,
     WorkingCopyEditorService
-} from '../../../../../src/vs/workbench/services/workingCopy/common/workingCopyEditorService.js';
+} from '../../../../../../src/vs/workbench/services/workingCopy/common/workingCopyEditorService.js';
 import {
     createEditorPart,
     registerTestResourceEditor,

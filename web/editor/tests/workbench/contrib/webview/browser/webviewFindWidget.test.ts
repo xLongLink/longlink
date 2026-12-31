@@ -11,7 +11,7 @@ import { toDisposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import sinon from 'sinon';
 
-import { WebviewFindDelegate, WebviewFindWidget } from '../../../../../src/vs/workbench/contrib/webview/browser/webviewFindWidget.js';
+import { WebviewFindDelegate, WebviewFindWidget } from '../../../../../../src/vs/workbench/contrib/webview/browser/webviewFindWidget.js';
 import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 
 suite('WebviewFindWidget', () => {

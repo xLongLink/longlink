@@ -54,11 +54,11 @@ ide: ide-deps
 
 contract: ide-deps web-deps
 	bun run --cwd ide contract
-	cp ide/src/protocol.d.ts web/editor/src/protocol.d.ts
+	cp ide/src/protocol.d.ts web/src/protocol.d.ts
 	bun web/editor/build/validators.ts
 
 test-contract: contract
-	git diff --exit-code -- ide/src/protocol.d.ts web/editor/src/protocol.d.ts web/editor/src/validators.js
+	git diff --exit-code -- ide/src/protocol.d.ts web/src/protocol.d.ts web/src/validators.js
 
 test-ide: ide-deps
 	bun run --cwd ide check

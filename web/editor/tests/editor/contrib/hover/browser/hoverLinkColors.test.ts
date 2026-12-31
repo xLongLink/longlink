@@ -9,11 +9,11 @@ import { $, append } from '@vswork/core/browser/dom.js';
 import { mainWindow } from '@vswork/core/browser/window.js';
 import { toDisposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import '@vswork/core/browser/ui/hover/hoverWidget.css';
+import '@vswork/ui/base/hover/hoverWidget.css';
 import '@vswork/platform/hover/browser/hover.css';
-import '../../../../../src/vs/editor/contrib/message/browser/messageController.css';
-import '../../../../../src/vs/editor/contrib/parameterHints/browser/parameterHints.css';
-import '../../../../../src/vs/editor/contrib/hover/browser/hover.css';
+import '../../../../../../src/vs/editor/contrib/message/browser/messageController.css';
+import '../../../../../../src/vs/editor/contrib/parameterHints/browser/parameterHints.css';
+import '../../../../../../src/vs/editor/contrib/hover/browser/hover.css';
 
 suite('Hover link colors', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

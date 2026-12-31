@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { asGitHubAccount, asShownAccount, IDefaultAccount } from '../../../src/vs/base/common/defaultAccount.js';
+import { asGitHubAccount, asShownAccount, IDefaultAccount } from '../../../../src/vs/base/common/defaultAccount.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 suite('asGitHubAccount', () => {

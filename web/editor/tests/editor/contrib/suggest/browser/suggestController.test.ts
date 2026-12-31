@@ -22,16 +22,16 @@ import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetr
 import { MockKeybindingService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
-import { CompletionItemKind } from '../../../../../src/vs/editor/common/languages.js';
-import { TextModel } from '../../../../../src/vs/editor/common/model/textModel.js';
-import { IEditorWorkerService } from '../../../../../src/vs/editor/common/services/editorWorker.js';
-import { ILanguageFeaturesService } from '../../../../../src/vs/editor/common/services/languageFeatures.js';
-import { LanguageFeaturesService } from '../../../../../src/vs/editor/common/services/languageFeaturesService.js';
-import { DeleteLinesAction } from '../../../../../src/vs/editor/contrib/linesOperations/browser/linesOperations.js';
-import { SuggestController } from '../../../../../src/vs/editor/contrib/suggest/browser/suggestController.js';
-import { ISuggestMemoryService } from '../../../../../src/vs/editor/contrib/suggest/browser/suggestMemory.js';
+import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
+import { Selection } from '../../../../../../src/vs/editor/common/core/selection.js';
+import { CompletionItemKind } from '../../../../../../src/vs/editor/common/languages.js';
+import { TextModel } from '../../../../../../src/vs/editor/common/model/textModel.js';
+import { IEditorWorkerService } from '../../../../../../src/vs/editor/common/services/editorWorker.js';
+import { ILanguageFeaturesService } from '../../../../../../src/vs/editor/common/services/languageFeatures.js';
+import { LanguageFeaturesService } from '../../../../../../src/vs/editor/common/services/languageFeaturesService.js';
+import { DeleteLinesAction } from '../../../../../../src/vs/editor/contrib/linesOperations/browser/linesOperations.js';
+import { SuggestController } from '../../../../../../src/vs/editor/contrib/suggest/browser/suggestController.js';
+import { ISuggestMemoryService } from '../../../../../../src/vs/editor/contrib/suggest/browser/suggestMemory.js';
 import { createTestCodeEditor, ITestCodeEditor } from '../../../browser/testCodeEditor.js';
 import { createTextModel } from '../../../common/testTextModel.js';
 

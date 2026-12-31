@@ -16,22 +16,22 @@ import { IWorkspaceContextService, IWorkspaceFolder } from '@vswork/platform/wor
 import { stub } from 'sinon';
 import type * as vscode from 'vscode';
 
-import { MainThreadTask } from '../../../../src/vs/workbench/api/browser/mainThreadTask.js';
+import { MainThreadTask } from '../../../../../src/vs/workbench/api/browser/mainThreadTask.js';
 import {
     ExtHostContext,
     ExtHostTaskShape,
     MainContext,
     MainThreadTaskShape
-} from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { NullApiDeprecationService } from '../../../../src/vs/workbench/api/common/extHostApiDeprecationService.js';
-import { IExtHostConfiguration } from '../../../../src/vs/workbench/api/common/extHostConfiguration.js';
-import { IExtHostDocumentsAndEditors } from '../../../../src/vs/workbench/api/common/extHostDocumentsAndEditors.js';
-import { IExtHostInitDataService } from '../../../../src/vs/workbench/api/common/extHostInitDataService.js';
-import { WorkerExtHostTask } from '../../../../src/vs/workbench/api/common/extHostTask.js';
-import { IExtHostTerminalService } from '../../../../src/vs/workbench/api/common/extHostTerminalService.js';
-import { CustomExecution, Task, TaskScope } from '../../../../src/vs/workbench/api/common/extHostTypes.js';
-import { IExtHostWorkspace } from '../../../../src/vs/workbench/api/common/extHostWorkspace.js';
-import { ITaskDefinitionDTO, ITaskDTO } from '../../../../src/vs/workbench/api/common/shared/tasks.js';
+} from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { NullApiDeprecationService } from '../../../../../src/vs/workbench/api/common/extHostApiDeprecationService.js';
+import { IExtHostConfiguration } from '../../../../../src/vs/workbench/api/common/extHostConfiguration.js';
+import { IExtHostDocumentsAndEditors } from '../../../../../src/vs/workbench/api/common/extHostDocumentsAndEditors.js';
+import { IExtHostInitDataService } from '../../../../../src/vs/workbench/api/common/extHostInitDataService.js';
+import { WorkerExtHostTask } from '../../../../../src/vs/workbench/api/common/extHostTask.js';
+import { IExtHostTerminalService } from '../../../../../src/vs/workbench/api/common/extHostTerminalService.js';
+import { CustomExecution, Task, TaskScope } from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
+import { IExtHostWorkspace } from '../../../../../src/vs/workbench/api/common/extHostWorkspace.js';
+import { ITaskDefinitionDTO, ITaskDTO } from '../../../../../src/vs/workbench/api/common/shared/tasks.js';
 import {
     ContributedTask,
     ITaskEvent,
@@ -41,10 +41,10 @@ import {
     TaskEventKind,
     TaskScope as InternalTaskScope,
     TaskSourceKind
-} from '../../../../src/vs/workbench/contrib/tasks/common/tasks.js';
-import { ITaskRunOptions, ITaskService } from '../../../../src/vs/workbench/contrib/tasks/common/taskService.js';
-import { IConfigurationResolverService } from '../../../../src/vs/workbench/services/configurationResolver/common/configurationResolver.js';
-import { ConfigurationResolverExpression } from '../../../../src/vs/workbench/services/configurationResolver/common/configurationResolverExpression.js';
+} from '../../../../../src/vs/workbench/contrib/tasks/common/tasks.js';
+import { ITaskRunOptions, ITaskService } from '../../../../../src/vs/workbench/contrib/tasks/common/taskService.js';
+import { IConfigurationResolverService } from '../../../../../src/vs/workbench/services/configurationResolver/common/configurationResolver.js';
+import { ConfigurationResolverExpression } from '../../../../../src/vs/workbench/services/configurationResolver/common/configurationResolverExpression.js';
 import { SingleProxyRPCProtocol, TestRPCProtocol } from '../common/testRPCProtocol.js';
 
 class TestExtHostTask extends WorkerExtHostTask {

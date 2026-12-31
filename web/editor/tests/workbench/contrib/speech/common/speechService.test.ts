@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { speechLanguageConfigToLanguage } from '../../../../../src/vs/workbench/contrib/speech/common/speechService.js';
+import { speechLanguageConfigToLanguage } from '../../../../../../src/vs/workbench/contrib/speech/common/speechService.js';
 
 suite('SpeechService', () => {
     test('resolve language', () => {

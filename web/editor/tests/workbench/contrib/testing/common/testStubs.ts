@@ -5,8 +5,8 @@
 
 import { URI } from '@vswork/core/common/uri.js';
 
-import { MainThreadTestCollection } from '../../../../../src/vs/workbench/contrib/testing/common/mainThreadTestCollection.js';
-import { TestId } from '../../../../../src/vs/workbench/contrib/testing/common/testId.js';
+import { MainThreadTestCollection } from '../../../../../../src/vs/workbench/contrib/testing/common/mainThreadTestCollection.js';
+import { TestId } from '../../../../../../src/vs/workbench/contrib/testing/common/testId.js';
 import {
     createTestItemChildren,
     ITestItemApi,
@@ -14,8 +14,8 @@ import {
     ITestItemLike,
     TestItemCollection,
     TestItemEventOp
-} from '../../../../../src/vs/workbench/contrib/testing/common/testItemCollection.js';
-import { ITestItem, TestsDiff } from '../../../../../src/vs/workbench/contrib/testing/common/testTypes.js';
+} from '../../../../../../src/vs/workbench/contrib/testing/common/testItemCollection.js';
+import { ITestItem, TestsDiff } from '../../../../../../src/vs/workbench/contrib/testing/common/testTypes.js';
 
 export class TestTestItem implements ITestItemLike {
     private readonly props: ITestItem;

@@ -10,10 +10,10 @@ import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/
 import { isCancellationError } from '@vswork/core/common/errors.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { parseGraphQLRequest } from '../../../../src/vs/platform/github/common/client/graphql.js';
-import { GitHubTransport } from '../../../../src/vs/platform/github/common/githubTransport.js';
-import { GitHubRequestError } from '../../../../src/vs/platform/github/common/githubTypes.js';
-import { AccountHandle, RequestOptions } from '../../../../src/vs/platform/github/common/types.js';
+import { parseGraphQLRequest } from '../../../../../src/vs/platform/github/common/client/graphql.js';
+import { GitHubTransport } from '../../../../../src/vs/platform/github/common/githubTransport.js';
+import { GitHubRequestError } from '../../../../../src/vs/platform/github/common/githubTypes.js';
+import { AccountHandle, RequestOptions } from '../../../../../src/vs/platform/github/common/types.js';
 import { jsonBody, requestUrl } from '../common/fetchRequest.js';
 import { FakeScheduler } from './fakeScheduler.js';
 

@@ -10,11 +10,11 @@ import { UTF8_BOM_CHARACTER } from '@vswork/core/common/strings.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { Position } from '../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../src/vs/editor/common/core/range.js';
-import { PLAINTEXT_LANGUAGE_ID } from '../../../../src/vs/editor/common/languages/modesRegistry.js';
-import { EndOfLinePreference } from '../../../../src/vs/editor/common/model.js';
-import { createTextBuffer, TextModel } from '../../../../src/vs/editor/common/model/textModel.js';
+import { Position } from '../../../../../src/vs/editor/common/core/position.js';
+import { Range } from '../../../../../src/vs/editor/common/core/range.js';
+import { PLAINTEXT_LANGUAGE_ID } from '../../../../../src/vs/editor/common/languages/modesRegistry.js';
+import { EndOfLinePreference } from '../../../../../src/vs/editor/common/model.js';
+import { createTextBuffer, TextModel } from '../../../../../src/vs/editor/common/model/textModel.js';
 import { createModelServices, createTextModel } from '../testTextModel.js';
 
 function testGuessIndentation(

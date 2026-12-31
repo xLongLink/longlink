@@ -6,7 +6,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { computeRanges } from '../../../../../src/vs/editor/contrib/folding/browser/indentRangeProvider.js';
+import { computeRanges } from '../../../../../../src/vs/editor/contrib/folding/browser/indentRangeProvider.js';
 import { createTextModel } from '../../../common/testTextModel.js';
 
 interface IndentRange {

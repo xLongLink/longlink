@@ -10,7 +10,7 @@ import {
     Pane,
     PaneView,
     setGlobalPaneHeaderSize
-} from '../../../../../src/vs/base/browser/ui/splitview/paneview.js';
+} from '../../../../../../src/ui/base/splitview/paneview.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 
 class TestPane extends Pane {

@@ -8,15 +8,15 @@ import assert from 'assert';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { stub } from 'sinon';
 
-import { TextEdit } from '../../../../src/vs/editor/common/core/edits/textEdit.js';
-import { Range } from '../../../../src/vs/editor/common/core/range.js';
-import { OffsetRange } from '../../../../src/vs/editor/common/core/ranges/offsetRange.js';
-import { ArrayText } from '../../../../src/vs/editor/common/core/text/abstractText.js';
-import { DateTimeout } from '../../../../src/vs/editor/common/diff/defaultLinesDiffComputer/algorithms/diffAlgorithm.js';
-import { MyersDiffAlgorithm } from '../../../../src/vs/editor/common/diff/defaultLinesDiffComputer/algorithms/myersDiffAlgorithm.js';
-import { DefaultLinesDiffComputer } from '../../../../src/vs/editor/common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.js';
-import { LinesSliceCharSequence } from '../../../../src/vs/editor/common/diff/defaultLinesDiffComputer/linesSliceCharSequence.js';
-import { getLineRangeMapping, RangeMapping } from '../../../../src/vs/editor/common/diff/rangeMapping.js';
+import { TextEdit } from '../../../../../src/vs/editor/common/core/edits/textEdit.js';
+import { Range } from '../../../../../src/vs/editor/common/core/range.js';
+import { OffsetRange } from '../../../../../src/vs/editor/common/core/ranges/offsetRange.js';
+import { ArrayText } from '../../../../../src/vs/editor/common/core/text/abstractText.js';
+import { DateTimeout } from '../../../../../src/vs/editor/common/diff/defaultLinesDiffComputer/algorithms/diffAlgorithm.js';
+import { MyersDiffAlgorithm } from '../../../../../src/vs/editor/common/diff/defaultLinesDiffComputer/algorithms/myersDiffAlgorithm.js';
+import { DefaultLinesDiffComputer } from '../../../../../src/vs/editor/common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.js';
+import { LinesSliceCharSequence } from '../../../../../src/vs/editor/common/diff/defaultLinesDiffComputer/linesSliceCharSequence.js';
+import { getLineRangeMapping, RangeMapping } from '../../../../../src/vs/editor/common/diff/rangeMapping.js';
 
 suite('DefaultLinesDiffComputer raw changes', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

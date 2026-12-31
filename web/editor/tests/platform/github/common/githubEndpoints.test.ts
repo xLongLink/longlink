@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { deriveGitHubEndpoints, gitHubMcpServerUrl } from '../../../../src/vs/platform/github/common/githubEndpoints.js';
+import { deriveGitHubEndpoints, gitHubMcpServerUrl } from '../../../../../src/vs/platform/github/common/githubEndpoints.js';
 
 suite('githubEndpoints', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

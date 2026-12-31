@@ -16,13 +16,13 @@ import { InMemoryStorageService, IStorageService } from '@vswork/platform/storag
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { NotebookOutputRendererInfoStore, NotebookProviderInfoStore } from '../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookServiceImpl.js';
+import { NotebookOutputRendererInfoStore, NotebookProviderInfoStore } from '../../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookServiceImpl.js';
 import { NotebookOutputRendererInfo } from '@vswork/workbench/contrib/notebook/common/notebookOutputRenderer.js';
-import { INotebookEditorModelResolverService } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.js';
-import { NotebookProviderInfo } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookProvider.js';
-import { EditorResolverService } from '../../../../../src/vs/workbench/services/editor/browser/editorResolverService.js';
-import { RegisteredEditorPriority } from '../../../../../src/vs/workbench/services/editor/common/editorResolverService.js';
-import { IExtensionService, nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+import { INotebookEditorModelResolverService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.js';
+import { NotebookProviderInfo } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookProvider.js';
+import { EditorResolverService } from '../../../../../../src/vs/workbench/services/editor/browser/editorResolverService.js';
+import { RegisteredEditorPriority } from '../../../../../../src/vs/workbench/services/editor/common/editorResolverService.js';
+import { IExtensionService, nullExtensionDescription } from '../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 
 suite('NotebookProviderInfoStore', function () {

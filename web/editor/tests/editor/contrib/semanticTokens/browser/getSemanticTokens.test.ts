@@ -10,16 +10,16 @@ import { canceled } from '@vswork/core/common/errors.js';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { LanguageFeatureRegistry } from '../../../../../src/vs/editor/common/languageFeatureRegistry.js';
+import { LanguageFeatureRegistry } from '../../../../../../src/vs/editor/common/languageFeatureRegistry.js';
 import {
     DocumentSemanticTokensProvider,
     ProviderResult,
     SemanticTokens,
     SemanticTokensEdits,
     SemanticTokensLegend
-} from '../../../../../src/vs/editor/common/languages.js';
-import { ITextModel } from '../../../../../src/vs/editor/common/model.js';
-import { getDocumentSemanticTokens } from '../../../../../src/vs/editor/contrib/semanticTokens/common/getSemanticTokens.js';
+} from '../../../../../../src/vs/editor/common/languages.js';
+import { ITextModel } from '../../../../../../src/vs/editor/common/model.js';
+import { getDocumentSemanticTokens } from '../../../../../../src/vs/editor/contrib/semanticTokens/common/getSemanticTokens.js';
 import { createTextModel } from '../../../common/testTextModel.js';
 
 suite('getSemanticTokens', () => {

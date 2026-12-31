@@ -8,7 +8,7 @@ import assert from 'assert';
 import { RGBA } from '@vswork/core/common/color.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { executeTransform, lighten, withOpacity } from '../../../../src/vs/platform/theme/common/colorUtils.js';
+import { executeTransform, lighten, withOpacity } from '../../../../../src/vs/platform/theme/common/colorUtils.js';
 import { TestColorTheme } from './testThemeService.js';
 
 suite('Color transforms', () => {

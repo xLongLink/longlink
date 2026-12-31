@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { ObjectTreeModel } from '../../../../../src/vs/base/browser/ui/tree/objectTreeModel.js';
+import { ObjectTreeModel } from '../../../../../../src/ui/base/tree/objectTreeModel.js';
 import {
     ITreeFilter,
     ITreeModel,
     ITreeNode,
     ObjectTreeElementCollapseState,
     TreeVisibility
-} from '../../../../../src/vs/base/browser/ui/tree/tree.js';
-import { timeout } from '../../../../../src/vs/base/common/async.js';
-import { IDisposable } from '../../../../../src/vs/base/common/lifecycle.js';
+} from '../../../../../../src/ui/base/tree/tree.js';
+import { timeout } from '../../../../../../src/vs/base/common/async.js';
+import { IDisposable } from '../../../../../../src/vs/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 
 function bindListToModel<T, TRef>(list: ITreeNode<T>[], model: ITreeModel<T, void, TRef>): IDisposable {

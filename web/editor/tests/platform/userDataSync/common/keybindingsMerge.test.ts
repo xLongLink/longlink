@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { merge } from '../../../../src/vs/platform/userDataSync/common/keybindingsMerge.js';
+import { merge } from '../../../../../src/vs/platform/userDataSync/common/keybindingsMerge.js';
 import { TestUserDataSyncUtilService } from './userDataSyncClient.js';
 
 suite('KeybindingsMerge - No Conflicts', () => {

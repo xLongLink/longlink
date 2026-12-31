@@ -9,13 +9,13 @@ import {
     IIdentityProvider,
     IKeyboardNavigationLabelProvider,
     IListVirtualDelegate
-} from '@vswork/core/browser/ui/list/list.js';
-import { IListAccessibilityProvider } from '@vswork/core/browser/ui/list/listWidget.js';
-import { TreeFindMatchType, TreeFindMode } from '@vswork/core/browser/ui/tree/abstractTree.js';
-import { ITreeCompressionDelegate } from '@vswork/core/browser/ui/tree/asyncDataTree.js';
-import { ICompressedTreeNode } from '@vswork/core/browser/ui/tree/compressedObjectTreeModel.js';
-import { ICompressibleTreeRenderer } from '@vswork/core/browser/ui/tree/objectTree.js';
-import { IAsyncDataSource, ITreeFilter, ITreeNode, TreeFilterResult } from '@vswork/core/browser/ui/tree/tree.js';
+} from '@vswork/ui/base/list/list.js';
+import { IListAccessibilityProvider } from '@vswork/ui/base/list/listWidget.js';
+import { TreeFindMatchType, TreeFindMode } from '@vswork/ui/base/tree/abstractTree.js';
+import { ITreeCompressionDelegate } from '@vswork/ui/base/tree/asyncDataTree.js';
+import { ICompressedTreeNode } from '@vswork/ui/base/tree/compressedObjectTreeModel.js';
+import { ICompressibleTreeRenderer } from '@vswork/ui/base/tree/objectTree.js';
+import { IAsyncDataSource, ITreeFilter, ITreeNode, TreeFilterResult } from '@vswork/ui/base/tree/tree.js';
 import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
 import { FuzzyScore } from '@vswork/core/common/filters.js';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
@@ -29,15 +29,15 @@ import {
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { IExplorerService } from '../../../../../src/vs/workbench/contrib/files/browser/files.js';
-import { ExplorerFindProvider, FilesFilter } from '../../../../../src/vs/workbench/contrib/files/browser/views/explorerViewer.js';
-import { ExplorerItem } from '../../../../../src/vs/workbench/contrib/files/common/explorerModel.js';
+import { IExplorerService } from '../../../../../../src/vs/workbench/contrib/files/browser/files.js';
+import { ExplorerFindProvider, FilesFilter } from '../../../../../../src/vs/workbench/contrib/files/browser/views/explorerViewer.js';
+import { ExplorerItem } from '../../../../../../src/vs/workbench/contrib/files/common/explorerModel.js';
 import {
     IFileMatch,
     IFileQuery,
     ISearchComplete,
     ISearchService
-} from '../../../../../src/vs/workbench/services/search/common/search.js';
+} from '../../../../../../src/vs/workbench/services/search/common/search.js';
 import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 import { NullFilesConfigurationService, TestFileService } from '../../../common/workbenchTestServices.js';
 

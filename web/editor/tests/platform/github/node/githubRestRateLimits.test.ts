@@ -11,11 +11,11 @@ import { isCancellationError } from '@vswork/core/common/errors.js';
 import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { GitHubRateLimitCoordinator } from '../../../../src/vs/platform/github/common/githubRateLimitCoordinator.js';
-import { GitHubService } from '../../../../src/vs/platform/github/common/githubService.js';
-import { GitHubTransport } from '../../../../src/vs/platform/github/common/githubTransport.js';
-import { NullLogService } from '../../../../src/vs/platform/log/common/log.js';
-import { NullTelemetryService } from '../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
+import { GitHubRateLimitCoordinator } from '../../../../../src/vs/platform/github/common/githubRateLimitCoordinator.js';
+import { GitHubService } from '../../../../../src/vs/platform/github/common/githubService.js';
+import { GitHubTransport } from '../../../../../src/vs/platform/github/common/githubTransport.js';
+import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
+import { NullTelemetryService } from '../../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
 import { requestUrl } from '../common/fetchRequest.js';
 import { FakeScheduler } from './fakeScheduler.js';
 

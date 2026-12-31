@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ObjectTree } from '@vswork/core/browser/ui/tree/objectTree.js';
-import { ITreeElement } from '@vswork/core/browser/ui/tree/tree.js';
+import { ObjectTree } from '@vswork/ui/base/tree/objectTree.js';
+import { ITreeElement } from '@vswork/ui/base/tree/tree.js';
 import { FuzzyScore } from '@vswork/core/common/filters.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
@@ -12,17 +12,17 @@ import { Range } from '@vswork/editor/common/core/range.js';
 import { StructuralDiffClassification, StructuralDiffNode, SymbolKind } from '@vswork/editor/common/languages.js';
 import { getListStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 
-import { SCMStructuralDiffRenderer } from '../../../../../src/vs/workbench/contrib/scm/browser/scmStructuralDiffRenderer.js';
-import { ISCMResource } from '../../../../../src/vs/workbench/contrib/scm/common/scm.js';
+import { SCMStructuralDiffRenderer } from '../../../../../../src/vs/workbench/contrib/scm/browser/scmStructuralDiffRenderer.js';
+import { ISCMResource } from '../../../../../../src/vs/workbench/contrib/scm/common/scm.js';
 import {
     getSCMStructuralDiffAriaLabel,
     getSCMStructuralDiffLabel,
     SCMStructuralDiffElement,
     SCMStructuralDiffNode,
     SCMStructuralDiffStatus
-} from '../../../../../src/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
-import '../../../../../src/vs/workbench/browser/parts/views/media/views.css';
-import '../../../../../src/vs/workbench/contrib/scm/browser/media/scm.css';
+} from '../../../../../../src/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
+import '../../../../../../src/vs/workbench/browser/parts/views/media/views.css';
+import '../../../../../../src/vs/workbench/contrib/scm/browser/media/scm.css';
 import {
     ComponentFixtureContext,
     createEditorServices,

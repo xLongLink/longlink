@@ -32,11 +32,11 @@ import { stub } from 'sinon';
 import {
     codeEditorDocumentSymbolAdapter,
     customTextEditorDocumentSymbolAdapter
-} from '../../../../../src/vs/workbench/contrib/codeEditor/browser/outline/documentSymbolEditor.js';
-import { DocumentSymbolsOutline } from '../../../../../src/vs/workbench/contrib/codeEditor/browser/outline/documentSymbolsOutline.js';
-import { ICustomTextEditorNavigation } from '../../../../../src/vs/workbench/contrib/customEditor/common/customTextEditorNavigation.js';
-import { IEditorService, SIDE_GROUP } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { OutlineTarget } from '../../../../../src/vs/workbench/services/outline/browser/outline.js';
+} from '../../../../../../src/vs/workbench/contrib/codeEditor/browser/outline/documentSymbolEditor.js';
+import { DocumentSymbolsOutline } from '../../../../../../src/vs/workbench/contrib/codeEditor/browser/outline/documentSymbolsOutline.js';
+import { ICustomTextEditorNavigation } from '../../../../../../src/vs/workbench/contrib/customEditor/common/customTextEditorNavigation.js';
+import { IEditorService, SIDE_GROUP } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { OutlineTarget } from '../../../../../../src/vs/workbench/services/outline/browser/outline.js';
 
 suite('DocumentSymbolsOutline adapters', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

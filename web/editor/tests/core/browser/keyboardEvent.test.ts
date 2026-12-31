@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { StandardKeyboardEvent } from '../../../src/vs/base/browser/keyboardEvent.js';
-import { KeyCode, KeyMod } from '../../../src/vs/base/common/keyCodes.js';
+import { StandardKeyboardEvent } from '../../../../src/vs/base/browser/keyboardEvent.js';
+import { KeyCode, KeyMod } from '../../../../src/vs/base/common/keyCodes.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../common/utils.js';
 
 function keydown(init: KeyboardEventInit & { keyCode: number }): StandardKeyboardEvent {

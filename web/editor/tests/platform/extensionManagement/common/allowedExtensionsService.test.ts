@@ -11,16 +11,16 @@ import { URI } from '@vswork/core/common/uri.js';
 import { generateUuid } from '@vswork/core/common/uuid.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ConfigurationTarget } from '../../../../src/vs/platform/configuration/common/configuration.js';
-import { AllowedExtensionsService } from '../../../../src/vs/platform/extensionManagement/common/allowedExtensionsService.js';
+import { ConfigurationTarget } from '../../../../../src/vs/platform/configuration/common/configuration.js';
+import { AllowedExtensionsService } from '../../../../../src/vs/platform/extensionManagement/common/allowedExtensionsService.js';
 import {
     AllowedExtensionsConfigKey,
     IGalleryExtension,
     ILocalExtension
-} from '../../../../src/vs/platform/extensionManagement/common/extensionManagement.js';
-import { getGalleryExtensionId } from '../../../../src/vs/platform/extensionManagement/common/extensionManagementUtil.js';
-import { ExtensionType, IExtensionManifest, TargetPlatform } from '../../../../src/vs/platform/extensions/common/extensions.js';
-import { IProductService } from '../../../../src/vs/platform/product/common/productService.js';
+} from '../../../../../src/vs/platform/extensionManagement/common/extensionManagement.js';
+import { getGalleryExtensionId } from '../../../../../src/vs/platform/extensionManagement/common/extensionManagementUtil.js';
+import { ExtensionType, IExtensionManifest, TargetPlatform } from '../../../../../src/vs/platform/extensions/common/extensions.js';
+import { IProductService } from '../../../../../src/vs/platform/product/common/productService.js';
 import { TestConfigurationService } from '../../configuration/common/testConfigurationService.js';
 
 suite('AllowedExtensionsService', () => {

@@ -6,8 +6,8 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { merge, removeFromValueTree, toValuesTree } from '../../../../src/vs/platform/configuration/common/configuration.js';
-import { mergeChanges } from '../../../../src/vs/platform/configuration/common/configurationModels.js';
+import { merge, removeFromValueTree, toValuesTree } from '../../../../../src/vs/platform/configuration/common/configuration.js';
+import { mergeChanges } from '../../../../../src/vs/platform/configuration/common/configurationModels.js';
 
 suite('Configuration', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

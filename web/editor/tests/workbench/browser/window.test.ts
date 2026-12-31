@@ -16,7 +16,7 @@ import { mock } from '@vswork/core/tests/common/mock.js';
 import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { BaseWindow } from '../../../src/vs/workbench/browser/window.js';
+import { BaseWindow } from '../../../../src/vs/workbench/browser/window.js';
 import {
     TestContextMenuService,
     TestEnvironmentService,

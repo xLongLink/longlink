@@ -17,8 +17,8 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import { TestXtermLogger } from '@vswork/platform/tests/terminal/common/terminalTestHelpers.js';
 import type { IDecoration, IDecorationOptions, Terminal as RawXtermTerminal } from '@xterm/xterm';
 
-import { DecorationAddon } from '../../../../../../src/vs/workbench/contrib/terminal/browser/xterm/decorationAddon.js';
-import { getTerminalDecorationHoverContent } from '../../../../../../src/vs/workbench/contrib/terminal/browser/xterm/decorationStyles.js';
+import { DecorationAddon } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/xterm/decorationAddon.js';
+import { getTerminalDecorationHoverContent } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/xterm/decorationStyles.js';
 import { workbenchInstantiationService } from '../../../../browser/workbenchTestServices.js';
 
 suite('Terminal decoration hover content', () => {

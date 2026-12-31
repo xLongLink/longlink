@@ -13,8 +13,8 @@ import { IWorkspaceTextEdit } from '@vswork/editor/common/languages.js';
 import { FileSystemProviderCapabilities, IFileService } from '@vswork/platform/files/common/files.js';
 import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentityService.js';
 
-import { reviveWorkspaceEditDto } from '../../../../src/vs/workbench/api/browser/mainThreadBulkEdits.js';
-import { IWorkspaceTextEditDto } from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { reviveWorkspaceEditDto } from '../../../../../src/vs/workbench/api/browser/mainThreadBulkEdits.js';
+import { IWorkspaceTextEditDto } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
 
 suite('MainThreadBulkEdits', function () {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -7,15 +7,15 @@ import assert from 'assert';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
 
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { StandardTokenType } from '../../../../../src/vs/editor/common/encodedTokenAttributes.js';
-import { ILanguageService } from '../../../../../src/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
+import { StandardTokenType } from '../../../../../../src/vs/editor/common/encodedTokenAttributes.js';
+import { ILanguageService } from '../../../../../../src/vs/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '../../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
 import {
     IndentationContextProcessor,
     ProcessedIndentRulesSupport
-} from '../../../../../src/vs/editor/common/languages/supports/indentationLineProcessor.js';
-import { LanguageService } from '../../../../../src/vs/editor/common/services/languageService.js';
+} from '../../../../../../src/vs/editor/common/languages/supports/indentationLineProcessor.js';
+import { LanguageService } from '../../../../../../src/vs/editor/common/services/languageService.js';
 import { withTestCodeEditor } from '../../../browser/testCodeEditor.js';
 import { TestLanguageConfigurationService } from '../../../common/modes/testLanguageConfigurationService.js';
 import { createTextModel } from '../../../common/testTextModel.js';

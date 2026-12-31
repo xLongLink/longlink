@@ -21,39 +21,39 @@ import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { MockScopableContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 
-import { MainThreadEditorTabs } from '../../../../src/vs/workbench/api/browser/mainThreadEditorTabs.js';
+import { MainThreadEditorTabs } from '../../../../../src/vs/workbench/api/browser/mainThreadEditorTabs.js';
 import {
     IEditorTabGroupDto,
     MainThreadEditorTabsShape,
     TabModelOperationKind
-} from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostEditorTabs } from '../../../../src/vs/workbench/api/common/extHostEditorTabs.js';
-import { CustomEditorTabInput } from '../../../../src/vs/workbench/api/common/extHostTypes.js';
-import { EditorPart } from '../../../../src/vs/workbench/browser/parts/editor/editorPart.js';
-import { EditorExtensions, GroupModelChangeKind, IEditorFactoryRegistry } from '../../../../src/vs/workbench/common/editor.js';
-import { EditorInput } from '../../../../src/vs/workbench/common/editor/editorInput.js';
-import { ImagePreviewEditorInput } from '../../../../src/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditorInput.js';
-import { MediaPlayerEditorInput } from '../../../../src/vs/workbench/contrib/mediaPreview/browser/mediaPlayerEditorInput.js';
+} from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostEditorTabs } from '../../../../../src/vs/workbench/api/common/extHostEditorTabs.js';
+import { CustomEditorTabInput } from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
+import { EditorPart } from '../../../../../src/vs/workbench/browser/parts/editor/editorPart.js';
+import { EditorExtensions, GroupModelChangeKind, IEditorFactoryRegistry } from '../../../../../src/vs/workbench/common/editor.js';
+import { EditorInput } from '../../../../../src/vs/workbench/common/editor/editorInput.js';
+import { ImagePreviewEditorInput } from '../../../../../src/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditorInput.js';
+import { MediaPlayerEditorInput } from '../../../../../src/vs/workbench/contrib/mediaPreview/browser/mediaPlayerEditorInput.js';
 import {
     AUDIO_PREVIEW_EDITOR_ID,
     IMAGE_PREVIEW_EDITOR_ID,
     VIDEO_PREVIEW_EDITOR_ID
-} from '../../../../src/vs/workbench/contrib/mediaPreview/common/mediaPreview.js';
-import { MultiDiffEditorInput } from '../../../../src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.js';
+} from '../../../../../src/vs/workbench/contrib/mediaPreview/common/mediaPreview.js';
+import { MultiDiffEditorInput } from '../../../../../src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.js';
 import {
     IMultiDiffSourceResolverService,
     MultiDiffEditorItem
-} from '../../../../src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffSourceResolverService.js';
-import { IOverlayWebview } from '../../../../src/vs/workbench/contrib/webview/browser/webview.js';
-import { EditorService } from '../../../../src/vs/workbench/services/editor/browser/editorService.js';
+} from '../../../../../src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffSourceResolverService.js';
+import { IOverlayWebview } from '../../../../../src/vs/workbench/contrib/webview/browser/webview.js';
+import { EditorService } from '../../../../../src/vs/workbench/services/editor/browser/editorService.js';
 import {
     GroupDirection,
     IEditorGroup,
     IEditorGroupsService,
     IModalEditorPart
-} from '../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorsChangeEvent, IEditorService } from '../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { ITextFileEditorModelManager, ITextFileService } from '../../../../src/vs/workbench/services/textfile/common/textfiles.js';
+} from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorsChangeEvent, IEditorService } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { ITextFileEditorModelManager, ITextFileService } from '../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
 import {
     TestEditorInput,
     TestEditorParts,

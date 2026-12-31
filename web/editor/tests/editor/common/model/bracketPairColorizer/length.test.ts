@@ -13,7 +13,7 @@ import {
     lengthDiffNonNegative,
     lengthToObj,
     toLength
-} from '../../../../../src/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/length.js';
+} from '../../../../../../src/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/length.js';
 
 suite('Bracket Pair Colorizer - Length', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

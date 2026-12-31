@@ -8,8 +8,8 @@ import assert from 'assert';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { IFontTokenOptions } from '@vswork/platform/theme/common/themeService.js';
 
-import { EDITOR_FONT_DEFAULTS } from '../../../../../src/vs/editor/common/config/fontInfo.js';
-import { FontStyle } from '../../../../../src/vs/editor/common/encodedTokenAttributes.js';
+import { EDITOR_FONT_DEFAULTS } from '../../../../../../src/vs/editor/common/config/fontInfo.js';
+import { FontStyle } from '../../../../../../src/vs/editor/common/encodedTokenAttributes.js';
 import {
     classNameForFontTokenDecorations,
     ColorMap,
@@ -20,7 +20,7 @@ import {
     strcmp,
     ThemeTrieElementRule,
     TokenTheme
-} from '../../../../../src/vs/editor/common/languages/supports/tokenization.js';
+} from '../../../../../../src/vs/editor/common/languages/supports/tokenization.js';
 
 suite('Token font CSS', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

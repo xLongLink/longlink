@@ -31,25 +31,25 @@ import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIden
 import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentityService.js';
 import * as sinon from 'sinon';
 
-import { ICellViewModel } from '../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { INotebookEditorService } from '../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
-import { NotebookEditorWidgetService } from '../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookEditorServiceImpl.js';
-import { CellKind } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { INotebookService } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
+import { ICellViewModel } from '../../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { INotebookEditorService } from '../../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { NotebookEditorWidgetService } from '../../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookEditorServiceImpl.js';
+import { CellKind } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
 import {
     CellMatch,
     MatchInNotebook
-} from '../../../../../src/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModel.js';
+} from '../../../../../../src/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModel.js';
 import {
     contentMatchesToTextSearchMatches,
     INotebookCellMatchWithModel,
     INotebookFileMatchWithModel,
     webviewMatchesToTextSearchMatches
-} from '../../../../../src/vs/workbench/contrib/search/browser/notebookSearch/searchNotebookHelpers.js';
-import { SearchModelImpl } from '../../../../../src/vs/workbench/contrib/search/browser/searchTreeModel/searchModel.js';
-import { INotebookSearchService } from '../../../../../src/vs/workbench/contrib/search/common/notebookSearch.js';
-import { IEditorGroupsService } from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
+} from '../../../../../../src/vs/workbench/contrib/search/browser/notebookSearch/searchNotebookHelpers.js';
+import { SearchModelImpl } from '../../../../../../src/vs/workbench/contrib/search/browser/searchTreeModel/searchModel.js';
+import { INotebookSearchService } from '../../../../../../src/vs/workbench/contrib/search/common/notebookSearch.js';
+import { IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
 import {
     IAITextQuery,
     IFileMatch,
@@ -65,7 +65,7 @@ import {
     OneLineRange,
     QueryType,
     TextSearchMatch
-} from '../../../../../src/vs/workbench/services/search/common/search.js';
+} from '../../../../../../src/vs/workbench/services/search/common/search.js';
 import { TestEditorGroupsService, TestEditorService } from '../../../browser/workbenchTestServices.js';
 import { createFileUriFromPathFromRoot, getRootName } from './searchTestCommon.js';
 

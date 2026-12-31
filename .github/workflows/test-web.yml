@@ -42,6 +42,11 @@ jobs:
                           - 'ide/**'
                       editor:
                           - 'web/editor/**'
+                          - 'web/src/vs/**'
+                          - 'web/src/ui/**'
+                          - 'web/src/*.ts'
+                          - 'web/src/validators.js'
+                          - 'web/src/workspace.html'
                           - 'web/src/platform/workspaces/**'
                           - 'web/src/platform/layouts/editor.tsx'
                           - 'web/src/platform/editor.css'

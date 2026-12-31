@@ -10,7 +10,7 @@ import {
     IWindowControlsOverlayPosition,
     IWindowControlsOverlayTitlebarRect,
     IWindowControlsOverlayViewport
-} from '../../../../../src/vs/base/browser/ui/contextview/windowControlsOverlay.js';
+} from '../../../../../../src/ui/base/contextview/windowControlsOverlay.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 
 suite('avoidWindowControlsOverlay', () => {

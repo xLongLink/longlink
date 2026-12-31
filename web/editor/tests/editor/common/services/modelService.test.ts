@@ -14,14 +14,14 @@ import { IConfigurationService } from '@vswork/platform/configuration/common/con
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { EditOperation } from '../../../../src/vs/editor/common/core/editOperation.js';
-import { Range } from '../../../../src/vs/editor/common/core/range.js';
-import { Selection } from '../../../../src/vs/editor/common/core/selection.js';
-import { StringBuilder } from '../../../../src/vs/editor/common/core/stringBuilder.js';
-import { DefaultEndOfLine, ITextBuffer, ITextBufferFactory, ITextSnapshot } from '../../../../src/vs/editor/common/model.js';
-import { createTextBuffer } from '../../../../src/vs/editor/common/model/textModel.js';
-import { IModelService } from '../../../../src/vs/editor/common/services/model.js';
-import { ModelService } from '../../../../src/vs/editor/common/services/modelService.js';
+import { EditOperation } from '../../../../../src/vs/editor/common/core/editOperation.js';
+import { Range } from '../../../../../src/vs/editor/common/core/range.js';
+import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
+import { StringBuilder } from '../../../../../src/vs/editor/common/core/stringBuilder.js';
+import { DefaultEndOfLine, ITextBuffer, ITextBufferFactory, ITextSnapshot } from '../../../../../src/vs/editor/common/model.js';
+import { createTextBuffer } from '../../../../../src/vs/editor/common/model/textModel.js';
+import { IModelService } from '../../../../../src/vs/editor/common/services/model.js';
+import { ModelService } from '../../../../../src/vs/editor/common/services/modelService.js';
 import { createModelServices, createTextModel } from '../testTextModel.js';
 
 const GENERATE_TESTS = false;

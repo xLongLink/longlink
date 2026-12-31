@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { $, append } from '@vswork/core/browser/dom.js';
-import { IconLabel } from '@vswork/core/browser/ui/iconLabel/iconLabel.js';
+import { IconLabel } from '@vswork/ui/base/iconLabel/iconLabel.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ILanguageService } from '@vswork/editor/common/languages/language.js';

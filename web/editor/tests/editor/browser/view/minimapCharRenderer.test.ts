@@ -7,9 +7,9 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { MinimapCharRendererFactory } from '../../../../src/vs/editor/browser/viewParts/minimap/minimapCharRendererFactory.js';
-import { Constants } from '../../../../src/vs/editor/browser/viewParts/minimap/minimapCharSheet.js';
-import { RGBA8 } from '../../../../src/vs/editor/common/core/misc/rgba.js';
+import { MinimapCharRendererFactory } from '../../../../../src/vs/editor/browser/viewParts/minimap/minimapCharRendererFactory.js';
+import { Constants } from '../../../../../src/vs/editor/browser/viewParts/minimap/minimapCharSheet.js';
+import { RGBA8 } from '../../../../../src/vs/editor/common/core/misc/rgba.js';
 
 suite('MinimapCharRenderer', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

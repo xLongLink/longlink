@@ -4,24 +4,24 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as DOM from '@vswork/core/browser/dom.js';
-import { ActionBar, ActionsOrientation } from '@vswork/core/browser/ui/actionbar/actionbar.js';
-import { HorizontalDirection, VerticalDirection } from '@vswork/core/browser/ui/menu/menu.js';
-import { MenuBar } from '@vswork/core/browser/ui/menu/menubar.js';
+import { ActionBar, ActionsOrientation } from '@vswork/ui/base/actionbar/actionbar.js';
+import { HorizontalDirection, VerticalDirection } from '@vswork/ui/base/menu/menu.js';
+import { MenuBar } from '@vswork/ui/base/menu/menubar.js';
 import { Action, Separator } from '@vswork/core/common/actions.js';
 import { Codicon } from '@vswork/core/common/codicons.js';
 import { combinedDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { defaultMenuStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 
-import { ActivitybarPart } from '../../../../src/vs/workbench/browser/parts/activitybar/activitybarPart.js';
+import { ActivitybarPart } from '../../../../../src/vs/workbench/browser/parts/activitybar/activitybarPart.js';
 import { ComponentFixtureContext, defineComponentFixture, defineThemedFixtureGroup } from './fixtureUtils.js';
 
-import '../../../../src/vs/workbench/browser/media/floatingPanels.css';
-import '../../../../src/vs/workbench/browser/parts/activitybar/media/activitybarpart.css';
-import '../../../../src/vs/workbench/browser/parts/activitybar/media/activityaction.css';
-import '../../../../src/vs/workbench/browser/parts/titlebar/media/menubarControl.css';
-import '../../../../src/vs/workbench/contrib/modernUI/browser/media/activityBar.css';
-import '../../../../src/vs/workbench/contrib/modernUI/browser/media/roundedCorners.css';
+import '../../../../../src/vs/workbench/browser/media/floatingPanels.css';
+import '../../../../../src/vs/workbench/browser/parts/activitybar/media/activitybarpart.css';
+import '../../../../../src/vs/workbench/browser/parts/activitybar/media/activityaction.css';
+import '../../../../../src/vs/workbench/browser/parts/titlebar/media/menubarControl.css';
+import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/activityBar.css';
+import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/roundedCorners.css';
 
 function renderActivityBarMenu({ container, disposableStore }: ComponentFixtureContext, compact: boolean): void {
     container.style.width = '560px';

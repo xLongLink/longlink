@@ -10,7 +10,7 @@ import { URI } from '@vswork/core/common/uri.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { AbstractExtensionManagementService } from '../../../../src/vs/platform/extensionManagement/common/abstractExtensionManagementService.js';
+import { AbstractExtensionManagementService } from '../../../../../src/vs/platform/extensionManagement/common/abstractExtensionManagementService.js';
 import {
     EXTENSION_IDENTIFIER_PATTERN,
     EXTENSION_PUBLISHER_IDENTIFIER_PATTERN,
@@ -23,18 +23,18 @@ import {
     IExtensionGalleryService,
     IExtensionsControlManifest,
     IGalleryExtension
-} from '../../../../src/vs/platform/extensionManagement/common/extensionManagement.js';
+} from '../../../../../src/vs/platform/extensionManagement/common/extensionManagement.js';
 import {
     ExtensionKey,
     getExtensionBlockedMessage
-} from '../../../../src/vs/platform/extensionManagement/common/extensionManagementUtil.js';
-import { TargetPlatform } from '../../../../src/vs/platform/extensions/common/extensions.js';
-import { NullLogService } from '../../../../src/vs/platform/log/common/log.js';
-import product from '../../../../src/vs/platform/product/common/product.js';
-import { IProductService } from '../../../../src/vs/platform/product/common/productService.js';
-import { NullTelemetryService } from '../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
-import { IUriIdentityService } from '../../../../src/vs/platform/uriIdentity/common/uriIdentity.js';
-import { IUserDataProfilesService } from '../../../../src/vs/platform/userDataProfile/common/userDataProfile.js';
+} from '../../../../../src/vs/platform/extensionManagement/common/extensionManagementUtil.js';
+import { TargetPlatform } from '../../../../../src/vs/platform/extensions/common/extensions.js';
+import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
+import product from '../../../../../src/vs/platform/product/common/product.js';
+import { IProductService } from '../../../../../src/vs/platform/product/common/productService.js';
+import { NullTelemetryService } from '../../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
+import { IUriIdentityService } from '../../../../../src/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUserDataProfilesService } from '../../../../../src/vs/platform/userDataProfile/common/userDataProfile.js';
 
 suite('Extension Identifier Pattern', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

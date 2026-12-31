@@ -7,8 +7,8 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { SandboxSettingsResolutionHelper } from '../../../../src/vs/platform/sandbox/common/sandboxSettingsResolutionHelper.js';
-import { AgentSandboxEnabledValue } from '../../../../src/vs/platform/sandbox/common/settings.js';
+import { SandboxSettingsResolutionHelper } from '../../../../../src/vs/platform/sandbox/common/sandboxSettingsResolutionHelper.js';
+import { AgentSandboxEnabledValue } from '../../../../../src/vs/platform/sandbox/common/settings.js';
 
 suite('SandboxSettingsResolutionHelper', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

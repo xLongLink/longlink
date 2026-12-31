@@ -22,21 +22,21 @@ import { Progress } from '@vswork/platform/progress/common/progress.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { SideBySideEditor } from '../../../../../src/vs/workbench/browser/parts/editor/sideBySideEditor.js';
-import { IVisibleEditorPane, SaveReason } from '../../../../../src/vs/workbench/common/editor.js';
+import { SideBySideEditor } from '../../../../../../src/vs/workbench/browser/parts/editor/sideBySideEditor.js';
+import { IVisibleEditorPane, SaveReason } from '../../../../../../src/vs/workbench/common/editor.js';
 import {
     CodeActionOnSaveParticipant,
     FinalNewLineParticipant,
     TrimFinalNewLinesParticipant,
     TrimWhitespaceParticipant
-} from '../../../../../src/vs/workbench/contrib/codeEditor/browser/saveParticipants.js';
-import { CustomEditorInput } from '../../../../../src/vs/workbench/contrib/customEditor/browser/customEditorInput.js';
-import { ICustomTextEditorNavigation } from '../../../../../src/vs/workbench/contrib/customEditor/common/customTextEditorNavigation.js';
-import { IOverlayWebview } from '../../../../../src/vs/workbench/contrib/webview/browser/webview.js';
-import { IEditorService } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { TextFileEditorModel } from '../../../../../src/vs/workbench/services/textfile/common/textFileEditorModel.js';
-import { TextFileEditorModelManager } from '../../../../../src/vs/workbench/services/textfile/common/textFileEditorModelManager.js';
-import { IResolvedTextFileEditorModel, snapshotToString } from '../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
+} from '../../../../../../src/vs/workbench/contrib/codeEditor/browser/saveParticipants.js';
+import { CustomEditorInput } from '../../../../../../src/vs/workbench/contrib/customEditor/browser/customEditorInput.js';
+import { ICustomTextEditorNavigation } from '../../../../../../src/vs/workbench/contrib/customEditor/common/customTextEditorNavigation.js';
+import { IOverlayWebview } from '../../../../../../src/vs/workbench/contrib/webview/browser/webview.js';
+import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { TextFileEditorModel } from '../../../../../../src/vs/workbench/services/textfile/common/textFileEditorModel.js';
+import { TextFileEditorModelManager } from '../../../../../../src/vs/workbench/services/textfile/common/textFileEditorModelManager.js';
+import { IResolvedTextFileEditorModel, snapshotToString } from '../../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
 import { TestServiceAccessor, workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 
 suite('Save Participants', function () {

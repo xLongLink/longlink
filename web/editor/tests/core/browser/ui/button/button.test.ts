@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { Button, unthemedButtonStyles } from '../../../../../src/vs/base/browser/ui/button/button.js';
+import { Button, unthemedButtonStyles } from '../../../../../../src/ui/base/button/button.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 
 suite('Button', () => {

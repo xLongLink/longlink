@@ -18,20 +18,20 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import {
     IDiffElementViewModelBase,
     SideBySideDiffElementViewModel
-} from '../../../../../../src/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
-import { IDiffEditorHeightCalculatorService } from '../../../../../../src/vs/workbench/contrib/notebook/browser/diff/editorHeightCalculator.js';
-import { NotebookDiffEditorEventDispatcher } from '../../../../../../src/vs/workbench/contrib/notebook/browser/diff/eventDispatcher.js';
+} from '../../../../../../../src/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
+import { IDiffEditorHeightCalculatorService } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/diff/editorHeightCalculator.js';
+import { NotebookDiffEditorEventDispatcher } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/diff/eventDispatcher.js';
 import {
     INotebookDiffViewModel,
     INotebookDiffViewModelUpdateEvent
-} from '../../../../../../src/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
+} from '../../../../../../../src/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
 import {
     NotebookDiffViewModel,
     prettyChanges
-} from '../../../../../../src/vs/workbench/contrib/notebook/browser/diff/notebookDiffViewModel.js';
-import { CellKind, INotebookTextModel } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { INotebookService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
-import { INotebookEditorWorkerService } from '../../../../../../src/vs/workbench/contrib/notebook/common/services/notebookWorkerService.js';
+} from '../../../../../../../src/vs/workbench/contrib/notebook/browser/diff/notebookDiffViewModel.js';
+import { CellKind, INotebookTextModel } from '../../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookService } from '../../../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
+import { INotebookEditorWorkerService } from '../../../../../../../src/vs/workbench/contrib/notebook/common/services/notebookWorkerService.js';
 import { withTestNotebookDiffModel } from '../testNotebookEditor.js';
 
 class CellSequence implements ISequence {

@@ -25,16 +25,16 @@ import {
 import {
     IExternalUriOpener,
     IExternalUriOpenerService
-} from '../../../../../src/vs/workbench/contrib/externalUriOpener/common/externalUriOpenerService.js';
+} from '../../../../../../src/vs/workbench/contrib/externalUriOpener/common/externalUriOpenerService.js';
 import {
     isCandidateRemappedTunnelLocalEndpoint,
     OnAutoForwardedAction
-} from '../../../../../src/vs/workbench/contrib/remote/browser/remoteExplorer.js';
-import { OpenPortInPreviewAction, TunnelPanel } from '../../../../../src/vs/workbench/contrib/remote/browser/tunnelView.js';
-import { IHostService } from '../../../../../src/vs/workbench/services/host/browser/host.js';
-import { NotificationService } from '../../../../../src/vs/workbench/services/notification/common/notificationService.js';
-import { IRemoteExplorerService } from '../../../../../src/vs/workbench/services/remote/common/remoteExplorerService.js';
-import { Tunnel, TunnelModel } from '../../../../../src/vs/workbench/services/remote/common/tunnelModel.js';
+} from '../../../../../../src/vs/workbench/contrib/remote/browser/remoteExplorer.js';
+import { OpenPortInPreviewAction, TunnelPanel } from '../../../../../../src/vs/workbench/contrib/remote/browser/tunnelView.js';
+import { IHostService } from '../../../../../../src/vs/workbench/services/host/browser/host.js';
+import { NotificationService } from '../../../../../../src/vs/workbench/services/notification/common/notificationService.js';
+import { IRemoteExplorerService } from '../../../../../../src/vs/workbench/services/remote/common/remoteExplorerService.js';
+import { Tunnel, TunnelModel } from '../../../../../../src/vs/workbench/services/remote/common/tunnelModel.js';
 
 suite('AutomaticPortForwarding', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

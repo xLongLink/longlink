@@ -14,22 +14,22 @@ import { Command } from '@vswork/editor/common/languages.js';
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 import sinon from 'sinon';
 
-import { MainThreadStatusBar } from '../../../../src/vs/workbench/api/browser/mainThreadStatusBar.js';
+import { MainThreadStatusBar } from '../../../../../src/vs/workbench/api/browser/mainThreadStatusBar.js';
 import {
     IExtensionStatusBarItemService,
     StatusBarUpdateKind
-} from '../../../../src/vs/workbench/api/browser/statusBarExtensionPoint.js';
+} from '../../../../../src/vs/workbench/api/browser/statusBarExtensionPoint.js';
 import {
     ExtHostContext,
     ExtHostStatusBarShape,
     ICommandDto,
     MainThreadCommandsShape,
     MainThreadStatusBarShape
-} from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostCommands } from '../../../../src/vs/workbench/api/common/extHostCommands.js';
-import { ExtHostStatusBarEntry } from '../../../../src/vs/workbench/api/common/extHostStatusBar.js';
-import { IExtHostTelemetry } from '../../../../src/vs/workbench/api/common/extHostTelemetry.js';
-import { nullExtensionDescription } from '../../../../src/vs/workbench/services/extensions/common/extensions.js';
+} from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostCommands } from '../../../../../src/vs/workbench/api/common/extHostCommands.js';
+import { ExtHostStatusBarEntry } from '../../../../../src/vs/workbench/api/common/extHostStatusBar.js';
+import { IExtHostTelemetry } from '../../../../../src/vs/workbench/api/common/extHostTelemetry.js';
+import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 import { SingleProxyRPCProtocol, TestRPCProtocol } from '../common/testRPCProtocol.js';
 
 suite('ExtHostStatusBar command lifetime', () => {

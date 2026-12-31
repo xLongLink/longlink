@@ -167,7 +167,7 @@ suite('SVG finishing', () => {
 
     test('preserves representative product assets', async (context) => {
         const { outDir } = await createFixture(context);
-        const sourceRoot = path.resolve(import.meta.dirname, '../..');
+        const sourceRoot = path.resolve(import.meta.dirname, '../../..');
         const examples = [
             'src/vs/workbench/browser/media/code-icon.svg',
             'src/vs/workbench/browser/parts/editor/media/letterpress-dark.svg',

@@ -10,10 +10,10 @@ import { KeyChord, KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import { OS } from '@vswork/core/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ContextKeyExpr, ContextKeyExpression, IContext } from '../../../../src/vs/platform/contextkey/common/contextkey.js';
-import { KeybindingResolver, ResultKind } from '../../../../src/vs/platform/keybinding/common/keybindingResolver.js';
-import { ResolvedKeybindingItem } from '../../../../src/vs/platform/keybinding/common/resolvedKeybindingItem.js';
-import { USLayoutResolvedKeybinding } from '../../../../src/vs/platform/keybinding/common/usLayoutResolvedKeybinding.js';
+import { ContextKeyExpr, ContextKeyExpression, IContext } from '../../../../../src/vs/platform/contextkey/common/contextkey.js';
+import { KeybindingResolver, ResultKind } from '../../../../../src/vs/platform/keybinding/common/keybindingResolver.js';
+import { ResolvedKeybindingItem } from '../../../../../src/vs/platform/keybinding/common/resolvedKeybindingItem.js';
+import { USLayoutResolvedKeybinding } from '../../../../../src/vs/platform/keybinding/common/usLayoutResolvedKeybinding.js';
 import { createContext } from '../../contextkey/common/testContext.js';
 import { createUSLayoutResolvedKeybinding } from './keybindingsTestUtils.js';
 

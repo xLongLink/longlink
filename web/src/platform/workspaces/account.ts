@@ -4,8 +4,7 @@ import { useEffect, useState } from 'react';
 import { useSingleFlight } from '@/lib/hooks/use-single-flight';
 import { clearSessionQueries, currentUserKey } from '@/lib/react-query';
 import { signOutAccount, useCurrentUser } from '@/platform/hooks/use-user';
-
-import type { Session } from '../../../editor/src/session';
+import type { Session } from '@/session';
 
 export function useWorkspaceAccount() {
     const { data: user } = useCurrentUser();

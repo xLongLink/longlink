@@ -9,8 +9,8 @@ import type { Terminal } from '@xterm/xterm';
 import type {
     IDetachedTerminalInstance,
     IDetachedXTermOptions
-} from '../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
-import type { ITerminalFont } from '../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
+} from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
+import type { ITerminalFont } from '../../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
 
 /**
  * Creates a fake detached terminal instance backed by a real raw xterm.js terminal so mirror

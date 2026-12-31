@@ -10,8 +10,8 @@ import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
 import { InstantiationService } from '@vswork/platform/instantiation/common/instantiationService.js';
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 
-import { CommandService } from '../../../../../src/vs/workbench/services/commands/common/commandService.js';
-import { NullExtensionService } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+import { CommandService } from '../../../../../../src/vs/workbench/services/commands/common/commandService.js';
+import { NullExtensionService } from '../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 
 suite('CommandService', function () {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

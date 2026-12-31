@@ -11,7 +11,7 @@ import {
     isLoopbackHost,
     parseAuthorityWithOptionalPort,
     parseAuthorityWithPort
-} from '../../../../src/vs/platform/remote/common/remoteHosts.js';
+} from '../../../../../src/vs/platform/remote/common/remoteHosts.js';
 
 suite('remoteHosts', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

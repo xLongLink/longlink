@@ -11,8 +11,8 @@ import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
 
-import { SpeechService } from '../../../../../src/vs/workbench/contrib/speech/browser/speechService.js';
-import { IExtensionService } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+import { SpeechService } from '../../../../../../src/vs/workbench/contrib/speech/browser/speechService.js';
+import { IExtensionService } from '../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 
 suite('Voice live session bridge', () => {

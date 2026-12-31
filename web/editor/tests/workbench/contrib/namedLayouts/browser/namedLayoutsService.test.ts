@@ -25,30 +25,30 @@ import {
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { IPaneComposite } from '../../../../../src/vs/workbench/common/panecomposite.js';
-import { IViewDescriptorService, ViewContainer, ViewContainerLocation } from '../../../../../src/vs/workbench/common/views.js';
-import { NAMED_LAYOUTS_ENABLED_SETTING } from '../../../../../src/vs/workbench/contrib/namedLayouts/browser/namedLayouts.js';
+import { IPaneComposite } from '../../../../../../src/vs/workbench/common/panecomposite.js';
+import { IViewDescriptorService, ViewContainer, ViewContainerLocation } from '../../../../../../src/vs/workbench/common/views.js';
+import { NAMED_LAYOUTS_ENABLED_SETTING } from '../../../../../../src/vs/workbench/contrib/namedLayouts/browser/namedLayouts.js';
 import {
     NamedLayoutsService,
     shareProfilePinnedViewContainersUnlessNamedLayoutActive
-} from '../../../../../src/vs/workbench/contrib/namedLayouts/browser/namedLayoutsService.js';
-import { ILayoutSettings } from '../../../../../src/vs/workbench/services/configuration/common/configuration.js';
+} from '../../../../../../src/vs/workbench/contrib/namedLayouts/browser/namedLayoutsService.js';
+import { ILayoutSettings } from '../../../../../../src/vs/workbench/services/configuration/common/configuration.js';
 import {
     EditorGroupLayout,
     GroupOrientation,
     IEditorGroupsService,
     IEditorPart
-} from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IExtensionService } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+} from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IExtensionService } from '../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 import {
     IPartsLayoutState,
     IWorkbenchLayoutService,
     Position
-} from '../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
+} from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
 import {
     IPaneCompositePartService,
     IPinnedViewContainerState
-} from '../../../../../src/vs/workbench/services/panecomposite/browser/panecomposite.js';
+} from '../../../../../../src/vs/workbench/services/panecomposite/browser/panecomposite.js';
 import { TestStorageService } from '../../../common/workbenchTestServices.js';
 
 suite('NamedLayoutsService', () => {

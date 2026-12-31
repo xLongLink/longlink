@@ -8,7 +8,7 @@ import { MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import * as matchers from '../../../../../src/vs/workbench/contrib/tasks/common/problemMatcher.js';
+import * as matchers from '../../../../../../src/vs/workbench/contrib/tasks/common/problemMatcher.js';
 
 class ProblemReporter implements IProblemReporter {
     private _validationStatus: ValidationStatus;

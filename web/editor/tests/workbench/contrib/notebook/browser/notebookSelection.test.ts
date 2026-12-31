@@ -11,13 +11,13 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { ILanguageService } from '@vswork/editor/common/languages/language.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { runDeleteAction } from '../../../../../src/vs/workbench/contrib/notebook/browser/controller/cellOperations.js';
-import { NotebookCellSelectionCollection } from '../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/cellSelectionCollection.js';
+import { runDeleteAction } from '../../../../../../src/vs/workbench/contrib/notebook/browser/controller/cellOperations.js';
+import { NotebookCellSelectionCollection } from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/cellSelectionCollection.js';
 import {
     FoldingModel,
     updateFoldingStateAtIndex
-} from '../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
-import { CellEditType, CellKind, SelectionStateType } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
+import { CellEditType, CellKind, SelectionStateType } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import { createNotebookCellList, setupInstantiationService, TestCell, withTestNotebook } from './testNotebookEditor.js';
 
 suite('NotebookSelection', () => {

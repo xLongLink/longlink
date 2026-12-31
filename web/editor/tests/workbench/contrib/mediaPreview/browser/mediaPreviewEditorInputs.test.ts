@@ -34,43 +34,43 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 import sinon from 'sinon';
 
-import { SideBySideEditor } from '../../../../../src/vs/workbench/browser/parts/editor/sideBySideEditor.js';
+import { SideBySideEditor } from '../../../../../../src/vs/workbench/browser/parts/editor/sideBySideEditor.js';
 import {
     EditorCloseContext,
     EditorInputCapabilities,
     IEditorCloseEvent,
     IVisibleEditorPane
-} from '../../../../../src/vs/workbench/common/editor.js';
-import { DiffEditorInput } from '../../../../../src/vs/workbench/common/editor/diffEditorInput.js';
-import { EditorInput } from '../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { isCustomEditorCompatibleInput } from '../../../../../src/vs/workbench/contrib/customEditor/common/customEditor.js';
-import { ImagePreviewEditorInput } from '../../../../../src/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditorInput.js';
+} from '../../../../../../src/vs/workbench/common/editor.js';
+import { DiffEditorInput } from '../../../../../../src/vs/workbench/common/editor/diffEditorInput.js';
+import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
+import { isCustomEditorCompatibleInput } from '../../../../../../src/vs/workbench/contrib/customEditor/common/customEditor.js';
+import { ImagePreviewEditorInput } from '../../../../../../src/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditorInput.js';
 import {
     MediaPlayerEditorInput,
     MediaPlayerKind
-} from '../../../../../src/vs/workbench/contrib/mediaPreview/browser/mediaPlayerEditorInput.js';
+} from '../../../../../../src/vs/workbench/contrib/mediaPreview/browser/mediaPlayerEditorInput.js';
 import {
     AUDIO_PREVIEW_EDITOR_ID,
     IMAGE_PREVIEW_EDITOR_ID,
     VIDEO_PREVIEW_EDITOR_ID
-} from '../../../../../src/vs/workbench/contrib/mediaPreview/common/mediaPreview.js';
+} from '../../../../../../src/vs/workbench/contrib/mediaPreview/common/mediaPreview.js';
 import {
     IOverlayWebview,
     IWebviewService,
     WebviewMessageReceivedEvent
-} from '../../../../../src/vs/workbench/contrib/webview/browser/webview.js';
+} from '../../../../../../src/vs/workbench/contrib/webview/browser/webview.js';
 import {
     IEditorGroup,
     IEditorGroupsService,
     IModalEditorPart
-} from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     IEditorService,
     MODAL_GROUP,
     PreferredGroup,
     USE_MODAL_EDITOR_SETTING
-} from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../../../../src/vs/workbench/services/environment/common/environmentService.js';
+} from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
 import { TestFileDialogService, workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 import { TestFileService } from '../../../common/workbenchTestServices.js';
 import { uint16LE, wav, webm } from '../common/mediaTestFiles.js';

@@ -6,7 +6,7 @@
 import assert from 'assert';
 
 import { $, append } from '@vswork/core/browser/dom.js';
-import { isManagedHoverTooltipHTMLElement } from '@vswork/core/browser/ui/hover/hover.js';
+import { isManagedHoverTooltipHTMLElement } from '@vswork/ui/base/hover/hover.js';
 import { mainWindow } from '@vswork/core/browser/window.js';
 import { toAction } from '@vswork/core/common/actions.js';
 import { DeferredPromise, timeout } from '@vswork/core/common/async.js';
@@ -14,8 +14,8 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { toDisposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ChatPillHoverCache, createChatPillHover, IChatPillHoverContent } from '../../../src/vs/workbench/browser/chatPillHover.js';
-import { getChatPillLocationHover, IChatPillEntry } from '../../../src/vs/workbench/browser/chatPills.js';
+import { ChatPillHoverCache, createChatPillHover, IChatPillHoverContent } from '../../../../src/vs/workbench/browser/chatPillHover.js';
+import { getChatPillLocationHover, IChatPillEntry } from '../../../../src/vs/workbench/browser/chatPills.js';
 
 suite('ChatPillHover', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

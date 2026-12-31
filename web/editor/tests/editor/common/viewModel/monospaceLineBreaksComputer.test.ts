@@ -6,15 +6,15 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { EditorOptions, WrappingIndent } from '../../../../src/vs/editor/common/config/editorOptions.js';
-import { FontInfo } from '../../../../src/vs/editor/common/config/fontInfo.js';
+import { EditorOptions, WrappingIndent } from '../../../../../src/vs/editor/common/config/editorOptions.js';
+import { FontInfo } from '../../../../../src/vs/editor/common/config/fontInfo.js';
 import {
     ILineBreaksComputerContext,
     ILineBreaksComputerFactory,
     ModelLineProjectionData
-} from '../../../../src/vs/editor/common/modelLineProjectionData.js';
-import { LineInjectedText } from '../../../../src/vs/editor/common/textModelEvents.js';
-import { MonospaceLineBreaksComputerFactory } from '../../../../src/vs/editor/common/viewModel/monospaceLineBreaksComputer.js';
+} from '../../../../../src/vs/editor/common/modelLineProjectionData.js';
+import { LineInjectedText } from '../../../../../src/vs/editor/common/textModelEvents.js';
+import { MonospaceLineBreaksComputerFactory } from '../../../../../src/vs/editor/common/viewModel/monospaceLineBreaksComputer.js';
 
 function parseAnnotatedText(annotatedText: string): { text: string; indices: number[] } {
     let text = '';

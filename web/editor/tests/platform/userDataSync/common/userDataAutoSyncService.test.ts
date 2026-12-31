@@ -11,18 +11,18 @@ import { joinPath } from '@vswork/core/common/resources.js';
 import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IEnvironmentService } from '../../../../src/vs/platform/environment/common/environment.js';
-import { IFileService } from '../../../../src/vs/platform/files/common/files.js';
-import { IUserDataProfilesService } from '../../../../src/vs/platform/userDataProfile/common/userDataProfile.js';
-import { UserDataAutoSyncService } from '../../../../src/vs/platform/userDataSync/common/userDataAutoSyncService.js';
+import { IEnvironmentService } from '../../../../../src/vs/platform/environment/common/environment.js';
+import { IFileService } from '../../../../../src/vs/platform/files/common/files.js';
+import { IUserDataProfilesService } from '../../../../../src/vs/platform/userDataProfile/common/userDataProfile.js';
+import { UserDataAutoSyncService } from '../../../../../src/vs/platform/userDataSync/common/userDataAutoSyncService.js';
 import {
     IUserDataSyncService,
     SyncResource,
     UserDataAutoSyncError,
     UserDataSyncErrorCode,
     UserDataSyncStoreError
-} from '../../../../src/vs/platform/userDataSync/common/userDataSync.js';
-import { IUserDataSyncMachinesService } from '../../../../src/vs/platform/userDataSync/common/userDataSyncMachines.js';
+} from '../../../../../src/vs/platform/userDataSync/common/userDataSync.js';
+import { IUserDataSyncMachinesService } from '../../../../../src/vs/platform/userDataSync/common/userDataSyncMachines.js';
 import { UserDataSyncClient, UserDataSyncTestServer } from './userDataSyncClient.js';
 
 class TestUserDataAutoSyncService extends UserDataAutoSyncService {

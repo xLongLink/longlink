@@ -10,7 +10,7 @@ import { extUri } from '@vswork/core/common/resources.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { BoundModelReferenceCollection } from '../../../../src/vs/workbench/api/browser/mainThreadDocuments.js';
+import { BoundModelReferenceCollection } from '../../../../../src/vs/workbench/api/browser/mainThreadDocuments.js';
 
 suite('BoundModelReferenceCollection', function () {
     let col: BoundModelReferenceCollection;

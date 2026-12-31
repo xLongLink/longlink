@@ -34,12 +34,12 @@ import { stub } from 'sinon';
 import {
     WorkspaceTrustRequestHandler,
     WorkspaceTrustUXHandler
-} from '../../../../../src/vs/workbench/contrib/workspace/browser/workspace.contribution.js';
-import { IBannerService } from '../../../../../src/vs/workbench/services/banner/browser/bannerService.js';
-import { IWorkbenchEnvironmentService } from '../../../../../src/vs/workbench/services/environment/common/environmentService.js';
-import { IHostService } from '../../../../../src/vs/workbench/services/host/browser/host.js';
-import { IRemoteAgentService } from '../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
-import { IStatusbarService } from '../../../../../src/vs/workbench/services/statusbar/browser/statusbar.js';
+} from '../../../../../../src/vs/workbench/contrib/workspace/browser/workspace.contribution.js';
+import { IBannerService } from '../../../../../../src/vs/workbench/services/banner/browser/bannerService.js';
+import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
+import { IHostService } from '../../../../../../src/vs/workbench/services/host/browser/host.js';
+import { IRemoteAgentService } from '../../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
+import { IStatusbarService } from '../../../../../../src/vs/workbench/services/statusbar/browser/statusbar.js';
 import { TestContextService, TestWorkspaceTrustManagementService } from '../../../common/workbenchTestServices.js';
 
 suite('WorkspaceTrustRequestHandler', () => {

@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import * as glob from '../../../src/vs/base/common/glob.js';
-import { sep } from '../../../src/vs/base/common/path.js';
-import { isLinux, isMacintosh, isWindows } from '../../../src/vs/base/common/platform.js';
-import { URI } from '../../../src/vs/base/common/uri.js';
+import * as glob from '../../../../src/vs/base/common/glob.js';
+import { sep } from '../../../../src/vs/base/common/path.js';
+import { isLinux, isMacintosh, isWindows } from '../../../../src/vs/base/common/platform.js';
+import { URI } from '../../../../src/vs/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 suite('Glob', () => {
