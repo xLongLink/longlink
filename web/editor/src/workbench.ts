@@ -1,3 +1,4 @@
+import type { WorkspaceFrame } from './client';
 import { Connection, workspaceChats } from './connection';
 import { type Engine, type Resource, workspaceFiles } from './files';
 import { workspaceGit } from './git';
@@ -182,6 +183,7 @@ function start<T extends { commands: object[] }>(engine: Engine, folderUri: Reso
     const switchProject = { id: 'vswork.projects', label: 'Switch Project', handler: session.projects };
     const location = folderUri.authority;
     engine.create(document.body, {
+        platformAccount: (window.frameElement as WorkspaceFrame | null)?.account,
         workspaceProvider: { workspace: { folderUri }, trusted: false, open: () => Promise.resolve(false) },
         configurationDefaults,
         ...options,

@@ -145,12 +145,6 @@ const [font, glyphs, associations, colors] = await Promise.all([
     readStyle('components/icons/mapping.less'),
     readStyle('ui-variables.less')
 ]);
-const licensePath = path.resolve(import.meta.dirname, '../../../../../LICENSE.editor');
-const license = await fs.readFile(licensePath, 'utf8');
-const section = /^(seti-ui \S+ https:\/\/github\.com\/jesseweed\/seti-ui )[a-f0-9]{40}/m;
-if (!section.test(license)) {
-    throw new Error('Missing Seti commit in LICENSE');
-}
 
 const def2Content = dictionary();
 const ext2Def = dictionary();
@@ -285,8 +279,4 @@ const res = {
 addVSWorkIcons(res);
 await fs.writeFile(path.join(root, 'icons/seti.woff'), font);
 await fs.writeFile(path.join(root, 'icons/vs-seti-icon-theme.json'), JSON.stringify(res, null, '\t'));
-await fs.writeFile(
-    licensePath,
-    license.replace(section, (_, prefix: string) => prefix + sha)
-);
 console.log('Updated to jesseweed/seti-ui@' + sha.slice(0, 7));

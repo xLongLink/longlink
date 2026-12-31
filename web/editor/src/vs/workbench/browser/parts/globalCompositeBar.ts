@@ -63,6 +63,7 @@ import {
     IAuthenticationService,
     INTERNAL_AUTH_PROVIDER_PREFIX
 } from '../../services/authentication/common/authentication.js';
+import { IBrowserWorkbenchEnvironmentService } from '../../services/environment/browser/environmentService.js';
 import { ILifecycleService, LifecyclePhase } from '../../services/lifecycle/common/lifecycle.js';
 import { IUserDataProfileService } from '../../services/userDataProfile/common/userDataProfile.js';
 import { WORKBENCH_MENU_MOTION_CLASS, workbenchMenuCloseAnimation } from '../actions/menuMotion.js';
@@ -147,6 +148,7 @@ export class AccountsActivityActionViewItem extends CompositeBarActionViewItem {
         getCurrentAuthenticationSessionInfo(this.secretStorageService, this.productService)
     );
     private avatarImg: HTMLImageElement | undefined;
+    private readonly platformAccount;
 
     constructor(
         private readonly contextMenuActionsProvider: () => IAction[],
@@ -198,6 +200,12 @@ export class AccountsActivityActionViewItem extends CompositeBarActionViewItem {
         );
 
         this._register(action);
+        this.platformAccount = instantiationService.invokeFunction(
+            (accessor) => accessor.get(IBrowserWorkbenchEnvironmentService).options?.platformAccount
+        );
+        if (this.platformAccount) {
+            this._register(addDisposableListener(this.platformAccount, 'change', () => this.updateAvatar()));
+        }
 
         this._register(
             this.userDataProfileService.onDidChangeCurrentProfile(() => {
@@ -408,11 +416,23 @@ export class AccountsActivityActionViewItem extends CompositeBarActionViewItem {
         this.avatarImg.style.display = 'none';
         this.avatarImg.onerror = () => {
             this.avatarImg!.style.display = 'none';
-            this.label.classList.remove('has-avatar');
+            this.showInitials();
         };
         append(this.label, this.avatarImg);
 
         this.updateAvatar();
+    }
+
+    private showInitials(): void {
+        const user = this.platformAccount?.user;
+        this.label.classList.toggle('has-avatar', !!user);
+        if (!user) return;
+        const words = (user.name.trim() || user.email).split(/\s+/);
+        const initials = words.length > 1 ? [words[0], words[words.length - 1]] : words;
+        this.label.dataset.initials = initials
+            .map((word) => Array.from(word)[0])
+            .join('')
+            .toUpperCase();
     }
 
     private updateAvatar(): void {
@@ -421,7 +441,19 @@ export class AccountsActivityActionViewItem extends CompositeBarActionViewItem {
         }
 
         let avatarIcon: URI | undefined;
+        delete this.label.dataset.initials;
         if (this.configurationService.getValue<boolean>(ACCOUNTS_AVATAR_SETTING)) {
+            const user = this.platformAccount?.user;
+            if (user) {
+                this.label.classList.add('has-avatar');
+                this.avatarImg.style.display = user.avatar ? '' : 'none';
+                if (user.avatar) this.avatarImg.src = user.avatar;
+                else {
+                    this.avatarImg.removeAttribute('src');
+                    this.showInitials();
+                }
+                return;
+            }
             avatarIcon = this.getDefaultAccountAvatarIcon();
             if (!avatarIcon) {
                 for (const accounts of this.groupedAccounts.values()) {
@@ -659,6 +691,28 @@ export class AccountsActivityActionViewItem extends CompositeBarActionViewItem {
 
         appendCommandGroups(remainingCommandGroups);
 
+        const account = this.platformAccount;
+        if (account?.user) {
+            menus = Separator.join(
+                [
+                    disposables.add(new Action('platform.name', account.user.name, undefined, false)),
+                    disposables.add(new Action('platform.email', account.user.email, undefined, false)),
+                    toAction({
+                        id: 'platform.settings',
+                        label: localize('platformSettings', 'Account Settings'),
+                        run: () => {
+                            getWindow(this.label).open('/user/settings', '_blank', 'noopener');
+                        }
+                    }),
+                    toAction({
+                        id: 'platform.logout',
+                        label: localize('platformSignOut', 'Sign Out'),
+                        run: () => account.signOut()
+                    })
+                ],
+                menus
+            );
+        }
         return Separator.join(menus, getActionBarActions(settings.getActions({ renderShortTitle: true })).secondary);
     }
 

@@ -13,3 +13,15 @@
 	object-fit: cover;
 	border-radius: var(--vscode-cornerRadius-circle);
 }
+
+.monaco-workbench .monaco-action-bar .action-label.has-avatar[data-initials]::after {
+	content: attr(data-initials);
+	display: grid;
+	place-items: center;
+	width: 2em;
+	height: 2em;
+	border-radius: var(--vscode-cornerRadius-circle);
+	background: var(--vscode-badge-background);
+	color: var(--vscode-badge-foreground);
+	font: 600 0.5em var(--vscode-font-family, system-ui);
+}
