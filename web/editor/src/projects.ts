@@ -1,3 +1,4 @@
+import { PlatformAccount } from './account';
 import type { WorkspaceFrame } from './client';
 import { discover, endpoint } from './connection';
 import type { Project, Session } from './workbench';
@@ -45,7 +46,13 @@ function tile(name: string, action: () => void | Promise<void>, state: string) {
 }
 
 const remoteTiles = new Map<string, HTMLDivElement | WorkspaceFrame>();
-const launcher = document.createElement('iframe');
+const account = new PlatformAccount(VSWORK_DEV ? 'http://localhost:8000' : location.origin);
+void account.refresh();
+document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) void account.refresh();
+});
+const launcher: WorkspaceFrame = document.createElement('iframe');
+launcher.account = account;
 launcher.id = 'projects-window';
 launcher.title = 'Projects';
 launcher.src = './';
@@ -155,6 +162,7 @@ async function bootWorkspace(frame: WorkspaceFrame, session: Session) {
 async function launch(project: Project) {
     status.textContent = 'Opening…';
     const frame: WorkspaceFrame = document.createElement('iframe');
+    frame.account = account;
     const {
         origin,
         workspace: { name }
