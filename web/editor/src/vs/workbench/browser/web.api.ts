@@ -277,6 +277,7 @@ export interface IWorkbenchConstructionOptions {
         resource?: URI,
         value?: string
     ) => Promise<GitStatus | { output: string }>;
+    readonly workspacePackages?: (folder: URI) => Promise<Record<string, string>>;
     readonly workspaceSearch?: (
         folder: URI,
         query: Omit<Extract<Operation, { op: 'search' }>, 'op' | 'path'>,

@@ -4,7 +4,7 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { MarkdownString } from '@vswork/core/common/htmlContent.js';
 import { createScanner, getLocation, SyntaxKind } from '@vswork/core/common/jsonc-parser.js';
 import { combinedDisposable } from '@vswork/core/common/lifecycle.js';
-import { dirname, joinPath } from '@vswork/core/common/resources.js';
+import { dirname } from '@vswork/core/common/resources.js';
 import { isRecord, isValidNPMName, registryPackage, stringField } from '@vswork/core/common/webLanguages.js';
 import { localize } from '@vswork/core/nls.js';
 import { Position } from '@vswork/editor/common/core/position.js';
@@ -14,8 +14,8 @@ import { ITextModel } from '@vswork/editor/common/model.js';
 import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { ConfigurationScope, Extensions, IConfigurationRegistry } from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
+import type { IWorkbenchConstructionOptions } from '../../../browser/web.api.js';
 
 const sections = new Set(['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies', 'catalog']);
 const setting = 'npm.fetchOnlinePackageInfo';
@@ -33,21 +33,6 @@ function dependency(model: ITextModel, cursor: Position) {
     scanner.setPosition(end);
     const next = scanner.scan();
     return { name, isAtPropertyKey, next, range: Range.fromPositions(model.getPositionAt(start), model.getPositionAt(end)) };
-}
-
-function lockedPackages(lock: unknown) {
-    const packages = new Map<string, string>();
-    if (!isRecord(lock)) return packages;
-    const modern = isRecord(lock.packages);
-    const entries = modern ? lock.packages : lock.dependencies;
-    if (!isRecord(entries)) return packages;
-    for (const [path, entry] of Object.entries(entries)) {
-        if (modern && !path.startsWith('node_modules/')) continue;
-        const name = modern ? path.slice('node_modules/'.length) : path;
-        const version = stringField(entry, 'version');
-        if (version && isValidNPMName(name)) packages.set(name, version);
-    }
-    return packages;
 }
 
 async function registry(path: string, token: CancellationToken): Promise<unknown> {
@@ -68,7 +53,7 @@ async function registry(path: string, token: CancellationToken): Promise<unknown
     return undefined;
 }
 
-export function registerPackageJson(features: ILanguageFeaturesService, config: IConfigurationService, files: IFileService) {
+export function registerPackageJson(features: ILanguageFeaturesService, config: IConfigurationService, load: IWorkbenchConstructionOptions['workspacePackages']) {
     const selector = { language: 'json', pattern: '**/package.json' };
     const online = () => config.getValue<boolean>(setting) === true;
     const settings = Registry.as<IConfigurationRegistry>(Extensions.Configuration);
@@ -83,9 +68,9 @@ export function registerPackageJson(features: ILanguageFeaturesService, config: 
 
     async function readLock(model: ITextModel, token: CancellationToken) {
         try {
-            const resource = joinPath(dirname(model.uri), 'package-lock.json');
-            const data = await files.readFile(resource, { limits: { size: 5 * 1024 * 1024 } }, token);
-            return lockedPackages(JSON.parse(data.value.toString()));
+            if (!load || token.isCancellationRequested) return new Map<string, string>();
+            const versions = await load(dirname(model.uri));
+            return new Map(Object.entries(versions).filter(([name]) => isValidNPMName(name)));
         } catch {
             return new Map<string, string>();
         }

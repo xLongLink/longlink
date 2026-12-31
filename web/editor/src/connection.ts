@@ -26,7 +26,7 @@ export async function discover(address: string, token: string): Promise<Workspac
     }
     const data: unknown = await response.json();
     if (!isWorkspace(data)) throw new Error('Invalid workspace response.');
-    if (data.editor !== 5) throw new Error('Update longlink-ide and reconnect to open this workspace.');
+    if (data.editor !== 6) throw new Error('Update longlink-ide and reconnect to open this workspace.');
     return data;
 }
 

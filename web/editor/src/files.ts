@@ -120,6 +120,12 @@ export function workspaceFiles(
         );
     }
 
+    async function packages(folder: Resource) {
+        const reply = await session().send({ op: 'packages', path: relative(folder) });
+        if (!('packages' in reply)) throw new Error('Missing package versions.');
+        return reply.packages;
+    }
+
     async function filmMedia(uri: Resource, backup?: Uint8Array) {
         const path = relative(uri);
         const reply = await request({
@@ -280,5 +286,5 @@ export function workspaceFiles(
             if (pending.length) changes.fire(pending);
         };
     }
-    return { provider, relative, find, symbols, filmMedia, importSpreadsheet, onChange, refresh };
+    return { provider, relative, find, symbols, packages, filmMedia, importSpreadsheet, onChange, refresh };
 }

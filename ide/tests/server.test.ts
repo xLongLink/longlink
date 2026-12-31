@@ -224,7 +224,7 @@ test('discovery and opening require credentials and an allowed origin', async ()
     await expect(send(await connect(), { token: 'wrong', workspace: 'project' })).rejects.toThrow('closed');
     await expect(send(await connect(), { token, workspace: 'unknown' })).rejects.toThrow('closed');
     await expect(connect('terminal')).rejects.toBeDefined();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 5 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 6 });
 });
 
 test('the hosted editor can connect to the local workspace with a token', async () => {
@@ -442,6 +442,26 @@ async function searchWorkspace(query: object) {
     return response.json();
 }
 
+test('package suggestions only expose top-level versions in the requested workspace folder', async () => {
+    await start();
+    const ws = await open();
+    const folder = join(dir, 'project/app');
+    mkdirSync(folder);
+    const lock = join(folder, 'package-lock.json');
+    const query = { op: 'packages', path: 'app' };
+    writeFileSync(lock, JSON.stringify({ packages: {
+        'node_modules/@org/lib': { version: '1.2.3', resolved: 'private' },
+        'node_modules/@org/lib/node_modules/nested': { version: '2.0.0' },
+        'node_modules/bad': { version: 42 }
+    } }));
+    expect(await send(ws, query)).toEqual({ packages: { '@org/lib': '1.2.3' } });
+    writeFileSync(lock, JSON.stringify({ dependencies: { old: { version: '4.0.0' } } }));
+    expect(await send(ws, query)).toEqual({ packages: { old: '4.0.0' } });
+    rmSync(lock);
+    symlinkSync(join(dir, 'project/note.txt'), lock);
+    expect(await send(ws, query)).toHaveProperty('error');
+});
+
 test('workspace symbol search filters declarations by language and returns editor positions', async () => {
     await start();
     const source = '// class Mock\nexport async function MakePost() {}\n';
@@ -593,7 +613,7 @@ function disconnect(ws: WebSocket, code = 1000) {
 
 test('keeps discovery compatible with strict clients until they request session support', async () => {
     await start();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 5 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 6 });
 });
 
 test('reattaches a detached task, replays output and preserves shell state without relaunching', async () => {

@@ -1,16 +1,12 @@
 /* SPDX-License-Identifier: MIT */
 
 import { expect, spyOn, test } from 'bun:test';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { CompletionTriggerKind } from '@vswork/editor/common/languages.js';
 import { LanguageFeaturesService } from '@vswork/editor/common/services/languageFeaturesService.js';
 import { createTextModel } from '@vswork/editor/tests/common/testTextModel.js';
-import { FileService } from '@vswork/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '@vswork/platform/files/common/inMemoryFilesystemProvider.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { registerPackageJson } from '@vswork/workbench/contrib/webLanguages/browser/packageJson.js';
 
@@ -20,17 +16,12 @@ test('npm suggestions and hovers use adjacent lockfiles; registry queries requir
         'dist-tags': { latest: '2.0.0' }, description: 'A library'
     })));
     try {
-        const files = store.add(new FileService(new NullLogService()));
-        store.add(files.registerProvider('mem', store.add(new InMemoryFileSystemProvider())));
-        await files.writeFile(URI.parse('mem:/package-lock.json'), VSBuffer.fromString(JSON.stringify({
-            packages: {
-                'node_modules/@org/lib': { version: '1.0.0' },
-                'node_modules/@org/lib/node_modules/other': { version: '4.0.0' }
-            }
-        })));
         const features = new LanguageFeaturesService();
         const config = new TestConfigurationService();
-        store.add(registerPackageJson(features, config, files));
+        store.add(registerPackageJson(features, config, async folder => {
+            expect(folder.path).toBe('/');
+            return { '@org/lib': '1.0.0' };
+        }));
         const model = store.add(createTextModel('', 'json', {}, URI.parse('mem:/package.json')));
         const [provider] = features.completionProvider.ordered(model);
         const complete = async (text: string) => {

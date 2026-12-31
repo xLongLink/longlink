@@ -73,6 +73,7 @@ export async function open(session: Session) {
         filmMedia: files.filmMedia,
         workspaceSearch: files.find,
         workspaceSymbols: files.symbols,
+        workspacePackages: files.packages,
         importSpreadsheet: workspace.gridcraft ? files.importSpreadsheet : undefined,
         workspaceTerminal: terminals?.create,
         workspaceProcesses: terminals?.manager,

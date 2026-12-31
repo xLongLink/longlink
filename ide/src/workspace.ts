@@ -23,6 +23,31 @@ import { search } from './search';
 
 export const binaryLimit = 16 * 1024 * 1024;
 const refreshLimit = 32;
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+    return !!value && typeof value === 'object' && !Array.isArray(value);
+}
+
+function lockedPackages(target: string) {
+    const stat = lstatSync(target, { throwIfNoEntry: false });
+    if (!stat?.isFile() || stat.size > 5 * 1024 * 1024) return {};
+    const lock: unknown = JSON.parse(readFileSync(target, 'utf8'));
+    if (!isRecord(lock)) return {};
+    const modern = isRecord(lock.packages);
+    const entries = modern ? lock.packages : lock.dependencies;
+    if (!isRecord(entries)) return {};
+    const packages: Record<string, string> = Object.create(null);
+    for (const [path, entry] of Object.entries(entries)) {
+        if (modern && !path.startsWith('node_modules/')) continue;
+        const name = modern ? path.slice('node_modules/'.length) : path;
+        if (!/^(?:@[^/]+\/)?[^/]+$/.test(name)) continue;
+        if (isRecord(entry) && typeof entry.version === 'string' && entry.version) {
+            packages[name] = entry.version;
+        }
+    }
+    return packages;
+}
+
 export function createWorkspace(root: string, notify: (change: FileChange) => void) {
     const watchers = new Map<string, FSWatcher>();
 
@@ -151,6 +176,10 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
             return { listings };
         }
         const { path, op } = request;
+        if (op === 'packages') {
+            const lock = resolvePath(path ? `${path}/package-lock.json` : 'package-lock.json');
+            return { packages: lockedPackages(lock) };
+        }
         const target = resolvePath(path);
         if (op === 'git') {
             return git(root, request);

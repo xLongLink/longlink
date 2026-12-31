@@ -52,7 +52,7 @@ export type Operation =
       revision?: string;
     }
   | {
-      op: "stat" | "list" | "mkdir" | "delete";
+      op: "stat" | "list" | "mkdir" | "delete" | "packages";
       path: string;
     }
   | {
@@ -64,6 +64,11 @@ export type Reply =
   | ProcessResult
   | {
       listings: (string[] | null)[];
+    }
+  | {
+      packages: {
+        [k: string]: string;
+      };
     }
   | {
       clips: string[];
