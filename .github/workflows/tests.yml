@@ -218,12 +218,20 @@ jobs:
             - run: bun run --cwd web/editor build
             - run: web/editor/node_modules/.bin/playwright install --with-deps chromium
             - name: Package workspace server
+              working-directory: ide
               run: |
+                  targets=(linux-x64-baseline)
                   if [[ "$GITHUB_REF_TYPE" == tag ]]; then
-                      bun run --cwd ide package
-                  else
-                      bun run --cwd ide package linux-x64
+                      targets+=(linux-arm64 darwin-x64 darwin-arm64)
                   fi
+                  mkdir -p dist/release
+                  cp ../LICENSE.editor dist/LICENSE
+                  for target in "${targets[@]}"; do
+                      bun run build --target="bun-$target"
+                      archive="longlink-ide-${target%-baseline}.tar.gz"
+                      tar -czf "dist/release/$archive" -C dist LICENSE longlink-ide
+                      (cd dist/release && sha256sum "$archive" > "$archive.sha256")
+                  done
             - name: Verify installation and browser connections
               run: bash ide/tests/install.sh --browser
             - run: bun run --cwd web/editor artcraft:check

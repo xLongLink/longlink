@@ -15,11 +15,10 @@ echo 'second fixture' > "$second/example.txt"
 
 export VSWORK_TOKEN=$(openssl rand -hex 32)
 export WEB_ORIGIN="http://127.0.0.1:${WEB_TEST_PORT:-5173}"
-server=(bun ide/dist/server.js)
-if [[ -n ${IDE_BIN:-} ]]; then server=("$IDE_BIN"); fi
-PORT=${API_TEST_PORT:-8787} "${server[@]}" "$project" &
+server=${IDE_BIN:-ide/dist/longlink-ide}
+PORT=${API_TEST_PORT:-8787} "$server" "$project" &
 first=$!
-PORT=8788 VSWORK_TOKEN="${VSWORK_TOKEN}-second" "${server[@]}" "$second" &
+PORT=8788 VSWORK_TOKEN="${VSWORK_TOKEN}-second" "$server" "$second" &
 other=$!
 trap 'kill "$first" "$other" 2>/dev/null || true; rm -rf "$fixture"' EXIT
 curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8788/v1/health

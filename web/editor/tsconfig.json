@@ -20,6 +20,7 @@
     "tests/*.ts",
     "dev.ts",
     "build.ts",
+    "build/validators.ts",
     "build/workbench/source-map-vlq.d.ts"
   ]
 }

@@ -56,10 +56,10 @@ editor: editor-deps
 ide: ide-deps
 	WEB_ORIGIN="$${WEB_ORIGIN:-http://127.0.0.1:5173}" LIFECYCLE="$${LIFECYCLE:-managed}" bun ide/src/server.ts "$${WORKSPACE:-$(CURDIR)}"
 
-contract: ide-deps
+contract: ide-deps editor-deps
 	bun run --cwd ide contract
 	cp ide/src/protocol.d.ts web/editor/src/protocol.d.ts
-	bun ide/build/validators.ts
+	bun web/editor/build/validators.ts
 
 test-ide: contract
 	bun run --cwd ide check
