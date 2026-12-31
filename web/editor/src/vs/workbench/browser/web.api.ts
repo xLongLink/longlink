@@ -278,7 +278,7 @@ export interface IWorkbenchConstructionOptions {
         value?: string
     ) => Promise<GitStatus | { output: string }>;
     readonly workspaceDiff?: (input: DiffRequest) => Promise<DiffResult>;
-    readonly workspaceLanguages?: () => { send(message: Extract<Operation, { op: 'language' | 'detect' }>): Promise<Reply> };
+    readonly workspaceLanguages?: () => { send(message: Extract<Operation, { op: 'language' | 'detect' | 'conflicts' }>): Promise<Reply> };
     readonly workspacePackages?: (folder: URI) => Promise<Record<string, string>>;
     readonly workspaceSearch?: (
         folder: URI,

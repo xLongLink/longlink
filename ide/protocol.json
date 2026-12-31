@@ -81,7 +81,7 @@
       "required": ["name", "status"],
       "properties": {
         "name": { "type": "string", "pattern": "^[^\\\\/\\u0000]+$" }, "terminal": { "type": "boolean" },
-        "editor": { "type": "integer", "minimum": 1, "default": 14 },
+        "editor": { "type": "integer", "minimum": 1, "default": 15 },
         "chats": { "enum": ["storage", "opencode"] },
         "gridcraft": { "type": "boolean" },
         "status": { "enum": ["running", "idle"] }
@@ -101,6 +101,13 @@
     "request": {
       "title": "Operation",
       "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["op", "markers"],
+          "properties": { "op": { "const": "conflicts" }, "markers": { "type": "array", "items": {
+            "type": "object", "additionalProperties": false, "required": ["line","text"],
+            "properties": { "line": { "type": "integer", "minimum": 1 }, "text": { "type": "string" } }
+          } } }
+        },
         {
           "type": "object", "additionalProperties": false, "required": ["op", "path"],
           "properties": { "op": { "const": "configuration" }, "path": { "type": "string" } }
@@ -205,6 +212,16 @@
     "reply": {
       "title": "Reply",
       "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["conflicts"],
+          "properties": { "conflicts": { "type": "array", "items": {
+            "title": "Conflict", "type": "object", "additionalProperties": false, "required": ["start", "separator", "end"],
+            "properties": {
+              "start": { "type": "integer", "minimum": 1 }, "base": { "type": "integer", "minimum": 1 },
+              "separator": { "type": "integer", "minimum": 1 }, "end": { "type": "integer", "minimum": 1 }
+            }
+          } } }
+        },
         {
           "type": "object", "additionalProperties": false, "required": ["configuration"],
           "properties": {

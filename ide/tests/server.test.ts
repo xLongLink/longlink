@@ -229,7 +229,7 @@ test('discovery and opening require credentials and an allowed origin', async ()
     await expect(send(await connect(), { token: 'wrong', workspace: 'project' })).rejects.toThrow('closed');
     await expect(send(await connect(), { token, workspace: 'unknown' })).rejects.toThrow('closed');
     await expect(connect('terminal')).rejects.toBeDefined();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 14 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 15 });
 });
 
 test('the hosted editor can connect to the local workspace with a token', async () => {
@@ -446,6 +446,24 @@ async function searchWorkspace(query: object) {
     });
     return response.json();
 }
+
+test('merge analysis reports unsaved conflict lines without the common ancestor in either side', async () => {
+    await start();
+    const ws = await open();
+    const analyze = (source: string) => send(ws, {
+        op: 'conflicts', markers: source.split(/\r?\n/).map((text, index) => ({ line: index + 1, text }))
+    });
+    const text = '\r\n<<<<<<< HEAD\r\nlocal\r\n||||||| base\r\nold\r\n=======\r\nremote\r\n>>>>>>> other';
+    expect(await analyze(text)).toEqual({ conflicts: [{ start: 2, base: 4, separator: 6, end: 8 }] });
+    expect(await analyze('<<<<<<<< ours\n========\nadded\n>>>>>>>> theirs'))
+        .toEqual({ conflicts: [{ start: 1, separator: 2, end: 4 }] });
+    for (const malformed of [
+        '<<<<<<< a\n<<<<<<< b\n=======\n>>>>>>> c\n=======\n>>>>>>> d',
+        '<<<<<<< a\n=======\n=======\n>>>>>>> b',
+        '<<<<<<< a\n=======\n>>>>>>>> b',
+        '<<<<<<< a\n======='
+    ]) expect(await analyze(malformed)).toEqual({ conflicts: [] });
+});
 
 test('folder configuration reads JSONC together, skips symlinks and preserves disk revision checks', async () => {
     await start();
@@ -728,7 +746,7 @@ function disconnect(ws: WebSocket, code = 1000) {
 
 test('keeps discovery compatible with strict clients until they request session support', async () => {
     await start();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 14 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 15 });
 });
 
 test('reattaches a detached task, replays output and preserves shell state without relaunching', async () => {

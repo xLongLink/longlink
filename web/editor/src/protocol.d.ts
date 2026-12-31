@@ -18,6 +18,13 @@ export type TerminalInput =
     };
 export type Operation =
   | {
+      op: "conflicts";
+      markers: {
+        line: number;
+        text: string;
+      }[];
+    }
+  | {
       op: "configuration";
       path: string;
     }
@@ -66,6 +73,9 @@ export type Operation =
       to: string;
     };
 export type Reply =
+  | {
+      conflicts: Conflict[];
+    }
   | {
       configuration: {
         [k: string]: {
@@ -279,6 +289,12 @@ export interface GitRequest {
     | "theirs";
   path: string;
   value?: string;
+}
+export interface Conflict {
+  start: number;
+  base?: number;
+  separator: number;
+  end: number;
 }
 export interface ProcessResult {
   output?: string;
