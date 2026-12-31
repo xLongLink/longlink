@@ -12,7 +12,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { InMemoryFileSystemProvider } from '@vswork/platform/files/common/inMemoryFilesystemProvider.js';
 import { createInMemoryFileService } from '@vswork/platform/tests/files/common/inMemoryFileService.js';
 
-import { isGitLfsPointer } from '../../../../../src/vs/workbench/contrib/mediaPreview/common/mediaPreview.js';
+import { isGitLfsPointer } from '../../../../../../src/vs/workbench/contrib/mediaPreview/common/mediaPreview.js';
 
 suite('Media Preview - isGitLfsPointer', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

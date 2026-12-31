@@ -18,12 +18,12 @@ import {
 import { TerminalCapabilityStore } from '@vswork/platform/terminal/common/capabilities/terminalCapabilityStore.js';
 import { spy } from 'sinon';
 
-import { MainThreadTerminalShellIntegration } from '../../../../src/vs/workbench/api/browser/mainThreadTerminalShellIntegration.js';
-import { ExtHostTerminalShellIntegrationShape } from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ITerminalInstance, ITerminalService } from '../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
-import { createInstanceCapabilityEventMultiplexer } from '../../../../src/vs/workbench/contrib/terminal/browser/terminalEvents.js';
-import { IWorkbenchEnvironmentService } from '../../../../src/vs/workbench/services/environment/common/environmentService.js';
-import { IExtensionService } from '../../../../src/vs/workbench/services/extensions/common/extensions.js';
+import { MainThreadTerminalShellIntegration } from '../../../../../src/vs/workbench/api/browser/mainThreadTerminalShellIntegration.js';
+import { ExtHostTerminalShellIntegrationShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { ITerminalInstance, ITerminalService } from '../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
+import { createInstanceCapabilityEventMultiplexer } from '../../../../../src/vs/workbench/contrib/terminal/browser/terminalEvents.js';
+import { IWorkbenchEnvironmentService } from '../../../../../src/vs/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
 
 suite('MainThreadTerminalShellIntegration', () => {

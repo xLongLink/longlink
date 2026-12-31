@@ -7,9 +7,9 @@ import assert from 'assert';
 
 import { setFullscreen } from '@vswork/core/browser/browser.js';
 import { Dimension } from '@vswork/core/browser/dom.js';
-import { ActionsOrientation } from '@vswork/core/browser/ui/actionbar/actionbar.js';
-import { IViewSize } from '@vswork/core/browser/ui/grid/grid.js';
-import { HoverPosition } from '@vswork/core/browser/ui/hover/hoverWidget.js';
+import { ActionsOrientation } from '@vswork/ui/base/actionbar/actionbar.js';
+import { IViewSize } from '@vswork/ui/base/grid/grid.js';
+import { HoverPosition } from '@vswork/ui/base/hover/hoverWidget.js';
 import { mainWindow } from '@vswork/core/browser/window.js';
 import { timeout } from '@vswork/core/common/async.js';
 import { Emitter, Event } from '@vswork/core/common/event.js';
@@ -32,20 +32,20 @@ import { editorBackground } from '@vswork/platform/theme/common/colorRegistry.js
 import { IUpdateService, StateType } from '@vswork/platform/update/common/update.js';
 import { getMenuBarVisibility, hasNativeMenu, hasNativeTitlebar } from '@vswork/platform/window/common/window.js';
 
-import { Extensions, PaneCompositeDescriptor } from '../../../../../src/vs/workbench/browser/panecomposite.js';
-import { ActivityBarCompositeBar, ActivitybarPart } from '../../../../../src/vs/workbench/browser/parts/activitybar/activitybarPart.js';
-import { GlobalCompositeBar } from '../../../../../src/vs/workbench/browser/parts/globalCompositeBar.js';
+import { Extensions, PaneCompositeDescriptor } from '../../../../../../src/vs/workbench/browser/panecomposite.js';
+import { ActivityBarCompositeBar, ActivitybarPart } from '../../../../../../src/vs/workbench/browser/parts/activitybar/activitybarPart.js';
+import { GlobalCompositeBar } from '../../../../../../src/vs/workbench/browser/parts/globalCompositeBar.js';
 import {
     getPinnedViewContainers,
     IPaneCompositeBarOptions,
     onDidChangePinnedViewContainers,
     PaneCompositeBar,
     setWindowPinnedViewContainers
-} from '../../../../../src/vs/workbench/browser/parts/paneCompositeBar.js';
-import { IPaneCompositePart } from '../../../../../src/vs/workbench/browser/parts/paneCompositePart.js';
-import { CustomMenubarControl } from '../../../../../src/vs/workbench/browser/parts/titlebar/menubarControl.js';
-import { ViewPaneContainer } from '../../../../../src/vs/workbench/browser/parts/views/viewPaneContainer.js';
-import { IPaneComposite } from '../../../../../src/vs/workbench/common/panecomposite.js';
+} from '../../../../../../src/vs/workbench/browser/parts/paneCompositeBar.js';
+import { IPaneCompositePart } from '../../../../../../src/vs/workbench/browser/parts/paneCompositePart.js';
+import { CustomMenubarControl } from '../../../../../../src/vs/workbench/browser/parts/titlebar/menubarControl.js';
+import { ViewPaneContainer } from '../../../../../../src/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { IPaneComposite } from '../../../../../../src/vs/workbench/common/panecomposite.js';
 import {
     ACTIVITY_BAR_BACKGROUND,
     ACTIVITY_BAR_BORDER,
@@ -53,15 +53,15 @@ import {
     EDITOR_GROUP_HEADER_TABS_BACKGROUND,
     MODERN_ACTIVITY_BAR_BACKGROUND,
     MODERN_ACTIVITY_BAR_INACTIVE_BACKGROUND
-} from '../../../../../src/vs/workbench/common/theme.js';
+} from '../../../../../../src/vs/workbench/common/theme.js';
 import {
     IViewContainerModel,
     IViewDescriptorService,
     ViewContainer,
     ViewContainerLocation
-} from '../../../../../src/vs/workbench/common/views.js';
-import { IActivityService } from '../../../../../src/vs/workbench/services/activity/common/activity.js';
-import { IExtensionService } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+} from '../../../../../../src/vs/workbench/common/views.js';
+import { IActivityService } from '../../../../../../src/vs/workbench/services/activity/common/activity.js';
+import { IExtensionService } from '../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 import {
     COMPACT_FLOATING_PANEL_OUTER_MARGIN,
     isCompactMenuInTitlebar,
@@ -71,7 +71,7 @@ import {
     ModernUIEditorTabStyle,
     Parts,
     Position
-} from '../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
+} from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
 import { TestExtensionService, TestStorageService } from '../../../common/workbenchTestServices.js';
 import {
     TestHostService,

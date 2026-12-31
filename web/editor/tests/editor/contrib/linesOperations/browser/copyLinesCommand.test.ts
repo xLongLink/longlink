@@ -7,9 +7,9 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
-import { CopyLinesCommand } from '../../../../../src/vs/editor/contrib/linesOperations/browser/copyLinesCommand.js';
-import { DuplicateSelectionAction } from '../../../../../src/vs/editor/contrib/linesOperations/browser/linesOperations.js';
+import { Selection } from '../../../../../../src/vs/editor/common/core/selection.js';
+import { CopyLinesCommand } from '../../../../../../src/vs/editor/contrib/linesOperations/browser/copyLinesCommand.js';
+import { DuplicateSelectionAction } from '../../../../../../src/vs/editor/contrib/linesOperations/browser/linesOperations.js';
 import { withTestCodeEditor } from '../../../browser/testCodeEditor.js';
 import { testCommand } from '../../../browser/testCommand.js';
 

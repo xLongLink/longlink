@@ -18,9 +18,9 @@ import { InMemoryStorageService } from '@vswork/platform/storage/common/storage.
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 import { MockKeybindingService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 
-import { NotebookKernelService } from '../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookKernelServiceImpl.js';
-import { NotebookTextModel } from '../../../../../src/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
-import { INotebookService } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
+import { NotebookKernelService } from '../../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookKernelServiceImpl.js';
+import { NotebookTextModel } from '../../../../../../src/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { INotebookService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
 import { setupInstantiationService } from './testNotebookEditor.js';
 
 suite('Notebook kernel source menu lifetime', () => {

@@ -10,16 +10,16 @@ import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js'
 import { constObservable, observableValue } from '@vswork/core/common/observable.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { CodeEditorWidget } from '../../../../../src/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { EDITOR_FONT_DEFAULTS } from '../../../../../src/vs/editor/common/config/fontInfo.js';
-import { TextEdit, TextReplacement } from '../../../../../src/vs/editor/common/core/edits/textEdit.js';
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { EditSources } from '../../../../../src/vs/editor/common/textModelEditSource.js';
-import { InlineCompletionEditorType } from '../../../../../src/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
-import { InlineEditTabAction } from '../../../../../src/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
-import { InlineEditsInsertionView } from '../../../../../src/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViews/inlineEditsInsertionView.js';
-import { InlineSuggestionsView } from '../../../../../src/vs/editor/contrib/inlineCompletions/browser/view/inlineSuggestionsView.js';
+import { CodeEditorWidget } from '../../../../../../src/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { EDITOR_FONT_DEFAULTS } from '../../../../../../src/vs/editor/common/config/fontInfo.js';
+import { TextEdit, TextReplacement } from '../../../../../../src/vs/editor/common/core/edits/textEdit.js';
+import { Position } from '../../../../../../src/vs/editor/common/core/position.js';
+import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
+import { EditSources } from '../../../../../../src/vs/editor/common/textModelEditSource.js';
+import { InlineCompletionEditorType } from '../../../../../../src/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
+import { InlineEditTabAction } from '../../../../../../src/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+import { InlineEditsInsertionView } from '../../../../../../src/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViews/inlineEditsInsertionView.js';
+import { InlineSuggestionsView } from '../../../../../../src/vs/editor/contrib/inlineCompletions/browser/view/inlineSuggestionsView.js';
 import { createCodeEditorServices } from '../../../browser/testCodeEditor.js';
 import { createTextModel } from '../../../common/testTextModel.js';
 

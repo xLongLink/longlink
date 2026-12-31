@@ -13,9 +13,9 @@ import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js'
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IOverlayWebview } from '../../../../../src/vs/workbench/contrib/webview/browser/webview.js';
-import { WebviewEditor } from '../../../../../src/vs/workbench/contrib/webviewPanel/browser/webviewEditor.js';
-import { WebviewInput } from '../../../../../src/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
+import { IOverlayWebview } from '../../../../../../src/vs/workbench/contrib/webview/browser/webview.js';
+import { WebviewEditor } from '../../../../../../src/vs/workbench/contrib/webviewPanel/browser/webviewEditor.js';
+import { WebviewInput } from '../../../../../../src/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
 import { TestEditorGroupView, workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 
 suite('WebviewEditor', () => {

@@ -12,12 +12,12 @@ import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
 
-import { IOverlayWebview } from '../../../../../src/vs/workbench/contrib/webview/browser/webview.js';
-import { WebviewInput } from '../../../../../src/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
+import { IOverlayWebview } from '../../../../../../src/vs/workbench/contrib/webview/browser/webview.js';
+import { WebviewInput } from '../../../../../../src/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
 import {
     IWebviewWorkbenchService,
     LazilyResolvedWebviewEditorInput
-} from '../../../../../src/vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.js';
+} from '../../../../../../src/vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.js';
 
 suite('LazilyResolvedWebviewEditorInput', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

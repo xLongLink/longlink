@@ -7,7 +7,7 @@ import { deepStrictEqual } from 'assert';
 
 import { $ } from '@vswork/core/browser/dom.js';
 import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { MenuContentAction } from '@vswork/core/browser/ui/menu/menu.js';
+import { MenuContentAction } from '@vswork/ui/base/menu/menu.js';
 import { mainWindow } from '@vswork/core/browser/window.js';
 import { Action, IAction, Separator } from '@vswork/core/common/actions.js';
 import { asPromise, timeout } from '@vswork/core/common/async.js';
@@ -37,10 +37,10 @@ import { TestInstantiationService } from '@vswork/platform/tests/instantiation/c
 import { IWorkspaceContextService, IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
 import sinon from 'sinon';
 
-import { mixedAppearanceValue } from '../../../../../src/vs/workbench/browser/appearanceCustomization/appearanceCustomization.js';
-import { AppearanceCustomizationSettings } from '../../../../../src/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
-import { AppearanceEditorInput } from '../../../../../src/vs/workbench/browser/appearanceCustomization/appearanceEditor.js';
-import { getEditorTabContextMenuAdapter } from '../../../../../src/vs/workbench/browser/parts/editor/editorTabContextMenu.js';
+import { mixedAppearanceValue } from '../../../../../../src/vs/workbench/browser/appearanceCustomization/appearanceCustomization.js';
+import { AppearanceCustomizationSettings } from '../../../../../../src/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
+import { AppearanceEditorInput } from '../../../../../../src/vs/workbench/browser/appearanceCustomization/appearanceEditor.js';
+import { getEditorTabContextMenuAdapter } from '../../../../../../src/vs/workbench/browser/parts/editor/editorTabContextMenu.js';
 import {
     ITerminalConfigurationService,
     ITerminalEditingService,
@@ -49,7 +49,7 @@ import {
     ITerminalInstance,
     ITerminalInstanceService,
     ITerminalService
-} from '../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
+} from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
 import {
     createNewTerminal,
     getTerminalAppearanceOptions,
@@ -60,20 +60,20 @@ import {
     TerminalAppearanceCustomization,
     TerminalAppearanceMenuModality,
     WorkspaceFolderCwdPair
-} from '../../../../../src/vs/workbench/contrib/terminal/browser/terminalActions.js';
+} from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalActions.js';
 import {
     InstanceContext,
     withTerminalAppearanceActions
-} from '../../../../../src/vs/workbench/contrib/terminal/browser/terminalContextMenu.js';
-import { TerminalEditorInput } from '../../../../../src/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
+} from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalContextMenu.js';
+import { TerminalEditorInput } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
 import {
     ITerminalProfileResolverService,
     ITerminalProfileService,
     TerminalCommandId
-} from '../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
-import { IConfigurationResolverService } from '../../../../../src/vs/workbench/services/configurationResolver/common/configurationResolver.js';
-import { IEditorGroupsService } from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
+} from '../../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
+import { IConfigurationResolverService } from '../../../../../../src/vs/workbench/services/configurationResolver/common/configurationResolver.js';
+import { IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
 
 function makeFakeFolder(name: string, uri: URI): IWorkspaceFolder {
     return { name, uri, index: 0, toResource: () => uri };

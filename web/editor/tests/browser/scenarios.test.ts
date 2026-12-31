@@ -397,6 +397,62 @@ test('terminal state survives a reload and appears in the process manager', asyn
     await page.keyboard.press('Escape');
 });
 
+test('editor components support keyboard selection, dialog dismissal and tree navigation', async () => {
+    // Arrange
+    const project = await connect(port, token);
+    await project.locator('.monaco-workbench').first().evaluate(workbench => {
+        const panel = document.createElement('div');
+        const dropdown = Object.assign(document.createElement('x-dropdown'), {
+            label: 'Actions',
+            actions: [
+                { label: 'Unavailable', disabled: true, run() {} },
+                { label: 'Rename', run() { output.textContent = 'Renamed'; } }
+            ]
+        });
+        const output = document.createElement('output');
+        const tree = Object.assign(document.createElement('x-tree'), {
+            label: 'Files',
+            items: [{ id: 'folder', label: 'Folder', children: [{ id: 'file', label: 'Child' }] }]
+        });
+        tree.addEventListener('change', (event) => {
+            if (event instanceof CustomEvent) output.textContent = event.detail?.label;
+        });
+        const tabs = Object.assign(document.createElement('x-tabs'), {
+            label: 'Views',
+            tabs: [{ label: 'Commands', content: dropdown }, { label: 'Documents', content: tree }]
+        });
+        panel.append(tabs, output);
+        const dialog = Object.assign(document.createElement('x-dialog'), { heading: 'Component test', content: panel });
+        workbench.append(dialog);
+        return dialog.showModal();
+    });
+
+    // Act
+    const dialog = project.getByRole('dialog', { name: 'Component test' });
+    const actions = dialog.getByRole('button', { name: 'Actions' });
+    await actions.press('ArrowDown');
+    await dialog.getByRole('menuitem', { name: 'Rename' }).waitFor();
+    const [trigger, menu] = await Promise.all([actions.boundingBox(), dialog.getByRole('menu').boundingBox()]);
+    if (!trigger || !menu) throw new Error('Dropdown is not visible.');
+    expect(menu.x).toBeCloseTo(trigger.x);
+    expect(menu.y).toBeCloseTo(trigger.y + trigger.height);
+    await page.keyboard.press('Enter');
+    await dialog.getByText('Renamed').waitFor();
+    await dialog.getByRole('tab', { name: 'Commands' }).press('ArrowRight');
+    const tree = dialog.getByRole('tree', { name: 'Files' });
+    const folder = tree.getByRole('treeitem', { name: 'Folder' });
+    await folder.click();
+    await page.keyboard.press('ArrowRight');
+    await tree.getByRole('treeitem', { name: 'Child' }).click();
+
+    // Assert
+    expect(await dialog.locator('output').textContent()).toBe('Child');
+    await page.keyboard.press('Escape');
+    expect(await dialog.locator('output').textContent()).toBe('');
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({ state: 'hidden' });
+});
+
 test('references and simple browser history', async () => {
     const first = await connect(port, token);
     await first.getByRole('treeitem', { name: 'example.txt' }).dblclick();
@@ -415,11 +471,27 @@ test('references and simple browser history', async () => {
     await page.keyboard.press('Enter');
     const address = first.getByRole('textbox', { name: 'Address', exact: true });
     await first.locator(`iframe[title="Simple Browser"][src="${url}"]`).waitFor();
+    const back = first.getByRole('button', { name: 'Back', exact: true });
+    const forward = first.getByRole('button', { name: 'Forward', exact: true });
+    expect(await back.isDisabled()).toBe(true);
+    expect(await forward.isDisabled()).toBe(true);
+    await first.getByRole('button', { name: 'Reload', exact: true }).press('ArrowLeft');
+    const external = first.getByRole('button', { name: 'Open in Browser', exact: true });
+    expect(await external.evaluate(button => button.matches(':focus'))).toBe(true);
+    await address.fill('file:///private');
+    await address.press('Enter');
+    expect(await address.evaluate((input: HTMLInputElement) => input.validity.customError)).toBe(true);
     await address.fill(`${url}?second`);
     await address.press('Enter');
     await first.locator(`iframe[title="Simple Browser"][src="${url}?second"]`).waitFor();
-    await first.getByRole('button', { name: 'Back', exact: true }).click();
+    await back.click();
     if ((await address.inputValue()) !== url) throw new Error('Browser did not restore the previous address.');
+    await address.fill(`${url}?draft`);
+    await first.getByRole('button', { name: 'Reload', exact: true }).click();
+    expect(await address.inputValue()).toBe(url);
+    await forward.click();
+    expect(await address.inputValue()).toBe(`${url}?second`);
+    expect(await forward.isDisabled()).toBe(true);
     await first
         .frameLocator('iframe[title="Simple Browser"]')
         .getByText(/"status":"ok"/)

@@ -11,8 +11,8 @@ import {
     FixtureInputControlOptions
 } from '@vscode/component-explorer';
 import { $, ModifierKeyEmitter } from '@vswork/core/browser/dom.js';
-import { getBaseLayerHoverDelegate, setBaseLayerHoverDelegate } from '@vswork/core/browser/ui/hover/hoverDelegate2.js';
-import { disableScrollbarRevealOnScroll } from '@vswork/core/browser/ui/scrollbar/scrollableElement.js';
+import { getBaseLayerHoverDelegate, setBaseLayerHoverDelegate } from '@vswork/ui/base/hover/hoverDelegate2.js';
+import { disableScrollbarRevealOnScroll } from '@vswork/ui/base/scrollbar/scrollableElement.js';
 import {
     DisposableStore,
     DisposableTracker,
@@ -25,9 +25,9 @@ import {
 import { isFunction } from '@vswork/core/common/types.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { z } from 'zod';
-import '../../../../src/vs/workbench/browser/media/style.css';
+import '../../../../../src/vs/workbench/browser/media/style.css';
 // Fixtures inside `.part.auxiliarybar` rely on these rules for inline editor backgrounds.
-import '../../../../src/vs/workbench/browser/parts/auxiliarybar/media/auxiliaryBarPart.css';
+import '../../../../../src/vs/workbench/browser/parts/auxiliarybar/media/auxiliaryBarPart.css';
 
 // Test service implementations
 import { Emitter, Event } from '@vswork/core/common/event.js';
@@ -141,16 +141,16 @@ import {
     IWorkspaceTrustRequestService
 } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { IActivityService } from '../../../../src/vs/workbench/services/activity/common/activity.js';
+import { IActivityService } from '../../../../../src/vs/workbench/services/activity/common/activity.js';
 import {
     AccountPolicyGateState,
     IAccountPolicyGateService
-} from '../../../../src/vs/workbench/services/policies/common/accountPolicyService.js';
-import { IPreferencesService } from '../../../../src/vs/workbench/services/preferences/common/preferences.js';
-import { FileIconThemeData, FileIconThemeLoader } from '../../../../src/vs/workbench/services/themes/browser/fileIconThemeData.js';
-import { ColorThemeData } from '../../../../src/vs/workbench/services/themes/common/colorThemeData.js';
-import { ExtensionData } from '../../../../src/vs/workbench/services/themes/common/workbenchThemeService.js';
-import { IUserDataProfileService } from '../../../../src/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+} from '../../../../../src/vs/workbench/services/policies/common/accountPolicyService.js';
+import { IPreferencesService } from '../../../../../src/vs/workbench/services/preferences/common/preferences.js';
+import { FileIconThemeData, FileIconThemeLoader } from '../../../../../src/vs/workbench/services/themes/browser/fileIconThemeData.js';
+import { ColorThemeData } from '../../../../../src/vs/workbench/services/themes/common/colorThemeData.js';
+import { ExtensionData } from '../../../../../src/vs/workbench/services/themes/common/workbenchThemeService.js';
+import { IUserDataProfileService } from '../../../../../src/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 import { TestActivityService, TestContextService } from '../../common/workbenchTestServices.js';
 import { TestMenuService } from '../workbenchTestServices.js';
 import { applyFixtureFocus, createFixtureUserInteractionService } from './fixtureFocus.js';
@@ -187,7 +187,7 @@ import '@vswork/platform/theme/common/colors/baseColors.js';
 import '@vswork/platform/theme/common/colors/editorColors.js';
 import '@vswork/platform/theme/common/colors/listColors.js';
 import '@vswork/platform/theme/common/colors/miscColors.js';
-import '../../../../src/vs/workbench/common/theme.js';
+import '../../../../../src/vs/workbench/common/theme.js';
 
 import sourceMapSupport from 'source-map-support';
 sourceMapSupport.install({
@@ -353,22 +353,22 @@ class NullStorageService implements IStorageService {
 // Themes
 // ============================================================================
 
-import abyss from '../../../../src/vs/workbench/services/themes/media/theme-abyss/themes/abyss-color-theme.json' with { type: 'json' };
+import abyss from '../../../../../src/vs/workbench/services/themes/media/theme-abyss/themes/abyss-color-theme.json' with { type: 'json' };
 // Bundle themes as text so the product JSONC parser handles comments and trailing commas.
-import dark_2026 from '../../../../src/vs/workbench/services/themes/media/theme-defaults/themes/2026-dark.json' with { type: 'json' };
-import light_2026 from '../../../../src/vs/workbench/services/themes/media/theme-defaults/themes/2026-light.json' with { type: 'json' };
-import dark_modern from '../../../../src/vs/workbench/services/themes/media/theme-defaults/themes/dark_modern.json' with { type: 'json' };
-import dark_plus from '../../../../src/vs/workbench/services/themes/media/theme-defaults/themes/dark_plus.json' with { type: 'json' };
-import dark_vs from '../../../../src/vs/workbench/services/themes/media/theme-defaults/themes/dark_vs.json' with { type: 'json' };
-import hc_black from '../../../../src/vs/workbench/services/themes/media/theme-defaults/themes/hc_black.json' with { type: 'json' };
-import hc_light from '../../../../src/vs/workbench/services/themes/media/theme-defaults/themes/hc_light.json' with { type: 'json' };
-import light_modern from '../../../../src/vs/workbench/services/themes/media/theme-defaults/themes/light_modern.json' with { type: 'json' };
-import light_plus from '../../../../src/vs/workbench/services/themes/media/theme-defaults/themes/light_plus.json' with { type: 'json' };
-import light_vs from '../../../../src/vs/workbench/services/themes/media/theme-defaults/themes/light_vs.json' with { type: 'json' };
-import monokai from '../../../../src/vs/workbench/services/themes/media/theme-monokai/themes/monokai-color-theme.json' with { type: 'json' };
-import quietlight from '../../../../src/vs/workbench/services/themes/media/theme-quietlight/themes/quietlight-color-theme.json' with { type: 'json' };
-import solarized_dark from '../../../../src/vs/workbench/services/themes/media/theme-solarized-dark/themes/solarized-dark-color-theme.json' with { type: 'json' };
-import solarized_light from '../../../../src/vs/workbench/services/themes/media/theme-solarized-light/themes/solarized-light-color-theme.json' with { type: 'json' };
+import dark_2026 from '../../../../../src/vs/workbench/services/themes/media/theme-defaults/themes/2026-dark.json' with { type: 'json' };
+import light_2026 from '../../../../../src/vs/workbench/services/themes/media/theme-defaults/themes/2026-light.json' with { type: 'json' };
+import dark_modern from '../../../../../src/vs/workbench/services/themes/media/theme-defaults/themes/dark_modern.json' with { type: 'json' };
+import dark_plus from '../../../../../src/vs/workbench/services/themes/media/theme-defaults/themes/dark_plus.json' with { type: 'json' };
+import dark_vs from '../../../../../src/vs/workbench/services/themes/media/theme-defaults/themes/dark_vs.json' with { type: 'json' };
+import hc_black from '../../../../../src/vs/workbench/services/themes/media/theme-defaults/themes/hc_black.json' with { type: 'json' };
+import hc_light from '../../../../../src/vs/workbench/services/themes/media/theme-defaults/themes/hc_light.json' with { type: 'json' };
+import light_modern from '../../../../../src/vs/workbench/services/themes/media/theme-defaults/themes/light_modern.json' with { type: 'json' };
+import light_plus from '../../../../../src/vs/workbench/services/themes/media/theme-defaults/themes/light_plus.json' with { type: 'json' };
+import light_vs from '../../../../../src/vs/workbench/services/themes/media/theme-defaults/themes/light_vs.json' with { type: 'json' };
+import monokai from '../../../../../src/vs/workbench/services/themes/media/theme-monokai/themes/monokai-color-theme.json' with { type: 'json' };
+import quietlight from '../../../../../src/vs/workbench/services/themes/media/theme-quietlight/themes/quietlight-color-theme.json' with { type: 'json' };
+import solarized_dark from '../../../../../src/vs/workbench/services/themes/media/theme-solarized-dark/themes/solarized-dark-color-theme.json' with { type: 'json' };
+import solarized_light from '../../../../../src/vs/workbench/services/themes/media/theme-solarized-light/themes/solarized-light-color-theme.json' with { type: 'json' };
 
 function toThemeJsonText(theme: string | object): string {
     return typeof theme === 'string' ? theme : JSON.stringify(theme);

@@ -7,9 +7,9 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { MinimapLayout } from '../../../../src/vs/editor/browser/viewParts/minimap/minimap.js';
-import { CustomLineHeightData } from '../../../../src/vs/editor/common/viewLayout/lineHeights.js';
-import { LinesLayout } from '../../../../src/vs/editor/common/viewLayout/linesLayout.js';
+import { MinimapLayout } from '../../../../../src/vs/editor/browser/viewParts/minimap/minimap.js';
+import { CustomLineHeightData } from '../../../../../src/vs/editor/common/viewLayout/lineHeights.js';
+import { LinesLayout } from '../../../../../src/vs/editor/common/viewLayout/linesLayout.js';
 
 suite('MinimapLayout', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

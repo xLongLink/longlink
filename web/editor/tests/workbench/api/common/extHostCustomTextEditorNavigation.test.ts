@@ -13,13 +13,13 @@ import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import type * as vscode from 'vscode';
 
-import { MainThreadCustomEditorsShape } from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostCustomEditors } from '../../../../src/vs/workbench/api/common/extHostCustomEditors.js';
-import { ExtHostDocuments } from '../../../../src/vs/workbench/api/common/extHostDocuments.js';
-import { Range, Selection } from '../../../../src/vs/workbench/api/common/extHostTypes.js';
-import { ExtHostWebview, ExtHostWebviews } from '../../../../src/vs/workbench/api/common/extHostWebview.js';
-import { ExtHostWebviewPanels } from '../../../../src/vs/workbench/api/common/extHostWebviewPanels.js';
-import { nullExtensionDescription } from '../../../../src/vs/workbench/services/extensions/common/extensions.js';
+import { MainThreadCustomEditorsShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostCustomEditors } from '../../../../../src/vs/workbench/api/common/extHostCustomEditors.js';
+import { ExtHostDocuments } from '../../../../../src/vs/workbench/api/common/extHostDocuments.js';
+import { Range, Selection } from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
+import { ExtHostWebview, ExtHostWebviews } from '../../../../../src/vs/workbench/api/common/extHostWebview.js';
+import { ExtHostWebviewPanels } from '../../../../../src/vs/workbench/api/common/extHostWebviewPanels.js';
+import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 import { SingleProxyRPCProtocol } from './testRPCProtocol.js';
 
 suite('ExtHostCustomTextEditorNavigation', () => {

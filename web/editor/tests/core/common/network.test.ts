@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { FileAccess, nodeModulesPath, Schemas } from '../../../src/vs/base/common/network.js';
-import { isWeb } from '../../../src/vs/base/common/platform.js';
-import { isEqual } from '../../../src/vs/base/common/resources.js';
-import { URI } from '../../../src/vs/base/common/uri.js';
+import { FileAccess, nodeModulesPath, Schemas } from '../../../../src/vs/base/common/network.js';
+import { isWeb } from '../../../../src/vs/base/common/platform.js';
+import { isEqual } from '../../../../src/vs/base/common/resources.js';
+import { URI } from '../../../../src/vs/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 suite('network', () => {

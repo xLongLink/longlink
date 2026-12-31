@@ -11,8 +11,8 @@ import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@vswork/core/tests/common/utils.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { validateFileName } from '../../../../../src/vs/workbench/contrib/files/browser/fileActions.js';
-import { ExplorerItem } from '../../../../../src/vs/workbench/contrib/files/common/explorerModel.js';
+import { validateFileName } from '../../../../../../src/vs/workbench/contrib/files/browser/fileActions.js';
+import { ExplorerItem } from '../../../../../../src/vs/workbench/contrib/files/common/explorerModel.js';
 import { TestPathService } from '../../../browser/workbenchTestServices.js';
 import { NullFilesConfigurationService, TestFileService } from '../../../common/workbenchTestServices.js';
 

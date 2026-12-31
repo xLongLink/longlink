@@ -17,17 +17,17 @@ import { NotificationText } from '@vswork/platform/notification/common/notificat
 import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 import { TestNotificationService } from '@vswork/platform/tests/notification/common/testNotificationService.js';
 
-import { TabFocus } from '../../../../src/vs/editor/browser/config/tabFocus.js';
-import { ContentWidgetPositionPreference, MouseTargetType } from '../../../../src/vs/editor/browser/editorBrowser.js';
-import { CodeEditorWidget } from '../../../../src/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { EditorOption } from '../../../../src/vs/editor/common/config/editorOptions.js';
-import { Position } from '../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../src/vs/editor/common/core/range.js';
-import { Selection } from '../../../../src/vs/editor/common/core/selection.js';
-import { EditorContextKeys } from '../../../../src/vs/editor/common/editorContextKeys.js';
-import { ILanguageService } from '../../../../src/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { GlyphMarginLane } from '../../../../src/vs/editor/common/model.js';
+import { TabFocus } from '../../../../../src/vs/editor/browser/config/tabFocus.js';
+import { ContentWidgetPositionPreference, MouseTargetType } from '../../../../../src/vs/editor/browser/editorBrowser.js';
+import { CodeEditorWidget } from '../../../../../src/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { EditorOption } from '../../../../../src/vs/editor/common/config/editorOptions.js';
+import { Position } from '../../../../../src/vs/editor/common/core/position.js';
+import { Range } from '../../../../../src/vs/editor/common/core/range.js';
+import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
+import { EditorContextKeys } from '../../../../../src/vs/editor/common/editorContextKeys.js';
+import { ILanguageService } from '../../../../../src/vs/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { GlyphMarginLane } from '../../../../../src/vs/editor/common/model.js';
 import { createTextModel } from '../../common/testTextModel.js';
 import { createCodeEditorServices, createTestCodeEditor, withTestCodeEditor } from '../testCodeEditor.js';
 

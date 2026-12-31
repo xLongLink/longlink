@@ -2,7 +2,7 @@
 
 import { expect, test } from 'bun:test';
 
-import { completionSpan } from '../../../../../src/vs/workbench/contrib/preferences/common/configurationCompletion.js';
+import { completionSpan } from '../../../../../../src/vs/workbench/contrib/preferences/common/configurationCompletion.js';
 
 test('replacing part of a configuration expression preserves adjacent expressions', () => {
     function replace(input: string, kind: Parameters<typeof completionSpan>[2], value: string) {

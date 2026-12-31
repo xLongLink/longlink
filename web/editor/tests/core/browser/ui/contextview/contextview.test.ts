@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import sinon from 'sinon';
 
-import { $, getDomNodePagePosition, getWindow, isHTMLElement } from '../../../../../src/vs/base/browser/dom.js';
+import { $, getDomNodePagePosition, getWindow, isHTMLElement } from '../../../../../../src/vs/base/browser/dom.js';
 import {
     alignViewToDevicePixels,
     CONTEXT_VIEW_CLOSE_ANIMATION_DURATION_VARIABLE,
@@ -20,11 +20,11 @@ import {
     IContextViewRenderContext,
     IDelegate,
     isContextViewFocused
-} from '../../../../../src/vs/base/browser/ui/contextview/contextview.js';
-import { mainWindow } from '../../../../../src/vs/base/browser/window.js';
-import { DeferredPromise, timeout } from '../../../../../src/vs/base/common/async.js';
-import { errorHandler, setUnexpectedErrorHandler } from '../../../../../src/vs/base/common/errors.js';
-import { DisposableStore, IDisposable, toDisposable } from '../../../../../src/vs/base/common/lifecycle.js';
+} from '../../../../../../src/ui/base/contextview/contextview.js';
+import { mainWindow } from '../../../../../../src/vs/base/browser/window.js';
+import { DeferredPromise, timeout } from '../../../../../../src/vs/base/common/async.js';
+import { errorHandler, setUnexpectedErrorHandler } from '../../../../../../src/vs/base/common/errors.js';
+import { DisposableStore, IDisposable, toDisposable } from '../../../../../../src/vs/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 import { registerTestIframe, whenTestIframeLaidOut } from '../../testWindow.js';
 

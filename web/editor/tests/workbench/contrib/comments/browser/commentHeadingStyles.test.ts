@@ -6,8 +6,8 @@
 import assert from 'assert';
 
 import * as dom from '@vswork/core/browser/dom.js';
-import { ActionBar } from '@vswork/core/browser/ui/actionbar/actionbar.js';
-import { IDelayedHoverOptions } from '@vswork/core/browser/ui/hover/hover.js';
+import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
+import { IDelayedHoverOptions } from '@vswork/ui/base/hover/hover.js';
 import { mainWindow } from '@vswork/core/browser/window.js';
 import { Action } from '@vswork/core/common/actions.js';
 import { Event } from '@vswork/core/common/event.js';
@@ -25,12 +25,12 @@ import { IMarkdownRendererService } from '@vswork/platform/markdown/browser/mark
 import { NullHoverService } from '@vswork/platform/tests/hover/browser/nullHoverService.js';
 import { getIconsStyleSheet } from '@vswork/platform/theme/browser/iconsStyleSheet.js';
 
-import { CommentMenus } from '../../../../../src/vs/workbench/contrib/comments/browser/commentMenus.js';
-import { CommentNode } from '../../../../../src/vs/workbench/contrib/comments/browser/commentNode.js';
-import { ICommentService } from '../../../../../src/vs/workbench/contrib/comments/browser/commentService.js';
-import { CommentThreadHeader } from '../../../../../src/vs/workbench/contrib/comments/browser/commentThreadHeader.js';
-import '../../../../../src/vs/workbench/contrib/comments/browser/media/review.css';
-import '../../../../../src/vs/workbench/browser/media/style.css';
+import { CommentMenus } from '../../../../../../src/vs/workbench/contrib/comments/browser/commentMenus.js';
+import { CommentNode } from '../../../../../../src/vs/workbench/contrib/comments/browser/commentNode.js';
+import { ICommentService } from '../../../../../../src/vs/workbench/contrib/comments/browser/commentService.js';
+import { CommentThreadHeader } from '../../../../../../src/vs/workbench/contrib/comments/browser/commentThreadHeader.js';
+import '../../../../../../src/vs/workbench/contrib/comments/browser/media/review.css';
+import '../../../../../../src/vs/workbench/browser/media/style.css';
 import { TestMenuService } from '../../../browser/workbenchTestServices.js';
 
 suite('Floating comment heading styles', () => {

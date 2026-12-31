@@ -10,25 +10,25 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
-import { TypeOperations } from '../../../../../src/vs/editor/common/cursor/cursorTypeOperations.js';
-import { MetadataConsts, StandardTokenType } from '../../../../../src/vs/editor/common/encodedTokenAttributes.js';
+import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
+import { Selection } from '../../../../../../src/vs/editor/common/core/selection.js';
+import { TypeOperations } from '../../../../../../src/vs/editor/common/cursor/cursorTypeOperations.js';
+import { MetadataConsts, StandardTokenType } from '../../../../../../src/vs/editor/common/encodedTokenAttributes.js';
 import {
     EncodedTokenizationResult,
     IState,
     ITokenizationSupport,
     TokenizationRegistry
-} from '../../../../../src/vs/editor/common/languages.js';
-import { ILanguageService } from '../../../../../src/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { NullState } from '../../../../../src/vs/editor/common/languages/nullTokenize.js';
-import { LanguageService } from '../../../../../src/vs/editor/common/services/languageService.js';
+} from '../../../../../../src/vs/editor/common/languages.js';
+import { ILanguageService } from '../../../../../../src/vs/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '../../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { NullState } from '../../../../../../src/vs/editor/common/languages/nullTokenize.js';
+import { LanguageService } from '../../../../../../src/vs/editor/common/services/languageService.js';
 import {
     AutoIndentOnPaste,
     IndentationToSpacesCommand,
     IndentationToTabsCommand
-} from '../../../../../src/vs/editor/contrib/indentation/browser/indentation.js';
+} from '../../../../../../src/vs/editor/contrib/indentation/browser/indentation.js';
 import { withTestCodeEditor } from '../../../browser/testCodeEditor.js';
 import { testCommand } from '../../../browser/testCommand.js';
 import {

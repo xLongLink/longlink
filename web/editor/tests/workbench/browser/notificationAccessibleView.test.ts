@@ -22,8 +22,8 @@ import {
 import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { NotificationAccessibleView } from '../../../src/vs/workbench/browser/parts/notifications/notificationAccessibleView.js';
-import { INotificationViewItem, NotificationsModel } from '../../../src/vs/workbench/common/notifications.js';
+import { NotificationAccessibleView } from '../../../../src/vs/workbench/browser/parts/notifications/notificationAccessibleView.js';
+import { INotificationViewItem, NotificationsModel } from '../../../../src/vs/workbench/common/notifications.js';
 import { TestNotificationTelemetryService } from '../common/testNotificationTelemetry.js';
 import { workbenchInstantiationService } from './workbenchTestServices.js';
 

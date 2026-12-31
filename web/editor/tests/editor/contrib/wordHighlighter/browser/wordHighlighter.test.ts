@@ -20,23 +20,23 @@ import { ServiceCollection } from '@vswork/platform/instantiation/common/service
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { IEditorOptions } from '../../../../../src/vs/editor/common/config/editorOptions.js';
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { LanguageFeatureRegistry } from '../../../../../src/vs/editor/common/languageFeatureRegistry.js';
+import { IEditorOptions } from '../../../../../../src/vs/editor/common/config/editorOptions.js';
+import { Position } from '../../../../../../src/vs/editor/common/core/position.js';
+import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
+import { LanguageFeatureRegistry } from '../../../../../../src/vs/editor/common/languageFeatureRegistry.js';
 import {
     DocumentHighlight,
     DocumentHighlightKind,
     DocumentHighlightProvider
-} from '../../../../../src/vs/editor/common/languages.js';
-import { ITextModel } from '../../../../../src/vs/editor/common/model.js';
-import { ILanguageFeaturesService } from '../../../../../src/vs/editor/common/services/languageFeatures.js';
-import { IModelService } from '../../../../../src/vs/editor/common/services/model.js';
-import { TextualDocumentHighlightProvider } from '../../../../../src/vs/editor/contrib/wordHighlighter/browser/textualHighlightProvider.js';
+} from '../../../../../../src/vs/editor/common/languages.js';
+import { ITextModel } from '../../../../../../src/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '../../../../../../src/vs/editor/common/services/languageFeatures.js';
+import { IModelService } from '../../../../../../src/vs/editor/common/services/model.js';
+import { TextualDocumentHighlightProvider } from '../../../../../../src/vs/editor/contrib/wordHighlighter/browser/textualHighlightProvider.js';
 import {
     getOccurrencesAtPosition,
     WordHighlighterContribution
-} from '../../../../../src/vs/editor/contrib/wordHighlighter/browser/wordHighlighter.js';
+} from '../../../../../../src/vs/editor/contrib/wordHighlighter/browser/wordHighlighter.js';
 import {
     createCodeEditorServices,
     instantiateTestCodeEditor,

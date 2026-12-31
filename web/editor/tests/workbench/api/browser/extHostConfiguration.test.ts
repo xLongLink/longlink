@@ -22,12 +22,12 @@ import { FileSystemProviderCapabilities } from '@vswork/platform/files/common/fi
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 import { IWorkspaceFolder, WorkbenchMode, WorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IConfigurationInitData, MainThreadConfigurationShape } from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ConfigurationInspect, ExtHostConfigProvider } from '../../../../src/vs/workbench/api/common/extHostConfiguration.js';
-import { IExtHostFileSystemInfo } from '../../../../src/vs/workbench/api/common/extHostFileSystemInfo.js';
-import { IExtHostInitDataService } from '../../../../src/vs/workbench/api/common/extHostInitDataService.js';
-import { IURITransformerService } from '../../../../src/vs/workbench/api/common/extHostUriTransformerService.js';
-import { ExtHostWorkspace } from '../../../../src/vs/workbench/api/common/extHostWorkspace.js';
+import { IConfigurationInitData, MainThreadConfigurationShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { ConfigurationInspect, ExtHostConfigProvider } from '../../../../../src/vs/workbench/api/common/extHostConfiguration.js';
+import { IExtHostFileSystemInfo } from '../../../../../src/vs/workbench/api/common/extHostFileSystemInfo.js';
+import { IExtHostInitDataService } from '../../../../../src/vs/workbench/api/common/extHostInitDataService.js';
+import { IURITransformerService } from '../../../../../src/vs/workbench/api/common/extHostUriTransformerService.js';
+import { ExtHostWorkspace } from '../../../../../src/vs/workbench/api/common/extHostWorkspace.js';
 import { TestRPCProtocol } from '../common/testRPCProtocol.js';
 
 suite('ExtHostConfiguration', function () {

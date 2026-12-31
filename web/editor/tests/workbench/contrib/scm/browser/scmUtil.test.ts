@@ -10,7 +10,7 @@ import { Emitter } from '@vswork/core/common/event.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { IMenu, IMenuChangeEvent, MenuItemAction, SubmenuItemAction } from '@vswork/platform/actions/common/actions.js';
 
-import { connectPrimaryMenu } from '../../../../../src/vs/workbench/contrib/scm/browser/util.js';
+import { connectPrimaryMenu } from '../../../../../../src/vs/workbench/contrib/scm/browser/util.js';
 
 suite('SCM - connectPrimaryMenu', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

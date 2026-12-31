@@ -6,7 +6,7 @@
 import assert from 'assert';
 
 import { $, append } from '@vswork/core/browser/dom.js';
-import { IconLabel } from '@vswork/core/browser/ui/iconLabel/iconLabel.js';
+import { IconLabel } from '@vswork/ui/base/iconLabel/iconLabel.js';
 import { mainWindow } from '@vswork/core/browser/window.js';
 import { asPromise } from '@vswork/core/common/async.js';
 import { toDisposable } from '@vswork/core/common/lifecycle.js';
@@ -18,8 +18,8 @@ import { getIconClasses } from '@vswork/editor/common/services/getIconClasses.js
 import { IModelService } from '@vswork/editor/common/services/model.js';
 import { IExtensionResourceLoaderService } from '@vswork/platform/extensionResourceLoader/common/extensionResourceLoader.js';
 
-import { FileIconThemeData, FileIconThemeLoader } from '../../../../../src/vs/workbench/services/themes/browser/fileIconThemeData.js';
-import { isThemeObject } from '../../../../../src/vs/workbench/services/themes/common/workbenchThemeService.js';
+import { FileIconThemeData, FileIconThemeLoader } from '../../../../../../src/vs/workbench/services/themes/browser/fileIconThemeData.js';
+import { isThemeObject } from '../../../../../../src/vs/workbench/services/themes/common/workbenchThemeService.js';
 import { mock } from '../../../common/workbenchTestServices.js';
 
 declare const __readFileInTests: (path: string) => Promise<string>;

@@ -12,10 +12,10 @@ import { IDefaultAccountService } from '@vswork/platform/defaultAccount/common/d
 import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { SignOutOfAccountAction } from '../../../../../src/vs/workbench/contrib/authentication/browser/actions/signOutOfAccountAction.js';
-import { IAuthenticationAccessService } from '../../../../../src/vs/workbench/services/authentication/browser/authenticationAccessService.js';
-import { IAuthenticationUsageService } from '../../../../../src/vs/workbench/services/authentication/browser/authenticationUsageService.js';
-import { IAuthenticationService } from '../../../../../src/vs/workbench/services/authentication/common/authentication.js';
+import { SignOutOfAccountAction } from '../../../../../../src/vs/workbench/contrib/authentication/browser/actions/signOutOfAccountAction.js';
+import { IAuthenticationAccessService } from '../../../../../../src/vs/workbench/services/authentication/browser/authenticationAccessService.js';
+import { IAuthenticationUsageService } from '../../../../../../src/vs/workbench/services/authentication/browser/authenticationUsageService.js';
+import { IAuthenticationService } from '../../../../../../src/vs/workbench/services/authentication/common/authentication.js';
 
 suite('SignOutOfAccountAction', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

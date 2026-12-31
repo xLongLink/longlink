@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { CancellationToken } from '../../../../src/vs/base/common/cancellation.js';
-import { errorHandler, setUnexpectedErrorHandler } from '../../../../src/vs/base/common/errors.js';
-import { Emitter, Event } from '../../../../src/vs/base/common/event.js';
-import { DisposableStore, toDisposable } from '../../../../src/vs/base/common/lifecycle.js';
+import { CancellationToken } from '../../../../../src/vs/base/common/cancellation.js';
+import { errorHandler, setUnexpectedErrorHandler } from '../../../../../src/vs/base/common/errors.js';
+import { Emitter, Event } from '../../../../../src/vs/base/common/event.js';
+import { DisposableStore, toDisposable } from '../../../../../src/vs/base/common/lifecycle.js';
 import {
     autorun,
     autorunHandleChanges,
@@ -32,9 +32,9 @@ import {
     runOnChange,
     transaction,
     waitForState
-} from '../../../../src/vs/base/common/observable.js';
-import { observableReducer } from '../../../../src/vs/base/common/observableInternal/experimental/reducer.js';
-import { BaseObservable } from '../../../../src/vs/base/common/observableInternal/observables/baseObservable.js';
+} from '../../../../../src/vs/base/common/observable.js';
+import { observableReducer } from '../../../../../src/vs/base/common/observableInternal/experimental/reducer.js';
+import { BaseObservable } from '../../../../../src/vs/base/common/observableInternal/observables/baseObservable.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../utils.js';
 
 suite('observables', () => {

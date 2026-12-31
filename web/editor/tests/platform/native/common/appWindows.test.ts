@@ -12,7 +12,7 @@ import {
     getScreenWindowId,
     IScreenWindow,
     orderAppWindows
-} from '../../../../src/vs/platform/native/common/appWindows.js';
+} from '../../../../../src/vs/platform/native/common/appWindows.js';
 
 suite('excludeOwnWindowSources', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

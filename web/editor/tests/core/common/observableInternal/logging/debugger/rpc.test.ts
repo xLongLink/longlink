@@ -9,7 +9,7 @@ import {
     API,
     IChannel,
     SimpleTypedRpcConnection
-} from '../../../../../../src/vs/base/common/observableInternal/logging/debugger/rpc.js';
+} from '../../../../../../../src/vs/base/common/observableInternal/logging/debugger/rpc.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../utils.js';
 
 suite('SimpleTypedRpcConnection', () => {

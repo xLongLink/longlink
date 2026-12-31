@@ -24,9 +24,9 @@ import {
     WorkbenchState
 } from '@vswork/platform/workspace/common/workspace.js';
 
-import { SESSIONS_FILES_VIEW_ID, VIEW_ID } from '../../../../../src/vs/workbench/contrib/files/common/files.js';
-import { FolderLocationTitleBadgeContribution } from '../../../../../src/vs/workbench/contrib/workspaces/browser/folderLocationTitleBadge.js';
-import { IActivityService, IViewTitleBadge } from '../../../../../src/vs/workbench/services/activity/common/activity.js';
+import { SESSIONS_FILES_VIEW_ID, VIEW_ID } from '../../../../../../src/vs/workbench/contrib/files/common/files.js';
+import { FolderLocationTitleBadgeContribution } from '../../../../../../src/vs/workbench/contrib/workspaces/browser/folderLocationTitleBadge.js';
+import { IActivityService, IViewTitleBadge } from '../../../../../../src/vs/workbench/services/activity/common/activity.js';
 
 suite('FolderLocationTitleBadgeContribution', () => {
     const ds = ensureNoDisposablesAreLeakedInTestSuite();

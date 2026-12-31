@@ -19,7 +19,7 @@ import * as streams from '@vswork/core/common/stream.js';
 import { splitLines } from '@vswork/core/common/strings.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import * as encoding from '../../../../../../src/vs/workbench/services/textfile/common/encoding.js';
+import * as encoding from '../../../../../../../src/vs/workbench/services/textfile/common/encoding.js';
 
 export async function detectEncodingByBOM(
     file: string

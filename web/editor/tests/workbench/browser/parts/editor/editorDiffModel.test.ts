@@ -12,9 +12,9 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { ITextModel } from '@vswork/editor/common/model.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { DiffEditorInput } from '../../../../../src/vs/workbench/common/editor/diffEditorInput.js';
-import { TextDiffEditorModel } from '../../../../../src/vs/workbench/common/editor/textDiffEditorModel.js';
-import { TextResourceEditorInput } from '../../../../../src/vs/workbench/common/editor/textResourceEditorInput.js';
+import { DiffEditorInput } from '../../../../../../src/vs/workbench/common/editor/diffEditorInput.js';
+import { TextDiffEditorModel } from '../../../../../../src/vs/workbench/common/editor/textDiffEditorModel.js';
+import { TextResourceEditorInput } from '../../../../../../src/vs/workbench/common/editor/textResourceEditorInput.js';
 import { TestServiceAccessor, workbenchInstantiationService } from '../../workbenchTestServices.js';
 
 suite('TextDiffEditorModel', () => {

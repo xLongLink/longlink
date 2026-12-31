@@ -17,10 +17,10 @@ import { IContextKeyService } from '@vswork/platform/contextkey/common/contextke
 import {
     DiffEditorCommandsService,
     FocusTextDiffEditorMode
-} from '../../../../../src/vs/workbench/browser/parts/editor/diffEditorCommandsService.js';
-import { TextDiffEditor } from '../../../../../src/vs/workbench/browser/parts/editor/textDiffEditor.js';
-import { IEditorPane, IVisibleEditorPane } from '../../../../../src/vs/workbench/common/editor.js';
-import { IEditorService } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
+} from '../../../../../../src/vs/workbench/browser/parts/editor/diffEditorCommandsService.js';
+import { TextDiffEditor } from '../../../../../../src/vs/workbench/browser/parts/editor/textDiffEditor.js';
+import { IEditorPane, IVisibleEditorPane } from '../../../../../../src/vs/workbench/common/editor.js';
+import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
 
 suite('DiffEditorCommandsService', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

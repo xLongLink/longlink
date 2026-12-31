@@ -7,11 +7,11 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { Range } from '../../../../src/vs/editor/common/core/range.js';
+import { Range } from '../../../../../src/vs/editor/common/core/range.js';
 import {
     UnicodeHighlighterOptions,
     UnicodeTextModelHighlighter
-} from '../../../../src/vs/editor/common/services/unicodeTextModelHighlighter.js';
+} from '../../../../../src/vs/editor/common/services/unicodeTextModelHighlighter.js';
 import { createTextModel } from '../testTextModel.js';
 
 suite('UnicodeTextModelHighlighter', () => {

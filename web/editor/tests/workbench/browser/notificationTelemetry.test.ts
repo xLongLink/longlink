@@ -31,8 +31,8 @@ import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 import { InMemoryStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { ClearNotificationAction } from '../../../src/vs/workbench/browser/parts/notifications/notificationsActions.js';
-import { NotificationsCenter } from '../../../src/vs/workbench/browser/parts/notifications/notificationsCenter.js';
+import { ClearNotificationAction } from '../../../../src/vs/workbench/browser/parts/notifications/notificationsActions.js';
+import { NotificationsCenter } from '../../../../src/vs/workbench/browser/parts/notifications/notificationsCenter.js';
 import {
     ACCEPT_PRIMARY_ACTION_NOTIFICATION,
     CLEAR_ALL_NOTIFICATIONS,
@@ -41,11 +41,11 @@ import {
     EXPAND_NOTIFICATION,
     NotificationActionRunner,
     registerNotificationCommands
-} from '../../../src/vs/workbench/browser/parts/notifications/notificationsCommands.js';
-import { NotificationsToasts } from '../../../src/vs/workbench/browser/parts/notifications/notificationsToasts.js';
-import { ChoiceAction } from '../../../src/vs/workbench/common/notifications.js';
-import { logNotificationShown } from '../../../src/vs/workbench/common/notificationTelemetry.js';
-import { NotificationService } from '../../../src/vs/workbench/services/notification/common/notificationService.js';
+} from '../../../../src/vs/workbench/browser/parts/notifications/notificationsCommands.js';
+import { NotificationsToasts } from '../../../../src/vs/workbench/browser/parts/notifications/notificationsToasts.js';
+import { ChoiceAction } from '../../../../src/vs/workbench/common/notifications.js';
+import { logNotificationShown } from '../../../../src/vs/workbench/common/notificationTelemetry.js';
+import { NotificationService } from '../../../../src/vs/workbench/services/notification/common/notificationService.js';
 import { TestNotificationTelemetryService } from '../common/testNotificationTelemetry.js';
 import { workbenchInstantiationService } from './workbenchTestServices.js';
 

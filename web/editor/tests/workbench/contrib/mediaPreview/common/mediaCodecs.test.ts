@@ -13,7 +13,7 @@ import { FileService } from '@vswork/platform/files/common/fileService.js';
 import { InMemoryFileSystemProvider } from '@vswork/platform/files/common/inMemoryFilesystemProvider.js';
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 
-import { readMediaInfo } from '../../../../../src/vs/workbench/contrib/mediaPreview/common/mediaCodecs.js';
+import { readMediaInfo } from '../../../../../../src/vs/workbench/contrib/mediaPreview/common/mediaCodecs.js';
 import {
     box,
     mp4Track,

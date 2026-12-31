@@ -26,15 +26,15 @@ import {
     ToggleFileListAction,
     ViewFileListAsListAction,
     ViewFileListAsTreeAction
-} from '../../../../../src/vs/workbench/contrib/multiDiffEditor/browser/actions.js';
-import { MultiDiffEditorFilesViewAndPositionMenu } from '../../../../../src/vs/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
+} from '../../../../../../src/vs/workbench/contrib/multiDiffEditor/browser/actions.js';
+import { MultiDiffEditorFilesViewAndPositionMenu } from '../../../../../../src/vs/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
 import {
     AUX_WINDOW_GROUP,
     IEditorService,
     PreferredGroup,
     SIDE_GROUP
-} from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../../../../src/vs/workbench/services/environment/common/environmentService.js';
+} from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
 
 suite('MultiDiffEditor Actions', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

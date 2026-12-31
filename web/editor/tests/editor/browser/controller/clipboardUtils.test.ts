@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { createClipboardPasteEvent } from '../../../../src/vs/editor/browser/controller/editContext/clipboardUtils.js';
+import { createClipboardPasteEvent } from '../../../../../src/vs/editor/browser/controller/editContext/clipboardUtils.js';
 
 suite('ClipboardUtils', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

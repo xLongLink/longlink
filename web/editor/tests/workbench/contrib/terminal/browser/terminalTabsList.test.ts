@@ -8,9 +8,9 @@ import assert from 'assert';
 import { IContextMenuDelegate } from '@vswork/core/browser/contextmenu.js';
 import { $, append, isHTMLElement } from '@vswork/core/browser/dom.js';
 import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { IAnchor } from '@vswork/core/browser/ui/contextview/contextview.js';
-import { MenuContentAction } from '@vswork/core/browser/ui/menu/menu.js';
-import { SplitView } from '@vswork/core/browser/ui/splitview/splitview.js';
+import { IAnchor } from '@vswork/ui/base/contextview/contextview.js';
+import { MenuContentAction } from '@vswork/ui/base/menu/menu.js';
+import { SplitView } from '@vswork/ui/base/splitview/splitview.js';
 import { asPromise } from '@vswork/core/common/async.js';
 import { Codicon } from '@vswork/core/common/codicons.js';
 import { Event } from '@vswork/core/common/event.js';
@@ -26,7 +26,7 @@ import { TestInstantiationService } from '@vswork/platform/tests/instantiation/c
 import { TestColorTheme } from '@vswork/platform/tests/theme/common/testThemeService.js';
 import { spy } from 'sinon';
 
-import { ResourceLabels } from '../../../../../src/vs/workbench/browser/labels.js';
+import { ResourceLabels } from '../../../../../../src/vs/workbench/browser/labels.js';
 import {
     ITerminalConfigurationService,
     ITerminalEditingService,
@@ -34,21 +34,21 @@ import {
     ITerminalGroupService,
     ITerminalInstance,
     ITerminalService
-} from '../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
-import { ITerminalAppearanceCustomization } from '../../../../../src/vs/workbench/contrib/terminal/browser/terminalActions.js';
+} from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
+import { ITerminalAppearanceCustomization } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalActions.js';
 import {
     getColorClass,
     getColorStyleContent,
     getStandardColors
-} from '../../../../../src/vs/workbench/contrib/terminal/browser/terminalIcon.js';
-import { TerminalTabbedView } from '../../../../../src/vs/workbench/contrib/terminal/browser/terminalTabbedView.js';
+} from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalIcon.js';
+import { TerminalTabbedView } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalTabbedView.js';
 import {
     TerminalTabList,
     TerminalTabsAccessibilityProvider
-} from '../../../../../src/vs/workbench/contrib/terminal/browser/terminalTabsList.js';
-import { ITerminalConfiguration } from '../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
+} from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalTabsList.js';
+import { ITerminalConfiguration } from '../../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
 import { TestTerminalGroupService, workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
-import '../../../../../src/vs/workbench/contrib/terminal/browser/media/terminal.css';
+import '../../../../../../src/vs/workbench/contrib/terminal/browser/media/terminal.css';
 
 function createInstance(instanceId: number, title: string, hostLabel?: string): ITerminalInstance {
     return new (class extends mock<ITerminalInstance>() {

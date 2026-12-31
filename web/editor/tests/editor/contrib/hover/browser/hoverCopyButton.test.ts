@@ -12,7 +12,7 @@ import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
 import { TestClipboardService } from '@vswork/platform/tests/clipboard/common/testClipboardService.js';
 import { NullHoverService } from '@vswork/platform/tests/hover/browser/nullHoverService.js';
 
-import { HoverCopyButton } from '../../../../../src/vs/editor/contrib/hover/browser/hoverCopyButton.js';
+import { HoverCopyButton } from '../../../../../../src/vs/editor/contrib/hover/browser/hoverCopyButton.js';
 
 suite('Hover Copy Button', () => {
     const disposables = new DisposableStore();

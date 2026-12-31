@@ -11,7 +11,7 @@ import { registerTestIframe } from '@vswork/core/tests/browser/testWindow.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 
-import { FocusTracker } from '../../../../src/vs/editor/browser/controller/editContext/native/nativeEditContextUtils.js';
+import { FocusTracker } from '../../../../../src/vs/editor/browser/controller/editContext/native/nativeEditContextUtils.js';
 
 suite('NativeEditContextUtils', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

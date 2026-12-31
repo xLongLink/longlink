@@ -12,15 +12,15 @@ import { Event } from '@vswork/core/common/event.js';
 import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { GitHubRequestMetadata } from '../../../../src/vs/platform/github/common/githubRequestMetadata.js';
+import { GitHubRequestMetadata } from '../../../../../src/vs/platform/github/common/githubRequestMetadata.js';
 import {
     GitHubRequestError,
     GitHubRestTextRequest,
     GitHubTransport
-} from '../../../../src/vs/platform/github/common/githubTransport.js';
-import { GitHubGraphQLError } from '../../../../src/vs/platform/github/common/githubTypes.js';
-import { AccountHandle } from '../../../../src/vs/platform/github/common/types.js';
-import { NullLogService } from '../../../../src/vs/platform/log/common/log.js';
+} from '../../../../../src/vs/platform/github/common/githubTransport.js';
+import { GitHubGraphQLError } from '../../../../../src/vs/platform/github/common/githubTypes.js';
+import { AccountHandle } from '../../../../../src/vs/platform/github/common/types.js';
+import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
 import { requestUrl } from '../common/fetchRequest.js';
 import { FakeScheduler } from './fakeScheduler.js';
 import { nodeFetch } from './nodeFetch.js';

@@ -16,11 +16,11 @@ import {
     IContextKeyService,
     IContextKeyServiceTarget,
     IScopedContextKeyService
-} from '../../../../src/vs/platform/contextkey/common/contextkey.js';
-import { IKeybindingService, IKeyboardEvent } from '../../../../src/vs/platform/keybinding/common/keybinding.js';
-import { NoMatchingKb, ResolutionResult } from '../../../../src/vs/platform/keybinding/common/keybindingResolver.js';
-import { ResolvedKeybindingItem } from '../../../../src/vs/platform/keybinding/common/resolvedKeybindingItem.js';
-import { USLayoutResolvedKeybinding } from '../../../../src/vs/platform/keybinding/common/usLayoutResolvedKeybinding.js';
+} from '../../../../../src/vs/platform/contextkey/common/contextkey.js';
+import { IKeybindingService, IKeyboardEvent } from '../../../../../src/vs/platform/keybinding/common/keybinding.js';
+import { NoMatchingKb, ResolutionResult } from '../../../../../src/vs/platform/keybinding/common/keybindingResolver.js';
+import { ResolvedKeybindingItem } from '../../../../../src/vs/platform/keybinding/common/resolvedKeybindingItem.js';
+import { USLayoutResolvedKeybinding } from '../../../../../src/vs/platform/keybinding/common/usLayoutResolvedKeybinding.js';
 
 class MockKeybindingContextKey<T extends ContextKeyValue = ContextKeyValue> implements IContextKey<T> {
     private _defaultValue: T | undefined;

@@ -15,12 +15,12 @@ import {
     IWorkspaceTextEditDto,
     MainContext,
     MainThreadBulkEditsShape
-} from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostBulkEdits } from '../../../../src/vs/workbench/api/common/extHostBulkEdits.js';
-import { ExtHostDocumentsAndEditors } from '../../../../src/vs/workbench/api/common/extHostDocumentsAndEditors.js';
-import * as extHostTypes from '../../../../src/vs/workbench/api/common/extHostTypes.js';
-import { nullExtensionDescription } from '../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { SerializableObjectWithBuffers } from '../../../../src/vs/workbench/services/extensions/common/proxyIdentifier.js';
+} from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostBulkEdits } from '../../../../../src/vs/workbench/api/common/extHostBulkEdits.js';
+import { ExtHostDocumentsAndEditors } from '../../../../../src/vs/workbench/api/common/extHostDocumentsAndEditors.js';
+import * as extHostTypes from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
+import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+import { SerializableObjectWithBuffers } from '../../../../../src/vs/workbench/services/extensions/common/proxyIdentifier.js';
 import { SingleProxyRPCProtocol, TestRPCProtocol } from '../common/testRPCProtocol.js';
 
 suite('ExtHostBulkEdits.applyWorkspaceEdit', () => {

@@ -28,11 +28,11 @@ import {
     type ITerminalPersistedHistory,
     sanitizeFishHistoryCmd,
     TerminalPersistedHistory
-} from '../../../../../../src/vs/workbench/contrib/terminalContrib/history/common/history.js';
+} from '../../../../../../../src/vs/workbench/contrib/terminalContrib/history/common/history.js';
 import {
     IRemoteAgentConnection,
     IRemoteAgentService
-} from '../../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
+} from '../../../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
 import { TestStorageService } from '../../../../common/workbenchTestServices.js';
 
 function getConfig(limit: number) {

@@ -23,12 +23,12 @@ import {
 } from '@vswork/platform/storage/common/storage.js';
 import { TestClipboardService } from '@vswork/platform/tests/clipboard/common/testClipboardService.js';
 
-import { ICodeEditor } from '../../../../../src/vs/editor/browser/editorBrowser.js';
-import { EditorAction } from '../../../../../src/vs/editor/browser/editorExtensions.js';
-import { EditOperation } from '../../../../../src/vs/editor/common/core/editOperation.js';
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
+import { ICodeEditor } from '../../../../../../src/vs/editor/browser/editorBrowser.js';
+import { EditorAction } from '../../../../../../src/vs/editor/browser/editorExtensions.js';
+import { EditOperation } from '../../../../../../src/vs/editor/common/core/editOperation.js';
+import { Position } from '../../../../../../src/vs/editor/common/core/position.js';
+import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
+import { Selection } from '../../../../../../src/vs/editor/common/core/selection.js';
 import {
     CommonFindController,
     FindStartFocusAction,
@@ -39,9 +39,9 @@ import {
     StartFindReplaceAction,
     StartFindWithArgsAction,
     StartFindWithSelectionAction
-} from '../../../../../src/vs/editor/contrib/find/browser/findController.js';
-import { CONTEXT_FIND_INPUT_FOCUSED } from '../../../../../src/vs/editor/contrib/find/browser/findModel.js';
-import { INewFindReplaceState } from '../../../../../src/vs/editor/contrib/find/browser/findState.js';
+} from '../../../../../../src/vs/editor/contrib/find/browser/findController.js';
+import { CONTEXT_FIND_INPUT_FOCUSED } from '../../../../../../src/vs/editor/contrib/find/browser/findModel.js';
+import { INewFindReplaceState } from '../../../../../../src/vs/editor/contrib/find/browser/findState.js';
 import { withAsyncTestCodeEditor } from '../../../browser/testCodeEditor.js';
 
 class TestFindController extends CommonFindController {

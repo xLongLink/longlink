@@ -20,19 +20,19 @@ import { ITerminalLogService, type ITerminalProcessOptions } from '@vswork/platf
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IEnvironmentVariableService } from '../../../../../../src/vs/workbench/contrib/terminal/common/environmentVariable.js';
-import { EnvironmentVariableService } from '../../../../../../src/vs/workbench/contrib/terminal/common/environmentVariableService.js';
+import { IEnvironmentVariableService } from '../../../../../../../src/vs/workbench/contrib/terminal/common/environmentVariable.js';
+import { EnvironmentVariableService } from '../../../../../../../src/vs/workbench/contrib/terminal/common/environmentVariableService.js';
 import {
     type ICreateTerminalProcessArguments,
     RemoteTerminalChannelClient
-} from '../../../../../../src/vs/workbench/contrib/terminal/common/remote/remoteTerminalChannel.js';
-import { RemoteTerminalChannelRequest } from '../../../../../../src/vs/workbench/contrib/terminal/common/remote/terminal.js';
-import type { ICompleteTerminalConfiguration } from '../../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
-import { IWorkbenchConfigurationService } from '../../../../../../src/vs/workbench/services/configuration/common/configuration.js';
-import { IConfigurationResolverService } from '../../../../../../src/vs/workbench/services/configurationResolver/common/configurationResolver.js';
-import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
-import { IExtensionService } from '../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+} from '../../../../../../../src/vs/workbench/contrib/terminal/common/remote/remoteTerminalChannel.js';
+import { RemoteTerminalChannelRequest } from '../../../../../../../src/vs/workbench/contrib/terminal/common/remote/terminal.js';
+import type { ICompleteTerminalConfiguration } from '../../../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
+import { IWorkbenchConfigurationService } from '../../../../../../../src/vs/workbench/services/configuration/common/configuration.js';
+import { IConfigurationResolverService } from '../../../../../../../src/vs/workbench/services/configurationResolver/common/configurationResolver.js';
+import { IEditorService } from '../../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '../../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '../../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 import {
     TestContextService,
     TestExtensionService,

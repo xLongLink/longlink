@@ -7,11 +7,11 @@ import assert from 'assert';
 
 import sinon from 'sinon';
 
-import { $, addDisposableListener, append, EventType } from '../../../../../src/vs/base/browser/dom.js';
-import { CopyButton } from '../../../../../src/vs/base/browser/ui/button/copyButton.js';
-import { CopyFeedback } from '../../../../../src/vs/base/browser/ui/button/copyFeedback.js';
-import { asPromise, DeferredPromise } from '../../../../../src/vs/base/common/async.js';
-import { toDisposable } from '../../../../../src/vs/base/common/lifecycle.js';
+import { $, addDisposableListener, append, EventType } from '../../../../../../src/vs/base/browser/dom.js';
+import { CopyButton } from '../../../../../../src/ui/base/button/copyButton.js';
+import { CopyFeedback } from '../../../../../../src/ui/base/button/copyFeedback.js';
+import { asPromise, DeferredPromise } from '../../../../../../src/vs/base/common/async.js';
+import { toDisposable } from '../../../../../../src/vs/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 
 suite('CopyButton', () => {

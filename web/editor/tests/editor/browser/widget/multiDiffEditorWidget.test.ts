@@ -6,7 +6,7 @@
 import assert from 'assert';
 
 import { Dimension, getWindow } from '@vswork/core/browser/dom.js';
-import { Button } from '@vswork/core/browser/ui/button/button.js';
+import { Button } from '@vswork/ui/base/button/button.js';
 import { DeferredPromise, installFakeRunWhenIdle, timeout } from '@vswork/core/common/async.js';
 import { Emitter, Event, ValueWithChangeEvent } from '@vswork/core/common/event.js';
 import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
@@ -34,28 +34,28 @@ import {
 } from '@vswork/platform/userInteraction/browser/userInteractionService.js';
 import sinon from 'sinon';
 
-import { ICodeEditor } from '../../../../src/vs/editor/browser/editorBrowser.js';
-import { DiffEditorWidget } from '../../../../src/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
-import { IDiffProviderFactoryService } from '../../../../src/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
-import { RefCounted } from '../../../../src/vs/editor/browser/widget/diffEditor/utils.js';
+import { ICodeEditor } from '../../../../../src/vs/editor/browser/editorBrowser.js';
+import { DiffEditorWidget } from '../../../../../src/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
+import { IDiffProviderFactoryService } from '../../../../../src/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
+import { RefCounted } from '../../../../../src/vs/editor/browser/widget/diffEditor/utils.js';
 import {
     DiffItemSource,
     IDocumentDiffItem,
     IMultiDiffEditorModel
-} from '../../../../src/vs/editor/browser/widget/multiDiffEditor/model.js';
+} from '../../../../../src/vs/editor/browser/widget/multiDiffEditor/model.js';
 import {
     getMultiDiffEditorVariantConfiguration,
     multiDiffEditorVariants
-} from '../../../../src/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorOptions.js';
-import { MultiDiffEditorWidget } from '../../../../src/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidget.js';
-import { IWorkbenchUIElementFactory } from '../../../../src/vs/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
-import { EditorOption, IDiffEditorOptions } from '../../../../src/vs/editor/common/config/editorOptions.js';
-import { Position } from '../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../src/vs/editor/common/core/range.js';
-import { IDocumentDiff, IDocumentDiffProvider } from '../../../../src/vs/editor/common/diff/documentDiffProvider.js';
-import { DetailedLineRangeMapping } from '../../../../src/vs/editor/common/diff/rangeMapping.js';
-import { EditorContextKeys } from '../../../../src/vs/editor/common/editorContextKeys.js';
-import { MULTI_DIFF_EDITOR_SYNC_SPLIT_VIEW_SETTING } from '../../../../src/vs/editor/common/multiDiffEditor.js';
+} from '../../../../../src/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorOptions.js';
+import { MultiDiffEditorWidget } from '../../../../../src/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidget.js';
+import { IWorkbenchUIElementFactory } from '../../../../../src/vs/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
+import { EditorOption, IDiffEditorOptions } from '../../../../../src/vs/editor/common/config/editorOptions.js';
+import { Position } from '../../../../../src/vs/editor/common/core/position.js';
+import { Range } from '../../../../../src/vs/editor/common/core/range.js';
+import { IDocumentDiff, IDocumentDiffProvider } from '../../../../../src/vs/editor/common/diff/documentDiffProvider.js';
+import { DetailedLineRangeMapping } from '../../../../../src/vs/editor/common/diff/rangeMapping.js';
+import { EditorContextKeys } from '../../../../../src/vs/editor/common/editorContextKeys.js';
+import { MULTI_DIFF_EDITOR_SYNC_SPLIT_VIEW_SETTING } from '../../../../../src/vs/editor/common/multiDiffEditor.js';
 import { instantiateTextModel } from '../../common/testTextModel.js';
 import { TestDiffProviderFactoryService } from '../diff/testDiffProviderFactoryService.js';
 import { createCodeEditorServices } from '../testCodeEditor.js';

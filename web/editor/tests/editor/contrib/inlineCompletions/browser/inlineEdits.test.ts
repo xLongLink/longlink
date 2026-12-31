@@ -16,16 +16,16 @@ import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IUserInteractionService } from '@vswork/platform/userInteraction/browser/userInteractionService.js';
 import * as sinon from 'sinon';
 
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { TextModelValueReference } from '../../../../../src/vs/editor/contrib/inlineCompletions/browser/model/textModelValueReference.js';
+import { Position } from '../../../../../../src/vs/editor/common/core/position.js';
+import { TextModelValueReference } from '../../../../../../src/vs/editor/contrib/inlineCompletions/browser/model/textModelValueReference.js';
 import {
     InlineSuggestionGutterMenuData,
     SimpleInlineSuggestModel
-} from '../../../../../src/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/components/gutterIndicatorView.js';
-import { InlineEditsOnboardingExperience } from '../../../../../src/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsNewUsers.js';
-import { InlineEditTabAction } from '../../../../../src/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
-import { LongDistancePreviewEditor } from '../../../../../src/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViews/longDistanceHint/longDistancePreviewEditor.js';
-import { InlineSuggestionsView } from '../../../../../src/vs/editor/contrib/inlineCompletions/browser/view/inlineSuggestionsView.js';
+} from '../../../../../../src/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/components/gutterIndicatorView.js';
+import { InlineEditsOnboardingExperience } from '../../../../../../src/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsNewUsers.js';
+import { InlineEditTabAction } from '../../../../../../src/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+import { LongDistancePreviewEditor } from '../../../../../../src/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViews/longDistanceHint/longDistancePreviewEditor.js';
+import { InlineSuggestionsView } from '../../../../../../src/vs/editor/contrib/inlineCompletions/browser/view/inlineSuggestionsView.js';
 import {
     AnnotatedText,
     InlineEditContext,

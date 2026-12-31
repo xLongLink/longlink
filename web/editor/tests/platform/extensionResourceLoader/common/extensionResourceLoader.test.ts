@@ -15,19 +15,19 @@ import { IRequestOptions } from '@vswork/core/parts/request/common/request.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IEnvironmentService } from '../../../../src/vs/platform/environment/common/environment.js';
+import { IEnvironmentService } from '../../../../../src/vs/platform/environment/common/environment.js';
 import {
     ExtensionGalleryManifestStatus,
     ExtensionGalleryResourceType,
     IExtensionGalleryManifestService
-} from '../../../../src/vs/platform/extensionManagement/common/extensionGalleryManifest.js';
-import { ExtensionResourceLoaderService } from '../../../../src/vs/platform/extensionResourceLoader/common/extensionResourceLoaderService.js';
-import { IFileService } from '../../../../src/vs/platform/files/common/files.js';
-import { NullLogService } from '../../../../src/vs/platform/log/common/log.js';
-import product from '../../../../src/vs/platform/product/common/product.js';
-import { IProductService } from '../../../../src/vs/platform/product/common/productService.js';
-import { IRequestService } from '../../../../src/vs/platform/request/common/request.js';
-import { InMemoryStorageService } from '../../../../src/vs/platform/storage/common/storage.js';
+} from '../../../../../src/vs/platform/extensionManagement/common/extensionGalleryManifest.js';
+import { ExtensionResourceLoaderService } from '../../../../../src/vs/platform/extensionResourceLoader/common/extensionResourceLoaderService.js';
+import { IFileService } from '../../../../../src/vs/platform/files/common/files.js';
+import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
+import product from '../../../../../src/vs/platform/product/common/product.js';
+import { IProductService } from '../../../../../src/vs/platform/product/common/productService.js';
+import { IRequestService } from '../../../../../src/vs/platform/request/common/request.js';
+import { InMemoryStorageService } from '../../../../../src/vs/platform/storage/common/storage.js';
 import { TestConfigurationService } from '../../configuration/common/testConfigurationService.js';
 
 suite('ExtensionResourceLoaderService', () => {

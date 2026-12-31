@@ -9,7 +9,7 @@ import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 
-import { ExtHostDocumentsAndEditors } from '../../../../src/vs/workbench/api/common/extHostDocumentsAndEditors.js';
+import { ExtHostDocumentsAndEditors } from '../../../../../src/vs/workbench/api/common/extHostDocumentsAndEditors.js';
 import { TestRPCProtocol } from '../common/testRPCProtocol.js';
 
 suite('ExtHostDocumentsAndEditors', () => {

@@ -15,7 +15,7 @@ import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { UntitledFileWorkingCopy } from '../../../../../src/vs/workbench/services/workingCopy/common/untitledFileWorkingCopy.js';
+import { UntitledFileWorkingCopy } from '../../../../../../src/vs/workbench/services/workingCopy/common/untitledFileWorkingCopy.js';
 import { TestServiceAccessor, workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 import {
     TestUntitledFileWorkingCopyModel,

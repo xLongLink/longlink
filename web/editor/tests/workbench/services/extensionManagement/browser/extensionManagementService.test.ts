@@ -35,8 +35,8 @@ import {
     IExtensionManagementServerService,
     IProfileAwareExtensionManagementService,
     IWorkbenchExtensionManagementService
-} from '../../../../../src/vs/workbench/services/extensionManagement/common/extensionManagement.js';
-import { ExtensionManagementService } from '../../../../../src/vs/workbench/services/extensionManagement/common/extensionManagementService.js';
+} from '../../../../../../src/vs/workbench/services/extensionManagement/common/extensionManagement.js';
+import { ExtensionManagementService } from '../../../../../../src/vs/workbench/services/extensionManagement/common/extensionManagementService.js';
 import { TestContextService, TestProductService } from '../../../common/workbenchTestServices.js';
 
 const injectedCommandUri = 'command:workbench.action.files.newUntitledFile';

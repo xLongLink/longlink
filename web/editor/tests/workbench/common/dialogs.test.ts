@@ -13,8 +13,8 @@ import { runWithFakedTimers } from '@vswork/core/tests/common/virtualScheduling/
 import { IDialogHandler } from '@vswork/platform/dialogs/common/dialogs.js';
 import { IRemoteAgentEnvironment } from '@vswork/platform/remote/common/remoteAgentEnvironment.js';
 
-import { showAboutDialog } from '../../../src/vs/workbench/common/dialogs.js';
-import { IRemoteAgentConnection, IRemoteAgentService } from '../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
+import { showAboutDialog } from '../../../../src/vs/workbench/common/dialogs.js';
+import { IRemoteAgentConnection, IRemoteAgentService } from '../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
 
 suite('Workspace remote in About', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

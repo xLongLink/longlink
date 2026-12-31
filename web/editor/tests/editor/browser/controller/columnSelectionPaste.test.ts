@@ -17,18 +17,18 @@ import {
     createClipboardCopyEvent,
     createClipboardPasteEvent,
     InMemoryClipboardMetadataManager
-} from '../../../../src/vs/editor/browser/controller/editContext/clipboardUtils.js';
-import { CoreNavigationCommands } from '../../../../src/vs/editor/browser/coreCommands.js';
-import { ICodeEditor, IPasteEvent, PastePayload } from '../../../../src/vs/editor/browser/editorBrowser.js';
-import { EditorOption, EditorOptions, IEditorOptions } from '../../../../src/vs/editor/common/config/editorOptions.js';
-import { Position } from '../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../src/vs/editor/common/core/range.js';
-import { Selection } from '../../../../src/vs/editor/common/core/selection.js';
-import { Handler } from '../../../../src/vs/editor/common/editorCommon.js';
-import { InputMode } from '../../../../src/vs/editor/common/inputMode.js';
-import { EndOfLineSequence } from '../../../../src/vs/editor/common/model.js';
-import { ViewContext } from '../../../../src/vs/editor/common/viewModel/viewContext.js';
-import { ViewModel } from '../../../../src/vs/editor/common/viewModel/viewModelImpl.js';
+} from '../../../../../src/vs/editor/browser/controller/editContext/clipboardUtils.js';
+import { CoreNavigationCommands } from '../../../../../src/vs/editor/browser/coreCommands.js';
+import { ICodeEditor, IPasteEvent, PastePayload } from '../../../../../src/vs/editor/browser/editorBrowser.js';
+import { EditorOption, EditorOptions, IEditorOptions } from '../../../../../src/vs/editor/common/config/editorOptions.js';
+import { Position } from '../../../../../src/vs/editor/common/core/position.js';
+import { Range } from '../../../../../src/vs/editor/common/core/range.js';
+import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
+import { Handler } from '../../../../../src/vs/editor/common/editorCommon.js';
+import { InputMode } from '../../../../../src/vs/editor/common/inputMode.js';
+import { EndOfLineSequence } from '../../../../../src/vs/editor/common/model.js';
+import { ViewContext } from '../../../../../src/vs/editor/common/viewModel/viewContext.js';
+import { ViewModel } from '../../../../../src/vs/editor/common/viewModel/viewModelImpl.js';
 import { withTestCodeEditor } from '../testCodeEditor.js';
 
 suite('Column selection paste', () => {

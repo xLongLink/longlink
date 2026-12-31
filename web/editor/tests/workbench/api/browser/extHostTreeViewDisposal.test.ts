@@ -11,11 +11,11 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 import type { TreeDataProvider, TreeItem } from 'vscode';
 
-import { MainThreadCommandsShape, MainThreadTreeViewsShape } from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostCommands } from '../../../../src/vs/workbench/api/common/extHostCommands.js';
-import { IExtHostTelemetry } from '../../../../src/vs/workbench/api/common/extHostTelemetry.js';
-import { ExtHostTreeViews } from '../../../../src/vs/workbench/api/common/extHostTreeViews.js';
-import { nullExtensionDescription } from '../../../../src/vs/workbench/services/extensions/common/extensions.js';
+import { MainThreadCommandsShape, MainThreadTreeViewsShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostCommands } from '../../../../../src/vs/workbench/api/common/extHostCommands.js';
+import { IExtHostTelemetry } from '../../../../../src/vs/workbench/api/common/extHostTelemetry.js';
+import { ExtHostTreeViews } from '../../../../../src/vs/workbench/api/common/extHostTreeViews.js';
+import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
 
 suite('ExtHostTreeViews registration lifetime', () => {

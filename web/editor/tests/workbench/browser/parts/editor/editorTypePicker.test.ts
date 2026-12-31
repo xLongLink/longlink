@@ -17,12 +17,12 @@ import { IModelService } from '@vswork/editor/common/services/model.js';
 import { ICommandService } from '@vswork/platform/commands/common/commands.js';
 import { IEditorOptions, TextEditorSelectionRevealType } from '@vswork/platform/editor/common/editor.js';
 
-import { IEditorGroupsView, IEditorGroupView } from '../../../../../src/vs/workbench/browser/parts/editor/editor.js';
+import { IEditorGroupsView, IEditorGroupView } from '../../../../../../src/vs/workbench/browser/parts/editor/editor.js';
 import {
     createEditorTypeActions,
     getAvailableEditorTypes
-} from '../../../../../src/vs/workbench/browser/parts/editor/editorTypePicker.js';
-import { TextEditorPaneSelection } from '../../../../../src/vs/workbench/browser/parts/editor/textEditor.js';
+} from '../../../../../../src/vs/workbench/browser/parts/editor/editorTypePicker.js';
+import { TextEditorPaneSelection } from '../../../../../../src/vs/workbench/browser/parts/editor/textEditor.js';
 import {
     DEFAULT_EDITOR_ASSOCIATION,
     EditorInputCapabilities,
@@ -30,8 +30,8 @@ import {
     IEditorPane,
     IEditorPaneSelection,
     IUntypedEditorInput
-} from '../../../../../src/vs/workbench/common/editor.js';
-import { EditorInput } from '../../../../../src/vs/workbench/common/editor/editorInput.js';
+} from '../../../../../../src/vs/workbench/common/editor.js';
+import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
 import {
     EditorMatches,
     EditorMatchRuleSource,
@@ -39,8 +39,8 @@ import {
     IEditorResolverServiceGetEditorMatchesOptions,
     RegisteredEditorInfo,
     RegisteredEditorPriority
-} from '../../../../../src/vs/workbench/services/editor/common/editorResolverService.js';
-import { IEditorService, PreferredGroup, SIDE_GROUP } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
+} from '../../../../../../src/vs/workbench/services/editor/common/editorResolverService.js';
+import { IEditorService, PreferredGroup, SIDE_GROUP } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
 
 suite('Editor Type Picker', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

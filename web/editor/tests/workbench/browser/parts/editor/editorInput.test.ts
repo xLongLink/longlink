@@ -24,16 +24,16 @@ import {
     isResourceSideBySideEditorInput,
     isUntitledResourceEditorInput,
     IUntitledTextResourceEditorInput
-} from '../../../../../src/vs/workbench/common/editor.js';
-import { DiffEditorInput } from '../../../../../src/vs/workbench/common/editor/diffEditorInput.js';
-import { EditorInput } from '../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { TextResourceEditorInput } from '../../../../../src/vs/workbench/common/editor/textResourceEditorInput.js';
-import { FileEditorInput } from '../../../../../src/vs/workbench/contrib/files/browser/editors/fileEditorInput.js';
+} from '../../../../../../src/vs/workbench/common/editor.js';
+import { DiffEditorInput } from '../../../../../../src/vs/workbench/common/editor/diffEditorInput.js';
+import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
+import { TextResourceEditorInput } from '../../../../../../src/vs/workbench/common/editor/textResourceEditorInput.js';
+import { FileEditorInput } from '../../../../../../src/vs/workbench/contrib/files/browser/editors/fileEditorInput.js';
 import {
     MergeEditorInput,
     MergeEditorInputData
-} from '../../../../../src/vs/workbench/contrib/mergeEditor/browser/mergeEditorInput.js';
-import { UntitledTextEditorInput } from '../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
+} from '../../../../../../src/vs/workbench/contrib/mergeEditor/browser/mergeEditorInput.js';
+import { UntitledTextEditorInput } from '../../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
 import { TestEditorInput, TestServiceAccessor, workbenchInstantiationService } from '../../workbenchTestServices.js';
 
 suite('EditorInput', () => {

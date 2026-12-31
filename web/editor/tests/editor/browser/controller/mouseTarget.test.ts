@@ -8,15 +8,15 @@ import assert from 'assert';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { TestColorTheme } from '@vswork/platform/tests/theme/common/testThemeService.js';
 
-import { IPointerHandlerHelper } from '../../../../src/vs/editor/browser/controller/mouseHandler.js';
-import { MouseTargetFactory, PointerHandlerLastRenderData } from '../../../../src/vs/editor/browser/controller/mouseTarget.js';
-import { MouseTargetType } from '../../../../src/vs/editor/browser/editorBrowser.js';
-import { CoordinatesRelativeToEditor, EditorPagePosition, PageCoordinates } from '../../../../src/vs/editor/browser/editorDom.js';
-import { PartFingerprint, PartFingerprints } from '../../../../src/vs/editor/browser/view/viewPart.js';
-import { EditorOption } from '../../../../src/vs/editor/common/config/editorOptions.js';
-import { Position } from '../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../src/vs/editor/common/core/range.js';
-import { ViewContext } from '../../../../src/vs/editor/common/viewModel/viewContext.js';
+import { IPointerHandlerHelper } from '../../../../../src/vs/editor/browser/controller/mouseHandler.js';
+import { MouseTargetFactory, PointerHandlerLastRenderData } from '../../../../../src/vs/editor/browser/controller/mouseTarget.js';
+import { MouseTargetType } from '../../../../../src/vs/editor/browser/editorBrowser.js';
+import { CoordinatesRelativeToEditor, EditorPagePosition, PageCoordinates } from '../../../../../src/vs/editor/browser/editorDom.js';
+import { PartFingerprint, PartFingerprints } from '../../../../../src/vs/editor/browser/view/viewPart.js';
+import { EditorOption } from '../../../../../src/vs/editor/common/config/editorOptions.js';
+import { Position } from '../../../../../src/vs/editor/common/core/position.js';
+import { Range } from '../../../../../src/vs/editor/common/core/range.js';
+import { ViewContext } from '../../../../../src/vs/editor/common/viewModel/viewContext.js';
 import { testViewModel } from '../viewModel/testViewModel.js';
 
 suite('MouseTargetFactory', () => {

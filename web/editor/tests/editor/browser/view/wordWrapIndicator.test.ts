@@ -10,17 +10,17 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { TestColorTheme } from '@vswork/platform/tests/theme/common/testThemeService.js';
 import sinon from 'sinon';
 
-import { IViewLines, RenderingContext } from '../../../../src/vs/editor/browser/view/renderingContext.js';
-import { WordWrapIndicatorOverlay } from '../../../../src/vs/editor/browser/viewParts/wordWrapIndicator/wordWrapIndicator.js';
-import { IEditorOptions } from '../../../../src/vs/editor/common/config/editorOptions.js';
-import { Range } from '../../../../src/vs/editor/common/core/range.js';
-import { Selection } from '../../../../src/vs/editor/common/core/selection.js';
-import { ScrollType } from '../../../../src/vs/editor/common/editorCommon.js';
-import { TextModel } from '../../../../src/vs/editor/common/model/textModel.js';
-import * as viewEvents from '../../../../src/vs/editor/common/viewEvents.js';
-import { ViewportData } from '../../../../src/vs/editor/common/viewLayout/viewLinesViewportData.js';
-import { ViewContext } from '../../../../src/vs/editor/common/viewModel/viewContext.js';
-import { ViewModel } from '../../../../src/vs/editor/common/viewModel/viewModelImpl.js';
+import { IViewLines, RenderingContext } from '../../../../../src/vs/editor/browser/view/renderingContext.js';
+import { WordWrapIndicatorOverlay } from '../../../../../src/vs/editor/browser/viewParts/wordWrapIndicator/wordWrapIndicator.js';
+import { IEditorOptions } from '../../../../../src/vs/editor/common/config/editorOptions.js';
+import { Range } from '../../../../../src/vs/editor/common/core/range.js';
+import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
+import { ScrollType } from '../../../../../src/vs/editor/common/editorCommon.js';
+import { TextModel } from '../../../../../src/vs/editor/common/model/textModel.js';
+import * as viewEvents from '../../../../../src/vs/editor/common/viewEvents.js';
+import { ViewportData } from '../../../../../src/vs/editor/common/viewLayout/viewLinesViewportData.js';
+import { ViewContext } from '../../../../../src/vs/editor/common/viewModel/viewContext.js';
+import { ViewModel } from '../../../../../src/vs/editor/common/viewModel/viewModelImpl.js';
 import { TestConfiguration } from '../config/testConfiguration.js';
 import { testViewModel } from '../viewModel/testViewModel.js';
 

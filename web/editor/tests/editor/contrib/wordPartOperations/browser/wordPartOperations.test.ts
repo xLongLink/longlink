@@ -8,10 +8,10 @@ import assert from 'assert';
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ICodeEditor } from '../../../../../src/vs/editor/browser/editorBrowser.js';
-import { EditorCommand } from '../../../../../src/vs/editor/browser/editorExtensions.js';
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { ILanguageConfigurationService } from '../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { ICodeEditor } from '../../../../../../src/vs/editor/browser/editorBrowser.js';
+import { EditorCommand } from '../../../../../../src/vs/editor/browser/editorExtensions.js';
+import { Position } from '../../../../../../src/vs/editor/common/core/position.js';
+import { ILanguageConfigurationService } from '../../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
 import {
     CursorWordPartLeft,
     CursorWordPartLeftSelect,
@@ -19,7 +19,7 @@ import {
     CursorWordPartRightSelect,
     DeleteWordPartLeft,
     DeleteWordPartRight
-} from '../../../../../src/vs/editor/contrib/wordPartOperations/browser/wordPartOperations.js';
+} from '../../../../../../src/vs/editor/contrib/wordPartOperations/browser/wordPartOperations.js';
 import { TestLanguageConfigurationService } from '../../../common/modes/testLanguageConfigurationService.js';
 import {
     deserializePipePositions,

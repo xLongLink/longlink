@@ -27,16 +27,16 @@ import {
 } from '@vswork/platform/storage/common/storage.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { NotebookKernelHistoryService } from '../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookKernelHistoryServiceImpl.js';
-import { NotebookKernelService } from '../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookKernelServiceImpl.js';
-import { NotebookTextModel } from '../../../../../src/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { NotebookKernelHistoryService } from '../../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookKernelHistoryServiceImpl.js';
+import { NotebookKernelService } from '../../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookKernelServiceImpl.js';
+import { NotebookTextModel } from '../../../../../../src/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     INotebookKernel,
     INotebookKernelService,
     VariablesResult
-} from '../../../../../src/vs/workbench/contrib/notebook/common/notebookKernelService.js';
-import { INotebookLoggingService } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
-import { INotebookService } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookLoggingService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { INotebookService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
 import { setupInstantiationService } from './testNotebookEditor.js';
 
 suite('NotebookKernelHistoryService', () => {

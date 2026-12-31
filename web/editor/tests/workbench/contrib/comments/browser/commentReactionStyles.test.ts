@@ -7,9 +7,9 @@ import assert from 'assert';
 
 import { IContextMenuDelegate } from '@vswork/core/browser/contextmenu.js';
 import * as dom from '@vswork/core/browser/dom.js';
-import { ActionBar } from '@vswork/core/browser/ui/actionbar/actionbar.js';
-import { DropdownMenuActionViewItem } from '@vswork/core/browser/ui/dropdown/dropdownActionViewItem.js';
-import { ToolBar } from '@vswork/core/browser/ui/toolbar/toolbar.js';
+import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
+import { DropdownMenuActionViewItem } from '@vswork/ui/base/dropdown/dropdownActionViewItem.js';
+import { ToolBar } from '@vswork/ui/base/toolbar/toolbar.js';
 import { mainWindow } from '@vswork/core/browser/window.js';
 import { Action } from '@vswork/core/common/actions.js';
 import { Codicon } from '@vswork/core/common/codicons.js';
@@ -21,8 +21,8 @@ import {
     ReactionAction,
     ReactionActionViewItem,
     ToggleReactionsAction
-} from '../../../../../src/vs/workbench/contrib/comments/browser/reactionsAction.js';
-import '../../../../../src/vs/workbench/contrib/comments/browser/media/review.css';
+} from '../../../../../../src/vs/workbench/contrib/comments/browser/reactionsAction.js';
+import '../../../../../../src/vs/workbench/contrib/comments/browser/media/review.css';
 
 function getStyleRules(): CSSStyleRule[] {
     return [...mainWindow.document.styleSheets, ...mainWindow.document.adoptedStyleSheets]

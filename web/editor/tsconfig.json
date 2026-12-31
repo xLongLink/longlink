@@ -12,15 +12,17 @@
     "resolveJsonModule": true
   },
   "include": [
-    "src/*.ts",
-    "src/vs/workbench/workbench.web.main.internal.ts",
-    "src/vs/editor/monaco.d.ts",
-    "src/vs/base/**/*.d.ts",
-    "src/vs/workbench/**/*.d.ts",
+    "../src/client.ts",
+    "../src/discovery.ts",
+    "../src/vs/workbench/workbench.web.main.internal.ts",
+    "../src/vs/editor/monaco.d.ts",
+    "../src/vs/base/**/*.d.ts",
+    "../src/vs/workbench/**/*.d.ts",
     "tests/*.ts",
     "tests/browser/*.ts",
     "build.ts",
     "build/validators.ts",
     "build/workbench/source-map-vlq.d.ts"
-  ]
+  ],
+  "exclude": []
 }

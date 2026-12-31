@@ -23,10 +23,10 @@ import {
     Workspace
 } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IWorkbenchEnvironmentService } from '../../../../../src/vs/workbench/services/environment/common/environmentService.js';
-import { IExtensionService } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { UserDataProfileManagementService } from '../../../../../src/vs/workbench/services/userDataProfile/browser/userDataProfileManagement.js';
-import { IUserDataProfileService } from '../../../../../src/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+import { UserDataProfileManagementService } from '../../../../../../src/vs/workbench/services/userDataProfile/browser/userDataProfileManagement.js';
+import { IUserDataProfileService } from '../../../../../../src/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 
 suite('UserDataProfileManagementService', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

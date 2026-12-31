@@ -10,7 +10,7 @@ import { Position } from '@vswork/editor/common/core/position.js';
 import { Range } from '@vswork/editor/common/core/range.js';
 import { TextLength } from '@vswork/editor/common/core/text/textLength.js';
 
-import { DocumentRangeMap, RangeMapping } from '../../../../../src/vs/workbench/contrib/mergeEditor/browser/model/mapping.js';
+import { DocumentRangeMap, RangeMapping } from '../../../../../../src/vs/workbench/contrib/mergeEditor/browser/model/mapping.js';
 
 suite('merge editor mapping', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

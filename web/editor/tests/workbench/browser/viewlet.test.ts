@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { IBoundarySashes } from '@vswork/core/browser/ui/sash/sash.js';
+import { IBoundarySashes } from '@vswork/ui/base/sash/sash.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
@@ -14,7 +14,7 @@ import {
     PaneComposite,
     PaneCompositeDescriptor,
     PaneCompositeRegistry
-} from '../../../src/vs/workbench/browser/panecomposite.js';
+} from '../../../../src/vs/workbench/browser/panecomposite.js';
 
 suite('Viewlets', () => {
     class TestViewlet extends PaneComposite {

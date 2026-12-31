@@ -8,10 +8,10 @@ import { $, append } from '@vswork/core/browser/dom.js';
 import { createTestAuxiliaryBarPart } from '../parts/auxiliaryBarTestUtils.js';
 import { ComponentFixtureContext, defineComponentFixture, defineThemedFixtureGroup } from './fixtureUtils.js';
 
-import '../../../../src/vs/workbench/browser/media/part.css';
-import '../../../../src/vs/workbench/contrib/modernUI/browser/media/padding.css';
-import '../../../../src/vs/workbench/contrib/modernUI/browser/media/fontRamp.css';
-import '../../../../src/vs/workbench/contrib/modernUI/browser/media/tabs.css';
+import '../../../../../src/vs/workbench/browser/media/part.css';
+import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/padding.css';
+import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/fontRamp.css';
+import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/tabs.css';
 
 function renderTitle({ container, disposableStore }: ComponentFixtureContext, width: number, compact = false): void {
     container.style.width = `${width}px`;

@@ -24,8 +24,8 @@ import {
     BrowserViewModel,
     createBrowserViewEventEmitters,
     normalizeBrowserViewUrl
-} from '../../../../../src/vs/workbench/contrib/browserView/common/browserView.js';
-import { IBrowserZoomService } from '../../../../../src/vs/workbench/contrib/browserView/common/browserZoomService.js';
+} from '../../../../../../src/vs/workbench/contrib/browserView/common/browserView.js';
+import { IBrowserZoomService } from '../../../../../../src/vs/workbench/contrib/browserView/common/browserZoomService.js';
 
 suite('BrowserViewModel', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

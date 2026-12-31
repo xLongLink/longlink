@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { Emitter } from '../../../src/vs/base/common/event.js';
+import { Emitter } from '../../../../src/vs/base/common/event.js';
 import {
     DisposableSet,
     DisposableStore,
@@ -16,7 +16,7 @@ import {
     ReferenceCollection,
     thenIfNotDisposed,
     toDisposable
-} from '../../../src/vs/base/common/lifecycle.js';
+} from '../../../../src/vs/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite, throwIfDisposablesAreLeaked } from './utils.js';
 
 class Disposable implements IDisposable {

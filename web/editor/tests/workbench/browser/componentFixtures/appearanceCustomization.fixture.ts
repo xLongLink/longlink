@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as dom from '@vswork/core/browser/dom.js';
-import { Menu } from '@vswork/core/browser/ui/menu/menu.js';
+import { Menu } from '@vswork/ui/base/menu/menu.js';
 import { Action, Separator } from '@vswork/core/common/actions.js';
 import { Event } from '@vswork/core/common/event.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
@@ -20,16 +20,16 @@ import {
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { defaultMenuStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 
-import { AppearanceCustomization } from '../../../../src/vs/workbench/browser/appearanceCustomization/appearanceCustomization.js';
+import { AppearanceCustomization } from '../../../../../src/vs/workbench/browser/appearanceCustomization/appearanceCustomization.js';
 import {
     IAppearanceMenuOptions,
     mixedAppearanceValue
-} from '../../../../src/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
+} from '../../../../../src/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
 import {
     APPEARANCE_OTHER_COLORS,
     APPEARANCE_PRESET_COLORS
-} from '../../../../src/vs/workbench/common/appearanceCustomization/appearanceValue.js';
-import { IHostService } from '../../../../src/vs/workbench/services/host/browser/host.js';
+} from '../../../../../src/vs/workbench/common/appearanceCustomization/appearanceValue.js';
+import { IHostService } from '../../../../../src/vs/workbench/services/host/browser/host.js';
 import {
     ComponentFixtureContext,
     createEditorServices,

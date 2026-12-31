@@ -11,14 +11,14 @@ import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 
-import { AuthenticationAccessService } from '../../../../../src/vs/workbench/services/authentication/browser/authenticationAccessService.js';
-import { AuthenticationService } from '../../../../../src/vs/workbench/services/authentication/browser/authenticationService.js';
+import { AuthenticationAccessService } from '../../../../../../src/vs/workbench/services/authentication/browser/authenticationAccessService.js';
+import { AuthenticationService } from '../../../../../../src/vs/workbench/services/authentication/browser/authenticationService.js';
 import {
     AuthenticationProviderInformation,
     AuthenticationSessionsChangeEvent,
     IAuthenticationProvider
-} from '../../../../../src/vs/workbench/services/authentication/common/authentication.js';
-import { ActivationKind } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+} from '../../../../../../src/vs/workbench/services/authentication/common/authentication.js';
+import { ActivationKind } from '../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 import { TestEnvironmentService } from '../../../browser/workbenchTestServices.js';
 import { TestExtensionService, TestProductService, TestStorageService } from '../../../common/workbenchTestServices.js';
 

@@ -12,22 +12,22 @@ import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetr
 import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 import sinon from 'sinon';
 
-import { TreeProjection } from '../../../../../../src/vs/workbench/contrib/testing/browser/explorerProjections/treeProjection.js';
-import { TestId } from '../../../../../../src/vs/workbench/contrib/testing/common/testId.js';
-import { ITestProfileService } from '../../../../../../src/vs/workbench/contrib/testing/common/testProfileService.js';
+import { TreeProjection } from '../../../../../../../src/vs/workbench/contrib/testing/browser/explorerProjections/treeProjection.js';
+import { TestId } from '../../../../../../../src/vs/workbench/contrib/testing/common/testId.js';
+import { ITestProfileService } from '../../../../../../../src/vs/workbench/contrib/testing/common/testProfileService.js';
 import {
     TestResultItemChange,
     TestResultItemChangeReason
-} from '../../../../../../src/vs/workbench/contrib/testing/common/testResult.js';
-import { ITestResultService, TestResultService } from '../../../../../../src/vs/workbench/contrib/testing/common/testResultService.js';
-import { ITestResultStorage } from '../../../../../../src/vs/workbench/contrib/testing/common/testResultStorage.js';
+} from '../../../../../../../src/vs/workbench/contrib/testing/common/testResult.js';
+import { ITestResultService, TestResultService } from '../../../../../../../src/vs/workbench/contrib/testing/common/testResultService.js';
+import { ITestResultStorage } from '../../../../../../../src/vs/workbench/contrib/testing/common/testResultStorage.js';
 import {
     TestDiffOpType,
     TestItemExpandState,
     TestResultItem,
     TestResultState,
     TestRunProfileBitset
-} from '../../../../../../src/vs/workbench/contrib/testing/common/testTypes.js';
+} from '../../../../../../../src/vs/workbench/contrib/testing/common/testTypes.js';
 import { TestTestItem } from '../../common/testStubs.js';
 import { TestTreeTestHarness } from '../testObjectTree.js';
 

@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { IListRenderer, IListVirtualDelegate } from '../../../../../src/vs/base/browser/ui/list/list.js';
-import { DefaultStyleController, List, unthemedListStyles } from '../../../../../src/vs/base/browser/ui/list/listWidget.js';
-import { range } from '../../../../../src/vs/base/common/arrays.js';
-import { timeout } from '../../../../../src/vs/base/common/async.js';
-import { toDisposable } from '../../../../../src/vs/base/common/lifecycle.js';
+import { IListRenderer, IListVirtualDelegate } from '../../../../../../src/ui/base/list/list.js';
+import { DefaultStyleController, List, unthemedListStyles } from '../../../../../../src/ui/base/list/listWidget.js';
+import { range } from '../../../../../../src/vs/base/common/arrays.js';
+import { timeout } from '../../../../../../src/vs/base/common/async.js';
+import { toDisposable } from '../../../../../../src/vs/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 
 suite('ListWidget', function () {

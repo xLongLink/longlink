@@ -7,15 +7,15 @@ import assert from 'assert';
 
 import sinon from 'sinon';
 
-import * as async from '../../../src/vs/base/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '../../../src/vs/base/common/cancellation.js';
-import { isCancellationError, onUnexpectedError } from '../../../src/vs/base/common/errors.js';
-import { Event } from '../../../src/vs/base/common/event.js';
-import { Iterable } from '../../../src/vs/base/common/iterator.js';
-import { DisposableStore, toDisposable } from '../../../src/vs/base/common/lifecycle.js';
-import { isWeb } from '../../../src/vs/base/common/platform.js';
-import * as MicrotaskDelay from '../../../src/vs/base/common/symbols.js';
-import { URI } from '../../../src/vs/base/common/uri.js';
+import * as async from '../../../../src/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '../../../../src/vs/base/common/cancellation.js';
+import { isCancellationError, onUnexpectedError } from '../../../../src/vs/base/common/errors.js';
+import { Event } from '../../../../src/vs/base/common/event.js';
+import { Iterable } from '../../../../src/vs/base/common/iterator.js';
+import { DisposableStore, toDisposable } from '../../../../src/vs/base/common/lifecycle.js';
+import { isWeb } from '../../../../src/vs/base/common/platform.js';
+import * as MicrotaskDelay from '../../../../src/vs/base/common/symbols.js';
+import { URI } from '../../../../src/vs/base/common/uri.js';
 import { runWithFakedTimers } from './timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 

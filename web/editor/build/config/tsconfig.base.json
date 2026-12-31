@@ -1,18 +1,6 @@
 {
 	"extends": "../../../tsconfig.json",
 	"compilerOptions": {
-		"paths": {
-			"@vswork/core/nls.js": ["../../src/vs/nls.ts"],
-			"@vswork/core/amdX.js": ["../../src/vs/amdX.ts"],
-			"@vswork/core/*": ["../../src/vs/base/*"],
-			"@vswork/platform/*": ["../../src/vs/platform/*"],
-			"@vswork/editor/*": ["../../src/vs/editor/*"],
-			"@vswork/workbench/*": ["../../src/vs/workbench/*"],
-			"@vswork/core/tests/*": ["../../tests/core/*"],
-			"@vswork/platform/tests/*": ["../../tests/platform/*"],
-			"@vswork/editor/tests/*": ["../../tests/editor/*"],
-			"@vswork/workbench/tests/*": ["../../tests/workbench/*"]
-		},
 		"module": "nodenext",
 		"moduleResolution": "nodenext",
 		"moduleDetection": "legacy",

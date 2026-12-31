@@ -8,12 +8,12 @@ import { upcastPartial } from '@vswork/core/tests/common/mock.js';
 import type { IWebglAddonOptions, WebglAddon } from '@xterm/addon-webgl';
 import type { IEvent } from '@xterm/xterm';
 
-import { IViewDescriptor, IViewDescriptorService, ViewContainerLocation } from '../../../../../../src/vs/workbench/common/views.js';
+import { IViewDescriptor, IViewDescriptorService, ViewContainerLocation } from '../../../../../../../src/vs/workbench/common/views.js';
 import {
     type IXtermAddonNameToCtor,
     XtermAddonImporter
-} from '../../../../../../src/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
-import { TERMINAL_VIEW_ID } from '../../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
+} from '../../../../../../../src/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
+import { TERMINAL_VIEW_ID } from '../../../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
 
 export class TestViewDescriptorService implements Partial<IViewDescriptorService> {
     private _location = ViewContainerLocation.Panel;

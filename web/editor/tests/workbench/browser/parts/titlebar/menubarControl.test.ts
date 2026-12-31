@@ -22,10 +22,10 @@ import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { IUpdateService, State } from '@vswork/platform/update/common/update.js';
 import { IRecentlyOpened, IWorkspacesService } from '@vswork/platform/workspaces/common/workspaces.js';
 
-import { IOpenRecentAction, MenubarControl } from '../../../../../src/vs/workbench/browser/parts/titlebar/menubarControl.js';
-import { IWorkbenchEnvironmentService } from '../../../../../src/vs/workbench/services/environment/common/environmentService.js';
-import { IHostService } from '../../../../../src/vs/workbench/services/host/browser/host.js';
-import { IPreferencesService } from '../../../../../src/vs/workbench/services/preferences/common/preferences.js';
+import { IOpenRecentAction, MenubarControl } from '../../../../../../src/vs/workbench/browser/parts/titlebar/menubarControl.js';
+import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
+import { IHostService } from '../../../../../../src/vs/workbench/services/host/browser/host.js';
+import { IPreferencesService } from '../../../../../../src/vs/workbench/services/preferences/common/preferences.js';
 import { TestMenuService, workbenchInstantiationService } from '../../workbenchTestServices.js';
 
 class TestMenubarMenuService extends TestMenuService {

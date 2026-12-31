@@ -7,11 +7,11 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { TextEdit, TextReplacement } from '../../../../src/vs/editor/common/core/edits/textEdit.js';
-import { Position } from '../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../src/vs/editor/common/core/range.js';
-import { OffsetRange } from '../../../../src/vs/editor/common/core/ranges/offsetRange.js';
-import { StringText } from '../../../../src/vs/editor/common/core/text/abstractText.js';
+import { TextEdit, TextReplacement } from '../../../../../src/vs/editor/common/core/edits/textEdit.js';
+import { Position } from '../../../../../src/vs/editor/common/core/position.js';
+import { Range } from '../../../../../src/vs/editor/common/core/range.js';
+import { OffsetRange } from '../../../../../src/vs/editor/common/core/ranges/offsetRange.js';
+import { StringText } from '../../../../../src/vs/editor/common/core/text/abstractText.js';
 import { Random } from './random.js';
 
 suite('TextEdit', () => {

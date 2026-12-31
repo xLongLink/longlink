@@ -13,12 +13,12 @@ import { ConfigurationTarget, IConfigurationService } from '@vswork/platform/con
 import { Severity } from '@vswork/platform/notification/common/notification.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { NotificationsToasts } from '../../../src/vs/workbench/browser/parts/notifications/notificationsToasts.js';
+import { NotificationsToasts } from '../../../../src/vs/workbench/browser/parts/notifications/notificationsToasts.js';
 import {
     DEFAULT_NOTIFICATION_ROW_HEIGHT,
     setNotificationRowHeight
-} from '../../../src/vs/workbench/browser/parts/notifications/notificationsViewer.js';
-import { NotificationsModel, NotificationsPosition, NotificationsSettings } from '../../../src/vs/workbench/common/notifications.js';
+} from '../../../../src/vs/workbench/browser/parts/notifications/notificationsViewer.js';
+import { NotificationsModel, NotificationsPosition, NotificationsSettings } from '../../../../src/vs/workbench/common/notifications.js';
 import { workbenchInstantiationService } from './workbenchTestServices.js';
 
 suite('NotificationsToasts', () => {

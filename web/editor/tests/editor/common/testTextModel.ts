@@ -25,27 +25,27 @@ import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
 import { UndoRedoService } from '@vswork/platform/undoRedo/common/undoRedoService.js';
 
-import { ILanguageService } from '../../../src/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { PLAINTEXT_LANGUAGE_ID } from '../../../src/vs/editor/common/languages/modesRegistry.js';
+import { ILanguageService } from '../../../../src/vs/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { PLAINTEXT_LANGUAGE_ID } from '../../../../src/vs/editor/common/languages/modesRegistry.js';
 import {
     BracketPairColorizationOptions,
     DefaultEndOfLine,
     ITextBufferFactory,
     ITextModelCreationOptions
-} from '../../../src/vs/editor/common/model.js';
-import { TextModel } from '../../../src/vs/editor/common/model/textModel.js';
+} from '../../../../src/vs/editor/common/model.js';
+import { TextModel } from '../../../../src/vs/editor/common/model/textModel.js';
 import {
     ILanguageFeatureDebounceService,
     LanguageFeatureDebounceService
-} from '../../../src/vs/editor/common/services/languageFeatureDebounce.js';
-import { ILanguageFeaturesService } from '../../../src/vs/editor/common/services/languageFeatures.js';
-import { LanguageFeaturesService } from '../../../src/vs/editor/common/services/languageFeaturesService.js';
-import { LanguageService } from '../../../src/vs/editor/common/services/languageService.js';
-import { IModelService } from '../../../src/vs/editor/common/services/model.js';
-import { ModelService } from '../../../src/vs/editor/common/services/modelService.js';
-import { ITextResourcePropertiesService } from '../../../src/vs/editor/common/services/textResourceConfiguration.js';
-import { ITreeSitterLibraryService } from '../../../src/vs/editor/common/services/treeSitter/treeSitterLibraryService.js';
+} from '../../../../src/vs/editor/common/services/languageFeatureDebounce.js';
+import { ILanguageFeaturesService } from '../../../../src/vs/editor/common/services/languageFeatures.js';
+import { LanguageFeaturesService } from '../../../../src/vs/editor/common/services/languageFeaturesService.js';
+import { LanguageService } from '../../../../src/vs/editor/common/services/languageService.js';
+import { IModelService } from '../../../../src/vs/editor/common/services/model.js';
+import { ModelService } from '../../../../src/vs/editor/common/services/modelService.js';
+import { ITextResourcePropertiesService } from '../../../../src/vs/editor/common/services/textResourceConfiguration.js';
+import { ITreeSitterLibraryService } from '../../../../src/vs/editor/common/services/treeSitter/treeSitterLibraryService.js';
 import { TestLanguageConfigurationService } from './modes/testLanguageConfigurationService.js';
 import { TestTextResourcePropertiesService } from './services/testTextResourcePropertiesService.js';
 import { TestTreeSitterLibraryService } from './services/testTreeSitterLibraryService.js';

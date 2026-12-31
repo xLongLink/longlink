@@ -13,17 +13,17 @@ import { MarkerService } from '@vswork/platform/markers/common/markerService.js'
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 
-import { ICodeEditor } from '../../../../../src/vs/editor/browser/editorBrowser.js';
-import { LanguageFeatureRegistry } from '../../../../../src/vs/editor/common/languageFeatureRegistry.js';
-import * as languages from '../../../../../src/vs/editor/common/languages.js';
-import { TextModel } from '../../../../../src/vs/editor/common/model/textModel.js';
+import { ICodeEditor } from '../../../../../../src/vs/editor/browser/editorBrowser.js';
+import { LanguageFeatureRegistry } from '../../../../../../src/vs/editor/common/languageFeatureRegistry.js';
+import * as languages from '../../../../../../src/vs/editor/common/languages.js';
+import { TextModel } from '../../../../../../src/vs/editor/common/model/textModel.js';
 import {
     CodeActionModel,
     CodeActionsState,
     CodeActionsStateType,
     TriggeredCodeActions
-} from '../../../../../src/vs/editor/contrib/codeAction/browser/codeActionModel.js';
-import { CodeActionTriggerSource } from '../../../../../src/vs/editor/contrib/codeAction/common/types.js';
+} from '../../../../../../src/vs/editor/contrib/codeAction/browser/codeActionModel.js';
+import { CodeActionTriggerSource } from '../../../../../../src/vs/editor/contrib/codeAction/common/types.js';
 import { createTestCodeEditor } from '../../../browser/testCodeEditor.js';
 import { createTextModel } from '../../../common/testTextModel.js';
 

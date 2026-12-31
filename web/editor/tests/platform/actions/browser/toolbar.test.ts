@@ -7,20 +7,20 @@ import assert from 'assert';
 
 import { IContextMenuDelegate } from '@vswork/core/browser/contextmenu.js';
 import { $ } from '@vswork/core/browser/dom.js';
-import { ActionViewItem } from '@vswork/core/browser/ui/actionbar/actionViewItems.js';
+import { ActionViewItem } from '@vswork/ui/base/actionbar/actionViewItems.js';
 import { IAction, Separator, toAction } from '@vswork/core/common/actions.js';
 import { Event } from '@vswork/core/common/event.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IActionViewItemService } from '../../../../src/vs/platform/actions/browser/actionViewItemService.js';
+import { IActionViewItemService } from '../../../../../src/vs/platform/actions/browser/actionViewItemService.js';
 import {
     HiddenItemStrategy,
     IMenuWorkbenchToolBarOptions,
     IWorkbenchToolBarOptions,
     MenuWorkbenchToolBar,
     WorkbenchToolBar
-} from '../../../../src/vs/platform/actions/browser/toolbar.js';
+} from '../../../../../src/vs/platform/actions/browser/toolbar.js';
 import {
     IMenu,
     IMenuItemHide,
@@ -28,13 +28,13 @@ import {
     MenuId,
     MenuItemAction,
     SubmenuItemAction
-} from '../../../../src/vs/platform/actions/common/actions.js';
-import { ICommandService } from '../../../../src/vs/platform/commands/common/commands.js';
-import { IContextKeyService } from '../../../../src/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuMenuDelegate, IContextMenuService } from '../../../../src/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '../../../../src/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '../../../../src/vs/platform/keybinding/common/keybinding.js';
-import { ITelemetryService } from '../../../../src/vs/platform/telemetry/common/telemetry.js';
+} from '../../../../../src/vs/platform/actions/common/actions.js';
+import { ICommandService } from '../../../../../src/vs/platform/commands/common/commands.js';
+import { IContextKeyService } from '../../../../../src/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuMenuDelegate, IContextMenuService } from '../../../../../src/vs/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '../../../../../src/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '../../../../../src/vs/platform/keybinding/common/keybinding.js';
+import { ITelemetryService } from '../../../../../src/vs/platform/telemetry/common/telemetry.js';
 import { TestTelemetryService } from '../../telemetry/common/testTelemetryService.js';
 
 class TestWorkbenchToolBar extends WorkbenchToolBar {

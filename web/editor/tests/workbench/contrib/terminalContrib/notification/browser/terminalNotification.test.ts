@@ -21,7 +21,7 @@ import {
 import {
     type IOsc99NotificationHost,
     TerminalNotificationHandler
-} from '../../../../../../src/vs/workbench/contrib/terminalContrib/notification/browser/terminalNotificationHandler.js';
+} from '../../../../../../../src/vs/workbench/contrib/terminalContrib/notification/browser/terminalNotificationHandler.js';
 
 class TestNotificationProgress implements INotificationProgress {
     infinite(): void {}

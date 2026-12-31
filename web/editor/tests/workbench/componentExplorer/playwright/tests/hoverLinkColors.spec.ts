@@ -24,13 +24,13 @@ test('hover link colors preserve interaction fallbacks and apply overrides', asy
 		</div>
 	`);
     for (const css of [
-        'base/browser/ui/hover/hoverWidget.css',
-        'editor/contrib/hover/browser/hover.css',
-        'editor/contrib/parameterHints/browser/parameterHints.css',
-        'editor/contrib/message/browser/messageController.css',
-        'platform/hover/browser/hover.css'
+        'ui/base/hover/hoverWidget.css',
+        'vs/editor/contrib/hover/browser/hover.css',
+        'vs/editor/contrib/parameterHints/browser/parameterHints.css',
+        'vs/editor/contrib/message/browser/messageController.css',
+        'vs/platform/hover/browser/hover.css'
     ]) {
-        await page.addStyleTag({ path: fileURLToPath(new URL(`../../../../../src/vs/${css}`, import.meta.url)) });
+        await page.addStyleTag({ path: fileURLToPath(new URL(`../../../../../../src/${css}`, import.meta.url)) });
     }
 
     const container = page.locator('.monaco-workbench');

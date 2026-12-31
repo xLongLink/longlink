@@ -8,24 +8,24 @@ import assert from 'assert';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { EditorOption } from '../../../../src/vs/editor/common/config/editorOptions.js';
-import { Position } from '../../../../src/vs/editor/common/core/position.js';
-import { IRange, Range } from '../../../../src/vs/editor/common/core/range.js';
-import { MetadataConsts } from '../../../../src/vs/editor/common/encodedTokenAttributes.js';
-import * as languages from '../../../../src/vs/editor/common/languages.js';
-import { NullState } from '../../../../src/vs/editor/common/languages/nullTokenize.js';
-import { EndOfLinePreference } from '../../../../src/vs/editor/common/model.js';
-import { TextModel } from '../../../../src/vs/editor/common/model/textModel.js';
-import { ModelLineProjectionData } from '../../../../src/vs/editor/common/modelLineProjectionData.js';
-import { IViewLineTokens } from '../../../../src/vs/editor/common/tokens/lineTokens.js';
-import { ViewLineData } from '../../../../src/vs/editor/common/viewModel.js';
+import { EditorOption } from '../../../../../src/vs/editor/common/config/editorOptions.js';
+import { Position } from '../../../../../src/vs/editor/common/core/position.js';
+import { IRange, Range } from '../../../../../src/vs/editor/common/core/range.js';
+import { MetadataConsts } from '../../../../../src/vs/editor/common/encodedTokenAttributes.js';
+import * as languages from '../../../../../src/vs/editor/common/languages.js';
+import { NullState } from '../../../../../src/vs/editor/common/languages/nullTokenize.js';
+import { EndOfLinePreference } from '../../../../../src/vs/editor/common/model.js';
+import { TextModel } from '../../../../../src/vs/editor/common/model/textModel.js';
+import { ModelLineProjectionData } from '../../../../../src/vs/editor/common/modelLineProjectionData.js';
+import { IViewLineTokens } from '../../../../../src/vs/editor/common/tokens/lineTokens.js';
+import { ViewLineData } from '../../../../../src/vs/editor/common/viewModel.js';
 import {
     createModelLineProjection,
     IModelLineProjection,
     ISimpleModel
-} from '../../../../src/vs/editor/common/viewModel/modelLineProjection.js';
-import { MonospaceLineBreaksComputerFactory } from '../../../../src/vs/editor/common/viewModel/monospaceLineBreaksComputer.js';
-import { ViewModelLinesFromProjectedModel } from '../../../../src/vs/editor/common/viewModel/viewModelLines.js';
+} from '../../../../../src/vs/editor/common/viewModel/modelLineProjection.js';
+import { MonospaceLineBreaksComputerFactory } from '../../../../../src/vs/editor/common/viewModel/monospaceLineBreaksComputer.js';
+import { ViewModelLinesFromProjectedModel } from '../../../../../src/vs/editor/common/viewModel/viewModelLines.js';
 import { createTextModel } from '../../common/testTextModel.js';
 import { TestConfiguration } from '../config/testConfiguration.js';
 

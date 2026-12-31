@@ -20,8 +20,8 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 
-import { MainThreadSearch } from '../../../../src/vs/workbench/api/browser/mainThreadSearch.js';
-import { ExtHostSearchShape } from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { MainThreadSearch } from '../../../../../src/vs/workbench/api/browser/mainThreadSearch.js';
+import { ExtHostSearchShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
 import {
     IFileMatch,
     ISearchCompleteStats,
@@ -30,7 +30,7 @@ import {
     isFileMatch,
     QueryType,
     SearchProviderType
-} from '../../../../src/vs/workbench/services/search/common/search.js';
+} from '../../../../../src/vs/workbench/services/search/common/search.js';
 import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
 
 suite('MainThreadSearch', () => {

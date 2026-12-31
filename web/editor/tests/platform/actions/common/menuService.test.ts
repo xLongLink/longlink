@@ -19,10 +19,10 @@ import {
     MenuItemAction,
     MenuRegistry,
     SubmenuItemAction
-} from '../../../../src/vs/platform/actions/common/actions.js';
-import { getEnabledMenuItems, MenuService } from '../../../../src/vs/platform/actions/common/menuService.js';
-import { ContextKeyExpr, ContextKeyExpression } from '../../../../src/vs/platform/contextkey/common/contextkey.js';
-import { InMemoryStorageService } from '../../../../src/vs/platform/storage/common/storage.js';
+} from '../../../../../src/vs/platform/actions/common/actions.js';
+import { getEnabledMenuItems, MenuService } from '../../../../../src/vs/platform/actions/common/menuService.js';
+import { ContextKeyExpr, ContextKeyExpression } from '../../../../../src/vs/platform/contextkey/common/contextkey.js';
+import { InMemoryStorageService } from '../../../../../src/vs/platform/storage/common/storage.js';
 import { NullCommandService } from '../../commands/common/nullCommandService.js';
 import { MockContextKeyService, MockKeybindingService } from '../../keybinding/common/mockKeybindingService.js';
 

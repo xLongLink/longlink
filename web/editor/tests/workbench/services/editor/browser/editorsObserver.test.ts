@@ -15,11 +15,11 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { WillSaveStateReason } from '@vswork/platform/storage/common/storage.js';
 
-import { EditorPart } from '../../../../../src/vs/workbench/browser/parts/editor/editorPart.js';
-import { EditorsObserver } from '../../../../../src/vs/workbench/browser/parts/editor/editorsObserver.js';
-import { EditorExtensions, EditorInputCapabilities, IEditorFactoryRegistry } from '../../../../../src/vs/workbench/common/editor.js';
-import { SideBySideEditorInput } from '../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { GroupDirection, IEditorGroupsService } from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+import { EditorPart } from '../../../../../../src/vs/workbench/browser/parts/editor/editorPart.js';
+import { EditorsObserver } from '../../../../../../src/vs/workbench/browser/parts/editor/editorsObserver.js';
+import { EditorExtensions, EditorInputCapabilities, IEditorFactoryRegistry } from '../../../../../../src/vs/workbench/common/editor.js';
+import { SideBySideEditorInput } from '../../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { GroupDirection, IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     createEditorPart,
     registerTestEditor,

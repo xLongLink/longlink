@@ -6,7 +6,7 @@
 import assert from 'assert';
 
 import { $, append, Dimension, hide } from '@vswork/core/browser/dom.js';
-import { Grid, ISerializableView } from '@vswork/core/browser/ui/grid/grid.js';
+import { Grid, ISerializableView } from '@vswork/ui/base/grid/grid.js';
 import { mainWindow } from '@vswork/core/browser/window.js';
 import { Event } from '@vswork/core/common/event.js';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
@@ -15,10 +15,10 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
 
-import { Part, relayoutWorkbenchParts, updateSashEndpoints } from '../../../src/vs/workbench/browser/part.js';
+import { Part, relayoutWorkbenchParts, updateSashEndpoints } from '../../../../src/vs/workbench/browser/part.js';
 import { TestStorageService } from '../common/workbenchTestServices.js';
 import { TestLayoutService } from './workbenchTestServices.js';
-import '@vswork/core/browser/ui/sash/sash.css';
+import '@vswork/ui/base/sash/sash.css';
 
 suite('Workbench parts', () => {
     const disposables = new DisposableStore();

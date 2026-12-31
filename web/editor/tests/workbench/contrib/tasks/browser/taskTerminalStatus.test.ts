@@ -27,22 +27,22 @@ import {
     FAILED_TASK_STATUS,
     SUCCEEDED_TASK_STATUS,
     TaskTerminalStatus
-} from '../../../../../src/vs/workbench/contrib/tasks/browser/taskTerminalStatus.js';
+} from '../../../../../../src/vs/workbench/contrib/tasks/browser/taskTerminalStatus.js';
 import {
     AbstractProblemCollector,
     WatchingProblemCollector
-} from '../../../../../src/vs/workbench/contrib/tasks/common/problemCollectors.js';
-import { ApplyToKind, FileLocationKind } from '../../../../../src/vs/workbench/contrib/tasks/common/problemMatcher.js';
-import { CommonTask, ITaskEvent, TaskEventKind, TaskRunType } from '../../../../../src/vs/workbench/contrib/tasks/common/tasks.js';
-import { ITaskService, Task } from '../../../../../src/vs/workbench/contrib/tasks/common/taskService.js';
-import { ITerminalInstance } from '../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
+} from '../../../../../../src/vs/workbench/contrib/tasks/common/problemCollectors.js';
+import { ApplyToKind, FileLocationKind } from '../../../../../../src/vs/workbench/contrib/tasks/common/problemMatcher.js';
+import { CommonTask, ITaskEvent, TaskEventKind, TaskRunType } from '../../../../../../src/vs/workbench/contrib/tasks/common/tasks.js';
+import { ITaskService, Task } from '../../../../../../src/vs/workbench/contrib/tasks/common/taskService.js';
+import { ITerminalInstance } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
 import {
     ITerminalStatusList,
     TerminalStatusList
-} from '../../../../../src/vs/workbench/contrib/terminal/browser/terminalStatusList.js';
-import { writeP } from '../../../../../src/vs/workbench/contrib/terminal/browser/terminalTestHelpers.js';
-import { LineDataEventAddon } from '../../../../../src/vs/workbench/contrib/terminal/browser/xterm/lineDataEventAddon.js';
-import { ITerminalStatus } from '../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
+} from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalStatusList.js';
+import { writeP } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalTestHelpers.js';
+import { LineDataEventAddon } from '../../../../../../src/vs/workbench/contrib/terminal/browser/xterm/lineDataEventAddon.js';
+import { ITerminalStatus } from '../../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
 
 class TestTaskService implements Partial<ITaskService> {
     private readonly _onDidStateChange: Emitter<ITaskEvent> = new Emitter();

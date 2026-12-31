@@ -5,10 +5,10 @@
 
 import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
 
-import { IEditorOptions } from '../../../../src/vs/editor/common/config/editorOptions.js';
-import { TextModel } from '../../../../src/vs/editor/common/model/textModel.js';
-import { MonospaceLineBreaksComputerFactory } from '../../../../src/vs/editor/common/viewModel/monospaceLineBreaksComputer.js';
-import { ViewModel } from '../../../../src/vs/editor/common/viewModel/viewModelImpl.js';
+import { IEditorOptions } from '../../../../../src/vs/editor/common/config/editorOptions.js';
+import { TextModel } from '../../../../../src/vs/editor/common/model/textModel.js';
+import { MonospaceLineBreaksComputerFactory } from '../../../../../src/vs/editor/common/viewModel/monospaceLineBreaksComputer.js';
+import { ViewModel } from '../../../../../src/vs/editor/common/viewModel/viewModelImpl.js';
 import { TestLanguageConfigurationService } from '../../common/modes/testLanguageConfigurationService.js';
 import { createTextModel } from '../../common/testTextModel.js';
 import { TestConfiguration } from '../config/testConfiguration.js';

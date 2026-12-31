@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { getZoomFactor, isChrome, setZoomFactor } from '../../../../../src/vs/base/browser/browser.js';
-import { StandardWheelEvent } from '../../../../../src/vs/base/browser/mouseEvent.js';
-import { MouseWheelClassifier } from '../../../../../src/vs/base/browser/ui/scrollbar/scrollableElement.js';
-import { mainWindow } from '../../../../../src/vs/base/browser/window.js';
-import { isLinux } from '../../../../../src/vs/base/common/platform.js';
+import { getZoomFactor, isChrome, setZoomFactor } from '../../../../../../src/vs/base/browser/browser.js';
+import { StandardWheelEvent } from '../../../../../../src/vs/base/browser/mouseEvent.js';
+import { MouseWheelClassifier } from '../../../../../../src/ui/base/scrollbar/scrollableElement.js';
+import { mainWindow } from '../../../../../../src/vs/base/browser/window.js';
+import { isLinux } from '../../../../../../src/vs/base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 
 export type IMouseWheelEvent = [number, number, number];

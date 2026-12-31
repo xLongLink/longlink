@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { IMarkdownString, MarkdownString } from '../../../src/vs/base/common/htmlContent.js';
-import * as marked from '../../../src/vs/base/common/marked/marked.js';
-import { URI } from '../../../src/vs/base/common/uri.js';
+import { IMarkdownString, MarkdownString } from '../../../../src/vs/base/common/htmlContent.js';
+import * as marked from '../../../../src/vs/base/common/marked/marked.js';
+import { URI } from '../../../../src/vs/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 suite('MarkdownString', () => {

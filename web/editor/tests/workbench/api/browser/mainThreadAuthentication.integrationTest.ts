@@ -25,33 +25,33 @@ import { TestInstantiationService } from '@vswork/platform/tests/instantiation/c
 import { TestNotificationService } from '@vswork/platform/tests/notification/common/testNotificationService.js';
 import { TestSecretStorageService } from '@vswork/platform/tests/secrets/common/testSecretStorageService.js';
 
-import { MainThreadAuthentication } from '../../../../src/vs/workbench/api/browser/mainThreadAuthentication.js';
-import { ExtHostAuthenticationShape, ExtHostContext, MainContext } from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { IActivityService } from '../../../../src/vs/workbench/services/activity/common/activity.js';
+import { MainThreadAuthentication } from '../../../../../src/vs/workbench/api/browser/mainThreadAuthentication.js';
+import { ExtHostAuthenticationShape, ExtHostContext, MainContext } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { IActivityService } from '../../../../../src/vs/workbench/services/activity/common/activity.js';
 import {
     AuthenticationAccessService,
     IAuthenticationAccessService
-} from '../../../../src/vs/workbench/services/authentication/browser/authenticationAccessService.js';
-import { AuthenticationExtensionsService } from '../../../../src/vs/workbench/services/authentication/browser/authenticationExtensionsService.js';
-import { AuthenticationService } from '../../../../src/vs/workbench/services/authentication/browser/authenticationService.js';
+} from '../../../../../src/vs/workbench/services/authentication/browser/authenticationAccessService.js';
+import { AuthenticationExtensionsService } from '../../../../../src/vs/workbench/services/authentication/browser/authenticationExtensionsService.js';
+import { AuthenticationService } from '../../../../../src/vs/workbench/services/authentication/browser/authenticationService.js';
 import {
     IAccountUsage,
     IAuthenticationUsageService
-} from '../../../../src/vs/workbench/services/authentication/browser/authenticationUsageService.js';
-import { DynamicAuthenticationProviderStorageService } from '../../../../src/vs/workbench/services/authentication/browser/dynamicAuthenticationProviderStorageService.js';
+} from '../../../../../src/vs/workbench/services/authentication/browser/authenticationUsageService.js';
+import { DynamicAuthenticationProviderStorageService } from '../../../../../src/vs/workbench/services/authentication/browser/dynamicAuthenticationProviderStorageService.js';
 import {
     IAuthenticationExtensionsService,
     IAuthenticationService
-} from '../../../../src/vs/workbench/services/authentication/common/authentication.js';
-import { IDynamicAuthenticationProviderStorageService } from '../../../../src/vs/workbench/services/authentication/common/dynamicAuthenticationProviderStorage.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../../../src/vs/workbench/services/environment/browser/environmentService.js';
-import { IExtensionService } from '../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { IHostService } from '../../../../src/vs/workbench/services/host/browser/host.js';
-import { IRemoteAgentService } from '../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
+} from '../../../../../src/vs/workbench/services/authentication/common/authentication.js';
+import { IDynamicAuthenticationProviderStorageService } from '../../../../../src/vs/workbench/services/authentication/common/dynamicAuthenticationProviderStorage.js';
+import { IBrowserWorkbenchEnvironmentService } from '../../../../../src/vs/workbench/services/environment/browser/environmentService.js';
+import { IExtensionService } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+import { IHostService } from '../../../../../src/vs/workbench/services/host/browser/host.js';
+import { IRemoteAgentService } from '../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
 import {
     IUserActivityService,
     UserActivityService
-} from '../../../../src/vs/workbench/services/userActivity/common/userActivityService.js';
+} from '../../../../../src/vs/workbench/services/userActivity/common/userActivityService.js';
 import {
     TestEnvironmentService,
     TestHostService,

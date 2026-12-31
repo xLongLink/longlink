@@ -24,20 +24,20 @@ import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/
 import { TestWorkspace } from '@vswork/platform/tests/workspace/common/testWorkspace.js';
 import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentityService.js';
 
-import { DEFAULT_EDITOR_ASSOCIATION } from '../../../../../src/vs/workbench/common/editor.js';
-import { TextFileEditorTracker } from '../../../../../src/vs/workbench/contrib/files/browser/editors/textFileEditorTracker.js';
-import { FILE_EDITOR_INPUT_ID } from '../../../../../src/vs/workbench/contrib/files/common/files.js';
-import { EditorService } from '../../../../../src/vs/workbench/services/editor/browser/editorService.js';
-import { IEditorGroupsService } from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IFilesConfigurationService } from '../../../../../src/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
-import { TextFileEditorModelManager } from '../../../../../src/vs/workbench/services/textfile/common/textFileEditorModelManager.js';
+import { DEFAULT_EDITOR_ASSOCIATION } from '../../../../../../src/vs/workbench/common/editor.js';
+import { TextFileEditorTracker } from '../../../../../../src/vs/workbench/contrib/files/browser/editors/textFileEditorTracker.js';
+import { FILE_EDITOR_INPUT_ID } from '../../../../../../src/vs/workbench/contrib/files/common/files.js';
+import { EditorService } from '../../../../../../src/vs/workbench/services/editor/browser/editorService.js';
+import { IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { IFilesConfigurationService } from '../../../../../../src/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { TextFileEditorModelManager } from '../../../../../../src/vs/workbench/services/textfile/common/textFileEditorModelManager.js';
 import {
     IResolvedTextFileEditorModel,
     ITextFileService,
     snapshotToString
-} from '../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
-import { UntitledTextEditorInput } from '../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
+} from '../../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
+import { UntitledTextEditorInput } from '../../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
 import {
     createEditorPart,
     registerTestFileEditor,

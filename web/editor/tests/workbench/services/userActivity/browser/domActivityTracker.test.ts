@@ -9,8 +9,8 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 import * as sinon from 'sinon';
 
-import { DomActivityTracker } from '../../../../../src/vs/workbench/services/userActivity/browser/domActivityTracker.js';
-import { UserActivityService } from '../../../../../src/vs/workbench/services/userActivity/common/userActivityService.js';
+import { DomActivityTracker } from '../../../../../../src/vs/workbench/services/userActivity/browser/domActivityTracker.js';
+import { UserActivityService } from '../../../../../../src/vs/workbench/services/userActivity/common/userActivityService.js';
 
 suite('DomActivityTracker', () => {
     let uas: UserActivityService;

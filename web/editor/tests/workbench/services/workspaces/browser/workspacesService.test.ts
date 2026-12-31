@@ -13,8 +13,8 @@ import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdent
 import { Workspace, WorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
 import { isRecentFolder } from '@vswork/platform/workspaces/common/workspaces.js';
 
-import { IWorkbenchEnvironmentService } from '../../../../../src/vs/workbench/services/environment/common/environmentService.js';
-import { BrowserWorkspacesService } from '../../../../../src/vs/workbench/services/workspaces/browser/workspacesService.js';
+import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
+import { BrowserWorkspacesService } from '../../../../../../src/vs/workbench/services/workspaces/browser/workspacesService.js';
 import { TestContextService, TestFileService, TestStorageService } from '../../../common/workbenchTestServices.js';
 
 suite('BrowserWorkspacesService', () => {

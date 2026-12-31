@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { timeout } from '../../../src/vs/base/common/async.js';
+import { timeout } from '../../../../src/vs/base/common/async.js';
 import {
     bufferedStreamToBuffer,
     bufferToReadable,
@@ -18,8 +18,8 @@ import {
     readableToBuffer,
     streamToBuffer,
     VSBuffer
-} from '../../../src/vs/base/common/buffer.js';
-import { peekStream } from '../../../src/vs/base/common/stream.js';
+} from '../../../../src/vs/base/common/buffer.js';
+import { peekStream } from '../../../../src/vs/base/common/stream.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 suite('Buffer', () => {

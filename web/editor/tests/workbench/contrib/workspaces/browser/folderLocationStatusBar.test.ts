@@ -38,14 +38,14 @@ import {
     FolderLocationStatusBarContribution,
     RETURN_TO_PRIMARY_FOLDER_LOCATION_COMMAND_ID,
     SWITCH_FOLDER_LOCATION_COMMAND_ID
-} from '../../../../../src/vs/workbench/contrib/workspaces/browser/folderLocationStatusBar.js';
+} from '../../../../../../src/vs/workbench/contrib/workspaces/browser/folderLocationStatusBar.js';
 import {
     IStatusbarEntry,
     IStatusbarService,
     StatusbarAlignment
-} from '../../../../../src/vs/workbench/services/statusbar/browser/statusbar.js';
-import { IWorkspaceEditingService } from '../../../../../src/vs/workbench/services/workspaces/common/workspaceEditing.js';
-import { WorkspaceFolderLocationService } from '../../../../../src/vs/workbench/services/workspaces/common/workspaceFolderLocationService.js';
+} from '../../../../../../src/vs/workbench/services/statusbar/browser/statusbar.js';
+import { IWorkspaceEditingService } from '../../../../../../src/vs/workbench/services/workspaces/common/workspaceEditing.js';
+import { WorkspaceFolderLocationService } from '../../../../../../src/vs/workbench/services/workspaces/common/workspaceFolderLocationService.js';
 import { TestContextService } from '../../../common/workbenchTestServices.js';
 
 function identityFake(getWorkspace: () => Workspace) {

@@ -17,8 +17,8 @@ import {
     toWorkspaceIdentifier,
     Workspace,
     WorkspaceFolder
-} from '../../../../src/vs/platform/workspace/common/workspace.js';
-import { toWorkspaceFolders } from '../../../../src/vs/platform/workspaces/common/workspaces.js';
+} from '../../../../../src/vs/platform/workspace/common/workspace.js';
+import { toWorkspaceFolders } from '../../../../../src/vs/platform/workspaces/common/workspaces.js';
 
 suite('Workspace', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

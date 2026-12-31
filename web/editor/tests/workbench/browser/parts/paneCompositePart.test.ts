@@ -6,8 +6,8 @@
 import assert from 'assert';
 
 import { $, append } from '@vswork/core/browser/dom.js';
-import { ActionsOrientation } from '@vswork/core/browser/ui/actionbar/actionbar.js';
-import { HoverPosition } from '@vswork/core/browser/ui/hover/hoverWidget.js';
+import { ActionsOrientation } from '@vswork/ui/base/actionbar/actionbar.js';
+import { HoverPosition } from '@vswork/ui/base/hover/hoverWidget.js';
 import { mainWindow } from '@vswork/core/browser/window.js';
 import { toAction } from '@vswork/core/common/actions.js';
 import { timeout } from '@vswork/core/common/async.js';
@@ -24,19 +24,19 @@ import {
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import sinon from 'sinon';
 
-import { PaneComposite } from '../../../../src/vs/workbench/browser/panecomposite.js';
-import { CompositeBar } from '../../../../src/vs/workbench/browser/parts/compositeBar.js';
-import { CompositeBarAction } from '../../../../src/vs/workbench/browser/parts/compositeBarActions.js';
-import { PanelPart } from '../../../../src/vs/workbench/browser/parts/panel/panelPart.js';
-import { IViewDescriptorService, ViewContainerLocation } from '../../../../src/vs/workbench/common/views.js';
-import { ActivityService } from '../../../../src/vs/workbench/services/activity/browser/activityService.js';
-import { IActivityService } from '../../../../src/vs/workbench/services/activity/common/activity.js';
+import { PaneComposite } from '../../../../../src/vs/workbench/browser/panecomposite.js';
+import { CompositeBar } from '../../../../../src/vs/workbench/browser/parts/compositeBar.js';
+import { CompositeBarAction } from '../../../../../src/vs/workbench/browser/parts/compositeBarActions.js';
+import { PanelPart } from '../../../../../src/vs/workbench/browser/parts/panel/panelPart.js';
+import { IViewDescriptorService, ViewContainerLocation } from '../../../../../src/vs/workbench/common/views.js';
+import { ActivityService } from '../../../../../src/vs/workbench/services/activity/browser/activityService.js';
+import { IActivityService } from '../../../../../src/vs/workbench/services/activity/common/activity.js';
 import {
     IWorkbenchLayoutService,
     LayoutSettings,
     Parts,
     Position
-} from '../../../../src/vs/workbench/services/layout/browser/layoutService.js';
+} from '../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
 import { TestLayoutService, workbenchInstantiationService } from '../workbenchTestServices.js';
 
 class TestPaneCompositeLayoutService extends TestLayoutService {

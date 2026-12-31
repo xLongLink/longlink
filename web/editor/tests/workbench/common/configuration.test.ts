@@ -25,7 +25,7 @@ import {
     ConfigurationMigrationWorkbenchContribution,
     Extensions,
     IConfigurationMigrationRegistry
-} from '../../../src/vs/workbench/common/configuration.js';
+} from '../../../../src/vs/workbench/common/configuration.js';
 import { TestContextService } from './workbenchTestServices.js';
 
 suite('ConfigurationMigrationWorkbenchContribution', () => {

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dialog } from '@vswork/core/browser/ui/dialog/dialog.js';
+import { Dialog } from '@vswork/ui/base/dialog/dialog.js';
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
@@ -26,8 +26,8 @@ import {
     ResourceTrustRequestOptions
 } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { WorkspaceTrustRequestHandler } from '../../../../../src/vs/workbench/contrib/workspace/browser/workspace.contribution.js';
-import { IWorkbenchEnvironmentService } from '../../../../../src/vs/workbench/services/environment/common/environmentService.js';
+import { WorkspaceTrustRequestHandler } from '../../../../../../src/vs/workbench/contrib/workspace/browser/workspace.contribution.js';
+import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
 import {
     ComponentFixtureContext,
     createEditorServices,

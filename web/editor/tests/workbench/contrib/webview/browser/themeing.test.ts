@@ -14,10 +14,10 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import { SIZE_CUSTOMIZATIONS_SETTING } from '@vswork/platform/theme/common/sizeService.js';
 import { ColorScheme } from '@vswork/platform/theme/common/theme.js';
 
-import { WebviewThemeDataProvider } from '../../../../../src/vs/workbench/contrib/webview/browser/themeing.js';
-import { WorkbenchSizeService } from '../../../../../src/vs/workbench/services/themes/browser/workbenchSizeService.js';
-import { ColorThemeData } from '../../../../../src/vs/workbench/services/themes/common/colorThemeData.js';
-import { IWorkbenchThemeService } from '../../../../../src/vs/workbench/services/themes/common/workbenchThemeService.js';
+import { WebviewThemeDataProvider } from '../../../../../../src/vs/workbench/contrib/webview/browser/themeing.js';
+import { WorkbenchSizeService } from '../../../../../../src/vs/workbench/services/themes/browser/workbenchSizeService.js';
+import { ColorThemeData } from '../../../../../../src/vs/workbench/services/themes/common/colorThemeData.js';
+import { IWorkbenchThemeService } from '../../../../../../src/vs/workbench/services/themes/common/workbenchThemeService.js';
 
 suite('Webview semantic sizes', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

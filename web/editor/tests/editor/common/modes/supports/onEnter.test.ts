@@ -6,9 +6,9 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { EditorAutoIndentStrategy } from '../../../../../src/vs/editor/common/config/editorOptions.js';
-import { CharacterPair, IndentAction } from '../../../../../src/vs/editor/common/languages/languageConfiguration.js';
-import { OnEnterSupport } from '../../../../../src/vs/editor/common/languages/supports/onEnter.js';
+import { EditorAutoIndentStrategy } from '../../../../../../src/vs/editor/common/config/editorOptions.js';
+import { CharacterPair, IndentAction } from '../../../../../../src/vs/editor/common/languages/languageConfiguration.js';
+import { OnEnterSupport } from '../../../../../../src/vs/editor/common/languages/supports/onEnter.js';
 import { javascriptOnEnterRules } from './onEnterRules.js';
 
 suite('OnEnter', () => {

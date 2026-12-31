@@ -13,8 +13,8 @@ import {
     scheduleAtNextAnimationFrame
 } from '@vswork/core/browser/dom.js';
 import { registerOverlayAnchor } from '@vswork/core/browser/overlayLayoutElement.js';
-import { setARIAContainer } from '@vswork/core/browser/ui/aria/aria.js';
-import { Direction, Orientation } from '@vswork/core/browser/ui/grid/grid.js';
+import { setARIAContainer } from '@vswork/ui/base/aria/aria.js';
+import { Direction, Orientation } from '@vswork/ui/base/grid/grid.js';
 import { ensureCodeWindow, mainWindow } from '@vswork/core/browser/window.js';
 import { timeout } from '@vswork/core/common/async.js';
 import { errorHandler } from '@vswork/core/common/errors.js';
@@ -33,38 +33,38 @@ import { TestInstantiationService } from '@vswork/platform/tests/instantiation/c
 import { MockScopableContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 import sinon from 'sinon';
 
-import { DraggedEditorGroupIdentifier, DraggedEditorIdentifier } from '../../../../../src/vs/workbench/browser/dnd.js';
-import { ContentPart } from '../../../../../src/vs/workbench/browser/parts/editor/contentPart.js';
+import { DraggedEditorGroupIdentifier, DraggedEditorIdentifier } from '../../../../../../src/vs/workbench/browser/dnd.js';
+import { ContentPart } from '../../../../../../src/vs/workbench/browser/parts/editor/contentPart.js';
 import {
     getGridWithViewOnTop,
     IPartGridRect,
     IPartGridView,
     PartGrid
-} from '../../../../../src/vs/workbench/browser/parts/partGrid/partGrid.js';
+} from '../../../../../../src/vs/workbench/browser/parts/partGrid/partGrid.js';
 import {
     MoveEditorIntoNewPartBelowAction,
     MovePartRightAction
-} from '../../../../../src/vs/workbench/browser/parts/partGrid/partGridActions.js';
+} from '../../../../../../src/vs/workbench/browser/parts/partGrid/partGridActions.js';
 import {
     getPartGridDrop,
     getPartGridNewPartZone,
     IPartGridDrop
-} from '../../../../../src/vs/workbench/browser/parts/partGrid/partGridDnd.js';
-import { GRID_GAP_SASH_CLASS } from '../../../../../src/vs/workbench/browser/parts/partGrid/partGridGap.js';
+} from '../../../../../../src/vs/workbench/browser/parts/partGrid/partGridDnd.js';
+import { GRID_GAP_SASH_CLASS } from '../../../../../../src/vs/workbench/browser/parts/partGrid/partGridGap.js';
 import {
     PART_GRID_PLACEHOLDER_CLASS,
     PART_GRID_REFLOW_DURATION
-} from '../../../../../src/vs/workbench/browser/parts/partGrid/partGridReflow.js';
-import { EditorPartInPartGridContext } from '../../../../../src/vs/workbench/common/contextkeys.js';
-import { EditorExtensions, EditorsOrder, IEditorFactoryRegistry } from '../../../../../src/vs/workbench/common/editor.js';
-import { SideBySideEditorInput } from '../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { IAuxiliaryWindowService } from '../../../../../src/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+} from '../../../../../../src/vs/workbench/browser/parts/partGrid/partGridReflow.js';
+import { EditorPartInPartGridContext } from '../../../../../../src/vs/workbench/common/contextkeys.js';
+import { EditorExtensions, EditorsOrder, IEditorFactoryRegistry } from '../../../../../../src/vs/workbench/common/editor.js';
+import { SideBySideEditorInput } from '../../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { IAuxiliaryWindowService } from '../../../../../../src/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
 import {
     GroupDirection,
     IContentPart,
     IEditorGroupsService
-} from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IWorkbenchLayoutService } from '../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
+} from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IWorkbenchLayoutService } from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
 import {
     createEditorParts,
     registerTestEditor,
@@ -72,7 +72,7 @@ import {
     TestFileEditorInput,
     workbenchInstantiationService
 } from '../../workbenchTestServices.js';
-import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/tabs.css';
+import '../../../../../../src/vs/workbench/contrib/modernUI/browser/media/tabs.css';
 
 suite('Part Grid', () => {
     const TEST_EDITOR_ID = 'MyFileEditorForPartGrid';

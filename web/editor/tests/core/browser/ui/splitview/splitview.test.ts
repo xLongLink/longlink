@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { getWindow } from '../../../../../src/vs/base/browser/dom.js';
-import { Orientation, SashState } from '../../../../../src/vs/base/browser/ui/sash/sash.js';
-import { IView, LayoutPriority, Sizing, SplitView } from '../../../../../src/vs/base/browser/ui/splitview/splitview.js';
-import { Color } from '../../../../../src/vs/base/common/color.js';
-import { Emitter } from '../../../../../src/vs/base/common/event.js';
-import { toDisposable } from '../../../../../src/vs/base/common/lifecycle.js';
+import { getWindow } from '../../../../../../src/vs/base/browser/dom.js';
+import { Orientation, SashState } from '../../../../../../src/ui/base/sash/sash.js';
+import { IView, LayoutPriority, Sizing, SplitView } from '../../../../../../src/ui/base/splitview/splitview.js';
+import { Color } from '../../../../../../src/vs/base/common/color.js';
+import { Emitter } from '../../../../../../src/vs/base/common/event.js';
+import { toDisposable } from '../../../../../../src/vs/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 
 class TestView implements IView<number> {

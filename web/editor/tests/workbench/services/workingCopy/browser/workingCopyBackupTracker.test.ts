@@ -16,22 +16,22 @@ import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@vswork/cor
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { EditorPart } from '../../../../../src/vs/workbench/browser/parts/editor/editorPart.js';
-import { IUntitledTextResourceEditorInput } from '../../../../../src/vs/workbench/common/editor.js';
-import { EditorService } from '../../../../../src/vs/workbench/services/editor/browser/editorService.js';
-import { IEditorGroupsService } from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IFilesConfigurationService } from '../../../../../src/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
-import { ILifecycleService, LifecyclePhase } from '../../../../../src/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { UntitledTextEditorInput } from '../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
-import { BrowserWorkingCopyBackupTracker } from '../../../../../src/vs/workbench/services/workingCopy/browser/workingCopyBackupTracker.js';
-import { IWorkingCopyBackup } from '../../../../../src/vs/workbench/services/workingCopy/common/workingCopy.js';
-import { IWorkingCopyBackupService } from '../../../../../src/vs/workbench/services/workingCopy/common/workingCopyBackup.js';
+import { EditorPart } from '../../../../../../src/vs/workbench/browser/parts/editor/editorPart.js';
+import { IUntitledTextResourceEditorInput } from '../../../../../../src/vs/workbench/common/editor.js';
+import { EditorService } from '../../../../../../src/vs/workbench/services/editor/browser/editorService.js';
+import { IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { IFilesConfigurationService } from '../../../../../../src/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { ILifecycleService, LifecyclePhase } from '../../../../../../src/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { UntitledTextEditorInput } from '../../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
+import { BrowserWorkingCopyBackupTracker } from '../../../../../../src/vs/workbench/services/workingCopy/browser/workingCopyBackupTracker.js';
+import { IWorkingCopyBackup } from '../../../../../../src/vs/workbench/services/workingCopy/common/workingCopy.js';
+import { IWorkingCopyBackupService } from '../../../../../../src/vs/workbench/services/workingCopy/common/workingCopyBackup.js';
 import {
     IWorkingCopyEditorHandler,
     IWorkingCopyEditorService
-} from '../../../../../src/vs/workbench/services/workingCopy/common/workingCopyEditorService.js';
-import { IWorkingCopyService } from '../../../../../src/vs/workbench/services/workingCopy/common/workingCopyService.js';
+} from '../../../../../../src/vs/workbench/services/workingCopy/common/workingCopyEditorService.js';
+import { IWorkingCopyService } from '../../../../../../src/vs/workbench/services/workingCopy/common/workingCopyService.js';
 import {
     createEditorPart,
     InMemoryTestWorkingCopyBackupService,

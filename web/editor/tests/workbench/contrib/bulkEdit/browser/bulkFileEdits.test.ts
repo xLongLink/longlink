@@ -22,8 +22,8 @@ import { Progress } from '@vswork/platform/progress/common/progress.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { IUndoRedoElement, IUndoRedoService, UndoRedoGroup } from '@vswork/platform/undoRedo/common/undoRedo.js';
 
-import { BulkFileEdits } from '../../../../../src/vs/workbench/contrib/bulkEdit/browser/bulkFileEdits.js';
-import { ITextFileService } from '../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
+import { BulkFileEdits } from '../../../../../../src/vs/workbench/contrib/bulkEdit/browser/bulkFileEdits.js';
+import { ITextFileService } from '../../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
 import {
     ICopyOperation,
     ICreateFileOperation,
@@ -31,7 +31,7 @@ import {
     IDeleteOperation,
     IWorkingCopyFileService,
     WorkingCopyFileOperationCancellationError
-} from '../../../../../src/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
+} from '../../../../../../src/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
 import { mock } from '../../../common/workbenchTestServices.js';
 
 suite('BulkFileEdits', function () {

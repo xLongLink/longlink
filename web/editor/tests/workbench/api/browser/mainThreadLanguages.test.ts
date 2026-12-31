@@ -15,12 +15,12 @@ import { IModelService } from '@vswork/editor/common/services/model.js';
 import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { MainThreadLanguages } from '../../../../src/vs/workbench/api/browser/mainThreadLanguages.js';
+import { MainThreadLanguages } from '../../../../../src/vs/workbench/api/browser/mainThreadLanguages.js';
 import {
     ILanguageStatus,
     ILanguageStatusService
-} from '../../../../src/vs/workbench/services/languageStatus/common/languageStatusService.js';
-import { ITextMateTokenizationService } from '../../../../src/vs/workbench/services/textMate/browser/textMateTokenizationFeature.js';
+} from '../../../../../src/vs/workbench/services/languageStatus/common/languageStatusService.js';
+import { ITextMateTokenizationService } from '../../../../../src/vs/workbench/services/textMate/browser/textMateTokenizationFeature.js';
 import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
 
 suite('MainThreadLanguages - language status', () => {

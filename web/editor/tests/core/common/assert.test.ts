@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { assert as commonAssert, ok } from '../../../src/vs/base/common/assert.js';
-import { CancellationError, ReadonlyError } from '../../../src/vs/base/common/errors.js';
+import { assert as commonAssert, ok } from '../../../../src/vs/base/common/assert.js';
+import { CancellationError, ReadonlyError } from '../../../../src/vs/base/common/errors.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 suite('Assert', () => {

@@ -10,14 +10,14 @@ import { upcastPartial } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 
-import { SideBySideEditor } from '../../../../../src/vs/workbench/browser/parts/editor/sideBySideEditor.js';
-import { IEditorPane, IVisibleEditorPane } from '../../../../../src/vs/workbench/common/editor.js';
+import { SideBySideEditor } from '../../../../../../src/vs/workbench/browser/parts/editor/sideBySideEditor.js';
+import { IEditorPane, IVisibleEditorPane } from '../../../../../../src/vs/workbench/common/editor.js';
 import {
     ActiveImagePreviewContext,
     ActiveImagePreviewContextKeyContribution
-} from '../../../../../src/vs/workbench/contrib/mediaPreview/browser/activeMediaPreview.js';
-import { ImagePreviewEditor } from '../../../../../src/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditor.js';
-import { IEditorService } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
+} from '../../../../../../src/vs/workbench/contrib/mediaPreview/browser/activeMediaPreview.js';
+import { ImagePreviewEditor } from '../../../../../../src/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditor.js';
+import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
 
 suite('Media Preview - ActiveImagePreviewContext', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

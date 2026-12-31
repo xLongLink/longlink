@@ -24,15 +24,15 @@ import {
     ExtensionActivationTimes,
     ExtensionsActivator,
     IExtensionsActivatorHost
-} from '../../../../src/vs/workbench/api/common/extHostExtensionActivator.js';
+} from '../../../../../src/vs/workbench/api/common/extHostExtensionActivator.js';
 import {
     ExtensionDescriptionRegistry,
     IActivationEventsReader
-} from '../../../../src/vs/workbench/services/extensions/common/extensionDescriptionRegistry.js';
+} from '../../../../../src/vs/workbench/services/extensions/common/extensionDescriptionRegistry.js';
 import {
     ExtensionActivationReason,
     MissingExtensionDependency
-} from '../../../../src/vs/workbench/services/extensions/common/extensions.js';
+} from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 
 suite('ExtensionsActivator', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type { IManagedHoverContent, IManagedHoverOptions } from '@vswork/core/browser/ui/hover/hover.js';
+import type { IManagedHoverContent, IManagedHoverOptions } from '@vswork/ui/base/hover/hover.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import type { IHoverService } from '../../../../src/vs/platform/hover/browser/hover.js';
+import type { IHoverService } from '../../../../../src/vs/platform/hover/browser/hover.js';
 
 export const NullHoverService: IHoverService = {
     _serviceBrand: undefined,

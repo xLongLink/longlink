@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { isHTMLElement } from '../../../src/vs/base/browser/dom.js';
-import { renderLabelWithIcons } from '../../../src/vs/base/browser/ui/iconLabel/iconLabels.js';
+import { isHTMLElement } from '../../../../src/vs/base/browser/dom.js';
+import { renderLabelWithIcons } from '../../../../src/ui/base/iconLabel/iconLabels.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../common/utils.js';
 
 suite('renderLabelWithIcons', () => {

@@ -25,18 +25,18 @@ import { parse } from '@vswork/platform/github/common/client/schema.js';
 import { GitHubAuthorizationContext, GitHubRequestError } from '@vswork/platform/github/common/githubTypes.js';
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 
-import { MainThreadGitHub } from '../../../../src/vs/workbench/api/browser/mainThreadGitHub.js';
-import { createInternalGitHubModule, ExtHostGitHub } from '../../../../src/vs/workbench/api/common/extHostGitHub.js';
-import { IAuthenticationAccessService } from '../../../../src/vs/workbench/services/authentication/browser/authenticationAccessService.js';
+import { MainThreadGitHub } from '../../../../../src/vs/workbench/api/browser/mainThreadGitHub.js';
+import { createInternalGitHubModule, ExtHostGitHub } from '../../../../../src/vs/workbench/api/common/extHostGitHub.js';
+import { IAuthenticationAccessService } from '../../../../../src/vs/workbench/services/authentication/browser/authenticationAccessService.js';
 import {
     AuthenticationSession,
     IAuthenticationService
-} from '../../../../src/vs/workbench/services/authentication/common/authentication.js';
-import { nullExtensionDescription } from '../../../../src/vs/workbench/services/extensions/common/extensions.js';
+} from '../../../../../src/vs/workbench/services/authentication/common/authentication.js';
+import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 import {
     IWorkbenchGitHubService,
     toGitHubAuthorizationContext
-} from '../../../../src/vs/workbench/services/github/common/githubService.js';
+} from '../../../../../src/vs/workbench/services/github/common/githubService.js';
 import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
 
 const extensionId = 'vscode.configuration-editing';

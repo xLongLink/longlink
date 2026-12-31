@@ -1,8 +1,8 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 
 import { useDialog } from '@/lib/hooks/use-selection';
+import type { Session, WorkspaceWindow } from '@/session';
 
-import type { Session, WorkspaceWindow } from '../../../editor/src/session';
 import { type Membership, WorkspaceSolutionDialog } from './solutions';
 
 interface WorkspaceProps {

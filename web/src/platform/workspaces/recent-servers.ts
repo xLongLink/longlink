@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { endpoint } from '../../../editor/src/discovery';
+import { endpoint } from '@/discovery';
 
 const key = 'vswork.recentServers';
 

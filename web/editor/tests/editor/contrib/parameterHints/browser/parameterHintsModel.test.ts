@@ -16,12 +16,12 @@ import { InMemoryStorageService, IStorageService } from '@vswork/platform/storag
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetryUtils.js';
 
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { Handler } from '../../../../../src/vs/editor/common/editorCommon.js';
-import { LanguageFeatureRegistry } from '../../../../../src/vs/editor/common/languageFeatureRegistry.js';
-import * as languages from '../../../../../src/vs/editor/common/languages.js';
-import { ITextModel } from '../../../../../src/vs/editor/common/model.js';
-import { ParameterHintsModel } from '../../../../../src/vs/editor/contrib/parameterHints/browser/parameterHintsModel.js';
+import { Position } from '../../../../../../src/vs/editor/common/core/position.js';
+import { Handler } from '../../../../../../src/vs/editor/common/editorCommon.js';
+import { LanguageFeatureRegistry } from '../../../../../../src/vs/editor/common/languageFeatureRegistry.js';
+import * as languages from '../../../../../../src/vs/editor/common/languages.js';
+import { ITextModel } from '../../../../../../src/vs/editor/common/model.js';
+import { ParameterHintsModel } from '../../../../../../src/vs/editor/contrib/parameterHints/browser/parameterHintsModel.js';
 import { createTestCodeEditor } from '../../../browser/testCodeEditor.js';
 import { createTextModel } from '../../../common/testTextModel.js';
 

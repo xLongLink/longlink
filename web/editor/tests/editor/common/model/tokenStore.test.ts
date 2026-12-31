@@ -7,13 +7,13 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { TextModel } from '../../../../src/vs/editor/common/model/textModel.js';
+import { TextModel } from '../../../../../src/vs/editor/common/model/textModel.js';
 import {
     LeafNode,
     ListNode,
     TokenQuality,
     TokenStore
-} from '../../../../src/vs/editor/common/model/tokens/treeSitter/tokenStore.js';
+} from '../../../../../src/vs/editor/common/model/tokens/treeSitter/tokenStore.js';
 
 suite('TokenStore', () => {
     let textModel: TextModel;

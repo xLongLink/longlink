@@ -15,7 +15,7 @@ import {
     AdapterLogger,
     createUnexpectedErrorHandler,
     LogLevel
-} from '../../../../src/vs/platform/log/common/log.js';
+} from '../../../../../src/vs/platform/log/common/log.js';
 
 class TestLogger extends AbstractMessageLogger {
     readonly errors: (string | Error)[] = [];

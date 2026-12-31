@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { timeout } from '../../../../../src/vs/base/common/async.js';
-import { VSBuffer } from '../../../../../src/vs/base/common/buffer.js';
-import { CancellationToken, CancellationTokenSource } from '../../../../../src/vs/base/common/cancellation.js';
-import { canceled } from '../../../../../src/vs/base/common/errors.js';
-import { Emitter, Event } from '../../../../../src/vs/base/common/event.js';
-import { DisposableStore } from '../../../../../src/vs/base/common/lifecycle.js';
-import { isEqual } from '../../../../../src/vs/base/common/resources.js';
-import { URI } from '../../../../../src/vs/base/common/uri.js';
+import { timeout } from '../../../../../../src/vs/base/common/async.js';
+import { VSBuffer } from '../../../../../../src/vs/base/common/buffer.js';
+import { CancellationToken, CancellationTokenSource } from '../../../../../../src/vs/base/common/cancellation.js';
+import { canceled } from '../../../../../../src/vs/base/common/errors.js';
+import { Emitter, Event } from '../../../../../../src/vs/base/common/event.js';
+import { DisposableStore } from '../../../../../../src/vs/base/common/lifecycle.js';
+import { isEqual } from '../../../../../../src/vs/base/common/resources.js';
+import { URI } from '../../../../../../src/vs/base/common/uri.js';
 import {
     BufferReader,
     BufferWriter,
@@ -28,7 +28,7 @@ import {
     IServerChannel,
     ProxyChannel,
     serialize
-} from '../../../../../src/vs/base/parts/ipc/common/ipc.js';
+} from '../../../../../../src/vs/base/parts/ipc/common/ipc.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 
 class QueueProtocol implements IMessagePassingProtocol {

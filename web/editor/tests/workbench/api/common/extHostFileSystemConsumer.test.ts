@@ -12,9 +12,9 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { FileType } from '@vswork/platform/files/common/files.js';
 import type * as vscode from 'vscode';
 
-import { MainThreadFileSystemShape } from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostConsumerFileSystem } from '../../../../src/vs/workbench/api/common/extHostFileSystemConsumer.js';
-import { ExtHostFileSystemInfo } from '../../../../src/vs/workbench/api/common/extHostFileSystemInfo.js';
+import { MainThreadFileSystemShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostConsumerFileSystem } from '../../../../../src/vs/workbench/api/common/extHostFileSystemConsumer.js';
+import { ExtHostFileSystemInfo } from '../../../../../src/vs/workbench/api/common/extHostFileSystemInfo.js';
 import { SingleProxyRPCProtocol } from './testRPCProtocol.js';
 
 suite('ExtHostConsumerFileSystem', () => {

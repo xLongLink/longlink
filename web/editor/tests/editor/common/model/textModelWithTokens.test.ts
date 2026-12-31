@@ -9,20 +9,20 @@ import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { Position } from '../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../src/vs/editor/common/core/range.js';
-import { MetadataConsts, StandardTokenType } from '../../../../src/vs/editor/common/encodedTokenAttributes.js';
+import { Position } from '../../../../../src/vs/editor/common/core/position.js';
+import { Range } from '../../../../../src/vs/editor/common/core/range.js';
+import { MetadataConsts, StandardTokenType } from '../../../../../src/vs/editor/common/encodedTokenAttributes.js';
 import {
     EncodedTokenizationResult,
     ITokenizationSupport,
     TokenizationRegistry
-} from '../../../../src/vs/editor/common/languages.js';
-import { ILanguageService } from '../../../../src/vs/editor/common/languages/language.js';
-import { CharacterPair } from '../../../../src/vs/editor/common/languages/languageConfiguration.js';
-import { ILanguageConfigurationService } from '../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { NullState } from '../../../../src/vs/editor/common/languages/nullTokenize.js';
-import { TextModel } from '../../../../src/vs/editor/common/model/textModel.js';
-import { IFoundBracket } from '../../../../src/vs/editor/common/textModelBracketPairs.js';
+} from '../../../../../src/vs/editor/common/languages.js';
+import { ILanguageService } from '../../../../../src/vs/editor/common/languages/language.js';
+import { CharacterPair } from '../../../../../src/vs/editor/common/languages/languageConfiguration.js';
+import { ILanguageConfigurationService } from '../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { NullState } from '../../../../../src/vs/editor/common/languages/nullTokenize.js';
+import { TextModel } from '../../../../../src/vs/editor/common/model/textModel.js';
+import { IFoundBracket } from '../../../../../src/vs/editor/common/textModelBracketPairs.js';
 import { TestLineToken } from '../core/testLineToken.js';
 import { createModelServices, createTextModel, instantiateTextModel } from '../testTextModel.js';
 

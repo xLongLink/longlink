@@ -18,24 +18,24 @@ import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.j
 import {
     MainThreadAuthentication,
     reviveAuthenticationSession
-} from '../../../../src/vs/workbench/api/browser/mainThreadAuthentication.js';
+} from '../../../../../src/vs/workbench/api/browser/mainThreadAuthentication.js';
 import {
     ExtHostAuthenticationShape,
     ExtHostContext,
     MainContext,
     MainThreadAuthenticationShape
-} from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { AuthenticationAccessService } from '../../../../src/vs/workbench/services/authentication/browser/authenticationAccessService.js';
-import { AuthenticationService } from '../../../../src/vs/workbench/services/authentication/browser/authenticationService.js';
+} from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { AuthenticationAccessService } from '../../../../../src/vs/workbench/services/authentication/browser/authenticationAccessService.js';
+import { AuthenticationService } from '../../../../../src/vs/workbench/services/authentication/browser/authenticationService.js';
 import {
     AuthenticationSession,
     IAuthenticationExtensionsService
-} from '../../../../src/vs/workbench/services/authentication/common/authentication.js';
-import { IDynamicAuthenticationProviderStorageService } from '../../../../src/vs/workbench/services/authentication/common/dynamicAuthenticationProviderStorage.js';
-import { ExtensionHostKind } from '../../../../src/vs/workbench/services/extensions/common/extensionHostKind.js';
-import { IExtHostContext } from '../../../../src/vs/workbench/services/extensions/common/extHostCustomers.js';
-import { Dto, Proxied } from '../../../../src/vs/workbench/services/extensions/common/proxyIdentifier.js';
-import { RPCProtocol } from '../../../../src/vs/workbench/services/extensions/common/rpcProtocol.js';
+} from '../../../../../src/vs/workbench/services/authentication/common/authentication.js';
+import { IDynamicAuthenticationProviderStorageService } from '../../../../../src/vs/workbench/services/authentication/common/dynamicAuthenticationProviderStorage.js';
+import { ExtensionHostKind } from '../../../../../src/vs/workbench/services/extensions/common/extensionHostKind.js';
+import { IExtHostContext } from '../../../../../src/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { Dto, Proxied } from '../../../../../src/vs/workbench/services/extensions/common/proxyIdentifier.js';
+import { RPCProtocol } from '../../../../../src/vs/workbench/services/extensions/common/rpcProtocol.js';
 import { TestEnvironmentService } from '../../browser/workbenchTestServices.js';
 import { TestExtensionService, TestProductService, TestStorageService } from '../../common/workbenchTestServices.js';
 

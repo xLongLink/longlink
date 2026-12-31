@@ -16,9 +16,9 @@ import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetr
 import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { TestId } from '../../../../../src/vs/workbench/contrib/testing/common/testId.js';
-import { makeEmptyCounts } from '../../../../../src/vs/workbench/contrib/testing/common/testingStates.js';
-import { TestProfileService } from '../../../../../src/vs/workbench/contrib/testing/common/testProfileService.js';
+import { TestId } from '../../../../../../src/vs/workbench/contrib/testing/common/testId.js';
+import { makeEmptyCounts } from '../../../../../../src/vs/workbench/contrib/testing/common/testingStates.js';
+import { TestProfileService } from '../../../../../../src/vs/workbench/contrib/testing/common/testProfileService.js';
 import {
     HydratedTestResult,
     LiveTestResult,
@@ -26,16 +26,16 @@ import {
     TaskRawOutput,
     TestResultItemChange,
     TestResultItemChangeReason
-} from '../../../../../src/vs/workbench/contrib/testing/common/testResult.js';
-import { TestResultService } from '../../../../../src/vs/workbench/contrib/testing/common/testResultService.js';
-import { InMemoryResultStorage, ITestResultStorage } from '../../../../../src/vs/workbench/contrib/testing/common/testResultStorage.js';
+} from '../../../../../../src/vs/workbench/contrib/testing/common/testResult.js';
+import { TestResultService } from '../../../../../../src/vs/workbench/contrib/testing/common/testResultService.js';
+import { InMemoryResultStorage, ITestResultStorage } from '../../../../../../src/vs/workbench/contrib/testing/common/testResultStorage.js';
 import {
     ITestTaskState,
     ResolvedTestRunRequest,
     TestResultItem,
     TestResultState,
     TestRunProfileBitset
-} from '../../../../../src/vs/workbench/contrib/testing/common/testTypes.js';
+} from '../../../../../../src/vs/workbench/contrib/testing/common/testTypes.js';
 import { TestStorageService } from '../../../common/workbenchTestServices.js';
 import { getInitializedMainTestCollection, testStubs, TestTestCollection } from './testStubs.js';
 

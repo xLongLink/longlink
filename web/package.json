@@ -55,6 +55,7 @@
         "jschardet": "3.1.4",
         "katex": "^0.16.47",
         "ky": "^2.3.0",
+        "lit": "3.3.3",
         "lucide-react": "1.96.0",
         "maplibre-gl": "^6",
         "pdfjs-dist": "^6.5.438",

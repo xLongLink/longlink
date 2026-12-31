@@ -11,7 +11,7 @@ import { IConfigurationPropertySchema } from '@vswork/platform/configuration/com
 import {
     createValidator,
     getInvalidTypeError
-} from '../../../../../src/vs/workbench/services/preferences/common/preferencesValidation.js';
+} from '../../../../../../src/vs/workbench/services/preferences/common/preferencesValidation.js';
 
 suite('Preferences Validation', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -23,8 +23,8 @@ import {
     WorkspaceFolder
 } from '@vswork/platform/workspace/common/workspace.js';
 
-import { Memento } from '../../../../../src/vs/workbench/common/memento.js';
-import { LabelService } from '../../../../../src/vs/workbench/services/label/common/labelService.js';
+import { Memento } from '../../../../../../src/vs/workbench/common/memento.js';
+import { LabelService } from '../../../../../../src/vs/workbench/services/label/common/labelService.js';
 import {
     TestEnvironmentService,
     TestLifecycleService,

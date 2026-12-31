@@ -14,15 +14,15 @@ import { ServiceCollection } from '@vswork/platform/instantiation/common/service
 import { emptyProgressRunner, IEditorProgressService } from '@vswork/platform/progress/common/progress.js';
 import { TestAccessibilityService } from '@vswork/platform/tests/accessibility/common/testAccessibilityService.js';
 
-import { CodeEditorWidget } from '../../../../src/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { DiffEditorOptions } from '../../../../src/vs/editor/browser/widget/diffEditor/diffEditorOptions.js';
-import { DiffEditorViewModel, UnchangedRegion } from '../../../../src/vs/editor/browser/widget/diffEditor/diffEditorViewModel.js';
-import { DiffEditorWidget } from '../../../../src/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
-import { IDiffProviderFactoryService } from '../../../../src/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
-import { RefCounted } from '../../../../src/vs/editor/browser/widget/diffEditor/utils.js';
-import { EditorGutter } from '../../../../src/vs/editor/browser/widget/diffEditor/utils/editorGutter.js';
-import { LineRange } from '../../../../src/vs/editor/common/core/ranges/lineRange.js';
-import { DetailedLineRangeMapping } from '../../../../src/vs/editor/common/diff/rangeMapping.js';
+import { CodeEditorWidget } from '../../../../../src/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { DiffEditorOptions } from '../../../../../src/vs/editor/browser/widget/diffEditor/diffEditorOptions.js';
+import { DiffEditorViewModel, UnchangedRegion } from '../../../../../src/vs/editor/browser/widget/diffEditor/diffEditorViewModel.js';
+import { DiffEditorWidget } from '../../../../../src/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
+import { IDiffProviderFactoryService } from '../../../../../src/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
+import { RefCounted } from '../../../../../src/vs/editor/browser/widget/diffEditor/utils.js';
+import { EditorGutter } from '../../../../../src/vs/editor/browser/widget/diffEditor/utils/editorGutter.js';
+import { LineRange } from '../../../../../src/vs/editor/common/core/ranges/lineRange.js';
+import { DetailedLineRangeMapping } from '../../../../../src/vs/editor/common/diff/rangeMapping.js';
 import { instantiateTextModel } from '../../common/testTextModel.js';
 import { TestDiffProviderFactoryService } from '../diff/testDiffProviderFactoryService.js';
 import { createCodeEditorServices, instantiateTestCodeEditor } from '../testCodeEditor.js';

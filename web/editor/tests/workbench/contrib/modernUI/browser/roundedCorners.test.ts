@@ -6,9 +6,9 @@
 import assert from 'assert';
 
 import { $, append, getWindow } from '@vswork/core/browser/dom.js';
-import { Dialog } from '@vswork/core/browser/ui/dialog/dialog.js';
-import { List } from '@vswork/core/browser/ui/list/listWidget.js';
-import { ResizableHTMLElement } from '@vswork/core/browser/ui/resizable/resizable.js';
+import { Dialog } from '@vswork/ui/base/dialog/dialog.js';
+import { List } from '@vswork/ui/base/list/listWidget.js';
+import { ResizableHTMLElement } from '@vswork/ui/base/resizable/resizable.js';
 import { range } from '@vswork/core/common/arrays.js';
 import { asPromise, retry } from '@vswork/core/common/async.js';
 import { toDisposable } from '@vswork/core/common/lifecycle.js';
@@ -20,10 +20,10 @@ import {
     defaultInputBoxStyles
 } from '@vswork/platform/theme/browser/defaultStyles.js';
 import '@vswork/editor/contrib/suggest/browser/media/suggest.css';
-import '../../../../../src/vs/workbench/services/suggest/browser/media/suggest.css';
-import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/roundedCorners.css';
-import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/frostedGlass.css';
-import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/suggestWidget.css';
+import '../../../../../../src/vs/workbench/services/suggest/browser/media/suggest.css';
+import '../../../../../../src/vs/workbench/contrib/modernUI/browser/media/roundedCorners.css';
+import '../../../../../../src/vs/workbench/contrib/modernUI/browser/media/frostedGlass.css';
+import '../../../../../../src/vs/workbench/contrib/modernUI/browser/media/suggestWidget.css';
 
 suite('Dialog corners', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

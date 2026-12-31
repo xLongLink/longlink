@@ -25,27 +25,27 @@ import * as sinon from 'sinon';
 import {
     expandCellRangesWithHiddenCells,
     INotebookEditor
-} from '../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookEditor } from '../../../../../src/vs/workbench/contrib/notebook/browser/notebookEditor.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookEditor } from '../../../../../../src/vs/workbench/contrib/notebook/browser/notebookEditor.js';
 import {
     getDefaultNotebookCreationOptions,
     NotebookEditorWidget
-} from '../../../../../src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
-import { INotebookEditorService } from '../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
-import { ListViewInfoAccessor } from '../../../../../src/vs/workbench/contrib/notebook/browser/view/notebookCellList.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { INotebookEditorService } from '../../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { ListViewInfoAccessor } from '../../../../../../src/vs/workbench/contrib/notebook/browser/view/notebookCellList.js';
 import {
     FoldingModel,
     updateFoldingStateAtIndex
-} from '../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
-import { CellKind, NotebookSetting } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { INotebookExecutionService } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookExecutionService.js';
-import { INotebookExecutionStateService } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
-import { INotebookKernelService } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookKernelService.js';
-import { INotebookLoggingService } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
-import { INotebookRendererMessagingService } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookRendererMessagingService.js';
-import { INotebookService } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
-import { IEditorGroupsService } from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IPreferencesService } from '../../../../../src/vs/workbench/services/preferences/common/preferences.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
+import { CellKind, NotebookSetting } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookExecutionService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookExecutionService.js';
+import { INotebookExecutionStateService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookKernelService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookLoggingService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { INotebookRendererMessagingService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookRendererMessagingService.js';
+import { INotebookService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
+import { IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IPreferencesService } from '../../../../../../src/vs/workbench/services/preferences/common/preferences.js';
 import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 import {
     createNotebookCellList,

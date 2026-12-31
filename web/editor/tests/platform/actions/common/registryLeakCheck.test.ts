@@ -10,13 +10,13 @@ import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { OperatingSystem, OS } from '@vswork/core/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { isIMenuItem, MenuId, MenuRegistry } from '../../../../src/vs/platform/actions/common/actions.js';
-import { CommandsRegistry } from '../../../../src/vs/platform/commands/common/commands.js';
+import { isIMenuItem, MenuId, MenuRegistry } from '../../../../../src/vs/platform/actions/common/actions.js';
+import { CommandsRegistry } from '../../../../../src/vs/platform/commands/common/commands.js';
 import {
     IKeybindingRule,
     KeybindingsRegistry,
     KeybindingWeight
-} from '../../../../src/vs/platform/keybinding/common/keybindingsRegistry.js';
+} from '../../../../../src/vs/platform/keybinding/common/keybindingsRegistry.js';
 import { diffRegistrySnapshots, takeRegistrySnapshot } from './registryLeakCheck.js';
 
 suite('Registry leak check', () => {

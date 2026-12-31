@@ -20,7 +20,7 @@ import {
     resolveExcludePatternsForProvider,
     SearchRange,
     TextSearchMatch
-} from '../../../../../src/vs/workbench/services/search/common/search.js';
+} from '../../../../../../src/vs/workbench/services/search/common/search.js';
 
 suite('TextSearchResult', () => {
     const previewOptions1: ITextSearchPreviewOptions = { matchLines: 1, charsPerLine: 100 };

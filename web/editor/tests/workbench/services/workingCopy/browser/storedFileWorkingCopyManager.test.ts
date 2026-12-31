@@ -25,12 +25,12 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import {
     IStoredFileWorkingCopy,
     IStoredFileWorkingCopyModel
-} from '../../../../../src/vs/workbench/services/workingCopy/common/storedFileWorkingCopy.js';
+} from '../../../../../../src/vs/workbench/services/workingCopy/common/storedFileWorkingCopy.js';
 import {
     IStoredFileWorkingCopyManager,
     IStoredFileWorkingCopySaveEvent,
     StoredFileWorkingCopyManager
-} from '../../../../../src/vs/workbench/services/workingCopy/common/storedFileWorkingCopyManager.js';
+} from '../../../../../../src/vs/workbench/services/workingCopy/common/storedFileWorkingCopyManager.js';
 import {
     TestServiceAccessor,
     TestWillShutdownEvent,

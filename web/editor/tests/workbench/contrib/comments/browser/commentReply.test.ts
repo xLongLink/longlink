@@ -28,13 +28,13 @@ import { IContextKeyService } from '@vswork/platform/contextkey/common/contextke
 import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
 import sinon from 'sinon';
 
-import { CommentMenus } from '../../../../../src/vs/workbench/contrib/comments/browser/commentMenus.js';
-import { CommentReply } from '../../../../../src/vs/workbench/contrib/comments/browser/commentReply.js';
-import { ICommentController, ICommentService } from '../../../../../src/vs/workbench/contrib/comments/browser/commentService.js';
+import { CommentMenus } from '../../../../../../src/vs/workbench/contrib/comments/browser/commentMenus.js';
+import { CommentReply } from '../../../../../../src/vs/workbench/contrib/comments/browser/commentReply.js';
+import { ICommentController, ICommentService } from '../../../../../../src/vs/workbench/contrib/comments/browser/commentService.js';
 import {
     calculateEditorHeight,
     SimpleCommentEditor
-} from '../../../../../src/vs/workbench/contrib/comments/browser/simpleCommentEditor.js';
+} from '../../../../../../src/vs/workbench/contrib/comments/browser/simpleCommentEditor.js';
 import { TestMenuService } from '../../../browser/workbenchTestServices.js';
 
 suite('CommentReply', () => {

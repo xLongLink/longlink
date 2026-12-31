@@ -9,10 +9,10 @@ import { asPromise } from '@vswork/core/common/async.js';
 import { Event } from '@vswork/core/common/event.js';
 import { isObject } from '@vswork/core/common/types.js';
 
-import { ApiResponse, BufferedApiRequestProvider } from '../../../../src/vs/platform/github/common/client/request.js';
-import { IGitHubClient } from '../../../../src/vs/platform/github/common/githubService.js';
-import { GitHubTransport } from '../../../../src/vs/platform/github/common/githubTransport.js';
-import { IGitHubEndpointProvider } from '../../../../src/vs/platform/github/common/githubTypes.js';
+import { ApiResponse, BufferedApiRequestProvider } from '../../../../../src/vs/platform/github/common/client/request.js';
+import { IGitHubClient } from '../../../../../src/vs/platform/github/common/githubService.js';
+import { GitHubTransport } from '../../../../../src/vs/platform/github/common/githubTransport.js';
+import { IGitHubEndpointProvider } from '../../../../../src/vs/platform/github/common/githubTypes.js';
 
 interface GitHubClientInternals extends IGitHubClient {
     readonly transport: GitHubTransport;

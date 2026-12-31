@@ -22,13 +22,13 @@ import {
     computeCompressedVirtualizedScrollLayout,
     createAnchoredSizeEditBatch,
     mapLogicalPosition
-} from '../../../../src/vs/editor/browser/widget/multiDiffEditor/compressedVirtualizedScrollLayout.js';
+} from '../../../../../src/vs/editor/browser/widget/multiDiffEditor/compressedVirtualizedScrollLayout.js';
 import {
     CompressedVirtualizedScrollView,
     ICompressedVirtualizedScrollItem,
     ICompressedVirtualizedScrollItemContext
-} from '../../../../src/vs/editor/browser/widget/multiDiffEditor/compressedVirtualizedScrollView.js';
-import { OffsetRange } from '../../../../src/vs/editor/common/core/ranges/offsetRange.js';
+} from '../../../../../src/vs/editor/browser/widget/multiDiffEditor/compressedVirtualizedScrollView.js';
+import { OffsetRange } from '../../../../../src/vs/editor/common/core/ranges/offsetRange.js';
 import { Random } from '../../common/core/random.js';
 
 suite('CompressedVirtualizedScrollLayout', () => {

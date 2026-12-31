@@ -13,15 +13,15 @@ import { Event } from '@vswork/core/common/event.js';
 import { IRequestContext, IRequestOptions } from '@vswork/core/parts/request/common/request.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ILogService, NullLogService } from '../../../../src/vs/platform/log/common/log.js';
+import { ILogService, NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
 import {
     AbstractRequestService,
     AuthInfo,
     Credentials,
     IRequestCompleteEvent,
     NO_FETCH_TELEMETRY
-} from '../../../../src/vs/platform/request/common/request.js';
-import { RequestChannel, RequestChannelClient } from '../../../../src/vs/platform/request/common/requestIpc.js';
+} from '../../../../../src/vs/platform/request/common/request.js';
+import { RequestChannel, RequestChannelClient } from '../../../../../src/vs/platform/request/common/requestIpc.js';
 
 class TestLogService extends NullLogService {
     readonly traces: string[] = [];

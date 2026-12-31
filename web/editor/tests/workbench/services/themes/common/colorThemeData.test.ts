@@ -19,7 +19,7 @@ import {
     inputForeground
 } from '@vswork/platform/theme/common/colorRegistry.js';
 
-import { ColorThemeData } from '../../../../../src/vs/workbench/services/themes/common/colorThemeData.js';
+import { ColorThemeData } from '../../../../../../src/vs/workbench/services/themes/common/colorThemeData.js';
 
 suite('ColorThemeData - loading', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

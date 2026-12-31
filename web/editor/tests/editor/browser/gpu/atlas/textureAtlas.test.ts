@@ -8,11 +8,11 @@ import { strictEqual, throws } from 'assert';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import type { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { TextureAtlas } from '../../../../../src/vs/editor/browser/gpu/atlas/textureAtlas.js';
-import { TextureAtlasSlabAllocator } from '../../../../../src/vs/editor/browser/gpu/atlas/textureAtlasSlabAllocator.js';
-import { DecorationStyleCache } from '../../../../../src/vs/editor/browser/gpu/css/decorationStyleCache.js';
-import { ensureNonNullable } from '../../../../../src/vs/editor/browser/gpu/gpuUtils.js';
-import type { IGlyphRasterizer, IRasterizedGlyph } from '../../../../../src/vs/editor/browser/gpu/raster/raster.js';
+import { TextureAtlas } from '../../../../../../src/vs/editor/browser/gpu/atlas/textureAtlas.js';
+import { TextureAtlasSlabAllocator } from '../../../../../../src/vs/editor/browser/gpu/atlas/textureAtlasSlabAllocator.js';
+import { DecorationStyleCache } from '../../../../../../src/vs/editor/browser/gpu/css/decorationStyleCache.js';
+import { ensureNonNullable } from '../../../../../../src/vs/editor/browser/gpu/gpuUtils.js';
+import type { IGlyphRasterizer, IRasterizedGlyph } from '../../../../../../src/vs/editor/browser/gpu/raster/raster.js';
 import { createCodeEditorServices } from '../../testCodeEditor.js';
 import { assertIsValidGlyph } from './testUtil.js';
 

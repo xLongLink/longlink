@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { asPromise, timeout } from '../../../../../src/vs/base/common/async.js';
-import { streamToBuffer, VSBuffer } from '../../../../../src/vs/base/common/buffer.js';
-import { CancellationToken, CancellationTokenSource } from '../../../../../src/vs/base/common/cancellation.js';
-import { isCancellationError } from '../../../../../src/vs/base/common/errors.js';
-import { getMarks } from '../../../../../src/vs/base/common/performance.js';
-import { request } from '../../../../../src/vs/base/parts/request/common/requestImpl.js';
+import { asPromise, timeout } from '../../../../../../src/vs/base/common/async.js';
+import { streamToBuffer, VSBuffer } from '../../../../../../src/vs/base/common/buffer.js';
+import { CancellationToken, CancellationTokenSource } from '../../../../../../src/vs/base/common/cancellation.js';
+import { isCancellationError } from '../../../../../../src/vs/base/common/errors.js';
+import { getMarks } from '../../../../../../src/vs/base/common/performance.js';
+import { request } from '../../../../../../src/vs/base/parts/request/common/requestImpl.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 import { runWithFakedTimers } from '../../../common/virtualScheduling/index.js';
 

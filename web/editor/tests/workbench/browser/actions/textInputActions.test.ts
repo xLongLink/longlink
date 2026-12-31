@@ -20,7 +20,7 @@ import { TestClipboardService } from '@vswork/platform/tests/clipboard/common/te
 import { MockKeybindingService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 import { TestNotificationService } from '@vswork/platform/tests/notification/common/testNotificationService.js';
 
-import { createTextInputActions, TextInputActionsProvider } from '../../../../src/vs/workbench/browser/actions/textInputActions.js';
+import { createTextInputActions, TextInputActionsProvider } from '../../../../../src/vs/workbench/browser/actions/textInputActions.js';
 import { TestLayoutService } from '../workbenchTestServices.js';
 
 suite('Text input actions', () => {

@@ -7,13 +7,13 @@ import * as textmate from 'vscode-textmate';
 
 import { URI } from '@vswork/core/common/uri.js';
 
-import { builtinLanguages } from '../../../../../src/vs/workbench/services/language/common/builtinLanguages.js';
-import { TMGrammarFactory } from '../../../../../src/vs/workbench/services/textMate/common/TMGrammarFactory.js';
+import { builtinLanguages } from '../../../../../../src/vs/workbench/services/language/common/builtinLanguages.js';
+import { TMGrammarFactory } from '../../../../../../src/vs/workbench/services/textMate/common/TMGrammarFactory.js';
 
 test('built-in grammars load and tokenize nested and multiline language constructs', async () => {
     await onig.loadWASM(await Bun.file(require.resolve('vscode-oniguruma/release/onig.wasm')).arrayBuffer());
     const definitions = builtinLanguages.flatMap(({ folder, grammars }) => grammars.map(grammar => ({
-        location: URI.file(join(import.meta.dirname, '../../../../../src/vs/workbench/services/language/media', folder, grammar.path)),
+        location: URI.file(join(import.meta.dirname, '../../../../../../src/vs/workbench/services/language/media', folder, grammar.path)),
         language: grammar.language,
         scopeName: grammar.scopeName,
         injectTo: grammar.injectTo,

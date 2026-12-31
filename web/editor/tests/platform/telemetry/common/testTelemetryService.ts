@@ -5,8 +5,8 @@
 
 import { Emitter, Event } from '@vswork/core/common/event.js';
 
-import { ITelemetryService, TelemetryLevel } from '../../../../src/vs/platform/telemetry/common/telemetry.js';
-import { NullTelemetryServiceShape } from '../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
+import { ITelemetryService, TelemetryLevel } from '../../../../../src/vs/platform/telemetry/common/telemetry.js';
+import { NullTelemetryServiceShape } from '../../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
 
 export class TestTelemetryService<TData = unknown> extends NullTelemetryServiceShape {
     constructor(readonly events: { readonly name: string; readonly data: TData }[] = []) {

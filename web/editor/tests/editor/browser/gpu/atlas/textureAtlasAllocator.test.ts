@@ -8,14 +8,14 @@ import { deepStrictEqual, strictEqual, throws } from 'assert';
 import { BugIndicatingError } from '@vswork/core/common/errors.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import type { ITextureAtlasAllocator } from '../../../../../src/vs/editor/browser/gpu/atlas/atlas.js';
-import { TextureAtlasShelfAllocator } from '../../../../../src/vs/editor/browser/gpu/atlas/textureAtlasShelfAllocator.js';
+import type { ITextureAtlasAllocator } from '../../../../../../src/vs/editor/browser/gpu/atlas/atlas.js';
+import { TextureAtlasShelfAllocator } from '../../../../../../src/vs/editor/browser/gpu/atlas/textureAtlasShelfAllocator.js';
 import {
     TextureAtlasSlabAllocator,
     type TextureAtlasSlabAllocatorOptions
-} from '../../../../../src/vs/editor/browser/gpu/atlas/textureAtlasSlabAllocator.js';
-import { ensureNonNullable } from '../../../../../src/vs/editor/browser/gpu/gpuUtils.js';
-import type { IRasterizedGlyph } from '../../../../../src/vs/editor/browser/gpu/raster/raster.js';
+} from '../../../../../../src/vs/editor/browser/gpu/atlas/textureAtlasSlabAllocator.js';
+import { ensureNonNullable } from '../../../../../../src/vs/editor/browser/gpu/gpuUtils.js';
+import type { IRasterizedGlyph } from '../../../../../../src/vs/editor/browser/gpu/raster/raster.js';
 import { assertIsValidGlyph } from './testUtil.js';
 
 const blackArr = [0x00, 0x00, 0x00, 0xff];

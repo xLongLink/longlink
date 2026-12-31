@@ -22,6 +22,7 @@ const imports = files.map((file, i) => `import * as f${i} from ${file};`);
 const fixtures = files.map((file, i) => `${file}: f${i}`);
 const bundle = await Bun.build({
     root,
+    tsconfig: path.join(root, 'tsconfig.json'),
     entrypoints: [entry],
     files: {
         [entry]: `
@@ -62,8 +63,9 @@ for (const file of bundle.outputs) {
 const wasm = 'vscode-oniguruma/release/onig.wasm';
 assets.set(`/node_modules/${wasm}`, Bun.file(require.resolve(wasm)));
 const media = new Bun.Glob('src/vs/workbench/services/{language,themes}/media/**/*');
-for (const file of media.scanSync(root)) {
-    const resource = Bun.file(path.join(root, file));
+const web = path.dirname(root);
+for (const file of media.scanSync(web)) {
+    const resource = Bun.file(path.join(web, file));
     const url = encodeURI(`/web/${file.replaceAll('\\', '/')}`);
     assets.set(url, resource);
 }

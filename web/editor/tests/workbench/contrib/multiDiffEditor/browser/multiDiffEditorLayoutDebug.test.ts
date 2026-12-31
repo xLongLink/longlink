@@ -11,7 +11,7 @@ import {
     applyJsonPatchToText,
     createJsonPatch,
     JsonPatch
-} from '../../../../../src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorLayoutDebug.js';
+} from '../../../../../../src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorLayoutDebug.js';
 
 suite('MultiDiffEditorLayoutDebug', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

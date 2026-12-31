@@ -20,16 +20,16 @@ import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import sinon from 'sinon';
 
-import { EditorPart } from '../../../../../src/vs/workbench/browser/parts/editor/editorPart.js';
+import { EditorPart } from '../../../../../../src/vs/workbench/browser/parts/editor/editorPart.js';
 import {
     ConfigurationMigration,
     Extensions as WorkbenchExtensions,
     IConfigurationMigrationRegistry
-} from '../../../../../src/vs/workbench/common/configuration.js';
-import { DEFAULT_EDITOR_ASSOCIATION, IUntypedEditorInput } from '../../../../../src/vs/workbench/common/editor.js';
-import { DiffEditorInput } from '../../../../../src/vs/workbench/common/editor/diffEditorInput.js';
-import { EditorResolverService } from '../../../../../src/vs/workbench/services/editor/browser/editorResolverService.js';
-import { IEditorGroupsService } from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '../../../../../../src/vs/workbench/common/configuration.js';
+import { DEFAULT_EDITOR_ASSOCIATION, IUntypedEditorInput } from '../../../../../../src/vs/workbench/common/editor.js';
+import { DiffEditorInput } from '../../../../../../src/vs/workbench/common/editor/diffEditorInput.js';
+import { EditorResolverService } from '../../../../../../src/vs/workbench/services/editor/browser/editorResolverService.js';
+import { IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     diffEditorsAssociationsAgentsWindowDefault,
     diffEditorsAssociationsSettingId,
@@ -43,8 +43,8 @@ import {
     MarkdownDefaultEditorMode,
     RegisteredEditorPriority,
     ResolvedStatus
-} from '../../../../../src/vs/workbench/services/editor/common/editorResolverService.js';
-import { IExtensionService } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+} from '../../../../../../src/vs/workbench/services/editor/common/editorResolverService.js';
+import { IExtensionService } from '../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 import {
     createEditorPart,
     ITestInstantiationService,

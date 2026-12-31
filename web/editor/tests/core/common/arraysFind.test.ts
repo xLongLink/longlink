@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { findFirstMonotonous, findLastMonotonous, MonotonousArray } from '../../../src/vs/base/common/arraysFind.js';
+import { findFirstMonotonous, findLastMonotonous, MonotonousArray } from '../../../../src/vs/base/common/arraysFind.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 suite('Arrays', () => {

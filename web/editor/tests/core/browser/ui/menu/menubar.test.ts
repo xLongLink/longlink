@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { $, getWindow, ModifierKeyEmitter } from '../../../../../src/vs/base/browser/dom.js';
-import { HorizontalDirection, unthemedMenuStyles, VerticalDirection } from '../../../../../src/vs/base/browser/ui/menu/menu.js';
-import { MenuBar } from '../../../../../src/vs/base/browser/ui/menu/menubar.js';
-import { mainWindow } from '../../../../../src/vs/base/browser/window.js';
-import { toAction } from '../../../../../src/vs/base/common/actions.js';
-import { toDisposable } from '../../../../../src/vs/base/common/lifecycle.js';
+import { $, getWindow, ModifierKeyEmitter } from '../../../../../../src/vs/base/browser/dom.js';
+import { HorizontalDirection, unthemedMenuStyles, VerticalDirection } from '../../../../../../src/ui/base/menu/menu.js';
+import { MenuBar } from '../../../../../../src/ui/base/menu/menubar.js';
+import { mainWindow } from '../../../../../../src/vs/base/browser/window.js';
+import { toAction } from '../../../../../../src/vs/base/common/actions.js';
+import { toDisposable } from '../../../../../../src/vs/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 
 function getButtonElementByAriaLabel(menubarElement: HTMLElement, ariaLabel: string): HTMLElement | null {

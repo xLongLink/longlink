@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { SmoothScrollingOperation, SmoothScrollingUpdate } from '../../../src/vs/base/common/scrollable.js';
+import { SmoothScrollingOperation, SmoothScrollingUpdate } from '../../../../src/vs/base/common/scrollable.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 class TestSmoothScrollingOperation extends SmoothScrollingOperation {

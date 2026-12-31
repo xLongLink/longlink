@@ -26,11 +26,11 @@ import {
     IScreenshotToolImage,
     ScreenshotToolResult,
     ScreenshotToolSurface
-} from '../../../../../src/vs/workbench/contrib/screenshotTool/browser/screenshotTool.js';
-import { ScreenshotToolService } from '../../../../../src/vs/workbench/contrib/screenshotTool/browser/screenshotToolService.js';
-import { IEditorService } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IHostService } from '../../../../../src/vs/workbench/services/host/browser/host.js';
-import { IWorkbenchLayoutService } from '../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
+} from '../../../../../../src/vs/workbench/contrib/screenshotTool/browser/screenshotTool.js';
+import { ScreenshotToolService } from '../../../../../../src/vs/workbench/contrib/screenshotTool/browser/screenshotToolService.js';
+import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { IHostService } from '../../../../../../src/vs/workbench/services/host/browser/host.js';
+import { IWorkbenchLayoutService } from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
 
 /** Records screenshot tool events. */
 export class TestScreenshotToolTelemetryService extends NullTelemetryServiceShape {

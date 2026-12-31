@@ -22,24 +22,24 @@ import { TestColorTheme, TestThemeService } from '@vswork/platform/tests/theme/c
 import { ColorScheme } from '@vswork/platform/theme/common/theme.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
+import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
 import {
     DocumentRangeSemanticTokensProvider,
     SemanticTokens,
     SemanticTokensLegend
-} from '../../../../../src/vs/editor/common/languages.js';
-import { ILanguageService } from '../../../../../src/vs/editor/common/languages/language.js';
-import { ITextModel } from '../../../../../src/vs/editor/common/model.js';
+} from '../../../../../../src/vs/editor/common/languages.js';
+import { ILanguageService } from '../../../../../../src/vs/editor/common/languages/language.js';
+import { ITextModel } from '../../../../../../src/vs/editor/common/model.js';
 import {
     ILanguageFeatureDebounceService,
     LanguageFeatureDebounceService
-} from '../../../../../src/vs/editor/common/services/languageFeatureDebounce.js';
-import { ILanguageFeaturesService } from '../../../../../src/vs/editor/common/services/languageFeatures.js';
-import { LanguageFeaturesService } from '../../../../../src/vs/editor/common/services/languageFeaturesService.js';
-import { LanguageService } from '../../../../../src/vs/editor/common/services/languageService.js';
-import { ISemanticTokensStylingService } from '../../../../../src/vs/editor/common/services/semanticTokensStyling.js';
-import { SemanticTokensStylingService } from '../../../../../src/vs/editor/common/services/semanticTokensStylingService.js';
-import { ViewportSemanticTokensContribution } from '../../../../../src/vs/editor/contrib/semanticTokens/browser/viewportSemanticTokens.js';
+} from '../../../../../../src/vs/editor/common/services/languageFeatureDebounce.js';
+import { ILanguageFeaturesService } from '../../../../../../src/vs/editor/common/services/languageFeatures.js';
+import { LanguageFeaturesService } from '../../../../../../src/vs/editor/common/services/languageFeaturesService.js';
+import { LanguageService } from '../../../../../../src/vs/editor/common/services/languageService.js';
+import { ISemanticTokensStylingService } from '../../../../../../src/vs/editor/common/services/semanticTokensStyling.js';
+import { SemanticTokensStylingService } from '../../../../../../src/vs/editor/common/services/semanticTokensStylingService.js';
+import { ViewportSemanticTokensContribution } from '../../../../../../src/vs/editor/contrib/semanticTokens/browser/viewportSemanticTokens.js';
 import { createTestCodeEditor } from '../../../browser/testCodeEditor.js';
 import { createTextModel } from '../../../common/testTextModel.js';
 

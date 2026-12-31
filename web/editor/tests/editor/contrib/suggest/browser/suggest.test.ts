@@ -9,12 +9,12 @@ import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { LanguageFeatureRegistry } from '../../../../../src/vs/editor/common/languageFeatureRegistry.js';
-import { CompletionItemKind, CompletionItemProvider } from '../../../../../src/vs/editor/common/languages.js';
-import { TextModel } from '../../../../../src/vs/editor/common/model/textModel.js';
-import { CompletionOptions, provideSuggestionItems } from '../../../../../src/vs/editor/contrib/suggest/browser/suggest.js';
+import { Position } from '../../../../../../src/vs/editor/common/core/position.js';
+import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
+import { LanguageFeatureRegistry } from '../../../../../../src/vs/editor/common/languageFeatureRegistry.js';
+import { CompletionItemKind, CompletionItemProvider } from '../../../../../../src/vs/editor/common/languages.js';
+import { TextModel } from '../../../../../../src/vs/editor/common/model/textModel.js';
+import { CompletionOptions, provideSuggestionItems } from '../../../../../../src/vs/editor/contrib/suggest/browser/suggest.js';
 import { createTextModel } from '../../../common/testTextModel.js';
 
 suite('Suggest', function () {

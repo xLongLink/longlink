@@ -5,23 +5,23 @@
 
 import assert from 'assert';
 
-import { addDisposableListener } from '../../../src/vs/base/browser/dom.js';
-import { fillInIncompleteTokens, renderAsPlaintext, renderMarkdown } from '../../../src/vs/base/browser/markdownRenderer.js';
-import { mainWindow } from '../../../src/vs/base/browser/window.js';
-import { asPromise, DeferredPromise } from '../../../src/vs/base/common/async.js';
-import { errorHandler } from '../../../src/vs/base/common/errors.js';
+import { addDisposableListener } from '../../../../src/vs/base/browser/dom.js';
+import { fillInIncompleteTokens, renderAsPlaintext, renderMarkdown } from '../../../../src/vs/base/browser/markdownRenderer.js';
+import { mainWindow } from '../../../../src/vs/base/browser/window.js';
+import { asPromise, DeferredPromise } from '../../../../src/vs/base/common/async.js';
+import { errorHandler } from '../../../../src/vs/base/common/errors.js';
 import {
     escapeMarkdownLinkText,
     IMarkdownString,
     MarkdownString,
     removeMarkdownEscapes
-} from '../../../src/vs/base/common/htmlContent.js';
-import { toDisposable } from '../../../src/vs/base/common/lifecycle.js';
-import * as marked from '../../../src/vs/base/common/marked/marked.js';
-import { parse } from '../../../src/vs/base/common/marshalling.js';
-import { FileAccess } from '../../../src/vs/base/common/network.js';
-import { isWeb } from '../../../src/vs/base/common/platform.js';
-import { URI } from '../../../src/vs/base/common/uri.js';
+} from '../../../../src/vs/base/common/htmlContent.js';
+import { toDisposable } from '../../../../src/vs/base/common/lifecycle.js';
+import * as marked from '../../../../src/vs/base/common/marked/marked.js';
+import { parse } from '../../../../src/vs/base/common/marshalling.js';
+import { FileAccess } from '../../../../src/vs/base/common/network.js';
+import { isWeb } from '../../../../src/vs/base/common/platform.js';
+import { URI } from '../../../../src/vs/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../common/utils.js';
 
 function strToNode(str: string): HTMLElement {

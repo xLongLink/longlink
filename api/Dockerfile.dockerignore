@@ -57,7 +57,7 @@ web/tests
 !web/editor/build/**
 !web/editor/artcraft/build/
 !web/editor/artcraft/build/**
-!web/editor/src/vs/workbench/contrib/logs/**
+!web/src/vs/workbench/contrib/logs/**
 web/editor/tests
 web/editor/.build
 web/editor/artcraft/target

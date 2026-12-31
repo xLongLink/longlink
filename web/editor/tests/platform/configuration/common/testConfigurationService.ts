@@ -14,9 +14,9 @@ import {
     IConfigurationService,
     IConfigurationValue,
     isConfigurationOverrides
-} from '../../../../src/vs/platform/configuration/common/configuration.js';
-import { Extensions, IConfigurationRegistry } from '../../../../src/vs/platform/configuration/common/configurationRegistry.js';
-import { Registry } from '../../../../src/vs/platform/registry/common/platform.js';
+} from '../../../../../src/vs/platform/configuration/common/configuration.js';
+import { Extensions, IConfigurationRegistry } from '../../../../../src/vs/platform/configuration/common/configurationRegistry.js';
+import { Registry } from '../../../../../src/vs/platform/registry/common/platform.js';
 
 export class TestConfigurationService implements IConfigurationService {
     public _serviceBrand: undefined;

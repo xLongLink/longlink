@@ -6,9 +6,9 @@
 import { CharCode } from '@vswork/core/common/charCode.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ISingleEditOperation } from '../../../../src/vs/editor/common/core/editOperation.js';
-import { Position } from '../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../src/vs/editor/common/core/range.js';
+import { ISingleEditOperation } from '../../../../../src/vs/editor/common/core/editOperation.js';
+import { Position } from '../../../../../src/vs/editor/common/core/position.js';
+import { Range } from '../../../../../src/vs/editor/common/core/range.js';
 import { testApplyEditsWithSyncedModels } from './editableTextModelTestUtils.js';
 
 const GENERATE_TESTS = false;

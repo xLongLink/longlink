@@ -32,22 +32,22 @@ import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeS
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import type { ILink, Terminal } from '@xterm/xterm';
 
-import { IViewDescriptorService } from '../../../../../../src/vs/workbench/common/views.js';
-import { ITerminalConfigurationService } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
-import { ILinkHoverTargetOptions } from '../../../../../../src/vs/workbench/contrib/terminal/browser/widgets/terminalHoverWidget.js';
-import { TerminalWidgetManager } from '../../../../../../src/vs/workbench/contrib/terminal/browser/widgets/widgetManager.js';
-import { IXtermCore } from '../../../../../../src/vs/workbench/contrib/terminal/browser/xterm-private.js';
+import { IViewDescriptorService } from '../../../../../../../src/vs/workbench/common/views.js';
+import { ITerminalConfigurationService } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
+import { ILinkHoverTargetOptions } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/widgets/terminalHoverWidget.js';
+import { TerminalWidgetManager } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/widgets/widgetManager.js';
+import { IXtermCore } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/xterm-private.js';
 import {
     ITerminalConfiguration,
     ITerminalProcessInfo,
     ITerminalProcessManager
-} from '../../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
-import { TerminalLink } from '../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/terminalLink.js';
+} from '../../../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
+import { TerminalLink } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/terminalLink.js';
 import {
     IDetectedLinks,
     TerminalLinkManager
-} from '../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkManager.js';
-import { TerminalLinkResolver } from '../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkResolver.js';
+} from '../../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkManager.js';
+import { TerminalLinkResolver } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkResolver.js';
 import { TestProductService, TestStorageService } from '../../../../common/workbenchTestServices.js';
 import { TestViewDescriptorService } from '../../../terminal/browser/xterm/xtermTestUtils.js';
 

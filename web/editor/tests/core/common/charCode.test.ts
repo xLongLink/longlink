@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { CharCode } from '../../../src/vs/base/common/charCode.js';
+import { CharCode } from '../../../../src/vs/base/common/charCode.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 suite('CharCode', () => {

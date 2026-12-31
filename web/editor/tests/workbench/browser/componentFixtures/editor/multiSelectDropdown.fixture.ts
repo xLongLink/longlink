@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as dom from '@vswork/core/browser/dom.js';
-import { Button } from '@vswork/core/browser/ui/button/button.js';
+import { Button } from '@vswork/ui/base/button/button.js';
 import { Event } from '@vswork/core/common/event.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ActionWidgetService, IActionWidgetService } from '@vswork/platform/actionWidget/browser/actionWidget.js';

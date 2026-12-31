@@ -13,18 +13,18 @@ import { upcastPartial } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
 
-import { EditorCloseContext, IEditorCloseEvent } from '../../../../../src/vs/workbench/common/editor.js';
-import { EditorInput } from '../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { ITerminalInstance, ITerminalInstanceService } from '../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
-import { TerminalEditorInput } from '../../../../../src/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
-import { TerminalEditorService } from '../../../../../src/vs/workbench/contrib/terminal/browser/terminalEditorService.js';
-import { EditorService } from '../../../../../src/vs/workbench/services/editor/browser/editorService.js';
+import { EditorCloseContext, IEditorCloseEvent } from '../../../../../../src/vs/workbench/common/editor.js';
+import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
+import { ITerminalInstance, ITerminalInstanceService } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalEditorInput } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
+import { TerminalEditorService } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalEditorService.js';
+import { EditorService } from '../../../../../../src/vs/workbench/services/editor/browser/editorService.js';
 import {
     GroupDirection,
     IEditorGroup,
     IEditorGroupsService
-} from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
+} from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
 import {
     createEditorPart,
     registerTestEditor,

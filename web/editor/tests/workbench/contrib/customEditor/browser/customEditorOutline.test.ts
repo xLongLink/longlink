@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { TreeVisibility } from '@vswork/core/browser/ui/tree/tree.js';
+import { TreeVisibility } from '@vswork/ui/base/tree/tree.js';
 import { asPromise } from '@vswork/core/common/async.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
@@ -16,8 +16,8 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import {
     CustomEditorOutline,
     CustomEditorOutlineModel
-} from '../../../../../src/vs/workbench/contrib/customEditor/browser/customEditorOutline.js';
-import { OutlineChangeEvent, OutlineTarget } from '../../../../../src/vs/workbench/services/outline/browser/outline.js';
+} from '../../../../../../src/vs/workbench/contrib/customEditor/browser/customEditorOutline.js';
+import { OutlineChangeEvent, OutlineTarget } from '../../../../../../src/vs/workbench/services/outline/browser/outline.js';
 
 suite('CustomEditorOutline', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

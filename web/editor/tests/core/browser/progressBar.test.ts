@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { ProgressBar } from '../../../src/vs/base/browser/ui/progressbar/progressbar.js';
-import { mainWindow } from '../../../src/vs/base/browser/window.js';
+import { ProgressBar } from '../../../../src/ui/base/progressbar/progressbar.js';
+import { mainWindow } from '../../../../src/vs/base/browser/window.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../common/utils.js';
 
 suite('ProgressBar', () => {

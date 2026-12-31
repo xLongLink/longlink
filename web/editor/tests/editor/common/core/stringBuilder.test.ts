@@ -9,7 +9,7 @@ import { writeUInt16LE } from '@vswork/core/common/buffer.js';
 import { CharCode } from '@vswork/core/common/charCode.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { decodeUTF16LE, StringBuilder } from '../../../../src/vs/editor/common/core/stringBuilder.js';
+import { decodeUTF16LE, StringBuilder } from '../../../../../src/vs/editor/common/core/stringBuilder.js';
 
 suite('decodeUTF16LE', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

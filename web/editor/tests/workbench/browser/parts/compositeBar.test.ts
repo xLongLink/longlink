@@ -7,24 +7,24 @@ import assert from 'assert';
 
 import { IContextMenuDelegate } from '@vswork/core/browser/contextmenu.js';
 import { $, append, Dimension } from '@vswork/core/browser/dom.js';
-import { ActionsOrientation } from '@vswork/core/browser/ui/actionbar/actionbar.js';
-import { HoverPosition } from '@vswork/core/browser/ui/hover/hoverWidget.js';
+import { ActionsOrientation } from '@vswork/ui/base/actionbar/actionbar.js';
+import { HoverPosition } from '@vswork/ui/base/hover/hoverWidget.js';
 import { mainWindow } from '@vswork/core/browser/window.js';
 import { IAction, toAction } from '@vswork/core/common/actions.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
 
-import { ActivitybarPart } from '../../../../src/vs/workbench/browser/parts/activitybar/activitybarPart.js';
-import { CompositeBar, ICompositeBarOptions } from '../../../../src/vs/workbench/browser/parts/compositeBar.js';
-import { CompositeBarAction } from '../../../../src/vs/workbench/browser/parts/compositeBarActions.js';
-import { IViewDescriptorService } from '../../../../src/vs/workbench/common/views.js';
+import { ActivitybarPart } from '../../../../../src/vs/workbench/browser/parts/activitybar/activitybarPart.js';
+import { CompositeBar, ICompositeBarOptions } from '../../../../../src/vs/workbench/browser/parts/compositeBar.js';
+import { CompositeBarAction } from '../../../../../src/vs/workbench/browser/parts/compositeBarActions.js';
+import { IViewDescriptorService } from '../../../../../src/vs/workbench/common/views.js';
 import { workbenchInstantiationService } from '../workbenchTestServices.js';
-import '@vswork/core/browser/ui/codicons/codiconStyles.js';
-import '../../../../src/vs/workbench/browser/media/floatingPanels.css';
-import '../../../../src/vs/workbench/browser/parts/activitybar/media/activityaction.css';
-import '../../../../src/vs/workbench/browser/parts/activitybar/media/activitybarpart.css';
-import '../../../../src/vs/workbench/browser/parts/media/paneCompositePart.css';
+import '@vswork/ui/base/codicons/codiconStyles.js';
+import '../../../../../src/vs/workbench/browser/media/floatingPanels.css';
+import '../../../../../src/vs/workbench/browser/parts/activitybar/media/activityaction.css';
+import '../../../../../src/vs/workbench/browser/parts/activitybar/media/activitybarpart.css';
+import '../../../../../src/vs/workbench/browser/parts/media/paneCompositePart.css';
 
 interface ICompositeBarInternals {
     readonly compositeOverflowAction: { readonly value: IAction | undefined };

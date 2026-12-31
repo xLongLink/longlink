@@ -14,18 +14,18 @@ import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptor
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { MockScopableContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 
-import { EditorExtensions, IEditorFactoryRegistry } from '../../../../../src/vs/workbench/common/editor.js';
-import { EditorInput } from '../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { SideBySideEditorInput } from '../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { IAuxiliaryWindowService } from '../../../../../src/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
-import { EditorService } from '../../../../../src/vs/workbench/services/editor/browser/editorService.js';
+import { EditorExtensions, IEditorFactoryRegistry } from '../../../../../../src/vs/workbench/common/editor.js';
+import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '../../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { IAuxiliaryWindowService } from '../../../../../../src/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+import { EditorService } from '../../../../../../src/vs/workbench/services/editor/browser/editorService.js';
 import {
     IContentPart,
     IEditorGroupsService,
     IEditorPart
-} from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IStatusbarService } from '../../../../../src/vs/workbench/services/statusbar/browser/statusbar.js';
+} from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { IStatusbarService } from '../../../../../../src/vs/workbench/services/statusbar/browser/statusbar.js';
 import {
     createEditorParts,
     registerTestEditor,

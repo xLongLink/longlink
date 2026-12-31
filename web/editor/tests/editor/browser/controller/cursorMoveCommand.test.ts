@@ -7,12 +7,12 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { CoreNavigationCommands } from '../../../../src/vs/editor/browser/coreCommands.js';
-import { Position } from '../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../src/vs/editor/common/core/range.js';
-import { Selection } from '../../../../src/vs/editor/common/core/selection.js';
-import { CursorMove } from '../../../../src/vs/editor/common/cursor/cursorMoveCommands.js';
-import { ViewModel } from '../../../../src/vs/editor/common/viewModel/viewModelImpl.js';
+import { CoreNavigationCommands } from '../../../../../src/vs/editor/browser/coreCommands.js';
+import { Position } from '../../../../../src/vs/editor/common/core/position.js';
+import { Range } from '../../../../../src/vs/editor/common/core/range.js';
+import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
+import { CursorMove } from '../../../../../src/vs/editor/common/cursor/cursorMoveCommands.js';
+import { ViewModel } from '../../../../../src/vs/editor/common/viewModel/viewModelImpl.js';
 import { ITestCodeEditor, withTestCodeEditor } from '../testCodeEditor.js';
 
 suite('Cursor move command test', () => {

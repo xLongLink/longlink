@@ -22,7 +22,7 @@ const REPO_ROOT = path.resolve(import.meta.dirname, '../..');
 
 export async function bundleToOutput(outDir: string, doMinify = true, sourceMapBaseUrl?: string) {
     const target = 'web';
-    const root = path.join(REPO_ROOT, 'src');
+    const root = path.join(REPO_ROOT, '../src');
     const outDirPath = path.join(REPO_ROOT, outDir);
     await fs.promises.rm(outDirPath, { recursive: true, force: true });
 

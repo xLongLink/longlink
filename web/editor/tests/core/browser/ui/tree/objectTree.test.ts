@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { addDisposableListener } from '../../../../../src/vs/base/browser/dom.js';
-import { IIdentityProvider, IListVirtualDelegate } from '../../../../../src/vs/base/browser/ui/list/list.js';
-import { RenderIndentGuides, TreeRenderer } from '../../../../../src/vs/base/browser/ui/tree/abstractTree.js';
-import { ICompressedTreeNode } from '../../../../../src/vs/base/browser/ui/tree/compressedObjectTreeModel.js';
+import { addDisposableListener } from '../../../../../../src/vs/base/browser/dom.js';
+import { IIdentityProvider, IListVirtualDelegate } from '../../../../../../src/ui/base/list/list.js';
+import { RenderIndentGuides, TreeRenderer } from '../../../../../../src/ui/base/tree/abstractTree.js';
+import { ICompressedTreeNode } from '../../../../../../src/ui/base/tree/compressedObjectTreeModel.js';
 import {
     CompressibleObjectTree,
     ICompressibleTreeRenderer,
     ObjectTree
-} from '../../../../../src/vs/base/browser/ui/tree/objectTree.js';
-import { ObjectTreeModel } from '../../../../../src/vs/base/browser/ui/tree/objectTreeModel.js';
-import { ITreeNode, ITreeRenderer } from '../../../../../src/vs/base/browser/ui/tree/tree.js';
-import { mainWindow } from '../../../../../src/vs/base/browser/window.js';
-import { timeout } from '../../../../../src/vs/base/common/async.js';
-import { errorHandler, setUnexpectedErrorHandler } from '../../../../../src/vs/base/common/errors.js';
-import { Emitter, Event } from '../../../../../src/vs/base/common/event.js';
-import { SetMap } from '../../../../../src/vs/base/common/map.js';
+} from '../../../../../../src/ui/base/tree/objectTree.js';
+import { ObjectTreeModel } from '../../../../../../src/ui/base/tree/objectTreeModel.js';
+import { ITreeNode, ITreeRenderer } from '../../../../../../src/ui/base/tree/tree.js';
+import { mainWindow } from '../../../../../../src/vs/base/browser/window.js';
+import { timeout } from '../../../../../../src/vs/base/common/async.js';
+import { errorHandler, setUnexpectedErrorHandler } from '../../../../../../src/vs/base/common/errors.js';
+import { Emitter, Event } from '../../../../../../src/vs/base/common/event.js';
+import { SetMap } from '../../../../../../src/vs/base/common/map.js';
 import { runWithFakedTimers } from '../../../common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 

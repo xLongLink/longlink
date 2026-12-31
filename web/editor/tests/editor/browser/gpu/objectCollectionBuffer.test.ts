@@ -10,7 +10,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import {
     createObjectCollectionBuffer,
     type IObjectCollectionBuffer
-} from '../../../../src/vs/editor/browser/gpu/objectCollectionBuffer.js';
+} from '../../../../../src/vs/editor/browser/gpu/objectCollectionBuffer.js';
 
 suite('ObjectCollectionBuffer', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -29,18 +29,18 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import { UndoRedoGroup } from '@vswork/platform/undoRedo/common/undoRedo.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { IEditableData } from '../../../../../src/vs/workbench/common/views.js';
-import { BulkFileEdits } from '../../../../../src/vs/workbench/contrib/bulkEdit/browser/bulkFileEdits.js';
-import { ExplorerService } from '../../../../../src/vs/workbench/contrib/files/browser/explorerService.js';
-import { IExplorerView } from '../../../../../src/vs/workbench/contrib/files/browser/files.js';
-import { ExplorerItem, NewExplorerItem } from '../../../../../src/vs/workbench/contrib/files/common/explorerModel.js';
-import { SESSIONS_FILES_VIEW_ID, VIEW_ID } from '../../../../../src/vs/workbench/contrib/files/common/files.js';
-import { IWorkbenchEnvironmentService } from '../../../../../src/vs/workbench/services/environment/common/environmentService.js';
-import { IHostService } from '../../../../../src/vs/workbench/services/host/browser/host.js';
+import { IEditableData } from '../../../../../../src/vs/workbench/common/views.js';
+import { BulkFileEdits } from '../../../../../../src/vs/workbench/contrib/bulkEdit/browser/bulkFileEdits.js';
+import { ExplorerService } from '../../../../../../src/vs/workbench/contrib/files/browser/explorerService.js';
+import { IExplorerView } from '../../../../../../src/vs/workbench/contrib/files/browser/files.js';
+import { ExplorerItem, NewExplorerItem } from '../../../../../../src/vs/workbench/contrib/files/common/explorerModel.js';
+import { SESSIONS_FILES_VIEW_ID, VIEW_ID } from '../../../../../../src/vs/workbench/contrib/files/common/files.js';
+import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
+import { IHostService } from '../../../../../../src/vs/workbench/services/host/browser/host.js';
 import {
     IWorkingCopyFileService,
     WorkingCopyFileEvent
-} from '../../../../../src/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
+} from '../../../../../../src/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
 import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 import {
     createFileStat,

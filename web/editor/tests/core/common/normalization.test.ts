@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { tryNormalizeToBase } from '../../../src/vs/base/common/normalization.js';
+import { tryNormalizeToBase } from '../../../../src/vs/base/common/normalization.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 suite('Normalization', () => {

@@ -10,11 +10,11 @@ import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
 
-import { MainContext, MainThreadCommentsShape } from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ArgumentProcessor, ExtHostCommands } from '../../../../src/vs/workbench/api/common/extHostCommands.js';
-import { createExtHostComments } from '../../../../src/vs/workbench/api/common/extHostComments.js';
-import { ExtHostDocuments } from '../../../../src/vs/workbench/api/common/extHostDocuments.js';
-import { nullExtensionDescription } from '../../../../src/vs/workbench/services/extensions/common/extensions.js';
+import { MainContext, MainThreadCommentsShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { ArgumentProcessor, ExtHostCommands } from '../../../../../src/vs/workbench/api/common/extHostCommands.js';
+import { createExtHostComments } from '../../../../../src/vs/workbench/api/common/extHostComments.js';
+import { ExtHostDocuments } from '../../../../../src/vs/workbench/api/common/extHostDocuments.js';
+import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 import { TestRPCProtocol } from './testRPCProtocol.js';
 
 suite('ExtHostComments', () => {

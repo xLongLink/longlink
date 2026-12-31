@@ -14,16 +14,16 @@ import { ContextKeyService } from '@vswork/platform/contextkey/browser/contextKe
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { Memento } from '../../../../../src/vs/workbench/common/memento.js';
-import { CustomEditorResolverContribution } from '../../../../../src/vs/workbench/contrib/customEditor/browser/customEditors.js';
+import { Memento } from '../../../../../../src/vs/workbench/common/memento.js';
+import { CustomEditorResolverContribution } from '../../../../../../src/vs/workbench/contrib/customEditor/browser/customEditors.js';
 import {
     CustomEditorCapabilities,
     ICustomEditorService
-} from '../../../../../src/vs/workbench/contrib/customEditor/common/customEditor.js';
+} from '../../../../../../src/vs/workbench/contrib/customEditor/common/customEditor.js';
 import {
     IEditorResolverService,
     RegisteredEditorPriority
-} from '../../../../../src/vs/workbench/services/editor/common/editorResolverService.js';
+} from '../../../../../../src/vs/workbench/services/editor/common/editorResolverService.js';
 import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 
 suite('CustomEditorResolverContribution', () => {

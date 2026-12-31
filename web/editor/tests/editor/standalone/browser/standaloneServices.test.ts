@@ -16,18 +16,18 @@ import { IKeyboardEvent } from '@vswork/platform/keybinding/common/keybinding.js
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetryUtils.js';
 
-import { InMemoryTextModelService } from '../../../../src/vs/editor/common/services/inMemoryTextModelService.js';
-import { IModelService } from '../../../../src/vs/editor/common/services/model.js';
-import { IResolvedTextEditorModel } from '../../../../src/vs/editor/common/services/resolverService.js';
-import { StandaloneCodeEditorService } from '../../../../src/vs/editor/standalone/browser/standaloneCodeEditorService.js';
+import { InMemoryTextModelService } from '../../../../../src/vs/editor/common/services/inMemoryTextModelService.js';
+import { IModelService } from '../../../../../src/vs/editor/common/services/model.js';
+import { IResolvedTextEditorModel } from '../../../../../src/vs/editor/common/services/resolverService.js';
+import { StandaloneCodeEditorService } from '../../../../../src/vs/editor/standalone/browser/standaloneCodeEditorService.js';
 import {
     StandaloneCommandService,
     StandaloneConfigurationService,
     StandaloneEnvironmentService,
     StandaloneKeybindingService,
     StandaloneNotificationService
-} from '../../../../src/vs/editor/standalone/browser/standaloneServices.js';
-import { StandaloneThemeService } from '../../../../src/vs/editor/standalone/browser/standaloneThemeService.js';
+} from '../../../../../src/vs/editor/standalone/browser/standaloneServices.js';
+import { StandaloneThemeService } from '../../../../../src/vs/editor/standalone/browser/standaloneThemeService.js';
 import { createModelServices } from '../../common/testTextModel.js';
 
 suite('InMemoryTextModelService', () => {

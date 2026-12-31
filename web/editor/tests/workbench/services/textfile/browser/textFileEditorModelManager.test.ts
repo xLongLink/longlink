@@ -27,12 +27,12 @@ import { InMemoryFileSystemProvider } from '@vswork/platform/files/common/inMemo
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 
-import { TextFileEditorModel } from '../../../../../src/vs/workbench/services/textfile/common/textFileEditorModel.js';
+import { TextFileEditorModel } from '../../../../../../src/vs/workbench/services/textfile/common/textFileEditorModel.js';
 import {
     ITextFileEditorModel,
     ITextFileService,
     TextFileReconcileResult
-} from '../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
+} from '../../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
 import {
     ITestTextFileEditorModelManager,
     TestServiceAccessor,

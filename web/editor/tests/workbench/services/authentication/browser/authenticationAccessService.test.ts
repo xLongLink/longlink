@@ -13,8 +13,8 @@ import { TestInstantiationService } from '@vswork/platform/tests/instantiation/c
 import {
     AuthenticationAccessService,
     IAuthenticationAccessService
-} from '../../../../../src/vs/workbench/services/authentication/browser/authenticationAccessService.js';
-import { AllowedExtension } from '../../../../../src/vs/workbench/services/authentication/common/authentication.js';
+} from '../../../../../../src/vs/workbench/services/authentication/browser/authenticationAccessService.js';
+import { AllowedExtension } from '../../../../../../src/vs/workbench/services/authentication/common/authentication.js';
 import { TestProductService, TestStorageService } from '../../../common/workbenchTestServices.js';
 
 suite('AuthenticationAccessService', () => {

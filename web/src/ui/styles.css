@@ -1,0 +1,95 @@
+@import 'tailwindcss/utilities.css' source(none);
+@source './*.ts';
+
+@theme inline prefix(x) {
+    --spacing: 4px;
+    --color-panel: var(--vscode-editorWidget-background);
+    --color-hover: var(--vscode-toolbar-hoverBackground);
+    --color-icon: var(--vscode-icon-foreground);
+    --color-input: var(--vscode-input-background);
+    --color-input-text: var(--vscode-input-foreground);
+    --color-foreground: var(--vscode-foreground);
+    --color-menu: var(--vscode-menu-background, var(--vscode-editorWidget-background));
+    --color-menu-text: var(--vscode-menu-foreground, var(--vscode-foreground));
+    --color-primary: var(--vscode-button-background);
+    --color-primary-text: var(--vscode-button-foreground);
+    --color-secondary: var(--vscode-button-secondaryBackground);
+    --color-secondary-text: var(--vscode-button-secondaryForeground);
+}
+
+:where(.x-ui button) {
+    @apply x:cursor-pointer x:rounded-[4px] x:min-h-6.5 x:px-3 x:py-0 x:bg-primary x:text-primary-text;
+    border: none;
+    font: inherit;
+}
+
+.x-ui button:enabled:hover {
+    background-color: var(--vscode-button-hoverBackground);
+}
+
+.x-ui button.secondary {
+    @apply x:bg-secondary x:text-secondary-text;
+    border: 1px solid var(--vscode-button-secondaryBorder, transparent);
+}
+
+.x-ui button.secondary:enabled:hover {
+    background-color: var(--vscode-button-secondaryHoverBackground);
+}
+
+.x-ui button.icon {
+    @apply x:inline-flex x:shrink-0 x:items-center x:justify-center x:size-6.5 x:p-0 x:bg-transparent x:text-icon;
+}
+
+.x-ui button:disabled {
+    @apply x:cursor-default x:opacity-40;
+}
+
+.x-ui button:is(.icon, [role='tab'], [role='menuitem']):enabled:hover {
+    @apply x:bg-hover;
+}
+
+.x-ui
+    :is(
+        input:not([type]),
+        input[type='text'],
+        input[type='password'],
+        input[type='url'],
+        input[type='search'],
+        input[type='number'],
+        input[type='email'],
+        textarea,
+        select
+    ) {
+    @apply x:min-w-0 x:bg-input x:px-1.5 x:py-0 x:text-input-text;
+    border: 1px solid var(--vscode-input-border, transparent);
+    font: inherit;
+}
+
+.x-ui :is(input[type='checkbox'], input[type='radio']) {
+    @apply x:accent-primary;
+}
+
+.x-ui input[type='checkbox'][role='switch'] {
+    @apply x:appearance-none x:cursor-pointer x:w-8 x:h-4.5 x:p-0.5 x:rounded-full x:box-border;
+    border: 1px solid var(--vscode-input-border, currentColor);
+    color: var(--vscode-input-foreground);
+    background: var(--vscode-input-background);
+}
+
+.x-ui input[role='switch']::before {
+    @apply x:block x:size-3 x:rounded-full x:bg-current;
+    content: '';
+}
+
+.x-ui input[role='switch']:checked {
+    @apply x:bg-primary x:text-primary-text;
+}
+
+.x-ui input[role='switch']:checked::before {
+    margin-inline-start: auto;
+}
+
+.x-ui :is(button, input, textarea, select):focus-visible {
+    outline: 1px solid var(--vscode-focusBorder);
+    outline-offset: -1px;
+}

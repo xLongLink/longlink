@@ -12,9 +12,9 @@ import { IConfigurationService } from '@vswork/platform/configuration/common/con
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { NotebookCellsLayout } from '../../../../../src/vs/workbench/contrib/notebook/browser/view/notebookCellListView.js';
-import { FoldingModel } from '../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
-import { CellEditType, CellKind } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { NotebookCellsLayout } from '../../../../../../src/vs/workbench/contrib/notebook/browser/view/notebookCellListView.js';
+import { FoldingModel } from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
+import { CellEditType, CellKind } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import { createNotebookCellList, setupInstantiationService, withTestNotebook } from './testNotebookEditor.js';
 
 suite('NotebookRangeMap', () => {

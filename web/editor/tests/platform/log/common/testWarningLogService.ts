@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { NullLogService } from '../../../../src/vs/platform/log/common/log.js';
+import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
 
 /**
  * Records the message of each warning logged through it.

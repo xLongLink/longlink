@@ -23,7 +23,7 @@ import {
     matchesSubString,
     matchesWords,
     or
-} from '../../../src/vs/base/common/filters.js';
+} from '../../../../src/vs/base/common/filters.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 function filterOk(

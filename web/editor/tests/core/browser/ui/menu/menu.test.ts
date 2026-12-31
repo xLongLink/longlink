@@ -7,8 +7,8 @@ import assert from 'assert';
 
 import sinon from 'sinon';
 
-import { $, append, Dimension, EventType, getWindow, ModifierKeyEmitter } from '../../../../../src/vs/base/browser/dom.js';
-import { EventType as TouchEventType } from '../../../../../src/vs/base/browser/touch.js';
+import { $, append, Dimension, EventType, getWindow, ModifierKeyEmitter } from '../../../../../../src/vs/base/browser/dom.js';
+import { EventType as TouchEventType } from '../../../../../../src/vs/base/browser/touch.js';
 import {
     getMenuWidgetCSS,
     IMenuContentDelegate,
@@ -16,13 +16,13 @@ import {
     Menu,
     MenuContentAction,
     unthemedMenuStyles
-} from '../../../../../src/vs/base/browser/ui/menu/menu.js';
-import { mainWindow } from '../../../../../src/vs/base/browser/window.js';
-import { Action, ActionRunner, IAction, Separator, SubmenuAction, toAction } from '../../../../../src/vs/base/common/actions.js';
-import { asPromise } from '../../../../../src/vs/base/common/async.js';
-import { ResolvedKeybinding } from '../../../../../src/vs/base/common/keybindings.js';
-import { DisposableStore, IDisposable, toDisposable } from '../../../../../src/vs/base/common/lifecycle.js';
-import { isLinux, isWindows } from '../../../../../src/vs/base/common/platform.js';
+} from '../../../../../../src/ui/base/menu/menu.js';
+import { mainWindow } from '../../../../../../src/vs/base/browser/window.js';
+import { Action, ActionRunner, IAction, Separator, SubmenuAction, toAction } from '../../../../../../src/vs/base/common/actions.js';
+import { asPromise } from '../../../../../../src/vs/base/common/async.js';
+import { ResolvedKeybinding } from '../../../../../../src/vs/base/common/keybindings.js';
+import { DisposableStore, IDisposable, toDisposable } from '../../../../../../src/vs/base/common/lifecycle.js';
+import { isLinux, isWindows } from '../../../../../../src/vs/base/common/platform.js';
 import { upcastPartial } from '../../../common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 

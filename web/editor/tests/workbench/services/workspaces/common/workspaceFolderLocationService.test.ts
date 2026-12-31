@@ -30,7 +30,7 @@ import {
     WorkspaceFolder
 } from '@vswork/platform/workspace/common/workspace.js';
 
-import { WorkspaceFolderLocationService } from '../../../../../src/vs/workbench/services/workspaces/common/workspaceFolderLocationService.js';
+import { WorkspaceFolderLocationService } from '../../../../../../src/vs/workbench/services/workspaces/common/workspaceFolderLocationService.js';
 import { TestContextService } from '../../../common/workbenchTestServices.js';
 
 suite('WorkspaceFolderLocationService', () => {

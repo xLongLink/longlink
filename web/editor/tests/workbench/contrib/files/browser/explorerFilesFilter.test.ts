@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { TreeVisibility } from '@vswork/core/browser/ui/tree/tree.js';
+import { TreeVisibility } from '@vswork/ui/base/tree/tree.js';
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { IExpression } from '@vswork/core/common/glob.js';
 import { Lazy } from '@vswork/core/common/lazy.js';
@@ -26,9 +26,9 @@ import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIden
 import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentityService.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IExplorerService } from '../../../../../src/vs/workbench/contrib/files/browser/files.js';
-import { FilesFilter } from '../../../../../src/vs/workbench/contrib/files/browser/views/explorerViewer.js';
-import { ExplorerItem } from '../../../../../src/vs/workbench/contrib/files/common/explorerModel.js';
+import { IExplorerService } from '../../../../../../src/vs/workbench/contrib/files/browser/files.js';
+import { FilesFilter } from '../../../../../../src/vs/workbench/contrib/files/browser/views/explorerViewer.js';
+import { ExplorerItem } from '../../../../../../src/vs/workbench/contrib/files/common/explorerModel.js';
 import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 import { NullFilesConfigurationService, TestFileService } from '../../../common/workbenchTestServices.js';
 

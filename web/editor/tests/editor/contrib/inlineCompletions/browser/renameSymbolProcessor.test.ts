@@ -7,11 +7,11 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import type { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { StandardTokenType } from '../../../../../src/vs/editor/common/encodedTokenAttributes.js';
-import type { ITextModel } from '../../../../../src/vs/editor/common/model.js';
-import { RenameInferenceEngine } from '../../../../../src/vs/editor/contrib/inlineCompletions/browser/model/renameSymbolProcessor.js';
+import type { Position } from '../../../../../../src/vs/editor/common/core/position.js';
+import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
+import { StandardTokenType } from '../../../../../../src/vs/editor/common/encodedTokenAttributes.js';
+import type { ITextModel } from '../../../../../../src/vs/editor/common/model.js';
+import { RenameInferenceEngine } from '../../../../../../src/vs/editor/contrib/inlineCompletions/browser/model/renameSymbolProcessor.js';
 import { createTextModel } from '../../../common/testTextModel.js';
 
 class TestRenameInferenceEngine extends RenameInferenceEngine {

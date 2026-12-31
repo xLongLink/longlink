@@ -20,12 +20,12 @@ import {
     diff,
     MimeTypeDisplayOrder,
     NotebookWorkingCopyTypeIdentifier
-} from '../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     cellIndexesToRanges,
     cellRangesToIndexes,
     reduceCellRanges
-} from '../../../../../src/vs/workbench/contrib/notebook/common/notebookRange.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookRange.js';
 import { setupInstantiationService, TestCell } from './testNotebookEditor.js';
 
 suite('Notebook stream compression', () => {

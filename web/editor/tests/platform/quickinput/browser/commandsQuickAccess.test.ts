@@ -10,14 +10,14 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IConfigurationService } from '../../../../src/vs/platform/configuration/common/configuration.js';
-import { ILogService, NullLogService } from '../../../../src/vs/platform/log/common/log.js';
+import { IConfigurationService } from '../../../../../src/vs/platform/configuration/common/configuration.js';
+import { ILogService, NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
 import {
     AbstractCommandsQuickAccessProvider,
     ICommandQuickPick
-} from '../../../../src/vs/platform/quickinput/browser/commandsQuickAccess.js';
-import { InMemoryStorageService, IStorageService } from '../../../../src/vs/platform/storage/common/storage.js';
-import { NullTelemetryService } from '../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
+} from '../../../../../src/vs/platform/quickinput/browser/commandsQuickAccess.js';
+import { InMemoryStorageService, IStorageService } from '../../../../../src/vs/platform/storage/common/storage.js';
+import { NullTelemetryService } from '../../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
 import { NullCommandService } from '../../commands/common/nullCommandService.js';
 import { TestConfigurationService } from '../../configuration/common/testConfigurationService.js';
 import { TestDialogService } from '../../dialogs/common/testDialogService.js';

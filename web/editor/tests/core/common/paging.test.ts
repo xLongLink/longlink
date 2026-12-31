@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { disposableTimeout } from '../../../src/vs/base/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '../../../src/vs/base/common/cancellation.js';
-import { CancellationError, isCancellationError } from '../../../src/vs/base/common/errors.js';
-import { IPager, PagedModel } from '../../../src/vs/base/common/paging.js';
+import { disposableTimeout } from '../../../../src/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '../../../../src/vs/base/common/cancellation.js';
+import { CancellationError, isCancellationError } from '../../../../src/vs/base/common/errors.js';
+import { IPager, PagedModel } from '../../../../src/vs/base/common/paging.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 function getPage(pageIndex: number, cancellationToken: CancellationToken): Promise<number[]> {

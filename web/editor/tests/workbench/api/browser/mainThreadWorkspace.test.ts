@@ -27,10 +27,10 @@ import {
     WorkbenchState
 } from '@vswork/platform/workspace/common/workspace.js';
 
-import { MainThreadWorkspace } from '../../../../src/vs/workbench/api/browser/mainThreadWorkspace.js';
-import { IWorkspaceFolderLocationsDto } from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { IFileQuery, ISearchService } from '../../../../src/vs/workbench/services/search/common/search.js';
-import { IWorkspaceEditingService } from '../../../../src/vs/workbench/services/workspaces/common/workspaceEditing.js';
+import { MainThreadWorkspace } from '../../../../../src/vs/workbench/api/browser/mainThreadWorkspace.js';
+import { IWorkspaceFolderLocationsDto } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { IFileQuery, ISearchService } from '../../../../../src/vs/workbench/services/search/common/search.js';
+import { IWorkspaceEditingService } from '../../../../../src/vs/workbench/services/workspaces/common/workspaceEditing.js';
 import { workbenchInstantiationService } from '../../browser/workbenchTestServices.js';
 import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
 

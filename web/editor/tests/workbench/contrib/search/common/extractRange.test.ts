@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { extractRangeFromFilter } from '../../../../../src/vs/workbench/contrib/search/common/search.js';
+import { extractRangeFromFilter } from '../../../../../../src/vs/workbench/contrib/search/common/search.js';
 
 suite('extractRangeFromFilter', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

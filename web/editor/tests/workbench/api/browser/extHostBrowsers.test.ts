@@ -10,8 +10,8 @@ import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import type * as vscode from 'vscode';
 
-import { BrowserTabDto, MainThreadBrowsersShape } from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostBrowsers } from '../../../../src/vs/workbench/api/common/extHostBrowsers.js';
+import { BrowserTabDto, MainThreadBrowsersShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostBrowsers } from '../../../../../src/vs/workbench/api/common/extHostBrowsers.js';
 import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
 
 suite('ExtHostBrowsers', () => {

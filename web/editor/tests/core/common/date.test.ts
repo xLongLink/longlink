@@ -13,8 +13,8 @@ import {
     getRemainingTimeInSeconds,
     isExpired,
     safeIntl
-} from '../../../src/vs/base/common/date.js';
-import { LANGUAGE_DEFAULT } from '../../../src/vs/base/common/platform.js';
+} from '../../../../src/vs/base/common/date.js';
+import { LANGUAGE_DEFAULT } from '../../../../src/vs/base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 suite('Date', () => {

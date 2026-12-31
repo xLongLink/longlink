@@ -11,11 +11,11 @@ import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import type * as vscode from 'vscode';
 
-import { MainContext, MainThreadTerminalServiceShape } from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ArgumentProcessor, ExtHostCommands } from '../../../../src/vs/workbench/api/common/extHostCommands.js';
-import { IExtHostInitDataService } from '../../../../src/vs/workbench/api/common/extHostInitDataService.js';
-import { WorkerExtHostTerminalService } from '../../../../src/vs/workbench/api/common/extHostTerminalService.js';
-import { TerminalExitReason } from '../../../../src/vs/workbench/api/common/extHostTypes.js';
+import { MainContext, MainThreadTerminalServiceShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { ArgumentProcessor, ExtHostCommands } from '../../../../../src/vs/workbench/api/common/extHostCommands.js';
+import { IExtHostInitDataService } from '../../../../../src/vs/workbench/api/common/extHostInitDataService.js';
+import { WorkerExtHostTerminalService } from '../../../../../src/vs/workbench/api/common/extHostTerminalService.js';
+import { TerminalExitReason } from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
 import { TestRPCProtocol } from './testRPCProtocol.js';
 
 suite('ExtHostTerminalService', () => {

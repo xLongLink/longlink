@@ -9,8 +9,8 @@ import { ILanguageService } from '@vswork/editor/common/languages/language.js';
 import { createCodeEditorServices } from '@vswork/editor/tests/browser/testCodeEditor.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { renderMarkdownDocument } from '../../../../../src/vs/workbench/contrib/markdown/browser/markdownDocumentRenderer.js';
-import { IExtensionService } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+import { renderMarkdownDocument } from '../../../../../../src/vs/workbench/contrib/markdown/browser/markdownDocumentRenderer.js';
+import { IExtensionService } from '../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 
 suite('Markdown Document Renderer Test', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -24,14 +24,14 @@ import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptor
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
 
-import { TextResourceEditorInput } from '../../../../../src/vs/workbench/common/editor/textResourceEditorInput.js';
-import { TextResourceEditorModel } from '../../../../../src/vs/workbench/common/editor/textResourceEditorModel.js';
-import { ILanguageDetectionService } from '../../../../../src/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
-import { TextFileEditorModel } from '../../../../../src/vs/workbench/services/textfile/common/textFileEditorModel.js';
-import { TextFileEditorModelManager } from '../../../../../src/vs/workbench/services/textfile/common/textFileEditorModelManager.js';
-import { snapshotToString } from '../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
-import { TextModelResolverService } from '../../../../../src/vs/workbench/services/textmodelResolver/common/textModelResolverService.js';
-import { UntitledTextEditorInput } from '../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
+import { TextResourceEditorInput } from '../../../../../../src/vs/workbench/common/editor/textResourceEditorInput.js';
+import { TextResourceEditorModel } from '../../../../../../src/vs/workbench/common/editor/textResourceEditorModel.js';
+import { ILanguageDetectionService } from '../../../../../../src/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
+import { TextFileEditorModel } from '../../../../../../src/vs/workbench/services/textfile/common/textFileEditorModel.js';
+import { TextFileEditorModelManager } from '../../../../../../src/vs/workbench/services/textfile/common/textFileEditorModelManager.js';
+import { snapshotToString } from '../../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
+import { TextModelResolverService } from '../../../../../../src/vs/workbench/services/textmodelResolver/common/textModelResolverService.js';
+import { UntitledTextEditorInput } from '../../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
 import {
     ITestTextFileEditorModelManager,
     TestServiceAccessor,

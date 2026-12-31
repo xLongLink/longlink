@@ -16,9 +16,9 @@ import {
     ICompleteTextAreaWrapper,
     ITextAreaInputHost,
     TextAreaInput
-} from '../../../../src/vs/editor/browser/controller/editContext/textArea/textAreaEditContextInput.js';
-import { TextAreaState } from '../../../../src/vs/editor/browser/controller/editContext/textArea/textAreaEditContextState.js';
-import { Position } from '../../../../src/vs/editor/common/core/position.js';
+} from '../../../../../src/vs/editor/browser/controller/editContext/textArea/textAreaEditContextInput.js';
+import { TextAreaState } from '../../../../../src/vs/editor/browser/controller/editContext/textArea/textAreaEditContextState.js';
+import { Position } from '../../../../../src/vs/editor/common/core/position.js';
 import { IRecorded, IRecordedEvent, IRecordedTextareaState } from './imeRecordedTypes.js';
 
 suite('TextAreaInput', () => {

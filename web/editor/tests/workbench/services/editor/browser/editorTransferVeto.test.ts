@@ -22,33 +22,33 @@ import { TestDialogService } from '@vswork/platform/tests/dialogs/common/testDia
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 import { MockScopableContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 
-import { DraggedEditorGroupIdentifier } from '../../../../../src/vs/workbench/browser/dnd.js';
-import { AuxiliaryEditorPartImpl } from '../../../../../src/vs/workbench/browser/parts/editor/auxiliaryEditorPart.js';
-import { IEditorGroupView } from '../../../../../src/vs/workbench/browser/parts/editor/editor.js';
+import { DraggedEditorGroupIdentifier } from '../../../../../../src/vs/workbench/browser/dnd.js';
+import { AuxiliaryEditorPartImpl } from '../../../../../../src/vs/workbench/browser/parts/editor/auxiliaryEditorPart.js';
+import { IEditorGroupView } from '../../../../../../src/vs/workbench/browser/parts/editor/editor.js';
 import {
     CopyEditorToNewindowAction,
     MoveEditorGroupToNewWindowAction,
     MoveEditorToNewWindowAction
-} from '../../../../../src/vs/workbench/browser/parts/editor/editorActions.js';
-import { MoveModalEditorToMainWindowAction } from '../../../../../src/vs/workbench/browser/parts/editor/editorCommands.js';
-import { EditorPart } from '../../../../../src/vs/workbench/browser/parts/editor/editorPart.js';
+} from '../../../../../../src/vs/workbench/browser/parts/editor/editorActions.js';
+import { MoveModalEditorToMainWindowAction } from '../../../../../../src/vs/workbench/browser/parts/editor/editorCommands.js';
+import { EditorPart } from '../../../../../../src/vs/workbench/browser/parts/editor/editorPart.js';
 import {
     getEditorsTransferVeto,
     IEditorTransferVeto,
     INewWindowTransfer,
     NEW_WINDOW_TARGET,
     transferToNewWindow
-} from '../../../../../src/vs/workbench/browser/parts/editor/editorTransferVeto.js';
+} from '../../../../../../src/vs/workbench/browser/parts/editor/editorTransferVeto.js';
 import {
     EditorExtensions,
     EditorInputCapabilities,
     EditorsOrder,
     GroupIdentifier,
     IEditorFactoryRegistry
-} from '../../../../../src/vs/workbench/common/editor.js';
-import { EditorInput, IEditorCloseHandler } from '../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { SideBySideEditorInput } from '../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { IAuxiliaryWindowService } from '../../../../../src/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+} from '../../../../../../src/vs/workbench/common/editor.js';
+import { EditorInput, IEditorCloseHandler } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '../../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { IAuxiliaryWindowService } from '../../../../../../src/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
 import {
     GroupDirection,
     GroupsOrder,
@@ -59,7 +59,7 @@ import {
     IEditorPart,
     IModalEditorPart,
     MergeGroupMode
-} from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     createEditorParts,
     registerTestEditor,

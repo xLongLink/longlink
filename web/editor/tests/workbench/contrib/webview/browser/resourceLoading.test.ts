@@ -32,7 +32,7 @@ import {
     getResourceToLoad,
     loadLocalResource,
     WebviewResourceResponse
-} from '../../../../../src/vs/workbench/contrib/webview/browser/resourceLoading.js';
+} from '../../../../../../src/vs/workbench/contrib/webview/browser/resourceLoading.js';
 import { TestFileService } from '../../../common/workbenchTestServices.js';
 
 suite('Webview Resource Loading - getResourceToLoad', () => {

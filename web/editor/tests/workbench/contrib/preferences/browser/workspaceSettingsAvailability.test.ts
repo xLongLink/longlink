@@ -30,12 +30,12 @@ import {
     Workspace
 } from '@vswork/platform/workspace/common/workspace.js';
 
-import { WorkspaceSettingsAvailabilityContribution } from '../../../../../src/vs/workbench/contrib/preferences/browser/workspaceSettingsAvailability.js';
-import { CONTEXT_HAS_WORKSPACE_SETTINGS } from '../../../../../src/vs/workbench/contrib/preferences/common/preferences.js';
-import { IJSONEditingService } from '../../../../../src/vs/workbench/services/configuration/common/jsonEditing.js';
-import { PreferencesService } from '../../../../../src/vs/workbench/services/preferences/browser/preferencesService.js';
-import { IPreferencesService } from '../../../../../src/vs/workbench/services/preferences/common/preferences.js';
-import { IRemoteAgentService } from '../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
+import { WorkspaceSettingsAvailabilityContribution } from '../../../../../../src/vs/workbench/contrib/preferences/browser/workspaceSettingsAvailability.js';
+import { CONTEXT_HAS_WORKSPACE_SETTINGS } from '../../../../../../src/vs/workbench/contrib/preferences/common/preferences.js';
+import { IJSONEditingService } from '../../../../../../src/vs/workbench/services/configuration/common/jsonEditing.js';
+import { PreferencesService } from '../../../../../../src/vs/workbench/services/preferences/browser/preferencesService.js';
+import { IPreferencesService } from '../../../../../../src/vs/workbench/services/preferences/common/preferences.js';
+import { IRemoteAgentService } from '../../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
 import { TestRemoteAgentService, workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 import { TestJSONEditingService } from '../../../services/configuration/common/testServices.js';
 

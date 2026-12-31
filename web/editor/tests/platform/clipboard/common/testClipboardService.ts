@@ -6,7 +6,7 @@
 import { asPromise } from '@vswork/core/common/async.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IClipboardService } from '../../../../src/vs/platform/clipboard/common/clipboardService.js';
+import { IClipboardService } from '../../../../../src/vs/platform/clipboard/common/clipboardService.js';
 
 export class TestClipboardService implements IClipboardService {
     readImage(): Promise<Uint8Array> {

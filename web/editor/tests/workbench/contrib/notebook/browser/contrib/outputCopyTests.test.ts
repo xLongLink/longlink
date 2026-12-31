@@ -12,9 +12,9 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { ICellOutputViewModel, ICellViewModel } from '../../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { copyCellOutput } from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/cellOutputTextHelper.js';
-import { IOutputItemDto } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { ICellOutputViewModel, ICellViewModel } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { copyCellOutput } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/cellOutputTextHelper.js';
+import { IOutputItemDto } from '../../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
 
 suite('Cell Output Clipboard Tests', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -35,11 +35,11 @@ import { InMemoryFileSystemProvider } from '@vswork/platform/files/common/inMemo
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 
-import { SaveReason, SaveSourceRegistry } from '../../../../../src/vs/workbench/common/editor.js';
-import { BrowserTextFileService } from '../../../../../src/vs/workbench/services/textfile/browser/browserTextFileService.js';
-import { UTF16be } from '../../../../../src/vs/workbench/services/textfile/common/encoding.js';
-import { TextFileEditorModel } from '../../../../../src/vs/workbench/services/textfile/common/textFileEditorModel.js';
-import { TextFileEditorModelManager } from '../../../../../src/vs/workbench/services/textfile/common/textFileEditorModelManager.js';
+import { SaveReason, SaveSourceRegistry } from '../../../../../../src/vs/workbench/common/editor.js';
+import { BrowserTextFileService } from '../../../../../../src/vs/workbench/services/textfile/browser/browserTextFileService.js';
+import { UTF16be } from '../../../../../../src/vs/workbench/services/textfile/common/encoding.js';
+import { TextFileEditorModel } from '../../../../../../src/vs/workbench/services/textfile/common/textFileEditorModel.js';
+import { TextFileEditorModelManager } from '../../../../../../src/vs/workbench/services/textfile/common/textFileEditorModelManager.js';
 import {
     EncodingMode,
     isTextFileEditorModel,
@@ -48,7 +48,7 @@ import {
     snapshotToString,
     TextFileEditorModelState,
     TextFileReconcileResult
-} from '../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
+} from '../../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
 import {
     createFileEditorInput,
     getLastResolvedFileStat,

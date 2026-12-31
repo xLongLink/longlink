@@ -30,10 +30,10 @@ import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdent
 import { FileUserDataProvider } from '@vswork/platform/userData/common/fileUserDataProvider.js';
 import { UserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
 
-import { KeybindingsEditingService } from '../../../../../src/vs/workbench/services/keybinding/common/keybindingEditing.js';
-import { ITextFileService } from '../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
-import { IUserDataProfileService } from '../../../../../src/vs/workbench/services/userDataProfile/common/userDataProfile.js';
-import { UserDataProfileService } from '../../../../../src/vs/workbench/services/userDataProfile/common/userDataProfileService.js';
+import { KeybindingsEditingService } from '../../../../../../src/vs/workbench/services/keybinding/common/keybindingEditing.js';
+import { ITextFileService } from '../../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
+import { IUserDataProfileService } from '../../../../../../src/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { UserDataProfileService } from '../../../../../../src/vs/workbench/services/userDataProfile/common/userDataProfileService.js';
 import { TestEnvironmentService, workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 
 interface Modifiers {

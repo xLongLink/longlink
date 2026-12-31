@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { $, append, getWindow } from '../../../../../src/vs/base/browser/dom.js';
-import { Button, unthemedButtonStyles } from '../../../../../src/vs/base/browser/ui/button/button.js';
-import { Dialog, IDialogOptions, IDialogResult, IDialogStyles } from '../../../../../src/vs/base/browser/ui/dialog/dialog.js';
-import { unthemedInboxStyles } from '../../../../../src/vs/base/browser/ui/inputbox/inputBox.js';
-import { ICheckboxStyles } from '../../../../../src/vs/base/browser/ui/toggle/toggle.js';
-import { timeout } from '../../../../../src/vs/base/common/async.js';
-import { toDisposable } from '../../../../../src/vs/base/common/lifecycle.js';
-import { isMacintosh } from '../../../../../src/vs/base/common/platform.js';
+import { $, append, getWindow } from '../../../../../../src/vs/base/browser/dom.js';
+import { Button, unthemedButtonStyles } from '../../../../../../src/ui/base/button/button.js';
+import { Dialog, IDialogOptions, IDialogResult, IDialogStyles } from '../../../../../../src/ui/base/dialog/dialog.js';
+import { unthemedInboxStyles } from '../../../../../../src/ui/base/inputbox/inputBox.js';
+import { ICheckboxStyles } from '../../../../../../src/ui/base/toggle/toggle.js';
+import { timeout } from '../../../../../../src/vs/base/common/async.js';
+import { toDisposable } from '../../../../../../src/vs/base/common/lifecycle.js';
+import { isMacintosh } from '../../../../../../src/vs/base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 
 const unthemedDialogStyles: IDialogStyles = {

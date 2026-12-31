@@ -7,11 +7,11 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { EditOperation, ISingleEditOperation } from '../../../../src/vs/editor/common/core/editOperation.js';
-import { Position } from '../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../src/vs/editor/common/core/range.js';
-import { EndOfLineSequence, IModelDeltaDecoration, TrackedRangeStickiness } from '../../../../src/vs/editor/common/model.js';
-import { TextModel } from '../../../../src/vs/editor/common/model/textModel.js';
+import { EditOperation, ISingleEditOperation } from '../../../../../src/vs/editor/common/core/editOperation.js';
+import { Position } from '../../../../../src/vs/editor/common/core/position.js';
+import { Range } from '../../../../../src/vs/editor/common/core/range.js';
+import { EndOfLineSequence, IModelDeltaDecoration, TrackedRangeStickiness } from '../../../../../src/vs/editor/common/model.js';
+import { TextModel } from '../../../../../src/vs/editor/common/model/textModel.js';
 import { createTextModel } from '../testTextModel.js';
 
 // --------- utils

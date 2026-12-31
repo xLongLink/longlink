@@ -8,17 +8,17 @@ import assert from 'assert';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
 
-import { DEFAULT_EDITOR_ASSOCIATION } from '../../../../../src/vs/workbench/common/editor.js';
+import { DEFAULT_EDITOR_ASSOCIATION } from '../../../../../../src/vs/workbench/common/editor.js';
 import {
     countOtherMarkdownEditors,
     countPreviewExtensions,
     defaultMarkdownEditorKind
-} from '../../../../../src/vs/workbench/contrib/codeEditor/browser/markdownEditorNudgeContext.js';
+} from '../../../../../../src/vs/workbench/contrib/codeEditor/browser/markdownEditorNudgeContext.js';
 import {
     EditorMatches,
     EditorMatchRuleSource,
     RegisteredEditorPriority
-} from '../../../../../src/vs/workbench/services/editor/common/editorResolverService.js';
+} from '../../../../../../src/vs/workbench/services/editor/common/editorResolverService.js';
 
 suite('Markdown Editor nudge context', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

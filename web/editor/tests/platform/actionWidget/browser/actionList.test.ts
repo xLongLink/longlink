@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { addDisposableListener, isActiveElement } from '@vswork/core/browser/dom.js';
 import { EventType as TouchEventType } from '@vswork/core/browser/touch.js';
-import { getBaseLayerHoverDelegate, setBaseLayerHoverDelegate } from '@vswork/core/browser/ui/hover/hoverDelegate2.js';
+import { getBaseLayerHoverDelegate, setBaseLayerHoverDelegate } from '@vswork/ui/base/hover/hoverDelegate2.js';
 import { mainWindow } from '@vswork/core/browser/window.js';
 import { SubmenuAction, toAction } from '@vswork/core/common/actions.js';
 import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
@@ -29,13 +29,13 @@ import {
     ActionListWidget,
     IActionListItem,
     IActionListOptions
-} from '../../../../src/vs/platform/actionWidget/browser/actionList.js';
-import { IContextViewService } from '../../../../src/vs/platform/contextview/browser/contextView.js';
-import { IHoverService } from '../../../../src/vs/platform/hover/browser/hover.js';
-import { IKeybindingService, IKeyboardEvent } from '../../../../src/vs/platform/keybinding/common/keybinding.js';
-import { ResolutionResult, ResultKind } from '../../../../src/vs/platform/keybinding/common/keybindingResolver.js';
-import { ILayoutService } from '../../../../src/vs/platform/layout/browser/layoutService.js';
-import { IOpenerService } from '../../../../src/vs/platform/opener/common/opener.js';
+} from '../../../../../src/vs/platform/actionWidget/browser/actionList.js';
+import { IContextViewService } from '../../../../../src/vs/platform/contextview/browser/contextView.js';
+import { IHoverService } from '../../../../../src/vs/platform/hover/browser/hover.js';
+import { IKeybindingService, IKeyboardEvent } from '../../../../../src/vs/platform/keybinding/common/keybinding.js';
+import { ResolutionResult, ResultKind } from '../../../../../src/vs/platform/keybinding/common/keybindingResolver.js';
+import { ILayoutService } from '../../../../../src/vs/platform/layout/browser/layoutService.js';
+import { IOpenerService } from '../../../../../src/vs/platform/opener/common/opener.js';
 import { NullHoverService } from '../../hover/browser/nullHoverService.js';
 import { TestInstantiationService } from '../../instantiation/common/instantiationServiceMock.js';
 import { MockKeybindingService } from '../../keybinding/common/mockKeybindingService.js';

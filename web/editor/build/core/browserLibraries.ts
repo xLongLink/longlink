@@ -10,6 +10,7 @@ import { build, write } from 'bun';
 // Unbundled workbench windows and workers resolve relative ESM imports only.
 const browserLibraries = [
     'browser/dompurify/dompurify',
+    'browser/lit',
     'common/yaml-parser',
     'common/marked/marked',
     'common/semver/semver',
@@ -20,7 +21,7 @@ const browserLibraries = [
 export async function buildBrowserLibraries() {
     await Promise.all(
         browserLibraries.map(async (entry) => {
-            const base = path.join(import.meta.dirname, '../../src/vs/base', entry);
+            const base = path.join(import.meta.dirname, '../../../src/vs/base', entry);
             const { outputs } = await build({ entrypoints: [`${base}.d.ts`], target: 'browser' });
             await write(`${base}.js`, outputs[0]);
         })

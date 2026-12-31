@@ -9,7 +9,7 @@ import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { LogLevel } from '@vswork/platform/log/common/log.js';
 
-import { BrowserWorkbenchEnvironmentService } from '../../../../../src/vs/workbench/services/environment/browser/environmentService.js';
+import { BrowserWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/browser/environmentService.js';
 import { TestProductService } from '../../../common/workbenchTestServices.js';
 
 suite('BrowserWorkbenchEnvironmentService', () => {

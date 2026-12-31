@@ -18,12 +18,12 @@ import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { SASH_GRIPPERS_HIDDEN_ATTRIBUTE, SashGrippersController } from '../../../../../src/vs/workbench/contrib/sash/browser/sash.js';
-import { webviewMouseActivityEvent } from '../../../../../src/vs/workbench/contrib/webview/common/webview.js';
+import { SASH_GRIPPERS_HIDDEN_ATTRIBUTE, SashGrippersController } from '../../../../../../src/vs/workbench/contrib/sash/browser/sash.js';
+import { webviewMouseActivityEvent } from '../../../../../../src/vs/workbench/contrib/webview/common/webview.js';
 import { TestLayoutService, workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
-import '../../../../../src/vs/workbench/contrib/sash/browser/sash.contribution.js';
-import '../../../../../src/vs/workbench/browser/media/style.css';
-import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/sashHandles.css';
+import '../../../../../../src/vs/workbench/contrib/sash/browser/sash.contribution.js';
+import '../../../../../../src/vs/workbench/browser/media/style.css';
+import '../../../../../../src/vs/workbench/contrib/modernUI/browser/media/sashHandles.css';
 
 suite('Sash grippers', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

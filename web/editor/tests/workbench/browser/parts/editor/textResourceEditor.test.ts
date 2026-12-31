@@ -16,8 +16,8 @@ import {
     MockUserInteractionService
 } from '@vswork/platform/userInteraction/browser/userInteractionService.js';
 
-import { TextResourceEditor } from '../../../../../src/vs/workbench/browser/parts/editor/textResourceEditor.js';
-import { UntitledTextEditorInput } from '../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
+import { TextResourceEditor } from '../../../../../../src/vs/workbench/browser/parts/editor/textResourceEditor.js';
+import { UntitledTextEditorInput } from '../../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
 import {
     TestEditorGroupView,
     TestServiceAccessor,

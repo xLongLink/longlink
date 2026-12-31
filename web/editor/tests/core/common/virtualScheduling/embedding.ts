@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { setTimeout0, setTimeout0IsFaster } from '../../../../src/vs/base/common/platform.js';
+import { setTimeout0, setTimeout0IsFaster } from '../../../../../src/vs/base/common/platform.js';
 import { TimeApi } from './timeApi.js';
 import { VirtualEvent } from './virtualClock.js';
 

@@ -28,10 +28,10 @@ import {
     ITerminalInstance,
     ITerminalInstanceService,
     ITerminalService
-} from '../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
-import { TerminalService } from '../../../../../src/vs/workbench/contrib/terminal/browser/terminalService.js';
-import { TERMINAL_CONFIG_SECTION } from '../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
-import { IRemoteAgentService } from '../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
+} from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalService } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalService.js';
+import { TERMINAL_CONFIG_SECTION } from '../../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
+import { IRemoteAgentService } from '../../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
 import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 
 suite('Workbench - TerminalService', () => {

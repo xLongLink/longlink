@@ -12,7 +12,7 @@ import { CommandDetectionCapability } from '@vswork/platform/terminal/common/cap
 import { TestXtermLogger } from '@vswork/platform/tests/terminal/common/terminalTestHelpers.js';
 import type { Terminal } from '@xterm/xterm';
 
-import { writeP } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalTestHelpers.js';
+import { writeP } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/terminalTestHelpers.js';
 import { workbenchInstantiationService } from '../../../../browser/workbenchTestServices.js';
 
 type TestTerminalCommandMatch = Pick<ITerminalCommand, 'command' | 'cwd' | 'exitCode'> & { marker: { line: number } };

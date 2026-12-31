@@ -4,8 +4,8 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { $, append } from '@vswork/core/browser/dom.js';
-import { CountBadge } from '@vswork/core/browser/ui/countBadge/countBadge.js';
-import { ITreeNode } from '@vswork/core/browser/ui/tree/tree.js';
+import { CountBadge } from '@vswork/ui/base/countBadge/countBadge.js';
+import { ITreeNode } from '@vswork/ui/base/tree/tree.js';
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { Codicon } from '@vswork/core/common/codicons.js';
 import { Event } from '@vswork/core/common/event.js';
@@ -23,22 +23,22 @@ import { UnthemedProductIconTheme } from '@vswork/platform/theme/browser/iconsSt
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '../../../../../src/vs/workbench/browser/labels.js';
-import '../../../../../src/vs/workbench/contrib/scm/browser/media/scm.css';
-import { SCMStructuralDiffRenderer } from '../../../../../src/vs/workbench/contrib/scm/browser/scmStructuralDiffRenderer.js';
-import { ISCMResource } from '../../../../../src/vs/workbench/contrib/scm/common/scm.js';
+import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '../../../../../../src/vs/workbench/browser/labels.js';
+import '../../../../../../src/vs/workbench/contrib/scm/browser/media/scm.css';
+import { SCMStructuralDiffRenderer } from '../../../../../../src/vs/workbench/contrib/scm/browser/scmStructuralDiffRenderer.js';
+import { ISCMResource } from '../../../../../../src/vs/workbench/contrib/scm/common/scm.js';
 import {
     SCMStructuralDiffElement,
     SCMStructuralDiffNode
-} from '../../../../../src/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
-import { DecorationsService } from '../../../../../src/vs/workbench/services/decorations/browser/decorationsService.js';
+} from '../../../../../../src/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
+import { DecorationsService } from '../../../../../../src/vs/workbench/services/decorations/browser/decorationsService.js';
 import {
     IDecorationData,
     IDecorationsProvider,
     IDecorationsService
-} from '../../../../../src/vs/workbench/services/decorations/common/decorations.js';
-import { INotebookDocumentService } from '../../../../../src/vs/workbench/services/notebook/common/notebookDocumentService.js';
-import { ITextFileService } from '../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
+} from '../../../../../../src/vs/workbench/services/decorations/common/decorations.js';
+import { INotebookDocumentService } from '../../../../../../src/vs/workbench/services/notebook/common/notebookDocumentService.js';
+import { ITextFileService } from '../../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
 import {
     ComponentFixtureContext,
     createEditorServices,

@@ -6,7 +6,7 @@
 import assert from 'assert';
 
 import { Dimension } from '@vswork/core/browser/dom.js';
-import { IBoundarySashes } from '@vswork/core/browser/ui/sash/sash.js';
+import { IBoundarySashes } from '@vswork/ui/base/sash/sash.js';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
@@ -22,8 +22,8 @@ import { TestNotificationService } from '@vswork/platform/tests/notification/com
 import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { Composite, CompositeDescriptor, CompositeRegistry } from '../../../../src/vs/workbench/browser/composite.js';
-import { CompositePart } from '../../../../src/vs/workbench/browser/parts/compositePart.js';
+import { Composite, CompositeDescriptor, CompositeRegistry } from '../../../../../src/vs/workbench/browser/composite.js';
+import { CompositePart } from '../../../../../src/vs/workbench/browser/parts/compositePart.js';
 import { TestStorageService } from '../../common/workbenchTestServices.js';
 import { TestLayoutService } from '../workbenchTestServices.js';
 

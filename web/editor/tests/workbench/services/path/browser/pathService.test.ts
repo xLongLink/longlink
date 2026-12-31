@@ -14,8 +14,8 @@ import { upcastPartial } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import type { IRemoteAgentEnvironment } from '@vswork/platform/remote/common/remoteAgentEnvironment.js';
 
-import { AbstractPathService } from '../../../../../src/vs/workbench/services/path/common/pathService.js';
-import type { IRemoteAgentService } from '../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
+import { AbstractPathService } from '../../../../../../src/vs/workbench/services/path/common/pathService.js';
+import type { IRemoteAgentService } from '../../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
 import { TestEnvironmentService } from '../../../browser/workbenchTestServices.js';
 import { TestContextService } from '../../../common/workbenchTestServices.js';
 

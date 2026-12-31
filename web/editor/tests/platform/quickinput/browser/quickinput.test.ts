@@ -6,14 +6,14 @@
 import assert from 'assert';
 
 import { $, addDisposableListener, append, EventType, registerWindow } from '@vswork/core/browser/dom.js';
-import { unthemedButtonStyles } from '@vswork/core/browser/ui/button/button.js';
-import { unthemedCountStyles } from '@vswork/core/browser/ui/countBadge/countBadge.js';
-import { unthemedInboxStyles } from '@vswork/core/browser/ui/inputbox/inputBox.js';
-import { unthemedKeybindingLabelOptions } from '@vswork/core/browser/ui/keybindingLabel/keybindingLabel.js';
-import { unthemedListStyles } from '@vswork/core/browser/ui/list/listWidget.js';
-import { unthemedProgressBarOptions } from '@vswork/core/browser/ui/progressbar/progressbar.js';
-import { unthemedToggleStyles } from '@vswork/core/browser/ui/toggle/toggle.js';
-import { ObjectTree } from '@vswork/core/browser/ui/tree/objectTree.js';
+import { unthemedButtonStyles } from '@vswork/ui/base/button/button.js';
+import { unthemedCountStyles } from '@vswork/ui/base/countBadge/countBadge.js';
+import { unthemedInboxStyles } from '@vswork/ui/base/inputbox/inputBox.js';
+import { unthemedKeybindingLabelOptions } from '@vswork/ui/base/keybindingLabel/keybindingLabel.js';
+import { unthemedListStyles } from '@vswork/ui/base/list/listWidget.js';
+import { unthemedProgressBarOptions } from '@vswork/ui/base/progressbar/progressbar.js';
+import { unthemedToggleStyles } from '@vswork/ui/base/toggle/toggle.js';
+import { ObjectTree } from '@vswork/ui/base/tree/objectTree.js';
 import { ensureCodeWindow, mainWindow } from '@vswork/core/browser/window.js';
 import { asPromise, DeferredPromise, raceTimeout, timeout } from '@vswork/core/common/async.js';
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
@@ -23,28 +23,28 @@ import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js'
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import sinon from 'sinon';
 
-import { IAccessibilityService } from '../../../../src/vs/platform/accessibility/common/accessibility.js';
-import { IConfigurationService } from '../../../../src/vs/platform/configuration/common/configuration.js';
-import { ContextKeyService } from '../../../../src/vs/platform/contextkey/browser/contextKeyService.js';
-import { IContextKeyService } from '../../../../src/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService, IContextViewService } from '../../../../src/vs/platform/contextview/browser/contextView.js';
-import { ContextViewService } from '../../../../src/vs/platform/contextview/browser/contextViewService.js';
-import { IHoverService } from '../../../../src/vs/platform/hover/browser/hover.js';
-import { HoverService } from '../../../../src/vs/platform/hover/browser/hoverService.js';
-import { IKeybindingService } from '../../../../src/vs/platform/keybinding/common/keybinding.js';
-import { NoMatchingKb } from '../../../../src/vs/platform/keybinding/common/keybindingResolver.js';
-import { ILayoutService } from '../../../../src/vs/platform/layout/browser/layoutService.js';
-import { IListService, ListService, WorkbenchListWidget } from '../../../../src/vs/platform/list/browser/listService.js';
-import { IMarkdownRendererService } from '../../../../src/vs/platform/markdown/browser/markdownRenderer.js';
-import { IOpenerService } from '../../../../src/vs/platform/opener/common/opener.js';
+import { IAccessibilityService } from '../../../../../src/vs/platform/accessibility/common/accessibility.js';
+import { IConfigurationService } from '../../../../../src/vs/platform/configuration/common/configuration.js';
+import { ContextKeyService } from '../../../../../src/vs/platform/contextkey/browser/contextKeyService.js';
+import { IContextKeyService } from '../../../../../src/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService, IContextViewService } from '../../../../../src/vs/platform/contextview/browser/contextView.js';
+import { ContextViewService } from '../../../../../src/vs/platform/contextview/browser/contextViewService.js';
+import { IHoverService } from '../../../../../src/vs/platform/hover/browser/hover.js';
+import { HoverService } from '../../../../../src/vs/platform/hover/browser/hoverService.js';
+import { IKeybindingService } from '../../../../../src/vs/platform/keybinding/common/keybinding.js';
+import { NoMatchingKb } from '../../../../../src/vs/platform/keybinding/common/keybindingResolver.js';
+import { ILayoutService } from '../../../../../src/vs/platform/layout/browser/layoutService.js';
+import { IListService, ListService, WorkbenchListWidget } from '../../../../../src/vs/platform/list/browser/listService.js';
+import { IMarkdownRendererService } from '../../../../../src/vs/platform/markdown/browser/markdownRenderer.js';
+import { IOpenerService } from '../../../../../src/vs/platform/opener/common/opener.js';
 import {
     backButton,
     IQuickInputOptions,
     IQuickInputStyles,
     QuickPick
-} from '../../../../src/vs/platform/quickinput/browser/quickInput.js';
-import { QuickInputController } from '../../../../src/vs/platform/quickinput/browser/quickInputController.js';
-import { QuickInputService } from '../../../../src/vs/platform/quickinput/browser/quickInputService.js';
+} from '../../../../../src/vs/platform/quickinput/browser/quickInput.js';
+import { QuickInputController } from '../../../../../src/vs/platform/quickinput/browser/quickInputController.js';
+import { QuickInputService } from '../../../../../src/vs/platform/quickinput/browser/quickInputService.js';
 import {
     IQuickPick,
     IQuickPickItem,
@@ -53,14 +53,14 @@ import {
     NO_KEY_MODS,
     QuickInputType,
     QuickPickFocus
-} from '../../../../src/vs/platform/quickinput/common/quickInput.js';
-import { getListStyles } from '../../../../src/vs/platform/theme/browser/defaultStyles.js';
+} from '../../../../../src/vs/platform/quickinput/common/quickInput.js';
+import { getListStyles } from '../../../../../src/vs/platform/theme/browser/defaultStyles.js';
 import {
     quickInputListFocusBackground,
     quickInputListFocusForeground,
     quickInputListFocusIconForeground
-} from '../../../../src/vs/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '../../../../src/vs/platform/theme/common/themeService.js';
+} from '../../../../../src/vs/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '../../../../../src/vs/platform/theme/common/themeService.js';
 import { TestAccessibilityService } from '../../accessibility/common/testAccessibilityService.js';
 import { TestConfigurationService } from '../../configuration/common/testConfigurationService.js';
 import { NullHoverService } from '../../hover/browser/nullHoverService.js';

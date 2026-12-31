@@ -11,11 +11,11 @@ import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import sinon from 'sinon';
 
-import { IConfigurationService } from '../../../../src/vs/platform/configuration/common/configuration.js';
-import { ContextKeyService, setContext } from '../../../../src/vs/platform/contextkey/browser/contextKeyService.js';
-import { ContextKeyExpr, IContextKeyService } from '../../../../src/vs/platform/contextkey/common/contextkey.js';
-import { ServiceCollection } from '../../../../src/vs/platform/instantiation/common/serviceCollection.js';
-import { ITelemetryService } from '../../../../src/vs/platform/telemetry/common/telemetry.js';
+import { IConfigurationService } from '../../../../../src/vs/platform/configuration/common/configuration.js';
+import { ContextKeyService, setContext } from '../../../../../src/vs/platform/contextkey/browser/contextKeyService.js';
+import { ContextKeyExpr, IContextKeyService } from '../../../../../src/vs/platform/contextkey/common/contextkey.js';
+import { ServiceCollection } from '../../../../../src/vs/platform/instantiation/common/serviceCollection.js';
+import { ITelemetryService } from '../../../../../src/vs/platform/telemetry/common/telemetry.js';
 import { TestConfigurationService } from '../../configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '../../instantiation/common/instantiationServiceMock.js';
 

@@ -10,7 +10,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import {
     hasConfigurationVariable,
     parseConfigurationVariable
-} from '../../../../src/vs/platform/configuration/common/configurationVariables.js';
+} from '../../../../../src/vs/platform/configuration/common/configurationVariables.js';
 
 suite('hasConfigurationVariable', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

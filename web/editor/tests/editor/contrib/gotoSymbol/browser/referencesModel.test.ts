@@ -8,9 +8,9 @@ import assert from 'assert';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { ReferencesModel } from '../../../../../src/vs/editor/contrib/gotoSymbol/browser/referencesModel.js';
+import { Position } from '../../../../../../src/vs/editor/common/core/position.js';
+import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
+import { ReferencesModel } from '../../../../../../src/vs/editor/contrib/gotoSymbol/browser/referencesModel.js';
 
 suite('references', function () {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -17,17 +17,17 @@ import { MarkerService } from '@vswork/platform/markers/common/markerService.js'
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { spy } from 'sinon';
 
-import { ResourceLabels } from '../../../../../src/vs/workbench/browser/labels.js';
+import { ResourceLabels } from '../../../../../../src/vs/workbench/browser/labels.js';
 import {
     IViewContainerModel,
     IViewDescriptorService,
     ViewContainer,
     ViewContainerLocation
-} from '../../../../../src/vs/workbench/common/views.js';
-import { Marker } from '../../../../../src/vs/workbench/contrib/markers/browser/markersModel.js';
-import { ResourceMarkersRenderer } from '../../../../../src/vs/workbench/contrib/markers/browser/markersTreeViewer.js';
-import { MarkersView } from '../../../../../src/vs/workbench/contrib/markers/browser/markersView.js';
-import { Markers, MarkersViewMode } from '../../../../../src/vs/workbench/contrib/markers/common/markers.js';
+} from '../../../../../../src/vs/workbench/common/views.js';
+import { Marker } from '../../../../../../src/vs/workbench/contrib/markers/browser/markersModel.js';
+import { ResourceMarkersRenderer } from '../../../../../../src/vs/workbench/contrib/markers/browser/markersTreeViewer.js';
+import { MarkersView } from '../../../../../../src/vs/workbench/contrib/markers/browser/markersView.js';
+import { Markers, MarkersViewMode } from '../../../../../../src/vs/workbench/contrib/markers/common/markers.js';
 import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 
 suite('MarkersView', () => {

@@ -10,16 +10,16 @@ import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { IRange, Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { LanguageFeatureRegistry } from '../../../../../src/vs/editor/common/languageFeatureRegistry.js';
-import { SelectionRangeProvider } from '../../../../../src/vs/editor/common/languages.js';
-import { ILanguageSelection, ILanguageService } from '../../../../../src/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { IModelService } from '../../../../../src/vs/editor/common/services/model.js';
-import { BracketSelectionRangeProvider } from '../../../../../src/vs/editor/contrib/smartSelect/browser/bracketSelections.js';
-import { provideSelectionRanges } from '../../../../../src/vs/editor/contrib/smartSelect/browser/smartSelect.js';
-import { WordSelectionRangeProvider } from '../../../../../src/vs/editor/contrib/smartSelect/browser/wordSelections.js';
+import { Position } from '../../../../../../src/vs/editor/common/core/position.js';
+import { IRange, Range } from '../../../../../../src/vs/editor/common/core/range.js';
+import { LanguageFeatureRegistry } from '../../../../../../src/vs/editor/common/languageFeatureRegistry.js';
+import { SelectionRangeProvider } from '../../../../../../src/vs/editor/common/languages.js';
+import { ILanguageSelection, ILanguageService } from '../../../../../../src/vs/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '../../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { IModelService } from '../../../../../../src/vs/editor/common/services/model.js';
+import { BracketSelectionRangeProvider } from '../../../../../../src/vs/editor/contrib/smartSelect/browser/bracketSelections.js';
+import { provideSelectionRanges } from '../../../../../../src/vs/editor/contrib/smartSelect/browser/smartSelect.js';
+import { WordSelectionRangeProvider } from '../../../../../../src/vs/editor/contrib/smartSelect/browser/wordSelections.js';
 import { javascriptOnEnterRules } from '../../../common/modes/supports/onEnterRules.js';
 import { createModelServices } from '../../../common/testTextModel.js';
 

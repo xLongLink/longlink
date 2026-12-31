@@ -13,8 +13,8 @@ import {
     ContextView,
     ContextViewDOMPosition,
     contextViewMenuCloseAnimation
-} from '@vswork/core/browser/ui/contextview/contextview.js';
-import { Menu } from '@vswork/core/browser/ui/menu/menu.js';
+} from '@vswork/ui/base/contextview/contextview.js';
+import { Menu } from '@vswork/ui/base/menu/menu.js';
 import { Action, SubmenuAction } from '@vswork/core/common/actions.js';
 import { Color, RGBA } from '@vswork/core/common/color.js';
 import { toDisposable } from '@vswork/core/common/lifecycle.js';

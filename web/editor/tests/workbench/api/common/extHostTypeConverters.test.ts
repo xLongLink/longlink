@@ -8,8 +8,8 @@ import assert from 'assert';
 import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IconPath } from '../../../../src/vs/workbench/api/common/extHostTypeConverters.js';
-import { ThemeColor, ThemeIcon } from '../../../../src/vs/workbench/api/common/extHostTypes.js';
+import { IconPath } from '../../../../../src/vs/workbench/api/common/extHostTypeConverters.js';
+import { ThemeColor, ThemeIcon } from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
 
 suite('extHostTypeConverters', function () {
     ensureNoDisposablesAreLeakedInTestSuite();

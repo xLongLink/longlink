@@ -6,14 +6,14 @@
 import { DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import * as sinon from 'sinon';
 
-import { SyncDescriptor, SyncDescriptor0 } from '../../../../src/vs/platform/instantiation/common/descriptors.js';
+import { SyncDescriptor, SyncDescriptor0 } from '../../../../../src/vs/platform/instantiation/common/descriptors.js';
 import {
     GetLeadingNonServiceArgs,
     ServiceIdentifier,
     ServicesAccessor
-} from '../../../../src/vs/platform/instantiation/common/instantiation.js';
-import { InstantiationService, Trace } from '../../../../src/vs/platform/instantiation/common/instantiationService.js';
-import { ServiceCollection } from '../../../../src/vs/platform/instantiation/common/serviceCollection.js';
+} from '../../../../../src/vs/platform/instantiation/common/instantiation.js';
+import { InstantiationService, Trace } from '../../../../../src/vs/platform/instantiation/common/instantiationService.js';
+import { ServiceCollection } from '../../../../../src/vs/platform/instantiation/common/serviceCollection.js';
 
 type Constructor<T> = new (...args: never[]) => T;
 type Method = (...args: never[]) => unknown;

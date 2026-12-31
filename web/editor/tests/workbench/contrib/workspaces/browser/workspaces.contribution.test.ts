@@ -17,9 +17,9 @@ import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInpu
 import { InMemoryStorageService } from '@vswork/platform/storage/common/storage.js';
 import { testWorkspace } from '@vswork/platform/tests/workspace/common/testWorkspace.js';
 
-import { WorkspacesFinderContribution } from '../../../../../src/vs/workbench/contrib/workspaces/browser/workspaces.contribution.js';
-import { IHostService } from '../../../../../src/vs/workbench/services/host/browser/host.js';
-import { NotificationService } from '../../../../../src/vs/workbench/services/notification/common/notificationService.js';
+import { WorkspacesFinderContribution } from '../../../../../../src/vs/workbench/contrib/workspaces/browser/workspaces.contribution.js';
+import { IHostService } from '../../../../../../src/vs/workbench/services/host/browser/host.js';
+import { NotificationService } from '../../../../../../src/vs/workbench/services/notification/common/notificationService.js';
 import { createFileStat, TestContextService } from '../../../common/workbenchTestServices.js';
 
 suite('WorkspacesFinderContribution', () => {

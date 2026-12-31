@@ -11,31 +11,31 @@ import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { CoreEditingCommands, CoreNavigationCommands } from '../../../../src/vs/editor/browser/coreCommands.js';
-import { IEditorOptions } from '../../../../src/vs/editor/common/config/editorOptions.js';
-import { EditOperation } from '../../../../src/vs/editor/common/core/editOperation.js';
-import { Position } from '../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../src/vs/editor/common/core/range.js';
-import { Selection } from '../../../../src/vs/editor/common/core/selection.js';
-import { ICursorPositionChangedEvent } from '../../../../src/vs/editor/common/cursorEvents.js';
-import { ICommand, ICursorStateComputerData, IEditOperationBuilder } from '../../../../src/vs/editor/common/editorCommon.js';
-import { MetadataConsts, StandardTokenType } from '../../../../src/vs/editor/common/encodedTokenAttributes.js';
-import { InputMode } from '../../../../src/vs/editor/common/inputMode.js';
+import { CoreEditingCommands, CoreNavigationCommands } from '../../../../../src/vs/editor/browser/coreCommands.js';
+import { IEditorOptions } from '../../../../../src/vs/editor/common/config/editorOptions.js';
+import { EditOperation } from '../../../../../src/vs/editor/common/core/editOperation.js';
+import { Position } from '../../../../../src/vs/editor/common/core/position.js';
+import { Range } from '../../../../../src/vs/editor/common/core/range.js';
+import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
+import { ICursorPositionChangedEvent } from '../../../../../src/vs/editor/common/cursorEvents.js';
+import { ICommand, ICursorStateComputerData, IEditOperationBuilder } from '../../../../../src/vs/editor/common/editorCommon.js';
+import { MetadataConsts, StandardTokenType } from '../../../../../src/vs/editor/common/encodedTokenAttributes.js';
+import { InputMode } from '../../../../../src/vs/editor/common/inputMode.js';
 import {
     EncodedTokenizationResult,
     IState,
     ITokenizationSupport,
     TokenizationRegistry
-} from '../../../../src/vs/editor/common/languages.js';
-import { ILanguageService } from '../../../../src/vs/editor/common/languages/language.js';
-import { IndentAction, IndentationRule } from '../../../../src/vs/editor/common/languages/languageConfiguration.js';
-import { ILanguageConfigurationService } from '../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { NullState } from '../../../../src/vs/editor/common/languages/nullTokenize.js';
-import { EndOfLinePreference, EndOfLineSequence, ITextModel } from '../../../../src/vs/editor/common/model.js';
-import { TextModel } from '../../../../src/vs/editor/common/model/textModel.js';
-import { EditSources } from '../../../../src/vs/editor/common/textModelEditSource.js';
-import { ViewModel } from '../../../../src/vs/editor/common/viewModel/viewModelImpl.js';
-import { OutgoingViewModelEventKind } from '../../../../src/vs/editor/common/viewModelEventDispatcher.js';
+} from '../../../../../src/vs/editor/common/languages.js';
+import { ILanguageService } from '../../../../../src/vs/editor/common/languages/language.js';
+import { IndentAction, IndentationRule } from '../../../../../src/vs/editor/common/languages/languageConfiguration.js';
+import { ILanguageConfigurationService } from '../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { NullState } from '../../../../../src/vs/editor/common/languages/nullTokenize.js';
+import { EndOfLinePreference, EndOfLineSequence, ITextModel } from '../../../../../src/vs/editor/common/model.js';
+import { TextModel } from '../../../../../src/vs/editor/common/model/textModel.js';
+import { EditSources } from '../../../../../src/vs/editor/common/textModelEditSource.js';
+import { ViewModel } from '../../../../../src/vs/editor/common/viewModel/viewModelImpl.js';
+import { OutgoingViewModelEventKind } from '../../../../../src/vs/editor/common/viewModelEventDispatcher.js';
 import { createTextModel, instantiateTextModel, IRelaxedTextModelCreationOptions } from '../../common/testTextModel.js';
 import {
     createCodeEditorServices,

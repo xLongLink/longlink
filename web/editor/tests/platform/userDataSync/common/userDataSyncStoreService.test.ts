@@ -13,19 +13,19 @@ import { isWeb } from '@vswork/core/common/platform.js';
 import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { NullLogService } from '../../../../src/vs/platform/log/common/log.js';
-import { IProductService } from '../../../../src/vs/platform/product/common/productService.js';
-import { IRequestService } from '../../../../src/vs/platform/request/common/request.js';
+import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
+import { IProductService } from '../../../../../src/vs/platform/product/common/productService.js';
+import { IRequestService } from '../../../../../src/vs/platform/request/common/request.js';
 import {
     IUserDataSyncStoreService,
     SyncResource,
     UserDataSyncErrorCode,
     UserDataSyncStoreError
-} from '../../../../src/vs/platform/userDataSync/common/userDataSync.js';
+} from '../../../../../src/vs/platform/userDataSync/common/userDataSync.js';
 import {
     RequestsSession,
     UserDataSyncStoreService
-} from '../../../../src/vs/platform/userDataSync/common/userDataSyncStoreService.js';
+} from '../../../../../src/vs/platform/userDataSync/common/userDataSyncStoreService.js';
 import { UserDataSyncClient, UserDataSyncTestServer } from './userDataSyncClient.js';
 
 suite('UserDataSyncStoreService', () => {

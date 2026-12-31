@@ -19,7 +19,7 @@ import {
     IPortsTableCell,
     IPortsTableCellTemplateData,
     PortsTableCellRenderer
-} from '../../../../../src/vs/workbench/contrib/remote/browser/portsTable.js';
+} from '../../../../../../src/vs/workbench/contrib/remote/browser/portsTable.js';
 import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 
 interface ITestPort {

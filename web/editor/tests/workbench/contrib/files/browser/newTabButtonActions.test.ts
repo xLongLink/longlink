@@ -12,23 +12,23 @@ import { Action2 } from '@vswork/platform/actions/common/actions.js';
 import { ContextKeyExpression, ContextKeyValue, IContext } from '@vswork/platform/contextkey/common/contextkey.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { NEW_TAB_BUTTON_SETTING } from '../../../../../src/vs/workbench/browser/parts/editor/newTabButton.js';
-import { IEditorCommandsContext } from '../../../../../src/vs/workbench/common/editor.js';
+import { NEW_TAB_BUTTON_SETTING } from '../../../../../../src/vs/workbench/browser/parts/editor/newTabButton.js';
+import { IEditorCommandsContext } from '../../../../../../src/vs/workbench/common/editor.js';
 import {
     NewMarkdownDocumentFromNewTabButtonAction,
     NewUntitledFileFromNewTabButtonAction
-} from '../../../../../src/vs/workbench/contrib/files/browser/newTabButtonActions.js';
-import { IEditorGroup, IEditorGroupsService } from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '../../../../../../src/vs/workbench/contrib/files/browser/newTabButtonActions.js';
+import { IEditorGroup, IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     IEditorResolverService,
     RegisteredEditorInfo
-} from '../../../../../src/vs/workbench/services/editor/common/editorResolverService.js';
-import { IEditorService } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IUntitledTextEditorModel } from '../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorModel.js';
+} from '../../../../../../src/vs/workbench/services/editor/common/editorResolverService.js';
+import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { IUntitledTextEditorModel } from '../../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorModel.js';
 import {
     INewUntitledTextEditorOptions,
     IUntitledTextEditorService
-} from '../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorService.js';
+} from '../../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorService.js';
 
 suite('New tab button entries', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

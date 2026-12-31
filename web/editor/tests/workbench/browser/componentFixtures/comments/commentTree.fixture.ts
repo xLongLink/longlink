@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as dom from '@vswork/core/browser/dom.js';
-import { ITreeNode } from '@vswork/core/browser/ui/tree/tree.js';
+import { ITreeNode } from '@vswork/ui/base/tree/tree.js';
 import { toDisposable } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { upcastPartial } from '@vswork/core/tests/common/mock.js';
@@ -12,9 +12,9 @@ import { Comment, CommentThread } from '@vswork/editor/common/languages.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { CommentNodeRenderer, CommentsMenus } from '../../../../../src/vs/workbench/contrib/comments/browser/commentsTreeViewer.js';
-import { CommentNode } from '../../../../../src/vs/workbench/contrib/comments/common/commentModel.js';
-import { COMMENTS_SECTION } from '../../../../../src/vs/workbench/contrib/comments/common/commentsConfiguration.js';
+import { CommentNodeRenderer, CommentsMenus } from '../../../../../../src/vs/workbench/contrib/comments/browser/commentsTreeViewer.js';
+import { CommentNode } from '../../../../../../src/vs/workbench/contrib/comments/common/commentModel.js';
+import { COMMENTS_SECTION } from '../../../../../../src/vs/workbench/contrib/comments/common/commentsConfiguration.js';
 import {
     ComponentFixtureContext,
     createEditorServices,
@@ -23,7 +23,7 @@ import {
     registerWorkbenchServices
 } from '../fixtureUtils.js';
 
-import '../../../../../src/vs/workbench/contrib/comments/browser/media/panel.css';
+import '../../../../../../src/vs/workbench/contrib/comments/browser/media/panel.css';
 
 function wrapAsTreeNode(element: CommentNode): ITreeNode<CommentNode> {
     return {

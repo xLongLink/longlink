@@ -18,8 +18,8 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { DecorationsService } from '../../../../../src/vs/workbench/services/decorations/browser/decorationsService.js';
-import { IDecorationData, IDecorationsProvider } from '../../../../../src/vs/workbench/services/decorations/common/decorations.js';
+import { DecorationsService } from '../../../../../../src/vs/workbench/services/decorations/browser/decorationsService.js';
+import { IDecorationData, IDecorationsProvider } from '../../../../../../src/vs/workbench/services/decorations/common/decorations.js';
 
 suite('DecorationsService', function () {
     let service: DecorationsService;

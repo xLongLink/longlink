@@ -32,11 +32,11 @@ import type { Terminal } from '@xterm/xterm';
 import {
     ITerminalQuickFixOptions,
     ITerminalQuickFixService
-} from '../../../../../../src/vs/workbench/contrib/terminalContrib/quickFix/browser/quickFix.js';
+} from '../../../../../../../src/vs/workbench/contrib/terminalContrib/quickFix/browser/quickFix.js';
 import {
     getQuickFixesForCommand,
     TerminalQuickFixAddon
-} from '../../../../../../src/vs/workbench/contrib/terminalContrib/quickFix/browser/quickFixAddon.js';
+} from '../../../../../../../src/vs/workbench/contrib/terminalContrib/quickFix/browser/quickFixAddon.js';
 import {
     freePort,
     FreePortOutputRegex,
@@ -54,7 +54,7 @@ import {
     PwshGeneralErrorOutputRegex,
     pwshUnixCommandNotFoundError,
     PwshUnixCommandNotFoundErrorOutputRegex
-} from '../../../../../../src/vs/workbench/contrib/terminalContrib/quickFix/browser/terminalQuickFixBuiltinActions.js';
+} from '../../../../../../../src/vs/workbench/contrib/terminalContrib/quickFix/browser/terminalQuickFixBuiltinActions.js';
 import { TestStorageService } from '../../../../common/workbenchTestServices.js';
 
 suite('QuickFixAddon', () => {

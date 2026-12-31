@@ -9,11 +9,11 @@ import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { Position } from '../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../src/vs/editor/common/core/range.js';
-import { EndOfLineSequence, PositionAffinity } from '../../../../src/vs/editor/common/model.js';
-import { ViewEventHandler } from '../../../../src/vs/editor/common/viewEventHandler.js';
-import { ViewEvent } from '../../../../src/vs/editor/common/viewEvents.js';
+import { Position } from '../../../../../src/vs/editor/common/core/position.js';
+import { Range } from '../../../../../src/vs/editor/common/core/range.js';
+import { EndOfLineSequence, PositionAffinity } from '../../../../../src/vs/editor/common/model.js';
+import { ViewEventHandler } from '../../../../../src/vs/editor/common/viewEventHandler.js';
+import { ViewEvent } from '../../../../../src/vs/editor/common/viewEvents.js';
 import { createTextModel } from '../../common/testTextModel.js';
 import { createCodeEditorServices, instantiateTestCodeEditor } from '../testCodeEditor.js';
 import { testViewModel } from './testViewModel.js';

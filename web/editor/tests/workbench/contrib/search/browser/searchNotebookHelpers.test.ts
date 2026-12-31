@@ -12,28 +12,28 @@ import { FindMatch, IReadonlyTextBuffer } from '@vswork/editor/common/model.js';
 import { IModelService } from '@vswork/editor/common/services/model.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { CellFindMatchModel } from '../../../../../src/vs/workbench/contrib/notebook/browser/contrib/find/findModel.js';
-import { ICellViewModel } from '../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { INotebookEditorService } from '../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
-import { CellKind } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { CellFindMatchModel } from '../../../../../../src/vs/workbench/contrib/notebook/browser/contrib/find/findModel.js';
+import { ICellViewModel } from '../../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { INotebookEditorService } from '../../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { CellKind } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     CellMatch,
     NotebookCompatibleFileMatch,
     textSearchMatchesToNotebookMatches
-} from '../../../../../src/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModel.js';
-import { INotebookFileInstanceMatch } from '../../../../../src/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModelBase.js';
+} from '../../../../../../src/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModel.js';
+import { INotebookFileInstanceMatch } from '../../../../../../src/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModelBase.js';
 import {
     contentMatchesToTextSearchMatches,
     webviewMatchesToTextSearchMatches
-} from '../../../../../src/vs/workbench/contrib/search/browser/notebookSearch/searchNotebookHelpers.js';
-import { FolderMatchImpl } from '../../../../../src/vs/workbench/contrib/search/browser/searchTreeModel/folderMatch.js';
-import { SearchModelImpl } from '../../../../../src/vs/workbench/contrib/search/browser/searchTreeModel/searchModel.js';
+} from '../../../../../../src/vs/workbench/contrib/search/browser/notebookSearch/searchNotebookHelpers.js';
+import { FolderMatchImpl } from '../../../../../../src/vs/workbench/contrib/search/browser/searchTreeModel/folderMatch.js';
+import { SearchModelImpl } from '../../../../../../src/vs/workbench/contrib/search/browser/searchTreeModel/searchModel.js';
 import {
     IFileMatch,
     ISearchRange,
     ITextSearchMatch,
     QueryType
-} from '../../../../../src/vs/workbench/services/search/common/search.js';
+} from '../../../../../../src/vs/workbench/services/search/common/search.js';
 import { createFileUriFromPathFromRoot, stubModelService, stubNotebookEditorService } from './searchTestCommon.js';
 
 suite('searchNotebookHelpers', () => {

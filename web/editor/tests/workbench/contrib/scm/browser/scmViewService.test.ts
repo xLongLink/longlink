@@ -20,11 +20,11 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { SCMMenus } from '../../../../../src/vs/workbench/contrib/scm/browser/menus.js';
-import { SCMViewService } from '../../../../../src/vs/workbench/contrib/scm/browser/scmViewService.js';
-import { ISCMProvider, ISCMRepository, ISCMService } from '../../../../../src/vs/workbench/contrib/scm/common/scm.js';
-import { IEditorService } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IExtensionService } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+import { SCMMenus } from '../../../../../../src/vs/workbench/contrib/scm/browser/menus.js';
+import { SCMViewService } from '../../../../../../src/vs/workbench/contrib/scm/browser/scmViewService.js';
+import { ISCMProvider, ISCMRepository, ISCMService } from '../../../../../../src/vs/workbench/contrib/scm/common/scm.js';
+import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { IExtensionService } from '../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 import { TestFileEditorInput, workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 import { TestStorageService } from '../../../common/workbenchTestServices.js';
 

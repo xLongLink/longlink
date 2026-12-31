@@ -23,8 +23,8 @@ import { MarkerService } from '@vswork/platform/markers/common/markerService.js'
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { UserSettingsRenderer } from '../../../../../src/vs/workbench/contrib/preferences/browser/preferencesRenderers.js';
-import { SettingsEditorModel } from '../../../../../src/vs/workbench/services/preferences/common/preferencesModels.js';
+import { UserSettingsRenderer } from '../../../../../../src/vs/workbench/contrib/preferences/browser/preferencesRenderers.js';
+import { SettingsEditorModel } from '../../../../../../src/vs/workbench/services/preferences/common/preferencesModels.js';
 import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 
 suite('Settings JSON policy descriptions', () => {

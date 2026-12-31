@@ -6,7 +6,7 @@
 import assert from 'assert';
 
 import { Dimension } from '@vswork/core/browser/dom.js';
-import { BreadcrumbsWidget } from '@vswork/core/browser/ui/breadcrumbs/breadcrumbsWidget.js';
+import { BreadcrumbsWidget } from '@vswork/ui/base/breadcrumbs/breadcrumbsWidget.js';
 import { mainWindow } from '@vswork/core/browser/window.js';
 import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
 import { Event } from '@vswork/core/common/event.js';
@@ -25,22 +25,22 @@ import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInpu
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { restore, SinonSpy, spy, stub } from 'sinon';
 
-import { BreadcrumbsService, IBreadcrumbsService } from '../../../../../src/vs/workbench/browser/parts/editor/breadcrumbs.js';
+import { BreadcrumbsService, IBreadcrumbsService } from '../../../../../../src/vs/workbench/browser/parts/editor/breadcrumbs.js';
 import {
     BreadcrumbsControl,
     BreadcrumbsControlFactory,
     IBreadcrumbsControlOptions
-} from '../../../../../src/vs/workbench/browser/parts/editor/breadcrumbsControl.js';
-import { BreadcrumbsPicker } from '../../../../../src/vs/workbench/browser/parts/editor/breadcrumbsPicker.js';
-import { IEditorGroupsView, IEditorGroupView } from '../../../../../src/vs/workbench/browser/parts/editor/editor.js';
-import { IEditorPartOptions, IVisibleEditorPane } from '../../../../../src/vs/workbench/common/editor.js';
-import { IEditorGroupsService } from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IOutline, IOutlineService } from '../../../../../src/vs/workbench/services/outline/browser/outline.js';
+} from '../../../../../../src/vs/workbench/browser/parts/editor/breadcrumbsControl.js';
+import { BreadcrumbsPicker } from '../../../../../../src/vs/workbench/browser/parts/editor/breadcrumbsPicker.js';
+import { IEditorGroupsView, IEditorGroupView } from '../../../../../../src/vs/workbench/browser/parts/editor/editor.js';
+import { IEditorPartOptions, IVisibleEditorPane } from '../../../../../../src/vs/workbench/common/editor.js';
+import { IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { IOutline, IOutlineService } from '../../../../../../src/vs/workbench/services/outline/browser/outline.js';
 import {
     IWorkspaceFolderLabelService,
     WorkspaceFolderLabelService
-} from '../../../../../src/vs/workbench/services/workspaces/common/workspaceFolderLabelService.js';
+} from '../../../../../../src/vs/workbench/services/workspaces/common/workspaceFolderLabelService.js';
 import { createFileStat, TestFileService } from '../../../common/workbenchTestServices.js';
 import { TestFileEditorInput, workbenchInstantiationService } from '../../workbenchTestServices.js';
 

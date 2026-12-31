@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { asPromise } from '../../../../src/vs/base/common/async.js';
-import { CancellationTokenSource } from '../../../../src/vs/base/common/cancellation.js';
-import { handleAsync } from '../../../../src/vs/base/common/errors.js';
-import { DisposableStore } from '../../../../src/vs/base/common/lifecycle.js';
+import { asPromise } from '../../../../../src/vs/base/common/async.js';
+import { CancellationTokenSource } from '../../../../../src/vs/base/common/cancellation.js';
+import { handleAsync } from '../../../../../src/vs/base/common/errors.js';
+import { DisposableStore } from '../../../../../src/vs/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../utils.js';
 import {
     createRecordingRealTimeApi,

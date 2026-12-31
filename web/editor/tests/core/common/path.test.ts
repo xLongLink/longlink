@@ -29,9 +29,9 @@
 
 import assert from 'assert';
 
-import * as path from '../../../src/vs/base/common/path.js';
-import { isWeb, isWindows } from '../../../src/vs/base/common/platform.js';
-import * as process from '../../../src/vs/base/common/process.js';
+import * as path from '../../../../src/vs/base/common/path.js';
+import { isWeb, isWindows } from '../../../../src/vs/base/common/platform.js';
+import * as process from '../../../../src/vs/base/common/process.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 suite('Paths (Node Implementation)', () => {

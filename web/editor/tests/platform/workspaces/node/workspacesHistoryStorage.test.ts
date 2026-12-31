@@ -10,8 +10,8 @@ import { join } from '@vswork/core/common/path.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { NullLogService } from '../../../../src/vs/platform/log/common/log.js';
-import { IWorkspaceIdentifier } from '../../../../src/vs/platform/workspace/common/workspace.js';
+import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
+import { IWorkspaceIdentifier } from '../../../../../src/vs/platform/workspace/common/workspace.js';
 import {
     IRecentFolder,
     IRecentlyOpened,
@@ -19,7 +19,7 @@ import {
     isRecentFolder,
     restoreRecentlyOpened,
     toStoreData
-} from '../../../../src/vs/platform/workspaces/common/workspaces.js';
+} from '../../../../../src/vs/platform/workspaces/common/workspaces.js';
 
 suite('History Storage', () => {
     function toWorkspace(uri: URI): IWorkspaceIdentifier {

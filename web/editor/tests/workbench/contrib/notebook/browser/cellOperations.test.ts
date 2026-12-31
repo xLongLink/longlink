@@ -13,7 +13,7 @@ import { Range } from '@vswork/editor/common/core/range.js';
 import { ILanguageService } from '@vswork/editor/common/languages/language.js';
 import { ValidAnnotatedEditOperation } from '@vswork/editor/common/model.js';
 
-import { ResourceNotebookCellEdit } from '../../../../../src/vs/workbench/contrib/bulkEdit/browser/bulkCellEdits.js';
+import { ResourceNotebookCellEdit } from '../../../../../../src/vs/workbench/contrib/bulkEdit/browser/bulkCellEdits.js';
 import {
     changeCellToKind,
     computeCellLinesContents,
@@ -22,12 +22,12 @@ import {
     joinNotebookCells,
     moveCellRange,
     runDeleteAction
-} from '../../../../../src/vs/workbench/contrib/notebook/browser/controller/cellOperations.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/browser/controller/cellOperations.js';
 import {
     FoldingModel,
     updateFoldingStateAtIndex
-} from '../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
-import { CellEditType, CellKind, SelectionStateType } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
+} from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
+import { CellEditType, CellKind, SelectionStateType } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import { withTestNotebook } from './testNotebookEditor.js';
 
 suite('CellOperations', () => {

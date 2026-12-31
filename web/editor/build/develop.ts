@@ -11,7 +11,7 @@ import { getResourcePaths } from './workbench/resources';
 import { compileBrowser } from './workbench/standalone';
 
 const root = resolve(import.meta.dir, '..');
-const source = resolve(root, 'src');
+const source = resolve(root, '../src');
 const artcraft = resolve(root, '.build/dev/out/vs/artcraft');
 
 async function installEditors() {
@@ -103,8 +103,10 @@ export async function develop() {
     void watchBuild(source, async (changes) => {
         if (!changes.length) return;
         const files = changes.map((file) => relative(source, file).replaceAll('\\', '/'));
-        const workbenchChanged = files.some((file) => file.startsWith('vs/'));
-        const clientChanged = files.some((file) => !file.startsWith('vs/'));
+        const isWorkbench = (file: string) => file.startsWith('vs/') || file.startsWith('ui/');
+        const workbenchChanged = files.some(isWorkbench);
+        const clientChanged = files.some((file) => !file.includes('/') && /\.(ts|js|html)$/.test(file));
+        if (!workbenchChanged && !clientChanged) return;
         const [nextClient, nextBundles] = await Promise.all([
             clientChanged ? workspace() : undefined,
             workbenchChanged && (bundles || clients.size) ? editor() : undefined

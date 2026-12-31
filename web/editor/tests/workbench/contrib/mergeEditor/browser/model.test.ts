@@ -21,10 +21,10 @@ import {
     IMergeDiffComputerResult,
     toLineRange,
     toRangeMapping
-} from '../../../../../src/vs/workbench/contrib/mergeEditor/browser/model/diffComputer.js';
-import { DetailedLineRangeMapping } from '../../../../../src/vs/workbench/contrib/mergeEditor/browser/model/mapping.js';
-import { MergeEditorModel } from '../../../../../src/vs/workbench/contrib/mergeEditor/browser/model/mergeEditorModel.js';
-import { MergeEditorTelemetry } from '../../../../../src/vs/workbench/contrib/mergeEditor/browser/telemetry.js';
+} from '../../../../../../src/vs/workbench/contrib/mergeEditor/browser/model/diffComputer.js';
+import { DetailedLineRangeMapping } from '../../../../../../src/vs/workbench/contrib/mergeEditor/browser/model/mapping.js';
+import { MergeEditorModel } from '../../../../../../src/vs/workbench/contrib/mergeEditor/browser/model/mergeEditorModel.js';
+import { MergeEditorTelemetry } from '../../../../../../src/vs/workbench/contrib/mergeEditor/browser/telemetry.js';
 
 suite('merge editor model', () => {
     // todo: renable when failing case is found https://github.com/microsoft/vscode/pull/190444#issuecomment-1678151428

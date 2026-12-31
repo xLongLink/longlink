@@ -33,11 +33,11 @@ import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
 import { UndoRedoService } from '@vswork/platform/undoRedo/common/undoRedoService.js';
 
-import { EditorModel } from '../../../../../src/vs/workbench/common/editor/editorModel.js';
-import { BaseTextEditorModel } from '../../../../../src/vs/workbench/common/editor/textEditorModel.js';
-import { IEditorService } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../../../../src/vs/workbench/services/environment/common/environmentService.js';
-import { LanguageDetectionService } from '../../../../../src/vs/workbench/services/languageDetection/browser/languageDetectionWorkerServiceImpl.js';
+import { EditorModel } from '../../../../../../src/vs/workbench/common/editor/editorModel.js';
+import { BaseTextEditorModel } from '../../../../../../src/vs/workbench/common/editor/textEditorModel.js';
+import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
+import { LanguageDetectionService } from '../../../../../../src/vs/workbench/services/languageDetection/browser/languageDetectionWorkerServiceImpl.js';
 import { TestStorageService, TestTextResourcePropertiesService } from '../../../common/workbenchTestServices.js';
 import { TestEditorService, TestEnvironmentService } from '../../workbenchTestServices.js';
 

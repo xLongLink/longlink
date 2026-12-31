@@ -25,15 +25,15 @@ import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptor
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { whenEditorClosed } from '../../../../../src/vs/workbench/browser/editor.js';
+import { whenEditorClosed } from '../../../../../../src/vs/workbench/browser/editor.js';
 import {
     DEFAULT_EDITOR_PART_OPTIONS,
     fillActiveEditorSelection,
     IEditorGroupViewOptions
-} from '../../../../../src/vs/workbench/browser/parts/editor/editor.js';
-import { EditorGroupView } from '../../../../../src/vs/workbench/browser/parts/editor/editorGroupView.js';
-import { TextEditorPaneSelection } from '../../../../../src/vs/workbench/browser/parts/editor/textEditor.js';
-import { ActiveEditorContext } from '../../../../../src/vs/workbench/common/contextkeys.js';
+} from '../../../../../../src/vs/workbench/browser/parts/editor/editor.js';
+import { EditorGroupView } from '../../../../../../src/vs/workbench/browser/parts/editor/editorGroupView.js';
+import { TextEditorPaneSelection } from '../../../../../../src/vs/workbench/browser/parts/editor/textEditor.js';
+import { ActiveEditorContext } from '../../../../../../src/vs/workbench/common/contextkeys.js';
 import {
     EditorInputCapabilities,
     EditorInputWithOptions,
@@ -56,14 +56,14 @@ import {
     isUntitledResourceEditorInput,
     IUntitledTextResourceEditorInput,
     SideBySideEditor
-} from '../../../../../src/vs/workbench/common/editor.js';
-import { DiffEditorInput } from '../../../../../src/vs/workbench/common/editor/diffEditorInput.js';
-import { EditorInput } from '../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { SideBySideEditorInput } from '../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { EditorService } from '../../../../../src/vs/workbench/services/editor/browser/editorService.js';
-import { IEditorGroup, IEditorGroupsService } from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { UntitledTextEditorInput } from '../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
+} from '../../../../../../src/vs/workbench/common/editor.js';
+import { DiffEditorInput } from '../../../../../../src/vs/workbench/common/editor/diffEditorInput.js';
+import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '../../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { EditorService } from '../../../../../../src/vs/workbench/services/editor/browser/editorService.js';
+import { IEditorGroup, IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { UntitledTextEditorInput } from '../../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
 import {
     createEditorPart,
     createEditorParts,

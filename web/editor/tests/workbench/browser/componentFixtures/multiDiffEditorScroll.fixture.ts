@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as dom from '@vswork/core/browser/dom.js';
-import { Button, IButtonStyles } from '@vswork/core/browser/ui/button/button.js';
+import { Button, IButtonStyles } from '@vswork/ui/base/button/button.js';
 import { getErrorMessage } from '@vswork/core/common/errors.js';
 import { ValueWithChangeEvent } from '@vswork/core/common/event.js';
 import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';

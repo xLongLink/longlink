@@ -8,8 +8,8 @@ import assert from 'assert';
 import { mainWindow } from '@vswork/core/browser/window.js';
 import { Emitter, Event } from '@vswork/core/common/event.js';
 
-import '../../../../../src/vs/workbench/browser/media/style.css';
-import '../../../../../src/vs/workbench/browser/parts/titlebar/media/titlebarpart.css';
+import '../../../../../../src/vs/workbench/browser/media/style.css';
+import '../../../../../../src/vs/workbench/browser/parts/titlebar/media/titlebarpart.css';
 import { Codicon } from '@vswork/core/common/codicons.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
@@ -25,11 +25,11 @@ import {
 } from '@vswork/platform/workspace/common/folderLocations.js';
 import { IWorkspaceContextService, Workspace, WorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
 
-import { defaultWindowTitle, WindowTitle } from '../../../../../src/vs/workbench/browser/parts/titlebar/windowTitle.js';
-import { EditorInput } from '../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { IEditorService } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IUserDataProfileService } from '../../../../../src/vs/workbench/services/userDataProfile/common/userDataProfile.js';
-import { IViewsService } from '../../../../../src/vs/workbench/services/views/common/viewsService.js';
+import { defaultWindowTitle, WindowTitle } from '../../../../../../src/vs/workbench/browser/parts/titlebar/windowTitle.js';
+import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
+import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { IUserDataProfileService } from '../../../../../../src/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { IViewsService } from '../../../../../../src/vs/workbench/services/views/common/viewsService.js';
 import { TestContextService } from '../../../common/workbenchTestServices.js';
 import { TestViewsService, workbenchInstantiationService } from '../../workbenchTestServices.js';
 

@@ -13,12 +13,12 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
 import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
 
-import { EditorPart } from '../../../src/vs/workbench/browser/parts/editor/editorPart.js';
-import { WorkbenchContributionsRegistry, WorkbenchPhase } from '../../../src/vs/workbench/common/contributions.js';
-import { EditorService } from '../../../src/vs/workbench/services/editor/browser/editorService.js';
-import { IEditorGroupsService } from '../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService, SIDE_GROUP } from '../../../src/vs/workbench/services/editor/common/editorService.js';
-import { LifecyclePhase } from '../../../src/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { EditorPart } from '../../../../src/vs/workbench/browser/parts/editor/editorPart.js';
+import { WorkbenchContributionsRegistry, WorkbenchPhase } from '../../../../src/vs/workbench/common/contributions.js';
+import { EditorService } from '../../../../src/vs/workbench/services/editor/browser/editorService.js';
+import { IEditorGroupsService } from '../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService, SIDE_GROUP } from '../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { LifecyclePhase } from '../../../../src/vs/workbench/services/lifecycle/common/lifecycle.js';
 import {
     createEditorPart,
     ITestInstantiationService,

@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import * as uuid from '../../../src/vs/base/common/uuid.js';
+import * as uuid from '../../../../src/vs/base/common/uuid.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 suite('UUID', () => {

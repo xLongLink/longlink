@@ -24,7 +24,7 @@ import {
     IWorkspaceTrustRequestService
 } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { OpenerValidatorContributions } from '../../../../../src/vs/workbench/contrib/url/browser/trustedDomainsValidator.js';
+import { OpenerValidatorContributions } from '../../../../../../src/vs/workbench/contrib/url/browser/trustedDomainsValidator.js';
 import { MockTrustedDomainService } from './mockTrustedDomainService.js';
 
 suite('OpenerValidatorContributions', () => {

@@ -24,13 +24,13 @@ import {
     MainThreadCommandsShape,
     MainThreadTreeViewsShape,
     TreeChildrenGroupDto
-} from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostCommands } from '../../../../src/vs/workbench/api/common/extHostCommands.js';
-import { IExtHostTelemetry } from '../../../../src/vs/workbench/api/common/extHostTelemetry.js';
-import { ExtHostTreeViews } from '../../../../src/vs/workbench/api/common/extHostTreeViews.js';
-import { DataTransferItem, TreeItem as ExtHostTreeItem } from '../../../../src/vs/workbench/api/common/extHostTypes.js';
-import { IRevealOptions, ITreeItem, TreeCommand, TreeItemCollapsibleState } from '../../../../src/vs/workbench/common/views.js';
-import { nullExtensionDescription as extensionsDescription } from '../../../../src/vs/workbench/services/extensions/common/extensions.js';
+} from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostCommands } from '../../../../../src/vs/workbench/api/common/extHostCommands.js';
+import { IExtHostTelemetry } from '../../../../../src/vs/workbench/api/common/extHostTelemetry.js';
+import { ExtHostTreeViews } from '../../../../../src/vs/workbench/api/common/extHostTreeViews.js';
+import { DataTransferItem, TreeItem as ExtHostTreeItem } from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
+import { IRevealOptions, ITreeItem, TreeCommand, TreeItemCollapsibleState } from '../../../../../src/vs/workbench/common/views.js';
+import { nullExtensionDescription as extensionsDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 import { TestRPCProtocol } from '../common/testRPCProtocol.js';
 
 function unBatchChildren(result: TreeChildrenGroupDto[] | undefined): readonly ITreeItem[] | undefined {

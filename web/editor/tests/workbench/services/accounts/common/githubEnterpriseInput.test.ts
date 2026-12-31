@@ -10,7 +10,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import {
     GheParseResultKind,
     parseGheInstanceInput
-} from '../../../../../src/vs/workbench/services/accounts/common/githubEnterprise.js';
+} from '../../../../../../src/vs/workbench/services/accounts/common/githubEnterprise.js';
 
 suite('parseGheInstanceInput', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

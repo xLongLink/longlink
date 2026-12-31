@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { builtinLanguages } from '../../../src/vs/workbench/services/language/common/builtinLanguages.ts';
+import { builtinLanguages } from '../../../../src/vs/workbench/services/language/common/builtinLanguages.ts';
 import { addVSWorkIcons, type Icon } from './vswork-icons.mts';
 
 type Mapping = { extensions?: string[]; fileNames?: string[]; filenamePatterns?: string[] };
@@ -56,7 +56,7 @@ const inheritIconFromLanguage: Associations = {
     skill: 'markdown'
 };
 
-const root = path.resolve(import.meta.dirname, '../../../src/vs/workbench/services/themes/media/theme-seti');
+const root = path.resolve(import.meta.dirname, '../../../../src/vs/workbench/services/themes/media/theme-seti');
 const checkout = path.resolve(import.meta.dirname, '../../../../seti-ui');
 const remote = process.argv.includes('--github');
 

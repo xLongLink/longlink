@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { setFullscreen } from '@vswork/core/browser/browser.js';
 import { $, append } from '@vswork/core/browser/dom.js';
-import { ActionViewItem } from '@vswork/core/browser/ui/actionbar/actionViewItems.js';
+import { ActionViewItem } from '@vswork/ui/base/actionbar/actionViewItems.js';
 import { CodeWindow, mainWindow } from '@vswork/core/browser/window.js';
 import { timeout } from '@vswork/core/common/async.js';
 import { Emitter, Event } from '@vswork/core/common/event.js';
@@ -44,20 +44,20 @@ import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IUpdateService, StateType } from '@vswork/platform/update/common/update.js';
 import { getMenuBarVisibility, hasNativeMenu } from '@vswork/platform/window/common/window.js';
 
-import { CustomMenubarControl } from '../../../../../src/vs/workbench/browser/parts/titlebar/menubarControl.js';
-import { BrowserTitlebarPart } from '../../../../../src/vs/workbench/browser/parts/titlebar/titlebarPart.js';
-import { WindowTitle } from '../../../../../src/vs/workbench/browser/parts/titlebar/windowTitle.js';
-import { ACCOUNTS_ACTIVITY_ID } from '../../../../../src/vs/workbench/common/activity.js';
-import { IEditorPartOptions } from '../../../../../src/vs/workbench/common/editor.js';
+import { CustomMenubarControl } from '../../../../../../src/vs/workbench/browser/parts/titlebar/menubarControl.js';
+import { BrowserTitlebarPart } from '../../../../../../src/vs/workbench/browser/parts/titlebar/titlebarPart.js';
+import { WindowTitle } from '../../../../../../src/vs/workbench/browser/parts/titlebar/windowTitle.js';
+import { ACCOUNTS_ACTIVITY_ID } from '../../../../../../src/vs/workbench/common/activity.js';
+import { IEditorPartOptions } from '../../../../../../src/vs/workbench/common/editor.js';
 import {
     MODERN_UI_INACTIVE_SHELL_BACKGROUND,
     MODERN_UI_SHELL_BACKGROUND,
     TITLE_BAR_ACTIVE_BACKGROUND,
     TITLE_BAR_INACTIVE_BACKGROUND
-} from '../../../../../src/vs/workbench/common/theme.js';
-import { IActivityService } from '../../../../../src/vs/workbench/services/activity/common/activity.js';
-import { IEditorGroupsContainer } from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IHostService } from '../../../../../src/vs/workbench/services/host/browser/host.js';
+} from '../../../../../../src/vs/workbench/common/theme.js';
+import { IActivityService } from '../../../../../../src/vs/workbench/services/activity/common/activity.js';
+import { IEditorGroupsContainer } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IHostService } from '../../../../../../src/vs/workbench/services/host/browser/host.js';
 import {
     ActivityBarPosition,
     EditorActionsLocation,
@@ -66,7 +66,7 @@ import {
     IWorkbenchLayoutService,
     Parts,
     shouldShowCustomTitleBar
-} from '../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
+} from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
 import { TestActivityService } from '../../../common/workbenchTestServices.js';
 import {
     TestContextMenuService,

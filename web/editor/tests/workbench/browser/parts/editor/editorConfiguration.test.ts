@@ -18,16 +18,16 @@ import { TestAccessibilityService } from '@vswork/platform/tests/accessibility/c
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import sinon from 'sinon';
 
-import { DynamicEditorConfigurations } from '../../../../../src/vs/workbench/browser/parts/editor/editorConfiguration.js';
-import { DEFAULT_EDITOR_ASSOCIATION } from '../../../../../src/vs/workbench/common/editor.js';
+import { DynamicEditorConfigurations } from '../../../../../../src/vs/workbench/browser/parts/editor/editorConfiguration.js';
+import { DEFAULT_EDITOR_ASSOCIATION } from '../../../../../../src/vs/workbench/common/editor.js';
 import {
     diffEditorsAssociationsSettingId,
     editorsAssociationsSettingId,
     IEditorResolverService,
     markdownDefaultEditorAgentsWindowSettingId,
     MarkdownDefaultEditorMode
-} from '../../../../../src/vs/workbench/services/editor/common/editorResolverService.js';
-import { IWorkbenchEnvironmentService } from '../../../../../src/vs/workbench/services/environment/common/environmentService.js';
+} from '../../../../../../src/vs/workbench/services/editor/common/editorResolverService.js';
+import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
 import { TestExtensionService } from '../../../common/workbenchTestServices.js';
 
 suite('DynamicEditorConfigurations', () => {

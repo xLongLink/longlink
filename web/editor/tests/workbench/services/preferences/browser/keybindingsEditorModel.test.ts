@@ -19,9 +19,9 @@ import { ResolvedKeybindingItem } from '@vswork/platform/keybinding/common/resol
 import { USLayoutResolvedKeybinding } from '@vswork/platform/keybinding/common/usLayoutResolvedKeybinding.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { IExtensionService } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { KeybindingsEditorModel } from '../../../../../src/vs/workbench/services/preferences/browser/keybindingsEditorModel.js';
-import { IKeybindingItemEntry } from '../../../../../src/vs/workbench/services/preferences/common/preferences.js';
+import { IExtensionService } from '../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+import { KeybindingsEditorModel } from '../../../../../../src/vs/workbench/services/preferences/browser/keybindingsEditorModel.js';
+import { IKeybindingItemEntry } from '../../../../../../src/vs/workbench/services/preferences/common/preferences.js';
 
 interface Modifiers {
     metaKey?: boolean;

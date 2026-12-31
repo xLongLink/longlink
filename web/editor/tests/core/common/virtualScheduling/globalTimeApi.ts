@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDisposable } from '../../../../src/vs/base/common/lifecycle.js';
+import { IDisposable } from '../../../../../src/vs/base/common/lifecycle.js';
 import { captureGlobalTimeApi, realTimeApi, TimeApi } from './timeApi.js';
 
 /** Cast through `unknown` so we don't widen our typed `TimeApi` shapes to `any`. */

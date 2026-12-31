@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { $ } from '../../../../../src/vs/base/browser/dom.js';
-import '../../../../../src/vs/base/browser/ui/codicons/codiconStyles.js';
-import { IconLabel } from '../../../../../src/vs/base/browser/ui/iconLabel/iconLabel.js';
-import { pixelSpinnerIcon } from '../../../../../src/vs/base/browser/ui/pixelSpinner/pixelSpinner.js';
-import { mainWindow } from '../../../../../src/vs/base/browser/window.js';
-import { Codicon } from '../../../../../src/vs/base/common/codicons.js';
-import { toDisposable } from '../../../../../src/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '../../../../../src/vs/base/common/themables.js';
-import { URI } from '../../../../../src/vs/base/common/uri.js';
+import { $ } from '../../../../../../src/vs/base/browser/dom.js';
+import '../../../../../../src/ui/base/codicons/codiconStyles.js';
+import { IconLabel } from '../../../../../../src/ui/base/iconLabel/iconLabel.js';
+import { pixelSpinnerIcon } from '../../../../../../src/ui/base/pixelSpinner/pixelSpinner.js';
+import { mainWindow } from '../../../../../../src/vs/base/browser/window.js';
+import { Codicon } from '../../../../../../src/vs/base/common/codicons.js';
+import { toDisposable } from '../../../../../../src/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '../../../../../../src/vs/base/common/themables.js';
+import { URI } from '../../../../../../src/vs/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 
 suite('IconLabel', () => {

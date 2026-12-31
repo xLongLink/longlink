@@ -15,10 +15,10 @@ import {
     IResolvedTextEditorConfiguration,
     ITextEditorConfigurationUpdate,
     MainThreadTextEditorsShape
-} from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostDocumentData } from '../../../../src/vs/workbench/api/common/extHostDocumentData.js';
-import { ExtHostTextEditor, ExtHostTextEditorOptions } from '../../../../src/vs/workbench/api/common/extHostTextEditor.js';
-import { Range, TextEditorLineNumbersStyle } from '../../../../src/vs/workbench/api/common/extHostTypes.js';
+} from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostDocumentData } from '../../../../../src/vs/workbench/api/common/extHostDocumentData.js';
+import { ExtHostTextEditor, ExtHostTextEditorOptions } from '../../../../../src/vs/workbench/api/common/extHostTextEditor.js';
+import { Range, TextEditorLineNumbersStyle } from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
 
 suite('ExtHostTextEditor', () => {
     let editor: ExtHostTextEditor;

@@ -83,16 +83,16 @@ import {
     WorkspaceTrustUriResponse
 } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { GroupIdentifier, IRevertOptions, ISaveOptions, SaveReason } from '../../../src/vs/workbench/common/editor.js';
-import { EditorInput } from '../../../src/vs/workbench/common/editor/editorInput.js';
-import { IActivity, IActivityService, IViewTitleBadge } from '../../../src/vs/workbench/services/activity/common/activity.js';
-import { NullExtensionService } from '../../../src/vs/workbench/services/extensions/common/extensions.js';
+import { GroupIdentifier, IRevertOptions, ISaveOptions, SaveReason } from '../../../../src/vs/workbench/common/editor.js';
+import { EditorInput } from '../../../../src/vs/workbench/common/editor/editorInput.js';
+import { IActivity, IActivityService, IViewTitleBadge } from '../../../../src/vs/workbench/services/activity/common/activity.js';
+import { NullExtensionService } from '../../../../src/vs/workbench/services/extensions/common/extensions.js';
 import {
     IAutoSaveConfiguration,
     IAutoSaveMode,
     IFilesConfigurationService
-} from '../../../src/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
-import { IHistoryService } from '../../../src/vs/workbench/services/history/common/history.js';
+} from '../../../../src/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { IHistoryService } from '../../../../src/vs/workbench/services/history/common/history.js';
 import {
     BeforeShutdownErrorEvent,
     ILifecycleService,
@@ -101,15 +101,15 @@ import {
     ShutdownReason,
     StartupKind,
     WillShutdownEvent
-} from '../../../src/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { IResourceEncoding } from '../../../src/vs/workbench/services/textfile/common/textfiles.js';
-import { IUserDataProfileService } from '../../../src/vs/workbench/services/userDataProfile/common/userDataProfile.js';
-import { IStoredFileWorkingCopySaveEvent } from '../../../src/vs/workbench/services/workingCopy/common/storedFileWorkingCopy.js';
+} from '../../../../src/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IResourceEncoding } from '../../../../src/vs/workbench/services/textfile/common/textfiles.js';
+import { IUserDataProfileService } from '../../../../src/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { IStoredFileWorkingCopySaveEvent } from '../../../../src/vs/workbench/services/workingCopy/common/storedFileWorkingCopy.js';
 import {
     IWorkingCopy,
     IWorkingCopyBackup,
     WorkingCopyCapabilities
-} from '../../../src/vs/workbench/services/workingCopy/common/workingCopy.js';
+} from '../../../../src/vs/workbench/services/workingCopy/common/workingCopy.js';
 import {
     ICopyOperation,
     ICreateFileOperation,
@@ -122,7 +122,7 @@ import {
     IWorkingCopyFileOperationParticipant,
     IWorkingCopyFileService,
     WorkingCopyFileEvent
-} from '../../../src/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
+} from '../../../../src/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
 
 export class TestLoggerService extends AbstractLoggerService {
     constructor(logsHome?: URI) {

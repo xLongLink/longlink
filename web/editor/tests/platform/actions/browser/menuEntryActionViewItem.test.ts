@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { IContextMenuDelegate } from '@vswork/core/browser/contextmenu.js';
 import { $, append, ModifierKeyEmitter } from '@vswork/core/browser/dom.js';
-import { Menu, unthemedMenuStyles } from '@vswork/core/browser/ui/menu/menu.js';
+import { Menu, unthemedMenuStyles } from '@vswork/ui/base/menu/menu.js';
 import { mainWindow } from '@vswork/core/browser/window.js';
 import { Separator, toAction } from '@vswork/core/common/actions.js';
 import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
@@ -18,30 +18,30 @@ import { generateUuid } from '@vswork/core/common/uuid.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IAccessibilityService } from '../../../../src/vs/platform/accessibility/common/accessibility.js';
+import { IAccessibilityService } from '../../../../../src/vs/platform/accessibility/common/accessibility.js';
 import {
     DropdownWithDefaultActionViewItem,
     getFlatContextMenuActions
-} from '../../../../src/vs/platform/actions/browser/menuEntryActionViewItem.js';
-import { IMenuService, MenuId, MenuItemAction, SubmenuItemAction } from '../../../../src/vs/platform/actions/common/actions.js';
-import { ICommandService } from '../../../../src/vs/platform/commands/common/commands.js';
-import { ContextKeyExpr, ContextKeyExpression, IContextKeyService } from '../../../../src/vs/platform/contextkey/common/contextkey.js';
-import { ContextMenuService } from '../../../../src/vs/platform/contextview/browser/contextMenuService.js';
+} from '../../../../../src/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { IMenuService, MenuId, MenuItemAction, SubmenuItemAction } from '../../../../../src/vs/platform/actions/common/actions.js';
+import { ICommandService } from '../../../../../src/vs/platform/commands/common/commands.js';
+import { ContextKeyExpr, ContextKeyExpression, IContextKeyService } from '../../../../../src/vs/platform/contextkey/common/contextkey.js';
+import { ContextMenuService } from '../../../../../src/vs/platform/contextview/browser/contextMenuService.js';
 import {
     IContextMenuService,
     IContextViewDelegate,
     IContextViewService
-} from '../../../../src/vs/platform/contextview/browser/contextView.js';
-import { IKeybindingService } from '../../../../src/vs/platform/keybinding/common/keybinding.js';
-import { INotificationService } from '../../../../src/vs/platform/notification/common/notification.js';
+} from '../../../../../src/vs/platform/contextview/browser/contextView.js';
+import { IKeybindingService } from '../../../../../src/vs/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '../../../../../src/vs/platform/notification/common/notification.js';
 import {
     InMemoryStorageService,
     IStorageService,
     StorageScope,
     StorageTarget
-} from '../../../../src/vs/platform/storage/common/storage.js';
-import { NullTelemetryService } from '../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
-import { IThemeService } from '../../../../src/vs/platform/theme/common/themeService.js';
+} from '../../../../../src/vs/platform/storage/common/storage.js';
+import { NullTelemetryService } from '../../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
+import { IThemeService } from '../../../../../src/vs/platform/theme/common/themeService.js';
 import { TestAccessibilityService } from '../../accessibility/common/testAccessibilityService.js';
 import { TestInstantiationService } from '../../instantiation/common/instantiationServiceMock.js';
 import { MockContextKeyService, MockKeybindingService } from '../../keybinding/common/mockKeybindingService.js';

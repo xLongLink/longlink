@@ -21,18 +21,18 @@ import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { MockKeybindingService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 
-import { ConfigureNotificationsPositionAction } from '../../../src/vs/workbench/browser/parts/notifications/notificationsActions.js';
-import { NotificationsCenter } from '../../../src/vs/workbench/browser/parts/notifications/notificationsCenter.js';
+import { ConfigureNotificationsPositionAction } from '../../../../src/vs/workbench/browser/parts/notifications/notificationsActions.js';
+import { NotificationsCenter } from '../../../../src/vs/workbench/browser/parts/notifications/notificationsCenter.js';
 import {
     NotificationAccessibilityProvider,
     NotificationsList
-} from '../../../src/vs/workbench/browser/parts/notifications/notificationsList.js';
+} from '../../../../src/vs/workbench/browser/parts/notifications/notificationsList.js';
 import {
     DEFAULT_NOTIFICATION_ROW_HEIGHT,
     NotificationRenderer,
     onDidChangeNotificationRowHeight,
     setNotificationRowHeight
-} from '../../../src/vs/workbench/browser/parts/notifications/notificationsViewer.js';
+} from '../../../../src/vs/workbench/browser/parts/notifications/notificationsViewer.js';
 import {
     INotificationsFilter,
     INotificationViewItem,
@@ -40,7 +40,7 @@ import {
     NotificationsPosition,
     NotificationsSettings,
     NotificationViewItem
-} from '../../../src/vs/workbench/common/notifications.js';
+} from '../../../../src/vs/workbench/common/notifications.js';
 import { workbenchInstantiationService } from './workbenchTestServices.js';
 
 suite('NotificationsList row height', () => {

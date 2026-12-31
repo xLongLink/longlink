@@ -9,9 +9,9 @@ import {
     BreadcrumbsItem,
     BreadcrumbsWidget,
     IBreadcrumbsWidgetStyles
-} from '../../../../../src/vs/base/browser/ui/breadcrumbs/breadcrumbsWidget.js';
-import { Codicon } from '../../../../../src/vs/base/common/codicons.js';
-import { IDisposable, toDisposable } from '../../../../../src/vs/base/common/lifecycle.js';
+} from '../../../../../../src/ui/base/breadcrumbs/breadcrumbsWidget.js';
+import { Codicon } from '../../../../../../src/vs/base/common/codicons.js';
+import { IDisposable, toDisposable } from '../../../../../../src/vs/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 
 class TestBreadcrumbsItem extends BreadcrumbsItem {

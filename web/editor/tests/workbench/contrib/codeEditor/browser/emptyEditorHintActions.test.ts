@@ -21,21 +21,21 @@ import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.j
 import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetryUtils.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { IVisibleEditorPane } from '../../../../../src/vs/workbench/common/editor.js';
-import { EditorInput } from '../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { EmptyEditorHintActionsWidget } from '../../../../../src/vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyEditorHintActions.js';
+import { IVisibleEditorPane } from '../../../../../../src/vs/workbench/common/editor.js';
+import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
+import { EmptyEditorHintActionsWidget } from '../../../../../../src/vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyEditorHintActions.js';
 import {
     emptyEditorHintOpenInMarkdownEditorSetting,
     EmptyTextEditorHintContentWidget,
     EmptyTextEditorHintContribution
-} from '../../../../../src/vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyTextEditorHintController.js';
-import { IEditorGroup } from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '../../../../../../src/vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyTextEditorHintController.js';
+import { IEditorGroup } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     IEditorResolverService,
     RegisteredEditorInfo
-} from '../../../../../src/vs/workbench/services/editor/common/editorResolverService.js';
-import { IEditorService } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IUntitledDocumentTelemetryService } from '../../../../../src/vs/workbench/services/untitled/common/untitledDocumentTelemetry.js';
+} from '../../../../../../src/vs/workbench/services/editor/common/editorResolverService.js';
+import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { IUntitledDocumentTelemetryService } from '../../../../../../src/vs/workbench/services/untitled/common/untitledDocumentTelemetry.js';
 import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
 
 suite('EmptyEditorHintActionsWidget', () => {

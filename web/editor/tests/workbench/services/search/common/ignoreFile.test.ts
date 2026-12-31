@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IgnoreFile } from '../../../../../src/vs/workbench/services/search/common/ignoreFile.js';
+import { IgnoreFile } from '../../../../../../src/vs/workbench/services/search/common/ignoreFile.js';
 
 function runAssert(
     input: string,

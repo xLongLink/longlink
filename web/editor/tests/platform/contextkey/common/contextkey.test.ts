@@ -7,7 +7,7 @@ import assert from 'assert';
 import { isChromeOS, isLinux, isMacintosh, isWindows } from '@vswork/core/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ContextKeyExpr, ContextKeyExpression, implies } from '../../../../src/vs/platform/contextkey/common/contextkey.js';
+import { ContextKeyExpr, ContextKeyExpression, implies } from '../../../../../src/vs/platform/contextkey/common/contextkey.js';
 import { createContext } from './testContext.js';
 
 suite('ContextKeyExpr', () => {

@@ -12,14 +12,14 @@ import { toDisposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { TreeView } from '../../../src/vs/workbench/browser/parts/views/treeView.js';
+import { TreeView } from '../../../../src/vs/workbench/browser/parts/views/treeView.js';
 import {
     ITreeItem,
     ITreeViewDataProvider,
     IViewDescriptorService,
     TreeItemCollapsibleState
-} from '../../../src/vs/workbench/common/views.js';
-import { ViewDescriptorService } from '../../../src/vs/workbench/services/views/browser/viewDescriptorService.js';
+} from '../../../../src/vs/workbench/common/views.js';
+import { ViewDescriptorService } from '../../../../src/vs/workbench/services/views/browser/viewDescriptorService.js';
 import { workbenchInstantiationService } from './workbenchTestServices.js';
 
 suite('TreeView', function () {

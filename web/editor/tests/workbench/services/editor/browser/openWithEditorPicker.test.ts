@@ -25,21 +25,21 @@ import {
 } from '@vswork/platform/quickinput/common/quickInput.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { EditorPart } from '../../../../../src/vs/workbench/browser/parts/editor/editorPart.js';
-import { DEFAULT_EDITOR_ASSOCIATION, IUntypedEditorInput } from '../../../../../src/vs/workbench/common/editor.js';
-import { EditorResolverService } from '../../../../../src/vs/workbench/services/editor/browser/editorResolverService.js';
+import { EditorPart } from '../../../../../../src/vs/workbench/browser/parts/editor/editorPart.js';
+import { DEFAULT_EDITOR_ASSOCIATION, IUntypedEditorInput } from '../../../../../../src/vs/workbench/common/editor.js';
+import { EditorResolverService } from '../../../../../../src/vs/workbench/services/editor/browser/editorResolverService.js';
 import {
     CONFIGURE_DEFAULT_EDITOR_COMMAND_ID,
     OpenWithEditorPicker
-} from '../../../../../src/vs/workbench/services/editor/browser/openWithEditorPicker.js';
-import { IEditorGroupsService } from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '../../../../../../src/vs/workbench/services/editor/browser/openWithEditorPicker.js';
+import { IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     diffEditorsAssociationsSettingId,
     EditorInputFactoryObject,
     editorsAssociationsSettingId,
     IEditorResolverService,
     RegisteredEditorPriority
-} from '../../../../../src/vs/workbench/services/editor/common/editorResolverService.js';
+} from '../../../../../../src/vs/workbench/services/editor/common/editorResolverService.js';
 import {
     createEditorPart,
     ITestInstantiationService,

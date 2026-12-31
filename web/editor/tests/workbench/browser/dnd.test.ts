@@ -10,8 +10,8 @@ import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { IPoint, IRectangle } from '@vswork/platform/window/common/window.js';
 
-import { getNewWindowBoundsAtDragEnd } from '../../../src/vs/workbench/browser/dnd.js';
-import { IHostService } from '../../../src/vs/workbench/services/host/browser/host.js';
+import { getNewWindowBoundsAtDragEnd } from '../../../../src/vs/workbench/browser/dnd.js';
+import { IHostService } from '../../../../src/vs/workbench/services/host/browser/host.js';
 
 suite('Workbench DnD', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

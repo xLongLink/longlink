@@ -23,22 +23,22 @@ import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeS
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentityService.js';
 
-import { MainThreadWebviewPanels } from '../../../../src/vs/workbench/api/browser/mainThreadWebviewPanels.js';
-import { MainThreadWebviews } from '../../../../src/vs/workbench/api/browser/mainThreadWebviews.js';
-import { ExtHostWebviewPanelsShape, IWebviewContentOptions } from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { isEditorOpenError } from '../../../../src/vs/workbench/common/editor.js';
-import { getResourceToLoad } from '../../../../src/vs/workbench/contrib/webview/browser/resourceLoading.js';
+import { MainThreadWebviewPanels } from '../../../../../src/vs/workbench/api/browser/mainThreadWebviewPanels.js';
+import { MainThreadWebviews } from '../../../../../src/vs/workbench/api/browser/mainThreadWebviews.js';
+import { ExtHostWebviewPanelsShape, IWebviewContentOptions } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { isEditorOpenError } from '../../../../../src/vs/workbench/common/editor.js';
+import { getResourceToLoad } from '../../../../../src/vs/workbench/contrib/webview/browser/resourceLoading.js';
 import {
     IOverlayWebview,
     WebviewContentOptions,
     WebviewExtensionDescription
-} from '../../../../src/vs/workbench/contrib/webview/browser/webview.js';
-import { WebviewInput } from '../../../../src/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
+} from '../../../../../src/vs/workbench/contrib/webview/browser/webview.js';
+import { WebviewInput } from '../../../../../src/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
 import {
     IWebviewWorkbenchService,
     LazilyResolvedWebviewEditorInput
-} from '../../../../src/vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.js';
-import { IExtensionService } from '../../../../src/vs/workbench/services/extensions/common/extensions.js';
+} from '../../../../../src/vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.js';
+import { IExtensionService } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
 import { TestEditorGroupsService, TestEditorService } from '../../browser/workbenchTestServices.js';
 import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
 

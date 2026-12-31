@@ -7,8 +7,8 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { OffsetRange } from '../../../../../src/vs/editor/common/core/ranges/offsetRange.js';
-import { scrollToReveal } from '../../../../../src/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViews/longDistanceHint/inlineEditsLongDistanceHint.js';
+import { OffsetRange } from '../../../../../../src/vs/editor/common/core/ranges/offsetRange.js';
+import { scrollToReveal } from '../../../../../../src/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViews/longDistanceHint/inlineEditsLongDistanceHint.js';
 
 suite('scrollToReveal', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

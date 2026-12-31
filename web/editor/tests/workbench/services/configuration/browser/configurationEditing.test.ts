@@ -44,33 +44,33 @@ import { IWorkspaceContextService } from '@vswork/platform/workspace/common/work
 import { getSingleFolderWorkspaceIdentifier } from '@vswork/platform/workspaces/common/workspaceIdentifier.js';
 import * as sinon from 'sinon';
 
-import { CommandService } from '../../../../../src/vs/workbench/services/commands/common/commandService.js';
-import { WorkspaceService } from '../../../../../src/vs/workbench/services/configuration/browser/configurationService.js';
+import { CommandService } from '../../../../../../src/vs/workbench/services/commands/common/commandService.js';
+import { WorkspaceService } from '../../../../../../src/vs/workbench/services/configuration/browser/configurationService.js';
 import {
     FOLDER_SETTINGS_PATH,
     IConfigurationCache,
     USER_STANDALONE_CONFIGURATIONS,
     WORKSPACE_STANDALONE_CONFIGURATIONS
-} from '../../../../../src/vs/workbench/services/configuration/common/configuration.js';
+} from '../../../../../../src/vs/workbench/services/configuration/common/configuration.js';
 import {
     ConfigurationEditing,
     ConfigurationEditingError,
     ConfigurationEditingErrorCode,
     EditableConfigurationTarget
-} from '../../../../../src/vs/workbench/services/configuration/common/configurationEditing.js';
-import { IEditorService } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../../../../src/vs/workbench/services/environment/browser/environmentService.js';
+} from '../../../../../../src/vs/workbench/services/configuration/common/configurationEditing.js';
+import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { IBrowserWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/browser/environmentService.js';
 import {
     IKeybindingEditingService,
     KeybindingsEditingService
-} from '../../../../../src/vs/workbench/services/keybinding/common/keybindingEditing.js';
-import { IPreferencesService } from '../../../../../src/vs/workbench/services/preferences/common/preferences.js';
-import { RemoteAgentService } from '../../../../../src/vs/workbench/services/remote/browser/remoteAgentService.js';
-import { IRemoteAgentService } from '../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
-import { ITextFileService } from '../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
-import { TextModelResolverService } from '../../../../../src/vs/workbench/services/textmodelResolver/common/textModelResolverService.js';
-import { IUserDataProfileService } from '../../../../../src/vs/workbench/services/userDataProfile/common/userDataProfile.js';
-import { UserDataProfileService } from '../../../../../src/vs/workbench/services/userDataProfile/common/userDataProfileService.js';
+} from '../../../../../../src/vs/workbench/services/keybinding/common/keybindingEditing.js';
+import { IPreferencesService } from '../../../../../../src/vs/workbench/services/preferences/common/preferences.js';
+import { RemoteAgentService } from '../../../../../../src/vs/workbench/services/remote/browser/remoteAgentService.js';
+import { IRemoteAgentService } from '../../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
+import { ITextFileService } from '../../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
+import { TextModelResolverService } from '../../../../../../src/vs/workbench/services/textmodelResolver/common/textModelResolverService.js';
+import { IUserDataProfileService } from '../../../../../../src/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { UserDataProfileService } from '../../../../../../src/vs/workbench/services/userDataProfile/common/userDataProfileService.js';
 import {
     TestEnvironmentService,
     TestTextFileService,

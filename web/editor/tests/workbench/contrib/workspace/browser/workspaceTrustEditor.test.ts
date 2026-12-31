@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { DomScrollableElement } from '@vswork/core/browser/ui/scrollbar/scrollableElement.js';
+import { DomScrollableElement } from '@vswork/ui/base/scrollbar/scrollableElement.js';
 import { mainWindow } from '@vswork/core/browser/window.js';
 import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
@@ -28,9 +28,9 @@ import {
 import {
     WorkspaceTrustEditor,
     WorkspaceTrustedUrisTable
-} from '../../../../../src/vs/workbench/contrib/workspace/browser/workspaceTrustEditor.js';
-import { IWorkbenchConfigurationService } from '../../../../../src/vs/workbench/services/configuration/common/configuration.js';
-import { WorkspaceTrustEditorInput } from '../../../../../src/vs/workbench/services/workspaces/browser/workspaceTrustEditorInput.js';
+} from '../../../../../../src/vs/workbench/contrib/workspace/browser/workspaceTrustEditor.js';
+import { IWorkbenchConfigurationService } from '../../../../../../src/vs/workbench/services/configuration/common/configuration.js';
+import { WorkspaceTrustEditorInput } from '../../../../../../src/vs/workbench/services/workspaces/browser/workspaceTrustEditorInput.js';
 import {
     TestEditorGroupView,
     TestFileDialogService,

@@ -11,10 +11,10 @@ import { URI } from '@vswork/core/common/uri.js';
 import { mock, upcastPartial } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import type { MainThreadGitExtensionShape } from '../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { IExtHostExtensionService } from '../../../../src/vs/workbench/api/common/extHostExtensionService.js';
-import { ExtHostGitExtensionService } from '../../../../src/vs/workbench/api/common/extHostGitExtensionService.js';
-import { IExtHostRpcService } from '../../../../src/vs/workbench/api/common/extHostRpcService.js';
+import type { MainThreadGitExtensionShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostExtensionService } from '../../../../../src/vs/workbench/api/common/extHostExtensionService.js';
+import { ExtHostGitExtensionService } from '../../../../../src/vs/workbench/api/common/extHostGitExtensionService.js';
+import { IExtHostRpcService } from '../../../../../src/vs/workbench/api/common/extHostRpcService.js';
 
 suite('ExtHostGitExtensionService', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

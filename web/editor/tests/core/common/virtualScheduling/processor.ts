@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '../../../../src/vs/base/common/cancellation.js';
-import { Disposable, DisposableStore, IDisposable } from '../../../../src/vs/base/common/lifecycle.js';
+import { CancellationToken } from '../../../../../src/vs/base/common/cancellation.js';
+import { Disposable, DisposableStore, IDisposable } from '../../../../../src/vs/base/common/lifecycle.js';
 import { Embedding, nextMacrotask } from './embedding.js';
 import { TimeApi } from './timeApi.js';
 import { ROOT_TRACE, TraceContext } from './trace.js';

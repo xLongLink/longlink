@@ -14,7 +14,7 @@ import {
     YamlParseError,
     YamlScalarNode,
     YamlSequenceNode
-} from '../../../src/vs/base/common/yaml.js';
+} from '../../../../src/vs/base/common/yaml.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 
 // Helper to parse and assert no errors

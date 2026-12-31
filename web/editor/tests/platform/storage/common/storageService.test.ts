@@ -17,7 +17,7 @@ import {
     StorageScope,
     StorageTarget,
     TARGET_KEY
-} from '../../../../src/vs/platform/storage/common/storage.js';
+} from '../../../../../src/vs/platform/storage/common/storage.js';
 
 export function createSuite<T extends IStorageService>(params: {
     setup: () => Promise<T>;

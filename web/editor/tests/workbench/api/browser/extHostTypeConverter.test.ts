@@ -14,8 +14,8 @@ import {
     MarkdownString,
     NotebookCellOutputItem,
     NotebookData
-} from '../../../../src/vs/workbench/api/common/extHostTypeConverters.js';
-import * as extHostTypes from '../../../../src/vs/workbench/api/common/extHostTypes.js';
+} from '../../../../../src/vs/workbench/api/common/extHostTypeConverters.js';
+import * as extHostTypes from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
 
 suite('ExtHostTypeConverter', function () {
     ensureNoDisposablesAreLeakedInTestSuite();

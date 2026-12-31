@@ -13,7 +13,7 @@ import {
     isLocalhostAuthority,
     isURLDomainTrusted,
     normalizeURL
-} from '../../../../src/vs/platform/url/common/trustedDomains.js';
+} from '../../../../../src/vs/platform/url/common/trustedDomains.js';
 
 suite('trustedDomains', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -7,9 +7,9 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { StandardTokenType } from '../../../../../src/vs/editor/common/encodedTokenAttributes.js';
-import { StandardAutoClosingPairConditional } from '../../../../../src/vs/editor/common/languages/languageConfiguration.js';
-import { CharacterPairSupport } from '../../../../../src/vs/editor/common/languages/supports/characterPair.js';
+import { StandardTokenType } from '../../../../../../src/vs/editor/common/encodedTokenAttributes.js';
+import { StandardAutoClosingPairConditional } from '../../../../../../src/vs/editor/common/languages/languageConfiguration.js';
+import { CharacterPairSupport } from '../../../../../../src/vs/editor/common/languages/supports/characterPair.js';
 import { createFakeScopedLineTokens, TokenText } from '../../modesTestUtils.js';
 
 suite('CharacterPairSupport', () => {

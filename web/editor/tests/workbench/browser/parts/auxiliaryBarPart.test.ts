@@ -6,8 +6,8 @@
 import assert from 'assert';
 
 import { $, append, getWindow } from '@vswork/core/browser/dom.js';
-import { ActionViewItem } from '@vswork/core/browser/ui/actionbar/actionViewItems.js';
-import { ToggleMenuAction } from '@vswork/core/browser/ui/toolbar/toolbar.js';
+import { ActionViewItem } from '@vswork/ui/base/actionbar/actionViewItems.js';
+import { ToggleMenuAction } from '@vswork/ui/base/toolbar/toolbar.js';
 import { Separator } from '@vswork/core/common/actions.js';
 import { timeout } from '@vswork/core/common/async.js';
 import { Codicon } from '@vswork/core/common/codicons.js';
@@ -17,9 +17,9 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { runWithFakedTimers } from '@vswork/core/tests/common/virtualScheduling/index.js';
 import { isIMenuItem, MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
 
-import { AuxiliaryBarMaximizedContext, AuxiliaryBarMaximizeHiddenContext } from '../../../../src/vs/workbench/common/contextkeys.js';
+import { AuxiliaryBarMaximizedContext, AuxiliaryBarMaximizeHiddenContext } from '../../../../../src/vs/workbench/common/contextkeys.js';
 import { createTestAuxiliaryBarPart, testAuxiliaryBarGlobalActionsMenu } from './auxiliaryBarTestUtils.js';
-import '../../../../src/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarActions.js';
+import '../../../../../src/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarActions.js';
 import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { generateUuid } from '@vswork/core/common/uuid.js';
 import { localize2 } from '@vswork/core/nls.js';
@@ -30,7 +30,7 @@ import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptor
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { AuxiliaryBarPart } from '../../../../src/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarPart.js';
+import { AuxiliaryBarPart } from '../../../../../src/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarPart.js';
 import {
     Extensions as ViewExtensions,
     IView,
@@ -40,14 +40,14 @@ import {
     IViewPaneContainer,
     IViewsRegistry,
     ViewContainerLocation
-} from '../../../../src/vs/workbench/common/views.js';
-import { ViewDescriptorService } from '../../../../src/vs/workbench/services/views/browser/viewDescriptorService.js';
+} from '../../../../../src/vs/workbench/common/views.js';
+import { ViewDescriptorService } from '../../../../../src/vs/workbench/services/views/browser/viewDescriptorService.js';
 import { workbenchInstantiationService } from '../workbenchTestServices.js';
 
-import '../../../../src/vs/workbench/browser/media/part.css';
-import '../../../../src/vs/workbench/contrib/modernUI/browser/media/padding.css';
-import '../../../../src/vs/workbench/contrib/modernUI/browser/media/fontRamp.css';
-import '../../../../src/vs/workbench/contrib/modernUI/browser/media/tabs.css';
+import '../../../../../src/vs/workbench/browser/media/part.css';
+import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/padding.css';
+import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/fontRamp.css';
+import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/tabs.css';
 
 suite('Auxiliary Bar - Responsive title actions', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

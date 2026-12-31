@@ -14,9 +14,9 @@ import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.j
 import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetryUtils.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { ChangeLanguageAction } from '../../../../../src/vs/workbench/browser/parts/editor/editorStatus.js';
-import { UntitledDocumentTelemetry } from '../../../../../src/vs/workbench/contrib/files/browser/untitledDocumentTelemetry.js';
-import { LanguageDetectionLanguageEventSource } from '../../../../../src/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
+import { ChangeLanguageAction } from '../../../../../../src/vs/workbench/browser/parts/editor/editorStatus.js';
+import { UntitledDocumentTelemetry } from '../../../../../../src/vs/workbench/contrib/files/browser/untitledDocumentTelemetry.js';
+import { LanguageDetectionLanguageEventSource } from '../../../../../../src/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
 import {
     TestServiceAccessor,
     TestTextFileService,

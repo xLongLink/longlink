@@ -24,8 +24,8 @@ import { IUserDataProfile } from '@vswork/platform/userDataProfile/common/userDa
 import {
     BrowserStorageService,
     IndexedDBStorageDatabase
-} from '../../../../../src/vs/workbench/services/storage/browser/storageService.js';
-import { UserDataProfileService } from '../../../../../src/vs/workbench/services/userDataProfile/common/userDataProfileService.js';
+} from '../../../../../../src/vs/workbench/services/storage/browser/storageService.js';
+import { UserDataProfileService } from '../../../../../../src/vs/workbench/services/userDataProfile/common/userDataProfileService.js';
 
 async function createStorageService(): Promise<[DisposableStore, BrowserStorageService]> {
     const disposables = new DisposableStore();

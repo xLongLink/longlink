@@ -16,9 +16,9 @@ import {
     isResourceDiffEditorInput,
     isResourceSideBySideEditorInput,
     IUntypedEditorInput
-} from '../../../../../src/vs/workbench/common/editor.js';
-import { DiffEditorInput } from '../../../../../src/vs/workbench/common/editor/diffEditorInput.js';
-import { EditorInput } from '../../../../../src/vs/workbench/common/editor/editorInput.js';
+} from '../../../../../../src/vs/workbench/common/editor.js';
+import { DiffEditorInput } from '../../../../../../src/vs/workbench/common/editor/diffEditorInput.js';
+import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
 import { workbenchInstantiationService } from '../../workbenchTestServices.js';
 
 suite('Diff editor input', () => {

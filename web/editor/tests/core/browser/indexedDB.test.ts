@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { IndexedDB } from '../../../src/vs/base/browser/indexedDB.js';
+import { IndexedDB } from '../../../../src/vs/base/browser/indexedDB.js';
 import { flakySuite } from '../common/testUtils.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../common/utils.js';
 

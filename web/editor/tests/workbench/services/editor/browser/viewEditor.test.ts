@@ -24,25 +24,25 @@ import {
     MockScopableContextKeyService
 } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 
-import { DraggedEditorIdentifier, registerContentDropTarget } from '../../../../../src/vs/workbench/browser/dnd.js';
-import { EditorPaneDescriptor, IEditorPaneRegistry } from '../../../../../src/vs/workbench/browser/editor.js';
-import { IEditorGroupView, IEditorPaneTitleMenu } from '../../../../../src/vs/workbench/browser/parts/editor/editor.js';
-import { ViewEditorInput } from '../../../../../src/vs/workbench/browser/parts/editor/viewEditorInput.js';
-import { ViewEditorPane } from '../../../../../src/vs/workbench/browser/parts/editor/viewEditorPane.js';
+import { DraggedEditorIdentifier, registerContentDropTarget } from '../../../../../../src/vs/workbench/browser/dnd.js';
+import { EditorPaneDescriptor, IEditorPaneRegistry } from '../../../../../../src/vs/workbench/browser/editor.js';
+import { IEditorGroupView, IEditorPaneTitleMenu } from '../../../../../../src/vs/workbench/browser/parts/editor/editor.js';
+import { ViewEditorInput } from '../../../../../../src/vs/workbench/browser/parts/editor/viewEditorInput.js';
+import { ViewEditorPane } from '../../../../../../src/vs/workbench/browser/parts/editor/viewEditorPane.js';
 import {
     IViewEditorRegistry,
     IViewEditorView,
     ViewEditorExtensions
-} from '../../../../../src/vs/workbench/browser/parts/editor/viewEditorRegistry.js';
+} from '../../../../../../src/vs/workbench/browser/parts/editor/viewEditorRegistry.js';
 import {
     EditorExtensions,
     EditorInputCapabilities,
     EditorsOrder,
     IEditorFactoryRegistry
-} from '../../../../../src/vs/workbench/common/editor.js';
-import { SideBySideEditorInput } from '../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { IAuxiliaryWindowService } from '../../../../../src/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
-import { EditorService } from '../../../../../src/vs/workbench/services/editor/browser/editorService.js';
+} from '../../../../../../src/vs/workbench/common/editor.js';
+import { SideBySideEditorInput } from '../../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { IAuxiliaryWindowService } from '../../../../../../src/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+import { EditorService } from '../../../../../../src/vs/workbench/services/editor/browser/editorService.js';
 import {
     GroupDirection,
     GroupsOrder,
@@ -50,9 +50,9 @@ import {
     ICreateEditorPartOptions,
     IEditorGroup,
     IEditorGroupsService
-} from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IStatusbarService } from '../../../../../src/vs/workbench/services/statusbar/browser/statusbar.js';
+} from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { IStatusbarService } from '../../../../../../src/vs/workbench/services/statusbar/browser/statusbar.js';
 import {
     createEditorParts,
     registerTestEditor,

@@ -11,12 +11,12 @@ import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ContributedStatusBarItemController } from '../../../../../../src/vs/workbench/contrib/notebook/browser/contrib/cellStatusBar/contributedStatusBarItemController.js';
-import { INotebookCellStatusBarService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCellStatusBarService.js';
+import { ContributedStatusBarItemController } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/contrib/cellStatusBar/contributedStatusBarItemController.js';
+import { INotebookCellStatusBarService } from '../../../../../../../src/vs/workbench/contrib/notebook/common/notebookCellStatusBarService.js';
 import {
     CellKind,
     INotebookCellStatusBarItemProvider
-} from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
+} from '../../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import { withTestNotebook } from '../testNotebookEditor.js';
 
 suite('Notebook Statusbar', () => {

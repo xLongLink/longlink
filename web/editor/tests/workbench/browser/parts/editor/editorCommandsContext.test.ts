@@ -12,12 +12,12 @@ import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptor
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IListService, WorkbenchListWidget } from '@vswork/platform/list/browser/listService.js';
 
-import { resolveCommandsContext } from '../../../../../src/vs/workbench/browser/parts/editor/editorCommandsContext.js';
-import { IEditorCommandsContext } from '../../../../../src/vs/workbench/common/editor.js';
-import { EditorInput } from '../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { EditorService } from '../../../../../src/vs/workbench/services/editor/browser/editorService.js';
-import { GroupDirection, IEditorGroupsService } from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { resolveCommandsContext } from '../../../../../../src/vs/workbench/browser/parts/editor/editorCommandsContext.js';
+import { IEditorCommandsContext } from '../../../../../../src/vs/workbench/common/editor.js';
+import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
+import { EditorService } from '../../../../../../src/vs/workbench/services/editor/browser/editorService.js';
+import { GroupDirection, IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
 import {
     createEditorPart,
     registerTestEditor,

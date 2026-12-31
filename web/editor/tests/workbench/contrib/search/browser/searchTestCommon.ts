@@ -16,12 +16,12 @@ import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/
 import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { INotebookEditorService } from '../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
-import { NotebookEditorWidgetService } from '../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookEditorServiceImpl.js';
-import { ISearchResult } from '../../../../../src/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
-import { IEditorGroupsService } from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IFileMatch } from '../../../../../src/vs/workbench/services/search/common/search.js';
+import { INotebookEditorService } from '../../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { NotebookEditorWidgetService } from '../../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookEditorServiceImpl.js';
+import { ISearchResult } from '../../../../../../src/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+import { IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { IFileMatch } from '../../../../../../src/vs/workbench/services/search/common/search.js';
 import { TestEditorGroupsService, TestEditorService } from '../../../browser/workbenchTestServices.js';
 
 export function createFileUriFromPathFromRoot(path?: string): URI {

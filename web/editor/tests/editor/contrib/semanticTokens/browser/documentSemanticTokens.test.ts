@@ -25,29 +25,29 @@ import { IColorTheme, ITokenStyle } from '@vswork/platform/theme/common/themeSer
 import { UndoRedoService } from '@vswork/platform/undoRedo/common/undoRedoService.js';
 import { spy } from 'sinon';
 
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
+import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
 import {
     DocumentSemanticTokensProvider,
     SemanticTokens,
     SemanticTokensEdits,
     SemanticTokensLegend
-} from '../../../../../src/vs/editor/common/languages.js';
-import { ILanguageService } from '../../../../../src/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { ITextModel } from '../../../../../src/vs/editor/common/model.js';
-import { LanguageFeatureDebounceService } from '../../../../../src/vs/editor/common/services/languageFeatureDebounce.js';
-import { ILanguageFeaturesService } from '../../../../../src/vs/editor/common/services/languageFeatures.js';
-import { LanguageFeaturesService } from '../../../../../src/vs/editor/common/services/languageFeaturesService.js';
-import { LanguageService } from '../../../../../src/vs/editor/common/services/languageService.js';
-import { IModelService } from '../../../../../src/vs/editor/common/services/model.js';
-import { ModelService } from '../../../../../src/vs/editor/common/services/modelService.js';
-import { SemanticTokensStylingService } from '../../../../../src/vs/editor/common/services/semanticTokensStylingService.js';
-import { ITreeSitterLibraryService } from '../../../../../src/vs/editor/common/services/treeSitter/treeSitterLibraryService.js';
-import { DocumentSemanticTokensFeature } from '../../../../../src/vs/editor/contrib/semanticTokens/browser/documentSemanticTokens.js';
+} from '../../../../../../src/vs/editor/common/languages.js';
+import { ILanguageService } from '../../../../../../src/vs/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '../../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { ITextModel } from '../../../../../../src/vs/editor/common/model.js';
+import { LanguageFeatureDebounceService } from '../../../../../../src/vs/editor/common/services/languageFeatureDebounce.js';
+import { ILanguageFeaturesService } from '../../../../../../src/vs/editor/common/services/languageFeatures.js';
+import { LanguageFeaturesService } from '../../../../../../src/vs/editor/common/services/languageFeaturesService.js';
+import { LanguageService } from '../../../../../../src/vs/editor/common/services/languageService.js';
+import { IModelService } from '../../../../../../src/vs/editor/common/services/model.js';
+import { ModelService } from '../../../../../../src/vs/editor/common/services/modelService.js';
+import { SemanticTokensStylingService } from '../../../../../../src/vs/editor/common/services/semanticTokensStylingService.js';
+import { ITreeSitterLibraryService } from '../../../../../../src/vs/editor/common/services/treeSitter/treeSitterLibraryService.js';
+import { DocumentSemanticTokensFeature } from '../../../../../../src/vs/editor/contrib/semanticTokens/browser/documentSemanticTokens.js';
 import {
     getDocumentSemanticTokens,
     isSemanticTokens
-} from '../../../../../src/vs/editor/contrib/semanticTokens/common/getSemanticTokens.js';
+} from '../../../../../../src/vs/editor/contrib/semanticTokens/common/getSemanticTokens.js';
 import { TestLanguageConfigurationService } from '../../../common/modes/testLanguageConfigurationService.js';
 import { TestTextResourcePropertiesService } from '../../../common/services/testTextResourcePropertiesService.js';
 import { TestTreeSitterLibraryService } from '../../../common/services/testTreeSitterLibraryService.js';

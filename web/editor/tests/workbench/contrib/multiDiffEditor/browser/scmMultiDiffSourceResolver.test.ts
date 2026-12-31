@@ -15,16 +15,16 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import {
     ScmHistoryItemResolver,
     ScmMultiDiffSourceResolver
-} from '../../../../../src/vs/workbench/contrib/multiDiffEditor/browser/scmMultiDiffSourceResolver.js';
-import { ISCMHistoryProvider } from '../../../../../src/vs/workbench/contrib/scm/common/history.js';
+} from '../../../../../../src/vs/workbench/contrib/multiDiffEditor/browser/scmMultiDiffSourceResolver.js';
+import { ISCMHistoryProvider } from '../../../../../../src/vs/workbench/contrib/scm/common/history.js';
 import {
     ISCMProvider,
     ISCMRepository,
     ISCMResource,
     ISCMResourceGroup,
     ISCMService
-} from '../../../../../src/vs/workbench/contrib/scm/common/scm.js';
-import { IActivity, IActivityService, ProgressBadge } from '../../../../../src/vs/workbench/services/activity/common/activity.js';
+} from '../../../../../../src/vs/workbench/contrib/scm/common/scm.js';
+import { IActivity, IActivityService, ProgressBadge } from '../../../../../../src/vs/workbench/services/activity/common/activity.js';
 
 suite('ScmMultiDiffSourceResolver', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

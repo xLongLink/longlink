@@ -18,8 +18,8 @@ import {
     isWorkspaceIdentifier,
     reviveIdentifier,
     toWorkspaceIdentifier
-} from '../../../../src/vs/platform/workspace/common/workspace.js';
-import { isStoredWorkspaceFolder } from '../../../../src/vs/platform/workspaces/common/workspaces.js';
+} from '../../../../../src/vs/platform/workspace/common/workspace.js';
+import { isStoredWorkspaceFolder } from '../../../../../src/vs/platform/workspaces/common/workspaces.js';
 import { testIWorkspace } from '../../workspace/common/testWorkspace.js';
 
 suite('Workspaces', () => {

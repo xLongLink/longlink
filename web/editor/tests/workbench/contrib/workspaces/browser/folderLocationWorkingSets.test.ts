@@ -27,29 +27,29 @@ import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIden
 import { IWorkspaceFolderLocationService } from '@vswork/platform/workspace/common/folderLocations.js';
 import { IWorkspaceContextService, Workspace, WorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
 
-import { EditorExtensions, EditorsOrder, IEditorFactoryRegistry } from '../../../../../src/vs/workbench/common/editor.js';
-import { DiffEditorInput } from '../../../../../src/vs/workbench/common/editor/diffEditorInput.js';
+import { EditorExtensions, EditorsOrder, IEditorFactoryRegistry } from '../../../../../../src/vs/workbench/common/editor.js';
+import { DiffEditorInput } from '../../../../../../src/vs/workbench/common/editor/diffEditorInput.js';
 import {
     FOLDER_LOCATION_MAX_WORKING_SETS,
     FOLDER_LOCATION_WORKING_SET_NAME_PREFIX,
     FOLDER_LOCATION_WORKING_SETS_STORAGE_KEY,
     FolderLocationWorkingSetsContribution
-} from '../../../../../src/vs/workbench/contrib/workspaces/browser/folderLocationWorkingSets.js';
-import { IAuxiliaryWindowService } from '../../../../../src/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
-import { EditorService } from '../../../../../src/vs/workbench/services/editor/browser/editorService.js';
-import { IEditorGroupsService, IEditorWorkingSet } from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { UntitledTextEditorInput } from '../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
-import { IUntitledTextEditorService } from '../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorService.js';
+} from '../../../../../../src/vs/workbench/contrib/workspaces/browser/folderLocationWorkingSets.js';
+import { IAuxiliaryWindowService } from '../../../../../../src/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+import { EditorService } from '../../../../../../src/vs/workbench/services/editor/browser/editorService.js';
+import { IEditorGroupsService, IEditorWorkingSet } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { UntitledTextEditorInput } from '../../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
+import { IUntitledTextEditorService } from '../../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorService.js';
 import {
     IWorkingCopyBackupMeta,
     IWorkingCopyIdentifier
-} from '../../../../../src/vs/workbench/services/workingCopy/common/workingCopy.js';
+} from '../../../../../../src/vs/workbench/services/workingCopy/common/workingCopy.js';
 import {
     IResolvedWorkingCopyBackup,
     IWorkingCopyBackupService
-} from '../../../../../src/vs/workbench/services/workingCopy/common/workingCopyBackup.js';
-import { IWorkingCopyService } from '../../../../../src/vs/workbench/services/workingCopy/common/workingCopyService.js';
+} from '../../../../../../src/vs/workbench/services/workingCopy/common/workingCopyBackup.js';
+import { IWorkingCopyService } from '../../../../../../src/vs/workbench/services/workingCopy/common/workingCopyService.js';
 import {
     createEditorParts,
     TestFileEditorInput,

@@ -9,25 +9,25 @@ import { asPromise } from '@vswork/core/common/async.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IVisibleEditorPane } from '../../../../../../src/vs/workbench/common/editor.js';
+import { IVisibleEditorPane } from '../../../../../../../src/vs/workbench/common/editor.js';
 import {
     NotebookClipboardContribution,
     runCopyCells,
     runCutCells
-} from '../../../../../../src/vs/workbench/contrib/notebook/browser/contrib/clipboard/notebookClipboard.js';
-import { IActiveNotebookEditor, INotebookEditor } from '../../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+} from '../../../../../../../src/vs/workbench/contrib/notebook/browser/contrib/clipboard/notebookClipboard.js';
+import { IActiveNotebookEditor, INotebookEditor } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 import {
     FoldingModel,
     updateFoldingStateAtIndex
-} from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
-import { NotebookCellTextModel } from '../../../../../../src/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+} from '../../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
+import { NotebookCellTextModel } from '../../../../../../../src/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
 import {
     CellKind,
     NOTEBOOK_EDITOR_ID,
     SelectionStateType
-} from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { INotebookService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
-import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+} from '../../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookService } from '../../../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
+import { IEditorService } from '../../../../../../../src/vs/workbench/services/editor/common/editorService.js';
 import { withTestNotebook } from '../testNotebookEditor.js';
 
 suite('Notebook Clipboard', () => {
