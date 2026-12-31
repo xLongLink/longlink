@@ -71,12 +71,8 @@ function operation(value: unknown): value is Operation {
             return !!gridcraft;
         case 'git':
             return terminals && (!value.value || (value.value.length <= 16384 && !value.value.includes('\0')));
-        case 'status':
-        case 'stage':
-        case 'unstage':
-            return terminals;
         case 'search':
-            if (value.symbols !== undefined) return value.fuzzy === undefined && value.pattern === undefined && !value.extensions;
+            if (value.symbols !== undefined) return value.fuzzy === undefined && value.pattern === undefined;
             return value.fuzzy === undefined
                 ? !value.pattern || value.pattern.length < 8192
                 : value.pattern === undefined && value.fuzzy.length < 8192;
@@ -126,21 +122,16 @@ const server = Bun.serve<Client['data']>({
                 scheduleShutdown();
             });
         }
-        if (path === '/v1/workspace' || path === '/v1/workspaces') {
+        if (path === '/v1/workspace') {
             const info: Workspace = {
                 name,
                 ...(searchParams.has('chats') && { chats: await openCodeMode(terminals) ? 'opencode' : 'storage' }),
-                ...(searchParams.has('searchFilters') && { searchFilters: true }),
-                ...(searchParams.has('editor') && { editor: 2 }),
-                ...(searchParams.has('compactReads') && { compactReads: true }),
+                editor: 3,
                 status: clients.size ? 'running' : 'idle',
                 ...(terminals && { terminal: true }),
-                ...(terminals && searchParams.has('branchChoices') && { branchChoices: true }),
-                ...(terminals && searchParams.has('gitSnapshots') && { gitSnapshots: true }),
-                ...(terminals && searchParams.has('sessions') && { sessions: true }),
                 ...(gridcraft && { gridcraft: true })
             };
-            return Response.json(path === '/v1/workspaces' ? [info] : info, { headers });
+            return Response.json(info, { headers });
         }
         return new Response(null, { status: 404, headers });
     },

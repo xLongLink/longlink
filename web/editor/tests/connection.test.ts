@@ -90,8 +90,8 @@ test('rejects malformed discovery and file replies, then recovers on the same co
         },
         websocket: {
             message(ws, raw) {
-                if (raw.toString().includes('read')) ws.send('{"text":false}');
-                else if (raw.toString().includes('status')) ws.send('{"changes":[{"path":"a/../b","index":"M","working":"M"}]}');
+                if (raw.toString().includes('bytes')) ws.send('{"data":false,"revision":"1"}');
+                else if (raw.toString().includes('status')) ws.send('{"branch":"main","count":1,"files":[{"path":"a/../b","staged":true,"state":"M","original":"head","modified":"index"}]}');
                 else if (raw.toString().includes('search')) ws.send('{"hits":[{"path":"a","text":"x"}],"limited":false}');
                 else ws.send('{"entries":[]}');
             }
@@ -101,8 +101,8 @@ test('rejects malformed discovery and file replies, then recovers on the same co
     const socket = new Connection(url, credentials, () => {});
     try {
         await expect(discover(url, 'test')).rejects.toThrow('Invalid workspace response');
-        await expect(socket.send({ op: 'read', path: 'test' })).rejects.toThrow('Unexpected server response');
-        await expect(socket.send({ op: 'status', path: '' })).rejects.toThrow('Unexpected server response');
+        await expect(socket.send({ op: 'bytes', path: 'test' })).rejects.toThrow('Unexpected server response');
+        await expect(socket.send({ op: 'git', action: 'status', path: '' })).rejects.toThrow('Unexpected server response');
         await expect(socket.send({ op: 'search', path: '' })).rejects.toThrow('Unexpected server response');
         expect(await socket.send({ op: 'list', path: '' })).toEqual({ entries: [] });
     } finally {

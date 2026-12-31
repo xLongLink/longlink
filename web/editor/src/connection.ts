@@ -16,7 +16,7 @@ export function endpoint(address: string) {
 }
 
 export async function discover(address: string, token: string): Promise<Workspace> {
-    const response = await fetch(`${address}/v1/workspace?editor&sessions&chats`, {
+    const response = await fetch(`${address}/v1/workspace?chats`, {
         headers: { Authorization: `Bearer ${token}` },
         signal: AbortSignal.timeout(8000),
         redirect: 'error'
@@ -26,7 +26,7 @@ export async function discover(address: string, token: string): Promise<Workspac
     }
     const data: unknown = await response.json();
     if (!isWorkspace(data)) throw new Error('Invalid workspace response.');
-    if (data.editor !== 2) throw new Error('Update longlink-ide and reconnect to open this workspace.');
+    if (data.editor !== 3) throw new Error('Update longlink-ide and reconnect to open this workspace.');
     return data;
 }
 
@@ -113,8 +113,7 @@ export class Connection {
 
     private async request(message?: Operation) {
         if (this.socket.readyState > WebSocket.OPEN) throw new Error('Workspace unavailable. Try again.');
-        const git = message && ['git', 'stage', 'unstage', 'status'].includes(message.op);
-        const timer = setTimeout(() => this.close(), git ? 70000 : 15000);
+        const timer = setTimeout(() => this.close(), message?.op === 'git' ? 70000 : 15000);
         try {
             return await new Promise<Reply>((resolve, reject) => {
                 this.pending = { resolve, reject };
