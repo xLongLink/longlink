@@ -1,18 +1,38 @@
-name: Release
+name: Verify and release
 
 on:
+    pull_request:
     push:
         tags:
             - 'v[0-9]+.[0-9]+.[0-9]+'
 
-permissions: {}
+permissions:
+    contents: read
+    pull-requests: read
 
 concurrency:
-    group: release
-    cancel-in-progress: false
+    group: ${{ github.event_name == 'pull_request' && format('verify-{0}', github.ref) || 'release' }}
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+    verify-lockfile:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        permissions:
+            contents: read
+        steps:
+            - uses: actions/checkout@v7.0.1
+              with:
+                  persist-credentials: false
+            - run: gh extension install github/gh-actions-lock --pin v0.4.1
+              env:
+                  GH_TOKEN: ${{ github.token }}
+            - run: gh actions-lock --verify
+              env:
+                  GH_TOKEN: ${{ github.token }}
+
     validate-release:
+        if: github.event_name == 'push'
         runs-on: ubuntu-24.04
         timeout-minutes: 5
         outputs:
@@ -44,16 +64,30 @@ jobs:
                   fi
                   echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
 
-    tests:
+    test-api:
         needs: validate-release
-        permissions:
-            contents: read
-        uses: ./.github/workflows/tests.yml
+        uses: ./.github/workflows/test-api.yml
+
+    test-web:
+        needs: validate-release
+        uses: ./.github/workflows/test-web.yml
+
+    test-sdk:
+        needs: validate-release
+        uses: ./.github/workflows/test-sdk.yml
         with:
             sdk-version: ${{ needs.validate-release.outputs.version }}
 
+    test-ide:
+        needs: validate-release
+        uses: ./.github/workflows/test-ide.yml
+
+    test-k8s:
+        needs: validate-release
+        uses: ./.github/workflows/test-k8s.yml
+
     publish-bun-sdk:
-        needs: tests
+        needs: &release-tests [verify-lockfile, test-api, test-web, test-sdk, test-ide, test-k8s]
         runs-on: ubuntu-24.04
         timeout-minutes: 10
         environment: release
@@ -76,7 +110,7 @@ jobs:
 
     # Publish the matching Compute chart both as an OCI artifact and inside the API image.
     publish-api-image:
-        needs: tests
+        needs: *release-tests
         runs-on: ubuntu-24.04
         timeout-minutes: 30
 

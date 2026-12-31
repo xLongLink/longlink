@@ -1,0 +1,54 @@
+name: IDE tests
+
+on:
+    pull_request:
+        paths:
+            - 'ide/**'
+            - 'web/editor/build/validators.ts'
+            - 'web/editor/src/protocol.d.ts'
+            - 'web/editor/src/validators.js'
+            - 'web/editor/package.json'
+            - 'web/editor/bun.lock'
+            - 'LICENSE'
+            - '.github/workflows/test-ide.yml'
+    workflow_dispatch:
+    workflow_call:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: test-ide-${{ github.event_name }}-${{ github.ref }}
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+    ide-tests:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@v7.0.1
+            - uses: oven-sh/setup-bun@v2.2.0
+              with:
+                  bun-version-file: web/package.json
+            - run: sudo apt-get update && sudo apt-get install -y ripgrep
+            - run: bun install --cwd ide --frozen-lockfile
+            - run: bun install --cwd web/editor --frozen-lockfile
+            - run: bun run --cwd ide contract
+            - run: cp ide/src/protocol.d.ts web/editor/src/protocol.d.ts
+            - run: bun web/editor/build/validators.ts
+            - run: git diff --exit-code -- ide/src/protocol.d.ts web/editor/src/protocol.d.ts web/editor/src/validators.js
+            - run: bun run --cwd ide check
+            - run: bun run --cwd ide test
+            - run: bun run --cwd ide build
+              if: github.ref_type != 'tag'
+            - name: Package workspace server
+              if: github.ref_type == 'tag'
+              run: bash ide/package.sh linux-x64-baseline linux-arm64 darwin-x64 darwin-arm64
+            - run: bash ide/tests/install.sh
+              if: github.ref_type == 'tag'
+            - uses: actions/upload-artifact@v7.0.2
+              if: github.ref_type == 'tag'
+              with:
+                  name: longlink-ide
+                  path: ide/dist/release/*
+                  if-no-files-found: error

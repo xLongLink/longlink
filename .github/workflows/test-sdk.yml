@@ -1,0 +1,101 @@
+name: SDK tests
+
+on:
+    pull_request:
+    workflow_dispatch:
+    workflow_call:
+        inputs:
+            sdk-version:
+                required: true
+                type: string
+
+env:
+    SDK_VERSION: ${{ inputs.sdk-version || '0.0.0' }}
+
+permissions:
+    contents: read
+
+concurrency:
+    group: test-sdk-${{ github.event_name }}-${{ github.ref }}
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+    changes:
+        name: Detect SDK changes
+        if: github.event_name == 'pull_request'
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        permissions:
+            pull-requests: read
+        outputs:
+            frontend: ${{ steps.changes.outputs.frontend }}
+
+        steps:
+            - name: Detect changes
+              id: changes
+              uses: dorny/paths-filter@v4.0.3
+              with:
+                  filters: |
+                      frontend:
+                          - 'web/*'
+                          - 'web/!(editor)/**'
+                          - 'sdk/**'
+                          - 'api/src/.static/kubernetes/solution.yml'
+                          - '.github/workflows/test-sdk.yml'
+
+    bun-sdk-tests:
+        needs: changes
+        if: ${{ !cancelled() && needs.changes.outputs.frontend != 'false' }}
+        runs-on: ubuntu-24.04
+        timeout-minutes: 20
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v7.0.1
+
+            - uses: oven-sh/setup-bun@v2.2.0
+              with:
+                  bun-version-file: web/package.json
+            - name: Install web dependencies
+              working-directory: web
+              run: bun install --frozen-lockfile
+
+            - name: Build SDK web bundle
+              working-directory: web
+              run: |
+                  if [[ "$GITHUB_EVENT_NAME" == push && "$VERSION" != "$GITHUB_REF_NAME" ]]; then
+                      echo 'SDK version does not match the release tag.' >&2
+                      exit 1
+                  fi
+                  bun run build:sdk
+              env:
+                  VERSION: v${{ env.SDK_VERSION }}
+
+            - name: Check generated View declarations
+              working-directory: web
+              run: bun run typecheck:views
+
+            - name: Check Bun SDK
+              working-directory: sdk
+              run: |
+                  bun install --frozen-lockfile
+                  bun run check
+                  bun run typecheck
+                  bun test tests
+
+            - name: Verify the installable Bun SDK
+              working-directory: sdk
+              run: |
+                  set -euo pipefail
+                  bun pm pkg set version="$SDK_VERSION"
+                  bun pm pack --quiet --filename "$RUNNER_TEMP/longlink.tgz"
+                  tar -xOf "$RUNNER_TEMP/longlink.tgz" package/package.json | jq -e --arg version "$SDK_VERSION" '.name == "longlink" and .version == $version'
+                  bash scripts/smoke.sh "$RUNNER_TEMP/longlink.tgz"
+
+            - name: Upload tested npm package
+              if: github.ref_type == 'tag'
+              uses: actions/upload-artifact@v7.0.2
+              with:
+                  name: bun-sdk
+                  path: ${{ runner.temp }}/longlink.tgz
+                  if-no-files-found: error

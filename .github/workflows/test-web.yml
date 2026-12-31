@@ -1,0 +1,112 @@
+name: Web tests
+
+on:
+    pull_request:
+    workflow_dispatch:
+    workflow_call:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: test-web-${{ github.event_name }}-${{ github.ref }}
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+    changes:
+        name: Detect web changes
+        if: github.event_name == 'pull_request'
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        permissions:
+            pull-requests: read
+        outputs:
+            frontend: ${{ steps.changes.outputs.frontend }}
+            ide: ${{ steps.changes.outputs.ide }}
+            editor: ${{ steps.changes.outputs.editor }}
+            artcraft: ${{ steps.changes.outputs.artcraft }}
+
+        steps:
+            - name: Detect changes
+              id: changes
+              uses: dorny/paths-filter@v4.0.3
+              with:
+                  filters: |
+                      frontend:
+                          - 'web/*'
+                          - 'web/!(editor)/**'
+                          - 'sdk/**'
+                          - 'api/src/.static/kubernetes/solution.yml'
+                          - '.github/workflows/test-web.yml'
+                      ide:
+                          - 'ide/**'
+                      editor:
+                          - 'web/editor/**'
+                          - 'ide/protocol.json'
+                          - 'LICENSE'
+                          - '.github/workflows/test-web.yml'
+                      artcraft:
+                          - 'web/editor/artcraft/**'
+                          - 'web/editor/package.json'
+                          - 'web/editor/bun.lock'
+                          - '.github/workflows/test-web.yml'
+
+    web-tests:
+        needs: changes
+        if: ${{ !cancelled() && needs.changes.outputs.frontend != 'false' }}
+        runs-on: ubuntu-24.04
+        timeout-minutes: 20
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v7.0.1
+
+            - uses: oven-sh/setup-bun@v2.2.0
+              with:
+                  bun-version-file: web/package.json
+            - name: Install web dependencies
+              working-directory: web
+              run: bun install --frozen-lockfile
+
+            - name: Check web lint and formatting
+              working-directory: web
+              run: bun run check
+
+            - name: Run type checks
+              working-directory: web
+              run: bun run --bun tsc
+
+            - name: Run tests
+              working-directory: web
+              run: bun run test
+
+    editor-tests:
+        needs: changes
+        if: ${{ !cancelled() && (needs.changes.outputs.editor != 'false' || needs.changes.outputs.ide != 'false') }}
+        runs-on: ubuntu-24.04
+        timeout-minutes: 20
+        env:
+            ARTCRAFT_ARCHIVE: ${{ github.workspace }}/web/editor/.build/artcraft.tar.gz
+        steps:
+            - uses: actions/checkout@v7.0.1
+            - uses: oven-sh/setup-bun@v2.2.0
+              with:
+                  bun-version-file: web/package.json
+            - run: sudo apt-get update && sudo apt-get install -y ripgrep
+            - run: bun install --cwd ide --frozen-lockfile
+            - run: bun install --cwd web/editor --frozen-lockfile
+            - run: bun run --cwd web/editor check
+              if: needs.changes.outputs.editor != 'false'
+            - run: bun run --cwd web/editor test
+              if: needs.changes.outputs.editor != 'false'
+            - run: bun run --cwd web/editor build
+            - run: web/editor/node_modules/.bin/playwright install --with-deps chromium
+            - run: bash ide/package.sh linux-x64-baseline
+            - name: Verify installation and browser connections
+              run: bash ide/tests/install.sh --browser
+            - run: bun run --cwd web/editor artcraft:check
+              if: needs.changes.outputs.artcraft != 'false'
+            - run: bun run --cwd web/editor artcraft:lint
+              if: needs.changes.outputs.artcraft != 'false'
+            - run: bun run --cwd web/editor artcraft:test
+              if: needs.changes.outputs.artcraft != 'false'
