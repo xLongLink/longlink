@@ -28,7 +28,7 @@ import type { IFolderToOpen, IWorkspaceToOpen } from '@vswork/platform/window/co
 import type { ChatRequest, GitRequest, GitStatus, ProcessRequest, ProcessResult, WorkspaceChat, WorkspaceProcess } from '../../../protocol.js';
 import type { IAuthenticationProvider } from '../services/authentication/common/authentication.js';
 import type { EditorGroupLayout } from '../services/editor/common/editorGroupsService.js';
-import type { IPatternInfo } from '../services/search/common/search.js';
+import type { Operation } from '../../../protocol.js';
 import type {
     IEmbedderTerminalOptions,
     IEmbedderTerminalPty
@@ -263,6 +263,7 @@ export interface IWorkbenchConstructionOptions {
     readonly workspaceTerminal?: (config: IShellLaunchConfig) => IEmbedderTerminalPty;
 
     readonly importSpreadsheet?: (resource: URI) => Promise<Uint8Array>;
+    readonly filmMedia?: (resource: URI, backup?: Uint8Array) => Promise<string[]>;
 
     /** Host-supplied storage for an API-backed workspace. */
     readonly workspaceFileSystem?: IFileSystemProvider;
@@ -273,12 +274,8 @@ export interface IWorkbenchConstructionOptions {
     ) => Promise<GitStatus | { output: string }>;
     readonly workspaceSearch?: (
         folder: URI,
-        content: IPatternInfo | undefined,
-        ignore: boolean,
-        filePattern?: string,
-        includes?: string[]
+        query: Omit<Extract<Operation, { op: 'search' }>, 'op' | 'path'>
     ) => Promise<{
-        filtered: boolean;
         hits: { path: string; line?: number; start?: number; end?: number; text?: string }[];
         limited: boolean;
     }>;

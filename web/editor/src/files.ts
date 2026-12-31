@@ -35,19 +35,7 @@ export interface Engine {
 type Transport = Pick<Connection, 'send'>;
 type Listing = Extract<Reply, { entries: unknown }>;
 
-async function listFolder(socket: Transport, path: string) {
-    try {
-        const reply = await socket.send({ op: 'list', path });
-        if (!('entries' in reply)) throw new Error('Missing directory entries.');
-        return reply.entries.map((entry) => entry.name);
-    } catch (error) {
-        if (error instanceof WorkspaceError && (error.code === 'ENOENT' || error.code === 'ENOTDIR')) return null;
-        throw error;
-    }
-}
-
 async function listFolders(socket: Transport, paths: string[]): Promise<(string[] | null)[]> {
-    if (paths.length === 1) return [await listFolder(socket, paths[0])];
     try {
         const reply = await socket.send({ op: 'refresh', paths });
         if (!('listings' in reply) || reply.listings.length !== paths.length) {
@@ -55,7 +43,7 @@ async function listFolders(socket: Transport, paths: string[]): Promise<(string[
         }
         return reply.listings;
     } catch (error) {
-        if (!(error instanceof WorkspaceError && error.code === 'EFBIG')) throw error;
+        if (paths.length === 1 || !(error instanceof WorkspaceError && error.code === 'EFBIG')) throw error;
         const middle = Math.floor(paths.length / 2);
         const first = await listFolders(socket, paths.slice(0, middle));
         return first.concat(await listFolders(socket, paths.slice(middle)));
@@ -65,9 +53,7 @@ async function listFolders(socket: Transport, paths: string[]): Promise<(string[
 export function workspaceFiles(
     engine: Pick<Engine, 'files' | 'Emitter' | 'Event'>,
     root: Resource,
-    session: () => Transport,
-    compactReads = false,
-    searchFilters = false
+    session: () => Transport
 ) {
     const { files } = engine;
     const changes = new engine.Emitter<Change[]>();
@@ -110,32 +96,19 @@ export function workspaceFiles(
         }
     }
 
-    async function find(
-        uri: Resource,
-        content: { pattern: string; isRegExp?: boolean; isWordMatch?: boolean; isCaseSensitive?: boolean } | undefined,
-        ignore: boolean,
-        filePattern?: string,
-        includes?: string[]
-    ) {
-        const fuzzy = compactReads && filePattern && filePattern.length < 8192 ? filePattern : undefined;
-        const extensions = searchFilters && includes?.length && includes.length <= 32 &&
-            includes.every(pattern => /^\*\*\/\*\.[A-Za-z0-9_-]{1,32}$/.test(pattern))
-            ? includes.map(pattern => pattern.slice(5)) : undefined;
-        const reply = await request({
-            op: 'search',
-            path: relative(uri),
-            fuzzy,
-            extensions,
-            pattern: content?.pattern,
-            regex: content?.isRegExp,
-            sensitive: content?.isCaseSensitive,
-            word: content?.isWordMatch,
-            ignore
-        });
+    async function find(uri: Resource, query: Omit<Extract<Operation, { op: 'search' }>, 'op' | 'path'>) {
+        const reply = await request({ ...query, op: 'search', path: relative(uri) });
         if (!('hits' in reply)) {
             throw new Error('Missing search results.');
         }
-        return { ...reply, filtered: !!fuzzy };
+        return reply;
+    }
+
+    async function filmMedia(uri: Resource, backup?: Uint8Array) {
+        const path = relative(uri);
+        const reply = await request({ op: 'filmMedia', path, backup: backup?.toBase64(), revision: revisions.get(path) });
+        if (!('clips' in reply)) throw new Error('Missing FilmCraft media list.');
+        return reply.clips;
     }
 
     async function importSpreadsheet(uri: Resource) {
@@ -187,23 +160,10 @@ export function workspaceFiles(
         },
         async writeFile(uri: Resource, content: Uint8Array, options: { create: boolean; overwrite: boolean }) {
             const path = relative(uri);
-            let revision = options.overwrite ? revisions.get(path) : undefined;
-            if (!revision && options.overwrite) {
-                try {
-                    const reply = await session().send({ op: compactReads ? 'revision' : 'bytes', path });
-                    if ('revision' in reply) {
-                        revision = reply.revision;
-                    }
-                } catch (error) {
-                    if (!options.create || !(error instanceof WorkspaceError && error.code === 'ENOENT')) {
-                        throw error;
-                    }
-                }
-            }
-            if (!revision && !options.create) {
-                throw files.createError('File missing.', files.errors.FileNotFound);
-            }
-            const reply = await request({ op: 'write', path, revision: revision ?? null, data: content.toBase64() });
+            const reply = await request({
+                op: 'put', path, data: content.toBase64(), create: options.create, overwrite: options.overwrite,
+                revision: options.overwrite ? revisions.get(path) : undefined
+            });
             if (!('revision' in reply)) {
                 throw new Error('Missing save confirmation.');
             }
@@ -298,5 +258,5 @@ export function workspaceFiles(
             if (pending.length) changes.fire(pending);
         };
     }
-    return { provider, relative, find, importSpreadsheet, onChange, refresh };
+    return { provider, relative, find, filmMedia, importSpreadsheet, onChange, refresh };
 }

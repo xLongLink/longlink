@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { basename, joinPath } from '@vswork/core/common/resources.js';
+import { joinPath } from '@vswork/core/common/resources.js';
 import { IModelService } from '@vswork/editor/common/services/model.js';
 import { IFileService } from '@vswork/platform/files/common/files.js';
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
@@ -23,10 +23,8 @@ import {
     ISearchProgressItem,
     ISearchResultProvider,
     ISearchService,
-    isFilePatternMatch,
     ITextQuery,
     OneLineRange,
-    QueryGlobTester,
     SearchProviderType,
     TextSearchMatch
 } from '../common/search.js';
@@ -86,15 +84,24 @@ class WorkspaceSearch implements ISearchResultProvider {
             if (token?.isCancellationRequested) {
                 break;
             }
-            const tester = new QueryGlobTester(query, folder);
-            const found = await this.find(
-                folder.folder,
-                'contentPattern' in query ? query.contentPattern : undefined,
-                !folder.disregardIgnoreFiles,
-                'filePattern' in query && !query.shouldGlobMatchFilePattern ? query.filePattern : undefined,
-                query.ignoreGlobCase || folder.ignoreGlobCase ? undefined :
-                    Object.keys({ ...query.includePattern, ...folder.includePattern })
-            );
+            const content = 'contentPattern' in query ? query.contentPattern : undefined;
+            const enabled = (patterns: Record<string, unknown>) => Object.keys(patterns).filter(key => patterns[key] === true);
+            const exclude = folder.excludePattern?.length
+                ? folder.excludePattern.flatMap(({ pattern }) => enabled({ ...query.excludePattern, ...pattern }))
+                : enabled(query.excludePattern ?? {});
+            const found = await this.find(folder.folder, {
+                pattern: content?.pattern,
+                regex: content?.isRegExp,
+                sensitive: content?.isCaseSensitive,
+                word: content?.isWordMatch,
+                ignore: !folder.disregardIgnoreFiles,
+                fuzzy: 'filePattern' in query && !query.shouldGlobMatchFilePattern ? query.filePattern : undefined,
+                glob: 'filePattern' in query && query.shouldGlobMatchFilePattern ? query.filePattern : undefined,
+                include: query.includePattern || folder.includePattern ? enabled({ ...query.includePattern, ...folder.includePattern }) : undefined,
+                exclude,
+                ignoreGlobCase: query.ignoreGlobCase || folder.ignoreGlobCase,
+                limit: 'exists' in query && query.exists ? 0 : query.maxResults === undefined ? undefined : query.maxResults - count
+            });
             limitHit ||= found.limited;
             const matches = new Map<string, IFileMatch>();
             for (const hit of found.hits) {
@@ -102,26 +109,6 @@ class WorkspaceSearch implements ISearchResultProvider {
                     break;
                 }
                 const resource = joinPath(folder.folder, hit.path);
-                if (!tester.includedInQuerySync(hit.path, basename(resource))) {
-                    continue;
-                }
-                if (
-                    !found.filtered &&
-                    'filePattern' in query &&
-                    query.filePattern &&
-                    !isFilePatternMatch(
-                        { relativePath: hit.path, searchPath: hit.path },
-                        query.filePattern,
-                        !query.shouldGlobMatchFilePattern,
-                        query.ignoreGlobCase
-                    )
-                ) {
-                    continue;
-                }
-                if (('exists' in query && query.exists) || count >= (query.maxResults ?? Infinity)) {
-                    limitHit = true;
-                    break;
-                }
                 count++;
                 const file: IFileMatch = matches.get(hit.path) ?? { resource };
                 if (

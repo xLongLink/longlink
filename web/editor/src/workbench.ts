@@ -62,12 +62,10 @@ export async function open(session: Session) {
         }
         return active;
     }
-    const { provider, relative, find, importSpreadsheet, onChange, refresh } = workspaceFiles(
+    const { provider, relative, find, filmMedia, importSpreadsheet, onChange, refresh } = workspaceFiles(
         engine,
         folderUri,
-        connection,
-        workspace.compactReads,
-        workspace.searchFilters
+        connection
     );
 
     let connecting: Promise<void> | undefined;
@@ -138,8 +136,8 @@ export async function open(session: Session) {
 
     await reconnect();
     if (closed) return;
-    const terminals = workspace.terminal
-        ? workspaceTerminals(engine, origin, credentials, !!workspace.sessions, () => active)
+    const terminals = workspace.sessions
+        ? workspaceTerminals(engine, origin, credentials, () => active)
         : undefined;
     start(engine, folderUri, session, {
         // Avoid launching an extra default shell while the saved panel is being restored.
@@ -148,9 +146,9 @@ export async function open(session: Session) {
             : configurationDefaults,
         workspaceFileSystem: provider,
         workspaceChats: workspaceChats(origin, secret, workspace.chats),
-        workspaceGit: workspace.gitStatus ? workspaceGit(connection, relative) : undefined,
+        workspaceGit: workspace.terminal ? workspaceGit(connection, relative) : undefined,
         workspaceSearch: find,
-        workspaceSymbols: workspace.searchFilters ? async (query: string) => {
+        workspaceSymbols: async (query: string) => {
             if (query.length > 256) return [];
             const result = await connection().send({ op: 'search', path: '', symbols: query });
             if (!('hits' in result)) return [];
@@ -158,8 +156,9 @@ export async function open(session: Session) {
                 text && line !== undefined && start !== undefined && end !== undefined
                     ? [{ uri: engine.URI.from({ scheme: 'vswork', authority, path: `/${name}/${path}` }), name: text, line, start, end }]
                     : []);
-        } : undefined,
+        },
         importSpreadsheet: workspace.gridcraft ? importSpreadsheet : undefined,
+        filmMedia,
         workspaceTerminal: terminals?.create,
         workspaceProcesses: terminals?.manager,
         commands: [
@@ -172,9 +171,6 @@ export async function open(session: Session) {
             }
         ]
     });
-    if (workspace.terminal && !workspace.gitStatus) {
-        void engine.window.showInformationMessage('Update longlink-ide to enable source control.');
-    }
     void terminals
         ?.restore()
         .catch(() =>

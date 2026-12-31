@@ -30,6 +30,17 @@ export type Operation =
   | {
       op: "search";
       path: string;
+      /**
+       * @maxItems 256
+       */
+      include?: string[];
+      /**
+       * @maxItems 256
+       */
+      exclude?: string[];
+      glob?: string;
+      ignoreGlobCase?: boolean;
+      limit?: number;
       symbols?: string;
       /**
        * @maxItems 32
@@ -43,6 +54,12 @@ export type Operation =
       ignore?: boolean;
     }
   | {
+      op: "filmMedia";
+      path: string;
+      backup?: string;
+      revision?: string;
+    }
+  | {
       op: "stat" | "bytes" | "revision" | "mkdir" | "delete" | "importSpreadsheet";
       path: string;
     }
@@ -50,6 +67,14 @@ export type Operation =
       op: "rename";
       path: string;
       to: string;
+    }
+  | {
+      op: "put";
+      path: string;
+      create: boolean;
+      overwrite: boolean;
+      data: string;
+      revision?: string;
     }
   | {
       op: "write";
@@ -71,6 +96,9 @@ export type Reply =
   | ProcessResult
   | {
       listings: (string[] | null)[];
+    }
+  | {
+      clips: string[];
     }
   | {
       output: string;
@@ -149,7 +177,7 @@ export interface Workspace {
   compactReads?: boolean;
   branchChoices?: boolean;
   gitSnapshots?: boolean;
-  gitStatus?: boolean;
+  editor?: number;
   chats?: "storage" | "opencode";
   searchFilters?: boolean;
   gridcraft?: boolean;

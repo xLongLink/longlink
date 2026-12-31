@@ -131,12 +131,12 @@ const server = Bun.serve<Client['data']>({
                 name,
                 ...(searchParams.has('chats') && { chats: await openCodeMode(terminals) ? 'opencode' : 'storage' }),
                 ...(searchParams.has('searchFilters') && { searchFilters: true }),
+                ...(searchParams.has('editor') && { editor: 2 }),
                 ...(searchParams.has('compactReads') && { compactReads: true }),
                 status: clients.size ? 'running' : 'idle',
                 ...(terminals && { terminal: true }),
                 ...(terminals && searchParams.has('branchChoices') && { branchChoices: true }),
                 ...(terminals && searchParams.has('gitSnapshots') && { gitSnapshots: true }),
-                ...(terminals && searchParams.has('gitStatus') && { gitStatus: true }),
                 ...(terminals && searchParams.has('sessions') && { sessions: true }),
                 ...(gridcraft && { gridcraft: true })
             };

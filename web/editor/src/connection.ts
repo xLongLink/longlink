@@ -16,7 +16,7 @@ export function endpoint(address: string) {
 }
 
 export async function discover(address: string, token: string): Promise<Workspace> {
-    const response = await fetch(`${address}/v1/workspace?sessions&compactReads&gitStatus&chats&searchFilters`, {
+    const response = await fetch(`${address}/v1/workspace?editor&sessions&chats`, {
         headers: { Authorization: `Bearer ${token}` },
         signal: AbortSignal.timeout(8000),
         redirect: 'error'
@@ -26,6 +26,7 @@ export async function discover(address: string, token: string): Promise<Workspac
     }
     const data: unknown = await response.json();
     if (!isWorkspace(data)) throw new Error('Invalid workspace response.');
+    if (data.editor !== 2) throw new Error('Update longlink-ide and reconnect to open this workspace.');
     return data;
 }
 

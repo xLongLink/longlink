@@ -15,6 +15,24 @@ function matchesPath(path: string, pattern: string, length: number) {
 }
 
 export async function search(folder: string, query: Extract<Operation, { op: 'search' }>): Promise<Reply> {
+    const normalize = (value: string) => query.ignoreGlobCase ? value.toLowerCase() : value;
+    const compile = (pattern: string) => new Bun.Glob(normalize(pattern));
+    const include = query.include?.map(compile);
+    const exclude = query.exclude?.filter(pattern => !pattern.startsWith('!')).map(compile) ?? [];
+    const exceptions = query.exclude?.filter(pattern => pattern.startsWith('!')).map(pattern => compile(pattern.slice(1))) ?? [];
+    const glob = query.glob && compile(query.glob);
+    const limit = query.limit ?? Infinity;
+    function included(path: string) {
+        const name = normalize(path);
+        if (glob && !glob.match(name)) return false;
+        if (include && !include.some(pattern => pattern.match(name))) return false;
+        let excluded = false;
+        for (let part = name; part; part = part.substring(0, part.lastIndexOf('/'))) {
+            if (exceptions.some(pattern => pattern.match(part))) return true;
+            excluded ||= exclude.some(pattern => pattern.match(part));
+        }
+        return !excluded;
+    }
     const args = ['rg', '--no-config', '--hidden', '--glob', '!.git', '--no-follow'];
     if (query.ignore === false) {
         args.push('--no-ignore');
@@ -64,6 +82,11 @@ export async function search(folder: string, query: Extract<Operation, { op: 'se
             for (const record of records) {
                 if (fileNames) {
                     if (fuzzy && !matchesPath(record, pattern, fuzzy.length)) continue;
+                    if (!included(record)) continue;
+                    if (hits.length >= limit) {
+                        limited = true;
+                        break;
+                    }
                     hits.push({ path: record });
                 } else {
                     const value: unknown = JSON.parse(record);
@@ -97,12 +120,14 @@ export async function search(folder: string, query: Extract<Operation, { op: 'se
                     ) {
                         continue;
                     }
+                    const path = data.path.text.replace(/^\.\//, '');
+                    if (!included(path)) continue;
                     const text = data.lines.text;
                     if (query.symbols !== undefined) {
                         const match = declaration.exec(text);
                         if (!match || !matchesPath(match[1], pattern, fuzzy.length)) continue;
                         const end = match[0].length;
-                        hits.push({ path: data.path.text.replace(/^\.\//, ''), text: match[1],
+                        hits.push({ path, text: match[1],
                             line: data.line_number - 1, start: end - match[1].length, end });
                         if (hits.length >= 500) {
                             limited = true;
@@ -126,12 +151,12 @@ export async function search(folder: string, query: Extract<Operation, { op: 'se
                             continue;
                         }
                         total += bytes.length;
-                        if (total > 2_000_000 || hits.length >= 10000) {
+                        if (total > 2_000_000 || hits.length >= 10000 || hits.length >= limit) {
                             limited = true;
                             break;
                         }
                         hits.push({
-                            path: data.path.text.replace(/^\.\//, ''),
+                            path,
                             line: data.line_number - 1,
                             text,
                             start: bytes.toString('utf8', 0, m.start).length,
