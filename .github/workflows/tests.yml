@@ -70,7 +70,7 @@ jobs:
                       editor:
                           - 'web/editor/**'
                           - 'ide/protocol.json'
-                          - 'LICENSE.editor'
+                          - 'LICENSE'
                           - 'Makefile'
                           - '.github/workflows/tests.yml'
                       artcraft:
