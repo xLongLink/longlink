@@ -224,7 +224,7 @@ test('discovery and opening require credentials and an allowed origin', async ()
     await expect(send(await connect(), { token: 'wrong', workspace: 'project' })).rejects.toThrow('closed');
     await expect(send(await connect(), { token, workspace: 'unknown' })).rejects.toThrow('closed');
     await expect(connect('terminal')).rejects.toBeDefined();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 6 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 7 });
 });
 
 test('the hosted editor can connect to the local workspace with a token', async () => {
@@ -442,6 +442,59 @@ async function searchWorkspace(query: object) {
     return response.json();
 }
 
+test('language requests isolate unsaved versions, apply edits and drop closed documents', async () => {
+    await start();
+    const first = await open();
+    const second = await open();
+    const query = { op: 'language', uri: 'vswork://local/project/note.txt', language: 'json', version: 1, action: 'validate' };
+    expect(await send(first, { ...query, text: '{"value":}' })).toMatchObject({ result: expect.any(Array) });
+    const update = { ...query, version: 2, base: 1, changes: [{ offset: 9, length: 0, text: '1' }] };
+    expect(await send(second, update)).toMatchObject({ code: 'ESYNC' });
+    expect(await send(first, update)).toEqual({ result: [] });
+    expect(await send(first, update)).toMatchObject({ code: 'ESYNC' });
+    expect(await send(first, { ...query, action: 'close' })).toEqual({ ok: true });
+    expect(await send(first, { ...query, version: 2, base: 2 })).toMatchObject({ code: 'ESYNC' });
+    expect(readFileSync(join(dir, 'project/note.txt'), 'utf8')).toBe('original');
+});
+
+test('language analysis respects JSON dialects and supplied schemas without loading external resources', async () => {
+    await start();
+    const ws = await open();
+    const query = { op: 'language', uri: 'vswork://local/project/a.json', language: 'json', version: 1, action: 'validate' };
+    const text = '// comment\n{"value":1,}';
+    expect(await send(ws, { ...query, text })).toMatchObject({ result: expect.arrayContaining([expect.objectContaining({ severity: 1 })]) });
+    expect(await send(ws, { ...query, language: 'jsonc', text })).toEqual({ result: [] });
+    const schemas = [{ uri: 'schema://local/a', fileMatch: ['*.json'], content: '{"required":["title"]}' }];
+    expect(await send(ws, { ...query, schemas, text: '{}' })).toMatchObject({
+        result: [expect.objectContaining({ message: expect.stringContaining('title') })]
+    });
+});
+
+test('the IDE analyzes embedded CSS, paired tags and SCSS definitions in source coordinates', async () => {
+    await start();
+    const ws = await open();
+    const query = { op: 'language', uri: 'vswork://local/project/example', version: 1, language: 'html' };
+    const position = { line: 1, character: 7 };
+    const text = '<style>\np { col }\n</style>';
+    expect(await send(ws, { ...query, action: 'complete', text, position })).toMatchObject({
+        result: { items: expect.arrayContaining([expect.objectContaining({ label: 'color' })]) }
+    });
+    const range = { start: { line: 1, character: 11 }, end: { line: 1, character: 15 } };
+    expect(await send(ws, { ...query, action: 'colors', text: '<style>\np { color: #f00 }\n</style>' })).toMatchObject({ result: [{ range }] });
+    const color = { red: 0, green: 0, blue: 1, alpha: 1 };
+    expect(await send(ws, { ...query, base: 1, action: 'presentations', range, color })).toMatchObject({
+        result: expect.arrayContaining([expect.objectContaining({ label: '#0000ff' })])
+    });
+    expect(await send(ws, { ...query, language: 'handlebars', action: 'rename', name: 'article',
+        position: { line: 0, character: 2 }, text: '<div>{{name}}</div>' })).toMatchObject({
+        result: [{ newText: 'article' }, { newText: 'article' }]
+    });
+    expect(await send(ws, { ...query, language: 'scss', action: 'definition',
+        position: { line: 1, character: 13 }, text: '$accent: red;\np { color: $accent }' })).toMatchObject({
+        result: [{ uri: query.uri, range: { start: { line: 0, character: 0 } } }]
+    });
+});
+
 test('package suggestions only expose top-level versions in the requested workspace folder', async () => {
     await start();
     const ws = await open();
@@ -613,7 +666,7 @@ function disconnect(ws: WebSocket, code = 1000) {
 
 test('keeps discovery compatible with strict clients until they request session support', async () => {
     await start();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 6 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 7 });
 });
 
 test('reattaches a detached task, replays output and preserves shell state without relaunching', async () => {

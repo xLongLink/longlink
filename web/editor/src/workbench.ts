@@ -74,6 +74,7 @@ export async function open(session: Session) {
         workspaceSearch: files.find,
         workspaceSymbols: files.symbols,
         workspacePackages: files.packages,
+        workspaceLanguages: connection,
         importSpreadsheet: workspace.gridcraft ? files.importSpreadsheet : undefined,
         workspaceTerminal: terminals?.create,
         workspaceProcesses: terminals?.manager,

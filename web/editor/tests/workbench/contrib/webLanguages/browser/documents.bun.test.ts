@@ -1,79 +1,45 @@
 /* SPDX-License-Identifier: MIT */
 
 import { expect, test } from 'bun:test';
-import { jsonService } from '@vswork/core/common/webLanguages.js';
+import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { Range } from '@vswork/editor/common/core/range.js';
 import { createTextModel } from '@vswork/editor/tests/common/testTextModel.js';
-import { abbreviation, completion, createDocuments, document, position, range, textEdit } from '@vswork/workbench/contrib/webLanguages/browser/documents.js';
+import { Extensions, IJSONContributionRegistry } from '@vswork/platform/jsonschemas/common/jsonContributionRegistry.js';
+import { Registry } from '@vswork/platform/registry/common/platform.js';
+import { abbreviation, completion, document } from '@vswork/workbench/contrib/webLanguages/browser/documents.js';
+import { documents } from '@vswork/workbench/contrib/webLanguages/browser/sync.js';
 
-test('Handlebars rename changes paired tags and preserves interpolation', () => {
-    const model = createTextModel('<div>{{name}}</div>', 'handlebars');
+test('initial sync, incremental edits, reconnect and disposal follow the live model', async () => {
+    const store = new DisposableStore();
+    const model = store.add(createTextModel('a😀b', 'css'));
+    const messages: object[] = [];
+    let socket = { async send(message: object) { messages.push(message); return { result: [] }; } };
+    const remote = documents(() => socket, Registry.as<IJSONContributionRegistry>(Extensions.JSONContribution));
+    const query = () => remote.query(model, { action: 'validate' });
+    remote.watch(model, store);
     try {
-        const parsed = createDocuments(jsonService({}))(model);
-        const edits = parsed.rename?.({ line: 0, character: 2 }, 'article')?.changes?.[model.uri.toString()];
-        model.applyEdits(edits!.map(textEdit));
-        expect(model.getValue()).toBe('<article>{{name}}</article>');
+        await query();
+        model.applyEdits([{ range: new Range(1, 4, 1, 5), text: 'c' }]);
+        await query();
+        socket = { ...socket };
+        await query();
+        expect(messages[0]).toMatchObject({ text: 'a😀b' });
+        expect(messages[1]).not.toHaveProperty('text');
+        expect(messages[1]).toMatchObject({ changes: [{ offset: 3, length: 1, text: 'c' }] });
+        expect(messages[2]).toMatchObject({ text: 'a😀c' });
     } finally {
-        model.dispose();
+        store.dispose();
     }
+    expect(messages.at(-1)).toMatchObject({ action: 'close' });
 });
 
-test('embedded color edits retain the HTML source offsets', async () => {
-    const model = createTextModel('<style>\np { color: #f00 }\n</style>', 'html');
-    try {
-        const parsed = createDocuments(jsonService({}))(model);
-        const [red] = await parsed.colors();
-        expect(model.getValueInRange(range(red.range))).toBe('#f00');
-        const choices = parsed.presentations({ red: 0, green: 0, blue: 1, alpha: 1 }, red.range);
-        const blue = choices.find(item => item.label === '#0000ff');
-        model.applyEdits([textEdit(blue!.textEdit!)]);
-        expect(model.getValue()).toBe('<style>\np { color: #0000ff }\n</style>');
-    } finally {
-        model.dispose();
-    }
-});
-
-test('CSS completions inside HTML replace only the property name', async () => {
-    const model = createTextModel('<style>\np { col }\n</style>', 'html');
-    try {
-        const parsed = createDocuments(jsonService({}))(model);
-        const list = await parsed.complete(position({ lineNumber: 2, column: 8 }));
-        const color = list?.items.find(item => item.label === 'color');
-        expect(color).toBeDefined();
-        const edit = completion(color!, new Range(1, 1, 1, 1));
-        expect(edit.range).toEqual(new Range(2, 5, 2, 8));
-        expect(edit.insertText).toBe('color: ;');
-    } finally {
-        model.dispose();
-    }
-});
-
-test('JSON diagnostics follow edits and the selected JSON dialect', async () => {
-    const model = createTextModel('{"value":}', 'json');
-    const get = createDocuments(jsonService({}));
-    try {
-        expect((await get(model).validate()).length).toBeGreaterThan(0);
-        model.setValue('{"value":1}');
-        expect(await get(model).validate()).toEqual([]);
-        model.setValue('// comment\n{"value":1,}');
-        expect((await get(model).validate()).length).toBeGreaterThan(0);
-        model.setLanguage('jsonc');
-        expect(await get(model).validate()).toEqual([]);
-    } finally {
-        model.dispose();
-    }
-});
-
-test('SCSS navigation points to the variable declaration in editor coordinates', async () => {
-    const model = createTextModel('$accent: red;\np { color: $accent }', 'scss');
-    try {
-        const parsed = createDocuments(jsonService({}))(model);
-        const [target] = await parsed.definition(position({ lineNumber: 2, column: 14 }));
-        expect(target.uri.toString()).toBe(model.uri.toString());
-        expect(target.range.getStartPosition().toString()).toBe('(1,1)');
-    } finally {
-        model.dispose();
-    }
+test('completion edits convert UTF-16 ranges and strip snippet placeholders', () => {
+    const edit = completion({
+        label: 'color', insertTextFormat: 2,
+        textEdit: { range: { start: { line: 1, character: 4 }, end: { line: 1, character: 7 } }, newText: 'color: $1;' }
+    }, new Range(1, 1, 1, 1));
+    expect(edit.range).toEqual(new Range(2, 5, 2, 8));
+    expect(edit.insertText).toBe('color: ;');
 });
 
 test('Emmet preserves the surrounding markup and removes tab stops from repeated elements', () => {

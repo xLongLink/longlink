@@ -17,6 +17,7 @@ export type TerminalInput =
       rows: number;
     };
 export type Operation =
+  | LanguageRequest
   | ProcessRequest
   | {
       op: "refresh";
@@ -61,6 +62,9 @@ export type Operation =
       to: string;
     };
 export type Reply =
+  | {
+      result: unknown;
+    }
   | ProcessResult
   | {
       listings: (string[] | null)[];
@@ -151,6 +155,58 @@ export interface Credentials {
    * @minItems 1
    */
   command?: [string, ...string[]];
+}
+export interface LanguageRequest {
+  op: "language";
+  action:
+    | "close"
+    | "validate"
+    | "complete"
+    | "hover"
+    | "symbols"
+    | "definition"
+    | "references"
+    | "rename"
+    | "links"
+    | "linked"
+    | "colors"
+    | "presentations"
+    | "format"
+    | "sort"
+    | "folding"
+    | "languageAt";
+  uri: string;
+  folder?: string;
+  language: "html" | "handlebars" | "css" | "scss" | "less" | "json" | "jsonc";
+  version: number;
+  base?: number;
+  text?: string;
+  /**
+   * @maxItems 1024
+   */
+  changes?: {
+    offset: number;
+    length: number;
+    text: string;
+  }[];
+  position?: {
+    [k: string]: unknown;
+  };
+  range?: {
+    [k: string]: unknown;
+  };
+  color?: {
+    [k: string]: unknown;
+  };
+  options?: {
+    [k: string]: unknown;
+  };
+  name?: string;
+  schemas?: {
+    uri: string;
+    fileMatch: string[];
+    content?: string;
+  }[];
 }
 export interface ProcessRequest {
   op: "processes";
