@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="dev/readme/architecture.svg" alt="LongLink Solutions run on Compute, which connects to a database and storage. Studio is planned." />
+<img src="dev/readme/architecture.svg" alt="LongLink opens code, documents, spreadsheets, design, audio and video in one workspace." />
 
-<h3>Organize processes and data</h3>
+<h3>The cloud editor for all your files</h3>
 
 We aim to connect information and processes that businesses and public services rely on.<br />
 Our **goal** is to reduce repetitive work, lower administrative costs and simplify everyday operations.
@@ -14,6 +14,20 @@ Our **goal** is to reduce repetitive work, lower administrative costs and simpli
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 </div>
+
+<br />
+
+## Editor
+
+<p align="center">
+  <img src="dev/readme/editor.svg" width="820" alt="The browser editor sends a session token to the local workspace server to open project files." />
+</p>
+
+## Connect a local server
+
+```sh
+curl -fsSL https://longlink.dev/editor/install.sh | sh
+```
 
 <br />
 
@@ -37,18 +51,6 @@ Install [Bun](https://bun.sh/) 1.5 or later. Run these commands in an empty dire
 bun create xLongLink/sample .
 bun dev
 ```
-
-<br />
-
-## Studio
-
-<div align="center">
-
-**Create, edit and manage the files and documents you work with.**
-
-TODO
-
-</div>
 
 <br />
 
