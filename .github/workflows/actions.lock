@@ -37,6 +37,7 @@ workflows:
         - 'docker/build-push-action@v7.4.0'
         - 'docker/setup-buildx-action@v4.4.1'
         - 'dorny/paths-filter@v4.0.3'
+        - 'github/codeql-action@v4.39.7'
         - 'oven-sh/setup-bun@v2.2.0'
     '.github/workflows/trivy.yml':
         - 'actions/checkout@v7.0.1'

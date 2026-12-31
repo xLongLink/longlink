@@ -146,7 +146,6 @@ jobs:
                       ghcr.io/xlonglink/longlink:latest
                   no-cache-filters: runtime
                   cache-from: type=gha,scope=api
-                  cache-to: type=gha,mode=max,scope=api
 
             - name: Push Compute chart to GHCR
               env:

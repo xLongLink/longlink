@@ -140,6 +140,9 @@ jobs:
     api-image:
         runs-on: ubuntu-24.04
         timeout-minutes: 30
+        permissions:
+            contents: read
+            security-events: write
 
         steps:
             - name: Checkout repository
@@ -167,7 +170,7 @@ jobs:
                   tags: longlink-api:test
                   build-args: COMPUTE_ARCHIVE=longlink-0.0.0.tgz
                   cache-from: type=gha,scope=api
-                  cache-to: type=gha,mode=max,scope=api
+                  no-cache-filters: runtime
 
             - name: Smoke test API image
               run: |
@@ -194,6 +197,10 @@ jobs:
                   done
 
                   exit 1
+
+            - name: Scan API image
+              if: github.event_name == 'pull_request' && github.base_ref == 'main'
+              uses: $/.github/actions/trivy
 
     ide-tests:
         runs-on: ubuntu-24.04
