@@ -32,7 +32,7 @@ function useSignOut(setIsOpen: (open: boolean) => void) {
         }
 
         clearAppearanceCache();
-        window.location.assign('/user/organizations');
+        window.location.assign('/login');
     });
 
     const labels = { idle: 'Sign out', pending: 'Signing out…', failed: 'Retry sign out' };
@@ -69,12 +69,13 @@ function signOutItems({ failed, pending, signOut, label }: ReturnType<typeof use
     return items;
 }
 
-export function ProfileMenu() {
+export function ProfileMenu({ organization }: { organization?: string }) {
     const user = useAuthenticatedUser();
     const [isOpen, setIsOpen] = useState(false);
     const logout = useSignOut(setIsOpen);
     const avatar = <Avatar size="md" src={user.avatar} name={user.name} />;
     const profile = <ProfileLabel name={user.name} email={user.email} />;
+    const search = organization === undefined ? '' : `?organization=${encodeURIComponent(organization)}`;
     const items: DropdownItem[] = [
         {
             type: 'content',
@@ -90,8 +91,13 @@ export function ProfileMenu() {
             type: 'group',
             label: 'Account',
             items: [
-                { type: 'link', href: '/user/organizations', label: 'Organizations', icon: 'building-2' },
-                { type: 'link', href: '/user/settings', label: 'Settings', icon: 'settings-2' },
+                {
+                    type: 'link',
+                    href: `/editor/user/organizations${search}`,
+                    label: 'Organizations',
+                    icon: 'building-2'
+                },
+                { type: 'link', href: `/editor/user/settings${search}`, label: 'Account Settings', icon: 'settings-2' },
                 { type: 'link', href: '/docs/', label: 'Documentation', icon: 'book-open', isExternalLink: true }
             ]
         },
@@ -105,9 +111,15 @@ export function ProfileMenu() {
             open={isOpen}
             onOpenChange={setIsOpen}
             trigger={
-                <SidebarDropdownTrigger aria-label={user.name} avatar={avatar}>
-                    {profile}
-                </SidebarDropdownTrigger>
+                organization !== undefined ? (
+                    <button type="button" aria-label="Account" title={user.name}>
+                        {avatar}
+                    </button>
+                ) : (
+                    <SidebarDropdownTrigger aria-label={user.name} avatar={avatar}>
+                        {profile}
+                    </SidebarDropdownTrigger>
+                )
             }
             side="top"
             aria-label={user.name}

@@ -1,6 +1,3 @@
-import { Avatar, Style } from '@dicebear/core';
-import waves from '@dicebear/styles/waves.json' with { type: 'json' };
-
 import { PlatformAccount } from './account';
 import type { WorkspaceFrame } from './client';
 import { discover, endpoint } from './connection';
@@ -49,126 +46,25 @@ function tile(list: HTMLElement, name: string, action: () => void | Promise<void
 
 const remoteTiles = new Map<string, HTMLDivElement | WorkspaceFrame>();
 const account = new PlatformAccount(VSWORK_DEV ? 'http://localhost:8000' : location.origin);
-const organization = document.querySelector<HTMLSelectElement>('#organization select')!;
-const orgName = document.querySelector<HTMLElement>('#organization strong')!;
-const orgType = document.querySelector<HTMLElement>('#organization small')!;
-const orgAvatar = document.querySelector<HTMLImageElement>('#organization img')!;
-const style = new Style(waves);
 const launcher = document.querySelector<HTMLElement>('#launcher')!;
-const main = document.querySelector('main')!;
-const sections = document.querySelector<HTMLElement>('#sections')!;
-const editors = document.querySelector<HTMLButtonElement>('#editors')!;
-const addServer = document.querySelector<HTMLButtonElement>('#add-server')!;
-const settings = document.querySelector<HTMLIFrameElement>('#settings')!;
-const options = document.querySelector<HTMLElement>('#options')!;
-const activities = launcher.querySelectorAll<HTMLButtonElement>('nav button[aria-controls]');
-const narrow = matchMedia('(max-width: 680px)');
-let selected: string | undefined;
+const host = window.frameElement;
+function organization() {
+    return host?.getAttribute('data-organization') ?? '';
+}
 
-function showOptions(active?: HTMLButtonElement) {
-    options.hidden = !active;
-    for (const button of activities) {
-        button.setAttribute('aria-expanded', String(button === active));
-        document.getElementById(button.getAttribute('aria-controls')!)!.hidden = button !== active;
+function syncLauncher() {
+    const selected = organization();
+    const memberships = host?.getAttribute('data-organizations')?.split(' ');
+    for (const button of connected.querySelectorAll('button')) {
+        const owner = button.dataset.organization ?? '';
+        button.hidden = (memberships?.includes(owner) ? owner : '') !== selected;
     }
-}
-
-for (const button of activities) {
-    button.onclick = () => showOptions(button.getAttribute('aria-expanded') === 'true' ? undefined : button);
-}
-if (narrow.matches) showOptions();
-
-function navigate(button: HTMLButtonElement) {
-    const panel = button.dataset.panel;
-    if (narrow.matches) showOptions();
-    launcher.querySelector('[aria-current]')?.removeAttribute('aria-current');
-    button.setAttribute('aria-current', 'page');
-    main.hidden = !!panel;
-    settings.hidden = !panel;
-    if (panel && selected) {
-        token.value = '';
-        form.hidden = true;
-        settings.src = `/orgs/${encodeURIComponent(selected)}/settings?view=editor#${panel}`;
-    } else {
-        settings.removeAttribute('src');
-        if (button === addServer) remote.click();
+    if (host && (host.getAttribute('data-connect') === 'true') === form.hidden) {
+        if (form.hidden) remote.click();
         else showConnection();
     }
 }
 
-for (const button of options.querySelectorAll<HTMLButtonElement>('button')) {
-    button.onclick = () => navigate(button);
-}
-
-function showOrganization() {
-    const changed = selected !== organization.value;
-    selected = organization.value;
-    sections.hidden = !selected;
-    if (changed) {
-        showOptions(narrow.matches ? undefined : activities[0]);
-        if (!settings.hidden) navigate(editors);
-    }
-    const name = organization.selectedOptions[0].text;
-    orgName.textContent = name;
-    orgType.textContent = selected ? 'Organization' : 'Local';
-    orgAvatar.src = new Avatar(style, { seed: name }).toDataUri();
-    for (const button of connected.querySelectorAll('button')) {
-        const owner = account.organizations.find((org) => org.id === button.dataset.organization);
-        button.hidden = (owner?.id ?? '') !== selected;
-    }
-}
-
-function updateOrganizations() {
-    const memberships = account.organizations.map(({ name, id }) => new Option(name, id));
-    organization.replaceChildren(...memberships, new Option('This device', ''));
-    if (selected !== undefined && [...organization.options].some((option) => option.value === selected)) {
-        organization.value = selected;
-    }
-    organization.disabled = !memberships.length;
-    showOrganization();
-}
-organization.onchange = () => {
-    showOrganization();
-    if (!form.hidden) showConnection();
-};
-const profile = document.querySelector<HTMLButtonElement>('#profile')!;
-const photo = profile.querySelector('img')!;
-const initials = profile.querySelector('span')!;
-const menu = document.querySelector<HTMLElement>('#account-menu')!;
-const signOut = menu.querySelector('button')!;
-photo.onerror = () => {
-    photo.hidden = true;
-    initials.hidden = false;
-};
-signOut.onclick = async () => {
-    signOut.disabled = true;
-    try {
-        await account.signOut();
-    } catch {
-        signOut.textContent = 'Retry sign out';
-    } finally {
-        signOut.disabled = false;
-    }
-};
-account.addEventListener('change', () => {
-    updateOrganizations();
-    const user = account.user;
-    profile.hidden = !user;
-    if (!user) menu.hidePopover();
-    const name = user?.name.trim() || user?.email || '';
-    profile.title = name;
-    menu.querySelector('strong')!.textContent = name;
-    menu.querySelector('small')!.textContent = user?.email ?? '';
-    const words = name.split(/\s+/);
-    initials.textContent = (words.length > 1 ? [words[0], words[words.length - 1]] : words)
-        .map((word) => Array.from(word)[0])
-        .join('')
-        .toUpperCase();
-    photo.hidden = !user?.avatar;
-    initials.hidden = !!user?.avatar;
-    if (user?.avatar) photo.src = user.avatar;
-    else photo.removeAttribute('src');
-});
 void account.refresh();
 document.addEventListener('visibilitychange', () => {
     if (!document.hidden) void account.refresh();
@@ -178,6 +74,7 @@ let current: HTMLElement = launcher;
 
 function activate(frame: HTMLElement) {
     current.hidden = true;
+    host?.toggleAttribute('data-workspace', frame !== launcher);
     current = frame;
     current.hidden = false;
     document.title = `${frame.title || 'Connected editors'} — VSWork`;
@@ -185,8 +82,10 @@ function activate(frame: HTMLElement) {
 }
 
 function showConnection(origin?: string) {
-    launcher.querySelector('[aria-current]')?.removeAttribute('aria-current');
-    (origin ? addServer : editors).setAttribute('aria-current', 'page');
+    if (host && (host.getAttribute('data-connect') === 'true') !== !!origin) {
+        host.setAttribute('data-connect', String(!!origin));
+        host.dispatchEvent(new Event('input', { bubbles: true }));
+    }
     alert.hidden = true;
     token.value = '';
     form.hidden = !origin;
@@ -201,6 +100,16 @@ remote.onclick = () => {
     address.select();
 };
 document.querySelector<HTMLButtonElement>('#cancel')!.onclick = () => showConnection();
+
+if (host) {
+    const observer = new MutationObserver(syncLauncher);
+    observer.observe(host, {
+        attributes: true,
+        attributeFilter: ['data-organization', 'data-organizations', 'data-connect']
+    });
+    window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+    syncLauncher();
+}
 
 const recentKey = 'vswork.recentServers';
 function remember() {
@@ -289,14 +198,11 @@ async function launch(project: Project, organizationId: string) {
     const host = new URL(origin).host;
     frame.title = `${name} (${host})`;
     frame.hidden = true;
-    frame.src = './';
+    frame.src = location.pathname;
     let button: HTMLButtonElement | undefined;
     const showProjects = () => {
-        navigate(editors);
-        showOptions(narrow.matches ? undefined : activities[0]);
-        organization.value = organizationId;
-        if (organization.selectedIndex < 0) organization.value = '';
-        showOrganization();
+        showConnection();
+        syncLauncher();
         activate(launcher);
         button?.focus();
     };
@@ -320,7 +226,7 @@ async function launch(project: Project, organizationId: string) {
     });
     button = tile(connected, name, () => activate(frame), state());
     button.dataset.organization = organizationId;
-    button.hidden = organizationId !== organization.value;
+    button.hidden = organizationId !== organization();
     remoteTiles.get(origin)?.remove();
     remoteTiles.set(origin, frame);
     remember();
@@ -339,7 +245,7 @@ form.onsubmit = (event) => {
             return;
         }
         const secret = token.value;
-        const organizationId = organization.value;
+        const organizationId = organization();
         const workspace = await discover(origin, secret);
         await launch({ origin, secret, workspace }, organizationId);
     });

@@ -66,8 +66,7 @@ function useLoginParams() {
     const requestedReturn = searchParams.get('return_to');
 
     // Continue only to the first-party MCP approval route, never a client-supplied external URL.
-    const destination =
-        requestedReturn?.startsWith('/mcp/authorize?') === true ? requestedReturn : '/user/organizations';
+    const destination = requestedReturn?.startsWith('/mcp/authorize?') === true ? requestedReturn : '/editor/';
 
     useEffect(() => {
         if (oauthError) {

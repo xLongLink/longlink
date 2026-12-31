@@ -1,12 +1,12 @@
 import { DashboardLoading } from '@xlonglink/core/layouts';
 import { Button, Empty, Heading, Link, Stack, Tile } from '@xlonglink/core/ui';
 import { Plus } from 'lucide-react';
-import { useOutletContext } from 'react-router';
+import { Link as RouterLink, useOutletContext } from 'react-router';
 
 import { useDialog } from '@/lib/hooks/use-selection';
 import { StatusBadge } from '@/platform/components/status-badge';
 import { type Solution, useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
-import type { OrganizationContext } from '@/platform/layouts/organization';
+import type { OrganizationContext } from '@/platform/layouts/organization-access';
 import * as permissions from '@/platform/permissions';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
 
@@ -22,7 +22,7 @@ function SolutionList({ organizationId, solutions, openCreate }: SolutionListPro
             {solutions.map((solution) => (
                 <li key={solution.id}>
                     <Tile
-                        href={`/orgs/${organizationId}/solutions/${solution.id}`}
+                        href={`/editor/orgs/${organizationId}/solutions/${solution.id}`}
                         icon="boxes"
                         label={solution.name}
                         title={(solution.description ?? '') || undefined}
@@ -110,6 +110,20 @@ export default function Organization() {
     return (
         <>
             <title>Organization Solutions | LongLink</title>
+            {tags.length > 1 && (
+                <nav aria-label="Section navigation" className="mb-5 flex flex-wrap gap-4">
+                    {tags.map((tag, index) => (
+                        <RouterLink
+                            key={tag.id}
+                            className="border-b-2 border-transparent py-1 aria-[current=page]:border-primary"
+                            aria-current={tag === activeTag ? 'page' : undefined}
+                            to={index ? `?tag=${tag.id}` : '?'}
+                        >
+                            {tag.name}
+                        </RouterLink>
+                    ))}
+                </nav>
+            )}
             {solutions.length === 0 ? (
                 <Stack fill align="center" justify="center">
                     {content}

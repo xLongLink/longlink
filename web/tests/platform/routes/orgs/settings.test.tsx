@@ -4,45 +4,53 @@ import userEvent from '@testing-library/user-event';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
 
-import { referencedElement } from '../../../render';
+import { referencedElement, waitForRender } from '../../../render';
 import { membership } from '../../render';
 import { base, members, withOrganizationSettings } from './settings-fixture';
 
-async function selectSection(trigger: HTMLButtonElement, label: string) {
-    await act(async () => trigger.click());
+it('leaves the current settings when switching to another organization', async () => {
+    // Arrange
+    const other = { id: '00000000-0000-4000-8000-000000000006', name: 'Other', status: 'running' };
+    await withOrganizationSettings({ access: membership, memberRows: members }, async (output, client) => {
+        const select = output.querySelector<HTMLSelectElement>('select[aria-label="Switch organization"]')!;
+        const events = userEvent.setup();
+        await act(async () => {
+            client.setQueryData(
+                ['api', '/api/v1/me/organizations'],
+                [membership, { ...membership, organization: other }]
+            );
+        });
+        await waitForRender(() => expect(select.textContent).toContain('Other'));
+        expect(select.value).toBe(membership.organization.id);
 
-    const item = [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')].find(
-        (candidate) => candidate.textContent === label
-    );
+        // Act
+        await act(async () => events.selectOptions(select, other.id));
 
-    if (!item) throw new Error('Expected the settings menu item');
+        // Assert
+        expect(output.querySelector('output[aria-label="Current route"]')?.textContent).toBe(
+            `/editor/?organization=${other.id}`
+        );
+        expect(output.querySelector('h2')?.textContent).not.toBe('Members');
+    });
+});
 
-    await act(async () => item.click());
-}
-
-it('opens organization settings sections from the toolbar menu on the first selection', async () => {
+it('switches activity panels without changing the page until an option is selected', async () => {
     await withOrganizationSettings({ access: membership, memberRows: members }, async (output) => {
-        const trigger = output.querySelector<HTMLButtonElement>('button[aria-label="Settings"]');
-
-        if (!trigger) throw new Error('Expected the organization settings menu');
-
-        await selectSection(trigger, 'Organization');
-        expect(output.querySelector('h2')?.textContent).toBe('General');
-        expect(
-            output.querySelector('nav[aria-label="Settings sections"] a[aria-current="page"]')?.getAttribute('href')
-        ).toBe('#general');
-
-        await selectSection(trigger, 'People');
+        const activity = (name: string) => output.querySelector<HTMLButtonElement>(`button[aria-label="${name}"]`)!;
+        await act(async () => activity('Organization').click());
         expect(output.querySelector('h2')?.textContent).toBe('Members');
-        expect(
-            output.querySelector('nav[aria-label="Settings sections"] a[aria-current="page"]')?.getAttribute('href')
-        ).toBe('#members');
+        await act(async () => output.querySelector<HTMLAnchorElement>('a[href$="#general"]')!.click());
+        expect(output.querySelector('h2')?.textContent).toBe('General');
+        await act(async () => activity('People').click());
+        await act(async () => output.querySelector<HTMLAnchorElement>('a[href$="#members"]')!.click());
+        expect(output.querySelector('h2')?.textContent).toBe('Members');
+        expect(output.querySelector('a[aria-current="page"]')?.textContent).toBe('Members');
     });
 });
 
 function selectedGeneral(output: HTMLElement) {
     const disclosure = [...output.querySelectorAll<HTMLButtonElement>('nav button')].find(
-        (button) => button.textContent === 'Organization'
+        (button) => button.getAttribute('aria-label') === 'Organization'
     );
     const selected = output.querySelector('a[href$="#general"][aria-current="page"]');
 
@@ -70,7 +78,7 @@ async function openRegistries(output: HTMLElement, requests: string[], events: R
     const registries = output.querySelector<HTMLAnchorElement>('nav a[href$="#private-registries"]');
 
     if (!registries) throw new Error('Expected the private registries link');
-    expect(registries.getAttribute('href')).toBe('#private-registries');
+    expect(registries.hash).toBe('#private-registries');
     expect(requests).toEqual([]);
     await act(async () => {
         registries.focus();
@@ -79,11 +87,9 @@ async function openRegistries(output: HTMLElement, requests: string[], events: R
     await vi.waitFor(() => expect(output.querySelector('h2')?.textContent).toBe('Private registries'));
     expect(requests).toEqual([`${base}/registries`]);
     expect(output.querySelector('output[aria-label="Current route"]')?.textContent).toBe(
-        `/orgs/${membership.organization.id}/settings?source=directory#private-registries`
+        `/editor/orgs/${membership.organization.id}/settings?source=directory#private-registries`
     );
-    expect([...output.querySelectorAll('nav[aria-label="Settings sections"] a[aria-current="page"]')]).toEqual([
-        registries
-    ]);
+    expect(output.querySelector('nav a[aria-current="page"]')?.textContent).toBe('Private registries');
 }
 
 it('falls back to General and loads the destination only after keyboard navigation', async () => {

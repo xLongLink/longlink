@@ -116,7 +116,6 @@ function expectLoading(output: HTMLElement) {
     expect(output.querySelector('[data-sidebar="header"] button')).toBeNull();
     expect(output.querySelector('nav a')).toBeNull();
     expect(output.querySelector('[aria-label="Solutions"]')).toBeNull();
-    expect(output.querySelector('nav[aria-label="Section navigation"]')).not.toBeNull();
     expect(output.querySelectorAll('main')).toHaveLength(1);
 }
 
@@ -126,7 +125,6 @@ function expectBlocked(output: HTMLElement, description: string) {
     expect(output.querySelector('[aria-label="Loading organization"]')).toBeNull();
     expect(output.querySelector('button[aria-label="Organization"]')).toBeNull();
     expect(output.querySelector('nav a')).toBeNull();
-    expect(output.querySelector('nav[aria-label="Section navigation"]')).not.toBeNull();
     expect(output.querySelectorAll('main')).toHaveLength(1);
 }
 

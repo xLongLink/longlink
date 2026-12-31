@@ -5,7 +5,7 @@ import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useApi } from '@/lib/hooks/use-api';
 import { useDialog } from '@/lib/hooks/use-selection';
 import { useAction } from '@/platform/hooks/use-action';
-import type { OrganizationContext } from '@/platform/layouts/organization';
+import type { OrganizationContext } from '@/platform/layouts/organization-access';
 import * as permissions from '@/platform/permissions';
 import { InviteMember } from '@/platform/routes/orgs/dialogs/invite-member';
 

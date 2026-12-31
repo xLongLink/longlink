@@ -1,17 +1,12 @@
-import { CardLayout } from '@xlonglink/core/layouts';
 import { Box, CodeBlock, Empty, Heading, Stack, Text } from '@xlonglink/core/ui';
 import { useOutletContext, useParams } from 'react-router';
 import type { z } from 'zod';
 
 import { ApiBoundary } from '@/components/api';
 import NotFoundLayout from '@/components/layouts/not-found';
-import { Home } from '@/components/ui/navigation';
-import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb';
-import { OrganizationSwitcher } from '@/components/ui/organization-switcher';
 import type { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import { type Solution, useOrganizationSolutions, useSolutionLogs } from '@/platform/hooks/use-organization-solutions';
 import * as permissions from '@/platform/permissions';
-import { ProfileMenu } from '@/platform/profile';
 import { SolutionPage } from '@/views/host/solution-page';
 
 type Membership = z.output<typeof zUserOrganizationMembership>;
@@ -62,25 +57,15 @@ export default function OrganizationSolution() {
         return <NotFoundLayout />;
     }
 
-    const navigation = {
-        sidebarFooter: <ProfileMenu />,
-        breadcrumb: <OrganizationBreadcrumb organization={membership.organization} solutionName={solutionAccess.name} />
-    };
-
     if (solutionAccess.status === 'creating' || solutionAccess.status === 'failed') {
-        return (
-            <CardLayout {...navigation} sidebarHeader={<Home />}>
-                <DeploymentStatus solutionAccess={solutionAccess} membership={membership} />
-            </CardLayout>
-        );
+        return <DeploymentStatus solutionAccess={solutionAccess} membership={membership} />;
     }
 
     return (
         <SolutionPage
-            {...navigation}
-            sidebarHeader={<OrganizationSwitcher organization={membership.organization} />}
+            embedded
             fallbackTitle={solutionAccess.name}
-            navigationBaseUrl={`/orgs/${membership.organization.id}/solutions/${solution}`}
+            navigationBaseUrl={`/editor/orgs/${membership.organization.id}/solutions/${solution}`}
             viewsUrl={`/api/v1/solutions/${solutionAccess.id}/proxy/views.json`}
         />
     );

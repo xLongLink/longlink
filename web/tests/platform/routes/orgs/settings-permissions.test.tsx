@@ -6,7 +6,7 @@ import { Outlet, Route, Routes } from 'react-router';
 import { expect, it } from 'vitest';
 
 import { ApiErrorContext } from '@/lib/errors';
-import type { OrganizationContext } from '@/platform/layouts/organization';
+import type { OrganizationContext } from '@/platform/layouts/organization-access';
 import OrganizationSettings from '@/platform/routes/orgs/settings';
 
 import { referencedElement, renderStatic, waitForRender, withMounted } from '../../../render';

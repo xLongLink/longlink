@@ -1,4 +1,5 @@
 import { afterAll, afterEach, beforeEach, test } from 'bun:test';
+
 import { chromium, type Page } from 'playwright';
 
 import { serve } from '../../dev';
@@ -33,20 +34,13 @@ beforeEach(async () => {
     await page.route('**/api/v1/me', (route) =>
         route.fulfill({ json: { name: 'Editor User', email: 'editor@example.com', avatar: '' } })
     );
-    await page.route('**/api/v1/me/organizations', (route) =>
-        route.fulfill({
-            json: [
-                { organization: { id: 'first', name: 'First organization' } },
-                { organization: { id: 'second', name: 'Second organization' } }
-            ]
-        })
-    );
     await page.goto(new URL('/editor/', server.url).href);
 });
 
 afterEach(async () => {
     await page.close();
-    if (hostRequests.length) throw new Error(`Unexpected extension host requests: ${hostRequests.splice(0).join(', ')}`);
+    if (hostRequests.length)
+        throw new Error(`Unexpected extension host requests: ${hostRequests.splice(0).join(', ')}`);
 });
 
 afterAll(async () => {
@@ -64,7 +58,7 @@ async function connect(port: number, secret: string) {
     const project = page.frameLocator(`iframe[title="project (127.0.0.1:${port})"]`);
     const explorer = project.getByRole('tab', { name: /^Explorer/ });
     await explorer.waitFor();
-    if (await explorer.getAttribute('aria-selected') !== 'true') await explorer.click();
+    if ((await explorer.getAttribute('aria-selected')) !== 'true') await explorer.click();
     return project;
 }
 
@@ -89,9 +83,17 @@ test('JSON and HTML diagnostics, lockfile suggestions and Emmet', async () => {
     await page.keyboard.press('F1');
     await first.locator('.quick-input-widget input:visible').fill('>JSON: Sort Document');
     await page.keyboard.press('Enter');
-    await first.locator('.view-lines').filter({ hasText: /"dependencies".*"name"/s }).first().waitFor();
+    await first
+        .locator('.view-lines')
+        .filter({ hasText: /"dependencies".*"name"/s })
+        .first()
+        .waitFor();
     await page.keyboard.press('Control+z');
-    await first.locator('.view-lines').filter({ hasText: /"name".*"dependencies"/s }).first().waitFor();
+    await first
+        .locator('.view-lines')
+        .filter({ hasText: /"name".*"dependencies"/s })
+        .first()
+        .waitFor();
     await first.getByRole('treeitem', { name: 'page.html' }).dblclick();
     const lines = first.locator('.view-lines').filter({ hasText: 'ul>li*2' }).first();
     await lines.click();
@@ -99,13 +101,21 @@ test('JSON and HTML diagnostics, lockfile suggestions and Emmet', async () => {
     await page.keyboard.press('F1');
     await first.locator('.quick-input-widget input:visible').fill('>Emmet: Expand Abbreviation');
     await page.keyboard.press('Enter');
-    await first.locator('.view-lines').filter({ hasText: /<ul>\s*<li><\/li>\s*<li><\/li>\s*<\/ul>/ }).first().waitFor();
+    await first
+        .locator('.view-lines')
+        .filter({ hasText: /<ul>\s*<li><\/li>\s*<li><\/li>\s*<\/ul>/ })
+        .first()
+        .waitFor();
     await page.keyboard.press('Control+z');
     await lines.waitFor();
     await page.keyboard.press('Control+a');
     await page.keyboard.type('<di');
     await page.keyboard.press('Control+Space');
-    await first.locator('.suggest-widget .monaco-list-row').filter({ hasText: /^div\b/ }).first().waitFor();
+    await first
+        .locator('.suggest-widget .monaco-list-row')
+        .filter({ hasText: /^div\b/ })
+        .first()
+        .waitFor();
     await page.keyboard.press('Escape');
     await page.keyboard.press('Control+z');
     await lines.waitFor();
@@ -114,34 +124,13 @@ test('JSON and HTML diagnostics, lockfile suggestions and Emmet', async () => {
 test('launcher, Git commit, project switching and reconnect preserve a draft', async () => {
     const launcher = page.locator('#launcher');
     await launcher.getByRole('heading', { name: 'Connected editors' }).waitFor();
-    const sidebar = launcher.locator('aside');
-    await sidebar.waitFor({ state: 'visible' });
-    const organization = sidebar.getByRole('combobox', { name: 'Switch organization' });
-    await organization.selectOption('first');
-    const sidebarBounds = await sidebar.boundingBox();
-    const projectBounds = await launcher.locator('main').boundingBox();
-    if (!sidebarBounds || !projectBounds || projectBounds.x < sidebarBounds.x + sidebarBounds.width) {
-        throw new Error('Project switcher overlaps the sidebar.');
-    }
-    if (await page.locator('.monaco-workbench').count())
-        throw new Error('Editor started before opening a workspace.');
-    const people = sidebar.getByRole('button', { name: 'People' });
-    await people.click();
-    await sidebar.getByRole('button', { name: 'Members' }).waitFor();
-    await people.click();
-    await sidebar.getByRole('button', { name: 'Members' }).waitFor({ state: 'hidden' });
-    await people.click();
-    await sidebar.getByRole('button', { name: 'Members' }).click();
-    if ((await launcher.locator('#settings').getAttribute('src')) !== '/orgs/first/settings?view=editor#members') {
-        throw new Error('Members opened for the wrong organization.');
-    }
-    await sidebar.getByRole('button', { name: 'Editors', exact: true }).click();
-    await sidebar.getByRole('button', { name: 'Connected editors' }).click();
+    if (await page.locator('.monaco-workbench').count()) throw new Error('Editor started before opening a workspace.');
     const background = () => launcher.locator('main').evaluate((el) => getComputedStyle(el).backgroundColor);
     const dark = await background();
     await page.emulateMedia({ colorScheme: 'light' });
     if ((await background()) === dark) throw new Error('Projects did not follow the browser theme.');
-    if (await launcher.getByRole('button', { name: 'Open Folder' }).count()) throw new Error('Local project available.');
+    if (await launcher.getByRole('button', { name: 'Open Folder' }).count())
+        throw new Error('Local project available.');
     await launcher.getByRole('button', { name: 'Connect to Server' }).click();
     await launcher.getByRole('button', { name: 'Cancel' }).click();
     await launcher.getByRole('heading', { name: 'Connected editors' }).waitFor();
@@ -187,10 +176,6 @@ test('launcher, Git commit, project switching and reconnect preserve a draft', a
     await launcher.getByRole('heading', { name: 'Connected editors' }).waitFor();
     const firstEditor = launcher.getByRole('button', { name: new RegExp(`${port}.*Connected`) });
     await firstEditor.waitFor();
-    await organization.selectOption('second');
-    await firstEditor.waitFor({ state: 'hidden' });
-    await organization.selectOption('first');
-    await firstEditor.waitFor();
     const second = await connect(other, `${token}-second`);
     await second.getByRole('treeitem', { name: 'example.txt' }).dblclick();
     await second
@@ -202,7 +187,10 @@ test('launcher, Git commit, project switching and reconnect preserve a draft', a
     await second.getByRole('treeitem', { name: /^example\.txt,/ }).click();
     const diff = second.locator('.monaco-diff-editor');
     await diff.locator('.editor.original .view-lines').filter({ hasText: 'original' }).waitFor();
-    await diff.locator('.editor.modified .view-lines').filter({ hasText: /second\s+fixture/ }).waitFor();
+    await diff
+        .locator('.editor.modified .view-lines')
+        .filter({ hasText: /second\s+fixture/ })
+        .waitFor();
     await second.getByRole('button', { name: 'Stage Changes', exact: true }).click();
     await second.getByRole('treeitem', { name: 'Staged Changes', exact: true }).waitFor();
     await second.locator('.part.sidebar .view-line').first().click();
@@ -282,6 +270,9 @@ test('references and simple browser history', async () => {
     await address.fill(`${url}?second`);
     await address.press('Enter');
     await first.getByRole('button', { name: 'Back', exact: true }).click();
-    if (await address.inputValue() !== url) throw new Error('Browser did not restore the previous address.');
-    await first.frameLocator('iframe[title="Simple Browser"]').getByText(/"status":"ok"/).waitFor();
+    if ((await address.inputValue()) !== url) throw new Error('Browser did not restore the previous address.');
+    await first
+        .frameLocator('iframe[title="Simple Browser"]')
+        .getByText(/"status":"ok"/)
+        .waitFor();
 });

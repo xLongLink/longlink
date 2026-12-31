@@ -170,7 +170,7 @@ it.each([400, 409])('admits replacement proof after completion status %s', async
                         </>
                     }
                 />
-                <Route path="/user/organizations" element={<p>Registered account organizations</p>} />
+                <Route path="/editor/" element={<p>Registered account organizations</p>} />
             </Route>
         </Routes>,
         async (output) => {
@@ -270,7 +270,7 @@ it('discards exchanged proof and recovers setup on remount before completing reg
             <Route element={<PlatformRoot />}>
                 <Route path="/auth/verify-email" element={<Page />} />
                 <Route element={<AuthenticatedLayout />}>
-                    <Route path="/user/organizations" element={<p>Registered account organizations</p>} />
+                    <Route path="/editor/" element={<p>Registered account organizations</p>} />
                 </Route>
                 <Route path="/login" element={<p>Unexpected sign-in prompt</p>} />
             </Route>

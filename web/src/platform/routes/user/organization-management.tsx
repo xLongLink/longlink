@@ -97,7 +97,7 @@ function OrganizationList({ presentation, create }: { presentation: 'overview' |
                                 <Text>{organization.name}</Text>
                             ) : (
                                 <Stack direction="horizontal" gap={1} align="center">
-                                    <Link href={`/orgs/${organization.id}`}>{organization.name}</Link>
+                                    <Link href={`/editor/orgs/${organization.id}`}>{organization.name}</Link>
                                     {presentation === 'settings' && <Badge variant="secondary">{role}</Badge>}
                                 </Stack>
                             )}

@@ -7,7 +7,7 @@ import { expect, it, vi } from 'vitest';
 
 import { ApiProvider } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
-import type { OrganizationContext } from '@/platform/layouts/organization';
+import type { OrganizationContext } from '@/platform/layouts/organization-access';
 import SolutionSettings from '@/platform/routes/orgs/solution-settings';
 
 import { mockFetch } from '../../../http';
@@ -49,7 +49,7 @@ it('shows existing solutions without creation or row actions to readers', async 
         // Assert
         expect(output.querySelector('h2')?.textContent).toBe('Solutions');
         expect(row.querySelector('a')?.getAttribute('href')).toBe(
-            `/orgs/${membership.organization.id}/solutions/${solution.id}`
+            `/editor/orgs/${membership.organization.id}/solutions/${solution.id}`
         );
         expect(row.textContent).toContain('1.2.0');
         expect(row.querySelector('button[aria-haspopup="menu"]')).toBeNull();

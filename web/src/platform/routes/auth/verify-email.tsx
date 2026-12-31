@@ -88,7 +88,7 @@ function RegistrationForm({ email, onExpired }: { email: string; onExpired: () =
         // Refresh the persistent identity observer after replacing the previous session.
         await clearSessionQueries(queryClient);
         await refetch();
-        void navigate('/user/organizations', { replace: true });
+        void navigate('/editor/', { replace: true });
     });
 
     if (form.formState.errors.root?.accountConflict) {

@@ -1,6 +1,6 @@
 import { Router } from '@xlonglink/core/router';
 import type { ComponentType } from 'react';
-import { type RouteObject, ScrollRestoration } from 'react-router';
+import { Navigate, type RouteObject, ScrollRestoration, useLocation } from 'react-router';
 
 import { adminPages } from './admin';
 import { componentDocumentation, documentationPages, legalPages } from './publications';
@@ -12,6 +12,21 @@ function page(load: () => Promise<{ default: ComponentType }>) {
         return { Component, ...route };
     };
 }
+
+function EditorRedirect() {
+    const { pathname, search, hash } = useLocation();
+    return <Navigate replace to={{ pathname: `/editor${pathname}`, search, hash }} />;
+}
+
+const organizationPages = [
+    { path: 'orgs/:organization', lazy: page(async () => await import('./routes/orgs/organization')) },
+    { path: 'orgs/:organization/settings', lazy: page(async () => await import('./routes/orgs/settings')) },
+    { path: 'orgs/:organization/solutions/:solution/*', lazy: page(async () => await import('./routes/orgs/solution')) }
+];
+const accountPages = [
+    { path: 'user/organizations', lazy: page(async () => await import('./routes/user/organizations')) },
+    { path: 'user/settings', lazy: page(async () => await import('./routes/user/settings')) }
+];
 
 export default [
     {
@@ -132,11 +147,26 @@ export default [
                 handle: 'not-found',
                 lazy: page(async () => await import('./routes/not-found'))
             },
+            ...[...accountPages, ...organizationPages].map(({ path }) => ({ path, Component: EditorRedirect })),
+            {
+                lazy: page(async () => await import('./layouts/editor')),
+                children: [
+                    { path: 'editor', handle: 'static', element: null },
+                    {
+                        lazy: page(async () => await import('./layouts/authenticated')),
+                        children: [
+                            ...accountPages.map((route) => ({ ...route, path: `editor/${route.path}` })),
+                            {
+                                lazy: page(async () => await import('./layouts/organization-access')),
+                                children: organizationPages.map((route) => ({ ...route, path: `editor/${route.path}` }))
+                            }
+                        ]
+                    }
+                ]
+            },
             {
                 lazy: page(async () => await import('./layouts/authenticated')),
                 children: [
-                    { path: 'user/organizations', lazy: page(async () => await import('./routes/user/organizations')) },
-                    { path: 'user/settings', lazy: page(async () => await import('./routes/user/settings')) },
                     {
                         lazy: page(async () => await import('./layouts/admin-access')),
                         children: adminPages.map(({ path, load }) => ({
@@ -144,24 +174,6 @@ export default [
                             path: `admin/${path}`,
                             lazy: page(load)
                         }))
-                    },
-                    {
-                        lazy: page(async () => await import('./layouts/organization-access')),
-                        children: [
-                            {
-                                path: 'orgs/:organization',
-                                index: true,
-                                lazy: page(async () => await import('./routes/orgs/organization'))
-                            },
-                            {
-                                path: 'orgs/:organization/settings',
-                                lazy: page(async () => await import('./routes/orgs/settings'))
-                            },
-                            {
-                                path: 'orgs/:organization/solutions/:solution/*',
-                                lazy: page(async () => await import('./routes/orgs/solution'))
-                            }
-                        ]
                     }
                 ]
             }

@@ -4,7 +4,6 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>VSWork</title>
-    <link rel="stylesheet" href="../node_modules/@vscode/codicons/dist/codicon.css">
     <style>
         body > iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
     </style>
@@ -32,58 +31,8 @@
             --vscode-cornerRadius-small: 5px;
             --vscode-cornerRadius-xLarge: 8px;
         }
-        #launcher { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px; height: 100dvh; padding: 4px; background: light-dark(#ddd, #484848); color: var(--vscode-foreground); }
-        aside, main, #settings { border-radius: 8px; min-height: 0; }
-        aside { background: var(--vscode-editorWidget-background); display: grid; grid-template-columns: 44px clamp(196px, 19vw, 300px); grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
-        #organization { grid-column: 1 / -1; }
-        aside:has(#options[hidden]) { grid-template-columns: 44px; }
-        aside:has(#options[hidden]) #organization { padding: 6px; height: auto; }
-        aside:has(#options[hidden]) #organization label { padding: 0; }
-        aside:has(#options[hidden]) #organization :is(span, svg) { display: none; }
-        nav, #options { overflow: auto; user-select: none; }
-        nav { display: flex; flex-direction: column; background: light-dark(#e8e8e8, #333); }
-        nav > button { flex: none; }
-        #profile { margin-top: auto; opacity: 1; }
-        #profile span, #profile img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
-        #profile span { display: grid; place-items: center; background: light-dark(#d1d1d1, #525252); font-size: 12px; font-weight: 600; }
-        #account-menu { position: fixed; inset: auto auto 8px 48px; margin: 0; padding: 6px; min-width: 200px; max-width: calc(100vw - 60px); background: var(--vscode-editorWidget-background); color: var(--vscode-foreground); border: 1px solid var(--vscode-panel-border); border-radius: 6px; box-shadow: 0 4px 18px #0004; }
-        #account-menu header { padding: 6px 10px; overflow-wrap: anywhere; border-bottom: 1px solid var(--vscode-panel-border); margin-bottom: 4px; }
-        #account-menu small { display: block; color: var(--vscode-descriptionForeground); }
-        #account-menu :is(a, button) { display: block; width: 100%; text-align: left; padding: 5px 10px; background: transparent; color: inherit; text-decoration: none; border: none; }
-        #account-menu :is(a, button):hover { background: var(--vscode-list-hoverBackground); }
-        nav button {
-            color: inherit; opacity: .62; border: 0; background: transparent; width: 100%; height: 44px;
-            display: grid; place-items: center; padding: 0; border-radius: 0;
-        }
-        #launcher nav .codicon { font-size: 24px; }
-        nav button:is(:hover, :focus-visible, [aria-expanded=true]) { opacity: 1; }
-        #options h2 { font-size: 13px; font-weight: 500; line-height: 32px; padding: 0 12px; margin: 0; }
-        #options button {
-            display: flex; align-items: center; width: 100%; height: 24px; gap: 6px; padding: 0 12px;
-            border: 0; border-radius: 0; color: inherit; background: transparent; text-align: left;
-        }
-        #options svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
-        #options button:hover { background: var(--vscode-list-hoverBackground); }
-        #options button[aria-current] { background: light-dark(#e4e6f1, #37373d); }
-        #options:focus-within button[aria-current] { background: light-dark(#0060c0, #094771); color: white; }
-        aside button:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: -1px; }
-        #settings { width: 100%; height: 100%; border: 0; background: var(--vscode-editor-background); }
-        @media (max-width: 680px) {
-            aside:not(:has(#options[hidden])) { grid-template-columns: 44px minmax(0, 1fr); width: min(280px, 85vw); position: absolute; inset: 4px auto 4px 4px; z-index: 1; box-shadow: 4px 0 16px #0004; }
-            #launcher { grid-template-columns: 44px minmax(0, 1fr); }
-            main, #settings { grid-column: 2; }
-        }
-        #organization { padding: 8px; height: 64px; border-bottom: 1px solid var(--vscode-widget-border, var(--vscode-panel-border)); }
-        #organization label { position: relative; margin: 0; display: flex; align-items: center; gap: 9px; padding: 7px 8px; border-radius: 6px; }
-        #organization label:hover { background: var(--vscode-list-hoverBackground); }
-        #organization label:focus-within { outline: 1px solid var(--vscode-focusBorder); }
-        #organization img { width: 32px; height: 32px; border-radius: 8px; }
-        #organization span { min-width: 0; flex: 1; }
-        #organization strong, #organization small { display: block; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; font-weight: 400; line-height: 16px; }
-        #organization small { font-size: 12px; color: var(--vscode-descriptionForeground); }
-        #organization select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
-        #organization svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.5; }
-        #organization:has(select:disabled) svg { visibility: hidden; }
+        #launcher { height: 100dvh; color: var(--vscode-foreground); }
+        main { height: 100%; }
         * { box-sizing: border-box; }
         [hidden] { display: none !important; }
         body { margin: 0; }
@@ -150,61 +99,6 @@
 </head>
 <body>
     <div id="launcher" hidden>
-    <aside>
-    <div id="organization">
-        <label>
-            <img alt="">
-            <span><strong>This device</strong><small>Local</small></span>
-            <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m6 8 4-4 4 4m-8 4 4 4 4-4"/></svg>
-            <select aria-label="Switch organization" disabled><option value="">This device</option></select>
-        </label>
-    </div>
-    <nav aria-label="Organization navigation">
-        <button title="Editors" aria-label="Editors" aria-controls="editor-options" aria-expanded="true"><i class="codicon codicon-vm"></i></button>
-        <div id="sections" hidden>
-            <button title="Organization" aria-label="Organization" aria-controls="org-options" aria-expanded="false"><i class="codicon codicon-briefcase"></i></button>
-            <button title="Billing" aria-label="Billing" aria-controls="billing-options" aria-expanded="false"><i class="codicon codicon-credit-card"></i></button>
-            <button title="People" aria-label="People" aria-controls="people-options" aria-expanded="false"><i class="codicon codicon-organization"></i></button>
-            <button title="Solutions" aria-label="Solutions" aria-controls="solution-options" aria-expanded="false"><i class="codicon codicon-extensions"></i></button>
-        </div>
-        <button id="profile" popovertarget="account-menu" aria-label="Account" hidden>
-            <img alt="" referrerpolicy="no-referrer" hidden>
-            <span aria-hidden="true"></span>
-        </button>
-    </nav>
-    <div id="account-menu" popover>
-        <header><strong></strong><small></small></header>
-        <a href="/user/settings" target="_blank" rel="noopener">Account Settings</a>
-        <button>Sign Out</button>
-    </div>
-    <div id="options">
-        <section id="editor-options">
-            <h2>Editors</h2>
-            <button id="editors" aria-current="page"><i class="codicon codicon-vm"></i>Connected editors</button>
-            <button id="add-server"><i class="codicon codicon-add"></i>New connection</button>
-        </section>
-        <section id="org-options" hidden>
-                <h2>Organization</h2>
-                <button data-panel="general"><svg viewBox="0 0 24 24"><path d="M4 6h6m4 0h6M4 12h2m4 0h10M4 18h10m4 0h2"/><circle cx="12" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg>General</button>
-                <button data-panel="private-registries"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="1"/><rect x="3" y="14" width="18" height="7" rx="1"/><path d="M7 6.5h1m-1 11h1"/></svg>Private registries</button>
-        </section>
-        <section id="billing-options" hidden>
-                <h2>Billing</h2>
-                <button data-panel="usage"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg>Usage</button>
-                <button data-panel="payment-methods"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Payment methods</button>
-                <button data-panel="invoices"><svg viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM14 2v5h5M8 11h8m-8 4h8m-8 4h4"/></svg>Invoices</button>
-        </section>
-        <section id="people-options" hidden>
-                <h2>People</h2>
-                <button data-panel="members"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 3a4 4 0 0 1 0 8m2 4a5 5 0 0 1 4 5v1"/></svg>Members</button>
-                <button data-panel="invitations"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg>Invitations</button>
-        </section>
-        <section id="solution-options" hidden>
-            <h2>Solutions</h2>
-            <button data-panel="solutions"><svg viewBox="0 0 24 24"><path d="m12 2 10 5v10l-10 5-10-5V7zm0 20V12L2 7m10 5 10-5"/></svg>Solutions</button>
-        </section>
-    </div>
-    </aside>
     <main>
         <div id="connection">
             <span id="status" role="status"></span>
@@ -238,7 +132,6 @@
         </section>
         <div id="error" role="alert" hidden></div>
     </main>
-    <iframe id="settings" title="Organization settings" hidden></iframe>
     </div>
     <template id="project-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h8l2 3h10v12H2z"/></svg></template>
 </body>

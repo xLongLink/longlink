@@ -6,7 +6,7 @@ import { noop } from 'es-toolkit';
 import { startCase } from 'es-toolkit/compat';
 import { FileText } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { matchRoutes, Navigate, useParams } from 'react-router';
+import { matchRoutes, Navigate, NavLink, useParams } from 'react-router';
 
 import { Home, Navigation } from '@/components/ui/navigation';
 import { PageError } from '@/components/ui/utils';
@@ -151,6 +151,7 @@ function ViewContent({ route }: { route: SolutionRoute }) {
 }
 
 type SolutionPageProps = Pick<CardLayoutProps, 'sidebarHeader' | 'sidebarFooter' | 'breadcrumb'> & {
+    embedded?: boolean;
     developmentFooter?: (users: readonly DevelopmentUser[]) => ReactNode;
     fallbackTitle?: string;
     navigationBaseUrl?: string;
@@ -159,6 +160,7 @@ type SolutionPageProps = Pick<CardLayoutProps, 'sidebarHeader' | 'sidebarFooter'
 
 /** Resolves the current manifest-defined View and renders its page frame. */
 export function SolutionPage({
+    embedded,
     sidebarFooter,
     breadcrumb,
     developmentFooter,
@@ -180,6 +182,34 @@ export function SolutionPage({
         return <Navigate replace to={tabs[0].href} />;
     }
 
+    const content = (
+        <>
+            <title>{pageTitle(route, tabs, fallbackTitle)}</title>
+            <Stack fill container={match?.route.view.width === 'wide' ? 'full' : 1056} gap={0} padding={2}>
+                <ViewContent route={route} />
+            </Stack>
+        </>
+    );
+    if (embedded)
+        return (
+            <>
+                <nav aria-label="Solution views" className="flex flex-wrap items-center gap-4 border-b px-4">
+                    <strong>{fallbackTitle}</strong>
+                    {tabs.map((tab) => (
+                        <NavLink
+                            key={tab.href}
+                            to={tab.href}
+                            onMouseEnter={tab.onPrefetch}
+                            className="flex items-center gap-1 border-b-2 border-transparent py-2 aria-[current=page]:border-primary"
+                        >
+                            {tab.icon}
+                            {tab.label}
+                        </NavLink>
+                    ))}
+                </nav>
+                {content}
+            </>
+        );
     return (
         <CardLayout
             sidebarFooter={
@@ -189,10 +219,7 @@ export function SolutionPage({
             sidebarHeader={sidebarHeader ?? <Home href={homeHref} />}
             navigation={<Navigation tabs={tabs} />}
         >
-            <title>{pageTitle(route, tabs, fallbackTitle)}</title>
-            <Stack fill container={match?.route.view.width === 'wide' ? 'full' : 1056} gap={0} padding={2}>
-                <ViewContent route={route} />
-            </Stack>
+            {content}
         </CardLayout>
     );
 }

@@ -206,7 +206,7 @@ async function retryLogin(
 }
 
 it.each([
-    { returnTo: 'https://attacker.example/collect', destination: '/user/organizations', content: 'Organizations' },
+    { returnTo: 'https://attacker.example/collect', destination: '/editor/', content: 'Organizations' },
     {
         returnTo: '/mcp/authorize?client_id=trusted&state=original',
         destination: '/mcp/authorize?client_id=trusted&state=original',
@@ -232,7 +232,7 @@ it.each([
                                 <Route path="/mcp/authorize" element={<McpAuthorization />} />
                             </Route>
                             <Route element={<AuthenticatedLayout />}>
-                                <Route path="/user/organizations" element={<p>Organizations</p>} />
+                                <Route path="/editor/" element={<p>Organizations</p>} />
                             </Route>
                         </Routes>
                     </ApiBoundary>

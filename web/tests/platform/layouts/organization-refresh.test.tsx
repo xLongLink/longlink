@@ -68,7 +68,6 @@ type Session = ReturnType<typeof organizationRequests>;
 
 async function loadShell(output: HTMLElement, { respond }: Session) {
     const main = output.querySelector('main');
-    const settings = output.querySelector('button[aria-label="Settings"]');
 
     // Assert
     expect(output.querySelectorAll('main')).toHaveLength(1);
@@ -80,7 +79,6 @@ async function loadShell(output: HTMLElement, { respond }: Session) {
 
     // Assert
     expect(output.querySelector('main')).toBe(main);
-    expect(output.querySelector('button[aria-label="Settings"]')).toBe(settings);
     expect(output.querySelector('[aria-label="Loading organization"]')).not.toBeNull();
     return main;
 }
@@ -133,7 +131,6 @@ async function loadOther(output: HTMLElement, { respond, pending }: Session) {
     // Assert
     await waitForRender(() => expect(output.textContent).toContain('Your Solutions'));
     expect(output.textContent).not.toContain('Updated orders');
-    expect(output.textContent).toContain('Other company');
 }
 
 it('keeps the shell and current content during refresh, but clears content when switching organizations', async () => {

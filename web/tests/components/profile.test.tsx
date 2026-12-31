@@ -36,7 +36,7 @@ async function openSettingsMenu(events: ReturnType<typeof userEvent.setup>, admi
     expect(Boolean(popup?.querySelector('[aria-label="Administration"]'))).toBe(administrator);
     expect(Boolean(popup?.querySelector('a[href="/admin/users"]'))).toBe(administrator);
 
-    const settings = popup?.querySelector<HTMLAnchorElement>('a[href="/user/settings"]');
+    const settings = popup?.querySelector<HTMLAnchorElement>('a[href="/editor/user/settings"]');
 
     if (!settings) throw new Error('Missing settings link');
     return settings;
@@ -119,7 +119,7 @@ it.each([false, true])(
 
                 await checkDocumentation(events);
 
-                const href = administrator ? '/admin/users' : '/user/settings';
+                const href = administrator ? '/admin/users' : '/editor/user/settings';
                 const destination = document.querySelector<HTMLAnchorElement>(`a[href="${href}"]`);
 
                 if (!destination) throw new Error('Missing destination link');
@@ -181,7 +181,7 @@ async function retryLogout({ transport, navigate, appearance, respond }: Logout)
     expect(localStorage.getItem('longlink:appearance')).toBe(appearance);
     expect(navigate).not.toHaveBeenCalled();
     await act(async () => respond(new Response(null, { status: 204 })));
-    await vi.waitFor(() => expect(navigate).toHaveBeenCalledWith('/user/organizations'));
+    await vi.waitFor(() => expect(navigate).toHaveBeenCalledWith('/login'));
     expect(localStorage.getItem('longlink:appearance')).toBeNull();
 
     expectLogoutRequests(transport.mock.calls);
