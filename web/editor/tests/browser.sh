@@ -14,9 +14,14 @@ git -C "$second" commit -qm Original
 echo 'second fixture' > "$second/example.txt"
 
 export VSWORK_TOKEN=$(openssl rand -hex 32)
-export WEB_TEST_PORT=${WEB_TEST_PORT:-18741}
-export API_TEST_PORT=${API_TEST_PORT:-18747}
-export SECOND_TEST_PORT=${SECOND_TEST_PORT:-18748}
+read -r WEB_TEST_PORT API_TEST_PORT SECOND_TEST_PORT < <(bun -e '
+    const servers = ["WEB_TEST_PORT", "API_TEST_PORT", "SECOND_TEST_PORT"].map(key =>
+        Bun.serve({ hostname: "127.0.0.1", port: Number(Bun.env[key] || 0), fetch: () => new Response() })
+    );
+    console.log(...servers.map(server => server.port));
+    for (const server of servers) server.stop(true);
+')
+export WEB_TEST_PORT API_TEST_PORT SECOND_TEST_PORT
 export WEB_ORIGIN="http://127.0.0.1:$WEB_TEST_PORT"
 server=${IDE_BIN:-ide/dist/longlink-ide}
 PORT=$API_TEST_PORT "$server" "$project" &
