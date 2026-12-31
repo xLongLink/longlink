@@ -8,10 +8,12 @@ import protocol from '../protocol.json';
 import { workspaceRoot } from './cli';
 import { createChats, openCodeMode } from './chats';
 import { createProcesses } from './processes';
+import { Languages } from './languages';
 import type { Credentials, Operation, TerminalInput, Workspace } from './protocol';
 import { binaryLimit, createWorkspace } from './workspace';
 
 type Client = ServerWebSocket<{
+    languages?: Languages;
     pending?: boolean;
     deadline?: Timer;
     terminal: boolean;
@@ -52,7 +54,9 @@ function scheduleShutdown() {
 
 async function send(client: Client, request: Operation) {
     client.data.pending = true;
-    const reply = request.op === 'processes' ? await processes.handle(request) : await workspace.handle(request);
+    const reply = request.op === 'processes' ? await processes.handle(request)
+        : request.op === 'language' ? await (client.data.languages ??= new Languages()).handle(request)
+        : await workspace.handle(request);
     client.data.pending = false;
     if (clients.has(client)) client.send(JSON.stringify(reply));
 }
@@ -140,7 +144,7 @@ const server = Bun.serve<Client['data']>({
             const info: Workspace = {
                 name,
                 ...(searchParams.has('chats') && { chats: await openCodeMode(terminals) ? 'opencode' : 'storage' }),
-                editor: 6,
+                editor: 7,
                 status: clients.size ? 'running' : 'idle',
                 ...(terminals && { terminal: true }),
                 ...(gridcraft && { gridcraft: true })

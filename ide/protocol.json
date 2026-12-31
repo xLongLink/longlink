@@ -74,6 +74,40 @@
       "title": "Operation",
       "oneOf": [
         {
+          "title": "LanguageRequest", "type": "object", "additionalProperties": false,
+          "required": ["op", "action", "uri", "language", "version"],
+          "properties": {
+            "op": { "const": "language" },
+            "action": { "enum": ["close", "validate", "complete", "hover", "symbols", "definition", "references", "rename", "links", "linked", "colors", "presentations", "format", "sort", "folding", "languageAt"] },
+            "uri": { "type": "string", "maxLength": 8192 },
+            "folder": { "type": "string", "maxLength": 8192 },
+            "language": { "enum": ["html", "handlebars", "css", "scss", "less", "json", "jsonc"] },
+            "version": { "type": "integer", "minimum": 1 },
+            "base": { "type": "integer", "minimum": 1 },
+            "text": { "type": "string", "maxLength": 4194304 },
+            "changes": { "type": "array", "maxItems": 1024, "items": {
+              "type": "object", "additionalProperties": false, "required": ["offset", "length", "text"],
+              "properties": {
+                "offset": { "type": "integer", "minimum": 0 },
+                "length": { "type": "integer", "minimum": 0 },
+                "text": { "type": "string" }
+              }
+            }},
+            "position": { "type": "object" },
+            "range": { "type": "object" },
+            "color": { "type": "object" },
+            "options": { "type": "object" },
+            "name": { "type": "string", "maxLength": 4096 },
+            "schemas": { "type": "array", "items": {
+              "type": "object", "additionalProperties": false, "required": ["uri", "fileMatch"],
+              "properties": {
+                "uri": { "type": "string" }, "fileMatch": { "type": "array", "items": { "type": "string" } },
+                "content": { "type": "string" }
+              }
+            }}
+          }
+        },
+        {
           "title": "ProcessRequest", "type": "object", "additionalProperties": false, "required": ["op", "path"],
           "properties": {
             "op": { "const": "processes" }, "path": { "const": "" },
@@ -143,6 +177,10 @@
     "reply": {
       "title": "Reply",
       "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["result"],
+          "properties": { "result": {} }
+        },
         {
           "title": "ProcessResult", "type": "object", "additionalProperties": false, "required": ["processes"],
           "properties": {

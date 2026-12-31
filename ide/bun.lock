@@ -6,6 +6,12 @@
       "name": "@xlonglink/ide",
       "dependencies": {
         "ajv": "^8",
+        "vscode-css-languageservice": "^7.0.0-next.4",
+        "vscode-html-languageservice": "^6.0.0-next.3",
+        "vscode-json-languageservice": "^6.0.0-next.5",
+        "vscode-languageserver-textdocument": "^1.0.16",
+        "vscode-languageserver-types": "^3.17.2",
+        "vscode-uri": "^3.2.0",
       },
       "devDependencies": {
         "@types/bun": "1.5.0",
@@ -27,6 +33,8 @@
 
     "@types/node": ["@types/node@24.12.4", "", { "dependencies": { "undici-types": "~7.16.0" } }, "sha512-GUUEShf+PBCGW2KaXwcIt3Yk+e3pkKwWKb9GSyM9WQVE+ep2jzmHdGsHzu4wgcZy5fN9FBdVzjpBQsYlpfpgLA=="],
 
+    "@vscode/l10n": ["@vscode/l10n@0.0.18", "", {}, "sha512-KYSIHVmslkaCDyw013pphY+d7x1qV8IZupYfeIfzNA+nsaWHbn5uPuQRvdRFsa9zFzGeudPuoGoZ1Op4jrJXIQ=="],
+
     "ajv": ["ajv@8.21.0", "", { "dependencies": { "fast-deep-equal": "^3.1.5", "fast-uri": "^3.0.1", "json-schema-traverse": "^1.0.0", "require-from-string": "^2.0.2" } }, "sha512-Eyl0v5TPG03C86vR1zCZ0FWzVkgnLBKhjRcw9UgatB4nKgQtjdyJkfz2ZZtELcr8Mi/8hYgaHs8dDN5vRkwgTA=="],
 
     "argparse": ["argparse@3.0.5", "", {}, "sha512-U1dXhyJkpza1NJXMyVfCTWtELao3TFxb8BW060AdsHFNCOtfRxPCCB9vQTthvAJJv7WdSX1wFBc6r4/y/zeiyw=="],
@@ -45,6 +53,8 @@
 
     "json-schema-traverse": ["json-schema-traverse@1.1.0", "", {}, "sha512-//F+WGC8uFp9ueYWUKQhHohF6O7Gud7No1BI/o8OsZ/i/m3AshiQbfgyz3tsTrdpATdM9o8/ngzoK2OmGRGeWw=="],
 
+    "jsonc-parser": ["jsonc-parser@4.0.0-next.1", "", {}, "sha512-hHbZBY6wf/jvnF9bGTJ0VN3c73ch4VEHalHBPlKVnga5hnYOPNz8RDGS2lLivA8a0HAlfCJiJ9NEbbpKz6+zgg=="],
+
     "lodash": ["lodash@4.18.1", "", {}, "sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q=="],
 
     "minimist": ["minimist@1.2.8", "", {}, "sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA=="],
@@ -58,6 +68,18 @@
     "tinyglobby": ["tinyglobby@0.2.17", "", { "dependencies": { "fdir": "^6.5.0", "picomatch": "^4.0.4" } }, "sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g=="],
 
     "undici-types": ["undici-types@7.16.0", "", {}, "sha512-Zz+aZWSj8LE6zoxD+xrjh4VfkIG8Ya6LvYkZqtUQGJPZjYl53ypCaUwWqo7eI0x66KBGeRo+mlBEkMSeSZ38Nw=="],
+
+    "vscode-css-languageservice": ["vscode-css-languageservice@7.0.0-next.4", "", { "dependencies": { "@vscode/l10n": "^0.0.18", "vscode-languageserver-textdocument": "^1.0.16", "vscode-languageserver-types": "^3.18.5", "vscode-uri": "^3.2.0" } }, "sha512-deGlIqpIimwkRwlIKzFeHrRCYqRSZfJEVouz7T+Ca+sKIegAlXeJXNQJG+stdSYWpkVj0e3Vy+xzUo6A/aYXlQ=="],
+
+    "vscode-html-languageservice": ["vscode-html-languageservice@6.0.0-next.3", "", { "dependencies": { "@vscode/l10n": "^0.0.18", "vscode-languageserver-textdocument": "^1.0.13", "vscode-languageserver-types": "^3.18.5", "vscode-uri": "^3.2.0" } }, "sha512-vLraHzjYUN9hTreVDQHTR9bANU0VZMzYId19DmvHBZNpOXZqlwqIM7337mfnuk1OUnD8SRe6FEaxZvwENylcRg=="],
+
+    "vscode-json-languageservice": ["vscode-json-languageservice@6.0.0-next.5", "", { "dependencies": { "@vscode/l10n": "^0.0.18", "jsonc-parser": "4.0.0-next.1", "vscode-languageserver-textdocument": "^1.0.16", "vscode-languageserver-types": "^3.18.5", "vscode-uri": "^3.2.0" } }, "sha512-NmlN50yOP573pmBHZi+U91PFthPj4Xhye+R349XmnVGJaqoIQVM7rsaZRu9q9wOKhkH+qUoL6M5JvOYBo0WvAQ=="],
+
+    "vscode-languageserver-textdocument": ["vscode-languageserver-textdocument@1.0.16", "", {}, "sha512-qeNEuOi9a3qkqRf7Gfez2WL2VwlBTLCNekHBGO9kxPVUp9XuY15yfTJ9jwvOwKI0I2MhUUfZq95NSp+LK1CLQg=="],
+
+    "vscode-languageserver-types": ["vscode-languageserver-types@3.18.6", "", {}, "sha512-DEDtik4YupS+nOg4JxqJ2H5ec/m4tTD9a5mGcBVGYkQKZQo1AIF3ZToiP8+A0kUzyhyqX5dMnPDEnhtmzts7GA=="],
+
+    "vscode-uri": ["vscode-uri@3.2.0", "", {}, "sha512-m2gXo3bn0G1kT9InzMf07fTbqMbGtyckj3bH5ktLO+1Ssv+yiATZ4dhwaQv9UZWxJh6E9IFGnQyjgWVDWVBDrg=="],
 
     "@apidevtools/json-schema-ref-parser/js-yaml": ["js-yaml@4.3.3", "", { "dependencies": { "argparse": "^2.0.1" }, "bin": { "js-yaml": "bin/js-yaml.js" } }, "sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ=="],
 

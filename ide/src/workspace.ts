@@ -155,7 +155,7 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
         return entries;
     }
 
-    function execute(request: Operation, signal?: AbortSignal): Reply | Promise<Reply> {
+    function execute(request: Exclude<Operation, { op: 'language' }>, signal?: AbortSignal): Reply | Promise<Reply> {
         if (request.op === 'refresh') {
             if (!request.paths.length || request.paths.length > refreshLimit) return { error: 'Invalid refresh size.' };
             const listings: (string[] | null)[] = [];
@@ -250,7 +250,7 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
             for (const watcher of watchers.values()) watcher.close();
             watchers.clear();
         },
-        async handle(request: Operation, signal?: AbortSignal): Promise<Reply> {
+        async handle(request: Exclude<Operation, { op: 'language' }>, signal?: AbortSignal): Promise<Reply> {
             try {
                 return await execute(request, signal);
             } catch (error) {
