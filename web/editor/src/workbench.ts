@@ -2,7 +2,7 @@ import type { WorkspaceFrame } from './client';
 import { Connection, workspaceChats } from './connection';
 import { type Engine, type Resource, workspaceFiles } from './files';
 import { workspaceGit } from './git';
-import type { Workspace } from './protocol';
+import type { DiffRequest, Workspace } from './protocol';
 import { workspaceTerminals } from './terminal';
 import type { ICommand } from './vs/workbench/browser/web.api';
 
@@ -68,6 +68,7 @@ export async function open(session: Session) {
             ? { ...configurationDefaults, 'terminal.integrated.hideOnStartup': 'whenEmpty' }
             : configurationDefaults,
         workspaceFileSystem: files.provider,
+        workspaceDiff: (input: DiffRequest) => connection().diff(input),
         workspaceChats: workspaceChats(origin, secret, workspace.chats),
         workspaceGit: workspace.terminal ? workspaceGit(connection, files.relative) : undefined,
         filmMedia: files.filmMedia,

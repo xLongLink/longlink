@@ -1,5 +1,5 @@
-import type { ChatRequest, Credentials, FileChange, Operation, Reply, Workspace } from './protocol';
-import { editorVersion, isChange, isChat, isReply, isWorkspace } from './validators.js';
+import type { ChatRequest, Credentials, DiffRequest, FileChange, Operation, Reply, Workspace } from './protocol';
+import { editorVersion, isChange, isChat, isDiff, isReply, isWorkspace } from './validators.js';
 
 export function endpoint(address: string) {
     const url = new URL(address);
@@ -116,6 +116,20 @@ export class Connection {
     send(message: Operation, signal?: AbortSignal) {
         if (message.op === 'search') return this.search(message, signal);
         return this.enqueue(() => this.request(message));
+    }
+
+    async diff(input: DiffRequest) {
+        const response = await fetch(`${this.address}/v1/diff`, {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${this.credentials.token}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify(input),
+            redirect: 'error',
+            signal: AbortSignal.any([this.closed.signal, AbortSignal.timeout(15000)])
+        });
+        if (!response.ok) throw new Error('Cannot compare documents.');
+        const result: unknown = await response.json();
+        if (!isDiff(result)) throw new Error('Invalid document comparison.');
+        return result;
     }
 
     private async search(message: Extract<Operation, { op: 'search' }>, signal?: AbortSignal) {

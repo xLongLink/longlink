@@ -111,6 +111,8 @@ export type Reply =
  * GET /v1/workspace returns the single Workspace. The credentials must match its name. Open /v1/workspace, send credentials first, then one request per reply.
  */
 export interface WorkspaceProtocol {
+  diff?: DiffRequest;
+  diffResult?: DiffResult;
   chatRequest?: ChatRequest;
   chat?: WorkspaceChat;
   change: FileChange;
@@ -119,6 +121,26 @@ export interface WorkspaceProtocol {
   credentials: Credentials;
   request: Operation;
   reply: Reply;
+}
+export interface DiffRequest {
+  original: string;
+  modified: string;
+  ignoreTrimWhitespace: boolean;
+  computeMoves: boolean;
+  extendToSubwords?: boolean;
+  maxComputationTimeMs: number;
+}
+export interface DiffResult {
+  quitEarly: boolean;
+  changes: [number, number, number, number][];
+  moves: {
+    /**
+     * @minItems 4
+     * @maxItems 4
+     */
+    range: [number, number, number, number];
+    changes: [number, number, number, number][];
+  }[];
 }
 export interface ChatRequest {
   id: string;

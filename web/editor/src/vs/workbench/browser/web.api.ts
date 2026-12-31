@@ -29,7 +29,7 @@ import type { IFolderToOpen, IWorkspaceToOpen } from '@vswork/platform/window/co
 import type { ChatRequest, GitRequest, GitStatus, ProcessRequest, ProcessResult, WorkspaceChat, WorkspaceProcess } from '../../../protocol.js';
 import type { IAuthenticationProvider } from '../services/authentication/common/authentication.js';
 import type { EditorGroupLayout } from '../services/editor/common/editorGroupsService.js';
-import type { LanguageRequest, Operation, Reply } from '../../../protocol.js';
+import type { DiffRequest, DiffResult, LanguageRequest, Operation, Reply } from '../../../protocol.js';
 import type {
     IEmbedderTerminalOptions,
     IEmbedderTerminalPty
@@ -277,6 +277,7 @@ export interface IWorkbenchConstructionOptions {
         resource?: URI,
         value?: string
     ) => Promise<GitStatus | { output: string }>;
+    readonly workspaceDiff?: (input: DiffRequest) => Promise<DiffResult>;
     readonly workspaceLanguages?: () => { send(message: LanguageRequest): Promise<Reply> };
     readonly workspacePackages?: (folder: URI) => Promise<Record<string, string>>;
     readonly workspaceSearch?: (
