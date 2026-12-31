@@ -40,6 +40,7 @@ workflows:
     '.github/workflows/test-ide.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/upload-artifact@v7.0.2'
+        - 'dorny/paths-filter@v4.0.3'
         - 'oven-sh/setup-bun@v2.2.0'
     '.github/workflows/test-k8s.yml':
         - 'actions/checkout@v7.0.1'
