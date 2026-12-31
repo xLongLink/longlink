@@ -17,7 +17,6 @@ import { CommandsRegistry, ICommandService } from '@vswork/platform/commands/com
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { Extensions as ConfigExtensions, IConfigurationRegistry } from '@vswork/platform/configuration/common/configurationRegistry.js';
 import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { Extensions, IJSONContributionRegistry } from '@vswork/platform/jsonschemas/common/jsonContributionRegistry.js';
 import { IMarkerService, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
@@ -35,12 +34,11 @@ class WebLanguages extends Disposable {
         @IModelService models: IModelService,
         @IMarkerService markers: IMarkerService,
         @IConfigurationService configuration: IConfigurationService,
-        @IFileService files: IFileService,
         @IWorkspaceContextService workspace: IWorkspaceContextService
     ) {
         super();
         if (!usesBuiltinWorkspace(environment.options)) return;
-        this._register(registerPackageJson(features, configuration, files));
+        this._register(registerPackageJson(features, configuration, environment.options?.workspacePackages));
 
         const schemas = Registry.as<IJSONContributionRegistry>(Extensions.JSONContribution);
         const json = jsonService({

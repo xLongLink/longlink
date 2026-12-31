@@ -127,7 +127,7 @@
           "type": "object", "additionalProperties": false,
           "required": ["op", "path"],
           "properties": {
-            "op": { "enum": ["stat", "list", "mkdir", "delete"] },
+            "op": { "enum": ["stat", "list", "mkdir", "delete", "packages"] },
             "path": { "type": "string" }
           }
         },
@@ -166,6 +166,10 @@
               "items": { "type": ["array","null"], "items": { "type": "string" } }
             }
           }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["packages"],
+          "properties": { "packages": { "type": "object", "additionalProperties": { "type": "string" } } }
         },
         {
           "type": "object", "additionalProperties": false, "required": ["clips"],
