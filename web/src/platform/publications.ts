@@ -52,97 +52,6 @@ export const legalPages = [
 // # Views
 export const viewsUrl = '/docs/sdk/views';
 
-function viewCategory<Name extends string>(
-    category: Name,
-    entries: (string | { name: string; label?: string; slug?: string })[]
-) {
-    const url = `${viewsUrl}/${category === 'Form' ? 'forms' : category.toLowerCase()}`;
-    const components = entries.map((entry) => {
-        const { name, label, slug } = typeof entry === 'string' ? { name: entry } : entry;
-        return {
-            name,
-            category,
-            path: url,
-            label: label ?? name,
-            slug: slug ?? name.replaceAll(/(?<lower>[a-z])(?<upper>[A-Z])/gu, '$<lower>-$<upper>').toLowerCase()
-        };
-    });
-    return {
-        category,
-        url,
-        title: category === 'Layouts' ? 'Layout' : category,
-        section: 'Views' as const,
-        components
-    };
-}
-
-export const viewCategories = [
-    viewCategory('Hooks', [
-        'useApi',
-        'useConfirm',
-        'useForm',
-        'useTable',
-        'useState',
-        'useEffect',
-        'useMemo',
-        'useRef'
-    ]),
-    viewCategory('Layouts', ['Box', 'Card', 'Dialog', 'Frame', 'Grid', 'Menu', 'Stack', 'Tabs']),
-    viewCategory('Action', [{ name: 'Button', label: 'Buttons', slug: 'buttons' }, 'Dropdown', 'Pagination', 'Link']),
-    viewCategory('Display', [
-        'Avatar',
-        'Badge',
-        'Currency',
-        'DataGrid',
-        'Empty',
-        'FileType',
-        'FileViewer',
-        'Heading',
-        { name: 'Icon', label: 'Icons', slug: 'icons' },
-        'Image',
-        'Logo',
-        'Progress',
-        'Separator',
-        'Table',
-        'Text',
-        'Timestamp'
-    ]),
-    viewCategory('Form', [
-        'Form',
-        'Checkbox',
-        'Filters',
-        'Input',
-        'RadioGroup',
-        'Select',
-        'Combobox',
-        'Slider',
-        'Switch',
-        'Textarea'
-    ]),
-    viewCategory('Charts', [
-        'AreaChart',
-        'BarChart',
-        'LineChart',
-        'PieChart',
-        'RadarChart',
-        { name: 'RadialBarChart', slug: 'radial-chart' },
-        { name: 'Sankey', slug: 'sankey-chart' },
-        'ChartLegend'
-    ]),
-    viewCategory('Maps', [
-        'Map',
-        'MapControls',
-        { name: 'MapGeoJSON', slug: 'map-geojson' },
-        'StreetMap',
-        'MarkerMap',
-        'RouteMap',
-        'ClusterMap',
-        'ArcMap'
-    ])
-];
-
-export const componentDocumentation = viewCategories.map(({ components }) => components).flat();
-
 // # Documentation
 const documentationSections = [
     { section: 'Introduction', pages: [{ url: '/docs', title: 'What is LongLink?', icon: Info }] },
@@ -180,9 +89,3 @@ const documentationSections = [
 export const documentationNavigation = documentationSections.flatMap(({ section, pages }) =>
     pages.map((page) => ({ ...page, section }))
 );
-
-export const documentationPages = [...documentationNavigation, ...viewCategories];
-
-export function documentationNavPath(path: string) {
-    return path.startsWith(`${viewsUrl}/`) ? viewsUrl : path;
-}

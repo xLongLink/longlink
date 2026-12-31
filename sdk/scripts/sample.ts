@@ -7,6 +7,7 @@ for (const file of [
     'AGENTS.md',
     'bunfig.toml',
     'main.ts',
+    'solution.json',
     'tsconfig.json',
     'src',
     'tests',

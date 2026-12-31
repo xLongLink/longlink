@@ -11,13 +11,11 @@ type Runtime = ReturnType<typeof createQueryRuntime>;
 
 const identityKey = ['api', '/api/v1/me'];
 const privateKey = ['api', '/api/v1/organizations'];
-const pendingKey = ['api', 'solution-view', '/api/v1/solutions/private-id/proxy/views.json', 'index.jsx'];
-const runtimeKey = ['view-runtime', 'version'];
+const pendingKey = ['api', '/api/v1/organizations/private-id/solutions'];
+const runtimeKey = ['preferences', 'theme'];
 const publicKeys = [
     apiQueryOptions('/api/v1/public/solutions?page=1', z.string().array()).queryKey,
-    ['api', '/api/v1/public/solutions/public-id'],
-    ['api', '/api/v1/public/solutions/public-id/proxy/views.json'],
-    ['api', 'solution-view', '/api/v1/public/solutions/public-id/proxy/views.json', 'index.jsx']
+    ['api', '/api/v1/public/solutions/public-id']
 ];
 
 function observePublic(runtime: Runtime) {

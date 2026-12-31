@@ -52,6 +52,7 @@ import {
     WindowEnablement
 } from '../../../common/views.js';
 import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
+import type { IBrowserWorkbenchEnvironmentService } from '../../environment/browser/environmentService.js';
 import { IExtensionService } from '../../extensions/common/extensions.js';
 import { windowLogGroup } from '../../log/common/logConstants.js';
 import { getViewsStateStorageId, ViewContainerModel } from '../common/viewContainerModel.js';
@@ -140,6 +141,7 @@ export class ViewDescriptorService extends Disposable implements IViewDescriptor
 
     private readonly logger: Lazy<ILogger>;
     private readonly isSessionsWindow: boolean;
+    private readonly solutionOnly: boolean;
 
     constructor(
         @IInstantiationService
@@ -158,6 +160,7 @@ export class ViewDescriptorService extends Disposable implements IViewDescriptor
             loggerService.createLogger(VIEWS_LOG_ID, { name: VIEWS_LOG_NAME, group: windowLogGroup })
         );
         this.isSessionsWindow = environmentService.isSessionsWindow;
+        this.solutionOnly = !!(environmentService as IBrowserWorkbenchEnvironmentService).options?.solutions?.standalone;
 
         this.activeViewContextKeys = new Map<string, IContextKey<boolean>>();
         this.movableViewContextKeys = new Map<string, IContextKey<boolean>>();
@@ -463,10 +466,12 @@ export class ViewDescriptorService extends Disposable implements IViewDescriptor
     }
 
     private isViewContainerEnabled(viewContainer: ViewContainer): boolean {
+        if (this.solutionOnly) return viewContainer.id.startsWith('longlink.solution.');
         return this.isEnabled(viewContainer.windowEnablement);
     }
 
     private isViewEnabled(view: IViewDescriptor): boolean {
+        if (this.solutionOnly) return view.id.startsWith('longlink.solution.');
         return this.isEnabled(view.windowEnablement);
     }
 

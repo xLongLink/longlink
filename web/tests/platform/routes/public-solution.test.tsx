@@ -35,9 +35,6 @@ function publicRequests() {
 
             return publicMetadata(solutionId);
         }
-        if (path === `/api/v1/public/solutions/${solutionId}/proxy/views.json`) {
-            return Response.json({ views: [], tabs: [], runtime: { version: 'a'.repeat(64), modules: {} } });
-        }
 
         throw new Error(`Unexpected request: ${path}`);
     });
@@ -73,13 +70,9 @@ it('recovers a failed public metadata read through the root boundary without req
 
                 // Assert
                 await waitForRender(() => {
-                    expect(output.textContent).toContain('Public orders');
-                    expect(output.querySelector('a[href="/login/"]')?.textContent).toContain('Sign In');
-                    expect(output.textContent).toContain('The solution did not expose any views to render.');
-                    expect(output.querySelector('a[href="/explore/"]')?.textContent).toContain('Explore');
-                    expect(
-                        output.querySelector(`a[href="/00000000-0000-4000-8000-000000000004/${solutionId}"]`)
-                    ).not.toBeNull();
+                    expect(output.querySelector('iframe[title="Public orders"]')?.getAttribute('src')).toBe(
+                        '/editor/workspace.html'
+                    );
                 });
                 expect(requests.some((path) => path.includes('/organizations'))).toBe(false);
             },

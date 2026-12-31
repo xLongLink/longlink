@@ -103,7 +103,7 @@ export async function develop() {
     void watchBuild(source, async (changes) => {
         if (!changes.length) return;
         const files = changes.map((file) => relative(source, file).replaceAll('\\', '/'));
-        const isWorkbench = (file: string) => file.startsWith('vs/') || file.startsWith('ui/');
+        const isWorkbench = (file: string) => /^(vs|ui|solutions)\//.test(file);
         const workbenchChanged = files.some(isWorkbench);
         const clientChanged = files.some((file) => !file.includes('/') && /\.(ts|js|html)$/.test(file));
         if (!workbenchChanged && !clientChanged) return;

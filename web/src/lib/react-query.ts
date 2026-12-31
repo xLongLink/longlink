@@ -140,9 +140,9 @@ function isCurrentUserQuery({ queryKey }: { queryKey: readonly unknown[] }) {
     return queryKey[0] === currentUserKey[0] && queryKey[1] === currentUserKey[1];
 }
 
-/** Identifies anonymous Solution reads, including manifest and JSX source queries. */
+/** Identifies anonymous Solution reads. */
 export function isPublicSolutionQuery({ queryKey }: { queryKey: readonly unknown[] }, solutionId?: string): boolean {
-    const path = queryKey[1] === 'solution-view' ? queryKey[2] : queryKey[1];
+    const path = queryKey[1];
     if (queryKey[0] !== 'api' || typeof path !== 'string') return false;
     const match = /^\/api\/v1\/public\/solutions(?:\/(?<id>[^/?]*)|\?|$)/u.exec(path);
     if (!match) return false;

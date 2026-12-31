@@ -45,16 +45,3 @@ app.get(
     { response: { 200: t.Any(), 404: t.String() } }
 );
 ```
-
-Use `FileViewer` for inline previews and `Link` to download the same file.
-
-```jsx
-<>
-    <Box height={384}>
-        <FileViewer src="/api/reports/latest" title="report.pdf" />
-    </Box>
-    <Link href="/api/reports/latest" download="report.pdf">
-        Download report
-    </Link>
-</>
-```

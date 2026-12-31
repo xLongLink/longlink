@@ -23,7 +23,10 @@ function listen(app: AnyElysia, config: Settings) {
             port: Number(Bun.env.PORT ?? (development ? 0 : 8000))
         },
         (server) => {
-            if (development) process.stdout.write(`Solution: ${server.url.origin}\n`);
+            if (development) {
+                process.stdout.write(`Solution: ${server.url.origin}\n`);
+                process.stdout.write(`Editor: http://localhost:5173/editor/workspace.html?solution=${server.port}\n`);
+            }
         }
     );
     process.once('SIGTERM', () => {

@@ -7,6 +7,28 @@ import { Project, ProjectId, ProjectInput, Missing } from '@/schemas/projects';
 
 const fields = { id: projects.id, name: projects.name };
 
+export function projectView(app: Solution<typeof schema>) {
+    return app.get(
+        '/api/views/projects',
+        async ({ database, user }) => {
+            const rows = await database.query.projects.findMany({
+                columns: { name: true },
+                orderBy: projects.id,
+                limit: env.PROJECT_LIMIT
+            });
+            const form = user
+                ? `<form method="post" action="/api/projects">
+            <label>Project name <input name="name" required maxlength="120"></label>
+            <button>Create project</button>
+        </form>`
+                : '';
+            const items = rows.map((row) => `<li>${Bun.escapeHTML(row.name)}</li>`).join('');
+            return `<h1>Projects</h1>${form}<ul>${items}</ul>`;
+        },
+        { response: t.String() }
+    );
+}
+
 /** Register the project's list and editing operations. */
 export function projectRoutes(app: Solution<typeof schema>) {
     return app.group('/api/projects', (router) => {

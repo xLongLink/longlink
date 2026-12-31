@@ -53,7 +53,7 @@ async function provision(container: string) {
 
 function projectClient(base: URL, catalog: string) {
     return async (method: string, path: string, name?: string) => {
-        const { headers } = await signed(path, catalog, { method, endpoints: [0, 1, 2, 3] });
+        const { headers } = await signed(path, catalog, { method, endpoints: [0, 1, 2, 3, 4] });
         if (name !== undefined) headers.set('content-type', 'application/json');
         return await fetch(new URL(path, base), {
             method,
@@ -148,7 +148,7 @@ async function readyClient(container: string, image: string) {
 }
 
 async function checkProjectTool(base: URL, digest: string) {
-    const { headers } = await signed('/mcp', digest, { endpoints: [0, 1, 2, 3] });
+    const { headers } = await signed('/mcp', digest, { endpoints: [0, 1, 2, 3, 4] });
     headers.set('accept', 'application/json, text/event-stream');
     headers.set('content-type', 'application/json');
     headers.set('mcp-protocol-version', '2025-11-25');

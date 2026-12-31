@@ -1,11 +1,11 @@
-import { Elysia, redirect, status, t, type AnyElysia } from 'elysia';
+import { Elysia, status, t, type AnyElysia } from 'elysia';
 import { sql } from 'drizzle-orm';
 import { developmentIdentity, createCatalog, identity, isReadMethod } from './identity';
 import { storage } from './storage';
 import { synchronize, type Database, type Schema } from './database';
 import { actor } from './audit';
 import { environmentFields, type Settings } from './settings';
-import { manifestSchema, frontend, type Tab } from './views';
+import { manifestSchema, frontend } from './views';
 import { run } from './runtime';
 import { mcp } from './mcp';
 
@@ -29,7 +29,7 @@ async function authorize(
     const principal = await identity(request, secret);
     if (!principal) return status(401, { detail: 'Authentication required' });
     const { user, access } = principal;
-    if (request.method === 'GET' && (route === '/*' || route === '/views.json')) return { user };
+    if (request.method === 'GET' && (route === '/*' || route === '/solution.json')) return { user };
     if (!user && (!isReadMethod(request.method) || route === '/mcp'))
         return status(403, { detail: 'Read-only access' });
     if (route === '/mcp') {
@@ -39,18 +39,14 @@ async function authorize(
 }
 
 function serveFrontend(web: Frontend, path: string) {
-    const file = web.files.get(path.replaceAll(/%5B/giu, '[').replaceAll(/%5D/giu, ']'));
-    if (file !== undefined) {
-        const source = file.endsWith('.jsx');
-        return new Response(Bun.file(file), source ? { headers: { 'content-type': 'text/plain; charset=utf-8' } } : {});
-    }
-    if (path === '/' && web.manifest.tabs.length > 0) return redirect(web.manifest.tabs[0].route);
-    if (['/api/', '/assets/', '/views/', '/_longlink/'].some((prefix) => path.startsWith(prefix))) {
-        return status(404, { detail: 'Not found' });
-    }
-    const index = web.files.get('/index.html');
-    if (index === undefined) throw new Error('Missing frontend asset: /index.html');
-    return new Response(Bun.file(index));
+    const file = web.files.get(path);
+    if (file === undefined) return status(404, { detail: 'Not found' });
+    return new Response(
+        Bun.file(file),
+        path.startsWith('/views/')
+            ? { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Content-Type-Options': 'nosniff' } }
+            : {}
+    );
 }
 
 async function ready<S extends Schema>(database: Database<S>) {
@@ -112,7 +108,7 @@ function application<S extends Schema>(config: Settings, database: Database<S>, 
         .post('/mcp', mcp(app), { parse: 'none', response: t.Any() })
         .get('/mcp', () => new Response(null, { status: 405, headers: { Allow: 'POST' } }), { response: t.Any() })
         .get(
-            '/views.json',
+            '/solution.json',
             () => ({
                 ...web.manifest,
                 development_users: config.mode === 'development' ? catalog.profiles() : undefined
@@ -129,14 +125,13 @@ function actorScope(handle: (...args: unknown[]) => unknown) {
 }
 
 interface Options<S extends Schema> {
-    tabs?: Tab[];
     assets?: string;
     schema?: S;
 }
 
 export type Solution<S extends Schema = Record<string, never>> = ReturnType<typeof application<S>>;
 
-function solution<S extends Schema>({ tabs, assets, schema }: Options<S>) {
+function solution<S extends Schema>({ assets, schema }: Options<S>) {
     const plugins: ((app: Solution<S>) => AnyElysia)[] = [];
     function create(config: Settings, database: Database<S>, web: Frontend) {
         const app = application(config, database, web);
@@ -157,12 +152,7 @@ function solution<S extends Schema>({ tabs, assets, schema }: Options<S>) {
             await run(
                 'migrations',
                 async (config, database) => {
-                    const local = config.mode === 'development' && !Bun.argv[2];
-                    const web = await frontend(
-                        'src/views',
-                        local ? `${import.meta.dir}/../dist/web` : 'dist/web',
-                        tabs
-                    );
+                    const web = await frontend();
                     if (assets !== undefined) {
                         for await (const file of new Bun.Glob('**/*').scan(assets)) {
                             web.files.set(`/assets/${file}`, `${assets}/${file}`);

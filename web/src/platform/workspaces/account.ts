@@ -21,6 +21,7 @@ export function useWorkspaceAccount() {
         const avatar = user && URL.parse(user.avatar);
         account.user = user
             ? {
+                  id: user.id,
                   name: user.name,
                   email: user.email,
                   avatar: avatar && ['http:', 'https:'].includes(avatar.protocol) ? avatar.href : ''

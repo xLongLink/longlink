@@ -7,7 +7,7 @@ import NotFoundLayout from '@/components/layouts/not-found';
 import type { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import { type Solution, useOrganizationSolutions, useSolutionLogs } from '@/platform/hooks/use-organization-solutions';
 import * as permissions from '@/platform/permissions';
-import { SolutionPage } from '@/views/host/solution-page';
+import SolutionEditor from '@/platform/workspaces/solution-editor';
 
 type Membership = z.output<typeof zUserOrganizationMembership>;
 
@@ -62,11 +62,10 @@ export default function OrganizationSolution() {
     }
 
     return (
-        <SolutionPage
-            embedded
-            fallbackTitle={solutionAccess.name}
-            navigationBaseUrl={`/editor/orgs/${membership.organization.id}/solutions/${solution}`}
-            viewsUrl={`/api/v1/solutions/${solutionAccess.id}/proxy/views.json`}
+        <SolutionEditor
+            id={solutionAccess.id}
+            name={solutionAccess.name}
+            base={`/api/v1/solutions/${solutionAccess.id}/proxy`}
         />
     );
 }

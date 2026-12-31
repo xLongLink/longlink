@@ -33,9 +33,10 @@
     },
     "include": ["src", "scripts", "tests"],
     "exclude": [
-        "tests/views/fixtures",
         "src/vs",
         "src/ui",
+        "src/solutions/registry.ts",
+        "src/solutions/editor.ts",
         "src/client.ts",
         "src/connection.ts",
         "src/files.ts",

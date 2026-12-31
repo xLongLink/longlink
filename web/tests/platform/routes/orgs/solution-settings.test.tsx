@@ -80,8 +80,8 @@ it('reports a failed publication once and lets the owner retry without changing 
         async (output, client) => {
             const path = `/api/v1/public/solutions/${solution.id}`;
             const page = ['api', '/api/v1/public/solutions?page=2'];
-            const source = ['api', 'solution-view', `${path}/proxy/views.json`, 'orders.jsx'];
-            const unrelated = ['api', 'solution-view', `${path}0/proxy/views.json`, 'orders.jsx'];
+            const source = ['api', path];
+            const unrelated = ['api', `${path}0`];
             for (const key of [page, source, unrelated]) {
                 client.setQueryDefaults(key, { gcTime: Infinity });
                 client.setQueryData(key, 'cached');

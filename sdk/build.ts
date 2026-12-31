@@ -1,5 +1,5 @@
 import { $ } from 'bun';
-import { cp } from 'node:fs/promises';
+import { frontend } from './src/views';
 import { parseArgs } from 'node:util';
 import path from 'node:path';
 import { t } from 'elysia';
@@ -76,7 +76,7 @@ export async function build() {
     validateImage(image);
     if (values['compile-only'] && (values.image !== undefined || values.version !== undefined))
         throw new Error('Compile-only does not accept image options');
-    await cp(path.resolve(import.meta.dir, 'dist/web'), 'dist/web', { recursive: true });
+    await frontend();
     if (values['compile-only']) {
         await $`bun build main.ts --compile --external 'drizzle-orm/pglite*' --no-compile-autoload-dotenv --no-compile-autoload-bunfig --outfile dist/solution`;
         return;
