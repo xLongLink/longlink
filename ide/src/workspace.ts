@@ -14,7 +14,7 @@ import {
     watch,
     writeFileSync
 } from 'node:fs';
-import { dirname, join, relative, sep } from 'node:path';
+import { basename, dirname, join, relative, sep } from 'node:path';
 
 import { filmMedia, importSpreadsheet } from './artcraft';
 import { git } from './git';
@@ -22,7 +22,7 @@ import type { FileChange, Operation, Reply } from './protocol';
 import { search } from './search';
 
 export const binaryLimit = 16 * 1024 * 1024;
-const refreshLimit = 32;
+const watchLimit = 512;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
     return !!value && typeof value === 'object' && !Array.isArray(value);
@@ -49,21 +49,25 @@ function lockedPackages(target: string) {
 }
 
 export function createWorkspace(root: string, notify: (change: FileChange) => void) {
-    const watchers = new Map<string, FSWatcher>();
+    const watchers = new Map<string, { watcher: FSWatcher; names: Set<string> }>();
 
-    function observe(folder: string, path: string) {
-        if (watchers.has(folder) || watchers.size >= 512) {
+    function observe(folder: string, path: string, names: Set<string>) {
+        if (watchers.has(folder) || watchers.size >= watchLimit) {
             return;
         }
         try {
             const watcher = watch(folder, (_, name) => {
-                if (watchers.get(folder) !== watcher || !name || name.startsWith('.vswork-')) {
+                if (watchers.get(folder)?.watcher !== watcher || !name || name.startsWith('.vswork-')) {
                     return;
                 }
                 const changed = path ? `${path}/${name}` : name;
                 try {
                     const info = lstatSync(join(folder, name), { throwIfNoEntry: false });
-                    notify({ changed, deleted: !info });
+                    const exists = info?.isFile() || info?.isDirectory();
+                    const kind = !exists ? 'deleted' : names.has(name) ? 'updated' : 'added';
+                    if (exists) names.add(name);
+                    else names.delete(name);
+                    notify({ changed, kind });
                 } catch {
                     // A watched directory may have been moved or unmounted.
                     remove();
@@ -71,10 +75,10 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
             });
             const remove = () => {
                 watcher.close();
-                if (watchers.get(folder) === watcher) watchers.delete(folder);
+                if (watchers.get(folder)?.watcher === watcher) watchers.delete(folder);
             };
             watcher.on('error', remove);
-            watchers.set(folder, watcher);
+            watchers.set(folder, { watcher, names });
         } catch {
             // Some network filesystems do not support watching.
         }
@@ -114,12 +118,23 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
         const fail = (status: number, error: string, code?: string) => Response.json({ error, code }, { status, headers });
         const path = params.get('path');
         if (!path) return fail(400, 'Missing file path.');
-        if (req.method !== 'GET' && req.method !== 'PUT') return fail(405, 'Unsupported file operation.');
+        const media = params.has('filmMedia');
+        if (req.method !== 'GET' && req.method !== (media ? 'POST' : 'PUT')) return fail(405, 'Unsupported file operation.');
         try {
-            const data = req.method === 'PUT' ? await req.bytes() : undefined;
+            const data = req.method === 'GET' ? undefined : await req.bytes();
             const target = resolvePath(path);
             const stat = lstatSync(target, { throwIfNoEntry: false });
             if (stat && (!stat.isFile() || stat.size > binaryLimit)) return fail(413, 'Invalid or oversized file.', 'EFBIG');
+            if (media) {
+                if (!stat) return fail(404, 'File missing.', 'ENOENT');
+                const bytes = data ? Buffer.from(data.buffer, data.byteOffset, data.byteLength) : readFileSync(target);
+                const revision = req.headers.get('If-Match');
+                if (revision && revision !== `"${Bun.SHA256.hash(bytes, 'hex')}"`) {
+                    return fail(412, 'Film project changed. Reopen it.', 'ESTALE');
+                }
+                const result = filmMedia(dirname(target), bytes);
+                return Response.json(result, { status: 'error' in result ? 422 : 200, headers });
+            }
             if (data) {
                 const create = params.get('create');
                 const overwrite = params.get('overwrite');
@@ -151,30 +166,46 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
     function list(path: string, target: string) {
         const entries = readdirSync(target, { withFileTypes: true })
             .filter((item) => item.isFile() || item.isDirectory());
-        observe(target, path);
+        if (!watchers.has(target)) observe(target, path, new Set(entries.map(item => item.name)));
         return entries;
     }
 
-    function execute(request: Operation, signal?: AbortSignal): Reply | Promise<Reply> {
-        if (request.op === 'refresh') {
-            if (!request.paths.length || request.paths.length > refreshLimit) return { error: 'Invalid refresh size.' };
-            const listings: (string[] | null)[] = [];
-            let size = 0;
-            for (const path of request.paths) {
-                try {
-                    const names = list(path, resolvePath(path)).map((item) => item.name);
-                    size += Buffer.byteLength(JSON.stringify(names));
+    function refresh(request: Extract<Operation, { op: 'refresh' }>): Reply {
+        const parent = (path: string) => path.substring(0, path.lastIndexOf('/'));
+        const known = new Set(request.known);
+        const read = new Set(request.read);
+        const folders = new Set(['', ...request.listed, ...request.read.map(parent)]);
+        if (folders.size > watchLimit) return { error: 'Too many watched folders.', code: 'EFBIG' };
+        const current = new Set<string>();
+        const missing = new Set<string>();
+        let size = 0;
+        for (const path of folders) {
+            try {
+                for (const entry of list(path, resolvePath(path))) {
+                    const child = path ? `${path}/${entry.name}` : entry.name;
+                    size += Buffer.byteLength(child) + 3;
                     if (size > binaryLimit) return { error: 'Directory listings too large.', code: 'EFBIG' };
-                    listings.push(names);
-                } catch (error) {
-                    if (!(error instanceof Error && 'code' in error && (error.code === 'ENOENT' || error.code === 'ENOTDIR'))) {
-                        throw error;
-                    }
-                    listings.push(null);
+                    current.add(child);
                 }
+            } catch (error) {
+                if (!(error instanceof Error && 'code' in error && (error.code === 'ENOENT' || error.code === 'ENOTDIR'))) throw error;
+                missing.add(path);
             }
-            return { listings };
         }
+        const added: string[] = [];
+        const updated: string[] = [];
+        const replaced: string[] = [];
+        for (const path of current) {
+            if (missing.has(path)) replaced.push(path);
+            if (!known.has(path)) added.push(path);
+            else if (read.has(path) || missing.has(path)) updated.push(path);
+        }
+        const deleted = request.known.filter(path => path && (folders.has(parent(path)) || missing.has(path)) && !current.has(path));
+        return { added, updated, deleted, replaced };
+    }
+
+    function execute(request: Exclude<Operation, { op: 'language' }>, signal?: AbortSignal): Reply | Promise<Reply> {
+        if (request.op === 'refresh') return refresh(request);
         const { path, op } = request;
         if (op === 'packages') {
             const lock = resolvePath(path ? `${path}/package-lock.json` : 'package-lock.json');
@@ -194,7 +225,7 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
             const entries = list(path, target)
                 .map((item) => ({ name: item.name, directory: item.isDirectory() }))
                 .sort((a, b) => Number(b.directory) - Number(a.directory) || a.name.localeCompare(b.name));
-            return path ? { entries } : { entries, refreshLimit };
+            return { entries };
         }
         if (op === 'mkdir') {
             mkdirSync(target);
@@ -217,40 +248,37 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
                 unlinkSync(target);
             }
             if (stat.isDirectory()) {
-                for (const [folder, watcher] of [...watchers]) {
+                for (const [folder, { watcher, names }] of [...watchers]) {
                     if (folder !== target && !folder.startsWith(target + sep)) continue;
                     watcher.close();
                     watchers.delete(folder);
                     if (to) {
                         const moved = join(to, relative(target, folder));
-                        observe(moved, relative(root, moved).split(sep).join('/'));
+                        observe(moved, relative(root, moved).split(sep).join('/'), names);
                     }
                 }
             }
             return { ok: true };
         }
-        if (!stat.isFile() || stat.size > binaryLimit) {
-            return { error: 'File exceeds the size limit or is not a regular file.', code: 'EFBIG' };
-        }
-        if (op !== 'filmMedia') return { error: 'Unsupported file operation.' };
-        if (request.backup !== undefined) {
-            const backup = Buffer.from(request.backup, 'base64');
-            if (backup.length > binaryLimit || backup.toString('base64') !== request.backup) return { error: 'Invalid backup.' };
-            return filmMedia(dirname(target), backup);
-        }
-        const bytes = readFileSync(target);
-        const revision = Bun.SHA256.hash(bytes, 'hex');
-        if (request.revision && request.revision !== revision) return { error: 'Film project changed. Reopen it.', code: 'ESTALE' };
-        return filmMedia(dirname(target), bytes);
+        return { error: 'Unsupported file operation.' };
     }
 
     return {
         file,
+        taskDirectory(cwd: string) {
+            const folder = `/${basename(root)}`;
+            if (cwd === folder || cwd === '.' || !cwd) return root;
+            const path = cwd.startsWith(folder + '/') ? cwd.slice(folder.length + 1) : cwd;
+            if (path.startsWith('/')) throw new Error('Invalid task directory.');
+            const target = resolvePath(path.replace(/^\.\//, '').replace(/\/$/, ''));
+            if (!lstatSync(target).isDirectory()) throw new Error('Invalid task directory.');
+            return target;
+        },
         closeWatchers() {
-            for (const watcher of watchers.values()) watcher.close();
+            for (const { watcher } of watchers.values()) watcher.close();
             watchers.clear();
         },
-        async handle(request: Operation, signal?: AbortSignal): Promise<Reply> {
+        async handle(request: Exclude<Operation, { op: 'language' }>, signal?: AbortSignal): Promise<Reply> {
             try {
                 return await execute(request, signal);
             } catch (error) {

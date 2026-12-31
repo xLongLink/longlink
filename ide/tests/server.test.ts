@@ -95,10 +95,14 @@ test('refresh restores nested watches and distinguishes missing from empty direc
     const ws = await open();
     const root = join(dir, 'project');
     mkdirSync(join(root, 'nested/empty'), { recursive: true });
-    expect(await send(ws, { op: 'refresh', paths: ['nested', 'missing', 'nested/empty', 'note.txt'] }))
-        .toEqual({ listings: [['empty'], null, [], null] });
-    expect(await send(ws, { op: 'refresh', paths: ['../'] })).toHaveProperty('error');
-    expect(await send(ws, { op: 'refresh', paths: Array(33).fill('nested') })).toHaveProperty('error');
+    const refresh = {
+        op: 'refresh', listed: ['nested', 'missing', 'nested/empty', 'note.txt'],
+        known: ['nested', 'missing', 'nested/old', 'note.txt'], read: []
+    };
+    expect(await send(ws, refresh)).toEqual({
+        added: ['nested/empty'], deleted: ['missing', 'nested/old'], updated: ['note.txt'], replaced: ['note.txt']
+    });
+    expect(await send(ws, { ...refresh, listed: ['../'] })).toHaveProperty('error');
     const changed = new Promise<unknown>((resolve) => {
         ws.onmessage = (event) => {
             const notice: unknown = JSON.parse(String(event.data));
@@ -108,7 +112,7 @@ test('refresh restores nested watches and distinguishes missing from empty direc
         };
     });
     writeFileSync(join(root, 'nested/empty/new.txt'), 'new');
-    expect(await changed).toMatchObject({ deleted: false });
+    expect(await changed).toMatchObject({ kind: 'added' });
 });
 
 test('a renamed tree keeps reporting changes under its new path', async () => {
@@ -166,7 +170,6 @@ test('binary transfers require authentication and protect changes by external to
 
 test('film projects resolve unique sibling videos and respect the restored draft', async () => {
     await start();
-    const ws = await open();
     const folder = join(dir, 'project/video');
     mkdirSync(folder);
     writeFileSync(join(folder, 'one.MP4'), 'clip');
@@ -177,15 +180,16 @@ test('film projects resolve unique sibling videos and respect the restored draft
         project: { items: paths.map(path => ({ kind: { Media: { media: { File: { path } } } } })) }
     });
     writeFileSync(join(folder, 'test.fcproj'), film('/one.MP4', '/one.MP4', '/alias.mp4', '/missing.mov', '/note.txt', '/../two.mov'));
-    const request = { op: 'filmMedia', path: 'video/test.fcproj' };
+    const endpoint = url + 'v1/file?path=video/test.fcproj&filmMedia';
+    const headers = { Authorization: `Bearer ${token}` };
 
-    const saved = await send(ws, request);
-    const draft = await send(ws, { ...request, backup: Buffer.from(film('/two.mov')).toString('base64') });
+    const draft = await fetch(endpoint, { method: 'POST', headers, body: Buffer.from(film('/two.mov')) });
+    const saved = await fetch(endpoint, { headers });
 
-    expect(saved).toEqual({ clips: ['one.MP4'] });
-    expect(draft).toEqual({ clips: ['two.mov'] });
-    expect(await send(ws, { ...request, revision: 'stale' })).toMatchObject({ code: 'ESTALE' });
-    expect(await send(ws, { ...request, backup: 'bad' })).toHaveProperty('error');
+    expect(await saved.json()).toEqual({ clips: ['one.MP4'] });
+    expect(await draft.json()).toEqual({ clips: ['two.mov'] });
+    expect((await fetch(endpoint, { headers: { ...headers, 'If-Match': '"stale"' } })).status).toBe(412);
+    expect((await fetch(endpoint, { method: 'POST', headers, body: 'bad' })).status).toBe(422);
 });
 
 test('spreadsheet import converts an isolated copy without altering the original', async () => {
@@ -224,7 +228,7 @@ test('discovery and opening require credentials and an allowed origin', async ()
     await expect(send(await connect(), { token: 'wrong', workspace: 'project' })).rejects.toThrow('closed');
     await expect(send(await connect(), { token, workspace: 'unknown' })).rejects.toThrow('closed');
     await expect(connect('terminal')).rejects.toBeDefined();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 6 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 11 });
 });
 
 test('the hosted editor can connect to the local workspace with a token', async () => {
@@ -285,7 +289,7 @@ test('watch notifications reach another client without a request', async () => {
         ws.onmessage = (event: MessageEvent<string>) => resolve(JSON.parse(event.data));
     });
     writeFileSync(join(dir, 'project/new.txt'), 'changed');
-    expect(await notice).toMatchObject({ changed: 'new.txt', deleted: false });
+    expect(await notice).toMatchObject({ changed: 'new.txt', kind: 'added' });
 });
 
 test.skipIf(process.platform === 'win32')(
@@ -442,6 +446,74 @@ async function searchWorkspace(query: object) {
     return response.json();
 }
 
+test('document comparisons return UTF-16 offsets and can ignore indentation alone', async () => {
+    await start();
+    const endpoint = url + 'v1/diff';
+    const compare = (original: string, modified: string, ignoreTrimWhitespace: boolean) => fetch(endpoint, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ original, modified, ignoreTrimWhitespace, computeMoves: false, maxComputationTimeMs: 100 })
+    });
+    expect((await fetch(endpoint, { method: 'POST' })).status).toBe(401);
+    expect(await (await compare('🏡 old', '🏡 new', false)).json()).toMatchObject({ changes: [[3, 6, 3, 6]] });
+    expect(await (await compare('  word', 'word', true)).json()).toMatchObject({ changes: [] });
+    expect(await (await compare('  word', 'word', false)).json()).toMatchObject({ changes: [[0, 2, 0, 0]] });
+    expect((await compare('a'.repeat(1048577), '', false)).status).toBe(400);
+});
+
+test('language requests isolate unsaved versions, apply edits and drop closed documents', async () => {
+    await start();
+    const first = await open();
+    const second = await open();
+    const query = { op: 'language', uri: 'vswork://local/project/note.txt', language: 'json', version: 1, action: 'validate' };
+    expect(await send(first, { ...query, text: '{"value":}' })).toMatchObject({ result: expect.any(Array) });
+    const update = { ...query, version: 2, base: 1, changes: [{ offset: 9, length: 0, text: '1' }] };
+    expect(await send(second, update)).toMatchObject({ code: 'ESYNC' });
+    expect(await send(first, update)).toEqual({ result: [] });
+    expect(await send(first, update)).toMatchObject({ code: 'ESYNC' });
+    expect(await send(first, { ...query, action: 'close' })).toEqual({ ok: true });
+    expect(await send(first, { ...query, version: 2, base: 2 })).toMatchObject({ code: 'ESYNC' });
+    expect(readFileSync(join(dir, 'project/note.txt'), 'utf8')).toBe('original');
+});
+
+test('language analysis respects JSON dialects and supplied schemas without loading external resources', async () => {
+    await start();
+    const ws = await open();
+    const query = { op: 'language', uri: 'vswork://local/project/a.json', language: 'json', version: 1, action: 'validate' };
+    const text = '// comment\n{"value":1,}';
+    expect(await send(ws, { ...query, text })).toMatchObject({ result: expect.arrayContaining([expect.objectContaining({ severity: 1 })]) });
+    expect(await send(ws, { ...query, language: 'jsonc', text })).toEqual({ result: [] });
+    const schemas = [{ uri: 'schema://local/a', fileMatch: ['*.json'], content: '{"required":["title"]}' }];
+    expect(await send(ws, { ...query, schemas, text: '{}' })).toMatchObject({
+        result: [expect.objectContaining({ message: expect.stringContaining('title') })]
+    });
+});
+
+test('the IDE analyzes embedded CSS, paired tags and SCSS definitions in source coordinates', async () => {
+    await start();
+    const ws = await open();
+    const query = { op: 'language', uri: 'vswork://local/project/example', version: 1, language: 'html' };
+    const position = { line: 1, character: 7 };
+    const text = '<style>\np { col }\n</style>';
+    expect(await send(ws, { ...query, action: 'complete', text, position })).toMatchObject({
+        result: { items: expect.arrayContaining([expect.objectContaining({ label: 'color' })]) }
+    });
+    const range = { start: { line: 1, character: 11 }, end: { line: 1, character: 15 } };
+    expect(await send(ws, { ...query, action: 'colors', text: '<style>\np { color: #f00 }\n</style>' })).toMatchObject({ result: [{ range }] });
+    const color = { red: 0, green: 0, blue: 1, alpha: 1 };
+    expect(await send(ws, { ...query, base: 1, action: 'presentations', range, color })).toMatchObject({
+        result: expect.arrayContaining([expect.objectContaining({ label: '#0000ff' })])
+    });
+    expect(await send(ws, { ...query, language: 'handlebars', action: 'rename', name: 'article',
+        position: { line: 0, character: 2 }, text: '<div>{{name}}</div>' })).toMatchObject({
+        result: [{ newText: 'article' }, { newText: 'article' }]
+    });
+    expect(await send(ws, { ...query, language: 'scss', action: 'definition',
+        position: { line: 1, character: 13 }, text: '$accent: red;\np { color: $accent }' })).toMatchObject({
+        result: [{ uri: query.uri, range: { start: { line: 0, character: 0 } } }]
+    });
+});
+
 test('package suggestions only expose top-level versions in the requested workspace folder', async () => {
     await start();
     const ws = await open();
@@ -569,6 +641,14 @@ test.skipIf(process.platform === 'win32')(
     'task arguments stay separate and the process exit code reaches the client',
     async () => {
         await start('persistent', '1');
+        mkdirSync(join(dir, 'project/sub'));
+        symlinkSync(dir, join(dir, 'project/alias'));
+        for (const cwd of ['../', '/tmp', 'alias', 'note.txt']) {
+            const terminal = await connect('terminal');
+            const closed = new Promise<number>(resolve => terminal.onclose = event => resolve(event.code));
+            terminal.send(JSON.stringify({ token, workspace: 'project', cwd, command: ['/bin/true'] }));
+            expect(await closed).toBe(1011);
+        }
         const ws = await connect('terminal');
         ws.binaryType = 'arraybuffer';
         let output = '';
@@ -584,11 +664,13 @@ test.skipIf(process.platform === 'win32')(
             JSON.stringify({
                 token,
                 workspace: 'project',
-                command: ['/bin/sh', '-c', 'printf "%s" "$1"; exit 7', 'task', 'one $two']
+                cwd: '/project/sub',
+                command: ['/bin/sh', '-c', 'printf "%s" "$1"; touch ran; exit 7', 'task', 'one $two']
             })
         );
         expect(await exit).toBe('7');
         expect(output).toBe('one $two');
+        expect(await Bun.file(join(dir, 'project/sub/ran')).exists()).toBe(true);
     }
 );
 
@@ -613,7 +695,7 @@ function disconnect(ws: WebSocket, code = 1000) {
 
 test('keeps discovery compatible with strict clients until they request session support', async () => {
     await start();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 6 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 11 });
 });
 
 test('reattaches a detached task, replays output and preserves shell state without relaunching', async () => {

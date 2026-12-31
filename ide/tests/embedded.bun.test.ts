@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
  *--------------------------------------------------------------------------------------------*/
 import { suite, test } from 'node:test';
 
-import * as embeddedSupport from '@vswork/core/common/webLanguages/embeddedSupport.js';
+import * as embeddedSupport from '../src/embeddedSupport';
 import { getLanguageService } from 'vscode-html-languageservice';
 import { TextDocument } from 'vscode-languageserver-textdocument';
 

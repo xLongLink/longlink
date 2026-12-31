@@ -7,11 +7,14 @@ import type { ServerWebSocket } from 'bun';
 import protocol from '../protocol.json';
 import { workspaceRoot } from './cli';
 import { createChats, openCodeMode } from './chats';
+import { compare } from './diff';
 import { createProcesses } from './processes';
-import type { Credentials, Operation, TerminalInput, Workspace } from './protocol';
+import { Languages } from './languages';
+import type { Credentials, DiffRequest, Operation, TerminalInput, Workspace } from './protocol';
 import { binaryLimit, createWorkspace } from './workspace';
 
 type Client = ServerWebSocket<{
+    languages?: Languages;
     pending?: boolean;
     deadline?: Timer;
     terminal: boolean;
@@ -28,13 +31,13 @@ let requests = 0;
 const gridcraft = Bun.env.VSWORK_GRIDCRAFT;
 if (gridcraft) Bun.env.VSWORK_GRIDCRAFT = realpathSync(gridcraft);
 const name = basename(root);
-const processes = createProcesses(root);
 const clients = new Set<Client>();
 const workspace = createWorkspace(root, (change) => {
     for (const client of clients) {
         if (!client.data.terminal) client.send(JSON.stringify(change));
     }
 });
+const processes = createProcesses(workspace.taskDirectory);
 const lifecycle = Bun.env.LIFECYCLE ?? 'persistent';
 if (lifecycle !== 'managed' && lifecycle !== 'persistent') {
     throw new Error('LIFECYCLE must be managed or persistent.');
@@ -52,7 +55,9 @@ function scheduleShutdown() {
 
 async function send(client: Client, request: Operation) {
     client.data.pending = true;
-    const reply = request.op === 'processes' ? await processes.handle(request) : await workspace.handle(request);
+    const reply = request.op === 'processes' ? await processes.handle(request)
+        : request.op === 'language' ? await (client.data.languages ??= new Languages()).handle(request)
+        : await workspace.handle(request);
     client.data.pending = false;
     if (clients.has(client)) client.send(JSON.stringify(reply));
 }
@@ -61,6 +66,7 @@ const ajv = new Ajv();
 const credentials = ajv.compile<Credentials>(protocol.properties.credentials);
 const terminalInput = ajv.compile<TerminalInput>(protocol.properties.terminal);
 const request = ajv.compile<Operation>(protocol.properties.request);
+const diff = ajv.compile<DiffRequest>(protocol.properties.diff);
 
 function operation(value: unknown): value is Operation {
     if (!request(value)) return false;
@@ -112,11 +118,17 @@ const server = Bun.serve<Client['data']>({
         if (req.headers.get('authorization') !== `Bearer ${token}`) {
             return new Response(null, { status: 401, headers });
         }
-        if (path === '/v1/chats' || path === '/v1/file' || path === '/v1/search') {
+        if (path === '/v1/chats' || path === '/v1/file' || path === '/v1/search' || path === '/v1/diff') {
             clearTimeout(shutdown);
             requests++;
             try {
                 if (path === '/v1/file') return await workspace.file(req, searchParams, headers);
+                if (path === '/v1/diff') {
+                    if (req.method !== 'POST') return new Response(null, { status: 405, headers });
+                    const input: unknown = await req.json().catch(() => null);
+                    if (!diff(input)) return new Response(null, { status: 400, headers });
+                    return Response.json(compare(input), { headers });
+                }
                 if (req.method === 'POST' && Number(req.headers.get('content-length') ?? Infinity) > 512 * 1024) {
                     return new Response(null, { status: 413, headers });
                 }
@@ -140,7 +152,7 @@ const server = Bun.serve<Client['data']>({
             const info: Workspace = {
                 name,
                 ...(searchParams.has('chats') && { chats: await openCodeMode(terminals) ? 'opencode' : 'storage' }),
-                editor: 6,
+                editor: protocol.properties.workspace.properties.editor.default,
                 status: clients.size ? 'running' : 'idle',
                 ...(terminals && { terminal: true }),
                 ...(gridcraft && { gridcraft: true })
@@ -165,15 +177,15 @@ const server = Bun.serve<Client['data']>({
                         value.workspace === name &&
                         (client.data.terminal || !value.command)
                     ) {
-                        const { session: id, resume = false, command } = value;
-                        if ((!client.data.terminal && (id || resume)) || (resume && (!id || command))) {
+                        const { session: id, resume = false, command, cwd } = value;
+                        if ((!client.data.terminal && (id || resume)) || (resume && (!id || command)) || (cwd !== undefined && !command)) {
                             client.close(1008);
                             return;
                         }
                         clearTimeout(client.data.deadline);
                         if (client.data.terminal) {
                             client.data.persistent = !!id;
-                            client.data.pty = processes.attach(client, id ?? crypto.randomUUID(), resume, command);
+                            client.data.pty = processes.attach(client, id ?? crypto.randomUUID(), resume, command, cwd);
                             if (!client.data.pty) return;
                         }
                         clearTimeout(shutdown);

@@ -18,6 +18,13 @@
   "version": "1.151.1",
   "packageManager": "bun@1.5.0",
   "dependencies": {
-    "ajv": "^8"
+    "@vscode/diff": "0.0.2-176",
+    "ajv": "^8",
+    "vscode-css-languageservice": "^7.0.0-next.4",
+    "vscode-html-languageservice": "^6.0.0-next.3",
+    "vscode-json-languageservice": "^6.0.0-next.5",
+    "vscode-languageserver-textdocument": "^1.0.16",
+    "vscode-languageserver-types": "^3.17.2",
+    "vscode-uri": "^3.2.0"
   }
 }

@@ -17,10 +17,13 @@ export type TerminalInput =
       rows: number;
     };
 export type Operation =
+  | LanguageRequest
   | ProcessRequest
   | {
       op: "refresh";
-      paths: string[];
+      known: string[];
+      listed: string[];
+      read: string[];
     }
   | GitRequest
   | {
@@ -46,12 +49,6 @@ export type Operation =
       ignore?: boolean;
     }
   | {
-      op: "filmMedia";
-      path: string;
-      backup?: string;
-      revision?: string;
-    }
-  | {
       op: "stat" | "list" | "mkdir" | "delete" | "packages";
       path: string;
     }
@@ -61,9 +58,15 @@ export type Operation =
       to: string;
     };
 export type Reply =
+  | {
+      result: unknown;
+    }
   | ProcessResult
   | {
-      listings: (string[] | null)[];
+      added: string[];
+      updated: string[];
+      deleted: string[];
+      replaced: string[];
     }
   | {
       packages: {
@@ -91,7 +94,6 @@ export type Reply =
       ok: true;
     }
   | {
-      refreshLimit?: number;
       entries: Entry[];
     }
   | {
@@ -103,6 +105,8 @@ export type Reply =
  * GET /v1/workspace returns the single Workspace. The credentials must match its name. Open /v1/workspace, send credentials first, then one request per reply.
  */
 export interface WorkspaceProtocol {
+  diff?: DiffRequest;
+  diffResult?: DiffResult;
   chatRequest?: ChatRequest;
   chat?: WorkspaceChat;
   change: FileChange;
@@ -111,6 +115,26 @@ export interface WorkspaceProtocol {
   credentials: Credentials;
   request: Operation;
   reply: Reply;
+}
+export interface DiffRequest {
+  original: string;
+  modified: string;
+  ignoreTrimWhitespace: boolean;
+  computeMoves: boolean;
+  extendToSubwords?: boolean;
+  maxComputationTimeMs: number;
+}
+export interface DiffResult {
+  quitEarly: boolean;
+  changes: [number, number, number, number][];
+  moves: {
+    /**
+     * @minItems 4
+     * @maxItems 4
+     */
+    range: [number, number, number, number];
+    changes: [number, number, number, number][];
+  }[];
 }
 export interface ChatRequest {
   id: string;
@@ -132,7 +156,7 @@ export interface WorkspaceChat {
 }
 export interface FileChange {
   changed: string;
-  deleted: boolean;
+  kind: "added" | "updated" | "deleted";
 }
 export interface Workspace {
   name: string;
@@ -147,10 +171,63 @@ export interface Credentials {
   workspace: string;
   session?: string;
   resume?: boolean;
+  cwd?: string;
   /**
    * @minItems 1
    */
   command?: [string, ...string[]];
+}
+export interface LanguageRequest {
+  op: "language";
+  action:
+    | "close"
+    | "validate"
+    | "complete"
+    | "hover"
+    | "symbols"
+    | "definition"
+    | "references"
+    | "rename"
+    | "links"
+    | "linked"
+    | "colors"
+    | "presentations"
+    | "format"
+    | "sort"
+    | "folding"
+    | "languageAt";
+  uri: string;
+  folder?: string;
+  language: "html" | "handlebars" | "css" | "scss" | "less" | "json" | "jsonc";
+  version: number;
+  base?: number;
+  text?: string;
+  /**
+   * @maxItems 1024
+   */
+  changes?: {
+    offset: number;
+    length: number;
+    text: string;
+  }[];
+  position?: {
+    [k: string]: unknown;
+  };
+  range?: {
+    [k: string]: unknown;
+  };
+  color?: {
+    [k: string]: unknown;
+  };
+  options?: {
+    [k: string]: unknown;
+  };
+  name?: string;
+  schemas?: {
+    uri: string;
+    fileMatch: string[];
+    content?: string;
+  }[];
 }
 export interface ProcessRequest {
   op: "processes";

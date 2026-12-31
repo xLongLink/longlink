@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
  *--------------------------------------------------------------------------------------------*/
 import { suite, test } from 'node:test';
 
-import { getDocumentContext } from '@vswork/core/common/webLanguages/documentContext.js';
+import { getDocumentContext } from '../src/documentContext';
 
 suite('HTML Document Context', () => {
     test('Context', function () {

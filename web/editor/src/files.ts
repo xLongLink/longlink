@@ -1,5 +1,5 @@
 import { Connection, type FileRequest, WorkspaceError } from './connection';
-import type { Operation, Reply } from './protocol';
+import type { FileChange, Operation } from './protocol';
 import type { CancellationToken } from './vs/base/common/cancellation';
 
 export interface Resource {
@@ -34,27 +34,11 @@ export interface Engine {
 }
 
 type Transport = Pick<Connection, 'send'>;
-type Listing = Extract<Reply, { entries: unknown }>;
-
-async function listFolders(socket: Transport, paths: string[]): Promise<(string[] | null)[]> {
-    try {
-        const reply = await socket.send({ op: 'refresh', paths });
-        if (!('listings' in reply) || reply.listings.length !== paths.length) {
-            throw new Error('Invalid folder refresh.');
-        }
-        return reply.listings;
-    } catch (error) {
-        if (paths.length === 1 || !(error instanceof WorkspaceError && error.code === 'EFBIG')) throw error;
-        const middle = Math.floor(paths.length / 2);
-        const first = await listFolders(socket, paths.slice(0, middle));
-        return first.concat(await listFolders(socket, paths.slice(middle)));
-    }
-}
 
 export function workspaceFiles(
     engine: Pick<Engine, 'files' | 'Emitter' | 'Event'>,
     root: Resource,
-    session: () => Pick<Connection, 'send' | 'file'>
+    session: () => Pick<Connection, 'send' | 'file' | 'filmMedia'>
 ) {
     const { files } = engine;
     const changes = new engine.Emitter<Change[]>();
@@ -128,14 +112,7 @@ export function workspaceFiles(
 
     async function filmMedia(uri: Resource, backup?: Uint8Array) {
         const path = relative(uri);
-        const reply = await request({
-            op: 'filmMedia',
-            path,
-            backup: backup?.toBase64(),
-            revision: revisions.get(path)
-        });
-        if (!('clips' in reply)) throw new Error('Missing FilmCraft media list.');
-        return reply.clips;
+        return session().filmMedia(path, revisions.get(path), backup);
     }
 
     async function importSpreadsheet(uri: Resource) {
@@ -237,52 +214,31 @@ export function workspaceFiles(
         forget(path);
         for (const key of revisions.keys()) if (under(key, path)) revisions.delete(key);
     }
-    function change(path: string, deleted: boolean): Change {
-        const type = deleted ? files.deleted : known.has(path) ? files.updated : files.added;
-        if (deleted) known.delete(path);
+    function change(path: string, kind: FileChange['kind']): Change {
+        if (kind === 'deleted') {
+            if (known.get(path) === 'listed') forget(path);
+            else known.delete(path);
+        }
         else seen(path);
-        return { resource: root.with({ path: prefix + path }), type };
+        return { resource: root.with({ path: prefix + path }), type: files[kind] };
     }
-    function onChange(path: string, deleted: boolean) {
-        if (deleted && known.get(path) === 'listed') forget(path);
-        changes.fire([change(path, deleted)]);
+    function onChange(path: string, kind: FileChange['kind']) {
+        changes.fire([change(path, kind)]);
     }
-    async function refresh(socket: Transport, { entries, refreshLimit }: Listing) {
-        // Listing a directory also restores its server-side watcher.
-        const parentOf = (path: string) => path.substring(0, path.lastIndexOf('/'));
-        const parents = new Set<string>();
-        for (const [path, state] of known) {
-            if (state === 'listed') parents.add(path);
-            if (revisions.has(path)) parents.add(parentOf(path));
-        }
-        parents.delete('');
-        const folders = [...parents];
-        const current = new Set(entries.map((entry) => entry.name));
-        const missing = new Set<string>();
-        const size = refreshLimit ?? 1;
-        for (let i = 0; i < folders.length; i += size) {
-            const batch = folders.slice(i, i + size);
-            const listings = await listFolders(socket, batch);
-            for (const [index, names] of listings.entries()) {
-                const parent = batch[index];
-                if (!names) missing.add(parent);
-                else for (const name of names) current.add(`${parent}/${name}`);
-            }
-        }
-        parents.add('');
-        const pending: Change[] = [];
-        for (const path of known.keys()) {
-            if (missing.has(path) && current.has(path)) known.set(path, 'seen');
-            if (path && (parents.has(parentOf(path)) || missing.has(path)) && !current.has(path)) {
-                pending.push(change(path, true));
-            }
-        }
-        for (const path of current) {
-            if (!known.has(path) || revisions.has(path)) {
-                pending.push(change(path, false));
-            }
-        }
+    async function refresh(socket: Transport) {
+        const reply = await socket.send({
+            op: 'refresh',
+            known: [...known.keys()],
+            listed: [...known].filter(([, state]) => state === 'listed').map(([path]) => path),
+            read: [...revisions.keys()].filter(path => known.has(path))
+        });
+        if (!('added' in reply)) throw new Error('Invalid folder refresh.');
         return () => {
+            const pending: Change[] = [];
+            for (const path of reply.replaced) known.set(path, 'seen');
+            for (const kind of ['deleted', 'added', 'updated'] as const) {
+                for (const path of reply[kind]) pending.push(change(path, kind));
+            }
             if (pending.length) changes.fire(pending);
         };
     }

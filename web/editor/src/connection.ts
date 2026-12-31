@@ -1,5 +1,5 @@
-import type { ChatRequest, Credentials, Operation, Reply, Workspace } from './protocol';
-import { isChange, isChat, isReply, isWorkspace } from './validators.js';
+import type { ChatRequest, Credentials, DiffRequest, FileChange, Operation, Reply, Workspace } from './protocol';
+import { editorVersion, isChange, isChat, isDiff, isReply, isWorkspace } from './validators.js';
 
 export function endpoint(address: string) {
     const url = new URL(address);
@@ -26,7 +26,7 @@ export async function discover(address: string, token: string): Promise<Workspac
     }
     const data: unknown = await response.json();
     if (!isWorkspace(data)) throw new Error('Invalid workspace response.');
-    if (data.editor !== 6) throw new Error('Update longlink-ide and reconnect to open this workspace.');
+    if (data.editor !== editorVersion) throw new Error('Update longlink-ide and reconnect to open this workspace.');
     return data;
 }
 
@@ -85,7 +85,7 @@ export class Connection {
     private readonly socket: WebSocket;
     readonly initial: Promise<Reply>;
     private queue: Promise<unknown>;
-    onChange?: (path: string, deleted: boolean) => void;
+    onChange?: (path: string, kind: FileChange['kind']) => void;
     private pending?: { resolve: (reply: Reply) => void; reject: (error: Error) => void };
 
     constructor(private readonly address: string, private readonly credentials: Credentials, onClose: (event: CloseEvent) => void) {
@@ -94,7 +94,7 @@ export class Connection {
             try {
                 const value: unknown = JSON.parse(event.data);
                 if (isChange(value)) {
-                    this.onChange?.(value.changed, value.deleted);
+                    this.onChange?.(value.changed, value.kind);
                     return;
                 }
                 if (!isReply(value)) throw new Error('Unexpected server response.');
@@ -116,6 +116,39 @@ export class Connection {
     send(message: Operation, signal?: AbortSignal) {
         if (message.op === 'search') return this.search(message, signal);
         return this.enqueue(() => this.request(message));
+    }
+
+    async filmMedia(path: string, revision?: string, draft?: Uint8Array) {
+        await this.queue;
+        const url = new URL('/v1/file', this.address);
+        url.searchParams.set('path', path);
+        url.searchParams.set('filmMedia', 'true');
+        const headers = new Headers({ Authorization: `Bearer ${this.credentials.token}` });
+        if (!draft && revision) headers.set('If-Match', `"${revision}"`);
+        const response = await fetch(url, {
+            headers, redirect: 'error',
+            signal: AbortSignal.any([this.closed.signal, AbortSignal.timeout(15000)]),
+            ...(draft && { method: 'POST', body: new Uint8Array(draft) })
+        });
+        const reply: unknown = await response.json();
+        if (!isReply(reply)) throw new Error('Unexpected server response.');
+        if ('error' in reply) throw new WorkspaceError(reply.error, reply.code);
+        if (!response.ok || !('clips' in reply)) throw new Error('Missing FilmCraft media list.');
+        return reply.clips;
+    }
+
+    async diff(input: DiffRequest) {
+        const response = await fetch(`${this.address}/v1/diff`, {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${this.credentials.token}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify(input),
+            redirect: 'error',
+            signal: AbortSignal.any([this.closed.signal, AbortSignal.timeout(15000)])
+        });
+        if (!response.ok) throw new Error('Cannot compare documents.');
+        const result: unknown = await response.json();
+        if (!isDiff(result)) throw new Error('Invalid document comparison.');
+        return result;
     }
 
     private async search(message: Extract<Operation, { op: 'search' }>, signal?: AbortSignal) {

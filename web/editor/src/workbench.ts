@@ -2,7 +2,7 @@ import type { WorkspaceFrame } from './client';
 import { Connection, workspaceChats } from './connection';
 import { type Engine, type Resource, workspaceFiles } from './files';
 import { workspaceGit } from './git';
-import type { Workspace } from './protocol';
+import type { DiffRequest, Workspace } from './protocol';
 import { workspaceTerminals } from './terminal';
 import type { ICommand } from './vs/workbench/browser/web.api';
 
@@ -68,12 +68,14 @@ export async function open(session: Session) {
             ? { ...configurationDefaults, 'terminal.integrated.hideOnStartup': 'whenEmpty' }
             : configurationDefaults,
         workspaceFileSystem: files.provider,
+        workspaceDiff: (input: DiffRequest) => connection().diff(input),
         workspaceChats: workspaceChats(origin, secret, workspace.chats),
         workspaceGit: workspace.terminal ? workspaceGit(connection, files.relative) : undefined,
         filmMedia: files.filmMedia,
         workspaceSearch: files.find,
         workspaceSymbols: files.symbols,
         workspacePackages: files.packages,
+        workspaceLanguages: connection,
         importSpreadsheet: workspace.gridcraft ? files.importSpreadsheet : undefined,
         workspaceTerminal: terminals?.create,
         workspaceProcesses: terminals?.manager,
@@ -143,13 +145,13 @@ async function connectWorkspace(
             }
         });
         try {
-            const missed = new Map<string, boolean>();
-            socket.onChange = (path, deleted) => missed.set(path, deleted);
+            const missed: Parameters<typeof files.onChange>[] = [];
+            socket.onChange = (...change) => missed.push(change);
             const initial = await socket.initial;
             if (!('entries' in initial)) {
                 throw new Error('Invalid workspace response.');
             }
-            const publish = refresh && !closed ? await files.refresh(socket, initial) : undefined;
+            const publish = refresh && !closed ? await files.refresh(socket) : undefined;
             if (closed) {
                 socket.close();
                 return;
@@ -157,7 +159,7 @@ async function connectWorkspace(
             active = socket;
             socket.onChange = files.onChange;
             publish?.();
-            for (const [path, deleted] of missed) files.onChange(path, deleted);
+            for (const change of missed) files.onChange(...change);
             connected(true);
         } catch (error) {
             socket.close();
