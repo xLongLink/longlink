@@ -40,12 +40,14 @@ jobs:
               env:
                   GH_TOKEN: ${{ github.token }}
 
-    # Only run Compute checks for Compute changes in pull requests.
     compute-changes:
         runs-on: ubuntu-24.04
         timeout-minutes: 5
         outputs:
             changed: ${{ steps.changes.outputs.compute || 'true' }}
+            ide: ${{ steps.changes.outputs.ide || 'true' }}
+            editor: ${{ steps.changes.outputs.editor || 'true' }}
+            artcraft: ${{ steps.changes.outputs.artcraft || 'true' }}
 
         steps:
             - name: Checkout repository
@@ -54,13 +56,29 @@ jobs:
               with:
                   fetch-depth: 0
 
-            - name: Detect Compute changes
+            - name: Detect changed components
               if: github.event_name == 'pull_request'
               id: changes
               uses: dorny/paths-filter@v4.0.3
               with:
                   token: ''
                   filters: |
+                      ide:
+                          - 'ide/**'
+                          - 'Makefile'
+                          - '.github/workflows/tests.yml'
+                      editor:
+                          - 'web/editor/**'
+                          - 'ide/protocol.json'
+                          - 'LICENSE'
+                          - 'Makefile'
+                          - '.github/workflows/tests.yml'
+                      artcraft:
+                          - 'web/editor/artcraft/**'
+                          - 'web/editor/package.json'
+                          - 'web/editor/bun.lock'
+                          - 'Makefile'
+                          - '.github/workflows/tests.yml'
                       compute:
                           - 'k8s/**'
                           - 'dev/cluster.yaml'
@@ -203,6 +221,8 @@ jobs:
               uses: $/.github/actions/trivy
 
     ide-tests:
+        needs: compute-changes
+        if: needs.compute-changes.outputs.ide == 'true'
         runs-on: ubuntu-24.04
         timeout-minutes: 10
         steps:
@@ -210,9 +230,10 @@ jobs:
             - *setup-bun
             - run: sudo apt-get update && sudo apt-get install -y ripgrep
             - run: make test-ide
-            - run: git diff --exit-code -- ide/src/protocol.d.ts web/editor/src/protocol.d.ts web/editor/src/validators.js
 
     editor-tests:
+        needs: compute-changes
+        if: needs.compute-changes.outputs.editor == 'true' || needs.compute-changes.outputs.ide == 'true'
         runs-on: ubuntu-24.04
         timeout-minutes: 20
         env:
@@ -221,7 +242,9 @@ jobs:
             - uses: actions/checkout@v7.0.1
             - *setup-bun
             - run: sudo apt-get update && sudo apt-get install -y ripgrep
-            - run: make test-editor ide-deps
+            - run: make test-contract
+            - run: make test-editor
+              if: needs.compute-changes.outputs.editor == 'true'
             - run: bun run --cwd web/editor build
             - run: web/editor/node_modules/.bin/playwright install --with-deps chromium
             - name: Package workspace server
@@ -241,9 +264,8 @@ jobs:
                   done
             - name: Verify installation and browser connections
               run: bash ide/tests/install.sh --browser
-            - run: bun run --cwd web/editor artcraft:check
-            - run: bun run --cwd web/editor artcraft:lint
-            - run: bun run --cwd web/editor artcraft:test
+            - run: make test-artcraft
+              if: needs.compute-changes.outputs.artcraft == 'true'
             - uses: actions/upload-artifact@v7.0.2
               if: github.ref_type == 'tag'
               with:
