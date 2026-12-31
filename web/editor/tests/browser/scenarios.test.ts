@@ -1,4 +1,4 @@
-import { afterAll, afterEach, beforeEach, test } from 'bun:test';
+import { afterAll, afterEach, beforeEach, expect, test } from 'bun:test';
 
 import { chromium, type Page } from 'playwright';
 
@@ -71,6 +71,46 @@ async function connect(port: number, secret: string) {
     if ((await explorer.getAttribute('aria-selected')) !== 'true') await explorer.click();
     return project;
 }
+
+test('recent servers survive invalid entries and forgetting a server persists across reloads', async () => {
+    // Arrange
+    await page.evaluate(() => {
+        const servers = ['bad address', 'https://work.example', 'https://work.example'];
+        localStorage.setItem('vswork.recentServers', JSON.stringify(servers));
+    });
+    await page.reload();
+
+    // Act
+    await page.getByRole('button', { name: 'Forget work.example' }).click();
+    await page.reload();
+
+    // Assert
+    await page.getByRole('heading', { name: 'Connected editors' }).waitFor();
+    expect(await page.getByText('work.example').count()).toBe(0);
+});
+
+test('signing out in one workspace updates the other without closing either editor', async () => {
+    // Arrange
+    const first = await connect(port, token);
+    await first.locator('[data-initials="EU"]').waitFor();
+    await first.getByRole('button', { name: 'Switch Project' }).click();
+    const second = await connect(other, `${token}-second`);
+    await page.route('**/api/v1/auth/logout', (route) => route.fulfill({ status: 204 }));
+    await page.route('**/api/v1/me', (route) => route.fulfill({ status: 401 }));
+
+    // Act
+    await second.locator('[data-initials="EU"]').click();
+    await second.getByText('Sign Out', { exact: true }).click();
+
+    // Assert
+    await second.locator('[data-initials="EU"]').waitFor({ state: 'detached' });
+    await second.getByRole('button', { name: 'Switch Project' }).click();
+    await page.getByRole('link', { name: 'Sign in' }).waitFor();
+    await page.getByRole('button', { name: new RegExp(`${port}.*Connected`) }).click();
+    await first.getByRole('tab', { name: /^Explorer/ }).waitFor();
+    expect(await first.locator('[data-initials="EU"]').count()).toBe(0);
+    expect(await page.locator('iframe[data-workspace]').count()).toBe(2);
+});
 
 test('anonymous users can retry a rejected connection without reloading the app', async () => {
     // Arrange

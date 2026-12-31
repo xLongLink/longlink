@@ -12,6 +12,7 @@ import * as permissions from '@/platform/permissions';
 import InvitationsSection from './invitations';
 import Invoices from './invoices';
 import MembersSection from './members';
+import { type SettingsPanel, settingsPanel } from './navigation';
 import PaymentMethods from './payment-methods';
 import Registries from './registries';
 import SolutionSettings from './solution-settings';
@@ -44,20 +45,20 @@ export default function OrganizationSettings() {
         </Stack>
     );
 
-    const panels = new Map([
-        ['general', general],
-        ['private-registries', <Registries base={base} canMaintain={canMaintain} />],
-        ['usage', <Usage base={base} canManage={isOwner} />],
-        ['payment-methods', <PaymentMethods base={base} canManage={isOwner} />],
-        ['invoices', <Invoices base={base} canManage={isOwner} />],
-        ['members', <MembersSection base={base} role={role} />],
-        ['invitations', <InvitationsSection base={base} role={role} />],
-        ['solutions', <SolutionSettings membership={membership} />]
-    ]);
+    const panels = {
+        general,
+        'private-registries': <Registries base={base} canMaintain={canMaintain} />,
+        usage: <Usage base={base} canManage={isOwner} />,
+        'payment-methods': <PaymentMethods base={base} canManage={isOwner} />,
+        invoices: <Invoices base={base} canManage={isOwner} />,
+        members: <MembersSection base={base} role={role} />,
+        invitations: <InvitationsSection base={base} role={role} />,
+        solutions: <SolutionSettings membership={membership} />
+    } satisfies Record<SettingsPanel, React.ReactNode>;
     return (
         <ApiBoundary key={hash}>
             <title>Organization Settings | LongLink</title>
-            <ApiConfirmationProvider>{panels.get(hash.slice(1)) ?? general}</ApiConfirmationProvider>
+            <ApiConfirmationProvider>{panels[settingsPanel(hash)]}</ApiConfirmationProvider>
         </ApiBoundary>
     );
 }

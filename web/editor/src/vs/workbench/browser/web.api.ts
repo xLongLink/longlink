@@ -30,6 +30,7 @@ import type { ChatRequest, GitRequest, GitStatus, ProcessRequest, ProcessResult,
 import type { IAuthenticationProvider } from '../services/authentication/common/authentication.js';
 import type { EditorGroupLayout } from '../services/editor/common/editorGroupsService.js';
 import type { DiffRequest, DiffResult, Operation, Reply } from '../../../protocol.js';
+import type { Session } from '../../../session.js';
 import type {
     IEmbedderTerminalOptions,
     IEmbedderTerminalPty
@@ -250,10 +251,7 @@ export interface IWorkbenchConstructionOptions {
      */
     readonly workspaceProvider?: IWorkspaceProvider;
     readonly onReady?: (hasDirty: () => boolean) => void;
-    readonly platformAccount?: EventTarget & {
-        readonly user?: { name: string; email: string; avatar: string };
-        signOut(): Promise<void>;
-    };
+    readonly platformAccount?: Readonly<Session['account']>;
     readonly workspaceChats?: {
         agent: boolean;
         request(change?: ChatRequest): Promise<WorkspaceChat[]>;

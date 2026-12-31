@@ -3,6 +3,7 @@ import { createContext, useContext } from 'react';
 import type { z } from 'zod';
 
 import { api } from '@/lib/api';
+import { clearAppearanceCache } from '@/lib/appearance';
 import { useApiError } from '@/lib/errors';
 import { zCurrentUser, zUserUpdate } from '@/lib/generated/platform-api-v1/zod.gen';
 import { currentUserKey, currentUserPath } from '@/lib/react-query';
@@ -15,6 +16,11 @@ export function currentUserMutationKey(id: string | undefined) {
 }
 
 export const CurrentUserContext = createContext<AccountQuery | undefined>(undefined);
+
+export async function signOutAccount() {
+    await api('/api/v1/auth/logout', { method: 'POST' });
+    clearAppearanceCache();
+}
 
 /** Reads the account provider's identity query without creating another observer. */
 export function useCurrentUser() {

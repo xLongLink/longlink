@@ -4,16 +4,10 @@ import { useState } from 'react';
 import { useErrorBoundary } from 'react-error-boundary';
 
 import { ProfileLabel } from '@/components/ui/account-menu';
-import { api, ApiError } from '@/lib/api';
-import { clearAppearanceCache } from '@/lib/appearance';
+import { ApiError } from '@/lib/api';
 import { useSingleFlight } from '@/lib/hooks/use-single-flight';
 import { adminNavigation } from '@/platform/admin';
-import { useAuthenticatedUser } from '@/platform/hooks/use-user';
-
-export async function signOutAccount() {
-    await api('/api/v1/auth/logout', { method: 'POST' });
-    clearAppearanceCache();
-}
+import { signOutAccount, useAuthenticatedUser } from '@/platform/hooks/use-user';
 
 function useSignOut(setIsOpen: (open: boolean) => void) {
     const [status, setStatus] = useState<'idle' | 'pending' | 'failed'>('idle');

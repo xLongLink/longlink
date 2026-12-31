@@ -1,45 +1,17 @@
-import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 
-import { clearSessionQueries, currentUserKey } from '@/lib/react-query';
-import { useCurrentUser } from '@/platform/hooks/use-user';
-import { signOutAccount } from '@/platform/profile';
-
-import type { Project, Session, WorkspaceWindow } from '../../../editor/src/session';
+import type { Session, WorkspaceWindow } from '../../../editor/src/session';
 
 interface WorkspaceProps {
-    project: Project;
+    project: Session['project'];
+    account: Session['account'];
     active: boolean;
     onSwitch: () => void;
     onClose: (error?: string) => void;
     onConnection: (online: boolean) => void;
 }
 
-export default function Workspace({ project, active, onSwitch, onClose, onConnection }: WorkspaceProps) {
-    const { data: user } = useCurrentUser();
-    const client = useQueryClient();
-    const [account] = useState<Session['account']>(() =>
-        Object.assign(new EventTarget(), {
-            async signOut() {
-                await signOutAccount();
-                await clearSessionQueries(client, true);
-                await client.cancelQueries({ queryKey: currentUserKey });
-                client.setQueryData(currentUserKey, null);
-            }
-        })
-    );
-    useEffect(() => {
-        const avatar = user && URL.parse(user.avatar);
-        account.user = user
-            ? {
-                  name: user.name,
-                  email: user.email,
-                  avatar: avatar && ['http:', 'https:'].includes(avatar.protocol) ? avatar.href : ''
-              }
-            : undefined;
-        account.dispatchEvent(new Event('change'));
-    }, [account, user]);
-
+export default function Workspace({ project, account, active, onSwitch, onClose, onConnection }: WorkspaceProps) {
     const frame = useRef<HTMLIFrameElement>(null);
     const [ready, setReady] = useState(false);
     const timeout = useEffectEvent(() => onClose('Workspace startup timed out.'));
