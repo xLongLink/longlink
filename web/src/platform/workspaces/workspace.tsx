@@ -1,17 +1,30 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 
+import { useDialog } from '@/lib/hooks/use-selection';
+
 import type { Session, WorkspaceWindow } from '../../../editor/src/session';
+import { type Membership, WorkspaceSolutionDialog } from './solutions';
 
 interface WorkspaceProps {
     project: Session['project'];
     account: Session['account'];
+    membership?: Membership;
     active: boolean;
     onSwitch: () => void;
     onClose: (error?: string) => void;
     onConnection: (online: boolean) => void;
 }
 
-export default function Workspace({ project, account, active, onSwitch, onClose, onConnection }: WorkspaceProps) {
+export default function Workspace({
+    project,
+    account,
+    membership,
+    active,
+    onSwitch,
+    onClose,
+    onConnection
+}: WorkspaceProps) {
+    const creation = useDialog();
     const frame = useRef<HTMLIFrameElement>(null);
     const [ready, setReady] = useState(false);
     const timeout = useEffectEvent(() => onClose('Workspace startup timed out.'));
@@ -38,6 +51,7 @@ export default function Workspace({ project, account, active, onSwitch, onClose,
                 project,
                 account,
                 projects: onSwitch,
+                createSolution: creation.open,
                 connected: onConnection,
                 close() {
                     if (confirm(`Close ${name}? Unsaved edits will be lost.`)) onClose();
@@ -60,6 +74,9 @@ export default function Workspace({ project, account, active, onSwitch, onClose,
                 src="/editor/workspace.html"
                 onLoad={() => void start()}
             />
+            {active && creation.isOpen && (
+                <WorkspaceSolutionDialog project={project} membership={membership} onClose={creation.close} />
+            )}
         </>
     );
 }

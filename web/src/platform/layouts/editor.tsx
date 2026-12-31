@@ -193,7 +193,7 @@ export default function Editor() {
                 {error && user && <button onClick={() => void refetch()}>Unable to load organizations. Retry</button>}
                 <Connections
                     home={home}
-                    organization={id}
+                    membership={selected ?? undefined}
                     organizations={memberships?.map((item) => item.organization.id) ?? []}
                 />
                 {!home && <Outlet />}

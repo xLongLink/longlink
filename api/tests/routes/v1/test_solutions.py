@@ -123,6 +123,7 @@ async def test_create_app_persists_desired_state_and_queues_reconciliation(
             select(Solution).options(selectinload(attr(Solution.desired_revision))).where(col(Solution.organization_id) == organization.id),
         )
         assert persisted is not None
+        assert response.headers["X-Solution-Id"] == str(persisted.id)
         assert persisted.status == Status.creating
         assert persisted.description == "Dashboard app"
         assert (persisted.created_id, persisted.updated_id) == (user.id, user.id)

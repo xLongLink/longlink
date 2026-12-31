@@ -1,5 +1,5 @@
 import { Button, Empty, Heading, Stack, Text } from '@xlonglink/core/ui';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
 import { discover } from '../../../editor/src/discovery';
@@ -7,17 +7,19 @@ import type { Project } from '../../../editor/src/session';
 import { useWorkspaceAccount } from './account';
 import ConnectionForm from './connection-form';
 import { useRecentServers } from './recent-servers';
+import { type Membership, WorkspaceSolutions } from './solutions';
 import Workspace from './workspace';
 
 interface ConnectionProps {
     home: boolean;
-    organization: string;
+    membership?: Membership;
     organizations: string[];
 }
 
 type Editor = { project: Project; organization: string; online?: boolean };
 
-export default function Connections({ home, organization, organizations }: ConnectionProps) {
+export default function Connections({ home, membership, organizations }: ConnectionProps) {
+    const organization = membership?.organization.id ?? '';
     const account = useWorkspaceAccount();
     const { hash, search, state } = useLocation();
     const navigate = useNavigate();
@@ -85,17 +87,19 @@ export default function Connections({ home, organization, organizations }: Conne
                             <div className="grid border-t">
                                 {!visible.length && <Empty title="No connected editors" />}
                                 {visible.map(({ project, online }) => (
-                                    <button
-                                        key={project.origin}
-                                        className="flex cursor-pointer items-center gap-3 border-b p-3 text-left hover:bg-muted"
-                                        onClick={() => setActive(project.origin)}
-                                    >
-                                        <i aria-hidden className="codicon codicon-folder" />
-                                        <span className="min-w-0 flex-1 truncate">{project.workspace.name}</span>
-                                        <Text size="xs" tone="muted">
-                                            {new URL(project.origin).host} · {online ? 'Connected' : 'Offline'}
-                                        </Text>
-                                    </button>
+                                    <Fragment key={project.origin}>
+                                        <button
+                                            className="flex cursor-pointer items-center gap-3 border-b p-3 text-left hover:bg-muted"
+                                            onClick={() => setActive(project.origin)}
+                                        >
+                                            <i aria-hidden className="codicon codicon-folder" />
+                                            <span className="min-w-0 flex-1 truncate">{project.workspace.name}</span>
+                                            <Text size="xs" tone="muted">
+                                                {new URL(project.origin).host} · {online ? 'Connected' : 'Offline'}
+                                            </Text>
+                                        </button>
+                                        {membership && <WorkspaceSolutions project={project} membership={membership} />}
+                                    </Fragment>
                                 ))}
                             </div>
                             {!!available.length && (
@@ -147,6 +151,7 @@ export default function Connections({ home, organization, organizations }: Conne
                 <Workspace
                     key={project.origin}
                     account={account}
+                    membership={membership}
                     project={project}
                     active={!!current && current.project === project}
                     onSwitch={() => setActive(undefined)}

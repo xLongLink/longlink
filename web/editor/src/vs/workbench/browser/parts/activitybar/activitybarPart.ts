@@ -60,6 +60,7 @@ import {
     MODERN_ACTIVITY_BAR_INACTIVE_BACKGROUND
 } from '../../../common/theme.js';
 import { IViewDescriptorService, ViewContainerLocation, ViewContainerLocationToString } from '../../../common/views.js';
+import { IBrowserWorkbenchEnvironmentService } from '../../../services/environment/browser/environmentService.js';
 import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
 import { IExtensionService } from '../../../services/extensions/common/extensions.js';
 import { IHostService } from '../../../services/host/browser/host.js';
@@ -510,6 +511,7 @@ export class ActivityBarCompositeBar extends PaneCompositeBar {
     private readonly menuBar = this._register(new MutableDisposable<CustomMenubarControl>());
     private menuBarContainer: HTMLElement | undefined;
     private compositeBarContainer: HTMLElement | undefined;
+    private readonly createSolution?: () => void;
     private readonly globalCompositeBar: GlobalCompositeBar | undefined;
     private lastLayoutDimensions: Dimension | undefined;
 
@@ -558,6 +560,9 @@ export class ActivityBarCompositeBar extends PaneCompositeBar {
         );
 
         if (globalActivities) {
+            this.createSolution = instantiationService.invokeFunction(
+                (accessor) => accessor.get(IBrowserWorkbenchEnvironmentService).options?.createSolution
+            );
             this.globalCompositeBar = this._register(
                 instantiationService.createInstance(
                     GlobalCompositeBar,
@@ -736,6 +741,13 @@ export class ActivityBarCompositeBar extends PaneCompositeBar {
         // View Containers action bar
         this.compositeBarContainer = super.create(this.element);
 
+        if (this.createSolution && this.options.orientation === ActionsOrientation.VERTICAL) {
+            const button = append(this.compositeBarContainer, $('button.create-solution.codicon.codicon-add'));
+            button.title = localize('createWorkspaceSolution', 'Create solution');
+            button.setAttribute('aria-label', button.title);
+            this._register(addDisposableListener(button, EventType.CLICK, this.createSolution));
+        }
+
         // Global action bar
         if (this.globalCompositeBar) {
             this.globalCompositeBar.create(this.element);
@@ -759,6 +771,7 @@ export class ActivityBarCompositeBar extends PaneCompositeBar {
         }
         if (this.globalCompositeBar && this.globalActivities) {
             if (this.options.orientation === ActionsOrientation.VERTICAL) {
+                if (this.createSolution) height -= this.globalActivities.actionHeight + this.globalActivities.actionGap;
                 height -= this.globalCompositeBar.getHeight(
                     this.globalActivities.actionHeight,
                     this.globalActivities.actionGap

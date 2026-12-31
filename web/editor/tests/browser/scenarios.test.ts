@@ -72,6 +72,55 @@ async function connect(port: number, secret: string) {
     return project;
 }
 
+test('the activity bar creates a solution and links the returned ID to the originating workspace', async () => {
+    // Arrange
+    const organization = { id: '00000000-0000-4000-8000-000000000002', name: 'Acme', status: 'running' };
+    const base = `**/api/v1/organizations/${organization.id}`;
+    const id = '00000000-0000-4000-8000-000000000003';
+    const image = 'ghcr.io/longlink/dashboard:latest';
+    const created = { name: 'Dashboard', status: 'creating', deployment_pending: true, desired_revision_id: null };
+    await page.route('**/api/v1/me/organizations', (route) => route.fulfill({ json: [{ organization, role: 'owner' }] }));
+    await page.route(`${base}/image?*`, (route) => route.fulfill({ json: { image } }));
+    await page.route(`${base}/solutions`, (route) => {
+        if (route.request().method() === 'POST') {
+            return route.fulfill({
+                status: 204,
+                headers: { 'X-Solution-Id': id, 'Access-Control-Expose-Headers': 'X-Solution-Id' }
+            });
+        }
+        return route.fulfill({ json: [{ ...created, id: organization.id }, { ...created, id }] });
+    });
+    await page.reload();
+    await page.getByText('Acme', { exact: true }).first().waitFor();
+    const project = await connect(port, token);
+
+    // Act
+    const add = project.getByRole('button', { name: 'Create solution' });
+    await add.click();
+    const dialog = page.getByRole('dialog');
+    await dialog.getByLabel('Image', { exact: true }).fill(image);
+    await dialog.getByRole('button', { name: 'Inspect' }).click();
+    const name = dialog.getByLabel('Name', { exact: true });
+    await name.waitFor();
+    expect(await name.inputValue()).toBe('project');
+    await name.fill(created.name);
+    const request = page.waitForRequest((req) => req.method() === 'POST' && req.url().endsWith('/solutions'));
+    await dialog.getByRole('button', { name: 'Create', exact: true }).click();
+
+    // Assert
+    expect((await request).postDataJSON()).toEqual({ image, name: created.name, description: null, envs: {} });
+    await dialog.waitFor({ state: 'hidden' });
+    await project.getByRole('button', { name: 'Switch Project' }).click();
+    const shortcut = page.getByRole('link', { name: created.name });
+    await shortcut.waitFor();
+    expect(await shortcut.getAttribute('href')).toBe(`/editor/orgs/${organization.id}/solutions/${id}`);
+    await page.reload();
+    await page.getByText('Acme', { exact: true }).first().waitFor();
+    const different = await connect(other, `${token}-second`);
+    await different.getByRole('button', { name: 'Switch Project' }).click();
+    expect(await shortcut.count()).toBe(0);
+});
+
 test('recent servers survive invalid entries and forgetting a server persists across reloads', async () => {
     // Arrange
     await page.evaluate(() => {
