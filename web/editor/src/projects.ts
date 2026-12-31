@@ -1,6 +1,6 @@
 import type { WorkspaceFrame } from './client';
 import { discover, endpoint } from './connection';
-import type { Project } from './workbench';
+import type { Project, Session } from './workbench';
 
 const address = document.querySelector<HTMLInputElement>('#address')!;
 const token = document.querySelector<HTMLInputElement>('#token')!;
@@ -10,7 +10,7 @@ const status = document.querySelector<HTMLElement>('#status')!;
 const alert = document.querySelector<HTMLElement>('#error')!;
 let busy = false;
 
-async function run(action: () => Promise<void>) {
+async function run(action: () => void | Promise<void>) {
     if (busy) {
         return;
     }
@@ -30,17 +30,15 @@ async function run(action: () => Promise<void>) {
 const choices = document.querySelector<HTMLElement>('#choices')!;
 const remote = document.querySelector<HTMLButtonElement>('#remote')!;
 
-function tile(name: string, action: () => Promise<void>, state: string) {
+function tile(name: string, action: () => void | Promise<void>, state: string) {
     const button = document.createElement('button');
     const icon = document.createElement('i');
     icon.setAttribute('aria-hidden', 'true');
     icon.textContent = Array.from(name)[0]?.toUpperCase() ?? '';
     button.append(icon, name);
-    if (state) {
-        const label = document.createElement('span');
-        label.textContent = state;
-        button.append(label);
-    }
+    const label = document.createElement('span');
+    label.textContent = state;
+    button.append(label);
     button.onclick = () => run(action);
     choices.insertBefore(button, remote);
     return button;
@@ -89,7 +87,7 @@ function remember() {
 
 function recent(origin: string) {
     const host = new URL(origin).host;
-    const button = tile(host, async () => showConnection(origin), 'Sign in');
+    const button = tile(host, () => showConnection(origin), 'Sign in');
     button.title = origin;
     const remove = document.createElement('button');
     remove.className = 'remove';
@@ -119,10 +117,48 @@ try {
     // Ignore unavailable or corrupt browser storage.
 }
 
+async function bootWorkspace(frame: WorkspaceFrame, session: Session) {
+    const { promise, resolve, reject } = Promise.withResolvers<void>();
+    const timer = setTimeout(() => reject(new Error('Workspace startup timed out.')), 30000);
+    frame.boot = (start) => void start(session).then(resolve, reject);
+    if (VSWORK_DEV) {
+        let dirty: (() => boolean) | undefined;
+        session.onReady = (hasDirty) => {
+            dirty = hasDirty;
+        };
+        frame.reload = () => {
+            if (!dirty || dirty()) {
+                console.info(`Skipped live reload of ${frame.title}: project is starting or has unsaved changes.`);
+                return;
+            }
+            dirty = undefined;
+            frame.boot = (start) =>
+                void start(session).catch((error) => {
+                    session.projects();
+                    alert.textContent = String(error);
+                    alert.hidden = false;
+                });
+            frame.contentWindow?.location.reload();
+        };
+    }
+    try {
+        document.body.append(frame);
+        await promise;
+    } catch (error) {
+        frame.remove();
+        throw error;
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
 async function launch(project: Project) {
     status.textContent = 'Opening…';
     const frame: WorkspaceFrame = document.createElement('iframe');
-    const { origin, workspace: { name } } = project;
+    const {
+        origin,
+        workspace: { name }
+    } = project;
     const host = new URL(origin).host;
     frame.title = `${name} (${host})`;
     frame.hidden = true;
@@ -141,51 +177,16 @@ async function launch(project: Project) {
     };
     let online = true;
     const state = () => `${host} · ${online ? 'Connected' : 'Offline'}`;
-    try {
-        await new Promise<void>((resolve, reject) => {
-            const timer = setTimeout(() => reject(new Error('Workspace startup timed out.')), 30000);
-            let dirty: (() => boolean) | undefined;
-            const boot: NonNullable<WorkspaceFrame['boot']> = (start) => {
-                delete frame.boot;
-                start({
-                    project,
-                    onReady: VSWORK_DEV ? hasDirty => { dirty = hasDirty; } : undefined,
-                    projects: showProjects,
-                    close,
-                    connected(value) {
-                        online = value;
-                        if (button) button.querySelector('span')!.textContent = state();
-                    }
-                })
-                    .then(resolve, error => {
-                        if (button) {
-                            showProjects();
-                            alert.textContent = String(error);
-                            alert.hidden = false;
-                        }
-                        reject(error);
-                    })
-                    .finally(() => clearTimeout(timer));
-            };
-            frame.boot = boot;
-            if (VSWORK_DEV) {
-                frame.reload = () => {
-                    if (!dirty || dirty()) {
-                        console.info(`Skipped live reload of ${name}: project is starting or has unsaved changes.`);
-                        return;
-                    }
-                    dirty = undefined;
-                    frame.boot = boot;
-                    frame.contentWindow?.location.reload();
-                };
-            }
-            document.body.append(frame);
-        });
-    } catch (error) {
-        frame.remove();
-        throw error;
-    }
-    button = tile(name, async () => activate(frame), state());
+    await bootWorkspace(frame, {
+        project,
+        projects: showProjects,
+        close,
+        connected(value) {
+            online = value;
+            if (button) button.querySelector('span')!.textContent = state();
+        }
+    });
+    button = tile(name, () => activate(frame), state());
     remoteTiles.get(origin)?.remove();
     remoteTiles.set(origin, frame);
     remember();
