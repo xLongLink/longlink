@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { setFullscreen } from '@vswork/core/browser/browser.js';
+import { registerSolutions } from '../../../solutions/registry.js';
 import { detectFullscreen, domContentLoaded, getCookieValue, getWindow } from '@vswork/core/browser/dom.js';
 import { IndexedDB } from '@vswork/core/browser/indexedDB.js';
 import { mainWindow } from '@vswork/core/browser/window.js';
@@ -186,6 +187,9 @@ export class BrowserMain extends Disposable {
         // Return API Facade
         return instantiationService.invokeFunction((accessor) => {
             accessor.get(IEditorWorkerService).workspaceDiff = this.configuration.workspaceDiff;
+            if (this.configuration.solutions) {
+                this._register(registerSolutions(accessor, this.configuration.solutions, this.configuration.platformAccount));
+            }
             if (this.configuration.onReady) {
                 const workingCopies = accessor.get(IWorkingCopyService);
                 this.configuration.onReady(() => workingCopies.hasDirty);

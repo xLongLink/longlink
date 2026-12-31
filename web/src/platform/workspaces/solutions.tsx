@@ -1,5 +1,4 @@
 import { useQuery } from '@tanstack/react-query';
-import { Button, Dialog, Stack, Text } from '@xlonglink/core/ui';
 import { Link } from 'react-router';
 import { z } from 'zod';
 
@@ -10,10 +9,11 @@ import {
 import { useApiInvalidation } from '@/lib/hooks/use-api-invalidation';
 import { useNotification } from '@/lib/notifications';
 import { apiQueryOptions } from '@/lib/react-query';
-import { useAuthenticatedUser, useCurrentUser } from '@/platform/hooks/use-user';
+import { useAuthenticatedUser } from '@/platform/hooks/use-user';
 import { canMaintain } from '@/platform/permissions';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
 import type { Project } from '@/session';
+import { available } from '@/solutions/catalog';
 
 export type Membership = z.output<typeof zUserOrganizationMembership>;
 
@@ -28,6 +28,26 @@ function linkedIds(key: string): string[] {
     } catch {
         return [];
     }
+}
+
+function link(key: string, id: string) {
+    localStorage.setItem(key, JSON.stringify([...new Set([...linkedIds(key), id])]));
+}
+
+export function workspaceSolutions(
+    user: string,
+    membership: Membership,
+    project: Project,
+    create: (created: (id: string) => void) => void
+) {
+    const organization = membership.organization.id;
+    const key = storageKey(user, organization, project);
+    return {
+        available: (signal: AbortSignal) => available(organization, signal),
+        installed: () => linkedIds(key),
+        install: (id: string) => link(key, id),
+        create: canMaintain(membership.role) ? create : undefined
+    };
 }
 
 export function WorkspaceSolutions({ project, membership }: { project: Project; membership: Membership }) {
@@ -55,44 +75,23 @@ export function WorkspaceSolutions({ project, membership }: { project: Project; 
 
 interface DialogProps {
     project: Project;
-    membership?: Membership;
+    membership: Membership;
+    onCreated: (id: string) => void;
     onClose: () => void;
 }
 
-export function WorkspaceSolutionDialog({ project, membership, onClose }: DialogProps) {
-    const { data: user } = useCurrentUser();
+export function WorkspaceSolutionDialog({ project, membership, onCreated, onClose }: DialogProps) {
+    const user = useAuthenticatedUser();
     const notify = useNotification();
-    const id = membership?.organization.id;
+    const id = membership.organization.id;
     const invalidate = useApiInvalidation(`/api/v1/organizations/${id}/solutions`);
-    if (!user || !membership || !id || !canMaintain(membership.role)) {
-        return (
-            <Dialog
-                open
-                title="Create solution"
-                onOpenChange={(open) => {
-                    if (!open) onClose();
-                }}
-            >
-                <Stack gap={4}>
-                    <Text>
-                        {!user
-                            ? 'Sign in and connect to this workspace under an organization to create a solution.'
-                            : !membership
-                              ? 'Connect to this workspace under an organization to create a solution.'
-                              : `You need maintainer access in ${membership.organization.name} to create a solution.`}
-                    </Text>
-                    <Button onClick={onClose}>Close</Button>
-                </Stack>
-            </Dialog>
-        );
-    }
-
     async function saved(solutionId?: string) {
         await invalidate();
-        if (solutionId && user && id) {
+        if (solutionId) {
+            onCreated(solutionId);
             const key = storageKey(user.id, id, project);
             try {
-                localStorage.setItem(key, JSON.stringify([...linkedIds(key), solutionId]));
+                link(key, solutionId);
                 notify(`Solution created. Find it under ${project.workspace.name} in Connected editors.`);
                 return;
             } catch {

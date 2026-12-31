@@ -17,9 +17,7 @@
         "docker",
         "src",
         "dist/sample/bunfig.toml",
-        "dist/sample/*",
-        "dist/web",
-        "dist/jsx"
+        "dist/sample/*"
     ],
     "type": "module",
     "exports": {
@@ -30,15 +28,13 @@
     "scripts": {
         "check": "bun lint --quiet && bun fmt --check",
         "format": "bun lint --quiet --fix && bun fmt",
-        "prepack": "test -s dist/web/views/runtime.json && test -s dist/jsx/frontend.d.ts && test -s dist/jsx/components.json && bun scripts/sample.ts",
+        "prepack": "bun scripts/sample.ts",
         "postpack": "rm -rf dist/sample",
-        "predev": "test -f dist/web/views/runtime.json || bun run frontend",
         "dev": "cd template && LONGLINK_ENV=development bun --watch main.ts",
         "migrate": "cd template && LONGLINK_ENV=development bun main.ts migrate",
         "generate": "cd template && drizzle-kit generate --dialect postgresql --schema ./src/models/index.ts --out ./migrations",
         "typecheck": "tsc --noEmit",
-        "integration": "bun run frontend && bun test tests && bun pm pack --quiet --filename dist/longlink.tgz && bash scripts/smoke.sh dist/longlink.tgz",
-        "frontend": "bun run --cwd ../web build:sdk",
+        "integration": "bun test tests && bun pm pack --quiet --filename dist/longlink.tgz && bash scripts/smoke.sh dist/longlink.tgz",
         "build": "cd template && bun ../build.ts"
     },
     "dependencies": {

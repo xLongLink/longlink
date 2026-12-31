@@ -10,17 +10,17 @@ import { schema, projects } from '@/models';
 
 const root = await mkdtemp('./.runtime-');
 const connection = await connect(config);
-const web = `${root}/web`;
-const views = `${root}/views`;
+const views = `${root}/src/views`;
 const itemPath = '/api/items/42';
 
 beforeAll(async () => {
-    await mkdir(`${web}/views`, { recursive: true });
-    await mkdir(`${views}/projects`, { recursive: true });
-    await Bun.write(`${web}/views/runtime.json`, JSON.stringify({ version: 'a'.repeat(64), modules: {} }));
-    for (const path of ['index.html', 'views/runtime.js', 'views/runtime.css']) await Bun.write(`${web}/${path}`, path);
-    await Bun.write(`${views}/projects.jsx`, 'Projects');
-    await Bun.write(`${views}/projects/[id].jsx`, 'Detail');
+    await mkdir(views, { recursive: true });
+    await Bun.write(
+        `${root}/solution.json`,
+        JSON.stringify({ views: [{ id: 'projects', title: 'Projects', page: 'views/projects.html' }] })
+    );
+    await Bun.write(`${views}/projects.html`, 'Projects');
+    await Bun.write(`${views}/private.html`, 'Private');
 });
 
 afterAll(async () => {
@@ -29,7 +29,7 @@ afterAll(async () => {
 });
 
 async function application() {
-    const app = longlink(config, connection.database, await frontend(views, web));
+    const app = longlink(config, connection.database, await frontend(root));
     app.get('/api/me', ({ user }) => user?.id ?? 'guest', { response: t.String() });
     const items = new Elysia().state('writes', 0).post(
         '/api/items/:id',
@@ -48,7 +48,7 @@ const editor = crypto.randomUUID();
 async function auditedApp() {
     const session = await connect(settings({ LONGLINK_ENV: 'testing' }), schema);
     await session.migrate('template/migrations');
-    const app = longlink(config, session.database, await frontend(views, web));
+    const app = longlink(config, session.database, await frontend(root));
     return { app, ...session };
 }
 
@@ -146,7 +146,7 @@ test('only liveness succeeds without authentication when the database is unavail
 
     const health = await get('/health');
     const ready = await get('/ready');
-    const manifest = await get('/views.json');
+    const manifest = await get('/solution.json');
     const profileResponse = await get('/api/me');
 
     expect(await health.json()).toEqual({ ok: true });
@@ -177,7 +177,7 @@ test('signed reads expose the authenticated subject', async () => {
 });
 
 async function adminCookie(app: Pick<Elysia, 'handle'>) {
-    const manifest = await app.handle(new Request('http://localhost/views.json'));
+    const manifest = await app.handle(new Request('http://localhost/solution.json'));
     const data: unknown = await manifest.json();
     if (!Value.Check(manifestSchema, data)) throw new Error('Invalid manifest');
     const admin = data.development_users?.find((item) => item.role === 'admin');
@@ -187,8 +187,8 @@ async function adminCookie(app: Pick<Elysia, 'handle'>) {
 
 test('only the local web server can read credentialed development manifests', async () => {
     const local = settings({ LONGLINK_ENV: 'development' });
-    const app = longlink(local, connection.database, await frontend(views, web));
-    const url = 'http://localhost:8000/views.json';
+    const app = longlink(local, connection.database, await frontend(root));
+    const url = 'http://localhost:8000/solution.json';
     const origin = 'http://localhost:5173';
 
     const manifest = await app.handle(new Request(url, { headers: { origin } }));
@@ -201,7 +201,7 @@ test('only the local web server can read credentialed development manifests', as
 
 test('the development server accepts JSON write preflights before role checks', async () => {
     const local = settings({ LONGLINK_ENV: 'development' });
-    const app = longlink(local, connection.database, await frontend(views, web));
+    const app = longlink(local, connection.database, await frontend(root));
     const headers = {
         origin: 'http://localhost:5173',
         'Access-Control-Request-Method': 'POST',
@@ -217,7 +217,7 @@ test('the development server accepts JSON write preflights before role checks', 
 
 test('grouped routes replace default grants and enforce the selected development role', async () => {
     const local = settings({ LONGLINK_ENV: 'development' });
-    const app = longlink(local, connection.database, await frontend(views, web)).state('count', 0);
+    const app = longlink(local, connection.database, await frontend(root)).state('count', 0);
     app.group('/api', (group) =>
         group.post(
             '/approve',
@@ -260,22 +260,21 @@ test('signed writes match the route pattern over HTTP', async () => {
     }
 });
 
-test('guest navigation resolves catalog paths to JSX and browser assets', async () => {
+test('guest navigation serves only declared HTML views as inert text', async () => {
     const app = await application();
-    const text = async (path: string) => {
+    const get = async (path: string) => {
         const request = await signed(path, permissions(app).digest, { endpoints: [], guest: true });
-        const response = await app.handle(request);
-        return await response.text();
+        return await app.handle(request);
     };
 
-    const manifest: unknown = JSON.parse(await text('/views.json'));
+    const catalog = await get('/solution.json');
+    const manifest: unknown = await catalog.json();
     if (!Value.Check(manifestSchema, manifest)) throw new Error('Invalid manifest');
-    expect(manifest.tabs).toEqual([{ route: '/projects' }]);
-    const detail = manifest.views.find((view) => view.route === '/projects/:id');
-    if (!detail) throw new Error('Missing project detail view');
-    expect(await text(`/${detail.path}`)).toBe('Detail');
-    expect(await text('/projects/42')).toBe('index.html');
-    expect(await text('/views/runtime.js')).toBe('views/runtime.js');
+    const response = await get(`/${manifest.views[0].page}`);
+    expect(response.headers.get('content-type')).toStartWith('text/plain');
+    expect(await response.text()).toBe('Projects');
+    const [hidden, runtime] = await Promise.all([get('/views/private.html'), get('/views/runtime.js')]);
+    expect([hidden.status, runtime.status]).toEqual([404, 404]);
 });
 
 test('local storage keeps nested writes and deletes inside the Solution', async () => {
@@ -284,8 +283,8 @@ test('local storage keeps nested writes and deletes inside the Solution', async 
     await files.write('nested/file', data);
 
     expect(new TextDecoder().decode(await files.read('nested/file'))).toBe('sample');
-    await expect(files.write('../views/projects.jsx', data)).rejects.toThrow();
-    expect(await Bun.file(`${views}/projects.jsx`).text()).toBe('Projects');
+    await expect(files.write('../src/views/projects.html', data)).rejects.toThrow();
+    expect(await Bun.file(`${views}/projects.html`).text()).toBe('Projects');
     await files.delete('nested/file');
     await expect(files.read('nested/file')).rejects.toThrow();
 });

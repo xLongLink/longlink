@@ -1,17 +1,5 @@
-import { cp, mkdir, mkdtemp, rename, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, rename, rm } from 'node:fs/promises';
 import path from 'node:path';
-
-/** Publishes matching SDK declarations and browser assets while retaining other packaged templates. */
-export async function publishSolution(source: string, destination: string): Promise<void> {
-    await mkdir(destination, { recursive: true });
-    const web = path.join(destination, 'web');
-    const jsx = path.join(destination, 'jsx');
-
-    await replace(destination, async (next) => {
-        await cp(destination, next, { recursive: true, filter: (file) => file !== web && file !== jsx });
-        await cp(source, next, { recursive: true });
-    });
-}
 
 export async function publish(source: string, destination: string): Promise<void> {
     await mkdir(path.dirname(destination), { recursive: true });

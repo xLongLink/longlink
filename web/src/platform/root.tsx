@@ -8,7 +8,7 @@ import { marketingPath } from '@/lib/appearance';
 import { AccountProvider } from '@/platform/account';
 
 import { Reader } from './layouts/reader';
-import { documentationNavigation, documentationNavPath, legalPages } from './publications';
+import { documentationNavigation, legalPages } from './publications';
 
 export function AccountLayout({ children = <Outlet /> }: { children?: ReactNode }) {
     return (
@@ -22,7 +22,7 @@ export function AccountLayout({ children = <Outlet /> }: { children?: ReactNode 
 /** Shows the themed loading state while the initial route modules load. */
 export function HydrateFallback() {
     const { pathname } = useLocation();
-    const path = documentationNavPath(pathname.replace(/\/+$/u, '').toLowerCase());
+    const path = pathname.replace(/\/+$/u, '').toLowerCase();
     const navigation = path === '/docs' || path.startsWith('/docs/') ? documentationNavigation : legalPages;
     if (navigation.some(({ url }) => url === path)) {
         return <Reader navigation={navigation} currentPath={path} />;

@@ -1,0 +1,7 @@
+{
+    "icon": "project",
+    "views": [
+        { "id": "projects", "title": "Projects", "icon": "folder", "page": "api/views/projects" },
+        { "id": "about", "title": "About", "icon": "info", "page": "views/about.html" }
+    ]
+}

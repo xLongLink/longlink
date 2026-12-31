@@ -7,7 +7,6 @@ import { expect, it, vi } from 'vitest';
 
 import PlatformRoot, { HydrateFallback } from '@/platform/root';
 import NotFoundPage from '@/platform/routes/not-found';
-import { HydrateFallback as SolutionHydrateFallback } from '@/solution/root';
 
 import { waitForRender, withMounted } from '../render';
 import { user } from './render';
@@ -74,22 +73,6 @@ it.each(['/', '/login', '/auth/register', '/docs', '/solutions', '/company/publi
         expect(output.querySelector('[role="status"]')).not.toBeNull();
     }
 );
-
-it('renders the SDK hydration shell before its API providers exist', () => {
-    // Arrange
-    const output = document.createElement('section');
-
-    // Act
-    output.innerHTML = renderToStaticMarkup(
-        <MemoryRouter>
-            <SolutionHydrateFallback />
-        </MemoryRouter>
-    );
-
-    // Assert
-    expect(output.querySelector('nav')).toBeNull();
-    expect(output.querySelector('[role="status"][aria-label="Loading solution"] svg')).not.toBeNull();
-});
 
 it('keeps the protected startup shell while the root outlet suspends, then replaces it without nested shells', async () => {
     // Arrange

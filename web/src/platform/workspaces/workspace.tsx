@@ -1,9 +1,10 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 
-import { useDialog } from '@/lib/hooks/use-selection';
+import { useCurrentUser } from '@/platform/hooks/use-user';
+import { canMaintain } from '@/platform/permissions';
 import type { Session, WorkspaceWindow } from '@/session';
 
-import { type Membership, WorkspaceSolutionDialog } from './solutions';
+import { type Membership, WorkspaceSolutionDialog, workspaceSolutions } from './solutions';
 
 interface WorkspaceProps {
     project: Session['project'];
@@ -24,7 +25,8 @@ export default function Workspace({
     onClose,
     onConnection
 }: WorkspaceProps) {
-    const creation = useDialog();
+    const [created, setCreated] = useState<(id: string) => void>();
+    const { data: user } = useCurrentUser();
     const frame = useRef<HTMLIFrameElement>(null);
     const [ready, setReady] = useState(false);
     const timeout = useEffectEvent(() => onClose('Workspace startup timed out.'));
@@ -51,7 +53,10 @@ export default function Workspace({
                 project,
                 account,
                 projects: onSwitch,
-                createSolution: creation.open,
+                solutions:
+                    user && membership
+                        ? workspaceSolutions(user.id, membership, project, (callback) => setCreated(() => callback))
+                        : undefined,
                 connected: onConnection,
                 close() {
                     if (confirm(`Close ${name}? Unsaved edits will be lost.`)) onClose();
@@ -74,8 +79,13 @@ export default function Workspace({
                 src="/editor/workspace.html"
                 onLoad={() => void start()}
             />
-            {active && creation.isOpen && (
-                <WorkspaceSolutionDialog project={project} membership={membership} onClose={creation.close} />
+            {active && created && user && membership && canMaintain(membership.role) && (
+                <WorkspaceSolutionDialog
+                    project={project}
+                    membership={membership}
+                    onCreated={created}
+                    onClose={() => setCreated(undefined)}
+                />
             )}
         </>
     );

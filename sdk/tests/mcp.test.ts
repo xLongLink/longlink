@@ -6,10 +6,7 @@ import { config, signed, subject } from './identity';
 const connection = await connect(config);
 afterAll(async () => await connection.close());
 
-const app = longlink(config, connection.database, {
-    files: new Map(),
-    manifest: { views: [], tabs: [], runtime: { version: 'a'.repeat(64), modules: {} } }
-})
+const app = longlink(config, connection.database, { files: new Map(), manifest: { views: [] } })
     .get('/api/me', ({ user }) => user?.name ?? '', { response: t.String() })
     .state('writes', 0)
     .post(

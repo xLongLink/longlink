@@ -120,7 +120,6 @@ build:
 # Build required bundles and run all test suites.
 test: build
 	bun run --cwd ide test
-	cd web && bun run typecheck:views
 	cd api && uv run --locked --extra dev pytest --cov=main --cov=src --cov-report=term-missing
 	cd sdk && bun test tests
 	cd web && bun run test
@@ -155,8 +154,8 @@ up:
 
 
 # Prepare the same Bun sample for development and deployment.
-sample: web-deps sdk-deps
-	cd sdk && bun run frontend
+sample: sdk-deps
+	cd sdk && bun scripts/sample.ts
 
 image: sample
 	cd sdk && bun run build --image "$(SAMPLE_IMAGE)"

@@ -21,8 +21,7 @@ test -s bunfig.toml
 test -s .gitignore
 test "$(jq -r .dependencies.longlink package.json)" = "$(jq -r .version ../package/package.json)"
 bun add "longlink@file:$archive"
-test -s node_modules/longlink/dist/jsx/frontend.d.ts
-test -s node_modules/longlink/dist/jsx/components.json
+test -s solution.json
 bun run typecheck
 bun test
 bun run generate
@@ -48,9 +47,9 @@ if [[ -z "$url" ]] || ! curl -fs "$url/ready" | jq -e '.ok'; then
     cat dev.log
     exit 1
 fi
-curl -fsS "$url/views.json" | jq -e '.tabs | any(.route == "/projects")'
-curl -fsS "$url/views/runtime.js" -o runtime.js
-test -s runtime.js
+curl -fsS "$url/solution.json" | jq -e '.views | any(.id == "projects")'
+curl -fsS "$url/views/about.html" | grep -q '<h1>About</h1>'
 curl -fsS "$url/api/projects" -H 'Content-Type: application/json' -d '{"name":"Launch"}' | jq -e '.name == "Launch"'
 curl -fsS "$url/api/projects" -H 'Content-Type: application/json' -d '{"name":"Next"}' | jq -e '.name == "Next"'
 curl -fsS "$url/api/projects" | jq -e 'length == 1 and .[0].name == "Launch"'
+curl -fsS "$url/api/views/projects" | grep -q '<li>Launch</li>'

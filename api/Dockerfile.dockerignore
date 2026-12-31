@@ -4,9 +4,6 @@
 !api/**
 !ide/install.sh
 !LICENSE
-!sdk/
-!sdk/jsx/
-!sdk/jsx/components.json
 !web/
 !web/**
 

@@ -1,7 +1,7 @@
 **
 !dist/solution.js
-!dist/web/**
-!src/views/**/*.jsx
+!solution.json
+!src/views/**/*.html
 !src/assets/**
 !migrations/**/*.sql
 !migrations/meta/_journal.json

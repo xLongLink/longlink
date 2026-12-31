@@ -23,7 +23,7 @@ Core concepts:
 - Solution: A custom application expressing a process, its data, and its rules as code. Use TypeScript, Elysia, TypeBox, and Drizzle on Bun.
 - SDK: Tools for creating, testing, and packaging Solutions. Use Bun 1.5 or later. Image builds require Docker.
 - Platform: The system that manages organizations, members, permissions, shared infrastructure, and deployed Solutions. Building a Solution and developing or operating the Platform are different tasks with different setup requirements.
-- View: A user interface written in a .jsx file exporting a default React component. The shared runtime supplies supported components, hooks, queries, and scoped requests. A Solution does not need its own frontend build.
+- View: An HTML page declared in solution.json. The editor opens the page in a sandboxed tab.
 
 Guidance for useful answers:
 
@@ -31,7 +31,7 @@ Guidance for useful answers:
 - For application ideas, describe the smallest useful version: the records it stores, the rules it applies, the decisions people make, and the screens they use. Distinguish what LongLink provides from what must be developed.
 - For new Solutions, start with `bun create xLongLink/sample my-solution`. In the generated directory, read AGENTS.md and run `bun run dev`. Open the URL printed in the terminal. Run `bun run typecheck` and `bun test` to verify changes.
 - For existing Solutions, follow the installed SDK version and project conventions. The repository's main branch may differ from the installed package.
-- For Views, follow the documented shared-runtime model rather than generating a conventional standalone React project. Use supplied components and hooks without package imports. View requests are scoped to the current Solution; external API integrations belong in the Solution backend, not direct browser requests from a View.
+- For Views, use static HTML or server-rendered pages. Use native POST forms for writes and keep external integrations in the Solution backend.
 - For evaluation, assess the need for custom rules, code ownership, and ongoing development. Distinguish AI-assisted coding from LongLink's role in running applications. Verify current pricing, deployment requirements, and feature availability rather than inferring them from the open-source license.
 
 LongLink is currently in beta and under active development. APIs may change before version 1.0. The project is licensed under Apache 2.0; hosted plans and their limits are described separately on the pricing page.
@@ -50,14 +50,14 @@ LongLink is currently in beta and under active development. APIs may change befo
 - [Routes](https://www.longlink.dev/docs/sdk/routes/): Register Elysia plugins with .use(), declare response schemas, and set route permissions with roles.
 - [Database](https://www.longlink.dev/docs/sdk/database/): Define Drizzle tables and relations, work with stored data, and manage schema migrations.
 - [Storage](https://www.longlink.dev/docs/sdk/storage/): Add file handling through the storage interface used across environments.
-- [Views](https://www.longlink.dev/docs/sdk/views/): Build interfaces and look up supported components, hooks, queries, and request APIs before generating JSX.
+- [Views](https://www.longlink.dev/docs/sdk/views/): Declare sidebar entries, HTML pages and forms.
 - [Environments](https://www.longlink.dev/docs/sdk/environments/): Define and validate application configuration with TypeBox.
 - [Testing](https://www.longlink.dev/docs/sdk/testing/): Test application behavior with bun test.
 - [Building](https://www.longlink.dev/docs/sdk/building/): Package a Solution, its dependencies, configuration requirements, and metadata into a container image.
 
 ## Learn from an example
 
-- [Bun starter](https://github.com/xLongLink/longlink/tree/main/sdk/template): Follow project creation, editing, and deletion from the JSX View through Elysia routes to Drizzle.
+- [Bun starter](https://github.com/xLongLink/longlink/tree/main/sdk/template): Follow project creation from an HTML form through Elysia routes to Drizzle.
 - [Sample Solution](https://github.com/xLongLink/sample): Check the release tag and AGENTS.md for the matching SDK.
 
 ## Operate and evaluate

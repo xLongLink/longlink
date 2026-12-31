@@ -9,19 +9,14 @@ import { appearanceBootstrap, marketingPath } from '../src/lib/appearance';
 import { siteUrl } from '../src/site';
 import assetPlugin from './assets';
 import mdx from './mdx';
-import { publish, publishSolution } from './publish';
-import { buildViews } from './views';
+import { publish } from './publish';
 
-const target = Bun.argv[2];
-if (target !== 'api' && target !== 'sdk') throw new Error('Expected api or sdk');
-const sdk = target === 'sdk';
-const output = `build/${target}`;
-const directory = sdk ? `${output}/web` : output;
-const assets = sdk ? '/_longlink/assets' : '/assets';
-await rm(output, { recursive: true, force: true });
-await cp('public', directory, { recursive: true, filter: (file) => !sdk || file !== 'public/llms.txt' });
+const directory = 'build/api';
+const assets = '/assets';
+await rm(directory, { recursive: true, force: true });
+await cp('public', directory, { recursive: true });
 const { outputs } = await Bun.build({
-    entrypoints: [`src/${sdk ? 'solution' : 'platform'}/main.tsx`],
+    entrypoints: ['src/platform/main.tsx'],
     outdir: directory + assets,
     plugins: [assetPlugin, mdx, tailwind],
     naming: '[name]-[hash].[ext]',
@@ -40,25 +35,22 @@ const styles = outputs.filter((file) => file.path.endsWith('.css'));
 
 async function document(file: string, pathname = '', children?: React.ReactNode) {
     const { prelude } = await prerender(
-        <html lang="en" data-theme={!sdk && marketingPath.test(pathname) ? 'dark' : undefined}>
+        <html lang="en" data-theme={marketingPath.test(pathname) ? 'dark' : undefined}>
             <head>
                 <meta charSet="utf-8" />
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
-                <script data-platform={!sdk || undefined}>{appearanceBootstrap}</script>
-                {sdk && <meta name="robots" content="noindex, nofollow" />}
+                <script data-platform>{appearanceBootstrap}</script>
                 {children === undefined && <title>LongLink</title>}
                 <link rel="icon" href="/favicon.ico" />
                 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
                 {styles.map((style) => (
                     <link key={style.path} rel="stylesheet" href={`${assets}/${path.basename(style.path)}`} />
                 ))}
-                {!sdk && (
-                    <script
-                        defer
-                        src="https://cloud.umami.is/script.js"
-                        data-website-id="eff115b8-10d7-4507-abf5-6b3de55eab3f"
-                    />
-                )}
+                <script
+                    defer
+                    src="https://cloud.umami.is/script.js"
+                    data-website-id="eff115b8-10d7-4507-abf5-6b3de55eab3f"
+                />
                 <script type="module" src={entry} />
             </head>
             <body>
@@ -70,16 +62,7 @@ async function document(file: string, pathname = '', children?: React.ReactNode)
 }
 
 await document('index.html');
-if (sdk) await packageSdk();
-else await prerenderPlatform();
-
-async function packageSdk() {
-    const { declarations } = await import('./declarations');
-    await buildViews(`${directory}/views`);
-    await cp('../sdk/jsx', `${output}/jsx`, { recursive: true });
-    await Bun.write(`${output}/jsx/frontend.d.ts`, await declarations());
-    await publishSolution(output, '../sdk/dist');
-}
+await prerenderPlatform();
 
 function pageFile(page: string) {
     if (page === '/') return '__root.html';

@@ -3,7 +3,7 @@ import type { ComponentType } from 'react';
 import { Navigate, type RouteObject, ScrollRestoration, useLocation } from 'react-router';
 
 import { adminPages } from './admin';
-import { componentDocumentation, documentationPages, legalPages } from './publications';
+import { documentationNavigation, legalPages } from './publications';
 import PlatformRoot, { AccountLayout, HydrateFallback } from './root';
 
 function page(load: () => Promise<{ default: ComponentType }>) {
@@ -87,20 +87,11 @@ export default [
                 id: 'documentation',
                 lazy: page(async () => await import('./layouts/documentation')),
                 children: [
-                    ...documentationPages.map((entry) => ({
+                    ...documentationNavigation.map((entry) => ({
                         path: entry.url.slice(1),
                         handle: 'sitemap',
                         id: entry.url.slice(1),
-                        lazy:
-                            'components' in entry
-                                ? page(async () => await import('./routes/docs/sdk/views'))
-                                : page(async () => await import('./routes/docs/index'))
-                    })),
-                    ...[...componentDocumentation, { slug: 'react-hooks' }].map(({ slug }) => ({
-                        path: `docs/sdk/views/${slug}`,
-                        id: `view-${slug}`,
-                        handle: slug === 'react-hooks' ? undefined : 'sitemap',
-                        lazy: page(async () => await import('./routes/docs/sdk/views'))
+                        lazy: page(async () => await import('./routes/docs/index'))
                     })),
                     {
                         path: 'docs/*',

@@ -44,6 +44,7 @@ jobs:
                           - 'web/editor/**'
                           - 'web/src/vs/**'
                           - 'web/src/ui/**'
+                          - 'web/src/solutions/**'
                           - 'web/src/*.ts'
                           - 'web/src/validators.js'
                           - 'web/src/workspace.html'

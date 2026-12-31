@@ -1,18 +1,26 @@
 ---
-description: Build interfaces with LongLink Views and components.
-updated: '2026-12-26'
+description: Add HTML pages to the editor sidebar.
+updated: '2026-12-31'
 ---
 
-Create one `.jsx` file per View and export a React component as the default.
-Use LongLink components and hooks directly, without imports or a `React.` prefix. The SDK builds Views automatically.
+Declare the sidebar entries in `solution.json` at the project root. Each view needs a unique ID, a title and a page relative to `src/`. Icons use Codicon names.
 
-In `items/[item].jsx`, `params.item` contains the item ID from the URL.
-
-```jsx
-/** @param {ViewProps} props */
-export default function ItemDetails({ params }) {
-    const [item] = useApi(`/api/items/${params.item}`);
-
-    return <Heading>{item.name}</Heading>;
+```json
+{
+    "icon": "project",
+    "views": [{ "id": "projects", "title": "Projects", "icon": "folder", "page": "views/projects.html" }]
 }
 ```
+
+Create `src/views/projects.html`:
+
+```html
+<h1>Projects</h1>
+<p>Choose a project from the list.</p>
+```
+
+The editor opens each page in a sandboxed tab. Pages can display HTML and inline styles. Author scripts and external resources are disabled.
+
+For live data, set `page` to `api/views/projects`. Register `GET /api/views/projects` in the solution and return HTML as plain text. Escape dynamic values with `Bun.escapeHTML`.
+
+In an authenticated editor, a form with `method="post"` and `action="/api/projects"` sends named text fields as a JSON object. The editor reloads the view after a successful submission. Public views are read-only.
