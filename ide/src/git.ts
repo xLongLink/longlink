@@ -1,18 +1,13 @@
 import { lstatSync } from 'node:fs';
 import { join } from 'node:path';
 
-import type { GitChange, GitFile, Operation, Reply } from './protocol';
+import type { GitFile, GitRequest, Reply } from './protocol';
 
-type Request = Extract<Operation, { op: 'git' | 'status' | 'stage' | 'unstage' }>;
-
-export async function git(root: string, request: Request): Promise<Reply> {
+export async function git(root: string, { path, action, value = '' }: GitRequest): Promise<Reply> {
     const meta = lstatSync(join(root, '.git'), { throwIfNoEntry: false });
     if (!meta || !(meta.isDirectory() || meta.isFile())) {
         return { error: 'Open a Git repository root.', code: 'ENOTREPO' };
     }
-    const { path } = request;
-    const action = request.op === 'git' ? request.action : request.op;
-    const value = request.op === 'git' ? (request.value ?? '') : '';
     const file = lstatSync(join(root, path), { throwIfNoEntry: false });
     if (path.split('/').includes('.git') || (path && file && !file.isFile())) return { error: 'Select a file.' };
     if (!path && ['stage', 'unstage', 'diff', 'staged', 'head', 'index', 'discard', 'blame', 'ours', 'theirs'].includes(action)) {
@@ -91,9 +86,6 @@ export async function git(root: string, request: Request): Promise<Reply> {
             case 'blame':
                 output = await run('blame', '--date=short', '--', path);
                 break;
-            case 'branches':
-                output = await run('for-each-ref', '--format=%(refname:strip=2)', 'refs/heads/');
-                break;
             case 'branchChoices': {
                 const refs = await run('for-each-ref', '--format=%(HEAD)%(refname:strip=2)', 'refs/heads/');
                 return { output: refs.split('\n').filter(ref => ref.startsWith(' ')).map(ref => ref.slice(1)).join('\n') };
@@ -123,8 +115,7 @@ export async function git(root: string, request: Request): Promise<Reply> {
                 await run('push', '--set-upstream', 'origin', 'HEAD');
                 break;
         }
-        if (request.op === 'git' && request.outputOnly && output !== undefined && action !== 'branches')
-            return { output };
+        if (output !== undefined) return { output };
         const items = (
             await run('status', '--porcelain=v1', '--branch', '--no-renames', '--untracked-files=all', '-z')
         ).split('\0');
@@ -133,13 +124,13 @@ export async function git(root: string, request: Request): Promise<Reply> {
             ?.slice(3)
             .split('...')[0]
             .replace(/^No commits yet on /, '');
-        const changes: GitChange[] = [];
-        for (const item of items) {
-            if (item) changes.push({ path: item.slice(3), index: item[0], working: item[1] });
-        }
-        if (request.op !== 'git' || !request.grouped) return { changes, branch, output };
         const files: GitFile[] = [];
-        for (const { path, index, working } of changes) {
+        let count = 0;
+        for (const item of items) {
+            if (!item) continue;
+            count++;
+            const path = item.slice(3);
+            const [index, working] = item;
             if (['DD', 'AU', 'UD', 'UA', 'DU', 'AA', 'UU'].includes(index + working)) {
                 files.push({ path, staged: false, state: 'U', original: 'empty', modified: 'working' });
                 continue;
@@ -153,7 +144,7 @@ export async function git(root: string, request: Request): Promise<Reply> {
                     modified: working === 'D' ? 'empty' : 'working' });
             }
         }
-        return { files, branch: branch ?? '', count: changes.length, output };
+        return { files, branch: branch ?? '', count };
     } catch (error) {
         return { error: error instanceof Error ? error.message : 'Git failed.' };
     }

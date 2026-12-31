@@ -37,10 +37,6 @@ export async function search(folder: string, query: Extract<Operation, { op: 'se
     if (query.ignore === false) {
         args.push('--no-ignore');
     }
-    if (query.extensions?.length) {
-        for (const ext of query.extensions) args.push('--type-add', `vswork:*.${ext}`);
-        args.push('--type', 'vswork');
-    }
     if (query.symbols !== undefined) {
         args.push('--type', 'js', '--type', 'ts', '--type', 'py', '--type', 'rust',
             '--json', '--max-filesize', '2M', '--', declaration.source, '.');

@@ -22,7 +22,6 @@ import type { FileChange, Operation, Reply } from './protocol';
 import { search } from './search';
 
 const binaryLimit = 16 * 1024 * 1024;
-const textLimit = 1024 * 1024;
 const refreshLimit = 32;
 export function createWorkspace(root: string, notify: (change: FileChange) => void) {
     const watchers = new Map<string, FSWatcher>();
@@ -116,7 +115,7 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
         }
         const { path, op } = request;
         const target = resolvePath(path);
-        if (op === 'git' || op === 'status' || op === 'stage' || op === 'unstage') {
+        if (op === 'git') {
             return git(root, request);
         }
         if (op === 'search') {
@@ -135,13 +134,12 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
             mkdirSync(target);
             return { ok: true };
         }
-        if (op === 'write' || op === 'put') {
+        if (op === 'put') {
             const data = Buffer.from(request.data, 'base64');
             if (data.length > binaryLimit || data.toString('base64') !== request.data) {
                 return { error: 'Invalid or oversized file.' };
             }
-            const create = op === 'put' ? request.create : request.revision === null;
-            const overwrite = op === 'put' ? request.overwrite : request.revision !== null;
+            const { create, overwrite } = request;
             const stat = lstatSync(target, { throwIfNoEntry: false });
             if (!stat) {
                 if (!create || (overwrite && request.revision != null)) return { error: 'File missing.', code: 'ENOENT' };
@@ -185,8 +183,7 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
             }
             return { ok: true };
         }
-        const binary = op === 'revision' || op === 'bytes' || op === 'importSpreadsheet' || op === 'filmMedia';
-        if (!stat.isFile() || stat.size > (binary ? binaryLimit : textLimit)) {
+        if (!stat.isFile() || stat.size > binaryLimit) {
             return { error: 'File exceeds the size limit or is not a regular file.', code: 'EFBIG' };
         }
         if (op === 'filmMedia' && request.backup !== undefined) {
@@ -203,24 +200,7 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
         if (op === 'importSpreadsheet') {
             return importSpreadsheet(path, bytes, revision, binaryLimit);
         }
-        if (op === 'revision') return { revision };
-        if (op === 'bytes') {
-            return { data: bytes.toString('base64'), revision };
-        }
-        if (op === 'save' && request.revision !== revision) {
-            return { error: 'File changed on disk. Compare your edits before saving.', code: 'ESTALE' };
-        }
-        const text = bytes.toString('utf8');
-        if (text.includes('\0') || !Buffer.from(text).equals(bytes)) {
-            return { error: 'This file is not UTF-8 text.' };
-        }
-        if (op === 'save') {
-            if (Buffer.byteLength(request.text) > textLimit || request.text.includes('\0')) {
-                return { error: 'Only UTF-8 text up to 1 MiB can be saved.' };
-            }
-            return { text: request.text, ...write(target, Buffer.from(request.text), stat.mode) };
-        }
-        return { text, revision };
+        return { data: bytes.toString('base64'), revision };
     }
 
     return {
