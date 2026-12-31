@@ -45,6 +45,8 @@ jobs:
         timeout-minutes: 5
         outputs:
             changed: ${{ steps.changes.outputs.compute || 'true' }}
+            api: ${{ steps.changes.outputs.api || 'true' }}
+            frontend: ${{ steps.changes.outputs.frontend || 'true' }}
             ide: ${{ steps.changes.outputs.ide || 'true' }}
             editor: ${{ steps.changes.outputs.editor || 'true' }}
             artcraft: ${{ steps.changes.outputs.artcraft || 'true' }}
@@ -63,21 +65,34 @@ jobs:
               with:
                   token: ''
                   filters: |
+                      api:
+                          - 'api/**'
+                          - 'web/**'
+                          - 'sdk/jsx/components.json'
+                          - 'ide/install.sh'
+                          - 'k8s/chart/**'
+                          - 'LICENSE'
+                          - '.github/scripts/**'
+                          - '.github/actions/trivy/**'
+                          - '.github/workflows/tests.yml'
+                      frontend:
+                          - 'web/*'
+                          - 'web/!(editor)/**'
+                          - 'sdk/**'
+                          - 'api/src/.static/kubernetes/solution.yml'
+                          - '.github/workflows/tests.yml'
                       ide:
                           - 'ide/**'
-                          - 'Makefile'
                           - '.github/workflows/tests.yml'
                       editor:
                           - 'web/editor/**'
                           - 'ide/protocol.json'
                           - 'LICENSE'
-                          - 'Makefile'
                           - '.github/workflows/tests.yml'
                       artcraft:
                           - 'web/editor/artcraft/**'
                           - 'web/editor/package.json'
                           - 'web/editor/bun.lock'
-                          - 'Makefile'
                           - '.github/workflows/tests.yml'
                       compute:
                           - 'k8s/**'
@@ -87,6 +102,8 @@ jobs:
 
     # The API is packaged into a container, so test it on the supported Python runtime.
     api-tests:
+        needs: compute-changes
+        if: needs.compute-changes.outputs.api == 'true'
         runs-on: ubuntu-24.04
         timeout-minutes: 30
 
@@ -156,6 +173,8 @@ jobs:
 
     # Build the production image independently so publishing cannot discover Docker-only failures.
     api-image:
+        needs: compute-changes
+        if: needs.compute-changes.outputs.api == 'true'
         runs-on: ubuntu-24.04
         timeout-minutes: 30
         permissions:
@@ -288,6 +307,8 @@ jobs:
                   if-no-files-found: error
 
     web-tests:
+        needs: compute-changes
+        if: needs.compute-changes.outputs.frontend == 'true'
         runs-on: ubuntu-24.04
         timeout-minutes: 20
 
@@ -311,6 +332,8 @@ jobs:
               run: bun run test
 
     bun-sdk-tests:
+        needs: compute-changes
+        if: needs.compute-changes.outputs.frontend == 'true'
         runs-on: ubuntu-24.04
         timeout-minutes: 20
 
