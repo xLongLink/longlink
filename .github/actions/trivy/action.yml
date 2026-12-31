@@ -1,0 +1,18 @@
+name: Scan API image
+description: Report high and critical API image vulnerabilities to GitHub Security.
+runs:
+    using: composite
+    steps:
+        - name: Run Trivy vulnerability scanner
+          shell: bash
+          run: |
+              set -euo pipefail
+              archive="$RUNNER_TEMP/trivy.tar.gz"
+              curl --fail --location --output "$archive" https://github.com/aquasecurity/trivy/releases/download/v0.70.0/trivy_0.70.0_Linux-64bit.tar.gz
+              printf '%s  %s\n' 8b4376d5d6befe5c24d503f10ff136d9e0c49f9127a4279fd110b727929a5aa9 "$archive" | sha256sum --check --status
+              tar --extract --gzip --file "$archive" --directory "$RUNNER_TEMP" trivy
+              "$RUNNER_TEMP/trivy" image --format sarif --output trivy-results.sarif --scanners vuln --severity CRITICAL,HIGH --exit-code 0 longlink-api:test
+
+        - uses: github/codeql-action/upload-sarif@v4.39.7
+          with:
+              sarif_file: trivy-results.sarif
