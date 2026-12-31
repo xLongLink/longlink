@@ -18,6 +18,7 @@
     "src/vs/base/**/*.d.ts",
     "src/vs/workbench/**/*.d.ts",
     "tests/*.ts",
+    "tests/browser/*.ts",
     "dev.ts",
     "build.ts",
     "build/validators.ts",
