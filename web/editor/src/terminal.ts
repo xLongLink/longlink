@@ -9,7 +9,6 @@ export function workspaceTerminals(
     engine: Engine,
     origin: string,
     credentials: Credentials,
-    persistent: boolean,
     connection: () => Connection | undefined
 ) {
     const prefix = `vswork.terminal:${origin}/${credentials.workspace}/`;
@@ -65,28 +64,29 @@ export function workspaceTerminals(
             finished = true;
             clearTimeout(retry);
             attached.delete(id);
-            if (persistent && !unloading) remember(id, false);
+            if (!unloading) remember(id, false);
             close.fire(code);
         }
         function connect(resume: boolean, command?: Credentials['command']) {
             const ws = openSocket(origin, 'terminal', {
                 ...credentials,
                 command,
-                ...(persistent && { session: id, resume })
+                session: id,
+                resume
             });
             const decoder = new TextDecoder();
             socket = ws;
             ws.binaryType = 'arraybuffer';
             ws.onopen = () => {
                 send(dimensions);
-                if (persistent) remember(id, true);
+                remember(id, true);
                 if (resume) write.fire('\x1bc');
             };
             ws.onmessage = (event: MessageEvent<ArrayBuffer>) =>
                 write.fire(decoder.decode(event.data, { stream: true }));
             ws.onclose = (event) => {
                 if (finished) return;
-                if (persistent && (event.code === 1006 || event.code === 1001)) {
+                if (event.code === 1006 || event.code === 1001) {
                     retry = setTimeout(() => connect(true), 1500);
                     return;
                 }
@@ -139,7 +139,7 @@ export function workspaceTerminals(
     }
     let keys: string[] = [];
     try {
-        if (persistent) keys = Object.keys(sessionStorage).filter((key) => key.startsWith(prefix));
+        keys = Object.keys(sessionStorage).filter((key) => key.startsWith(prefix));
     } catch {
         // Restoration requires tab storage.
     }
@@ -157,13 +157,11 @@ export function workspaceTerminals(
         create,
         restore,
         restoring: keys.length > 0,
-        manager: persistent
-            ? {
-                  request,
-                  attach,
-                  canDetach: (id: string) => attached.has(id),
-                  detach: (id: string) => attached.get(id)?.()
-              }
-            : undefined
+        manager: {
+            request,
+            attach,
+            canDetach: (id: string) => attached.has(id),
+            detach: (id: string) => attached.get(id)?.()
+        }
     };
 }

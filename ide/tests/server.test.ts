@@ -148,6 +148,30 @@ test('revision-only reads protect overwrites without transferring file contents'
     expect(readFileSync(join(dir, 'project', path), 'utf8')).toBe('external');
 });
 
+test('film projects resolve unique sibling videos and respect the restored draft', async () => {
+    await start();
+    const ws = await open();
+    const folder = join(dir, 'project/video');
+    mkdirSync(folder);
+    writeFileSync(join(folder, 'one.MP4'), 'clip');
+    writeFileSync(join(folder, 'two.mov'), 'clip');
+    writeFileSync(join(folder, 'note.txt'), 'note');
+    symlinkSync('one.MP4', join(folder, 'alias.mp4'));
+    const film = (...paths: string[]) => JSON.stringify({
+        project: { items: paths.map(path => ({ kind: { Media: { media: { File: { path } } } } })) }
+    });
+    writeFileSync(join(folder, 'test.fcproj'), film('/one.MP4', '/one.MP4', '/alias.mp4', '/missing.mov', '/note.txt', '/../two.mov'));
+    const request = { op: 'filmMedia', path: 'video/test.fcproj' };
+
+    const saved = await send(ws, request);
+    const draft = await send(ws, { ...request, backup: Buffer.from(film('/two.mov')).toString('base64') });
+
+    expect(saved).toEqual({ clips: ['one.MP4'] });
+    expect(draft).toEqual({ clips: ['two.mov'] });
+    expect(await send(ws, { ...request, revision: 'stale' })).toMatchObject({ code: 'ESTALE' });
+    expect(await send(ws, { ...request, backup: 'bad' })).toHaveProperty('error');
+});
+
 test('spreadsheet import converts an isolated copy without altering the original', async () => {
     const engine = join(import.meta.dir, 'gridcraft-fixture.sh');
     await start('persistent', '0', engine);
@@ -202,6 +226,26 @@ test('the hosted editor can connect to the local workspace with a token', async 
     expect((await fetch(endpoint, { headers: { Origin: origin } })).status).toBe(401);
     const response = await fetch(endpoint, { headers: { Origin: origin, Authorization: `Bearer ${token}` } });
     expect(await response.json()).toMatchObject({ name: 'project' });
+});
+
+test('the IDE enforces create, overwrite and stale revision policy in one operation', async () => {
+    await start();
+    const ws = await open();
+    const file = join(dir, 'project/report');
+    const put = { op: 'put', path: 'report', data: 'YQ==', create: false, overwrite: true };
+
+    expect(await send(ws, put)).toMatchObject({ code: 'ENOENT' });
+    const create = { ...put, create: true, overwrite: false };
+    expect(await send(ws, create)).toHaveProperty('revision');
+    expect(await send(ws, create)).toMatchObject({ code: 'EEXIST' });
+    expect(await send(ws, { ...put, data: 'Yg==' })).toHaveProperty('revision');
+    expect(readFileSync(file, 'utf8')).toBe('b');
+    expect(await send(ws, { ...put, revision: 'stale' })).toMatchObject({ code: 'ESTALE' });
+    expect(readFileSync(file, 'utf8')).toBe('b');
+    rmSync(file);
+    expect(await send(ws, { ...put, create: true, revision: 'stale' })).toMatchObject({ code: 'ENOENT' });
+    expect(await send(ws, { ...put, create: true })).toHaveProperty('revision');
+    expect(readFileSync(file, 'utf8')).toBe('a');
 });
 
 test('binary file operations preserve bytes and never replace a conflicting destination', async () => {
@@ -292,6 +336,23 @@ test('compact history skips status while legacy requests still include working c
     expect(await run('history')).toMatchObject({ changes: [{ path: 'note.txt', working: 'M' }] });
 });
 
+test('grouped status counts paths once and selects both comparisons for a partially staged file', async () => {
+    const { ws, cwd, note } = await repository();
+    writeFileSync(note, 'staged\n');
+    const grouped = { op: 'git', grouped: true, outputOnly: true };
+    await send(ws, { ...grouped, action: 'stage', path: 'note.txt' });
+    writeFileSync(note, 'working\n');
+    writeFileSync(join(cwd, 'new.txt'), 'new');
+
+    const status = await send(ws, { ...grouped, action: 'status', path: '' });
+
+    expect(status).toMatchObject({ count: 2, files: expect.arrayContaining([
+        { path: 'note.txt', staged: true, state: 'M', original: 'head', modified: 'index' },
+        { path: 'note.txt', staged: false, state: 'M', original: 'index', modified: 'working' },
+        { path: 'new.txt', staged: false, state: '?', original: 'empty', modified: 'working' }
+    ]) });
+});
+
 test('compares the index and worktree separately and commits only staged content', async () => {
     const { cwd, git, run, note } = await repository();
     writeFileSync(note, 'staged\n');
@@ -321,7 +382,7 @@ test('compares the index and worktree separately and commits only staged content
 });
 
 test('merges local branches and leaves conflict resolution for review before staging', async () => {
-    const { git, run, note } = await repository();
+    const { ws, git, run, note } = await repository();
     expect(await run('create', 'topic')).toMatchObject({ branch: 'topic' });
     writeFileSync(note, 'topic\n');
     git('commit', '-qam', 'Incoming');
@@ -330,6 +391,9 @@ test('merges local branches and leaves conflict resolution for review before sta
     writeFileSync(note, 'main\n');
     git('commit', '-qam', 'Current');
     expect(await run('merge', 'topic')).toHaveProperty('error');
+    expect(await send(ws, { op: 'git', action: 'status', path: '', grouped: true })).toMatchObject({
+        count: 1, files: [{ path: 'note.txt', staged: false, state: 'U' }]
+    });
     expect(git('status', '--porcelain')).toBe('UU note.txt');
     await run('ours', undefined, 'note.txt');
     expect(readFileSync(note, 'utf8')).toBe('main\n');
@@ -394,6 +458,24 @@ test('chat history requires authentication and rejects stale edits and disabled 
     ]);
     expect((await change('delete', 2)).status).toBe(204);
     expect(await (await fetch(address, { headers })).json()).toEqual([]);
+});
+
+test('search excludes directories before counting text matches and checking file existence', async () => {
+    await start();
+    const ws = await open();
+    const cwd = join(dir, 'project');
+    mkdirSync(join(cwd, 'vendor'));
+    writeFileSync(join(cwd, 'vendor/other.ts'), 'word '.repeat(10001));
+    writeFileSync(join(cwd, 'app.TS'), 'word word');
+    const query = { op: 'search', path: '', include: ['**/*.{js,ts}'], exclude: ['**/vendor'], ignoreGlobCase: true };
+
+    const text = await send(ws, { ...query, pattern: 'word', limit: 1 });
+    const files = await send(ws, { ...query, glob: 'app.*' });
+
+    expect(text).toMatchObject({ limited: true, hits: [{ path: 'app.TS', start: 0, end: 4 }] });
+    expect(files).toEqual({ limited: false, hits: [{ path: 'app.TS' }] });
+    expect(await send(ws, { ...query, limit: 0 })).toEqual({ limited: true, hits: [] });
+    expect(await send(ws, { ...query, limit: 0, ignoreGlobCase: false })).toEqual({ limited: false, hits: [] });
 });
 
 test('file search filters relative paths in order before returning results', async () => {

@@ -57,6 +57,7 @@
         "sessions": { "type": "boolean" }, "compactReads": { "type": "boolean" },
         "branchChoices": { "type": "boolean" },
         "gitSnapshots": { "type": "boolean" },
+        "editor": { "type": "integer", "minimum": 1 },
         "chats": { "enum": ["storage", "opencode"] },
         "searchFilters": { "type": "boolean" },
         "gridcraft": { "type": "boolean" },
@@ -95,7 +96,8 @@
           "title": "GitRequest", "type": "object", "additionalProperties": false, "required": ["op","action","path"],
           "properties": {
             "op": { "const": "git" },
-            "action": { "enum": ["diff","staged","head","index","history","blame","branches","branchChoices","create","switch","deleteBranch","commit","discard","fetch","pull","push","merge","ours","theirs"] },
+            "action": { "enum": ["status","stage","unstage","diff","staged","head","index","history","blame","branches","branchChoices","create","switch","deleteBranch","commit","discard","fetch","pull","push","merge","ours","theirs"] },
+            "grouped": { "type": "boolean" },
             "path": { "type": "string" },
             "outputOnly": { "type": "boolean" },
             "value": { "type": "string", "maxLength": 16384 }
@@ -111,12 +113,27 @@
           "type": "object", "additionalProperties": false, "required": ["op", "path"],
           "properties": {
             "op": { "const": "search" }, "path": { "type": "string" },
+            "include": { "type": "array", "maxItems": 256, "items": { "type": "string", "maxLength": 2048 } },
+            "exclude": { "type": "array", "maxItems": 256, "items": { "type": "string", "maxLength": 2048 } },
+            "glob": { "type": "string", "maxLength": 8192 },
+            "ignoreGlobCase": { "type": "boolean" },
+            "limit": { "type": "integer", "minimum": 0 },
             "symbols": { "type": "string", "maxLength": 256 },
             "extensions": { "type": "array", "maxItems": 32, "items": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,32}$" } },
             "fuzzy": { "type": "string" },
             "pattern": { "type": "string" }, "regex": { "type": "boolean" },
             "word": { "type": "boolean" }, "sensitive": { "type": "boolean" },
             "ignore": { "type": "boolean" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["op", "path"],
+          "properties": {
+            "op": { "const": "filmMedia" },
+            "path": { "type": "string" },
+            "backup": { "type": "string" },
+            "revision": { "type": "string" }
           }
         },
         {
@@ -132,6 +149,15 @@
           "required": ["op", "path", "to"],
           "properties": {
             "op": { "const": "rename" }, "path": { "type": "string" }, "to": { "type": "string" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["op", "path", "data", "create", "overwrite"],
+          "properties": {
+            "op": { "const": "put" }, "path": { "type": "string" },
+            "create": { "type": "boolean" }, "overwrite": { "type": "boolean" },
+            "data": { "type": "string" }, "revision": { "type": "string" }
           }
         },
         {
@@ -185,8 +211,34 @@
           }
         },
         {
+          "type": "object", "additionalProperties": false, "required": ["clips"],
+          "properties": { "clips": { "type": "array", "items": { "type": "string", "pattern": "^[^/\\\\:\\u0000]+\\.[a-zA-Z0-9]+$" } } }
+        },
+        {
           "type": "object", "additionalProperties": false, "required": ["output"],
           "properties": { "output": { "type": "string" } }
+        },
+        {
+          "title": "GitStatus", "type": "object", "additionalProperties": false, "required": ["branch", "files", "count"],
+          "properties": {
+            "branch": { "type": "string" },
+            "output": { "type": "string" },
+            "count": { "type": "integer", "minimum": 0 },
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "object", "title": "GitFile", "additionalProperties": false,
+                "required": ["path","staged","state","original","modified"],
+                "properties": {
+                  "path": { "type": "string", "not": { "pattern": "(^|/)\\.\\.(/|$)" } },
+                  "staged": { "type": "boolean" },
+                  "state": { "type": "string" },
+                  "original": { "enum": ["head","index","empty"] },
+                  "modified": { "enum": ["working","index","empty"] }
+                }
+              }
+            }
+          }
         },
         {
           "title": "GitResult", "type": "object", "additionalProperties": false, "required": ["changes"],
