@@ -62,7 +62,7 @@ export async function open(session: Session) {
         }
         return active;
     }
-    const { provider, relative, find, importSpreadsheet, onChange, refresh } = workspaceFiles(
+    const { provider, relative, find, filmMedia, importSpreadsheet, onChange, refresh } = workspaceFiles(
         engine,
         folderUri,
         connection,
@@ -160,6 +160,7 @@ export async function open(session: Session) {
                     : []);
         } : undefined,
         importSpreadsheet: workspace.gridcraft ? importSpreadsheet : undefined,
+        filmMedia: workspace.filmMedia ? filmMedia : undefined,
         workspaceTerminal: terminals?.create,
         workspaceProcesses: terminals?.manager,
         commands: [

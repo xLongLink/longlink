@@ -263,6 +263,7 @@ export interface IWorkbenchConstructionOptions {
     readonly workspaceTerminal?: (config: IShellLaunchConfig) => IEmbedderTerminalPty;
 
     readonly importSpreadsheet?: (resource: URI) => Promise<Uint8Array>;
+    readonly filmMedia?: (resource: URI, backup?: Uint8Array) => Promise<string[]>;
 
     /** Host-supplied storage for an API-backed workspace. */
     readonly workspaceFileSystem?: IFileSystemProvider;

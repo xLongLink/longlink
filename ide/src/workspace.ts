@@ -16,7 +16,7 @@ import {
 } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 
-import { importSpreadsheet } from './artcraft';
+import { filmMedia, importSpreadsheet } from './artcraft';
 import { git } from './git';
 import type { FileChange, Operation, Reply } from './protocol';
 import { search } from './search';
@@ -181,12 +181,21 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
             }
             return { ok: true };
         }
-        const binary = op === 'revision' || op === 'bytes' || op === 'importSpreadsheet';
+        const binary = op === 'revision' || op === 'bytes' || op === 'importSpreadsheet' || op === 'filmMedia';
         if (!stat.isFile() || stat.size > (binary ? binaryLimit : textLimit)) {
             return { error: 'File exceeds the size limit or is not a regular file.', code: 'EFBIG' };
         }
+        if (op === 'filmMedia' && request.backup !== undefined) {
+            const backup = Buffer.from(request.backup, 'base64');
+            if (backup.length > binaryLimit || backup.toString('base64') !== request.backup) return { error: 'Invalid backup.' };
+            return filmMedia(dirname(target), backup);
+        }
         const bytes = readFileSync(target);
         const revision = Bun.SHA256.hash(bytes, 'hex');
+        if (op === 'filmMedia') {
+            if (request.revision && request.revision !== revision) return { error: 'Film project changed. Reopen it.', code: 'ESTALE' };
+            return filmMedia(dirname(target), bytes);
+        }
         if (op === 'importSpreadsheet') {
             return importSpreadsheet(path, bytes, revision, binaryLimit);
         }

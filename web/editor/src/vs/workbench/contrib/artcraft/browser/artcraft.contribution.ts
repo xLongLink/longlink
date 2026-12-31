@@ -153,17 +153,13 @@ class CraftInput extends EditorInput {
 
     private async load(restore: boolean) {
         const backup = restore && (await this.backups.resolve({ resource: this.resource, typeId: this.editorId }));
-        const convert = this.environment.options?.importSpreadsheet;
-        const importing =
-            !backup &&
-            this.resource.scheme === 'vswork' &&
-            this.app === 'gridcraft' &&
-            !writable(this.app, this.getName()) &&
-            convert;
+        const importing = !backup && this.app === 'gridcraft' && !writable(this.app, this.getName());
         let data: VSBuffer;
         let version: typeof this.version;
         if (importing) {
-            data = VSBuffer.wrap(await importing(this.resource));
+            const convert = this.environment.options?.importSpreadsheet;
+            if (!convert) throw new Error('Configure VSWORK_GRIDCRAFT on the workspace server to import spreadsheets.');
+            data = VSBuffer.wrap(await convert(this.resource));
         } else {
             const file = await this.files.readFile(this.resource);
             version = { etag: file.etag, mtime: file.mtime };
@@ -195,26 +191,12 @@ class CraftInput extends EditorInput {
         try {
             const bytes = new Uint8Array(data.buffer);
             if (this.app === 'filmcraft' && api.media && writable(this.app, name)) {
-                type Item = { kind?: { Media?: { media?: { File?: { path?: unknown } } } } };
-                const project = JSON.parse(new TextDecoder().decode(bytes)) as {
-                    project?: { items?: Record<string, Item> };
-                };
-                const clips = new Set<string>();
-                for (const item of Object.values(project.project?.items ?? {})) {
-                    const path = item?.kind?.Media?.media?.File?.path;
-                    if (typeof path !== 'string' || !/^\/[^/\\]+$/.test(path)) {
-                        continue;
-                    }
-                    const ext = path.split('.').pop()?.toLowerCase();
-                    if (ext && apps.filmcraft.formats.slice(1).includes(ext)) {
-                        clips.add(path.slice(1));
-                    }
-                }
+                const media = this.environment.options?.filmMedia;
+                if (!media) throw new Error('Update longlink-ide to load FilmCraft media.');
+                const clips = await media(this.resource, backup ? bytes : undefined);
                 for (const clip of clips) {
                     const uri = joinPath(dirname(this.resource), clip);
-                    if (await this.files.exists(uri)) {
-                        api.media(clip, (await this.files.readFile(uri)).value.buffer);
-                    }
+                    api.media(clip, (await this.files.readFile(uri)).value.buffer);
                 }
             }
             if (api.open) {

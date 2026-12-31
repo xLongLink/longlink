@@ -119,6 +119,13 @@ export function workspaceFiles(
         return reply;
     }
 
+    async function filmMedia(uri: Resource, backup?: Uint8Array) {
+        const path = relative(uri);
+        const reply = await request({ op: 'filmMedia', path, backup: backup?.toBase64(), revision: revisions.get(path) });
+        if (!('clips' in reply)) throw new Error('Missing FilmCraft media list.');
+        return reply.clips;
+    }
+
     async function importSpreadsheet(uri: Resource) {
         const path = relative(uri);
         const reply = await request({ op: 'importSpreadsheet', path });
@@ -279,5 +286,5 @@ export function workspaceFiles(
             if (pending.length) changes.fire(pending);
         };
     }
-    return { provider, relative, find, importSpreadsheet, onChange, refresh };
+    return { provider, relative, find, filmMedia, importSpreadsheet, onChange, refresh };
 }

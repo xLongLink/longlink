@@ -54,6 +54,12 @@ export type Operation =
       ignore?: boolean;
     }
   | {
+      op: "filmMedia";
+      path: string;
+      backup?: string;
+      revision?: string;
+    }
+  | {
       op: "stat" | "bytes" | "revision" | "mkdir" | "delete" | "importSpreadsheet";
       path: string;
     }
@@ -82,6 +88,9 @@ export type Reply =
   | ProcessResult
   | {
       listings: (string[] | null)[];
+    }
+  | {
+      clips: string[];
     }
   | {
       output: string;
@@ -165,6 +174,7 @@ export interface Workspace {
   searchFilters?: boolean;
   searchGlobs?: boolean;
   gridcraft?: boolean;
+  filmMedia?: boolean;
   status: "running" | "idle";
 }
 export interface Credentials {
