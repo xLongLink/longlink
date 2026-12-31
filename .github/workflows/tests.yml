@@ -225,7 +225,7 @@ jobs:
                       bun run --cwd ide package linux-x64
                   fi
             - name: Verify installation and browser connections
-              run: bash ide/tests/install.sh
+              run: bash ide/tests/install.sh --browser
             - run: bun run --cwd web/editor artcraft:check
             - run: bun run --cwd web/editor artcraft:lint
             - run: bun run --cwd web/editor artcraft:test

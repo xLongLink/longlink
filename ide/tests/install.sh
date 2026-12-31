@@ -4,7 +4,7 @@ set -euo pipefail
 fixture=$(mktemp -d)
 trap 'rm -rf "$fixture"' EXIT
 export RELEASE=$PWD/ide/dist/release
-installer=$PWD/web/editor/dist/install.sh
+installer=$PWD/ide/install.sh
 
 cat > "$fixture/curl" <<'SH'
 #!/bin/sh
@@ -24,4 +24,7 @@ if CORRUPT=yes HOME="$fixture" PATH="$fixture:$PATH" sh < "$installer"; then
     echo 'Installer accepted a corrupt download.' >&2
     exit 1
 fi
-IDE_BIN="$binary" bash web/editor/tests/browser.sh
+if [[ ${1:-} == --browser ]]; then
+    cmp "$installer" web/editor/dist/install.sh
+    IDE_BIN="$binary" bash web/editor/tests/browser.sh
+fi
