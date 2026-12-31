@@ -52,7 +52,7 @@ export interface IJSONContributionRegistry {
     hasSchemaContent(uri: string): boolean;
 }
 
-function normalizeId(id: string) {
+export function normalizeId(id: string) {
     if (id.length > 0 && id.charAt(id.length - 1) === '#') {
         return id.substring(0, id.length - 1);
     }
