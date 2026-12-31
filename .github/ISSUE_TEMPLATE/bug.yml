@@ -1,9 +1,0 @@
-name: Bug report
-description: Create a report to help us improve
-type: bug
-body:
-    - type: textarea
-      id: description
-      attributes:
-          label: Bug description
-          description: Describe the bug, steps to reproduce, and expected behavior. Include screenshots if helpful.
