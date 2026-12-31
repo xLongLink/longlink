@@ -21,7 +21,9 @@ export type Operation =
   | ProcessRequest
   | {
       op: "refresh";
-      paths: string[];
+      known: string[];
+      listed: string[];
+      read: string[];
     }
   | GitRequest
   | {
@@ -67,7 +69,10 @@ export type Reply =
     }
   | ProcessResult
   | {
-      listings: (string[] | null)[];
+      added: string[];
+      updated: string[];
+      deleted: string[];
+      replaced: string[];
     }
   | {
       packages: {
@@ -95,7 +100,6 @@ export type Reply =
       ok: true;
     }
   | {
-      refreshLimit?: number;
       entries: Entry[];
     }
   | {
@@ -136,7 +140,7 @@ export interface WorkspaceChat {
 }
 export interface FileChange {
   changed: string;
-  deleted: boolean;
+  kind: "added" | "updated" | "deleted";
 }
 export interface Workspace {
   name: string;

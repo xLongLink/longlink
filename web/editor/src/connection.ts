@@ -1,5 +1,5 @@
-import type { ChatRequest, Credentials, Operation, Reply, Workspace } from './protocol';
-import { isChange, isChat, isReply, isWorkspace } from './validators.js';
+import type { ChatRequest, Credentials, FileChange, Operation, Reply, Workspace } from './protocol';
+import { editorVersion, isChange, isChat, isReply, isWorkspace } from './validators.js';
 
 export function endpoint(address: string) {
     const url = new URL(address);
@@ -26,7 +26,7 @@ export async function discover(address: string, token: string): Promise<Workspac
     }
     const data: unknown = await response.json();
     if (!isWorkspace(data)) throw new Error('Invalid workspace response.');
-    if (data.editor !== 7) throw new Error('Update longlink-ide and reconnect to open this workspace.');
+    if (data.editor !== editorVersion) throw new Error('Update longlink-ide and reconnect to open this workspace.');
     return data;
 }
 
@@ -85,7 +85,7 @@ export class Connection {
     private readonly socket: WebSocket;
     readonly initial: Promise<Reply>;
     private queue: Promise<unknown>;
-    onChange?: (path: string, deleted: boolean) => void;
+    onChange?: (path: string, kind: FileChange['kind']) => void;
     private pending?: { resolve: (reply: Reply) => void; reject: (error: Error) => void };
 
     constructor(private readonly address: string, private readonly credentials: Credentials, onClose: (event: CloseEvent) => void) {
@@ -94,7 +94,7 @@ export class Connection {
             try {
                 const value: unknown = JSON.parse(event.data);
                 if (isChange(value)) {
-                    this.onChange?.(value.changed, value.deleted);
+                    this.onChange?.(value.changed, value.kind);
                     return;
                 }
                 if (!isReply(value)) throw new Error('Unexpected server response.');

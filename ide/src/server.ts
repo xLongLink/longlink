@@ -144,7 +144,7 @@ const server = Bun.serve<Client['data']>({
             const info: Workspace = {
                 name,
                 ...(searchParams.has('chats') && { chats: await openCodeMode(terminals) ? 'opencode' : 'storage' }),
-                editor: 7,
+                editor: protocol.properties.workspace.properties.editor.default,
                 status: clients.size ? 'running' : 'idle',
                 ...(terminals && { terminal: true }),
                 ...(gridcraft && { gridcraft: true })

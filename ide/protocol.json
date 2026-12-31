@@ -29,8 +29,8 @@
     },
     "change": {
       "title": "FileChange", "type": "object", "additionalProperties": false,
-      "required": ["changed", "deleted"],
-      "properties": { "changed": { "type": "string" }, "deleted": { "type": "boolean" } }
+      "required": ["changed", "kind"],
+      "properties": { "changed": { "type": "string", "not": { "pattern": "(^|/)\\.\\.(/|$)" } }, "kind": { "enum": ["added", "updated", "deleted"] } }
     },
     "terminal": {
       "title": "TerminalInput",
@@ -54,7 +54,7 @@
       "required": ["name", "status"],
       "properties": {
         "name": { "type": "string", "pattern": "^[^\\\\/\\u0000]+$" }, "terminal": { "type": "boolean" },
-        "editor": { "type": "integer", "minimum": 1 },
+        "editor": { "type": "integer", "minimum": 1, "default": 8 },
         "chats": { "enum": ["storage", "opencode"] },
         "gridcraft": { "type": "boolean" },
         "status": { "enum": ["running", "idle"] }
@@ -116,10 +116,12 @@
           }
         },
         {
-          "type": "object", "additionalProperties": false, "required": ["op","paths"],
+          "type": "object", "additionalProperties": false, "required": ["op","known","listed","read"],
           "properties": {
             "op": { "const": "refresh" },
-            "paths": { "type": "array", "items": { "type": "string" } }
+            "known": { "type": "array", "items": { "type": "string" } },
+            "listed": { "type": "array", "items": { "type": "string" } },
+            "read": { "type": "array", "items": { "type": "string" } }
           }
         },
         {
@@ -197,12 +199,12 @@
           }
         },
         {
-          "type": "object", "additionalProperties": false, "required": ["listings"],
+          "type": "object", "additionalProperties": false, "required": ["added","updated","deleted","replaced"],
           "properties": {
-            "listings": {
-              "type": "array",
-              "items": { "type": ["array","null"], "items": { "type": "string" } }
-            }
+            "added": { "type": "array", "items": { "type": "string", "not": { "pattern": "(^|/)\\.\\.(/|$)" } } },
+            "updated": { "type": "array", "items": { "type": "string", "not": { "pattern": "(^|/)\\.\\.(/|$)" } } },
+            "deleted": { "type": "array", "items": { "type": "string", "not": { "pattern": "(^|/)\\.\\.(/|$)" } } },
+            "replaced": { "type": "array", "items": { "type": "string", "not": { "pattern": "(^|/)\\.\\.(/|$)" } } }
           }
         },
         {
@@ -272,7 +274,6 @@
         {
           "type": "object", "additionalProperties": false, "required": ["entries"],
           "properties": {
-            "refreshLimit": { "type": "integer", "minimum": 1 },
             "entries": {
               "type": "array",
               "items": {
