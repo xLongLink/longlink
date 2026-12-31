@@ -12,7 +12,8 @@ import { IllustratedForm } from '@/platform/components/illustrated-form';
 
 interface Props {
     organizationId: string;
-    onSaved: () => Promise<void>;
+    workspace?: string;
+    onSaved: (solutionId?: string) => Promise<void>;
     onClose: () => void;
 }
 
@@ -59,13 +60,13 @@ async function inspectImage(organizationId: string, image: string, signal: Abort
 }
 
 /** Owns image inspection and configuration for one creation attempt. */
-export default function CreateSolution({ organizationId, onSaved, onClose }: Props) {
+export default function CreateSolution({ organizationId, workspace, onSaved, onClose }: Props) {
     const [configuring, setConfiguring] = useState(false);
     const [inspection, setInspection] = useState<{ source: string; metadata: Metadata }>();
     const metadata = configuring ? inspection?.metadata : undefined;
     const form = useForm({
         resolver: zodResolver(creationSchema(metadata)),
-        defaultValues: { image: '', name: '', description: '', envs: {} }
+        defaultValues: { image: '', name: workspace?.slice(0, 100) ?? '', description: '', envs: {} }
     });
     const request = useRef<AbortController | null>(null);
 
@@ -87,8 +88,9 @@ export default function CreateSolution({ organizationId, onSaved, onClose }: Pro
     async function submit(json: z.output<typeof schemas.zSolutionCreate>) {
         if (!metadata) return await inspect(json.image);
         if (json.image !== inspection?.source) return;
-        await api.post(`/api/v1/organizations/${organizationId}/solutions`, { json });
-        await onSaved();
+        const response = await api.post(`/api/v1/organizations/${organizationId}/solutions`, { json });
+        const id = z.uuid().safeParse(response.headers.get('X-Solution-Id'));
+        await onSaved(id.data);
         onClose();
     }
 
@@ -102,7 +104,7 @@ export default function CreateSolution({ organizationId, onSaved, onClose }: Pro
         <IllustratedForm
             form={form}
             title="Create solution"
-            heading={metadata ? 'Configure solution' : undefined}
+            heading={metadata ? 'Configure solution' : workspace ? `Create solution for ${workspace}` : undefined}
             onClose={onClose}
             illustration={metadata ? <SettingsSketch /> : <ContainerSketch />}
             onSubmit={submit}

@@ -21,6 +21,7 @@ class DevelopmentCORS(CORSMiddleware):
             allow_credentials=True,
             allow_methods=["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE"],
             allow_headers=["Content-Type"],
+            expose_headers=["X-Solution-Id"],
         )
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:

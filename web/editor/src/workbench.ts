@@ -177,6 +177,7 @@ function start<T extends { commands: object[] }>(engine: Engine, folderUri: Reso
     const location = folderUri.authority;
     engine.create(document.body, {
         platformAccount: session.account,
+        createSolution: session.createSolution,
         workspaceProvider: { workspace: { folderUri }, trusted: false, open: () => Promise.resolve(false) },
         configurationDefaults,
         ...options,

@@ -6,6 +6,7 @@ export interface Session {
     project: Project;
     account: EventTarget & { user?: { name: string; email: string; avatar: string }; signOut(): Promise<void> };
     projects: () => void;
+    createSolution: () => void;
     close: () => void;
     connected: (value: boolean) => void;
     onReady?: (hasDirty: () => boolean) => void;
