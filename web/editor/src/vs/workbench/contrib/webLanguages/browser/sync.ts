@@ -2,7 +2,7 @@ import { CancellationError } from '@vswork/core/common/errors.js';
 import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { isRecord, lsp } from '@vswork/core/common/webLanguages.js';
 import { ITextModel } from '@vswork/editor/common/model.js';
-import { IJSONContributionRegistry } from '@vswork/platform/jsonschemas/common/jsonContributionRegistry.js';
+import { IJSONContributionRegistry, normalizeId } from '@vswork/platform/jsonschemas/common/jsonContributionRegistry.js';
 import type { LanguageRequest } from '../../../../../protocol.js';
 import type { IWorkbenchConstructionOptions } from '../../../browser/web.api.js';
 
@@ -16,6 +16,8 @@ export function documents(connect: Connect, schemas: IJSONContributionRegistry) 
         changes: NonNullable<LanguageRequest['changes']>;
     }>();
     let configured: ReturnType<Connect> | undefined;
+    const changed = new Set<string>();
+    let associationsChanged = false;
 
     function watch(model: ITextModel, store: DisposableStore) {
         const language = model.getLanguageId() as LanguageRequest['language'];
@@ -52,12 +54,15 @@ export function documents(connect: Connect, schemas: IJSONContributionRegistry) 
             request.base = state.base;
             if (state.changes.length) request.changes = state.changes;
         }
-        if ((language === 'json' || language === 'jsonc') && configured !== socket) {
+        if ((language === 'json' || language === 'jsonc') && (configured !== socket || changed.size || associationsChanged)) {
             const associations = schemas.getSchemaAssociations();
             request.schemas = Object.keys(schemas.getSchemaContributions().schemas).map(uri => ({
-                uri, fileMatch: associations[uri] ?? [], content: schemas.getSchemaContent(uri)
+                uri, fileMatch: associations[uri] ?? [],
+                content: configured !== socket || changed.has(uri) ? schemas.getSchemaContent(uri) : undefined
             }));
             configured = socket;
+            changed.clear();
+            associationsChanged = false;
         }
         state.socket = socket;
         state.base = version;
@@ -89,7 +94,13 @@ export function documents(connect: Connect, schemas: IJSONContributionRegistry) 
         return result;
     }
 
-    return { watch, query, list, resetSchemas() { configured = undefined; } };
+    return {
+        watch, query, list,
+        resetSchemas(uri?: string) {
+            if (uri === undefined) associationsChanged = true;
+            else changed.add(normalizeId(uri));
+        }
+    };
 }
 
 export function isCompletion(item: unknown): item is lsp.CompletionItem {

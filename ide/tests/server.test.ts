@@ -229,7 +229,7 @@ test('discovery and opening require credentials and an allowed origin', async ()
     await expect(send(await connect(), { token: 'wrong', workspace: 'project' })).rejects.toThrow('closed');
     await expect(send(await connect(), { token, workspace: 'unknown' })).rejects.toThrow('closed');
     await expect(connect('terminal')).rejects.toBeDefined();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 13 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 14 });
 });
 
 test('the hosted editor can connect to the local workspace with a token', async () => {
@@ -515,6 +515,11 @@ test('language analysis respects JSON dialects and supplied schemas without load
     expect(await send(ws, { ...query, schemas, text: '{}' })).toMatchObject({
         result: [expect.objectContaining({ message: expect.stringContaining('title') })]
     });
+    const association = { uri: schemas[0].uri, fileMatch: ['a.json'] };
+    expect(await send(ws, { ...query, base: 1, schemas: [association] })).toMatchObject({
+        result: [expect.objectContaining({ message: expect.stringContaining('title') })]
+    });
+    expect(await send(ws, { ...query, base: 1, schemas: [] })).toEqual({ result: [] });
 });
 
 test('the IDE analyzes embedded CSS, paired tags and SCSS definitions in source coordinates', async () => {
@@ -723,7 +728,7 @@ function disconnect(ws: WebSocket, code = 1000) {
 
 test('keeps discovery compatible with strict clients until they request session support', async () => {
     await start();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 13 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 14 });
 });
 
 test('reattaches a detached task, replays output and preserves shell state without relaunching', async () => {
