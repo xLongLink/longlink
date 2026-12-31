@@ -6,6 +6,7 @@
     "dev": "bun dev.ts",
     "build": "bun build.ts",
     "check": "bun check --no-script -p tsconfig.json",
+    "typecheck": "bun run check",
     "test": "bun build/core/browserLibraries.ts && bun test ./tests/*.test.ts ./tests/build && bun run --shell=bun test:workbench && bun run test:extensions",
     "test:extensions": "bun test ./tests/notebook && bun test ./extensions/markdown-language-features/scripts/editorTitle.test.mts && bun test ./extensions/css-language-features/server/src/test && bun test ./extensions/html-language-features/server/src/test",
     "test:workbench": "bun test ./tests/workbench/**/*.bun.test.ts",
