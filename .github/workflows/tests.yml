@@ -248,7 +248,7 @@ jobs:
                       targets+=(linux-arm64 darwin-x64 darwin-arm64)
                   fi
                   mkdir -p dist/release
-                  cp ../LICENSE.editor dist/LICENSE
+                  cp ../LICENSE dist/LICENSE
                   for target in "${targets[@]}"; do
                       bun run build --target="bun-$target"
                       archive="longlink-ide-${target%-baseline}.tar.gz"

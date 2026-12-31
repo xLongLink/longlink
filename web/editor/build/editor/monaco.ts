@@ -35,7 +35,7 @@ const BUNDLED_FILE_HEADER = [
     ' * Copyright (c) Microsoft Corporation. All rights reserved.',
     ' * Version: ' + headerVersion,
     ' * Released under the MIT license',
-    ' * https://github.com/xLongLink/longlink/blob/main/LICENSE.editor',
+    ' * https://github.com/xLongLink/longlink/blob/main/LICENSE',
     ' *-----------------------------------------------------------*/',
     ''
 ].join('\n');
@@ -173,7 +173,7 @@ async function writeEditorResources() {
         }
     };
     await Promise.all([
-        fs.promises.copyFile(path.join(root, '../../LICENSE.editor'), path.join(output, 'LICENSE')),
+        fs.promises.copyFile(path.join(root, '../../LICENSE'), path.join(output, 'LICENSE')),
         Bun.write(path.join(output, 'monaco.d.ts'), declarations),
         Bun.write(path.join(output, 'esm/vs/editor/editor.api.d.ts'), toExternalDTS(declarations)),
         Bun.write(path.join(output, 'package.json'), JSON.stringify(manifest, null, 2)),
