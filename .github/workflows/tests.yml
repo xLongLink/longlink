@@ -229,7 +229,10 @@ jobs:
             - uses: actions/checkout@v7.0.1
             - *setup-bun
             - run: sudo apt-get update && sudo apt-get install -y ripgrep
-            - run: make test-ide
+            - run: bun install --cwd ide --frozen-lockfile
+            - run: bun run --cwd ide check
+            - run: bun run --cwd ide test
+            - run: bun run --cwd ide build
 
     editor-tests:
         needs: compute-changes
@@ -242,8 +245,15 @@ jobs:
             - uses: actions/checkout@v7.0.1
             - *setup-bun
             - run: sudo apt-get update && sudo apt-get install -y ripgrep
-            - run: make test-contract
-            - run: make test-editor
+            - run: bun install --cwd ide --frozen-lockfile
+            - run: bun install --cwd web/editor --frozen-lockfile
+            - run: bun run --cwd ide contract
+            - run: cp ide/src/protocol.d.ts web/editor/src/protocol.d.ts
+            - run: bun web/editor/build/validators.ts
+            - run: git diff --exit-code -- ide/src/protocol.d.ts web/editor/src/protocol.d.ts web/editor/src/validators.js
+            - run: bun run --cwd web/editor check
+              if: needs.compute-changes.outputs.editor == 'true'
+            - run: bun run --cwd web/editor test
               if: needs.compute-changes.outputs.editor == 'true'
             - run: bun run --cwd web/editor build
             - run: web/editor/node_modules/.bin/playwright install --with-deps chromium
@@ -264,7 +274,11 @@ jobs:
                   done
             - name: Verify installation and browser connections
               run: bash ide/tests/install.sh --browser
-            - run: make test-artcraft
+            - run: bun run --cwd web/editor artcraft:check
+              if: needs.compute-changes.outputs.artcraft == 'true'
+            - run: bun run --cwd web/editor artcraft:lint
+              if: needs.compute-changes.outputs.artcraft == 'true'
+            - run: bun run --cwd web/editor artcraft:test
               if: needs.compute-changes.outputs.artcraft == 'true'
             - uses: actions/upload-artifact@v7.0.2
               if: github.ref_type == 'tag'
