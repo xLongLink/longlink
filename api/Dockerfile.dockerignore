@@ -3,7 +3,7 @@
 !api/
 !api/**
 !ide/install.sh
-!LICENSE.editor
+!LICENSE
 !sdk/
 !sdk/jsx/
 !sdk/jsx/components.json
