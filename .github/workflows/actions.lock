@@ -28,16 +28,32 @@ workflows:
     '.github/workflows/sync-sample.yml':
         - 'actions/download-artifact@v8.0.2'
         - 'oven-sh/setup-bun@v2.2.0'
-    '.github/workflows/tests.yml':
+    '.github/workflows/test-api.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/upload-artifact@v7.0.2'
         - 'astral-sh/setup-uv@v10.4.2'
         - 'azure/setup-helm@v5.1.0'
-        - 'azure/setup-kubectl@v5.2.0'
         - 'docker/build-push-action@v7.4.0'
         - 'docker/setup-buildx-action@v4.4.1'
         - 'dorny/paths-filter@v4.0.3'
         - 'github/codeql-action@v4.39.7'
+        - 'oven-sh/setup-bun@v2.2.0'
+    '.github/workflows/test-ide.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/upload-artifact@v7.0.2'
+        - 'oven-sh/setup-bun@v2.2.0'
+    '.github/workflows/test-k8s.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'azure/setup-helm@v5.1.0'
+        - 'azure/setup-kubectl@v5.2.0'
+        - 'dorny/paths-filter@v4.0.3'
+    '.github/workflows/test-sdk.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/upload-artifact@v7.0.2'
+        - 'dorny/paths-filter@v4.0.3'
+        - 'oven-sh/setup-bun@v2.2.0'
+    '.github/workflows/test-web.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'dorny/paths-filter@v4.0.3'
         - 'oven-sh/setup-bun@v2.2.0'
     '.github/workflows/trivy.yml':
         - 'actions/checkout@v7.0.1'

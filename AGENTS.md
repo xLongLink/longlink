@@ -2,11 +2,20 @@
 
 PRINCIPLES:
 - KISS: Choose the simplest correct implementation.
-- SRP / Separation of concerns: Keep responsibilities focused and ownership clear.
+- DO give each file one cohesive responsibility across application code, tooling, configuration and infrastructure.
+- DO separate orchestration from implementation and keep domain rules with their owner.
+- DO split files when concerns change independently. AVOID splitting by line count or adding forwarding layers.
 - High cohesion / Low coupling: Keep related behavior together and reduce unnecessary dependencies.
 - YAGNI: Avoid features, abstractions, configuration, and extension points needed only for hypothetical future use.
 - DRY: Avoid duplicated knowledge or business rules. AVOID abstractions that only remove superficial similarity.
 - Keep it Human: A human will review the code, ensure quality and simplicity 
+
+CI/CD:
+- DO keep each component's test triggers, dependencies and checks in one workflow.
+- DO reuse component workflows for releases and run independent checks concurrently.
+- DO preserve required check names and validate changes across component boundaries.
+- DO run commands directly in GitHub Actions. Keep Make targets for local development.
+- AVOID duplicating build logic or allocating runners for unnecessary work.
 
 GENERAL RULES:
 - DO validate inputs at system boundaries.
