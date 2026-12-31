@@ -224,7 +224,7 @@ test('discovery and opening require credentials and an allowed origin', async ()
     await expect(send(await connect(), { token: 'wrong', workspace: 'project' })).rejects.toThrow('closed');
     await expect(send(await connect(), { token, workspace: 'unknown' })).rejects.toThrow('closed');
     await expect(connect('terminal')).rejects.toBeDefined();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 4 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 5 });
 });
 
 test('the hosted editor can connect to the local workspace with a token', async () => {
@@ -433,16 +433,24 @@ test('pushes to origin, fetches without editing files, and fast-forwards on pull
     expect(readFileSync(note, 'utf8')).toBe('upstream');
 });
 
+async function searchWorkspace(query: object) {
+    const response = await fetch(url + 'v1/search', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+        body: JSON.stringify(query)
+    });
+    return response.json();
+}
+
 test('workspace symbol search filters declarations by language and returns editor positions', async () => {
     await start();
-    const ws = await open();
     const source = '// class Mock\nexport async function MakePost() {}\n';
     writeFileSync(join(dir, 'project/module.ts'), source);
     writeFileSync(join(dir, 'project/example.txt'), source);
-    expect(await send(ws, { op: 'search', path: '', include: ['**/*.ts', '**/*.js'] })).toEqual({
+    expect(await searchWorkspace({ op: 'search', path: '', include: ['**/*.ts', '**/*.js'] })).toEqual({
         hits: [{ path: 'module.ts' }], limited: false
     });
-    expect(await send(ws, { op: 'search', path: '', symbols: 'mkp' })).toEqual({
+    expect(await searchWorkspace({ op: 'search', path: '', symbols: 'mkp' })).toEqual({
         hits: [{ path: 'module.ts', text: 'MakePost', line: 1, start: 22, end: 30 }],
         limited: false
     });
@@ -469,40 +477,39 @@ test('chat history requires authentication and rejects stale edits and disabled 
 
 test('search excludes directories before counting text matches and checking file existence', async () => {
     await start();
-    const ws = await open();
     const cwd = join(dir, 'project');
     mkdirSync(join(cwd, 'vendor'));
     writeFileSync(join(cwd, 'vendor/other.ts'), 'word '.repeat(10001));
     writeFileSync(join(cwd, 'app.TS'), 'word word');
     const query = { op: 'search', path: '', include: ['**/*.{js,ts}'], exclude: ['**/vendor'], ignoreGlobCase: true };
 
-    const text = await send(ws, { ...query, pattern: 'word', limit: 1 });
-    const files = await send(ws, { ...query, glob: 'app.*' });
+    const text = await searchWorkspace({ ...query, pattern: 'word', limit: 1 });
+    const files = await searchWorkspace({ ...query, glob: 'app.*' });
 
     expect(text).toMatchObject({ limited: true, hits: [{ path: 'app.TS', start: 0, end: 4 }] });
     expect(files).toEqual({ limited: false, hits: [{ path: 'app.TS' }] });
-    expect(await send(ws, { ...query, limit: 0 })).toEqual({ limited: true, hits: [] });
-    expect(await send(ws, { ...query, limit: 0, ignoreGlobCase: false })).toEqual({ limited: false, hits: [] });
+    expect(await searchWorkspace({ ...query, limit: 0 })).toEqual({ limited: true, hits: [] });
+    expect(await searchWorkspace({ ...query, limit: 0, ignoreGlobCase: false })).toEqual({ limited: false, hits: [] });
 });
 
 test('file search filters relative paths in order before returning results', async () => {
     await start();
-    const ws = await open();
     mkdirSync(join(dir, 'project/src'));
     writeFileSync(join(dir, 'project/src/İndex.ts'), '');
     writeFileSync(join(dir, 'project/src/exit.ts'), '');
-    expect(await send(ws, { op: 'search', path: '', fuzzy: 'SİX' })).toEqual({
+    expect(await searchWorkspace({ op: 'search', path: '', fuzzy: 'SİX' })).toEqual({
         hits: [{ path: 'src/İndex.ts' }], limited: false
     });
 });
 
 test('search respects workspace boundaries and returns editor columns for Unicode', async () => {
     await start();
-    const ws = await open();
     writeFileSync(join(dir, 'project/note.txt'), 'one\n🏡 house\n');
     const search = { op: 'search', path: '', pattern: 'house' };
-    expect(await send(ws, search)).toMatchObject({ hits: [{ path: 'note.txt', line: 1, start: 3, end: 8 }] });
-    expect(await send(ws, { ...search, path: '..' })).toHaveProperty('error');
+    expect(await searchWorkspace(search)).toMatchObject({ hits: [{ path: 'note.txt', line: 1, start: 3, end: 8 }] });
+    expect(await searchWorkspace({ ...search, path: '..' })).toHaveProperty('error');
+    expect(await searchWorkspace({ op: 'delete', path: 'note.txt' })).toHaveProperty('error');
+    expect(await searchWorkspace({ ...search, regex: 'true' })).toHaveProperty('error');
 });
 
 test.skipIf(process.platform === 'win32')(
@@ -586,7 +593,7 @@ function disconnect(ws: WebSocket, code = 1000) {
 
 test('keeps discovery compatible with strict clients until they request session support', async () => {
     await start();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 4 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 5 });
 });
 
 test('reattaches a detached task, replays output and preserves shell state without relaunching', async () => {

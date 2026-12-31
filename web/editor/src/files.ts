@@ -1,5 +1,6 @@
 import { Connection, type FileRequest, WorkspaceError } from './connection';
 import type { Operation, Reply } from './protocol';
+import type { CancellationToken } from './vs/base/common/cancellation';
 
 export interface Resource {
     authority: string;
@@ -93,18 +94,25 @@ export function workspaceFiles(
         }
     }
 
-    async function find(uri: Resource, query: Omit<Extract<Operation, { op: 'search' }>, 'op' | 'path'>) {
-        const reply = await request({ ...query, op: 'search', path: relative(uri) });
-        if (!('hits' in reply)) {
-            throw new Error('Missing search results.');
+    async function find(uri: Resource, query: Omit<Extract<Operation, { op: 'search' }>, 'op' | 'path'>, token?: CancellationToken) {
+        const controller = new AbortController();
+        const subscription = token?.onCancellationRequested(() => controller.abort());
+        try {
+            if (token?.isCancellationRequested) return { hits: [], limited: false };
+            const reply = await session().send({ ...query, op: 'search', path: relative(uri) }, controller.signal);
+            if (!('hits' in reply)) throw new Error('Missing search results.');
+            return reply;
+        } catch (error) {
+            if (token?.isCancellationRequested) return { hits: [], limited: false };
+            throw error;
+        } finally {
+            subscription?.dispose();
         }
-        return reply;
     }
 
-    async function symbols(query: string) {
+    async function symbols(query: string, token?: CancellationToken) {
         if (query.length > 256) return [];
-        const result = await session().send({ op: 'search', path: '', symbols: query });
-        if (!('hits' in result)) return [];
+        const result = await find(root, { symbols: query }, token);
         return result.hits.flatMap(({ path, text, line, start, end }) =>
             text && line !== undefined && start !== undefined && end !== undefined
                 ? [{ uri: root.with({ path: prefix + path }), name: text, line, start, end }]
