@@ -9,7 +9,7 @@ import { useApiInvalidation } from '@/lib/hooks/use-api-invalidation';
 import { useSelection } from '@/lib/hooks/use-selection';
 import { MembershipConfirmation } from '@/platform/components/membership-confirmation';
 import { useAuthenticatedUser } from '@/platform/hooks/use-user';
-import type { OrganizationContext } from '@/platform/layouts/organization';
+import type { OrganizationContext } from '@/platform/layouts/organization-access';
 import * as permissions from '@/platform/permissions';
 
 type Member = ReturnType<typeof schemas.zOrganizationMemberAccessResponse.parse>;
@@ -30,7 +30,7 @@ function useMemberChange(base: string, invalidateMembers: () => Promise<void>) {
 
             // Leave before clearing revoked access, without refetching an inaccessible member list.
             if (self) {
-                await navigate('/user/organizations', { replace: true });
+                await navigate('/editor/user/organizations', { replace: true });
                 client.removeQueries({ queryKey: ['api', base], exact: true });
                 await refreshMemberships();
                 return;

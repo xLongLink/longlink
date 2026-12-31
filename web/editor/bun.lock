@@ -25,8 +25,6 @@
         "vscode-textmate": "^9.4.1",
       },
       "devDependencies": {
-        "@dicebear/core": "11.2.0",
-        "@dicebear/styles": "11.2.0",
         "@types/bun": "1.5.0",
         "@types/jsdom": "^21.1.0",
         "@types/markdown-it": "14.1.2",
@@ -93,10 +91,6 @@
     "@csstools/css-syntax-patches-for-csstree": ["@csstools/css-syntax-patches-for-csstree@1.1.17", "", { "peerDependencies": { "css-tree": "^3.2.1" }, "optionalPeers": ["css-tree"] }, "sha512-IPx9W33+t0Yt5TVb+Y7oICrThOIry0TY6GuXfSHOatxA0uiHqbzi98Gai905lpBAX1m/LH7iI96e9jcI7Dkvxw=="],
 
     "@csstools/css-tokenizer": ["@csstools/css-tokenizer@4.0.3", "", {}, "sha512-gdkFe/Z4KU1q8Y5S3GYScXGcOnO56dgWwIs5+97Ij1VIKISItOIUlCXUq4VLbdnRclF+SSQ49sLsn3KeV111AA=="],
-
-    "@dicebear/core": ["@dicebear/core@11.2.0", "", {}, "sha512-OTZ6eDe+UZy1tK8D2a1vU+f2v4haua6hZ1NexDgBrVxSC6zsd17imnMKM8n05b90E2sXFW9WkqbSKV1Dmyx/aA=="],
-
-    "@dicebear/styles": ["@dicebear/styles@11.2.0", "", {}, "sha512-NNNB/pJLMZgfU6iIFed2eoPYGaAWadx3Y/ipzTEv+SKmFeQsOIoBCI2nMKM1zy6vCHIHwyeQRBNaE2xw3k5t8A=="],
 
     "@emmetio/abbreviation": ["@emmetio/abbreviation@2.3.3", "", { "dependencies": { "@emmetio/scanner": "^1.0.4" } }, "sha512-mgv58UrU3rh4YgbE/TzgLQwJ3pFsHHhCLqY20aJq+9comytTXUDNGG/SMtSeMJdkpxgXSXunBGLD8Boka3JyVA=="],
 

@@ -15,7 +15,9 @@ const columns: ListingColumns<SolutionRow> = [
         cell: ({ row: { original: solution } }) => (
             <Stack gap={0} align="start">
                 <Stack direction="horizontal" gap={1} align="center">
-                    <Link href={`/orgs/${solution.organization.id}/solutions/${solution.id}`}>{solution.name}</Link>
+                    <Link href={`/editor/orgs/${solution.organization.id}/solutions/${solution.id}`}>
+                        {solution.name}
+                    </Link>
                     <StatusBadge status={solution.status} />
                 </Stack>
                 {Boolean(solution.description) && (
@@ -32,7 +34,7 @@ const columns: ListingColumns<SolutionRow> = [
         cell: ({ row: { original: solution } }) => (
             <Stack direction="horizontal" gap={3} align="center">
                 <Avatar shape="rounded" name={solution.organization.name} />
-                <Link href={`/orgs/${solution.organization.id}`}>{solution.organization.name}</Link>
+                <Link href={`/editor/orgs/${solution.organization.id}`}>{solution.organization.name}</Link>
             </Stack>
         )
     },

@@ -1,5 +1,4 @@
-:root:has([data-editor-settings]) {
-    color-scheme: light dark;
+:root:has(.editor-shell) {
     scrollbar-gutter: auto;
     font:
         13px/1.4 system-ui,
@@ -49,10 +48,133 @@
     }
 }
 
+.editor-shell {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px;
+    height: 100dvh;
+    padding: 4px;
+    background: light-dark(#ddd, #484848);
+
+    > aside {
+        display: grid;
+        grid-template-columns: 44px clamp(196px, 19vw, 300px);
+        grid-template-rows: auto minmax(0, 1fr);
+        overflow: hidden;
+        background: var(--card);
+        border-radius: 8px;
+    }
+    > aside > label {
+        grid-column: 1/-1;
+        padding: 0 16px;
+        height: 64px;
+        border-bottom: 1px solid var(--border);
+        [data-slot='avatar'] {
+            width: 32px;
+            height: 32px;
+        }
+    }
+    > aside:has(#editor-options[hidden]) {
+        grid-template-columns: 44px;
+        > label {
+            padding: 6px;
+            height: 44px;
+            > span:not([data-slot='avatar']),
+            > i {
+                display: none;
+            }
+        }
+    }
+    > aside > nav:first-of-type {
+        background: light-dark(#e8e8e8, #333);
+        :is(button, a) {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            flex: none;
+            cursor: pointer;
+        }
+        > button:not(:hover, :focus-visible, [aria-expanded='true']) {
+            opacity: 0.62;
+        }
+        .codicon {
+            font-size: 24px;
+        }
+        [data-slot='avatar'] {
+            width: 24px;
+            height: 24px;
+        }
+    }
+    > aside :is(button, a):focus-visible,
+    > aside label:focus-within {
+        outline: 1px solid var(--ring);
+        outline-offset: -1px;
+    }
+    .editor-content {
+        overflow: auto;
+        background: var(--background);
+        border-radius: 8px;
+        container-type: inline-size;
+        > iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        > iframe[data-workspace] {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+        }
+        > [data-slot='sidebar-wrapper'] {
+            min-height: 100%;
+        }
+    }
+    &:has(iframe[data-workspace]) .editor-content {
+        container-type: normal;
+    }
+    @media (max-width: 680px) {
+        grid-template-columns: 44px minmax(0, 1fr);
+        > aside:has(#editor-options:not([hidden])) {
+            position: absolute;
+            inset: 4px auto 4px 4px;
+            width: min(280px, 85vw);
+            grid-template-columns: 44px minmax(0, 1fr);
+            z-index: 1;
+            box-shadow: 4px 0 16px #0004;
+        }
+        .editor-content {
+            grid-column: 2;
+        }
+    }
+}
+
+#editor-options {
+    overflow: auto;
+    a {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        padding: 0 12px;
+        height: 24px;
+    }
+    a:hover {
+        background: var(--row-hover);
+    }
+    a[aria-current] {
+        background: light-dark(#e4e6f1, #37373d);
+    }
+    &:focus-within a[aria-current] {
+        background: light-dark(#0060c0, #094771);
+        color: white;
+    }
+}
+
 [data-editor-settings] {
     width: min(100%, 960px);
+    max-width: 960px;
     margin-inline: auto;
-    padding: 32px clamp(16px, 4vw, 48px);
+    padding: 32px clamp(16px, 4cqw, 48px);
     min-width: 0;
 
     [data-slot='heading'] {
@@ -62,6 +184,7 @@
         line-height: 1.4;
     }
 
+    h1[data-slot='heading'],
     h2[data-slot='heading'] {
         font-size: 20px;
     }

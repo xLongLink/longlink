@@ -95,7 +95,7 @@ it('reports a failed identity refresh without redirecting and lets the retained 
                 <ApiBoundary>
                     <Routes>
                         <Route path="/login" element={<Page />} />
-                        <Route path="/user/organizations" element={<p>Organizations</p>} />
+                        <Route path="/editor/" element={<p>Organizations</p>} />
                     </Routes>
                 </ApiBoundary>
             </AccountProvider>
@@ -107,7 +107,7 @@ it('reports a failed identity refresh without redirecting and lets the retained 
             await act(async () => events.click(submit));
 
             // Assert
-            await waitForRender(() => expect(output.querySelector('output')?.textContent).toBe('/user/organizations'));
+            await waitForRender(() => expect(output.querySelector('output')?.textContent).toBe('/editor/'));
             expect(output.textContent).toContain('Organizations');
             expect(errors).toHaveLength(1);
         },

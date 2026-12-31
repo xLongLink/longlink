@@ -102,7 +102,7 @@ export async function develop() {
             ).get(path);
         } else {
             app ??= await shell();
-            file = app.get(path);
+            file = app.get(path === 'connections.html' ? 'index.html' : path);
         }
         return file
             ? new Response(file, { headers: { 'Cache-Control': 'no-store' } })

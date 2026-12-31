@@ -81,7 +81,7 @@ for (const { name, Page, item } of [
     async function openMetadata(output: HTMLElement, { actor }: Listing) {
         await vi.waitFor(() => expect(output.querySelector('tbody')?.textContent).toContain(item.name));
         if (name === 'organizations') {
-            expect(output.querySelector(`a[href="/orgs/${item.id}"]`)?.textContent).toBe(item.name);
+            expect(output.querySelector(`a[href="/editor/orgs/${item.id}"]`)?.textContent).toBe(item.name);
         }
         const metadata = output.querySelector<HTMLButtonElement>('button[aria-label="Metadata"]');
         const refresh = [...output.querySelectorAll('button')].find((button) => button.textContent === 'Refresh rows');

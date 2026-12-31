@@ -37,7 +37,7 @@ def login_destination(value: str | None) -> str:
     """Continue provider login only to first-party MCP approval, never an arbitrary callback.
 
     Returns:
-        The allowed MCP approval path, or the default user Organizations path.
+        The allowed MCP approval path, or the editor.
 
     """
     if (
@@ -48,7 +48,7 @@ def login_destination(value: str | None) -> str:
         and "\n" not in value
     ):
         return value
-    return "/user/organizations"
+    return "/editor/"
 
 
 def is_configured(provider: OAuthProvider) -> bool:

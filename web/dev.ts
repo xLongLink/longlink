@@ -6,7 +6,14 @@ const server = Bun.serve({
     hostname: '127.0.0.1',
     port: 5173,
     development: true,
-    routes: { '/editor': editor, '/editor/*': editor, '/*': platform }
+    routes: {
+        '/editor': editor,
+        '/editor/': platform,
+        '/editor/orgs/*': platform,
+        '/editor/user/*': platform,
+        '/editor/*': editor,
+        '/*': platform
+    }
 });
 
 console.log(`LongLink http://localhost:${server.port}/`);

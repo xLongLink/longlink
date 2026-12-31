@@ -1,14 +1,12 @@
+import { useQueryClient } from '@tanstack/react-query';
 import { useConfirm } from '@xlonglink/core/hooks';
 import { DashboardLoading } from '@xlonglink/core/layouts';
-import { Avatar, Box, Button, Card, Heading, Separator, Stack, Text } from '@xlonglink/core/ui';
-import type { ReactNode } from 'react';
-import { useLocation, useOutletContext } from 'react-router';
+import { Box, Button, Card, Heading, Separator, Stack, Text } from '@xlonglink/core/ui';
+import { useLocation, useNavigate, useOutletContext } from 'react-router';
 
 import { ApiBoundary, ApiConfirmationProvider } from '@/components/api';
 import { api } from '@/lib/api';
-import { SettingsMenu } from '@/platform/components/settings-menu';
-import type { OrganizationContext } from '@/platform/layouts/organization';
-import { organizationSettings } from '@/platform/organization-settings';
+import type { OrganizationContext } from '@/platform/layouts/organization-access';
 import * as permissions from '@/platform/permissions';
 
 import InvitationsSection from './invitations';
@@ -20,73 +18,15 @@ import SolutionSettings from './solution-settings';
 import TabsSection from './tags';
 import Usage from './usage';
 
-function panel(value: string, label: string, content: ReactNode) {
-    return {
-        value,
-        label,
-        content: (
-            <ApiBoundary key={value}>
-                <ApiConfirmationProvider>{content}</ApiConfirmationProvider>
-            </ApiBoundary>
-        )
-    };
-}
-
-function billingMenu(base: string, isOwner: boolean) {
-    const { billing } = organizationSettings;
-    return {
-        type: 'submenu' as const,
-        defaultOpen: true,
-        label: billing.label,
-        icon: billing.icon,
-        items: [
-            panel(billing.value, 'Usage', <Usage base={base} canManage={isOwner} />),
-            panel('payment-methods', 'Payment Methods', <PaymentMethods base={base} canManage={isOwner} />),
-            panel('invoices', 'Invoices', <Invoices base={base} canManage={isOwner} />)
-        ]
-    };
-}
-
-function peopleMenu(base: string, role: OrganizationContext['role']) {
-    const { people } = organizationSettings;
-    return {
-        type: 'submenu' as const,
-        defaultOpen: true,
-        label: people.label,
-        icon: people.icon,
-        items: [
-            panel(people.value, 'Members', <MembersSection base={base} role={role} />),
-            panel('invitations', 'Invitations', <InvitationsSection base={base} role={role} />)
-        ]
-    };
-}
-
-function SettingsHeader({ name }: { name: string }) {
-    return (
-        <Stack direction="horizontal" gap={3} align="center">
-            <Avatar shape="rounded" name={name} />
-            <Stack gap={0}>
-                <Heading level={1} size={4}>
-                    {name}
-                </Heading>
-                <Text size="xs" tone="muted">
-                    Organization
-                </Text>
-            </Stack>
-        </Stack>
-    );
-}
-
 /** Shares organization identity and permissions while sections own resource lifetimes. */
 export default function OrganizationSettings() {
-    const { search, hash } = useLocation();
+    const { hash } = useLocation();
     const membership = useOutletContext<OrganizationContext>();
     const { organization, role, tags } = membership;
     const base = `/api/v1/organizations/${organization.id}`;
     const canMaintain = permissions.canMaintain(role);
     const isOwner = role === 'owner';
 
-    const { solutions } = organizationSettings;
     const general = (
         <Stack gap={4}>
             <Box minHeight="2rem" align="end">
@@ -104,39 +44,28 @@ export default function OrganizationSettings() {
         </Stack>
     );
 
-    const items = [
-        {
-            type: 'submenu' as const,
-            defaultOpen: true,
-            label: organizationSettings.organization.label,
-            icon: organizationSettings.organization.icon,
-            items: [
-                panel(organizationSettings.organization.value, 'General', general),
-                panel('private-registries', 'Private registries', <Registries base={base} canMaintain={canMaintain} />)
-            ]
-        },
-        billingMenu(base, isOwner),
-        peopleMenu(base, role),
-        {
-            ...panel(solutions.value, solutions.label, <SolutionSettings membership={membership} />),
-            icon: solutions.icon
-        }
-    ];
-    if (new URLSearchParams(search).get('view') === 'editor') {
-        const panels = items.flatMap((item) => (item.type === 'submenu' ? item.items : [item]));
-        return panels.find((item) => item.value === hash.slice(1))?.content ?? panels[0].content;
-    }
+    const panels = new Map([
+        ['general', general],
+        ['private-registries', <Registries base={base} canMaintain={canMaintain} />],
+        ['usage', <Usage base={base} canManage={isOwner} />],
+        ['payment-methods', <PaymentMethods base={base} canManage={isOwner} />],
+        ['invoices', <Invoices base={base} canManage={isOwner} />],
+        ['members', <MembersSection base={base} role={role} />],
+        ['invitations', <InvitationsSection base={base} role={role} />],
+        ['solutions', <SolutionSettings membership={membership} />]
+    ]);
     return (
-        <Stack gap={8}>
+        <ApiBoundary key={hash}>
             <title>Organization Settings | LongLink</title>
-            <SettingsHeader name={organization.name} />
-            <SettingsMenu items={items} />
-        </Stack>
+            <ApiConfirmationProvider>{panels.get(hash.slice(1)) ?? general}</ApiConfirmationProvider>
+        </ApiBoundary>
     );
 }
 
 function DeleteOrganization({ name, base }: { name: string; base: string }) {
     const confirm = useConfirm();
+    const navigate = useNavigate();
+    const client = useQueryClient();
     const warning = 'Once deleted, it will be gone forever. Please be certain.';
 
     function handleDelete() {
@@ -147,7 +76,9 @@ function DeleteOrganization({ name, base }: { name: string; base: string }) {
             actionVariant: 'destructive',
             onAction: async () => {
                 await api.delete(base);
-                window.location.assign('/user/organizations');
+                await navigate('/editor/user/organizations', { replace: true });
+                client.removeQueries({ queryKey: ['api', base] });
+                await client.invalidateQueries({ queryKey: ['api', '/api/v1/me/organizations'] });
             }
         });
     }

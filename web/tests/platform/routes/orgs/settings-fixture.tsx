@@ -7,6 +7,7 @@ import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useApi } from '@/lib/hooks/use-api';
+import Editor from '@/platform/layouts/editor';
 import OrganizationAccess from '@/platform/layouts/organization-access';
 import Settings from '@/platform/routes/orgs/settings';
 
@@ -77,16 +78,21 @@ export async function withOrganizationSettings(
                 <ApiBoundary>
                     <AccountRole />
                 </ApiBoundary>
-                <Routes>
-                    <Route path="/user/organizations" element={<h1>Organizations overview</h1>} />
-                    <Route element={<OrganizationAccess />}>
-                        <Route path="/orgs/:organization/settings" element={<Settings />} />
-                    </Route>
-                </Routes>
+                <ApiBoundary>
+                    <Routes>
+                        <Route path="/editor/" element={<h1>Connected editors</h1>} />
+                        <Route path="/editor/user/organizations" element={<h1>Organizations overview</h1>} />
+                        <Route element={<Editor />}>
+                            <Route element={<OrganizationAccess />}>
+                                <Route path="/editor/orgs/:organization/settings" element={<Settings />} />
+                            </Route>
+                        </Route>
+                    </Routes>
+                </ApiBoundary>
             </TestAccountProvider>
         </ApiErrorContext>,
         async (output) => check(output, client),
-        { path: `/orgs/${access.organization.id}/settings${search}#${fragment}`, client }
+        { path: `/editor/orgs/${access.organization.id}/settings${search}#${fragment}`, client }
     );
     expect(errors).toEqual(expectedErrors);
 }

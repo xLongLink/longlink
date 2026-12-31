@@ -15,7 +15,7 @@ import {
 import { api } from '@/lib/api';
 import { useDialog, useSelection } from '@/lib/hooks/use-selection';
 import { isDeploying, type Solution, useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
-import type { OrganizationContext } from '@/platform/layouts/organization';
+import type { OrganizationContext } from '@/platform/layouts/organization-access';
 import * as permissions from '@/platform/permissions';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
 import DeploymentReview from '@/platform/routes/orgs/dialogs/deployment-review';
@@ -105,7 +105,7 @@ function SolutionRow(props: SolutionRowProps) {
         <TableRow>
             <TableCell>
                 <Stack gap={0} align="start">
-                    <Link href={`/orgs/${membership.organization.id}/solutions/${row.id}`}>{row.name}</Link>
+                    <Link href={`/editor/orgs/${membership.organization.id}/solutions/${row.id}`}>{row.name}</Link>
                     {Boolean(row.description) && (
                         <Text size="xs" tone="muted">
                             {row.description}

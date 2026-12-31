@@ -1,76 +1,72 @@
-import { useQuery } from '@tanstack/react-query';
-import { CardLayout } from '@xlonglink/core/layouts';
-import { Stack } from '@xlonglink/core/ui';
-import { Outlet, useParams } from 'react-router';
+import { useIsFetching, useQuery } from '@tanstack/react-query';
+import { DashboardLoading } from '@xlonglink/core/layouts';
+import { Spinner } from '@xlonglink/core/ui';
+import { Outlet, useLocation, useParams } from 'react-router';
+import type { z } from 'zod';
 
 import { ApiBoundary } from '@/components/api';
 import NotFoundLayout from '@/components/layouts/not-found';
-import { Home } from '@/components/ui/navigation';
 import { PageError } from '@/components/ui/utils';
 import { ApiError } from '@/lib/api';
-import { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
+import { zOrganizationTagResponse, zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import { apiQueryOptions } from '@/lib/react-query';
 
-import { organizationControls, OrganizationDashboard } from './organization';
+export type OrganizationContext = z.output<typeof zUserOrganizationMembership> & {
+    tags: z.output<typeof zOrganizationTagResponse>[] | undefined;
+    activeTag: z.output<typeof zOrganizationTagResponse> | undefined;
+};
 
-/** Resolves organization access before either organization or Solution pages mount. */
 export default function OrganizationAccess() {
     const { organization = '', solution } = useParams();
-    const solutionRoute = solution !== undefined;
-    const resource = solutionRoute ? 'solution' : 'organization';
-
+    const resource = solution ? 'solution' : 'organization';
     return (
-        <ApiBoundary
-            key={organization}
-            fallback={
-                solutionRoute ? (
-                    <>
-                        <title>Solution | LongLink</title>
-                        <CardLayout loading="Loading solution" />
-                    </>
-                ) : (
-                    <CardLayout {...organizationControls({ id: organization })} loading="Loading organization" />
-                )
-            }
-            fallbackRender={({ error }) => {
-                const content =
+        <main data-editor-settings={solution ? undefined : ''} className="flex min-w-0 grow flex-col">
+            <ApiBoundary
+                key={organization}
+                fallback={<DashboardLoading label={`Loading ${resource}`} />}
+                fallbackRender={({ error }) =>
                     error instanceof ApiError && error.status === 404 ? (
                         <NotFoundLayout />
                     ) : (
-                        <>
-                            {solutionRoute && <title>Solution | LongLink</title>}
-                            <PageError
-                                description={`We couldn't load this ${resource}.`}
-                                title={`Unable to load ${resource}`}
-                            />
-                        </>
-                    );
-
-                return solutionRoute ? (
-                    content
-                ) : (
-                    <CardLayout {...organizationControls({ id: organization })} sidebarHeader={<Home />}>
-                        <Stack fill container={1056} gap={8} padding={2}>
-                            {content}
-                        </Stack>
-                    </CardLayout>
-                );
-            }}
-        >
-            <OrganizationMembership organization={organization} solutionRoute={solutionRoute} />
-        </ApiBoundary>
+                        <PageError
+                            description={`We couldn't load this ${resource}.`}
+                            title={`Unable to load ${resource}`}
+                        />
+                    )
+                }
+            >
+                <Membership base={`/api/v1/organizations/${encodeURIComponent(organization)}`} solution={!!solution} />
+            </ApiBoundary>
+        </main>
     );
 }
 
-/** Supplies the resolved membership to the active route branch. */
-function OrganizationMembership({ organization, solutionRoute }: { organization: string; solutionRoute: boolean }) {
+function Membership({ base, solution }: { base: string; solution: boolean }) {
     const { data: membership } = useQuery({
-        ...apiQueryOptions(`/api/v1/organizations/${encodeURIComponent(organization)}`, zUserOrganizationMembership),
+        ...apiQueryOptions(base, zUserOrganizationMembership),
         staleTime: 1000,
         throwOnError: (_error, query) => query.state.data === undefined
     });
-
-    if (!solutionRoute) return <OrganizationDashboard organization={organization} membership={membership} />;
-
-    return membership ? <Outlet context={membership} /> : <CardLayout loading="Loading solution" />;
+    const { data: tags } = useQuery({
+        ...apiQueryOptions(`${base}/tags`, zOrganizationTagResponse.array()),
+        enabled: !!membership && !solution,
+        staleTime: 1000,
+        throwOnError: (_error, query) => query.state.data === undefined
+    });
+    const fetching = useIsFetching({
+        predicate: ({ queryKey: [scope, path] }) =>
+            scope === 'api' && typeof path === 'string' && (path === base || path.startsWith(`${base}/`))
+    });
+    const location = useLocation();
+    if (!membership) return <DashboardLoading label={solution ? 'Loading solution' : 'Loading organization'} />;
+    const requested = new URLSearchParams(location.search).get('tag');
+    const activeTag = tags?.find((tag) => tag.id === requested) ?? tags?.[0];
+    return (
+        <>
+            {fetching > 0 && <Spinner label="Refreshing organization" />}
+            <ApiBoundary fallback={<DashboardLoading label={solution ? 'Loading solution' : 'Loading organization'} />}>
+                <Outlet key={membership.role} context={{ ...membership, tags, activeTag }} />
+            </ApiBoundary>
+        </>
+    );
 }

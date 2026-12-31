@@ -64,8 +64,7 @@ async function loadAccount(output: HTMLElement, { respond }: Requests) {
         await act(async () => {
             await vi.waitFor(() => {
                 expect(output.querySelector('main [aria-label="Loading organization"] svg')).not.toBeNull();
-                expect(output.querySelector('nav a') !== null).toBe(path === `${base}/tags`);
-                expect(output.querySelector('[data-sidebar="header"] button') !== null).toBe(path !== '/api/v1/me');
+                expect(output.querySelector('ul[aria-label="Solutions"]')).toBeNull();
             });
         });
         expect(output.querySelector('[aria-label="LongLink home"]')).toBeNull();
@@ -92,11 +91,10 @@ async function loadApps(output: HTMLElement, { respond }: Requests) {
         );
     });
     expect(output.querySelector('ul[aria-label="Solutions"] a')?.getAttribute('href')).toBe(
-        `/orgs/${membership.organization.id}/solutions/00000000-0000-4000-8000-000000000004`
+        `/editor/orgs/${membership.organization.id}/solutions/00000000-0000-4000-8000-000000000004`
     );
     expect(output.querySelector('main div[role="status"]')).toBeNull();
     expect(output.querySelectorAll('main')).toHaveLength(1);
-    expect(output.querySelector('[data-slot="avatar"]')).not.toBeNull();
 }
 
 it('keeps the loader visible as account, membership, navigation and solutions become available', async () => {

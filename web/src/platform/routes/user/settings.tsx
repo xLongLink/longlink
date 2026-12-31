@@ -7,7 +7,6 @@ import { useAuthenticatedUser, useUpdateUser } from '@/platform/hooks/use-user';
 
 import AppearanceSettings from './appearance';
 import Connections from './connections';
-import { UserDashboard } from './dashboard';
 import OrganizationManagement from './organization-management';
 
 export default function Settings() {
@@ -52,7 +51,7 @@ export default function Settings() {
     );
 
     return (
-        <UserDashboard label="Settings">
+        <main data-editor-settings="">
             <title>Account Settings | LongLink</title>
             <Stack gap={8}>
                 <Stack direction="horizontal" align="center" gap={3}>
@@ -92,6 +91,6 @@ export default function Settings() {
                     ]}
                 />
             </Stack>
-        </UserDashboard>
+        </main>
     );
 }
