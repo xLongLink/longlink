@@ -8,26 +8,58 @@ function uri(path: string): Resource {
     return { authority: 'server', path, with: (change) => uri(change.path) };
 }
 
-function setup(send: (request: Operation) => Promise<Reply>) {
+function setup(reply: (request: Operation) => Reply) {
     const events: unknown[] = [];
-    const socket = { send };
+    const socket = { send: (request: Operation) => Promise.try(reply, request) };
     const engine = {
         Event: { None: undefined },
         Emitter: class<T> {
             event = undefined;
-            fire(value: T) { events.push(value); }
+            fire(value: T) {
+                events.push(value);
+            }
         },
         files: {
-            capabilities: 0, file: 1, directory: 2, added: 1, updated: 2, deleted: 3,
-            errors: {}, createError: (message: string) => new Error(message)
+            capabilities: 0,
+            file: 1,
+            directory: 2,
+            added: 1,
+            updated: 2,
+            deleted: 3,
+            errors: {},
+            createError: (message: string) => new Error(message)
         }
     };
     return { ...workspaceFiles(engine, uri('/root'), () => socket), events, socket };
 }
 
+test('symbol search resolves complete hits inside the workspace and skips oversized queries', async () => {
+    const queries: string[] = [];
+    const { symbols } = setup((request) => {
+        if (request.op !== 'search' || !request.symbols) throw new Error('Expected a symbol search');
+        queries.push(request.symbols);
+        return {
+            hits: [
+                { path: 'src/app.ts', text: 'start', line: 0, start: 0, end: 5 },
+                { path: 'src/other.ts', text: 'start' }
+            ],
+            limited: false
+        };
+    });
+
+    const matches = await symbols('start');
+    const oversized = await symbols('x'.repeat(257));
+
+    expect(matches).toMatchObject([
+        { uri: { authority: 'server', path: '/root/src/app.ts' }, name: 'start', line: 0, start: 0, end: 5 }
+    ]);
+    expect(oversized).toEqual([]);
+    expect(queries).toEqual(['start']);
+});
+
 test('reconnect batches listings and reports missed changes after publishing', async () => {
     const requests: Operation[] = [];
-    const { provider, refresh, socket, events } = setup(async (request) => {
+    const { provider, refresh, socket, events } = setup((request) => {
         requests.push(request);
         if (request.op === 'list') return { entries: [{ name: 'old', directory: false }] };
         if (request.op === 'refresh') return { listings: [['new'], null] };
@@ -49,8 +81,11 @@ test('reconnect batches listings and reports missed changes after publishing', a
 });
 
 test('a directory move preserves save conflicts and frees the old path without touching siblings', async () => {
-    const disk = new Map([['src/sub/file', 'original'], ['src-other/file', 'sibling']]);
-    const { provider } = setup(async (request) => {
+    const disk = new Map([
+        ['src/sub/file', 'original'],
+        ['src-other/file', 'sibling']
+    ]);
+    const { provider } = setup((request) => {
         if (request.op === 'bytes') return { revision: disk.get(request.path)!, data: 'YQ==' };
         if (request.op === 'rename') {
             disk.delete('src/sub/file');
@@ -60,7 +95,8 @@ test('a directory move preserves save conflicts and frees the old path without t
             return { ok: true };
         }
         if (request.op === 'put') {
-            if (request.revision !== undefined && request.revision !== disk.get(request.path)) throw new WorkspaceError('Conflict', 'ESTALE');
+            if (request.revision !== undefined && request.revision !== disk.get(request.path))
+                throw new WorkspaceError('Conflict', 'ESTALE');
             return { revision: 'saved' };
         }
         throw new Error('Unexpected request');
@@ -68,7 +104,8 @@ test('a directory move preserves save conflicts and frees the old path without t
     await provider.readFile(uri('/root/src/sub/file'));
     await provider.readFile(uri('/root/src-other/file'));
     await provider.rename(uri('/root/src'), uri('/root/moved'));
-    const save = (path: string) => provider.writeFile(uri('/root/' + path), new Uint8Array(), { create: false, overwrite: true });
+    const save = (path: string) =>
+        provider.writeFile(uri('/root/' + path), new Uint8Array(), { create: false, overwrite: true });
     await expect(save('moved/sub/file')).rejects.toThrow('Conflict');
     await expect(save('src-other/file')).rejects.toThrow('Conflict');
     await save('src/sub/file');
@@ -76,7 +113,7 @@ test('a directory move preserves save conflicts and frees the old path without t
 
 test('a watcher deletion before the rename reply still restores watches at the new path', async () => {
     const listed: string[] = [];
-    const { provider, socket, onChange, refresh } = setup(async (request) => {
+    const { provider, socket, onChange, refresh } = setup((request) => {
         if (request.op === 'list') {
             return { entries: [] };
         }
@@ -100,7 +137,7 @@ test('a watcher deletion before the rename reply still restores watches at the n
 
 test('save as skips the preflight read and protects the next save with the returned revision', async () => {
     const revisions: (string | undefined)[] = [];
-    const { provider } = setup(async (request) => {
+    const { provider } = setup((request) => {
         if (request.op !== 'put') throw new Error('Unexpected preflight');
         revisions.push(request.revision);
         return { revision: 'saved' };
