@@ -250,6 +250,10 @@ export interface IWorkbenchConstructionOptions {
     readonly workspaceProvider?: IWorkspaceProvider;
     readonly onReady?: (hasDirty: () => boolean) => void;
     readonly projectsView?: (container: HTMLElement) => void;
+    readonly platformAccount?: EventTarget & {
+        readonly user?: { name: string; email: string; avatar: string };
+        signOut(): Promise<void>;
+    };
     readonly workspaceChats?: {
         agent: boolean;
         request(change?: ChatRequest): Promise<WorkspaceChat[]>;

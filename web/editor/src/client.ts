@@ -1,3 +1,4 @@
+import type { PlatformAccount } from './account';
 import { configurationDefaults, loadEngine, open, type Session } from './workbench';
 
 declare global {
@@ -5,6 +6,7 @@ declare global {
 }
 
 export interface WorkspaceFrame extends HTMLIFrameElement {
+    account?: PlatformAccount;
     boot?: (start: (session: Session) => Promise<void>) => void;
     reload?: () => void;
 }
@@ -20,6 +22,7 @@ if (frame?.boot) {
     const view = parent.document.querySelector('main')!;
     const style = parent.document.querySelector('#project-styles')!;
     engine.create(document.body, {
+        platformAccount: frame.account,
         configurationDefaults,
         workspaceProvider: { trusted: false, open: () => Promise.resolve(false) },
         projectsView: (container: HTMLElement) => {
