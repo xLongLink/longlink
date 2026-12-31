@@ -81,7 +81,7 @@
       "required": ["name", "status"],
       "properties": {
         "name": { "type": "string", "pattern": "^[^\\\\/\\u0000]+$" }, "terminal": { "type": "boolean" },
-        "editor": { "type": "integer", "minimum": 1, "default": 12 },
+        "editor": { "type": "integer", "minimum": 1, "default": 13 },
         "chats": { "enum": ["storage", "opencode"] },
         "gridcraft": { "type": "boolean" },
         "status": { "enum": ["running", "idle"] }
@@ -101,6 +101,10 @@
     "request": {
       "title": "Operation",
       "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["op", "path"],
+          "properties": { "op": { "const": "configuration" }, "path": { "type": "string" } }
+        },
         {
           "type": "object", "additionalProperties": false, "required": ["op", "sample"],
           "properties": { "op": { "const": "detect" }, "sample": { "type": "string", "maxLength": 10000 } }
@@ -201,6 +205,21 @@
     "reply": {
       "title": "Reply",
       "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["configuration"],
+          "properties": {
+            "configuration": {
+              "type": "object", "propertyNames": { "enum": ["settings","tasks","launch","mcp"] },
+              "additionalProperties": {
+                "type": "object", "additionalProperties": false, "required": ["revision","values"],
+                "properties": {
+                  "revision": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+                  "values": { "type": "object" }
+                }
+              }
+            }
+          }
+        },
         {
           "type": "object", "additionalProperties": false, "required": ["result"],
           "properties": { "result": {} }

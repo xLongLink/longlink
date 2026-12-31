@@ -229,7 +229,7 @@ test('discovery and opening require credentials and an allowed origin', async ()
     await expect(send(await connect(), { token: 'wrong', workspace: 'project' })).rejects.toThrow('closed');
     await expect(send(await connect(), { token, workspace: 'unknown' })).rejects.toThrow('closed');
     await expect(connect('terminal')).rejects.toBeDefined();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 12 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 13 });
 });
 
 test('the hosted editor can connect to the local workspace with a token', async () => {
@@ -446,6 +446,25 @@ async function searchWorkspace(query: object) {
     });
     return response.json();
 }
+
+test('folder configuration reads JSONC together, skips symlinks and preserves disk revision checks', async () => {
+    await start();
+    const ws = await open();
+    const request = { op: 'configuration', path: '.vscode' };
+    expect(await send(ws, request)).toEqual({ configuration: {} });
+    const folder = join(dir, 'project/.vscode');
+    mkdirSync(folder);
+    const text = '\uFEFF{ // folder override\n "editor.tabSize": 8, }';
+    writeFileSync(join(folder, 'settings.json'), text);
+    writeFileSync(join(folder, 'tasks.json'), '{"tasks":[{"label":"test"}]}');
+    symlinkSync('settings.json', join(folder, 'launch.json'));
+    const revision = (await file('.vscode/settings.json')).headers.get('etag')!.slice(1, -1);
+    expect(await send(ws, request)).toEqual({ configuration: {
+        settings: { values: { 'editor.tabSize': 8 }, revision },
+        tasks: { values: { tasks: [{ label: 'test' }] }, revision: expect.any(String) }
+    } });
+    expect(await send(ws, { ...request, path: '../.vscode' })).toHaveProperty('error');
+});
 
 test('language detection uses the unsaved sample and declines short fragments', async () => {
     await start();
@@ -704,7 +723,7 @@ function disconnect(ws: WebSocket, code = 1000) {
 
 test('keeps discovery compatible with strict clients until they request session support', async () => {
     await start();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 12 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 13 });
 });
 
 test('reattaches a detached task, replays output and preserves shell state without relaunching', async () => {

@@ -246,7 +246,7 @@ export class WorkspaceService
 
     constructor(
         { remoteAuthority, configurationCache }: { remoteAuthority?: string; configurationCache: IConfigurationCache },
-        environmentService: IBrowserWorkbenchEnvironmentService,
+        private readonly environmentService: IBrowserWorkbenchEnvironmentService,
         private readonly userDataProfileService: IUserDataProfileService,
         private readonly userDataProfilesService: IUserDataProfilesService,
         private readonly fileService: IFileService,
@@ -1728,7 +1728,9 @@ export class WorkspaceService
                         this.fileService,
                         this.uriIdentityService,
                         this.logService,
-                        this.configurationCache
+                        this.configurationCache,
+                        [],
+                        folder.uri.scheme === 'vswork' ? this.environmentService.options?.workspaceConfiguration : undefined
                     );
                     folderConfiguration.addRelated(
                         folderConfiguration.onDidChange(() => this.onWorkspaceFolderConfigurationChanged(folder))

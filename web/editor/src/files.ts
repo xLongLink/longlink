@@ -104,6 +104,21 @@ export function workspaceFiles(
         );
     }
 
+    async function configuration(folder: Resource) {
+        const path = relative(folder);
+        const reply = await session().send({ op: 'configuration', path });
+        if (!('configuration' in reply)) throw new Error('Missing workspace configuration.');
+        known.set(path, 'listed');
+        const result: Record<string, Record<string, unknown>> = {};
+        for (const [key, { revision, values }] of Object.entries(reply.configuration)) {
+            const file = `${path}/${key}.json`;
+            seen(file);
+            if (!revisions.has(file)) revisions.set(file, revision);
+            result[key] = values;
+        }
+        return result;
+    }
+
     async function packages(folder: Resource) {
         const reply = await session().send({ op: 'packages', path: relative(folder) });
         if (!('packages' in reply)) throw new Error('Missing package versions.');
@@ -242,5 +257,5 @@ export function workspaceFiles(
             if (pending.length) changes.fire(pending);
         };
     }
-    return { provider, relative, find, symbols, packages, filmMedia, importSpreadsheet, onChange, refresh };
+    return { provider, relative, find, symbols, packages, configuration, filmMedia, importSpreadsheet, onChange, refresh };
 }

@@ -68,6 +68,7 @@ export async function open(session: Session) {
             ? { ...configurationDefaults, 'terminal.integrated.hideOnStartup': 'whenEmpty' }
             : configurationDefaults,
         workspaceFileSystem: files.provider,
+        workspaceConfiguration: files.configuration,
         workspaceDiff: (input: DiffRequest) => connection().diff(input),
         workspaceChats: workspaceChats(origin, secret, workspace.chats),
         workspaceGit: workspace.terminal ? workspaceGit(connection, files.relative) : undefined,
