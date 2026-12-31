@@ -38,7 +38,7 @@ type Transport = Pick<Connection, 'send'>;
 export function workspaceFiles(
     engine: Pick<Engine, 'files' | 'Emitter' | 'Event'>,
     root: Resource,
-    session: () => Pick<Connection, 'send' | 'file'>
+    session: () => Pick<Connection, 'send' | 'file' | 'filmMedia'>
 ) {
     const { files } = engine;
     const changes = new engine.Emitter<Change[]>();
@@ -112,14 +112,7 @@ export function workspaceFiles(
 
     async function filmMedia(uri: Resource, backup?: Uint8Array) {
         const path = relative(uri);
-        const reply = await request({
-            op: 'filmMedia',
-            path,
-            backup: backup?.toBase64(),
-            revision: revisions.get(path)
-        });
-        if (!('clips' in reply)) throw new Error('Missing FilmCraft media list.');
-        return reply.clips;
+        return session().filmMedia(path, revisions.get(path), backup);
     }
 
     async function importSpreadsheet(uri: Resource) {

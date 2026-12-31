@@ -10,7 +10,11 @@ function uri(path: string): Resource {
 
 function setup(reply: (request: Operation) => Reply, file: (request: FileRequest) => { revision: string; data: Uint8Array<ArrayBuffer> } = () => { throw new Error('Unexpected file request'); }) {
     const events: unknown[] = [];
-    const socket = { send: (request: Operation) => Promise.try(reply, request), file: (request: FileRequest) => Promise.try(file, request) };
+    const socket = {
+        send: (request: Operation) => Promise.try(reply, request),
+        file: (request: FileRequest) => Promise.try(file, request),
+        async filmMedia(): Promise<never> { throw new Error('Unexpected film project'); }
+    };
     const engine = {
         Event: { None: undefined },
         Emitter: class<T> {
