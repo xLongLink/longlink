@@ -1,7 +1,7 @@
 name: PR labels
 
 on:
-    pull_request_target:
+    pull_request:
         types: [opened, edited, reopened]
 
 permissions: {}
@@ -12,6 +12,7 @@ concurrency:
 
 jobs:
     label:
+        if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
         runs-on: ubuntu-24.04
         timeout-minutes: 5
 

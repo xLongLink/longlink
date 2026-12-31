@@ -2,15 +2,6 @@ name: IDE tests
 
 on:
     pull_request:
-        paths:
-            - 'ide/**'
-            - 'web/editor/build/validators.ts'
-            - 'web/editor/src/protocol.d.ts'
-            - 'web/editor/src/validators.js'
-            - 'web/editor/package.json'
-            - 'web/editor/bun.lock'
-            - 'LICENSE'
-            - '.github/workflows/test-ide.yml'
     workflow_dispatch:
     workflow_call:
 
@@ -22,7 +13,33 @@ concurrency:
     cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+    changes:
+        name: Detect IDE changes
+        if: github.event_name == 'pull_request'
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        permissions:
+            pull-requests: read
+        outputs:
+            ide: ${{ steps.changes.outputs.ide }}
+        steps:
+            - id: changes
+              uses: dorny/paths-filter@v4.0.3
+              with:
+                  filters: |
+                      ide:
+                          - 'ide/**'
+                          - 'web/editor/build/validators.ts'
+                          - 'web/editor/src/protocol.d.ts'
+                          - 'web/editor/src/validators.js'
+                          - 'web/editor/package.json'
+                          - 'web/editor/bun.lock'
+                          - 'LICENSE'
+                          - '.github/workflows/test-ide.yml'
+
     ide-tests:
+        needs: changes
+        if: ${{ !cancelled() && needs.changes.outputs.ide != 'false' }}
         runs-on: ubuntu-24.04
         timeout-minutes: 10
         steps:
