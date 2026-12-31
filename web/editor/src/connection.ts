@@ -16,7 +16,7 @@ export function endpoint(address: string) {
 }
 
 export async function discover(address: string, token: string): Promise<Workspace> {
-    const response = await fetch(`${address}/v1/workspace?editor&sessions&chats`, {
+    const response = await fetch(`${address}/v1/workspace?chats`, {
         headers: { Authorization: `Bearer ${token}` },
         signal: AbortSignal.timeout(8000),
         redirect: 'error'
@@ -26,7 +26,7 @@ export async function discover(address: string, token: string): Promise<Workspac
     }
     const data: unknown = await response.json();
     if (!isWorkspace(data)) throw new Error('Invalid workspace response.');
-    if (data.editor !== 2) throw new Error('Update longlink-ide and reconnect to open this workspace.');
+    if (data.editor !== 6) throw new Error('Update longlink-ide and reconnect to open this workspace.');
     return data;
 }
 
@@ -74,14 +74,21 @@ export class WorkspaceError extends Error {
     }
 }
 
+export type FileRequest = { path: string } & (
+    | { op: 'bytes' }
+    | { op: 'importSpreadsheet' }
+    | { op: 'put'; create: boolean; overwrite: boolean; revision?: string; data: Uint8Array }
+);
+
 export class Connection {
+    private readonly closed = new AbortController();
     private readonly socket: WebSocket;
     readonly initial: Promise<Reply>;
     private queue: Promise<unknown>;
     onChange?: (path: string, deleted: boolean) => void;
     private pending?: { resolve: (reply: Reply) => void; reject: (error: Error) => void };
 
-    constructor(address: string, credentials: Credentials, onClose: (event: CloseEvent) => void) {
+    constructor(private readonly address: string, private readonly credentials: Credentials, onClose: (event: CloseEvent) => void) {
         this.socket = openSocket(address, 'workspace', credentials);
         this.socket.onmessage = (event: MessageEvent<string>) => {
             try {
@@ -98,6 +105,7 @@ export class Connection {
             }
         };
         this.socket.onclose = (event) => {
+            this.closed.abort();
             this.pending?.reject(new Error('Connection closed.'));
             onClose(event);
         };
@@ -105,16 +113,67 @@ export class Connection {
         this.queue = this.initial;
     }
 
-    send(message: Operation) {
-        const result = this.queue.then(() => this.request(message));
+    send(message: Operation, signal?: AbortSignal) {
+        if (message.op === 'search') return this.search(message, signal);
+        return this.enqueue(() => this.request(message));
+    }
+
+    private async search(message: Extract<Operation, { op: 'search' }>, signal?: AbortSignal) {
+        const signals = [this.closed.signal, AbortSignal.timeout(15000)];
+        if (signal) signals.push(signal);
+        const response = await fetch(`${this.address}/v1/search`, {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${this.credentials.token}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify(message),
+            redirect: 'error',
+            signal: AbortSignal.any(signals)
+        });
+        const reply: unknown = await response.json();
+        if (!isReply(reply)) throw new Error('Unexpected server response.');
+        if ('error' in reply) throw new WorkspaceError(reply.error, reply.code);
+        if (!response.ok || !('hits' in reply)) throw new Error('Unexpected server response.');
+        return reply;
+    }
+
+    private enqueue<T>(run: () => Promise<T>) {
+        const result = this.queue.then(run);
         this.queue = result.catch(() => {});
         return result;
     }
 
+    file(message: FileRequest) {
+        const transfer = () => this.transfer(message);
+        return message.op === 'put' ? this.enqueue(transfer) : this.queue.then(transfer);
+    }
+
+    private async transfer(message: FileRequest) {
+        const url = new URL('/v1/file', this.address);
+        url.searchParams.set('path', message.path);
+        const headers = new Headers({ Authorization: `Bearer ${this.credentials.token}` });
+        if (message.op === 'importSpreadsheet') url.searchParams.set('xlsx', 'true');
+        if (message.op === 'put') {
+            url.searchParams.set('create', String(message.create));
+            url.searchParams.set('overwrite', String(message.overwrite));
+            if (message.revision) headers.set('If-Match', `"${message.revision}"`);
+        }
+        const response = await fetch(url, {
+            headers, redirect: 'error',
+            signal: AbortSignal.any([this.closed.signal, AbortSignal.timeout(15000)]),
+            ...(message.op === 'put' && { method: 'PUT', body: new Uint8Array(message.data) })
+        });
+        if (!response.ok) {
+            const error: unknown = await response.json().catch(() => null);
+            if (isReply(error) && 'error' in error) throw new WorkspaceError(error.error, error.code);
+            throw new Error(`File transfer failed (${response.status}).`);
+        }
+        const revision = /^"([a-f0-9]{64})"$/.exec(response.headers.get('etag') ?? '')?.[1];
+        if (!revision) throw new Error('Missing file revision.');
+        return { revision, data: new Uint8Array(await response.arrayBuffer()) };
+    }
+
     private async request(message?: Operation) {
         if (this.socket.readyState > WebSocket.OPEN) throw new Error('Workspace unavailable. Try again.');
-        const git = message && ['git', 'stage', 'unstage', 'status'].includes(message.op);
-        const timer = setTimeout(() => this.close(), git ? 70000 : 15000);
+        const timer = setTimeout(() => this.close(), message?.op === 'git' ? 70000 : 15000);
         try {
             return await new Promise<Reply>((resolve, reject) => {
                 this.pending = { resolve, reject };

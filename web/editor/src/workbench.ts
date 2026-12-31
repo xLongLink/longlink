@@ -61,7 +61,7 @@ export async function open(session: Session) {
     if (!remote) return;
     const { origin, secret, workspace } = project;
     const { folderUri, credentials, files, connection, reconnect, current } = remote;
-    const terminals = workspace.sessions ? workspaceTerminals(engine, origin, credentials, current) : undefined;
+    const terminals = workspace.terminal ? workspaceTerminals(engine, origin, credentials, current) : undefined;
     start(engine, folderUri, session, {
         // Avoid launching an extra default shell while the saved panel is being restored.
         configurationDefaults: terminals?.restoring
@@ -73,6 +73,7 @@ export async function open(session: Session) {
         filmMedia: files.filmMedia,
         workspaceSearch: files.find,
         workspaceSymbols: files.symbols,
+        workspacePackages: files.packages,
         importSpreadsheet: workspace.gridcraft ? files.importSpreadsheet : undefined,
         workspaceTerminal: terminals?.create,
         workspaceProcesses: terminals?.manager,

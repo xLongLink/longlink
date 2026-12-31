@@ -54,12 +54,8 @@
       "required": ["name", "status"],
       "properties": {
         "name": { "type": "string", "pattern": "^[^\\\\/\\u0000]+$" }, "terminal": { "type": "boolean" },
-        "sessions": { "type": "boolean" }, "compactReads": { "type": "boolean" },
-        "branchChoices": { "type": "boolean" },
-        "gitSnapshots": { "type": "boolean" },
         "editor": { "type": "integer", "minimum": 1 },
         "chats": { "enum": ["storage", "opencode"] },
-        "searchFilters": { "type": "boolean" },
         "gridcraft": { "type": "boolean" },
         "status": { "enum": ["running", "idle"] }
       }
@@ -96,17 +92,9 @@
           "title": "GitRequest", "type": "object", "additionalProperties": false, "required": ["op","action","path"],
           "properties": {
             "op": { "const": "git" },
-            "action": { "enum": ["status","stage","unstage","diff","staged","head","index","history","blame","branches","branchChoices","create","switch","deleteBranch","commit","discard","fetch","pull","push","merge","ours","theirs"] },
-            "grouped": { "type": "boolean" },
+            "action": { "enum": ["status","stage","unstage","diff","staged","head","index","history","blame","branchChoices","create","switch","deleteBranch","commit","discard","fetch","pull","push","merge","ours","theirs"] },
             "path": { "type": "string" },
-            "outputOnly": { "type": "boolean" },
             "value": { "type": "string", "maxLength": 16384 }
-          }
-        },
-        {
-          "type": "object", "additionalProperties": false, "required": ["op","path"],
-          "properties": {
-            "op": { "enum": ["status", "stage", "unstage"] }, "path": { "type": "string" }
           }
         },
         {
@@ -119,7 +107,6 @@
             "ignoreGlobCase": { "type": "boolean" },
             "limit": { "type": "integer", "minimum": 0 },
             "symbols": { "type": "string", "maxLength": 256 },
-            "extensions": { "type": "array", "maxItems": 32, "items": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,32}$" } },
             "fuzzy": { "type": "string" },
             "pattern": { "type": "string" }, "regex": { "type": "boolean" },
             "word": { "type": "boolean" }, "sensitive": { "type": "boolean" },
@@ -140,7 +127,7 @@
           "type": "object", "additionalProperties": false,
           "required": ["op", "path"],
           "properties": {
-            "op": { "enum": ["stat", "bytes", "revision", "mkdir", "delete", "importSpreadsheet"] },
+            "op": { "enum": ["stat", "list", "mkdir", "delete", "packages"] },
             "path": { "type": "string" }
           }
         },
@@ -149,36 +136,6 @@
           "required": ["op", "path", "to"],
           "properties": {
             "op": { "const": "rename" }, "path": { "type": "string" }, "to": { "type": "string" }
-          }
-        },
-        {
-          "type": "object", "additionalProperties": false,
-          "required": ["op", "path", "data", "create", "overwrite"],
-          "properties": {
-            "op": { "const": "put" }, "path": { "type": "string" },
-            "create": { "type": "boolean" }, "overwrite": { "type": "boolean" },
-            "data": { "type": "string" }, "revision": { "type": "string" }
-          }
-        },
-        {
-          "type": "object", "additionalProperties": false,
-          "required": ["op", "path", "data", "revision"],
-          "properties": {
-            "op": { "const": "write" }, "path": { "type": "string" },
-            "data": { "type": "string" }, "revision": { "type": ["string", "null"] }
-          }
-        },
-        {
-          "type": "object", "additionalProperties": false,
-          "required": ["op", "path"],
-          "properties": { "op": { "enum": ["list", "read"] }, "path": { "type": "string" } }
-        },
-        {
-          "type": "object", "additionalProperties": false,
-          "required": ["op", "path", "text", "revision"],
-          "properties": {
-            "op": { "const": "save" }, "path": { "type": "string" },
-            "text": { "type": "string" }, "revision": { "type": "string" }
           }
         }
       ]
@@ -211,6 +168,10 @@
           }
         },
         {
+          "type": "object", "additionalProperties": false, "required": ["packages"],
+          "properties": { "packages": { "type": "object", "additionalProperties": { "type": "string" } } }
+        },
+        {
           "type": "object", "additionalProperties": false, "required": ["clips"],
           "properties": { "clips": { "type": "array", "items": { "type": "string", "pattern": "^[^/\\\\:\\u0000]+\\.[a-zA-Z0-9]+$" } } }
         },
@@ -235,24 +196,6 @@
                   "state": { "type": "string" },
                   "original": { "enum": ["head","index","empty"] },
                   "modified": { "enum": ["working","index","empty"] }
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "GitResult", "type": "object", "additionalProperties": false, "required": ["changes"],
-          "properties": {
-            "branch": { "type": "string" },
-            "output": { "type": "string" },
-            "changes": {
-              "type": "array",
-              "items": {
-                "type": "object", "title": "GitChange", "additionalProperties": false,
-                "required": ["path","index","working"],
-                "properties": {
-                  "path": { "type": "string", "not": { "pattern": "(^|/)\\.\\.(/|$)" } },
-                  "index": { "type": "string" }, "working": { "type": "string" }
                 }
               }
             }
@@ -286,11 +229,6 @@
         },
         {
           "type": "object", "additionalProperties": false,
-          "required": ["revision"],
-          "properties": { "data": { "type": "string" }, "revision": { "type": "string" } }
-        },
-        {
-          "type": "object", "additionalProperties": false,
           "required": ["ok"], "properties": { "ok": { "const": true } }
         },
         {
@@ -306,10 +244,6 @@
               }
             }
           }
-        },
-        {
-          "type": "object", "additionalProperties": false, "required": ["text", "revision"],
-          "properties": { "text": { "type": "string" }, "revision": { "type": "string" } }
         },
         {
           "type": "object", "additionalProperties": false, "required": ["error"],

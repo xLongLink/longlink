@@ -9,7 +9,7 @@ import { workspaceRoot } from './cli';
 import { createChats, openCodeMode } from './chats';
 import { createProcesses } from './processes';
 import type { Credentials, Operation, TerminalInput, Workspace } from './protocol';
-import { createWorkspace } from './workspace';
+import { binaryLimit, createWorkspace } from './workspace';
 
 type Client = ServerWebSocket<{
     pending?: boolean;
@@ -67,16 +67,10 @@ function operation(value: unknown): value is Operation {
     switch (value.op) {
         case 'processes':
             return terminals && (!value.action || !!value.id);
-        case 'importSpreadsheet':
-            return !!gridcraft;
         case 'git':
             return terminals && (!value.value || (value.value.length <= 16384 && !value.value.includes('\0')));
-        case 'status':
-        case 'stage':
-        case 'unstage':
-            return terminals;
         case 'search':
-            if (value.symbols !== undefined) return value.fuzzy === undefined && value.pattern === undefined && !value.extensions;
+            if (value.symbols !== undefined) return value.fuzzy === undefined && value.pattern === undefined;
             return value.fuzzy === undefined
                 ? !value.pattern || value.pattern.length < 8192
                 : value.pattern === undefined && value.fuzzy.length < 8192;
@@ -88,7 +82,7 @@ function operation(value: unknown): value is Operation {
 const server = Bun.serve<Client['data']>({
     hostname: '127.0.0.1',
     port: Number(Bun.env.PORT ?? 8787),
-    maxRequestBodySize: 512 * 1024,
+    maxRequestBodySize: binaryLimit,
     async fetch(req, server) {
         const { pathname: path, searchParams } = new URL(req.url);
         const from = req.headers.get('origin');
@@ -97,7 +91,9 @@ const server = Bun.serve<Client['data']>({
         }
         const headers = {
             'Access-Control-Allow-Origin': origin,
-            'Access-Control-Allow-Headers': 'Authorization',
+            'Access-Control-Allow-Headers': 'Authorization, Content-Type, If-Match',
+            'Access-Control-Allow-Methods': 'GET, PUT, POST, OPTIONS',
+            'Access-Control-Expose-Headers': 'ETag',
             'Cache-Control': 'no-store'
         };
         if (req.method === 'OPTIONS') {
@@ -116,31 +112,40 @@ const server = Bun.serve<Client['data']>({
         if (req.headers.get('authorization') !== `Bearer ${token}`) {
             return new Response(null, { status: 401, headers });
         }
-        if (path === '/v1/chats') {
-            server.timeout(req, 0);
-            chats ??= createChats(root, terminals);
+        if (path === '/v1/chats' || path === '/v1/file' || path === '/v1/search') {
             clearTimeout(shutdown);
             requests++;
-            return chats(req, headers).finally(() => {
+            try {
+                if (path === '/v1/file') return await workspace.file(req, searchParams, headers);
+                if (req.method === 'POST' && Number(req.headers.get('content-length') ?? Infinity) > 512 * 1024) {
+                    return new Response(null, { status: 413, headers });
+                }
+                if (path === '/v1/search') {
+                    if (req.method !== 'POST') return new Response(null, { status: 405, headers });
+                    const query: unknown = await req.json().catch(() => null);
+                    if (!operation(query) || query.op !== 'search') {
+                        return Response.json({ error: 'Invalid search.' }, { status: 400, headers });
+                    }
+                    return Response.json(await workspace.handle(query, req.signal), { headers });
+                }
+                server.timeout(req, 0);
+                chats ??= createChats(root, terminals);
+                return await chats(req, headers);
+            } finally {
                 requests--;
                 scheduleShutdown();
-            });
+            }
         }
-        if (path === '/v1/workspace' || path === '/v1/workspaces') {
+        if (path === '/v1/workspace') {
             const info: Workspace = {
                 name,
                 ...(searchParams.has('chats') && { chats: await openCodeMode(terminals) ? 'opencode' : 'storage' }),
-                ...(searchParams.has('searchFilters') && { searchFilters: true }),
-                ...(searchParams.has('editor') && { editor: 2 }),
-                ...(searchParams.has('compactReads') && { compactReads: true }),
+                editor: 6,
                 status: clients.size ? 'running' : 'idle',
                 ...(terminals && { terminal: true }),
-                ...(terminals && searchParams.has('branchChoices') && { branchChoices: true }),
-                ...(terminals && searchParams.has('gitSnapshots') && { gitSnapshots: true }),
-                ...(terminals && searchParams.has('sessions') && { sessions: true }),
                 ...(gridcraft && { gridcraft: true })
             };
-            return Response.json(path === '/v1/workspaces' ? [info] : info, { headers });
+            return Response.json(info, { headers });
         }
         return new Response(null, { status: 404, headers });
     },
@@ -183,7 +188,7 @@ const server = Bun.serve<Client['data']>({
                         else terminal.resize(value.columns, value.rows);
                         return;
                     }
-                } else if (!client.data.pending && operation(value)) {
+                } else if (!client.data.pending && operation(value) && value.op !== 'search') {
                     void send(client, value);
                     return;
                 }

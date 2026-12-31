@@ -71,6 +71,19 @@ async function open() {
     return ws;
 }
 
+function file(path: string, init: RequestInit = {}) {
+    const headers = new Headers(init.headers);
+    headers.set('Authorization', `Bearer ${token}`);
+    return fetch(`${url}v1/file?path=${encodeURIComponent(path)}`, { ...init, headers });
+}
+
+function put(path: string, body: BodyInit, create: boolean, overwrite: boolean, revision?: string) {
+    const headers = new Headers({ Authorization: `Bearer ${token}` });
+    if (revision) headers.set('If-Match', revision);
+    const params = new URLSearchParams({ path, create: String(create), overwrite: String(overwrite) });
+    return fetch(`${url}v1/file?${params}`, { method: 'PUT', headers, body });
+}
+
 async function state(query = '') {
     const response = await fetch(url + 'v1/workspace' + query, { headers: { Authorization: `Bearer ${token}` } });
     const result: unknown = await response.json();
@@ -137,14 +150,17 @@ test('rejects mixed operation fields and unavailable capabilities before dispatc
     expect(readFileSync(join(dir, 'project/note.txt'), 'utf8')).toBe('original');
 });
 
-test('revision-only reads protect overwrites without transferring file contents', async () => {
+test('binary transfers require authentication and protect changes by external tools', async () => {
     await start();
-    const ws = await open();
     const path = 'note.txt';
-    const revision = Bun.SHA256.hash('original', 'hex');
-    expect(await send(ws, { op: 'revision', path })).toEqual({ revision });
+    expect((await fetch(url + 'v1/file?path=note.txt')).status).toBe(401);
+    expect((await file(path, { headers: { Origin: 'https://untrusted.example' } })).status).toBe(403);
+    const read = await file(path);
+    expect(read.headers.get('Access-Control-Expose-Headers')).toContain('ETag');
+    expect(await read.text()).toBe('original');
+    const revision = read.headers.get('etag')!;
     writeFileSync(join(dir, 'project', path), 'external');
-    expect(await send(ws, { op: 'write', path, revision, data: 'YQ==' })).toMatchObject({ code: 'ESTALE' });
+    expect((await put(path, 'a', false, true, revision)).status).toBe(412);
     expect(readFileSync(join(dir, 'project', path), 'utf8')).toBe('external');
 });
 
@@ -175,15 +191,13 @@ test('film projects resolve unique sibling videos and respect the restored draft
 test('spreadsheet import converts an isolated copy without altering the original', async () => {
     const engine = join(import.meta.dir, 'gridcraft-fixture.sh');
     await start('persistent', '0', engine);
-    const ws = await open();
+    const headers = { Authorization: `Bearer ${token}` };
     const csv = 'Item,Price\nTea,17\n';
     writeFileSync(join(dir, 'project/data.csv'), csv);
-    expect(await send(ws, { op: 'importSpreadsheet', path: 'data.csv' })).toEqual({
-        revision: Bun.SHA256.hash(csv, 'hex'),
-        data: Buffer.from('converted').toString('base64')
-    });
+    const converted = await fetch(url + 'v1/file?path=data.csv&xlsx', { headers });
+    expect(await converted.text()).toBe('converted');
     expect(readFileSync(join(dir, 'project/data.csv'), 'utf8')).toBe(csv);
-    expect(await send(ws, { op: 'importSpreadsheet', path: 'note.txt' })).toHaveProperty('error');
+    expect((await fetch(url + 'v1/file?path=note.txt&xlsx', { headers })).status).toBe(422);
 });
 
 test('rejects multiple roots instead of exposing another workspace', async () => {
@@ -210,7 +224,7 @@ test('discovery and opening require credentials and an allowed origin', async ()
     await expect(send(await connect(), { token: 'wrong', workspace: 'project' })).rejects.toThrow('closed');
     await expect(send(await connect(), { token, workspace: 'unknown' })).rejects.toThrow('closed');
     await expect(connect('terminal')).rejects.toBeDefined();
-    expect(await state()).toEqual({ name: 'project', status: 'idle' });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 6 });
 });
 
 test('the hosted editor can connect to the local workspace with a token', async () => {
@@ -230,21 +244,19 @@ test('the hosted editor can connect to the local workspace with a token', async 
 
 test('the IDE enforces create, overwrite and stale revision policy in one operation', async () => {
     await start();
-    const ws = await open();
     const file = join(dir, 'project/report');
-    const put = { op: 'put', path: 'report', data: 'YQ==', create: false, overwrite: true };
-
-    expect(await send(ws, put)).toMatchObject({ code: 'ENOENT' });
-    const create = { ...put, create: true, overwrite: false };
-    expect(await send(ws, create)).toHaveProperty('revision');
-    expect(await send(ws, create)).toMatchObject({ code: 'EEXIST' });
-    expect(await send(ws, { ...put, data: 'Yg==' })).toHaveProperty('revision');
+    expect((await put('report', 'a', false, true)).status).toBe(404);
+    const create = await put('report', 'a', true, false);
+    expect(create.status).toBe(204);
+    const revision = create.headers.get('etag')!;
+    expect((await put('report', 'a', true, false)).status).toBe(409);
+    expect((await put('report', 'b', false, true, revision)).status).toBe(204);
     expect(readFileSync(file, 'utf8')).toBe('b');
-    expect(await send(ws, { ...put, revision: 'stale' })).toMatchObject({ code: 'ESTALE' });
+    expect((await put('report', 'a', false, true, revision)).status).toBe(412);
     expect(readFileSync(file, 'utf8')).toBe('b');
     rmSync(file);
-    expect(await send(ws, { ...put, create: true, revision: 'stale' })).toMatchObject({ code: 'ENOENT' });
-    expect(await send(ws, { ...put, create: true })).toHaveProperty('revision');
+    expect((await put('report', 'a', true, true, revision)).status).toBe(404);
+    expect((await put('report', 'a', true, true)).status).toBe(204);
     expect(readFileSync(file, 'utf8')).toBe('a');
 });
 
@@ -252,12 +264,11 @@ test('binary file operations preserve bytes and never replace a conflicting dest
     await start();
     const ws = await open();
     const path = 'docs/book.xlsx';
-    const data = 'AAH+/w==';
+    const data = Uint8Array.of(0, 1, 254, 255);
     expect(await send(ws, { op: 'mkdir', path: 'docs' })).toEqual({ ok: true });
-    const create = { op: 'write', path, data, revision: null };
-    expect(await send(ws, create)).toHaveProperty('revision');
-    expect(await send(ws, { ...create, data: '' })).toHaveProperty('error');
-    expect(await send(ws, { op: 'bytes', path })).toMatchObject({ data });
+    expect((await put(path, data, true, false)).status).toBe(204);
+    expect((await put(path, '', true, false)).status).toBe(409);
+    expect(await (await file(path)).bytes()).toEqual(data);
     expect(await send(ws, { op: 'stat', path })).toMatchObject({ directory: false, size: 4 });
     expect(await send(ws, { op: 'rename', path, to: 'note.txt' })).toHaveProperty('error');
     expect(await send(ws, { op: 'rename', path, to: 'book.xlsx' })).toEqual({ ok: true });
@@ -287,13 +298,12 @@ test.skipIf(process.platform === 'win32')(
         git('init', '-q');
         const path = '[notes] file.txt';
         writeFileSync(join(cwd, path), 'draft');
-        const status = await send(ws, { op: 'stage', path });
-        if (!status || typeof status !== 'object' || !('changes' in status)) {
-            throw new Error('No status');
-        }
-        expect(status.changes).toContainEqual({ path, index: 'A', working: ' ' });
+        const status = await send(ws, { op: 'git', action: 'stage', path });
+        expect(status).toMatchObject({ files: expect.arrayContaining([expect.objectContaining({ path, staged: true, state: 'A' })]) });
         expect(git('ls-files')).toBe(path + '\n');
-        expect(await send(ws, { op: 'unstage', path })).toHaveProperty('changes');
+        expect(await send(ws, { op: 'git', action: 'unstage', path })).toMatchObject({
+            files: expect.arrayContaining([expect.objectContaining({ path, staged: false })])
+        });
         expect(git('ls-files')).toBe('');
         expect(readFileSync(join(cwd, path), 'utf8')).toBe('draft');
     }
@@ -325,26 +335,23 @@ test('branch choices omit HEAD and do not include working tree status', async ()
     expect(await run('branchChoices')).toEqual({ output: 'topic/one\ntopic/two' });
     git('switch', '-q', 'topic/one');
     expect(await run('branchChoices')).toEqual({ output: 'main\ntopic/two' });
-    expect(await run('branches')).toMatchObject({ changes: [{ path: 'note.txt', working: 'M' }] });
+    expect(await run('status')).toMatchObject({ files: [{ path: 'note.txt', staged: false, state: 'M' }] });
 });
 
-test('compact history skips status while legacy requests still include working changes', async () => {
-    const { ws, run, note } = await repository();
+test('history omits unrelated working changes', async () => {
+    const { run, note } = await repository();
     writeFileSync(note, 'draft');
-    const request = { op: 'git', action: 'history', path: '', outputOnly: true };
-    expect(await send(ws, request)).toEqual({ output: expect.stringContaining('Original') });
-    expect(await run('history')).toMatchObject({ changes: [{ path: 'note.txt', working: 'M' }] });
+    expect(await run('history')).toEqual({ output: expect.stringContaining('Original') });
 });
 
 test('grouped status counts paths once and selects both comparisons for a partially staged file', async () => {
-    const { ws, cwd, note } = await repository();
+    const { run, cwd, note } = await repository();
     writeFileSync(note, 'staged\n');
-    const grouped = { op: 'git', grouped: true, outputOnly: true };
-    await send(ws, { ...grouped, action: 'stage', path: 'note.txt' });
+    await run('stage', undefined, 'note.txt');
     writeFileSync(note, 'working\n');
     writeFileSync(join(cwd, 'new.txt'), 'new');
 
-    const status = await send(ws, { ...grouped, action: 'status', path: '' });
+    const status = await run('status');
 
     expect(status).toMatchObject({ count: 2, files: expect.arrayContaining([
         { path: 'note.txt', staged: true, state: 'M', original: 'head', modified: 'index' },
@@ -382,7 +389,7 @@ test('compares the index and worktree separately and commits only staged content
 });
 
 test('merges local branches and leaves conflict resolution for review before staging', async () => {
-    const { ws, git, run, note } = await repository();
+    const { git, run, note } = await repository();
     expect(await run('create', 'topic')).toMatchObject({ branch: 'topic' });
     writeFileSync(note, 'topic\n');
     git('commit', '-qam', 'Incoming');
@@ -391,7 +398,7 @@ test('merges local branches and leaves conflict resolution for review before sta
     writeFileSync(note, 'main\n');
     git('commit', '-qam', 'Current');
     expect(await run('merge', 'topic')).toHaveProperty('error');
-    expect(await send(ws, { op: 'git', action: 'status', path: '', grouped: true })).toMatchObject({
+    expect(await run('status')).toMatchObject({
         count: 1, files: [{ path: 'note.txt', staged: false, state: 'U' }]
     });
     expect(git('status', '--porcelain')).toBe('UU note.txt');
@@ -412,30 +419,58 @@ test('pushes to origin, fetches without editing files, and fast-forwards on pull
     const remote = join(dir, 'remote.git');
     git('init', '--bare', '-b', 'main', remote);
     git('remote', 'add', 'origin', remote);
-    expect(await run('push')).toHaveProperty('changes');
+    expect(await run('push')).toHaveProperty('files');
     expect(git('--git-dir', remote, 'rev-parse', 'main')).toBe(git('rev-parse', 'HEAD'));
     const other = join(dir, 'other');
     git('clone', remote, other);
     writeFileSync(join(other, 'note.txt'), 'upstream');
     git('-C', other, '-c', 'user.name=Other', '-c', 'user.email=other@example.com', 'commit', '-am', 'Update');
     git('-C', other, 'push');
-    expect(await run('fetch')).toHaveProperty('changes');
+    expect(await run('fetch')).toHaveProperty('files');
     expect(git('show', 'origin/main:note.txt')).toBe('upstream');
     expect(readFileSync(note, 'utf8')).toBe('original');
-    expect(await run('pull')).toHaveProperty('changes');
+    expect(await run('pull')).toHaveProperty('files');
     expect(readFileSync(note, 'utf8')).toBe('upstream');
+});
+
+async function searchWorkspace(query: object) {
+    const response = await fetch(url + 'v1/search', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+        body: JSON.stringify(query)
+    });
+    return response.json();
+}
+
+test('package suggestions only expose top-level versions in the requested workspace folder', async () => {
+    await start();
+    const ws = await open();
+    const folder = join(dir, 'project/app');
+    mkdirSync(folder);
+    const lock = join(folder, 'package-lock.json');
+    const query = { op: 'packages', path: 'app' };
+    writeFileSync(lock, JSON.stringify({ packages: {
+        'node_modules/@org/lib': { version: '1.2.3', resolved: 'private' },
+        'node_modules/@org/lib/node_modules/nested': { version: '2.0.0' },
+        'node_modules/bad': { version: 42 }
+    } }));
+    expect(await send(ws, query)).toEqual({ packages: { '@org/lib': '1.2.3' } });
+    writeFileSync(lock, JSON.stringify({ dependencies: { old: { version: '4.0.0' } } }));
+    expect(await send(ws, query)).toEqual({ packages: { old: '4.0.0' } });
+    rmSync(lock);
+    symlinkSync(join(dir, 'project/note.txt'), lock);
+    expect(await send(ws, query)).toHaveProperty('error');
 });
 
 test('workspace symbol search filters declarations by language and returns editor positions', async () => {
     await start();
-    const ws = await open();
     const source = '// class Mock\nexport async function MakePost() {}\n';
     writeFileSync(join(dir, 'project/module.ts'), source);
     writeFileSync(join(dir, 'project/example.txt'), source);
-    expect(await send(ws, { op: 'search', path: '', extensions: ['ts', 'js'] })).toEqual({
+    expect(await searchWorkspace({ op: 'search', path: '', include: ['**/*.ts', '**/*.js'] })).toEqual({
         hits: [{ path: 'module.ts' }], limited: false
     });
-    expect(await send(ws, { op: 'search', path: '', symbols: 'mkp' })).toEqual({
+    expect(await searchWorkspace({ op: 'search', path: '', symbols: 'mkp' })).toEqual({
         hits: [{ path: 'module.ts', text: 'MakePost', line: 1, start: 22, end: 30 }],
         limited: false
     });
@@ -462,40 +497,39 @@ test('chat history requires authentication and rejects stale edits and disabled 
 
 test('search excludes directories before counting text matches and checking file existence', async () => {
     await start();
-    const ws = await open();
     const cwd = join(dir, 'project');
     mkdirSync(join(cwd, 'vendor'));
     writeFileSync(join(cwd, 'vendor/other.ts'), 'word '.repeat(10001));
     writeFileSync(join(cwd, 'app.TS'), 'word word');
     const query = { op: 'search', path: '', include: ['**/*.{js,ts}'], exclude: ['**/vendor'], ignoreGlobCase: true };
 
-    const text = await send(ws, { ...query, pattern: 'word', limit: 1 });
-    const files = await send(ws, { ...query, glob: 'app.*' });
+    const text = await searchWorkspace({ ...query, pattern: 'word', limit: 1 });
+    const files = await searchWorkspace({ ...query, glob: 'app.*' });
 
     expect(text).toMatchObject({ limited: true, hits: [{ path: 'app.TS', start: 0, end: 4 }] });
     expect(files).toEqual({ limited: false, hits: [{ path: 'app.TS' }] });
-    expect(await send(ws, { ...query, limit: 0 })).toEqual({ limited: true, hits: [] });
-    expect(await send(ws, { ...query, limit: 0, ignoreGlobCase: false })).toEqual({ limited: false, hits: [] });
+    expect(await searchWorkspace({ ...query, limit: 0 })).toEqual({ limited: true, hits: [] });
+    expect(await searchWorkspace({ ...query, limit: 0, ignoreGlobCase: false })).toEqual({ limited: false, hits: [] });
 });
 
 test('file search filters relative paths in order before returning results', async () => {
     await start();
-    const ws = await open();
     mkdirSync(join(dir, 'project/src'));
     writeFileSync(join(dir, 'project/src/İndex.ts'), '');
     writeFileSync(join(dir, 'project/src/exit.ts'), '');
-    expect(await send(ws, { op: 'search', path: '', fuzzy: 'SİX' })).toEqual({
+    expect(await searchWorkspace({ op: 'search', path: '', fuzzy: 'SİX' })).toEqual({
         hits: [{ path: 'src/İndex.ts' }], limited: false
     });
 });
 
 test('search respects workspace boundaries and returns editor columns for Unicode', async () => {
     await start();
-    const ws = await open();
     writeFileSync(join(dir, 'project/note.txt'), 'one\n🏡 house\n');
     const search = { op: 'search', path: '', pattern: 'house' };
-    expect(await send(ws, search)).toMatchObject({ hits: [{ path: 'note.txt', line: 1, start: 3, end: 8 }] });
-    expect(await send(ws, { ...search, path: '..' })).toHaveProperty('error');
+    expect(await searchWorkspace(search)).toMatchObject({ hits: [{ path: 'note.txt', line: 1, start: 3, end: 8 }] });
+    expect(await searchWorkspace({ ...search, path: '..' })).toHaveProperty('error');
+    expect(await searchWorkspace({ op: 'delete', path: 'note.txt' })).toHaveProperty('error');
+    expect(await searchWorkspace({ ...search, regex: 'true' })).toHaveProperty('error');
 });
 
 test.skipIf(process.platform === 'win32')(
@@ -579,8 +613,7 @@ function disconnect(ws: WebSocket, code = 1000) {
 
 test('keeps discovery compatible with strict clients until they request session support', async () => {
     await start();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true });
-    expect(await state('?sessions&compactReads')).toMatchObject({ terminal: true, sessions: true, compactReads: true });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 6 });
 });
 
 test('reattaches a detached task, replays output and preserves shell state without relaunching', async () => {
@@ -693,37 +726,33 @@ test('two clients share updates, reject stale saves and reopen after an idle int
     await start('persistent', '0');
     const first = await open();
     const second = await open();
-    const read = { op: 'read', path: 'note.txt' };
-    const original = await send(first, read);
-    expect(original).toMatchObject({ text: 'original' });
-    if (!original || typeof original !== 'object' || !('revision' in original)) {
-        throw new Error('Missing revision');
-    }
-    const save = { op: 'save', path: read.path, text: 'new text', revision: original.revision };
-    expect(await send(first, save)).toMatchObject({ text: 'new text' });
-    expect(await send(second, { ...save, text: 'stale' })).toHaveProperty('error');
+    const original = await file('note.txt');
+    const revision = original.headers.get('etag')!;
+    expect(await original.text()).toBe('original');
+    expect((await put('note.txt', 'new text', false, true, revision)).status).toBe(204);
+    expect((await put('note.txt', 'stale', false, true, revision)).status).toBe(412);
     expect(readFileSync(join(dir, 'project/note.txt'), 'utf8')).toBe('new text');
     first.close();
     await Bun.sleep(400);
-    expect(await state()).toEqual({ name: 'project', status: 'running' });
-    expect(await send(second, read)).toMatchObject({ text: 'new text' });
+    expect(await state()).toMatchObject({ name: 'project', status: 'running' });
+    expect(await (await file('note.txt')).text()).toBe('new text');
     second.close();
     await Bun.sleep(40);
-    expect(await state()).toEqual({ name: 'project', status: 'idle' });
+    expect(await state()).toMatchObject({ name: 'project', status: 'idle' });
     await Bun.sleep(400);
-    expect(await state()).toEqual({ name: 'project', status: 'idle' });
-    expect(await send(await open(), read)).toMatchObject({ text: 'new text' });
+    expect(await state()).toMatchObject({ name: 'project', status: 'idle' });
+    await open();
+    expect(await (await file('note.txt')).text()).toBe('new text');
 });
 
-test('rejects traversal, symbolic links, binary and oversized files', async () => {
+test('rejects traversal, symbolic links and oversized files', async () => {
     await start();
-    const ws = await open();
     writeFileSync(join(dir, 'private'), 'outside');
     symlinkSync(dir, join(dir, 'project/link'), 'junction');
-    writeFileSync(join(dir, 'project/binary'), Buffer.from([0xff]));
-    writeFileSync(join(dir, 'project/large'), 'a'.repeat(1048577));
-    for (const path of ['../private', 'link/private', 'binary', 'large']) {
-        expect(await send(ws, { op: 'read', path })).toHaveProperty('error');
+    writeFileSync(join(dir, 'project/large'), Buffer.alloc(16 * 1024 * 1024 + 1));
+    for (const path of ['../private', 'link/private', 'large']) {
+        expect((await file(path)).ok).toBeFalse();
+        expect((await put(path, 'changed', true, true)).ok).toBeFalse();
     }
 });
 

@@ -24,10 +24,6 @@ export type Operation =
     }
   | GitRequest
   | {
-      op: "status" | "stage" | "unstage";
-      path: string;
-    }
-  | {
       op: "search";
       path: string;
       /**
@@ -42,10 +38,6 @@ export type Operation =
       ignoreGlobCase?: boolean;
       limit?: number;
       symbols?: string;
-      /**
-       * @maxItems 32
-       */
-      extensions?: string[];
       fuzzy?: string;
       pattern?: string;
       regex?: boolean;
@@ -60,42 +52,23 @@ export type Operation =
       revision?: string;
     }
   | {
-      op: "stat" | "bytes" | "revision" | "mkdir" | "delete" | "importSpreadsheet";
+      op: "stat" | "list" | "mkdir" | "delete" | "packages";
       path: string;
     }
   | {
       op: "rename";
       path: string;
       to: string;
-    }
-  | {
-      op: "put";
-      path: string;
-      create: boolean;
-      overwrite: boolean;
-      data: string;
-      revision?: string;
-    }
-  | {
-      op: "write";
-      path: string;
-      data: string;
-      revision: string | null;
-    }
-  | {
-      op: "list" | "read";
-      path: string;
-    }
-  | {
-      op: "save";
-      path: string;
-      text: string;
-      revision: string;
     };
 export type Reply =
   | ProcessResult
   | {
       listings: (string[] | null)[];
+    }
+  | {
+      packages: {
+        [k: string]: string;
+      };
     }
   | {
       clips: string[];
@@ -104,7 +77,6 @@ export type Reply =
       output: string;
     }
   | GitStatus
-  | GitResult
   | {
       limited: boolean;
       hits: Hit[];
@@ -116,19 +88,11 @@ export type Reply =
       size: number;
     }
   | {
-      data?: string;
-      revision: string;
-    }
-  | {
       ok: true;
     }
   | {
       refreshLimit?: number;
       entries: Entry[];
-    }
-  | {
-      text: string;
-      revision: string;
     }
   | {
       error: string;
@@ -173,13 +137,8 @@ export interface FileChange {
 export interface Workspace {
   name: string;
   terminal?: boolean;
-  sessions?: boolean;
-  compactReads?: boolean;
-  branchChoices?: boolean;
-  gitSnapshots?: boolean;
   editor?: number;
   chats?: "storage" | "opencode";
-  searchFilters?: boolean;
   gridcraft?: boolean;
   status: "running" | "idle";
 }
@@ -211,7 +170,6 @@ export interface GitRequest {
     | "index"
     | "history"
     | "blame"
-    | "branches"
     | "branchChoices"
     | "create"
     | "switch"
@@ -224,9 +182,7 @@ export interface GitRequest {
     | "merge"
     | "ours"
     | "theirs";
-  grouped?: boolean;
   path: string;
-  outputOnly?: boolean;
   value?: string;
 }
 export interface ProcessResult {
@@ -255,16 +211,6 @@ export interface GitFile {
   state: string;
   original: "head" | "index" | "empty";
   modified: "working" | "index" | "empty";
-}
-export interface GitResult {
-  branch?: string;
-  output?: string;
-  changes: GitChange[];
-}
-export interface GitChange {
-  path: string;
-  index: string;
-  working: string;
 }
 export interface Hit {
   path: string;

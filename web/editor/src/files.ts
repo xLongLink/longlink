@@ -1,5 +1,6 @@
-import { Connection, WorkspaceError } from './connection';
+import { Connection, type FileRequest, WorkspaceError } from './connection';
 import type { Operation, Reply } from './protocol';
+import type { CancellationToken } from './vs/base/common/cancellation';
 
 export interface Resource {
     authority: string;
@@ -53,7 +54,7 @@ async function listFolders(socket: Transport, paths: string[]): Promise<(string[
 export function workspaceFiles(
     engine: Pick<Engine, 'files' | 'Emitter' | 'Event'>,
     root: Resource,
-    session: () => Transport
+    session: () => Pick<Connection, 'send' | 'file'>
 ) {
     const { files } = engine;
     const changes = new engine.Emitter<Change[]>();
@@ -79,8 +80,11 @@ export function workspaceFiles(
         throw files.createError('Outside this workspace.', files.errors.FileNotFound);
     }
 
-    async function request(message: Operation) {
+    async function request(message: Operation | FileRequest) {
         try {
+            if (message.op === 'bytes' || message.op === 'put' || message.op === 'importSpreadsheet') {
+                return await session().file(message);
+            }
             return await session().send(message);
         } catch (error) {
             if (error instanceof WorkspaceError && error.code && errors[error.code]) {
@@ -90,23 +94,36 @@ export function workspaceFiles(
         }
     }
 
-    async function find(uri: Resource, query: Omit<Extract<Operation, { op: 'search' }>, 'op' | 'path'>) {
-        const reply = await request({ ...query, op: 'search', path: relative(uri) });
-        if (!('hits' in reply)) {
-            throw new Error('Missing search results.');
+    async function find(uri: Resource, query: Omit<Extract<Operation, { op: 'search' }>, 'op' | 'path'>, token?: CancellationToken) {
+        const controller = new AbortController();
+        const subscription = token?.onCancellationRequested(() => controller.abort());
+        try {
+            if (token?.isCancellationRequested) return { hits: [], limited: false };
+            const reply = await session().send({ ...query, op: 'search', path: relative(uri) }, controller.signal);
+            if (!('hits' in reply)) throw new Error('Missing search results.');
+            return reply;
+        } catch (error) {
+            if (token?.isCancellationRequested) return { hits: [], limited: false };
+            throw error;
+        } finally {
+            subscription?.dispose();
         }
-        return reply;
     }
 
-    async function symbols(query: string) {
+    async function symbols(query: string, token?: CancellationToken) {
         if (query.length > 256) return [];
-        const result = await session().send({ op: 'search', path: '', symbols: query });
-        if (!('hits' in result)) return [];
+        const result = await find(root, { symbols: query }, token);
         return result.hits.flatMap(({ path, text, line, start, end }) =>
             text && line !== undefined && start !== undefined && end !== undefined
                 ? [{ uri: root.with({ path: prefix + path }), name: text, line, start, end }]
                 : []
         );
+    }
+
+    async function packages(folder: Resource) {
+        const reply = await session().send({ op: 'packages', path: relative(folder) });
+        if (!('packages' in reply)) throw new Error('Missing package versions.');
+        return reply.packages;
     }
 
     async function filmMedia(uri: Resource, backup?: Uint8Array) {
@@ -127,7 +144,7 @@ export function workspaceFiles(
         if (!('data' in reply) || !reply.data) {
             throw new Error('Missing converted spreadsheet.');
         }
-        return Uint8Array.fromBase64(reply.data);
+        return reply.data;
     }
 
     const provider = {
@@ -166,14 +183,14 @@ export function workspaceFiles(
             }
             revisions.set(path, reply.revision);
             seen(path);
-            return Uint8Array.fromBase64(reply.data);
+            return reply.data;
         },
         async writeFile(uri: Resource, content: Uint8Array, options: { create: boolean; overwrite: boolean }) {
             const path = relative(uri);
             const reply = await request({
                 op: 'put',
                 path,
-                data: content.toBase64(),
+                data: content,
                 create: options.create,
                 overwrite: options.overwrite,
                 revision: options.overwrite ? revisions.get(path) : undefined
@@ -269,5 +286,5 @@ export function workspaceFiles(
             if (pending.length) changes.fire(pending);
         };
     }
-    return { provider, relative, find, symbols, filmMedia, importSpreadsheet, onChange, refresh };
+    return { provider, relative, find, symbols, packages, filmMedia, importSpreadsheet, onChange, refresh };
 }

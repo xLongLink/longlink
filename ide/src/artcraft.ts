@@ -33,7 +33,7 @@ export function filmMedia(folder: string, bytes: Buffer): Reply {
     return { clips: [...names].filter(name => lstatSync(join(folder, name), { throwIfNoEntry: false })?.isFile()) };
 }
 
-export async function importSpreadsheet(path: string, bytes: Buffer, revision: string, limit: number): Promise<Reply> {
+export async function importSpreadsheet(path: string, bytes: Buffer, limit: number) {
     const engine = Bun.env.VSWORK_GRIDCRAFT;
     const format = extname(path).toLowerCase();
     if (!engine || !['.csv', '.tsv', '.xls', '.xlsb', '.xlsm', '.ods', '.slk'].includes(format)) {
@@ -56,7 +56,7 @@ export async function importSpreadsheet(path: string, bytes: Buffer, revision: s
         if ((await child.exited) !== 0 || !output.size || output.size > limit) {
             return { error: 'GridCraft could not import this spreadsheet within the workspace limits.' };
         }
-        return { data: (await output.bytes()).toBase64(), revision };
+        return { data: await output.bytes() };
     } finally {
         await rm(cwd, { recursive: true, force: true });
     }

@@ -3,6 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+import type { CancellationToken } from '@vswork/core/common/cancellation.js';
 import type { Event } from '@vswork/core/common/event.js';
 import type { PerformanceMark } from '@vswork/core/common/performance.js';
 import type { IProductConfiguration } from '@vswork/core/common/product.js';
@@ -276,14 +277,16 @@ export interface IWorkbenchConstructionOptions {
         resource?: URI,
         value?: string
     ) => Promise<GitStatus | { output: string }>;
+    readonly workspacePackages?: (folder: URI) => Promise<Record<string, string>>;
     readonly workspaceSearch?: (
         folder: URI,
-        query: Omit<Extract<Operation, { op: 'search' }>, 'op' | 'path'>
+        query: Omit<Extract<Operation, { op: 'search' }>, 'op' | 'path'>,
+        token?: CancellationToken
     ) => Promise<{
         hits: { path: string; line?: number; start?: number; end?: number; text?: string }[];
         limited: boolean;
     }>;
-    readonly workspaceSymbols?: (query: string) => Promise<{
+    readonly workspaceSymbols?: (query: string, token: CancellationToken) => Promise<{
         uri: URI; name: string; line: number; start: number; end: number;
     }[]>;
 

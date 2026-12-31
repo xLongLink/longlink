@@ -14,7 +14,7 @@ function matchesPath(path: string, pattern: string, length: number) {
     return true;
 }
 
-export async function search(folder: string, query: Extract<Operation, { op: 'search' }>): Promise<Reply> {
+export async function search(folder: string, query: Extract<Operation, { op: 'search' }>, signal?: AbortSignal): Promise<Reply> {
     const normalize = (value: string) => query.ignoreGlobCase ? value.toLowerCase() : value;
     const compile = (pattern: string) => new Bun.Glob(normalize(pattern));
     const include = query.include?.map(compile);
@@ -37,10 +37,6 @@ export async function search(folder: string, query: Extract<Operation, { op: 'se
     if (query.ignore === false) {
         args.push('--no-ignore');
     }
-    if (query.extensions?.length) {
-        for (const ext of query.extensions) args.push('--type-add', `vswork:*.${ext}`);
-        args.push('--type', 'vswork');
-    }
     if (query.symbols !== undefined) {
         args.push('--type', 'js', '--type', 'ts', '--type', 'py', '--type', 'rust',
             '--json', '--max-filesize', '2M', '--', declaration.source, '.');
@@ -58,7 +54,10 @@ export async function search(folder: string, query: Extract<Operation, { op: 'se
         }
         args.push('--json', '--max-filesize', '16M', '--', query.pattern, '.');
     }
+    signal?.throwIfAborted();
     const child = Bun.spawn(args, {
+        signal,
+        timeout: 10000,
         cwd: folder,
         env: { PATH: Bun.env.PATH, TMPDIR: Bun.env.TMPDIR },
         stdin: 'ignore',
@@ -73,7 +72,6 @@ export async function search(folder: string, query: Extract<Operation, { op: 'se
     const fuzzy = query.symbols ?? query.fuzzy ?? '';
     const pattern = fuzzy.toLowerCase();
     const fileNames = query.pattern === undefined && query.symbols === undefined;
-    const timeout = setTimeout(() => child.kill(), 10000);
     try {
         for await (const block of child.stdout) {
             buffer += decoder.decode(block, { stream: true });
@@ -181,7 +179,6 @@ export async function search(folder: string, query: Extract<Operation, { op: 'se
         }
         return { hits, limited };
     } finally {
-        clearTimeout(timeout);
         if (child.exitCode === null) {
             child.kill();
         }

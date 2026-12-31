@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 
-import { WorkspaceError } from '../src/connection';
+import { type FileRequest, WorkspaceError } from '../src/connection';
 import { type Resource, workspaceFiles } from '../src/files';
 import type { Operation, Reply } from '../src/protocol';
 
@@ -8,9 +8,9 @@ function uri(path: string): Resource {
     return { authority: 'server', path, with: (change) => uri(change.path) };
 }
 
-function setup(reply: (request: Operation) => Reply) {
+function setup(reply: (request: Operation) => Reply, file: (request: FileRequest) => { revision: string; data: Uint8Array<ArrayBuffer> } = () => { throw new Error('Unexpected file request'); }) {
     const events: unknown[] = [];
-    const socket = { send: (request: Operation) => Promise.try(reply, request) };
+    const socket = { send: (request: Operation) => Promise.try(reply, request), file: (request: FileRequest) => Promise.try(file, request) };
     const engine = {
         Event: { None: undefined },
         Emitter: class<T> {
@@ -86,7 +86,6 @@ test('a directory move preserves save conflicts and frees the old path without t
         ['src-other/file', 'sibling']
     ]);
     const { provider } = setup((request) => {
-        if (request.op === 'bytes') return { revision: disk.get(request.path)!, data: 'YQ==' };
         if (request.op === 'rename') {
             disk.delete('src/sub/file');
             disk.set('moved/sub/file', 'external change');
@@ -94,10 +93,13 @@ test('a directory move preserves save conflicts and frees the old path without t
             disk.set('src-other/file', 'another change');
             return { ok: true };
         }
+        throw new Error('Unexpected request');
+    }, (request) => {
+        if (request.op === 'bytes') return { revision: disk.get(request.path)!, data: Uint8Array.of(65) };
         if (request.op === 'put') {
             if (request.revision !== undefined && request.revision !== disk.get(request.path))
                 throw new WorkspaceError('Conflict', 'ESTALE');
-            return { revision: 'saved' };
+            return { revision: 'saved', data: new Uint8Array() };
         }
         throw new Error('Unexpected request');
     });
@@ -137,10 +139,10 @@ test('a watcher deletion before the rename reply still restores watches at the n
 
 test('save as skips the preflight read and protects the next save with the returned revision', async () => {
     const revisions: (string | undefined)[] = [];
-    const { provider } = setup((request) => {
+    const { provider } = setup(() => { throw new Error('Unexpected socket request'); }, (request) => {
         if (request.op !== 'put') throw new Error('Unexpected preflight');
         revisions.push(request.revision);
-        return { revision: 'saved' };
+        return { revision: 'saved', data: new Uint8Array() };
     });
     const options = { create: true, overwrite: true };
 
