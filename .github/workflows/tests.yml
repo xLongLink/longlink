@@ -251,7 +251,6 @@ jobs:
             - run: bun install --cwd ide --frozen-lockfile
             - run: bun run --cwd ide check
             - run: bun run --cwd ide test
-            - run: bun run --cwd ide build
 
     editor-tests:
         needs: compute-changes
@@ -276,7 +275,7 @@ jobs:
               if: needs.compute-changes.outputs.editor == 'true'
             - run: bun run --cwd web/editor build
             - run: web/editor/node_modules/.bin/playwright install --with-deps chromium
-            - name: Package workspace server
+            - name: Build and package the IDE for installation tests and releases
               working-directory: ide
               run: |
                   targets=(linux-x64-baseline)
