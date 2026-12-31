@@ -7,13 +7,10 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 import { getGitCommitDate } from '../core/date.ts';
-import { getVersion } from '../core/getVersion.ts';
 import { Transpiler } from 'bun';
 import type { RawSourceMap } from 'source-map';
 
-import product from '../../product.json' with { type: 'json' };
 import { createNLSCollector, finalizeNLS, nlsPlugin, postProcessNLS } from './nls-plugin.ts';
-import { fileContentMapperPlugin } from './plugins.ts';
 import { adjustSourceMap, convertPrivateFields, type ConvertPrivateFieldsResult } from './private-to-property.ts';
 import { copyResources } from './resources.ts';
 import { rewriteSourceMappingURL } from './source-map-url.ts';
@@ -22,9 +19,6 @@ import { optimizeSvgFiles } from './svg.ts';
 import { webScripts } from './targets.ts';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '../..');
-const commit = getVersion(REPO_ROOT);
-const quality = (product as { quality?: string }).quality;
-const version = quality && quality !== 'stable' ? `${product.version}-${quality}` : product.version;
 
 export async function bundleToOutput(outDir: string, doMinify = true, sourceMapBaseUrl?: string) {
     const target = 'web';
@@ -49,8 +43,7 @@ export async function bundleToOutput(outDir: string, doMinify = true, sourceMapB
     const sourceMaps = !!sourceMapBaseUrl;
     const localization = nlsPlugin({ baseDir: root, collector: nlsCollector }, sourceMaps);
 
-    const plugins = [localization, fileContentMapperPlugin(version, commit, buildDate)];
-    const buildResults = await compileBrowser(root, outDirPath, doMinify, sourceMaps, plugins);
+    const buildResults = await compileBrowser(root, outDirPath, doMinify, sourceMaps, buildDate, [localization]);
 
     report('entry points');
 

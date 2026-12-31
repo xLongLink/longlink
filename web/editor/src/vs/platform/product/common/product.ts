@@ -3,77 +3,27 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { env } from '@vswork/core/common/process.js';
-import { IProductConfiguration } from '@vswork/core/common/product.js';
-import { ISandboxConfiguration } from '@vswork/core/parts/sandbox/common/sandboxTypes.js';
+import type { IProductConfiguration } from '@vswork/core/common/product.js';
 
-interface IPackageConfiguration {
-    readonly version: string;
-}
+declare const VSWORK_BUILD: { commit?: string; date: string };
 
-/**
- * @deprecated It is preferred that you use `IProductService` if you can. This
- * allows web embedders to override our defaults. But for things like `product.quality`,
- * the use is fine because that property is not overridable.
- */
-let product: IProductConfiguration;
-
-// Native sandbox environment
-const vscodeGlobal = (globalThis as { vscode?: { context?: { configuration(): ISandboxConfiguration | undefined } } })
-    .vscode;
-if (typeof vscodeGlobal !== 'undefined' && typeof vscodeGlobal.context !== 'undefined') {
-    const configuration: ISandboxConfiguration | undefined = vscodeGlobal.context.configuration();
-    if (configuration) {
-        product = configuration.product;
-    } else {
-        throw new Error('Sandbox: unable to resolve product configuration from preload script.');
-    }
-}
-// _VSCODE environment
-else if (globalThis._VSCODE_PRODUCT_JSON && globalThis._VSCODE_PACKAGE_JSON) {
-    // Obtain values from product.json and package.json-data
-    product = globalThis._VSCODE_PRODUCT_JSON as unknown as IProductConfiguration;
-    const packageConfiguration = globalThis._VSCODE_PACKAGE_JSON as unknown as IPackageConfiguration;
-
-    // Running out of sources
-    if (env.VSCODE_DEV) {
-        Object.assign(product, {
-            nameShort: `${product.nameShort} Dev`,
-            nameLong: `${product.nameLong} Dev`,
-            dataFolderName: `${product.dataFolderName}-dev`,
-            serverDataFolderName: product.serverDataFolderName ? `${product.serverDataFolderName}-dev` : undefined
-        });
-    }
-
-    // Version is added during built time, but we still
-    // want to have it running out of sources so we
-    // read it from package.json only when we need it.
-    if (!product.version) {
-        Object.assign(product, { version: packageConfiguration.version });
-    }
-}
-
-// Web environment or unknown
-else {
-    // Built time configuration (do NOT modify)
-    product = {/*BUILD->INSERT_PRODUCT_CONFIGURATION*/} as unknown as IProductConfiguration;
-
-    // Running out of sources
-    if (Object.keys(product).length === 0) {
-        Object.assign(product, {
-            version: '1.104.0-dev',
-            nameShort: 'Code - OSS Dev',
-            nameLong: 'Code - OSS Dev',
-            applicationName: 'code-oss',
-            dataFolderName: '.vscode-oss',
-            urlProtocol: 'code-oss',
-            reportIssueUrl: 'https://github.com/microsoft/vscode/issues/new',
-            licenseName: 'MIT',
-            licenseUrl: 'https://github.com/microsoft/vscode/blob/main/LICENSE.txt',
-            serverLicenseUrl: 'https://github.com/microsoft/vscode/blob/main/LICENSE.txt',
-            builtInExtensionsEnabledWithAutoUpdates: []
-        });
-    }
-}
+const licenseUrl = 'https://github.com/xLongLink/longlink/blob/main/LICENSE';
+const product: IProductConfiguration = {
+    ...(typeof VSWORK_BUILD === 'undefined' ? {} : VSWORK_BUILD),
+    version: '1.151.1',
+    nameShort: 'VSWork',
+    nameLong: 'VSWork',
+    applicationName: 'work',
+    dataFolderName: '.vswork',
+    sharedDataFolderName: '.vswork-shared',
+    urlProtocol: 'vswork',
+    licenseUrl,
+    serverLicense: [],
+    serverLicenseUrl: licenseUrl,
+    reportIssueUrl: 'https://github.com/xLongLink/longlink/issues/new',
+    extensionProperties: {},
+    builtInExtensionsEnabledWithAutoUpdates: [],
+    webviewContentExternalBaseUrlTemplate: 'https://{{uuid}}.vscode-cdn.net/insider/ef65ac1ba57f57f2a3961bfe94aa20481caca4c6/out/vs/workbench/contrib/webview/browser/pre/'
+};
 
 export default product;

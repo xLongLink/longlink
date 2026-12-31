@@ -7,15 +7,17 @@ import * as path from 'path';
 
 import { build, type BuildConfig } from 'bun';
 import type { RawSourceMap } from 'source-map';
+import { getVersion } from '../core/getVersion.ts';
 import { webScripts, workbench } from './targets.ts';
 
-export function compileBrowser(root: string, outdir: string, minify: boolean, sourceMaps: boolean, plugins: Bun.BunPlugin[]) {
+export function compileBrowser(root: string, outdir: string, minify: boolean, sourceMaps: boolean, date: string, plugins: Bun.BunPlugin[] = []) {
+    const define = { VSWORK_BUILD: JSON.stringify({ commit: getVersion(root), date }) };
     return Promise.all([
         compileLocalizedScripts(outdir, sourceMaps, {
-            root, target: 'browser', minify, plugins,
+            root, target: 'browser', minify, plugins, define,
             entrypoints: webScripts.map(entry => path.join(root, `${entry}.ts`))
         }),
-        compileWorkbench(workbench, root, outdir, minify, sourceMaps, plugins)
+        compileWorkbench(workbench, root, outdir, minify, sourceMaps, plugins, define)
     ]);
 }
 
@@ -29,7 +31,8 @@ export async function compileWorkbench(
     outdir: string,
     minify: boolean,
     sourceMaps: boolean,
-    plugins: Bun.BunPlugin[]
+    plugins: Bun.BunPlugin[],
+    define?: BuildConfig['define']
 ) {
     const assets = new Map<string, string>();
     const media = path.posix.relative(path.posix.dirname(entry), 'media');
@@ -56,6 +59,7 @@ export async function compileWorkbench(
         entrypoints: [path.join(root, `${entry}.ts`)],
         target: 'browser',
         plugins: [...plugins, assetPlugin],
+        define,
         cssTarget: 'esnext'
     });
     for (const [name, source] of assets) {
@@ -73,7 +77,7 @@ export async function compileLocalizedScripts(
     sourceMaps: boolean,
     options: Pick<
         BuildConfig,
-        'entrypoints' | 'root' | 'target' | 'plugins' | 'minify' | 'cssTarget' | 'files' | 'tsconfig'
+        'entrypoints' | 'root' | 'target' | 'plugins' | 'minify' | 'cssTarget' | 'files' | 'tsconfig' | 'define'
     >
 ) {
     const { outputs, logs, success } = await build({

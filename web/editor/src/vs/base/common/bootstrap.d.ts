@@ -20,15 +20,6 @@ declare global {
 	var _VSCODE_CSS_LOAD: (module: string) => void;
 
 	/**
-	 * @deprecated You MUST use `IProductService` whenever possible.
-	 */
-	var _VSCODE_PRODUCT_JSON: Record<string, unknown>;
-	/**
-	 * @deprecated You MUST use `IProductService` whenever possible.
-	 */
-	var _VSCODE_PACKAGE_JSON: Record<string, unknown>;
-
-	/**
 	 * Used to disable CSS import map loading during development. Needed
 	 * when a bundler is used that loads the css directly.
 	 * @deprecated Avoid using this variable.
