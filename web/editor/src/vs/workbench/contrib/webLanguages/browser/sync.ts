@@ -62,17 +62,21 @@ export function documents(connect: Connect, schemas: IJSONContributionRegistry) 
         state.socket = socket;
         state.base = version;
         state.changes = [];
+        const current = () => states.get(model) === state && !model.isDisposed() && model.getVersionId() === version && connect() === socket;
         try {
             const reply = await socket.send(request);
-            if (states.get(model) !== state || model.isDisposed() || model.getVersionId() !== version || connect() !== socket) {
-                throw new CancellationError();
-            }
+            if (!current()) throw new CancellationError();
             if (!('result' in reply)) throw new Error('Invalid language response.');
             return reply.result;
         } catch (error) {
-            if (state.socket === socket && state.base === version && !(error instanceof CancellationError)) {
+            if (error instanceof CancellationError) throw error;
+            if (request.schemas && configured === socket) configured = undefined;
+            if (state.socket === socket && state.base === version) {
                 state.base = undefined;
-                if (request.text === undefined && isRecord(error) && error.code === 'ESYNC') return query(model, params);
+                if (request.text === undefined && isRecord(error) && error.code === 'ESYNC') {
+                    if (!current()) throw new CancellationError();
+                    return query(model, params);
+                }
             }
             throw error;
         }
