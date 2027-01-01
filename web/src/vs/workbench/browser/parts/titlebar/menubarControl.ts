@@ -27,7 +27,7 @@ import { Emitter, Event } from '@/vs/base/common/event.js';
 import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
 import { mnemonicMenuLabel, unmnemonicLabel } from '@/vs/base/common/labels.js';
 import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { isIOS, isMacintosh, isNative, isWeb } from '@/vs/base/common/platform.js';
+import { isIOS, isMacintosh, isWeb } from '@/vs/base/common/platform.js';
 import { truncateMiddle } from '@/vs/base/common/strings.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { localize, localize2 } from '@/vs/nls.js';
@@ -264,7 +264,7 @@ export abstract class MenubarControl extends Disposable {
     }
 
     protected get menubarHidden(): boolean {
-        return isMacintosh && isNative ? false : getMenuBarVisibility(this.configurationService) === 'hidden';
+        return getMenuBarVisibility(this.configurationService) === 'hidden';
     }
 
     protected onDidChangeRecentlyOpened(): void {

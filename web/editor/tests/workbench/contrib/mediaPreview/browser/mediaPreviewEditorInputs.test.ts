@@ -5,23 +5,17 @@
 
 import assert from 'assert';
 
-import { $, append } from '@/vs/base/browser/dom.js';
-import { OverlayLayoutElement } from '@/vs/base/browser/overlayLayoutElement.js';
-import { CodeWindow, mainWindow } from '@/vs/base/browser/window.js';
 import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
 import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { errorHandler } from '@/vs/base/common/errors.js';
 import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
 import { Schemas } from '@/vs/base/common/network.js';
-import { isNative } from '@/vs/base/common/platform.js';
 import { URI } from '@/vs/base/common/uri.js';
-import { mock, upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
 import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { IEditorOptions, IResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
+import { IResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
 import {
     FileChangesEvent,
     FileChangeType,
@@ -29,19 +23,9 @@ import {
     IFileService,
     IFileStatWithMetadata
 } from '@/vs/platform/files/common/files.js';
-import { IOpenerService, OpenOptions } from '@/vs/platform/opener/common/opener.js';
-import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
-import sinon from 'sinon';
 
-import { SideBySideEditor } from '@/vs/workbench/browser/parts/editor/sideBySideEditor.js';
-import {
-    EditorCloseContext,
-    EditorInputCapabilities,
-    IEditorCloseEvent,
-    IVisibleEditorPane
-} from '@/vs/workbench/common/editor.js';
-import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
+import { EditorInputCapabilities } from '@/vs/workbench/common/editor.js';
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 import { isCustomEditorCompatibleInput } from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
 import { ImagePreviewEditorInput } from '@/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditorInput.js';
@@ -54,23 +38,7 @@ import {
     IMAGE_PREVIEW_EDITOR_ID,
     VIDEO_PREVIEW_EDITOR_ID
 } from '@/vs/workbench/contrib/mediaPreview/common/mediaPreview.js';
-import {
-    IOverlayWebview,
-    IWebviewService,
-    WebviewMessageReceivedEvent
-} from '@/vs/workbench/contrib/webview/browser/webview.js';
-import {
-    IEditorGroup,
-    IEditorGroupsService,
-    IModalEditorPart
-} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import {
-    IEditorService,
-    MODAL_GROUP,
-    PreferredGroup,
-    USE_MODAL_EDITOR_SETTING
-} from '@/vs/workbench/services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IOverlayWebview, WebviewMessageReceivedEvent } from '@/vs/workbench/contrib/webview/browser/webview.js';
 import { TestFileDialogService, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 import { TestFileService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 import { uint16LE, wav, webm } from '@web/editor/tests/workbench/contrib/mediaPreview/common/mediaTestFiles.js';
@@ -143,8 +111,6 @@ suite('Media Preview - ImagePreviewEditorInput', () => {
 
 suite('Media Preview - MediaPlayerEditorInput', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();
-
-    teardown(() => sinon.restore());
 
     test('identifies audio and video previews by kind and resource', async () => {
         const disposables = store.add(new DisposableStore());
@@ -290,11 +256,9 @@ suite('Media Preview - MediaPlayerEditorInput', () => {
         kind: MediaPlayerKind,
         resource: URI,
         content: number[],
-        reportedSize = content.length,
-        configure?: (instantiationService: TestInstantiationService) => void
+        reportedSize = content.length
     ) {
         const instantiationService = workbenchInstantiationService(undefined, disposables);
-        configure?.(instantiationService);
         const buffer = VSBuffer.fromByteArray(content);
         const fileService = instantiationService.get(IFileService);
         fileService.stat = (resource) => asPromise(() => ({ resource, size: reportedSize }) as IFileStatWithMetadata);
@@ -303,31 +267,15 @@ suite('Media Preview - MediaPlayerEditorInput', () => {
 
         const webview = {
             html: '',
-            container: $('.webview-overlay-content'),
             onMessage: disposables.add(new Emitter<WebviewMessageReceivedEvent>()),
-            message: new DeferredPromise<unknown>(),
-            openedExternally: [] as string[]
+            message: new DeferredPromise<unknown>()
         };
-        instantiationService.stub(
-            IOpenerService,
-            new (class extends mock<IOpenerService>() {
-                override open(target: URI | string, options?: OpenOptions) {
-                    return asPromise(() => {
-                        if (options?.openExternal) {
-                            webview.openedExternally.push(target.toString());
-                        }
-                        return true;
-                    });
-                }
-            })()
-        );
         const input = disposables.add(
             instantiationService.createInstance(
                 MediaPlayerEditorInput,
                 kind,
                 resource,
                 new (class extends mock<IOverlayWebview>() {
-                    override readonly container = webview.container;
                     override readonly onMessage = webview.onMessage.event;
                     override setHtml(value: string) {
                         webview.html = value;
@@ -346,526 +294,6 @@ suite('Media Preview - MediaPlayerEditorInput', () => {
         return webview;
     }
 
-    test('cancels an interrupted native fullscreen exit without leaving an unhandled rejection', async () => {
-        const webview = await createMediaPlayer(
-            store.add(new DisposableStore()),
-            'video',
-            URI.file('/media/clip.webm'),
-            []
-        );
-        const outcomes = [];
-        for (const scenario of ['already-exited', 'escape-during-exit', 'unexpected-failure']) {
-            const document = new mainWindow.DOMParser().parseFromString(webview.html, 'text/html');
-            const video = document.querySelector('video')!;
-            video.setAttribute('data-fullscreen-dialog', '');
-            let fullscreenElement: Element | null = scenario === 'already-exited' ? null : video;
-            let exits = 0;
-            sinon.stub(document, 'fullscreenElement').get(() => fullscreenElement);
-            sinon.stub(document, 'exitFullscreen').callsFake(() =>
-                asPromise(() => {
-                    exits++;
-                    if (scenario === 'escape-during-exit') {
-                        fullscreenElement = null;
-                    }
-                    throw new TypeError('Fullscreen exit failed');
-                })
-            );
-            const messages: { type: string; error?: string }[] = [];
-            let onMessage: ((event: MessageEvent) => Promise<void>) | undefined;
-            const source = document.querySelector('script')!.textContent;
-            const url = URL.createObjectURL(
-                new Blob(
-                    [
-                        `export default function(acquireVsCodeApi,document,window){
-${source}
-}`
-                    ],
-                    { type: 'text/javascript' }
-                )
-            );
-            try {
-                const { default: run } = (await import(url)) as {
-                    default(
-                        this: void,
-                        api: () => { postMessage(message: (typeof messages)[number]): void },
-                        document: Document,
-                        window: { addEventListener(type: string, handler: typeof onMessage): void }
-                    ): void;
-                };
-                run(() => ({ postMessage: (message: (typeof messages)[number]) => messages.push(message) }), document, {
-                    addEventListener: (type: string, handler: typeof onMessage) => {
-                        if (type === 'message') {
-                            onMessage = handler;
-                        }
-                    }
-                });
-            } finally {
-                URL.revokeObjectURL(url);
-            }
-            messages.length = 0;
-            assert.ok(onMessage);
-            await onMessage(new MessageEvent('message', { data: { type: 'exit-native-fullscreen' } }));
-            outcomes.push({ scenario, exits, messages });
-        }
-        assert.deepStrictEqual(outcomes, [
-            { scenario: 'already-exited', exits: 0, messages: [{ type: 'cancel-fullscreen' }] },
-            { scenario: 'escape-during-exit', exits: 1, messages: [{ type: 'cancel-fullscreen', error: undefined }] },
-            {
-                scenario: 'unexpected-failure',
-                exits: 1,
-                messages: [{ type: 'cancel-fullscreen', error: 'TypeError: Fullscreen exit failed' }]
-            }
-        ]);
-    });
-
-    test('reveals the player after cancelling the native fullscreen handoff', async () => {
-        const webview = await createMediaPlayer(
-            store.add(new DisposableStore()),
-            'video',
-            URI.file('/media/clip.webm'),
-            []
-        );
-        webview.onMessage.fire({ message: { type: 'prepare-fullscreen' } });
-        const prepared = webview.container.classList.contains('media-player-transition');
-        webview.message = new DeferredPromise<unknown>();
-        webview.onMessage.fire({ message: { type: 'cancel-fullscreen' } });
-        const layout = await webview.message.p;
-        webview.onMessage.fire({ message: { type: 'video-layout', id: 1, width: '0', height: 0 } });
-        const awaitingLayout = webview.container.classList.contains('media-player-transition');
-        webview.onMessage.fire({ message: { type: 'video-layout', id: 1, width: 0, height: 0 } });
-        assert.deepStrictEqual(
-            {
-                prepared,
-                awaitingLayout,
-                layout,
-                revealed: !webview.container.classList.contains('media-player-transition')
-            },
-            { prepared: true, awaitingLayout: true, layout: { type: 'layout-video', id: 1 }, revealed: true }
-        );
-    });
-
-    test('reveals native fullscreen and reports errors when the browser refuses to exit', async () => {
-        const reportError = sinon.stub(errorHandler, 'onUnexpectedError');
-        const webview = await createMediaPlayer(
-            store.add(new DisposableStore()),
-            'video',
-            URI.file('/media/clip.webm'),
-            []
-        );
-        webview.onMessage.fire({ message: { type: 'prepare-fullscreen' } });
-        webview.onMessage.fire({ message: { type: 'cancel-fullscreen', error: 'Fullscreen exit failed' } });
-        const reportedError = reportError.firstCall.args[0];
-        assert.ok(reportedError instanceof Error);
-        const restored = {
-            transitionMasked: webview.container.classList.contains('media-player-transition'),
-            nativeMaskDisabled: webview.container.classList.contains('media-player-fullscreen-error'),
-            error: reportedError.message
-        };
-        webview.onMessage.fire({ message: { type: 'prepare-fullscreen' } });
-        assert.deepStrictEqual(
-            {
-                restored,
-                nextRequestMasked: webview.container.classList.contains('media-player-transition'),
-                nextRequestNativeMaskDisabled: webview.container.classList.contains('media-player-fullscreen-error')
-            },
-            {
-                restored: { transitionMasked: false, nativeMaskDisabled: true, error: 'Fullscreen exit failed' },
-                nextRequestMasked: true,
-                nextRequestNativeMaskDisabled: false
-            }
-        );
-    });
-
-    test('offers dialog fullscreen for desktop video in both window types when modal editors are enabled', async () => {
-        const results = [];
-        for (const [kind, sessionsWindow, useModal] of [
-            ['video', true, 'some'],
-            ['video', false, 'some'],
-            ['audio', true, 'some'],
-            ['video', true, 'off']
-        ] as const) {
-            const webview = await createMediaPlayer(
-                store.add(new DisposableStore()),
-                kind,
-                URI.file('/media/clip.webm'),
-                [],
-                0,
-                (instantiationService) => {
-                    instantiationService.stub(IWorkbenchEnvironmentService, { isSessionsWindow: sessionsWindow });
-                    instantiationService.stub(
-                        IConfigurationService,
-                        new TestConfigurationService({ [USE_MODAL_EDITOR_SETTING]: useModal })
-                    );
-                }
-            );
-            const document = new mainWindow.DOMParser().parseFromString(webview.html, 'text/html');
-            const video = document.querySelector('video');
-            results.push({
-                kind,
-                sessionsWindow,
-                useModal,
-                addedButtons: document.querySelectorAll('button').length,
-                dialog: video?.hasAttribute('data-fullscreen-dialog') ?? false,
-                nativeFullscreenHidden:
-                    !!video?.getAttribute('controlslist') ||
-                    webview.html.includes('::-webkit-media-controls-fullscreen-button')
-            });
-        }
-        assert.deepStrictEqual(results, [
-            {
-                kind: 'video',
-                sessionsWindow: true,
-                useModal: 'some',
-                addedButtons: 0,
-                dialog: isNative,
-                nativeFullscreenHidden: false
-            },
-            {
-                kind: 'video',
-                sessionsWindow: false,
-                useModal: 'some',
-                addedButtons: 0,
-                dialog: isNative,
-                nativeFullscreenHidden: false
-            },
-            {
-                kind: 'audio',
-                sessionsWindow: true,
-                useModal: 'some',
-                addedButtons: 0,
-                dialog: false,
-                nativeFullscreenHidden: false
-            },
-            {
-                kind: 'video',
-                sessionsWindow: true,
-                useModal: 'off',
-                addedButtons: 0,
-                dialog: false,
-                nativeFullscreenHidden: false
-            }
-        ]);
-    });
-
-    test('enables the native player fullscreen control only for supported desktop video previews', () => {
-        const results: { fullscreen: boolean; suppressesNativeFullscreenPaint: boolean }[] = [];
-        for (const [kind, sessionsWindow, useModal] of [
-            ['video', true, 'some'],
-            ['video', false, 'some'],
-            ['audio', true, 'some'],
-            ['video', true, 'off']
-        ] as const) {
-            const disposables = store.add(new DisposableStore());
-            const instantiationService = workbenchInstantiationService(undefined, disposables);
-            instantiationService.stub(IWorkbenchEnvironmentService, { isSessionsWindow: sessionsWindow });
-            instantiationService.stub(
-                IConfigurationService,
-                new TestConfigurationService({ [USE_MODAL_EDITOR_SETTING]: useModal })
-            );
-            instantiationService.stub(IWebviewService, {
-                createWebviewOverlay: (info) => {
-                    results.push({
-                        fullscreen: info.options.allowFullscreen === true,
-                        suppressesNativeFullscreenPaint: info.options.customClasses === 'media-player-webview'
-                    });
-                    return new (class extends mock<IOverlayWebview>() {
-                        override readonly onMessage = Event.None;
-                        override dispose() {}
-                    })();
-                }
-            });
-            disposables.add(
-                MediaPlayerEditorInput.create(instantiationService, kind, URI.file('/media/clip.webm'), undefined)
-            );
-        }
-        assert.deepStrictEqual(results, [
-            { fullscreen: isNative, suppressesNativeFullscreenPaint: isNative },
-            { fullscreen: isNative, suppressesNativeFullscreenPaint: isNative },
-            { fullscreen: false, suppressesNativeFullscreenPaint: false },
-            { fullscreen: false, suppressesNativeFullscreenPaint: false }
-        ]);
-    });
-
-    test('disables dialog fullscreen in detached windows and restores it when moved back', () => {
-        const disposables = store.add(new DisposableStore());
-        const instantiationService = workbenchInstantiationService(undefined, disposables);
-        const claims: boolean[] = [];
-        const webview = new (class extends mock<IOverlayWebview>() {
-            override readonly onMessage = Event.None;
-            override options = { allowFullscreen: isNative };
-            override claim() {
-                claims.push(this.options.allowFullscreen);
-            }
-            override dispose() {}
-        })();
-        const input = disposables.add(
-            instantiationService.createInstance(MediaPlayerEditorInput, 'video', URI.file('/media/clip.webm'), webview)
-        );
-        const owner = {};
-        const detachedWindow = upcastPartial<CodeWindow>({ vscodeWindowId: mainWindow.vscodeWindowId + 1 });
-        input.claim(owner, mainWindow, undefined);
-        input.claim(owner, detachedWindow, undefined);
-        input.claim(owner, mainWindow, undefined);
-        assert.deepStrictEqual(claims, [isNative, false, isNative]);
-    });
-
-    (isNative ? test : test.skip)(
-        'closes the containing modal diff and reveals the player if closing is vetoed',
-        async () => {
-            const disposables = store.add(new DisposableStore());
-            const instantiationService = workbenchInstantiationService(undefined, disposables);
-            const modalElement = append(mainWindow.document.body, $('.part.modal-editor-part'));
-            disposables.add(toDisposable(() => modalElement.remove()));
-            const anchor = append(modalElement, $('.video-anchor'));
-            anchor.style.cssText = 'width: 320px; height: 180px;';
-            const overlay = disposables.add(new OverlayLayoutElement());
-            append(modalElement, overlay.root);
-            overlay.setAnchorElement(anchor);
-            const onMessage = disposables.add(new Emitter<WebviewMessageReceivedEvent>());
-            const layoutRequested = new DeferredPromise<void>();
-            const messages: object[] = [];
-            let closedInput: EditorInput | undefined;
-            instantiationService.stub(IEditorService, {
-                get visibleEditorPanes() {
-                    return [diffPane];
-                }
-            });
-            const input = disposables.add(
-                instantiationService.createInstance(
-                    MediaPlayerEditorInput,
-                    'video',
-                    URI.file('/media/clip.webm'),
-                    new (class extends mock<IOverlayWebview>() {
-                        override readonly container = overlay.content;
-                        override readonly onMessage = onMessage.event;
-                        override postMessage(message: { type: string }) {
-                            return asPromise(() => {
-                                messages.push(message);
-                                if (message.type === 'layout-video') {
-                                    void layoutRequested.complete();
-                                }
-                                return true;
-                            });
-                        }
-                        override dispose() {}
-                    })()
-                )
-            );
-            const diffInput = disposables.add(
-                instantiationService.createInstance(DiffEditorInput, 'Video Diff', undefined, input, input, true)
-            );
-            const group = upcastPartial<IEditorGroup>({
-                id: 1,
-                closeEditor: (editor) =>
-                    asPromise(() => {
-                        closedInput = editor;
-                        return false;
-                    })
-            });
-            const source = upcastPartial<IVisibleEditorPane>({ input, group });
-            const diffPane = Object.assign(Object.create(SideBySideEditor.prototype), {
-                _input: diffInput,
-                getPrimaryEditorPane: () => undefined,
-                getSecondaryEditorPane: () => source
-            }) as IVisibleEditorPane;
-            onMessage.fire({ message: { type: 'prepare-fullscreen' } });
-            onMessage.fire({ message: { type: 'toggle-fullscreen' } });
-            await layoutRequested.p;
-            onMessage.fire({
-                message: {
-                    type: 'video-layout',
-                    id: 1,
-                    width: overlay.content.clientWidth,
-                    height: overlay.content.clientHeight
-                }
-            });
-            assert.deepStrictEqual(
-                {
-                    closedContainingDiff: closedInput === diffInput,
-                    revealed: !overlay.content.classList.contains('media-player-transition'),
-                    messages
-                },
-                {
-                    closedContainingDiff: true,
-                    revealed: true,
-                    messages: [{ type: 'exit-native-fullscreen' }, { type: 'layout-video', id: 1 }]
-                }
-            );
-        }
-    );
-
-    (isNative ? test : test.skip)(
-        'shares a diff video without overriding remembered dialog state and restores its inner pane on close',
-        async () => {
-            const disposables = store.add(new DisposableStore());
-            const instantiationService = workbenchInstantiationService(undefined, disposables);
-            instantiationService.stub(IWorkbenchEnvironmentService, { isSessionsWindow: false });
-            const container = append(mainWindow.document.body, $('.part'));
-            disposables.add(toDisposable(() => container.remove()));
-            const anchor = append(container, $('.video-anchor'));
-            anchor.style.cssText = 'width: 320px; height: 180px;';
-            const modalElement = append(container, $('.modal-editor-part'));
-            const modalAnchor = append(modalElement, $('.modal-anchor'));
-            modalAnchor.style.cssText = 'width: 640px; height: 360px;';
-            let headerFocused = false;
-            instantiationService.stub(IEditorGroupsService, {
-                activeModalEditorPart: upcastPartial<IModalEditorPart>({
-                    focusToolbar: () => {
-                        headerFocused = true;
-                    }
-                })
-            });
-            const overlay = disposables.add(new OverlayLayoutElement());
-            overlay.content.classList.add('webview-overlay-content');
-            append(container, overlay.root);
-            overlay.setAnchorElement(anchor, { clippingContainer: container });
-            const onMessage = disposables.add(new Emitter<WebviewMessageReceivedEvent>());
-            const onDidCloseEditor = disposables.add(new Emitter<IEditorCloseEvent>());
-            const opened = new DeferredPromise<void>();
-            const messages: object[] = [];
-            const claims: object[] = [];
-            let restoredAnchor: HTMLElement | undefined;
-            let restoredClip: HTMLElement | undefined;
-            let focused = false;
-            let openCount = 0;
-            instantiationService.stub(IEditorService, {
-                get visibleEditorPanes() {
-                    return [diffPane];
-                }
-            });
-            instantiationService.stub(
-                IEditorService,
-                'openEditor',
-                (editor: EditorInput, options?: IEditorOptions, group?: PreferredGroup) =>
-                    asPromise(() => {
-                        openCount++;
-                        assert.deepStrictEqual(
-                            { sameInput: editor === input, options, group },
-                            { sameInput: true, options: { pinned: true }, group: MODAL_GROUP }
-                        );
-                        input.updateGroup(2);
-                        overlay.setAnchorElement(modalAnchor);
-                        return upcastPartial<IVisibleEditorPane>({ input, group: modalGroup });
-                    })
-            );
-            const input = disposables.add(
-                instantiationService.createInstance(
-                    MediaPlayerEditorInput,
-                    'video',
-                    URI.file('/media/clip.webm'),
-                    new (class extends mock<IOverlayWebview>() {
-                        override readonly container = overlay.content;
-                        override readonly onMessage = onMessage.event;
-                        override claim(owner: object) {
-                            claims.push(owner);
-                        }
-                        override focus() {}
-                        override setAnchorElement(element: HTMLElement, clippingContainer?: HTMLElement) {
-                            restoredAnchor = element;
-                            restoredClip = clippingContainer;
-                            overlay.setAnchorElement(element, { clippingContainer });
-                        }
-                        override postMessage(message: { type: string }) {
-                            return asPromise(() => {
-                                messages.push(message);
-                                if (message.type === 'fullscreen') {
-                                    void opened.complete();
-                                }
-                                return true;
-                            });
-                        }
-                        override dispose() {}
-                    })()
-                )
-            );
-            const sourceGroup = upcastPartial<IEditorGroup>({ id: 1 });
-            const source = upcastPartial<IVisibleEditorPane>({
-                input,
-                group: sourceGroup,
-                isVisible: () => true,
-                focus: () => {
-                    focused = true;
-                }
-            });
-            const diffPane = Object.assign(Object.create(SideBySideEditor.prototype), {
-                getPrimaryEditorPane: () => undefined,
-                getSecondaryEditorPane: () => source
-            }) as IVisibleEditorPane;
-            const modalGroup = upcastPartial<IEditorGroup>({
-                id: 2,
-                onDidCloseEditor: onDidCloseEditor.event,
-                closeEditor: (editor) =>
-                    asPromise(() => {
-                        assert.ok(editor);
-                        onDidCloseEditor.fire({
-                            editor,
-                            groupId: 2,
-                            context: EditorCloseContext.UNKNOWN,
-                            index: 0,
-                            sticky: false
-                        });
-                        return true;
-                    })
-            });
-            onMessage.fire({ message: { type: 'prepare-fullscreen' } });
-            onMessage.fire({ message: { type: 'toggle-fullscreen' } });
-            onMessage.fire({ message: { type: 'toggle-fullscreen' } });
-            await opened.p;
-            const transitionOpacity = () => mainWindow.getComputedStyle(overlay.content).opacity;
-            const transitionStates = [transitionOpacity()];
-            onMessage.fire({ message: { type: 'video-layout', id: 0, width: 640, height: 360 } });
-            transitionStates.push(transitionOpacity());
-            onMessage.fire({ message: { type: 'video-layout', id: 1, width: 640, height: 360 } });
-            transitionStates.push(transitionOpacity());
-            modalAnchor.querySelector<HTMLElement>('[tabindex="0"]')!.dispatchEvent(new FocusEvent('focus'));
-            overlay.content.querySelector<HTMLElement>('span[tabindex="0"]')!.dispatchEvent(new FocusEvent('focus'));
-            onMessage.fire({ message: { type: 'toggle-fullscreen' } });
-            transitionStates.push(transitionOpacity());
-            onMessage.fire({ message: { type: 'video-layout', id: 1, width: 320, height: 180 } });
-            transitionStates.push(transitionOpacity());
-            onMessage.fire({ message: { type: 'video-layout', id: 2, width: 319, height: 180 } });
-            transitionStates.push(transitionOpacity());
-            onMessage.fire({ message: { type: 'video-layout', id: 3, width: 320, height: 180 } });
-            transitionStates.push(transitionOpacity());
-            assert.deepStrictEqual(
-                {
-                    openCount,
-                    messages,
-                    transitionStates,
-                    restoredOwner: claims[0] === source,
-                    restoredAnchor: restoredAnchor === anchor,
-                    restoredClip: restoredClip === container,
-                    group: input.group,
-                    focused,
-                    headerFocused,
-                    focusGuardsRemoved: overlay.content.querySelectorAll('span[tabindex="0"]').length === 0
-                },
-                {
-                    openCount: 1,
-                    messages: [
-                        { type: 'exit-native-fullscreen' },
-                        { type: 'layout-video', id: 1 },
-                        { type: 'fullscreen', expanded: true },
-                        { type: 'focus-video' },
-                        { type: 'layout-video', id: 2 },
-                        { type: 'fullscreen', expanded: false },
-                        { type: 'layout-video', id: 3 }
-                    ],
-                    transitionStates: ['0', '0', '1', '0', '0', '0', '1'],
-                    restoredOwner: true,
-                    restoredAnchor: true,
-                    restoredClip: true,
-                    group: 1,
-                    focused: true,
-                    headerFocused: true,
-                    focusGuardsRemoved: true
-                }
-            );
-        }
-    );
-
-    // Files can only be opened in an external application on desktop
-    const openFile = isNative ? [{ label: 'Open File', message: 'open-externally' }] : [];
     const openInTextEditor = { label: 'Open in Text Editor', message: 'reopen-as-text' };
 
     test('sends the audio codecs to the webview on request, which warns if it cannot play them', async () => {
@@ -892,7 +320,7 @@ ${source}
                     audio: {
                         mimeTypes: ['audio/wav; codecs="49"'],
                         warning: `This audio file uses the GSM 6.10 codec, which can't be played in the audio preview.`,
-                        actions: [...openFile, openInTextEditor]
+                        actions: [openInTextEditor]
                     }
                 }
             }
@@ -915,42 +343,13 @@ ${source}
             video: {
                 mimeTypes: ['video/webm; codecs="vp9"'],
                 warning: `This video uses the VP9 codec, which can't be played in the video preview.`,
-                actions: [...openFile, openInTextEditor]
+                actions: [openInTextEditor]
             },
             audio: {
                 mimeTypes: ['audio/webm; codecs="opus"'],
                 warning: `This video's audio uses the Opus codec, which can't be played in the video preview.`,
-                actions: openFile
+                actions: []
             }
-        });
-    });
-
-    test('opens only local media files in an external application from the codec warning', async () => {
-        const disposables = store.add(new DisposableStore());
-        const result: Record<string, { offersOpenFile: boolean; openedExternally: string[] }> = {};
-        // The preview can show any file, such as a script disguised as a video, which the OS would run
-        for (const resource of [
-            URI.file('/media/clip.webm'),
-            URI.file('/media/clip.command'),
-            URI.from({ scheme: Schemas.vscodeRemote, authority: 'host', path: '/media/clip.webm' })
-        ]) {
-            const webview = await createMediaPlayer(disposables, 'video', resource, webm([1, 'V_VP9']));
-            webview.onMessage.fire({ message: { type: 'get-codecs' } });
-            const message = (await webview.message.p) as { video: { actions: { message: string }[] } };
-            webview.onMessage.fire({ message: { type: 'open-externally' } });
-            result[resource.toString()] = {
-                offersOpenFile: message.video.actions.some((action) => action.message === 'open-externally'),
-                openedExternally: webview.openedExternally
-            };
-        }
-
-        assert.deepStrictEqual(result, {
-            'file:///media/clip.webm': {
-                offersOpenFile: isNative,
-                openedExternally: isNative ? ['file:///media/clip.webm'] : []
-            },
-            'file:///media/clip.command': { offersOpenFile: false, openedExternally: [] },
-            'vscode-remote://host/media/clip.webm': { offersOpenFile: false, openedExternally: [] }
         });
     });
 

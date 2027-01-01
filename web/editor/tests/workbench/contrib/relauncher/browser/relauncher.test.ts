@@ -32,7 +32,6 @@ import {
     WorkspaceChangeExtHostRelauncher
 } from '@/vs/workbench/contrib/relauncher/browser/relauncher.contribution.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import { IUserDataSyncWorkbenchService } from '@/vs/workbench/services/userDataSync/common/userDataSync.js';
 
@@ -44,9 +43,6 @@ suite('SettingsChangeRelauncher', () => {
     let confirmCount: number;
 
     function createRelauncher(initialConfiguration: Record<string, unknown>): TestConfigurationService {
-        // `update()` reads `config.window.titleBarStyle` unconditionally on native, so
-        // the `window` object must always be present on the configuration root.
-        initialConfiguration.window ??= {};
         const configurationService = new TestConfigurationService(initialConfiguration);
 
         const hostService = {
@@ -200,7 +196,6 @@ suite('WorkspaceChangeExtHostRelauncher', () => {
         store.add(
             new WorkspaceChangeExtHostRelauncher(
                 contextService,
-                {} as IExtensionService,
                 hostService,
                 environmentService
             )

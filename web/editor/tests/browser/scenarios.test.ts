@@ -330,6 +330,26 @@ test('signed-in users can retry a rejected connection without reloading the app'
         .waitFor();
 });
 
+test('a failed video preview can reopen the workspace file as text', async () => {
+    await page.addInitScript(() => {
+        if (location.hostname.endsWith('.vscode-cdn.net') && location.pathname.endsWith('/pre/index.html')) {
+            history.replaceState(null, '', location.href + '&disableServiceWorker=true');
+        }
+    });
+    for (const file of ['index.html', 'fake.html']) {
+        await page.route(`https://*.vscode-cdn.net/**/pre/${file}*`, route =>
+            route.fulfill({ path: `editor/dist/out/vs/workbench/contrib/webview/browser/pre/${file}` })
+        );
+    }
+    await page.route('https://*.vscode-resource.vscode-cdn.net/**', route => route.abort());
+    await Bun.write(`${fixture}/broken.webm`, 'unplayable video');
+    const project = await connect(port, token);
+    await project.getByRole('treeitem', { name: 'broken.webm' }).dblclick();
+    const preview = project.frameLocator('iframe.webview').frameLocator('iframe#active-frame');
+    await preview.getByRole('link', { name: 'Open in Text Editor' }).click({ timeout: 10000 });
+    await project.locator('.view-lines').filter({ hasText: /unplayable\s+video/ }).first().waitFor();
+});
+
 test('browser copy, cut and paste edit the draft without saving', async () => {
     const path = `${fixture}/clipboard.txt`;
     await Bun.write(path, 'alpha beta');

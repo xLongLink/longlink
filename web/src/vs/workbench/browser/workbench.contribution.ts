@@ -1838,15 +1838,6 @@ const registry = Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Con
     });
 })();
 
-if (isNative) {
-    Registry.as<IConfigurationMigrationRegistry>(Extensions.ConfigurationMigration).registerConfigurationMigrations(
-        [
-            ['workbench.experimental.modernUIFrostedGlass', LayoutSettings.MODERN_UI_FROSTED_GLASS],
-            ['workbench.experimental.modernUIFrostedGlassOpacity', LayoutSettings.MODERN_UI_FROSTED_GLASS_OPACITY]
-        ].map(([key, newKey]) => renameSettingMigration(key, newKey))
-    );
-}
-
 Registry.as<IConfigurationMigrationRegistry>(Extensions.ConfigurationMigration).registerConfigurationMigrations([
     renameSettingMigration('workbench.editor.experimental.newTabButton', NEW_TAB_BUTTON_SETTING)
 ]);

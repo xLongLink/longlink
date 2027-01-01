@@ -10,7 +10,7 @@ import { Emitter } from '@/vs/base/common/event.js';
 import { template } from '@/vs/base/common/labels.js';
 import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
 import { Schemas } from '@/vs/base/common/network.js';
-import { isMacintosh, isNative, isWeb, isWindows } from '@/vs/base/common/platform.js';
+import { isMacintosh, isWeb, isWindows } from '@/vs/base/common/platform.js';
 import { basename, dirname } from '@/vs/base/common/resources.js';
 import { trim } from '@/vs/base/common/strings.js';
 import { URI } from '@/vs/base/common/uri.js';
@@ -52,10 +52,6 @@ const enum WindowSettingNames {
 }
 
 export const defaultWindowTitle = (() => {
-    if (isMacintosh && isNative) {
-        return '${activeEditorShort}${separator}${rootName}${separator}${folderLocation}${separator}${profileName}'; // macOS has native dirty indicator
-    }
-
     const base =
         '${dirty}${activeEditorShort}${separator}${rootName}${separator}${folderLocation}${separator}${profileName}${separator}${appName}';
     if (isWeb) {

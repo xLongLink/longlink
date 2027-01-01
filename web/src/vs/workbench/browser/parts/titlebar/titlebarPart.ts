@@ -37,11 +37,10 @@ import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
 import { CodeWindow, mainWindow } from '@/vs/base/browser/window.js';
 import { ActionRunner, IAction, Separator } from '@/vs/base/common/actions.js';
 import { Color } from '@/vs/base/common/color.js';
-import { safeIntl } from '@/vs/base/common/date.js';
 import { Emitter, Event } from '@/vs/base/common/event.js';
 import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
 import { DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { isLinux, isMacintosh, isNative, isWeb, isWindows, platformLocale } from '@/vs/base/common/platform.js';
+import { isLinux, isMacintosh, isWeb, isWindows } from '@/vs/base/common/platform.js';
 import { localize, localize2 } from '@/vs/nls.js';
 import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
 import { IActionViewItemService } from '@/vs/platform/actions/browser/actionViewItemService.js';
@@ -349,7 +348,6 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
     //#endregion
 
     protected rootContainer!: HTMLElement;
-    protected windowControlsContainer: HTMLElement | undefined;
 
     protected dragRegion: HTMLElement | undefined;
     private title!: HTMLElement;
@@ -703,48 +701,13 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
         }
 
         // Window Controls Container
-        if (!hasNativeTitlebar(this.configurationService, this.titleBarStyle)) {
-            let primaryWindowControlsLocation = isMacintosh ? 'left' : 'right';
-            if (isMacintosh && isNative) {
-                // Check if the locale is RTL, macOS will move traffic lights in RTL locales
-                // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/textInfo
-
-                const localeInfo = safeIntl.Locale(platformLocale).value;
-                const textInfo = (localeInfo as { textInfo?: { direction?: string } }).textInfo;
-                if (textInfo?.direction === 'rtl') {
-                    primaryWindowControlsLocation = 'right';
-                }
-            }
-
-            if (isMacintosh && isNative && primaryWindowControlsLocation === 'left') {
-                // macOS native: controls are on the left and the container is not needed to make room
-                // for something, except for web where a custom menu being supported). not putting the
-                // container helps with allowing to move the window when clicking very close to the
-                // window control buttons.
-            } else if (getWindowControlsStyle(this.configurationService) === WindowControlsStyle.HIDDEN) {
-                // Linux/Windows: controls are explicitly disabled
-            } else {
-                this.windowControlsContainer = append(
-                    primaryWindowControlsLocation === 'left' ? this.leftContent : this.rightContent,
-                    $('div.window-controls-container')
-                );
-                if (isWCOEnabled()) {
-                    this.windowControlsContainer.classList.add('wco-enabled');
-                    if (isWeb || isLinux) {
-                        append(
-                            primaryWindowControlsLocation === 'left' ? this.rightContent : this.leftContent,
-                            $('div.window-controls-container.wco-enabled')
-                        );
-                    }
-                } else if (isWeb) {
-                    // Web: its possible to have control overlays on both sides, for example on macOS
-                    // with window controls on the left and PWA controls on the right.
-                    append(
-                        primaryWindowControlsLocation === 'left' ? this.rightContent : this.leftContent,
-                        $('div.window-controls-container')
-                    );
-                }
-            }
+        if (
+            !hasNativeTitlebar(this.configurationService, this.titleBarStyle) &&
+            getWindowControlsStyle(this.configurationService) !== WindowControlsStyle.HIDDEN
+        ) {
+            const controls = isWCOEnabled() ? 'div.window-controls-container.wco-enabled' : 'div.window-controls-container';
+            append(this.leftContent, $(controls));
+            append(this.rightContent, $(controls));
         }
 
         // Context menu over title bar: depending on the OS and the location of the click this will either be
@@ -1089,8 +1052,7 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
         this.contextMenuService.showContextMenu({
             getAnchor: () => event,
             menuId,
-            contextKeyService: this.contextKeyService,
-            domForShadowRoot: isMacintosh && isNative ? event.target : undefined
+            contextKeyService: this.contextKeyService
         });
     }
 

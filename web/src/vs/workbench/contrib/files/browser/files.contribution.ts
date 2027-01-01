@@ -7,7 +7,7 @@ import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { EXCLUDE_EXCEPTION_KEY_PATTERN } from '@/vs/base/common/glob.js';
 import { Schemas } from '@/vs/base/common/network.js';
 import { sep } from '@/vs/base/common/path.js';
-import { isNative, isWeb, isWindows } from '@/vs/base/common/platform.js';
+import { isWeb, isWindows } from '@/vs/base/common/platform.js';
 import { URI } from '@/vs/base/common/uri.js';
 import * as nls from '@/vs/nls.js';
 import { RedoCommand, UndoCommand } from '@/vs/editor/browser/editorExtensions.js';
@@ -189,55 +189,28 @@ registerWorkbenchContribution2(DirtyFilesIndicator.ID, DirtyFilesIndicator, Work
 // Configuration
 const configurationRegistry = Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Configuration);
 
-const hotExitConfiguration: IConfigurationPropertySchema = isNative
-    ? {
-          type: 'string',
-          scope: ConfigurationScope.APPLICATION,
-          enum: [HotExitConfiguration.OFF, HotExitConfiguration.ON_EXIT, HotExitConfiguration.ON_EXIT_AND_WINDOW_CLOSE],
-          default: HotExitConfiguration.ON_EXIT,
-          markdownEnumDescriptions: [
-              nls.localize(
-                  'hotExit.off',
-                  'Disable hot exit. A prompt will show when attempting to close a window with editors that have unsaved changes.'
-              ),
-              nls.localize(
-                  'hotExit.onExit',
-                  'Hot exit will be triggered when the last window is closed on Windows/Linux or when the `workbench.action.quit` command is triggered (command palette, keybinding, menu). All windows without folders opened will be restored upon next launch. A list of previously opened windows with unsaved files can be accessed via `File > Open Recent > More...`'
-              ),
-              nls.localize(
-                  'hotExit.onExitAndWindowClose',
-                  "Hot exit will be triggered when the last window is closed on Windows/Linux or when the `workbench.action.quit` command is triggered (command palette, keybinding, menu), and also for any window with a folder opened regardless of whether it's the last window. All windows without folders opened will be restored upon next launch. A list of previously opened windows with unsaved files can be accessed via `File > Open Recent > More...`"
-              )
-          ],
-          markdownDescription: nls.localize(
-              'hotExit',
-              '[Hot Exit](https://aka.ms/vscode-hot-exit) controls whether unsaved files are remembered between sessions, allowing the save prompt when exiting the editor to be skipped.',
-              HotExitConfiguration.ON_EXIT,
-              HotExitConfiguration.ON_EXIT_AND_WINDOW_CLOSE
-          )
-      }
-    : {
-          type: 'string',
-          scope: ConfigurationScope.APPLICATION,
-          enum: [HotExitConfiguration.OFF, HotExitConfiguration.ON_EXIT_AND_WINDOW_CLOSE],
-          default: HotExitConfiguration.ON_EXIT_AND_WINDOW_CLOSE,
-          markdownEnumDescriptions: [
-              nls.localize(
-                  'hotExit.off',
-                  'Disable hot exit. A prompt will show when attempting to close a window with editors that have unsaved changes.'
-              ),
-              nls.localize(
-                  'hotExit.onExitAndWindowCloseBrowser',
-                  'Hot exit will be triggered when the browser quits or the window or tab is closed.'
-              )
-          ],
-          markdownDescription: nls.localize(
-              'hotExit',
-              '[Hot Exit](https://aka.ms/vscode-hot-exit) controls whether unsaved files are remembered between sessions, allowing the save prompt when exiting the editor to be skipped.',
-              HotExitConfiguration.ON_EXIT,
-              HotExitConfiguration.ON_EXIT_AND_WINDOW_CLOSE
-          )
-      };
+const hotExitConfiguration: IConfigurationPropertySchema = {
+    type: 'string',
+    scope: ConfigurationScope.APPLICATION,
+    enum: [HotExitConfiguration.OFF, HotExitConfiguration.ON_EXIT_AND_WINDOW_CLOSE],
+    default: HotExitConfiguration.ON_EXIT_AND_WINDOW_CLOSE,
+    markdownEnumDescriptions: [
+        nls.localize(
+            'hotExit.off',
+            'Disable hot exit. A prompt will show when attempting to close a window with editors that have unsaved changes.'
+        ),
+        nls.localize(
+            'hotExit.onExitAndWindowCloseBrowser',
+            'Hot exit will be triggered when the browser quits or the window or tab is closed.'
+        )
+    ],
+    markdownDescription: nls.localize(
+        'hotExit',
+        '[Hot Exit](https://aka.ms/vscode-hot-exit) controls whether unsaved files are remembered between sessions, allowing the save prompt when exiting the editor to be skipped.',
+        HotExitConfiguration.ON_EXIT,
+        HotExitConfiguration.ON_EXIT_AND_WINDOW_CLOSE
+    )
+};
 
 configurationRegistry.registerConfiguration({
     id: 'files',
