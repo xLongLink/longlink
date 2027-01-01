@@ -751,14 +751,7 @@ export class CursorsController extends Disposable {
         this._executeEdit(
             () => {
                 if (source === 'keyboard') {
-                    // If this event is coming straight from the keyboard, look for electric characters and enter
-
-                    const len = text.length;
-                    let offset = 0;
-                    while (offset < len) {
-                        const charLength = strings.nextCharLength(text, offset);
-                        const chr = text.substr(offset, charLength);
-
+                    for (const chr of strings.graphemes(text)) {
                         // Here we must interpret each typed character individually
                         this._executeEditOperation(
                             TypeOperations.typeWithInterceptors(
@@ -772,8 +765,6 @@ export class CursorsController extends Disposable {
                             ),
                             reason
                         );
-
-                        offset += charLength;
                     }
                 } else {
                     this._executeEditOperation(

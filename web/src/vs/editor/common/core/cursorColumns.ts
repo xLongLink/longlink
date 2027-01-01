@@ -40,14 +40,9 @@ export class CursorColumns {
     public static visibleColumnFromColumn(lineContent: string, column: number, tabSize: number): number {
         const textLen = Math.min(column - 1, lineContent.length);
         const text = lineContent.substring(0, textLen);
-        const iterator = new strings.GraphemeIterator(text);
-
         let result = 0;
-        while (!iterator.eol()) {
-            const codePoint = strings.getNextCodePoint(text, textLen, iterator.offset);
-            iterator.nextGraphemeLength();
-
-            result = this._nextVisibleColumn(codePoint, result, tabSize);
+        for (const character of strings.graphemes(text)) {
+            result = this._nextVisibleColumn(character.codePointAt(0)!, result, tabSize);
         }
 
         return result;
@@ -59,13 +54,9 @@ export class CursorColumns {
      */
     public static toStatusbarColumn(lineContent: string, column: number, tabSize: number): number {
         const text = lineContent.substring(0, Math.min(column - 1, lineContent.length));
-        const iterator = new strings.CodePointIterator(text);
-
         let result = 0;
-        while (!iterator.eol()) {
-            const codePoint: CharCode = iterator.nextCodePoint();
-
-            if (codePoint === CharCode.Tab) {
+        for (const character of text) {
+            if (character === '\t') {
                 result = CursorColumns.nextRenderTabStop(result, tabSize);
             } else {
                 result = result + 1;
@@ -84,17 +75,12 @@ export class CursorColumns {
             return 1;
         }
 
-        const lineContentLength = lineContent.length;
-        const iterator = new strings.GraphemeIterator(lineContent);
-
         let beforeVisibleColumn = 0;
         let beforeColumn = 1;
-        while (!iterator.eol()) {
-            const codePoint = strings.getNextCodePoint(lineContent, lineContentLength, iterator.offset);
-            iterator.nextGraphemeLength();
-
+        for (const character of strings.graphemes(lineContent)) {
+            const codePoint = character.codePointAt(0)!;
             const afterVisibleColumn = this._nextVisibleColumn(codePoint, beforeVisibleColumn, tabSize);
-            const afterColumn = iterator.offset + 1;
+            const afterColumn = beforeColumn + character.length;
 
             if (afterVisibleColumn >= visibleColumn) {
                 const beforeDelta = visibleColumn - beforeVisibleColumn;
@@ -111,7 +97,7 @@ export class CursorColumns {
         }
 
         // walked the entire string
-        return lineContentLength + 1;
+        return lineContent.length + 1;
     }
 
     /**

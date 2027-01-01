@@ -26,6 +26,18 @@ suite('clearMarks', () => {
         clearMarks();
     });
 
+    test('reports marks relative to the same origin after clearing', () => {
+        const name = `${prefix}timed`;
+        mark(name, { startTime: 25 });
+        const marks = getMarks();
+
+        clearMarks();
+
+        assert.strictEqual(marks[0].name, 'code/timeOrigin');
+        assert.deepStrictEqual(marks.find((entry) => entry.name === name), { name, startTime: marks[0].startTime + 25 });
+        assert.deepStrictEqual(getMarks(), [marks[0]]);
+    });
+
     test('clears a specific mark by exact name', () => {
         const nameA = `${prefix}a`;
         const nameB = `${prefix}b`;

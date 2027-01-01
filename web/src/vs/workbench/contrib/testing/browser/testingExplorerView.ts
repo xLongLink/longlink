@@ -32,7 +32,6 @@ import {
 import { Action, ActionRunner, IAction, Separator, toAction } from '@/vs/base/common/actions.js';
 import { mapFindFirst } from '@/vs/base/common/arraysFind.js';
 import { disposableTimeout, RunOnceScheduler } from '@/vs/base/common/async.js';
-import { groupBy } from '@/vs/base/common/collections.js';
 import { Color, RGBA } from '@/vs/base/common/color.js';
 import { compareFileNames } from '@/vs/base/common/comparers.js';
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
@@ -603,7 +602,7 @@ export class TestingExplorerView extends ViewPane {
         );
 
         const dropdownActions: IAction[] = [];
-        const groups = groupBy(allProfiles, (p) => p.group);
+        const groups = Object.groupBy(allProfiles, (p) => p.group);
         const crService = this.crService;
         for (const group of [TestRunProfileBitset.Run, TestRunProfileBitset.Coverage] as const) {
             const profiles = groups[group];

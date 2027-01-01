@@ -1818,8 +1818,6 @@ export class IntervalCounter {
 
 //#region
 
-export type ValueCallback<T = unknown> = (value: T | Promise<T>) => void;
-
 const enum DeferredOutcome {
     Resolved,
     Rejected
@@ -1835,8 +1833,8 @@ export class DeferredPromise<T> {
         return deferred;
     }
 
-    private completeCallback!: ValueCallback<T>;
-    private errorCallback!: (err: unknown) => void;
+    private readonly deferred = Promise.withResolvers<T>();
+    public readonly p = this.deferred.promise;
     private outcome?:
         { outcome: DeferredOutcome.Rejected; value: unknown } | { outcome: DeferredOutcome.Resolved; value: T };
 
@@ -1856,37 +1854,20 @@ export class DeferredPromise<T> {
         return this.outcome?.outcome === DeferredOutcome.Resolved ? this.outcome?.value : undefined;
     }
 
-    public readonly p: Promise<T>;
-
-    constructor() {
-        this.p = new Promise<T>((c, e) => {
-            this.completeCallback = c;
-            this.errorCallback = e;
-        });
-    }
-
-    public complete(value: T) {
-        if (this.isSettled) {
-            return Promise.resolve();
-        }
-
-        return new Promise<void>((resolve) => {
-            this.completeCallback(value);
+    public complete(value: T): Promise<void> {
+        if (!this.isSettled) {
+            this.deferred.resolve(value);
             this.outcome = { outcome: DeferredOutcome.Resolved, value };
-            resolve();
-        });
+        }
+        return Promise.resolve();
     }
 
-    public error(err: unknown) {
-        if (this.isSettled) {
-            return Promise.resolve();
-        }
-
-        return new Promise<void>((resolve) => {
-            this.errorCallback(err);
+    public error(err: unknown): Promise<void> {
+        if (!this.isSettled) {
+            this.deferred.reject(err);
             this.outcome = { outcome: DeferredOutcome.Rejected, value: err };
-            resolve();
-        });
+        }
+        return Promise.resolve();
     }
 
     public settleWith(promise: Promise<T>): Promise<void> {

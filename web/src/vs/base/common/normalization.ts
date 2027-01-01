@@ -5,40 +5,6 @@
 
 import { LRUCache } from '@/vs/base/common/map.js';
 
-const nfcCache = new LRUCache<string, string>(10000); // bounded to 10000 elements
-export function normalizeNFC(str: string): string {
-    return normalize(str, 'NFC', nfcCache);
-}
-
-const nfdCache = new LRUCache<string, string>(10000); // bounded to 10000 elements
-export function normalizeNFD(str: string): string {
-    return normalize(str, 'NFD', nfdCache);
-}
-
-const nonAsciiCharactersPattern = /[\u0081-\uffff]/;
-function normalize(str: string, form: string, normalizedCache: LRUCache<string, string>): string {
-    if (!str) {
-        return str;
-    }
-
-    const cached = normalizedCache.get(str);
-    if (cached) {
-        return cached;
-    }
-
-    let res: string;
-    if (nonAsciiCharactersPattern.test(str)) {
-        res = str.normalize(form);
-    } else {
-        res = str;
-    }
-
-    // Use the cache for fast lookup
-    normalizedCache.set(str, res);
-
-    return res;
-}
-
 /**
  * Attempts to normalize the string to Unicode base format (NFD -> remove accents -> lower case).
  * When original string contains accent characters directly, only lower casing will be performed.
@@ -55,7 +21,7 @@ export const tryNormalizeToBase: (str: string) => string = (function () {
             return cached;
         }
 
-        const noAccents = normalizeNFD(str).replace(accentsRegex, '');
+        const noAccents = str.normalize('NFD').replace(accentsRegex, '');
         const result = (noAccents.length === str.length ? noAccents : str).toLowerCase();
         cache.set(str, result);
         return result;

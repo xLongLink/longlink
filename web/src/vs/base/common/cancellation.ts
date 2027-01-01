@@ -111,9 +111,7 @@ export const CancellationToken = (() => {
             return CancellationToken.Cancelled;
         }
         const token = lifetime.add(new MutableToken());
-        const onAbort = () => token.cancel();
-        signal.addEventListener('abort', onAbort, { once: true });
-        lifetime.add(toDisposable(() => signal.removeEventListener('abort', onAbort)));
+        signal.addEventListener('abort', () => token.cancel(), { once: true, signal: abortOnDispose(lifetime) });
         return token;
     }
 
@@ -225,11 +223,7 @@ export function cancelOnDispose(store: DisposableStore): CancellationToken {
 /** Creates an AbortSignal that aborts with CancellationError when the store is disposed. */
 export function abortOnDispose(store: DisposableStore): AbortSignal {
     const controller = new AbortController();
-    store.add({
-        dispose() {
-            controller.abort(new CancellationError());
-        }
-    });
+    store.add(toDisposable(() => controller.abort(new CancellationError())));
     return controller.signal;
 }
 

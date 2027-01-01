@@ -12,7 +12,8 @@ import {
     getExpirationTime,
     getRemainingTimeInSeconds,
     isExpired,
-    safeIntl
+    safeIntl,
+    toLocalISOString
 } from '@/vs/base/common/date.js';
 import { LANGUAGE_DEFAULT } from '@/vs/base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
@@ -40,6 +41,17 @@ suite('Date', () => {
     });
 
     suite('fromNow', () => {
+        test('keeps compact units and distinguishes elapsed and future times', () => {
+            const now = Date.now();
+            const day = 86400000;
+
+            strictEqual(fromNow(now - 60000, true), '1 min ago');
+            strictEqual(fromNow(now - 7 * day, true, true), '1 week ago');
+            strictEqual(fromNow(now - 60 * day), '2 mos');
+            strictEqual(fromNow(now + 365 * day), 'in 1 yr');
+            strictEqual(fromNow(new Date(NaN)), 'unknown');
+        });
+
         test('appendAgoLabel', () => {
             strictEqual(fromNow(Date.now() - 35000), '35 secs');
             strictEqual(fromNow(Date.now() - 35000, false), '35 secs');
@@ -56,6 +68,12 @@ suite('Date', () => {
             strictEqual(fromNow(Date.now() - 5000, undefined, undefined, false), 'now');
             strictEqual(fromNow(Date.now() - 5000, undefined, undefined, true), '5 secs');
         });
+    });
+
+    test('uses local wall time for log and sync timestamps', () => {
+        const local = new Date(2024, 1, 29, 23, 4, 5, 6);
+
+        strictEqual(toLocalISOString(local), '2024-02-29T23:04:05.006Z');
     });
 
     suite('fromNowByDay', () => {

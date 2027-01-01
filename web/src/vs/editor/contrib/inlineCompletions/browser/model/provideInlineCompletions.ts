@@ -6,7 +6,6 @@
 import { AsyncIterableProducer } from '@/vs/base/common/async.js';
 import { CachedFunction } from '@/vs/base/common/cache.js';
 import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { groupByMap } from '@/vs/base/common/collections.js';
 import { BugIndicatingError, onUnexpectedError, onUnexpectedExternalError } from '@/vs/base/common/errors.js';
 import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
 import { isDefined } from '@/vs/base/common/types.js';
@@ -64,7 +63,7 @@ export function provideInlineCompletions(
 
     const defaultReplaceRange = getDefaultRange(position, model);
 
-    const providersByGroupId = groupByMap(providers, (p) => p.groupId);
+    const providersByGroupId = Map.groupBy(providers, (p) => p.groupId);
     const yieldsToGraph = DirectedGraph.from(providers, (p) => {
         return p.yieldsToGroupIds?.flatMap((groupId) => providersByGroupId.get(groupId) ?? []) ?? [];
     });

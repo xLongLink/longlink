@@ -23,6 +23,24 @@ suite('Fetch request diagnostics', () => {
             .map((mark) => mark.name);
     }
 
+    test('stops forwarding cancellation once the response body has been read', async () => {
+        const source = store.add(new CancellationTokenSource());
+        let signal: AbortSignal | null | undefined;
+
+        await request(
+            { url: 'https://example.test', callSite: 'request.test.lifetime' },
+            source.token,
+            undefined,
+            async (_url, init) => {
+                signal = init?.signal;
+                return new Response('done');
+            }
+        );
+        source.cancel();
+
+        assert.strictEqual(signal?.aborted, false);
+    });
+
     for (const diagnosticId of [undefined, 'test-history']) {
         test(`measures headers and body independently only when opted in (${diagnosticId})`, () =>
             runWithFakedTimers({ useFakeTimers: true }, async () => {

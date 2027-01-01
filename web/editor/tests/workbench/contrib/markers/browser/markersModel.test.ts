@@ -5,7 +5,6 @@
 
 import assert from 'assert';
 
-import { groupBy } from '@/vs/base/common/collections.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import { IMarker, IRelatedInformation, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
@@ -21,7 +20,7 @@ class TestMarkersModel extends MarkersModel {
     constructor(markers: IMarker[]) {
         super();
 
-        const byResource = groupBy(markers, (r) => r.resource.toString());
+        const byResource = Object.groupBy(markers, (r) => r.resource.toString());
 
         Object.keys(byResource).forEach((key) => {
             const markers = byResource[key];

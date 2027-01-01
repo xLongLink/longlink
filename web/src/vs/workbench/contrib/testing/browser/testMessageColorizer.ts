@@ -6,7 +6,7 @@
 import { renderAsPlaintext } from '@/vs/base/browser/markdownRenderer.js';
 import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
 import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { forAnsiStringParts, GraphemeIterator, removeAnsiEscapeCodes } from '@/vs/base/common/strings.js';
+import { forAnsiStringParts, graphemes, removeAnsiEscapeCodes } from '@/vs/base/common/strings.js';
 import '@/vs/workbench/contrib/testing/browser/media/testMessageColorizer.css';
 import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
 import { Position } from '@/vs/editor/common/core/position.js';
@@ -73,9 +73,8 @@ export const colorizeTestMessageInEditor = (message: string, editor: CodeEditorW
                 let line = start.lineNumber;
                 let col = start.column;
 
-                const graphemes = new GraphemeIterator(part.str);
-                for (let i = 0; !graphemes.eol(); i += graphemes.nextGraphemeLength()) {
-                    if (part.str[i] === '\n') {
+                for (const character of graphemes(part.str)) {
+                    if (character === '\n' || character === '\r\n') {
                         line++;
                         col = 1;
                     } else {

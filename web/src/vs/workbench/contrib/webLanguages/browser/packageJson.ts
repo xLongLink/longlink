@@ -3,7 +3,7 @@
 import { CancellationToken } from '@/vs/base/common/cancellation.js';
 import { MarkdownString } from '@/vs/base/common/htmlContent.js';
 import { createScanner, getLocation, SyntaxKind } from '@/vs/base/common/jsonc-parser.js';
-import { combinedDisposable } from '@/vs/base/common/lifecycle.js';
+import { combinedDisposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
 import { dirname } from '@/vs/base/common/resources.js';
 import { isRecord, isValidNPMName, registryPackage, stringField } from '@/vs/base/common/webLanguages.js';
 import { localize } from '@/vs/nls.js';
@@ -37,18 +37,16 @@ function dependency(model: ITextModel, cursor: Position) {
 
 async function registry(path: string, token: CancellationToken): Promise<unknown> {
     if (token.isCancellationRequested) return;
-    const controller = new AbortController();
-    const subscription = token.onCancellationRequested(() => controller.abort());
+    using lifetime = new DisposableStore();
+    const cancellation = CancellationToken.toAbortSignal(token, lifetime);
     try {
         const response = await fetch(`https://registry.npmjs.org/${path}`, {
-            signal: AbortSignal.any([controller.signal, AbortSignal.timeout(5000)]),
+            signal: AbortSignal.any([cancellation, AbortSignal.timeout(5000)]),
             credentials: 'omit', referrerPolicy: 'no-referrer'
         });
         if (response.ok) return await response.json();
     } catch {
         // Lockfile suggestions remain available when offline.
-    } finally {
-        subscription.dispose();
     }
     return undefined;
 }
