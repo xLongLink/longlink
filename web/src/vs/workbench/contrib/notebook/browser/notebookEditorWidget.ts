@@ -183,8 +183,6 @@ export function getDefaultNotebookCreationOptions(): INotebookEditorCreationOpti
         FloatingEditorClickMenu.ID,
         FloatingEditorToolbar.ID,
         'editor.contrib.dirtydiff',
-        'editor.contrib.testingOutputPeek',
-        'editor.contrib.testingDecorations',
         'store.contrib.stickyScrollController',
         'editor.contrib.findController',
         'editor.contrib.emptyTextEditorHint'

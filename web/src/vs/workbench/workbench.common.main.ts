@@ -203,9 +203,6 @@ import '@/vs/workbench/contrib/interactive/browser/interactive.contribution.js';
 // repl
 import '@/vs/workbench/contrib/replNotebook/browser/repl.contribution.js';
 
-// Testing
-import '@/vs/workbench/contrib/testing/browser/testing.contribution.js';
-
 // Logs
 import '@/vs/workbench/contrib/logs/common/logs.contribution.js';
 

@@ -38,7 +38,6 @@ import {
 } from '@/vs/workbench/api/common/extHost.protocol.js';
 import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
 import { IExtHostTelemetry } from '@/vs/workbench/api/common/extHostTelemetry.js';
-import { TestItemImpl } from '@/vs/workbench/api/common/extHostTestItem.js';
 import * as extHostTypeConverter from '@/vs/workbench/api/common/extHostTypeConverters.js';
 import * as extHostTypes from '@/vs/workbench/api/common/extHostTypes.js';
 
@@ -62,8 +61,6 @@ interface CommandArguments {
     [MarshalledId.NotebookActionContext]: { uri: URI };
     [MarshalledId.AgentSessionContext]: { session: { resource: URI } };
     [MarshalledId.TerminalContext]: { instanceId: number };
-    [MarshalledId.TestItemContext]: import('@/vs/workbench/contrib/testing/common/testTypes.js').ITestItemContext;
-    [MarshalledId.TestMessageMenuArgs]: import('@/vs/workbench/contrib/testing/common/testTypes.js').ITestMessageMenuArgs;
 }
 interface CommandHandler {
     callback(this: unknown, ...args: unknown[]): unknown;
@@ -562,18 +559,6 @@ export class ApiCommandArgument<V, O = V> {
         'A type hierarchy item',
         (v) => v instanceof extHostTypes.TypeHierarchyItem,
         extHostTypeConverter.TypeHierarchyItem.from
-    );
-    static readonly TestItem = new ApiCommandArgument(
-        'testItem',
-        'A VS Code TestItem',
-        (v) => v instanceof TestItemImpl,
-        extHostTypeConverter.TestItem.from
-    );
-    static readonly TestProfile = new ApiCommandArgument(
-        'testProfile',
-        'A VS Code test profile',
-        (v) => v instanceof extHostTypes.TestRunProfileBase,
-        extHostTypeConverter.TestRunProfile.from
     );
 
     constructor(
