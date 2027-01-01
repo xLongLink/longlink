@@ -117,9 +117,6 @@ import '@/vs/workbench/contrib/performance/browser/performance.web.contribution.
 // Preferences
 import '@/vs/workbench/contrib/preferences/browser/keyboardLayoutPicker.js';
 
-// Debug
-import '@/vs/workbench/contrib/debug/browser/extensionHostDebugService.js';
-
 // Webview
 import '@/vs/workbench/contrib/webview/browser/webview.web.contribution.js';
 
@@ -136,9 +133,6 @@ import '@/vs/workbench/contrib/issue/browser/issue.contribution.js';
 
 // Splash
 import '@/vs/workbench/contrib/splash/browser/splash.contribution.js';
-
-// Process Explorer
-import '@/vs/workbench/contrib/processExplorer/browser/processExplorer.web.contribution.js';
 
 // Browser View
 import '@/vs/workbench/contrib/browserView/browser/browserView.contribution.js';

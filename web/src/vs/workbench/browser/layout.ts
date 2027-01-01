@@ -212,12 +212,12 @@ interface IInitialEditorsState {
     readonly layout?: EditorGroupLayout;
 }
 
-const COMMAND_CENTER_SETTINGS = ['workbench.navigationControl.enabled', 'workbench.experimental.share.enabled'];
+const NAVIGATION_CONTROL = 'workbench.navigationControl.enabled';
 
 export const TITLE_BAR_SETTINGS = [
     LayoutSettings.ACTIVITY_BAR_LOCATION,
     LayoutSettings.COMMAND_CENTER,
-    ...COMMAND_CENTER_SETTINGS,
+    NAVIGATION_CONTROL,
     LayoutSettings.EDITOR_ACTIONS_LOCATION,
     LayoutSettings.LAYOUT_ACTIONS,
     MenuSettings.MenuBarVisibility,
@@ -542,11 +542,8 @@ export abstract class Layout extends Disposable implements IWorkbenchLayoutServi
                     ].some((setting) => e.affectsConfiguration(setting))
                 ) {
                     // Show Command Center if command center actions enabled
-                    const enabledCommandCenterAction = COMMAND_CENTER_SETTINGS.some(
-                        (setting) =>
-                            e.affectsConfiguration(setting) &&
-                            this.configurationService.getValue<boolean>(setting) === true
-                    );
+                    const enabledCommandCenterAction = e.affectsConfiguration(NAVIGATION_CONTROL) &&
+                        this.configurationService.getValue<boolean>(NAVIGATION_CONTROL) === true;
 
                     if (enabledCommandCenterAction) {
                         if (this.configurationService.getValue<boolean>(LayoutSettings.COMMAND_CENTER) === false) {

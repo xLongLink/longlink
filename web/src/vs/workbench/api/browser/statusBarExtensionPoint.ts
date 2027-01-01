@@ -3,224 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IManagedHoverTooltipMarkdownString } from '@/ui/base/hover/hover.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
 import { hash } from '@/vs/base/common/hash.js';
-import { IMarkdownString, isMarkdownString } from '@/vs/base/common/htmlContent.js';
 import { getCodiconAriaLabel } from '@/vs/base/common/iconLabels.js';
 import { Iterable } from '@/vs/base/common/iterator.js';
 import { IJSONSchema, TypeFromJsonSchema } from '@/vs/base/common/jsonSchema.js';
-import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { ThemeColor } from '@/vs/base/common/themables.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
 import { localize } from '@/vs/nls.js';
-import { Command } from '@/vs/editor/common/languages.js';
-import {
-    IAccessibilityInformation,
-    isAccessibilityInformation
-} from '@/vs/platform/accessibility/common/accessibility.js';
+import { isAccessibilityInformation } from '@/vs/platform/accessibility/common/accessibility.js';
 import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
-import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
-import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
-
-import { STATUS_BAR_ERROR_ITEM_BACKGROUND, STATUS_BAR_WARNING_ITEM_BACKGROUND } from '@/vs/workbench/common/theme.js';
 import { isProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { ExtensionsRegistry } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
-import {
-    IStatusbarEntry,
-    IStatusbarEntryAccessor,
-    IStatusbarEntryPriority,
-    IStatusbarService,
-    StatusbarAlignment as MainThreadStatusBarAlignment,
-    StatusbarAlignment,
-    StatusbarEntryKind
-} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
-import { asStatusBarItemIdentifier } from '@/vs/workbench/api/common/extHostTypes.js';
-
-// --- service
-
-export const IExtensionStatusBarItemService = createDecorator<IExtensionStatusBarItemService>(
-    'IExtensionStatusBarItemService'
-);
-
-export interface IExtensionStatusBarItemChangeEvent {
-    readonly added?: ExtensionStatusBarEntry;
-    readonly removed?: string;
-}
-
-export type ExtensionStatusBarEntry = [
-    string,
-    { entry: IStatusbarEntry; alignment: MainThreadStatusBarAlignment; priority: number }
-];
-
-export const enum StatusBarUpdateKind {
-    DidDefine,
-    DidUpdate
-}
-
-export interface IExtensionStatusBarItemService {
-    readonly _serviceBrand: undefined;
-
-    readonly onDidChange: Event<IExtensionStatusBarItemChangeEvent>;
-
-    setOrUpdateEntry(
-        id: string,
-        statusId: string,
-        extensionId: string | undefined,
-        name: string,
-        text: string,
-        tooltip: IMarkdownString | string | undefined | IManagedHoverTooltipMarkdownString,
-        command: Command | undefined,
-        color: string | ThemeColor | undefined,
-        backgroundColor: ThemeColor | undefined,
-        alignLeft: boolean,
-        priority: number | undefined,
-        accessibilityInformation: IAccessibilityInformation | undefined
-    ): StatusBarUpdateKind;
-
-    unsetEntry(id: string): void;
-
-    getEntries(): Iterable<ExtensionStatusBarEntry>;
-}
-
-class ExtensionStatusBarItemService implements IExtensionStatusBarItemService {
-    declare readonly _serviceBrand: undefined;
-
-    private readonly _entries: Map<
-        string,
-        {
-            accessor: IStatusbarEntryAccessor;
-            entry: IStatusbarEntry;
-            alignment: MainThreadStatusBarAlignment;
-            priority: number;
-            disposable: IDisposable;
-        }
-    > = new Map();
-
-    private readonly _onDidChange = new Emitter<IExtensionStatusBarItemChangeEvent>();
-    readonly onDidChange: Event<IExtensionStatusBarItemChangeEvent> = this._onDidChange.event;
-
-    constructor(@IStatusbarService private readonly _statusbarService: IStatusbarService) {}
-
-    dispose(): void {
-        this._entries.forEach((entry) => entry.accessor.dispose());
-        this._entries.clear();
-        this._onDidChange.dispose();
-    }
-
-    setOrUpdateEntry(
-        entryId: string,
-        id: string,
-        extensionId: string | undefined,
-        name: string,
-        text: string,
-        tooltip: IMarkdownString | string | undefined | IManagedHoverTooltipMarkdownString,
-        command: Command | undefined,
-        color: string | ThemeColor | undefined,
-        backgroundColor: ThemeColor | undefined,
-        alignLeft: boolean,
-        priority: number | undefined,
-        accessibilityInformation: IAccessibilityInformation | undefined
-    ): StatusBarUpdateKind {
-        // if there are icons in the text use the tooltip for the aria label
-        let ariaLabel: string;
-        let role: string | undefined = undefined;
-        if (accessibilityInformation) {
-            ariaLabel = accessibilityInformation.label;
-            role = accessibilityInformation.role;
-        } else {
-            ariaLabel = getCodiconAriaLabel(text);
-            if (typeof tooltip === 'string' || isMarkdownString(tooltip)) {
-                const tooltipString = typeof tooltip === 'string' ? tooltip : tooltip.value;
-                ariaLabel += `, ${tooltipString}`;
-            }
-        }
-        let kind: StatusbarEntryKind | undefined = undefined;
-        switch (backgroundColor?.id) {
-            case STATUS_BAR_ERROR_ITEM_BACKGROUND:
-            case STATUS_BAR_WARNING_ITEM_BACKGROUND:
-                // override well known colors that map to status entry kinds to support associated themable hover colors
-                kind = backgroundColor.id === STATUS_BAR_ERROR_ITEM_BACKGROUND ? 'error' : 'warning';
-                color = undefined;
-                backgroundColor = undefined;
-        }
-        const entry: IStatusbarEntry = {
-            name,
-            text,
-            tooltip,
-            command,
-            color,
-            backgroundColor,
-            ariaLabel,
-            role,
-            kind,
-            extensionId
-        };
-
-        if (typeof priority === 'undefined') {
-            priority = 0;
-        }
-
-        let alignment = alignLeft ? StatusbarAlignment.LEFT : StatusbarAlignment.RIGHT;
-
-        // alignment and priority can only be set once (at creation time)
-        const existingEntry = this._entries.get(entryId);
-        if (existingEntry) {
-            alignment = existingEntry.alignment;
-            priority = existingEntry.priority;
-        }
-
-        // Create new entry if not existing
-        if (!existingEntry) {
-            let entryPriority: number | IStatusbarEntryPriority;
-            if (typeof extensionId === 'string') {
-                // We cannot enforce unique priorities across all extensions, so we
-                // use the extension identifier as a secondary sort key to reduce
-                // the likelyhood of collisions.
-                // See https://github.com/microsoft/vscode/issues/177835
-                // See https://github.com/microsoft/vscode/issues/123827
-                entryPriority = { primary: priority, secondary: hash(extensionId) };
-            } else {
-                entryPriority = priority;
-            }
-
-            const accessor = this._statusbarService.addEntry(entry, id, alignment, entryPriority);
-            this._entries.set(entryId, {
-                accessor,
-                entry,
-                alignment,
-                priority,
-                disposable: toDisposable(() => {
-                    accessor.dispose();
-                    this._entries.delete(entryId);
-                    this._onDidChange.fire({ removed: entryId });
-                })
-            });
-
-            this._onDidChange.fire({ added: [entryId, { entry, alignment, priority }] });
-            return StatusBarUpdateKind.DidDefine;
-        } else {
-            // Otherwise update
-            existingEntry.accessor.update(entry);
-            existingEntry.entry = entry;
-            return StatusBarUpdateKind.DidUpdate;
-        }
-    }
-
-    unsetEntry(entryId: string): void {
-        this._entries.get(entryId)?.disposable.dispose();
-        this._entries.delete(entryId);
-    }
-
-    getEntries(): Iterable<
-        [string, { entry: IStatusbarEntry; alignment: MainThreadStatusBarAlignment; priority: number }]
-    > {
-        return this._entries.entries();
-    }
-}
-
-registerSingleton(IExtensionStatusBarItemService, ExtensionStatusBarItemService, InstantiationType.Delayed);
-
-// --- extension point and reading of it
+import { IStatusbarService, StatusbarAlignment } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
 
 type IUserFriendlyStatusItemEntry = TypeFromJsonSchema<typeof statusBarItemSchema>;
 
@@ -319,10 +112,7 @@ const statusBarItemsExtensionPoint = ExtensionsRegistry.registerExtensionPoint<
 >({ extensionPoint: 'statusBarItems', jsonSchema: statusBarItemsSchema });
 
 export class StatusBarItemsExtensionPoint {
-    constructor(
-        @IExtensionStatusBarItemService
-        statusBarItemsService: IExtensionStatusBarItemService
-    ) {
+    constructor(@IStatusbarService statusbarService: IStatusbarService) {
         const contributions = new DisposableStore();
 
         statusBarItemsExtensionPoint.setHandler((extensions) => {
@@ -342,26 +132,26 @@ export class StatusBarItemsExtensionPoint {
                         continue;
                     }
 
-                    const fullItemId = asStatusBarItemIdentifier(entry.description.identifier, candidate.id);
-
-                    const kind = statusBarItemsService.setOrUpdateEntry(
-                        fullItemId,
-                        fullItemId,
-                        ExtensionIdentifier.toKey(entry.description.identifier),
-                        candidate.name ?? entry.description.displayName ?? entry.description.name,
-                        candidate.text,
-                        candidate.tooltip,
-                        candidate.command ? { id: candidate.command, title: candidate.name } : undefined,
-                        undefined,
-                        undefined,
-                        candidate.alignment === 'left',
-                        candidate.priority,
-                        candidate.accessibilityInformation
+                    const extensionId = ExtensionIdentifier.toKey(entry.description.identifier);
+                    const { name, text, tooltip, command, accessibilityInformation } = candidate;
+                    const ariaLabel = accessibilityInformation?.label ??
+                        (getCodiconAriaLabel(text) + (tooltip === undefined ? '' : `, ${tooltip}`));
+                    contributions.add(
+                        statusbarService.addEntry(
+                            {
+                                name,
+                                text,
+                                tooltip,
+                                command: command ? { id: command, title: name } : undefined,
+                                ariaLabel,
+                                role: accessibilityInformation?.role,
+                                extensionId
+                            },
+                            `${extensionId}.${candidate.id}`,
+                            candidate.alignment === 'left' ? StatusbarAlignment.LEFT : StatusbarAlignment.RIGHT,
+                            { primary: candidate.priority ?? 0, secondary: hash(extensionId) }
+                        )
                     );
-
-                    if (kind === StatusBarUpdateKind.DidDefine) {
-                        contributions.add(toDisposable(() => statusBarItemsService.unsetEntry(fullItemId)));
-                    }
                 }
             }
         });

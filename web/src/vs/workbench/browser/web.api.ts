@@ -25,7 +25,6 @@ import type { IShellLaunchConfig, ITerminalPty } from '@/vs/platform/terminal/co
 import type { IFolderToOpen, IWorkspaceToOpen } from '@/vs/platform/window/common/window.js';
 
 import type { ChatRequest, GitRequest, GitStatus, ProcessRequest, ProcessResult, WorkspaceChat, WorkspaceProcess } from '@/protocol.js';
-import type { IAuthenticationProvider } from '@/vs/workbench/services/authentication/common/authentication.js';
 import type { EditorGroupLayout } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import type { DiffRequest, DiffResult, Operation, Reply } from '@/protocol.js';
 import type { Session } from '@/session.js';
@@ -159,11 +158,6 @@ export interface IWorkbenchConstructionOptions {
      * Resolves an external uri before it is opened.
      */
     readonly resolveExternalUri?: IExternalUriResolver;
-
-    /**
-     * Endpoints to be used for proxying authentication code exchange calls in the browser.
-     */
-    readonly codeExchangeProxyEndpoints?: { [providerId: string]: string };
 
     /**
      * The identifier of an edit session associated with the current workspace.
@@ -321,22 +315,6 @@ export interface IWorkbenchConstructionOptions {
      * The idea is that the colors match the main colors from the theme defined in the `configurationDefaults`.
      */
     readonly initialColorTheme?: IInitialColorTheme;
-
-    //#endregion
-
-    //#region IPC
-
-    readonly messagePorts?: ReadonlyMap<ExtensionId, MessagePort>;
-
-    //#endregion
-
-    //#region Authentication Providers
-
-    /**
-     * Optional authentication provider contributions. These take precedence over
-     * any authentication providers contributed via extensions.
-     */
-    readonly authenticationProviders?: readonly IAuthenticationProvider[];
 
     //#endregion
 
