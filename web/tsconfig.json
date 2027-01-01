@@ -25,7 +25,6 @@
         "verbatimModuleSyntax": true,
         "moduleDetection": "force",
         "noEmit": true,
-        "jsx": "react-jsx",
         "allowJs": true,
         "checkJs": true,
         "strict": true,

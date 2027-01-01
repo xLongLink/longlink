@@ -8,7 +8,7 @@ We aim to connect information and processes that businesses and public services 
 Our **goal** is to reduce repetitive work, lower administrative costs and simplify everyday operations.
 
 [![Website: longlink.dev](https://img.shields.io/badge/Website-longlink.dev-ffb020)](https://www.longlink.dev/)
-[![Why? Docs](https://img.shields.io/badge/Why%3F-Docs-ffb020)](https://www.longlink.dev/docs/)
+[![Why? Docs](https://img.shields.io/badge/Why%3F-Docs-ffb020)](https://github.com/xLongLink/longlink/tree/main/docs)
 [![npm version](https://img.shields.io/npm/v/longlink)](https://www.npmjs.com/package/longlink)
 [![Tests](https://img.shields.io/badge/Tests-GitHub_Actions-2088FF)](https://github.com/xLongLink/longlink/actions)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)

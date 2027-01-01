@@ -13,7 +13,7 @@ function capacity(key: keyof typeof resources, field: keyof typeof schemas.zOrga
     const { step, scale } = resource;
     const minValue = schemas.zOrganizationUsageUpdate.shape[field].minValue ?? 0;
     const minimum = Math.max(1, Math.ceil(minValue / (scale * step))) * step;
-    return { key, field, ...resource, minimum };
+    return { field, ...resource, minimum };
 }
 
 export const sections = {
@@ -33,4 +33,3 @@ export const sections = {
 };
 
 export type OrganizationUsage = z.output<typeof schemas.zOrganizationUsage>;
-export type CapacitySection = keyof typeof sections;

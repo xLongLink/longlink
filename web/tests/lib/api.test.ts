@@ -29,7 +29,7 @@ it.each([
     vi.stubGlobal('fetch', async () => Response.json({ detail }, { status: 422 }));
 
     // Act
-    const request = api.get('https://api.example/organizations');
+    const request = api('https://api.example/organizations');
 
     // Assert
     await expect(request).rejects.toBeInstanceOf(ApiError);
@@ -48,7 +48,7 @@ it.each([
     vi.stubGlobal('fetch', async () => serverResponse);
 
     // Act
-    const request = api.get('https://api.example/organizations');
+    const request = api('https://api.example/organizations');
 
     // Assert
     await expect(request).rejects.toBeInstanceOf(ApiError);

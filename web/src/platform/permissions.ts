@@ -4,8 +4,6 @@ import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 
 export const assignableRoleSchema = schemas.zOrganizationRoles.exclude(['owner']);
 
-export type AssignableRole = z.output<typeof assignableRoleSchema>;
-
 /** Identifies organization roles allowed to administer membership. */
 export function canAdminister(role: z.output<typeof schemas.zOrganizationRoles>): boolean {
     return role === 'admin' || role === 'owner';

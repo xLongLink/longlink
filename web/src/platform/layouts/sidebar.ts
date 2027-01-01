@@ -138,7 +138,7 @@ class EditorSidebar extends LitElement {
                 ${groups
                     .filter((group) => group.label === 'Personal settings' || group.label === 'Administration')
                     .map((group) => html`<div class="mb-1 border-b pb-1">${this.links(group)}</div>`)}
-                <a href="/docs/" target="_blank" rel="noopener noreferrer"
+                <a href="https://github.com/xLongLink/longlink/tree/main/docs" target="_blank" rel="noopener noreferrer"
                     ><i aria-hidden="true" class="codicon codicon-book"></i>Documentation</a
                 >
                 ${this.logout === 'failed' ? html`<p role="alert" class="px-3 text-destructive">Sign out failed. Please try again.</p>` : nothing}
