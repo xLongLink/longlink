@@ -11,14 +11,14 @@ import { Action2, registerAction2 } from '@vswork/platform/actions/common/action
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { createNotebookDictionary } from '../../common/notebookCommon.js';
+import { createNotebookDictionary } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     INotebookKernel,
     INotebookKernelHistoryService,
     INotebookKernelService,
     INotebookTextModelLike
-} from '../../common/notebookKernelService.js';
-import { INotebookLoggingService } from '../../common/notebookLoggingService.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
 
 interface ISerializedKernelsListPerType {
     entries: string[];

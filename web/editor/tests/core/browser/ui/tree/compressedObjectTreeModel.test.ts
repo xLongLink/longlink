@@ -11,12 +11,12 @@ import {
     decompress,
     ICompressedTreeElement,
     ICompressedTreeNode
-} from '../../../../../../src/ui/base/tree/compressedObjectTreeModel.js';
-import { IObjectTreeModelSetChildrenOptions } from '../../../../../../src/ui/base/tree/objectTreeModel.js';
-import { ITreeModel, ITreeNode } from '../../../../../../src/ui/base/tree/tree.js';
-import { Iterable } from '../../../../../../src/vs/base/common/iterator.js';
-import { IDisposable } from '../../../../../../src/vs/base/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
+} from '@/ui/base/tree/compressedObjectTreeModel.js';
+import { IObjectTreeModelSetChildrenOptions } from '@/ui/base/tree/objectTreeModel.js';
+import { ITreeModel, ITreeNode } from '@/ui/base/tree/tree.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 interface IResolvedCompressedTreeElement<T> extends ICompressedTreeElement<T> {
     readonly element: T;

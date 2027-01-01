@@ -5,9 +5,9 @@
 
 import * as nls from '@vswork/core/nls.js';
 
-import { registerColor, transparent } from '../colorUtils.js';
-import { foreground } from './baseColors.js';
-import { editorErrorForeground, editorInfoForeground, editorWarningForeground } from './editorColors.js';
+import { registerColor, transparent } from '@/vs/platform/theme/common/colorUtils.js';
+import { foreground } from '@/vs/platform/theme/common/colors/baseColors.js';
+import { editorErrorForeground, editorInfoForeground, editorWarningForeground } from '@/vs/platform/theme/common/colors/editorColors.js';
 
 export const chartsForeground = registerColor(
     'charts.foreground',

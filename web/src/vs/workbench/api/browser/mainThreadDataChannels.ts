@@ -19,13 +19,13 @@ import {
 } from '@vswork/platform/dataChannel/common/dataChannel.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     ExtHostContext,
     ExtHostDataChannelsShape,
     MainContext,
     MainThreadDataChannelsShape
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadDataChannels)
 export class MainThreadDataChannels extends Disposable implements MainThreadDataChannelsShape {

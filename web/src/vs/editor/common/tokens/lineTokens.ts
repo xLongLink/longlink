@@ -5,8 +5,8 @@
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
 
-import { IPosition } from '../core/position.js';
-import { OffsetRange } from '../core/ranges/offsetRange.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
 import {
     ColorId,
     FontStyle,
@@ -14,9 +14,9 @@ import {
     MetadataConsts,
     StandardTokenType,
     TokenMetadata
-} from '../encodedTokenAttributes.js';
-import { ILanguageIdCodec } from '../languages.js';
-import { ITextModel } from '../model.js';
+} from '@/vs/editor/common/encodedTokenAttributes.js';
+import { ILanguageIdCodec } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 export interface IViewLineTokens {
     languageIdCodec: ILanguageIdCodec;

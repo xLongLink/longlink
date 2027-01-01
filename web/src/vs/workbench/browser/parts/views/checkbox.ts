@@ -14,7 +14,7 @@ import { localize } from '@vswork/core/nls.js';
 import type { IHoverService } from '@vswork/platform/hover/browser/hover.js';
 import { defaultCheckboxStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 
-import { ITreeItem, ITreeItemCheckboxState } from '../../../common/views.js';
+import { ITreeItem, ITreeItemCheckboxState } from '@/vs/workbench/common/views.js';
 
 export class CheckboxStateHandler extends Disposable {
     private readonly _onDidChangeCheckboxState = this._register(new Emitter<ITreeItem[]>());

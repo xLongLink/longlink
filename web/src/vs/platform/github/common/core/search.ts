@@ -5,10 +5,10 @@
 
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 
-import { ApiPaginationOptions } from '../client/request.js';
-import { PageOptions } from '../client/types.js';
-import { Account, Connection, CursorOptions, RepositoryIdentity } from './core.js';
-import { PullRequestListItem } from './pullRequests.js';
+import { ApiPaginationOptions } from '@/vs/platform/github/common/client/request.js';
+import { PageOptions } from '@/vs/platform/github/common/client/types.js';
+import { Account, Connection, CursorOptions, RepositoryIdentity } from '@/vs/platform/github/common/core/core.js';
+import { PullRequestListItem } from '@/vs/platform/github/common/core/pullRequests.js';
 
 /** A page of search results with the total match count and a completeness indicator. */
 export interface SearchPage<T> {

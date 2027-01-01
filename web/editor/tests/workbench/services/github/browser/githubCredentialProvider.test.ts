@@ -19,8 +19,8 @@ import {
     AuthenticationSessionsChangeEvent,
     IAuthenticationGetSessionsOptions,
     IAuthenticationService
-} from '../../../../../../src/vs/workbench/services/authentication/common/authentication.js';
-import { WorkbenchGitHubCredentialProvider } from '../../../../../../src/vs/workbench/services/github/browser/githubCredentialProvider.js';
+} from '@/vs/workbench/services/authentication/common/authentication.js';
+import { WorkbenchGitHubCredentialProvider } from '@/vs/workbench/services/github/browser/githubCredentialProvider.js';
 
 suite('Workbench GitHub credential broker', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -21,29 +21,29 @@ import {
     ICodeEditor,
     IViewZoneChangeAccessor,
     MouseTargetType
-} from '../../../browser/editorBrowser.js';
+} from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     EditorContributionInstantiation,
     registerEditorAction,
     registerEditorContribution,
     ServicesAccessor
-} from '../../../browser/editorExtensions.js';
-import { StableEditorScrollState } from '../../../browser/stableEditorScroll.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { EDITOR_FONT_DEFAULTS } from '../../../common/config/fontInfo.js';
-import { IEditorContribution } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { CodeLens, Command } from '../../../common/languages.js';
-import { IModelDecorationsChangeAccessor } from '../../../common/model.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { StableEditorScrollState } from '@/vs/editor/browser/stableEditorScroll.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { EDITOR_FONT_DEFAULTS } from '@/vs/editor/common/config/fontInfo.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { CodeLens, Command } from '@/vs/editor/common/languages.js';
+import { IModelDecorationsChangeAccessor } from '@/vs/editor/common/model.js';
 import {
     IFeatureDebounceInformation,
     ILanguageFeatureDebounceService
-} from '../../../common/services/languageFeatureDebounce.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { CodeLensItem, CodeLensModel, getCodeLensModel } from './codelens.js';
-import { ICodeLensCache } from './codeLensCache.js';
-import { CodeLensHelper, CodeLensWidget } from './codelensWidget.js';
+} from '@/vs/editor/common/services/languageFeatureDebounce.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { CodeLensItem, CodeLensModel, getCodeLensModel } from '@/vs/editor/contrib/codelens/browser/codelens.js';
+import { ICodeLensCache } from '@/vs/editor/contrib/codelens/browser/codeLensCache.js';
+import { CodeLensHelper, CodeLensWidget } from '@/vs/editor/contrib/codelens/browser/codelensWidget.js';
 
 export class CodeLensContribution implements IEditorContribution {
     static readonly ID: string = 'css.editor.codeLens';

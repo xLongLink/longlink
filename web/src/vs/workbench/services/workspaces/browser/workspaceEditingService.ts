@@ -23,14 +23,14 @@ import { IWorkspacesService } from '@vswork/platform/workspaces/common/workspace
 import {
     IEditableWorkspaceContextService,
     IWorkbenchConfigurationService
-} from '../../configuration/common/configuration.js';
-import { IJSONEditingService } from '../../configuration/common/jsonEditing.js';
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
-import { IHostService } from '../../host/browser/host.js';
-import { ITextFileService } from '../../textfile/common/textfiles.js';
-import { IUserDataProfileService } from '../../userDataProfile/common/userDataProfile.js';
-import { IWorkspaceEditingService } from '../common/workspaceEditing.js';
-import { AbstractWorkspaceEditingService } from './abstractWorkspaceEditingService.js';
+} from '@/vs/workbench/services/configuration/common/configuration.js';
+import { IJSONEditingService } from '@/vs/workbench/services/configuration/common/jsonEditing.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { IWorkspaceEditingService } from '@/vs/workbench/services/workspaces/common/workspaceEditing.js';
+import { AbstractWorkspaceEditingService } from '@/vs/workbench/services/workspaces/browser/abstractWorkspaceEditingService.js';
 
 export class BrowserWorkspaceEditingService extends AbstractWorkspaceEditingService {
     constructor(

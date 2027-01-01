@@ -7,11 +7,11 @@ import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { IExtensionService } from '../../../../services/extensions/common/extensions.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     INotebookRendererMessagingService,
     IScopedRendererMessaging
-} from '../../common/notebookRendererMessagingService.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookRendererMessagingService.js';
 
 type MessageToSend = { editorId: string; rendererId: string; message: unknown };
 

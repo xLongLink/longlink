@@ -13,13 +13,13 @@ import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { ILanguageService } from '@vswork/editor/common/languages/language.js';
 import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
 
-import { INotebookEditor } from '../../contrib/notebook/browser/notebookBrowser.js';
-import { INotebookEditorService } from '../../contrib/notebook/browser/services/notebookEditorService.js';
+import { INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
 import {
     INotebookCellExecution,
     INotebookExecution,
     INotebookExecutionStateService
-} from '../../contrib/notebook/common/notebookExecutionStateService.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
 import {
     IKernelSourceActionProvider,
     INotebookKernel,
@@ -27,10 +27,10 @@ import {
     INotebookKernelDetectionTask,
     INotebookKernelService,
     VariablesResult
-} from '../../contrib/notebook/common/notebookKernelService.js';
-import { INotebookService } from '../../contrib/notebook/common/notebookService.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { SerializableObjectWithBuffers } from '../../services/extensions/common/proxyIdentifier.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { SerializableObjectWithBuffers } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
 import {
     ExtHostContext,
     ExtHostNotebookKernelsShape,
@@ -39,8 +39,8 @@ import {
     INotebookKernelDto2,
     MainContext,
     MainThreadNotebookKernelsShape
-} from '../common/extHost.protocol.js';
-import { NotebookDto } from './mainThreadNotebookDto.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { NotebookDto } from '@/vs/workbench/api/browser/mainThreadNotebookDto.js';
 
 abstract class MainThreadKernel implements INotebookKernel {
     private readonly _onDidChange = new Emitter<INotebookKernelChangeEvent>();

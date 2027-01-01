@@ -20,9 +20,9 @@ import { hash } from '@vswork/core/common/hash.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { ILayoutService } from '../../layout/browser/layoutService.js';
-import { ILogService } from '../../log/common/log.js';
-import { IClipboardService } from '../common/clipboardService.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
 
 /**
  * Custom mime type used for storing a list of uris in the clipboard.

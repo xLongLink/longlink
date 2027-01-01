@@ -1,8 +1,7 @@
 import userEvent from '@testing-library/user-event';
+import { mockFetch } from '@web/tests/http';
+import { user } from '@web/tests/platform/render';
 import { act } from 'react';
-
-import { mockFetch } from '../../../http';
-import { user } from '../../render';
 
 export const solution = {
     id: '00000000-0000-4000-8000-000000000004',

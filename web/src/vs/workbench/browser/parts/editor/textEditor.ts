@@ -41,12 +41,12 @@ import {
     IEditorPaneSelectionChangeEvent,
     IEditorPaneWithScrolling,
     IEditorPaneWithSelection
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IEditorGroup, IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { computeEditorAriaLabel } from '../../editor.js';
-import { AbstractEditorWithViewState } from './editorWithViewState.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { computeEditorAriaLabel } from '@/vs/workbench/browser/editor.js';
+import { AbstractEditorWithViewState } from '@/vs/workbench/browser/parts/editor/editorWithViewState.js';
 
 export interface IEditorConfiguration {
     editor: object;

@@ -16,29 +16,29 @@ import {
 } from '@vswork/core/common/observable.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { ICodeEditor } from '../../../../../../../browser/editorBrowser.js';
-import { ObservableCodeEditor, observableCodeEditor } from '../../../../../../../browser/observableCodeEditor.js';
-import { EmbeddedCodeEditorWidget } from '../../../../../../../browser/widget/codeEditor/embeddedCodeEditorWidget.js';
-import { EditorOption } from '../../../../../../../common/config/editorOptions.js';
-import { IDimension } from '../../../../../../../common/core/2d/dimension.js';
-import { Position } from '../../../../../../../common/core/position.js';
-import { Range } from '../../../../../../../common/core/range.js';
-import { LineRange } from '../../../../../../../common/core/ranges/lineRange.js';
-import { OffsetRange } from '../../../../../../../common/core/ranges/offsetRange.js';
-import { DetailedLineRangeMapping } from '../../../../../../../common/diff/rangeMapping.js';
-import { IModelDeltaDecoration, ITextModel } from '../../../../../../../common/model.js';
-import { ModelDecorationOptions } from '../../../../../../../common/model/textModel.js';
-import { InlineCompletionContextKeys } from '../../../../controller/inlineCompletionContextKeys.js';
-import { TextModelValueReference } from '../../../../model/textModelValueReference.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ObservableCodeEditor, observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { EmbeddedCodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { IDimension } from '@/vs/editor/common/core/2d/dimension.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { DetailedLineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { IModelDeltaDecoration, ITextModel } from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
+import { InlineCompletionContextKeys } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionContextKeys.js';
+import { TextModelValueReference } from '@/vs/editor/contrib/inlineCompletions/browser/model/textModelValueReference.js';
 import {
     InlineEditsGutterIndicator,
     InlineEditsGutterIndicatorData,
     InlineSuggestionGutterMenuData,
     SimpleInlineSuggestModel
-} from '../../components/gutterIndicatorView.js';
-import { InlineEditTabAction } from '../../inlineEditsViewInterface.js';
-import { classNames, maxContentWidthInRange } from '../../utils/utils.js';
-import { JumpToView } from '../jumpToView.js';
+} from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/components/gutterIndicatorView.js';
+import { InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+import { classNames, maxContentWidthInRange } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
+import { JumpToView } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViews/jumpToView.js';
 
 export interface ILongDistancePreviewProps {
     nextCursorPosition: Position | null; // assert: nextCursorPosition !== null  xor  diff.length > 0

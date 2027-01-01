@@ -10,7 +10,7 @@ import { Event } from '@vswork/core/common/event.js';
 import { IMarkdownString, isMarkdownString } from '@vswork/core/common/htmlContent.js';
 import { KeyCode } from '@vswork/core/common/keyCodes.js';
 import { DisposableStore, IDisposable, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import './messageController.css';
+import '@/vs/editor/contrib/message/browser/messageController.css';
 import * as dom from '@vswork/core/browser/dom.js';
 import * as nls from '@vswork/core/nls.js';
 import { IContextKey, IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
@@ -23,18 +23,18 @@ import {
     ICodeEditor,
     IContentWidget,
     IContentWidgetPosition
-} from '../../../browser/editorBrowser.js';
+} from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorCommand,
     EditorContributionInstantiation,
     registerEditorCommand,
     registerEditorContribution
-} from '../../../browser/editorExtensions.js';
-import { getEditorMarkdownSanitizerConfig } from '../../../browser/editorMarkdownSanitizer.js';
-import { IPosition } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { IEditorContribution, ScrollType } from '../../../common/editorCommon.js';
-import { PositionAffinity } from '../../../common/model.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { getEditorMarkdownSanitizerConfig } from '@/vs/editor/browser/editorMarkdownSanitizer.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IEditorContribution, ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { PositionAffinity } from '@/vs/editor/common/model.js';
 
 export class MessageController implements IEditorContribution {
     public static readonly ID = 'editor.contrib.messageController';

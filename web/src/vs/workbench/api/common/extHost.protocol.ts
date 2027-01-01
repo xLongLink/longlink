@@ -110,28 +110,28 @@ import { EditSessionIdentityMatch } from '@vswork/platform/workspace/common/edit
 import { WorkbenchMode } from '@vswork/platform/workspace/common/workspace.js';
 import { WorkspaceTrustRequestOptions } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { SaveReason } from '../../common/editor.js';
-import { IRevealOptions, ITreeItem, IViewBadge } from '../../common/views.js';
-import { CallHierarchyItem } from '../../contrib/callHierarchy/common/callHierarchy.js';
-import { ICustomEditorOutlineSymbol } from '../../contrib/customEditor/common/customEditor.js';
-import * as notebookCommon from '../../contrib/notebook/common/notebookCommon.js';
-import { CellExecutionUpdateType } from '../../contrib/notebook/common/notebookExecutionService.js';
+import { SaveReason } from '@/vs/workbench/common/editor.js';
+import { IRevealOptions, ITreeItem, IViewBadge } from '@/vs/workbench/common/views.js';
+import { CallHierarchyItem } from '@/vs/workbench/contrib/callHierarchy/common/callHierarchy.js';
+import { ICustomEditorOutlineSymbol } from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
+import * as notebookCommon from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { CellExecutionUpdateType } from '@/vs/workbench/contrib/notebook/common/notebookExecutionService.js';
 import {
     ICellExecutionComplete,
     ICellExecutionStateUpdate
-} from '../../contrib/notebook/common/notebookExecutionStateService.js';
-import { ICellRange } from '../../contrib/notebook/common/notebookRange.js';
-import { ISCMHistoryOptions } from '../../contrib/scm/common/history.js';
-import { InputValidationType } from '../../contrib/scm/common/scm.js';
-import { IWorkspaceSymbol, NotebookPriorityInfo } from '../../contrib/search/common/search.js';
-import { IRawClosedNotebookFileMatch } from '../../contrib/search/common/searchNotebookHelpers.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { ISCMHistoryOptions } from '@/vs/workbench/contrib/scm/common/history.js';
+import { InputValidationType } from '@/vs/workbench/contrib/scm/common/scm.js';
+import { IWorkspaceSymbol, NotebookPriorityInfo } from '@/vs/workbench/contrib/search/common/search.js';
+import { IRawClosedNotebookFileMatch } from '@/vs/workbench/contrib/search/common/searchNotebookHelpers.js';
 import {
     IKeywordRecognitionEvent,
     ISpeechProviderMetadata,
     ISpeechToTextEvent,
     ITextToSpeechEvent,
     IVoiceLiveSessionResult
-} from '../../contrib/speech/common/speechService.js';
+} from '@/vs/workbench/contrib/speech/common/speechService.js';
 import {
     CoverageDetails,
     ExtensionRunTestsRequest,
@@ -149,14 +149,14 @@ import {
     TestMessageFollowupResponse,
     TestResultState,
     TestsDiffOp
-} from '../../contrib/testing/common/testTypes.js';
+} from '@/vs/workbench/contrib/testing/common/testTypes.js';
 import {
     Timeline,
     TimelineOptions,
     TimelineProviderDescriptor,
     WorkspaceTimelineProviderDescriptor
-} from '../../contrib/timeline/common/timeline.js';
-import { TypeHierarchyItem } from '../../contrib/typeHierarchy/common/typeHierarchy.js';
+} from '@/vs/workbench/contrib/timeline/common/timeline.js';
+import { TypeHierarchyItem } from '@/vs/workbench/contrib/typeHierarchy/common/typeHierarchy.js';
 import {
     AuthenticationSession,
     AuthenticationSessionAccount,
@@ -166,34 +166,34 @@ import {
     IAuthenticationGetSessionsOptions,
     IAuthenticationProviderSessionOptions,
     IAuthenticationWwwAuthenticateRequest
-} from '../../services/authentication/common/authentication.js';
-import { EditorGroupColumn } from '../../services/editor/common/editorGroupColumn.js';
+} from '@/vs/workbench/services/authentication/common/authentication.js';
+import { EditorGroupColumn } from '@/vs/workbench/services/editor/common/editorGroupColumn.js';
 import {
     IExtensionDescriptionDelta,
     IStaticWorkspaceData
-} from '../../services/extensions/common/extensionHostProtocol.js';
-import { IResolveAuthorityResult } from '../../services/extensions/common/extensionHostProxy.js';
+} from '@/vs/workbench/services/extensions/common/extensionHostProtocol.js';
+import { IResolveAuthorityResult } from '@/vs/workbench/services/extensions/common/extensionHostProxy.js';
 import {
     ActivationKind,
     ExtensionActivationReason,
     MissingExtensionDependency
-} from '../../services/extensions/common/extensions.js';
+} from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     createProxyIdentifier,
     Dto,
     IRPCProtocol,
     SerializableObjectWithBuffers
-} from '../../services/extensions/common/proxyIdentifier.js';
-import { ILanguageStatus } from '../../services/languageStatus/common/languageStatusService.js';
-import { OutputChannelUpdateMode } from '../../services/output/common/output.js';
-import { CandidatePort } from '../../services/remote/common/tunnelModel.js';
-import { IFileQueryBuilderOptions, ITextQueryBuilderOptions } from '../../services/search/common/queryBuilder.js';
-import * as search from '../../services/search/common/search.js';
-import { TextSearchCompleteMessage } from '../../services/search/common/searchExtTypes.js';
-import { ISaveProfileResult } from '../../services/userDataProfile/common/userDataProfile.js';
-import { IExtHostDocumentSaveDelegate } from './extHostDocumentData.js';
-import { TerminalShellExecutionCommandLineConfidence } from './extHostTypes.js';
-import * as tasks from './shared/tasks.js';
+} from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
+import { ILanguageStatus } from '@/vs/workbench/services/languageStatus/common/languageStatusService.js';
+import { OutputChannelUpdateMode } from '@/vs/workbench/services/output/common/output.js';
+import { CandidatePort } from '@/vs/workbench/services/remote/common/tunnelModel.js';
+import { IFileQueryBuilderOptions, ITextQueryBuilderOptions } from '@/vs/workbench/services/search/common/queryBuilder.js';
+import * as search from '@/vs/workbench/services/search/common/search.js';
+import { TextSearchCompleteMessage } from '@/vs/workbench/services/search/common/searchExtTypes.js';
+import { ISaveProfileResult } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { IExtHostDocumentSaveDelegate } from '@/vs/workbench/api/common/extHostDocumentData.js';
+import { TerminalShellExecutionCommandLineConfidence } from '@/vs/workbench/api/common/extHostTypes.js';
+import * as tasks from '@/vs/workbench/api/common/shared/tasks.js';
 
 export type IconPathDto = UriComponents | { light: UriComponents; dark: UriComponents } | ThemeIcon;
 

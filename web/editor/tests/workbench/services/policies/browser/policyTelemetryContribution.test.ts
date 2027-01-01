@@ -10,7 +10,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { AbstractPolicyService, PolicyValue, PolicyValueSource } from '@vswork/platform/policy/common/policy.js';
 import * as sinon from 'sinon';
 
-import { PolicyTelemetryContribution } from '../../../../../../src/vs/workbench/services/policies/browser/policyTelemetry.contribution.js';
+import { PolicyTelemetryContribution } from '@/vs/workbench/services/policies/browser/policyTelemetry.contribution.js';
 
 class TestPolicyService extends AbstractPolicyService {
     setPolicy(name: PolicyName, value: PolicyValue, source?: PolicyValueSource): void {

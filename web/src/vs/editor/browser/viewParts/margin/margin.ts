@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './margin.css';
+import '@/vs/editor/browser/viewParts/margin/margin.css';
 import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
 
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import * as viewEvents from '../../../common/viewEvents.js';
-import { ViewContext } from '../../../common/viewModel/viewContext.js';
-import { RenderingContext, RestrictedRenderingContext } from '../../view/renderingContext.js';
-import { ViewPart } from '../../view/viewPart.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { RenderingContext, RestrictedRenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
+import { ViewPart } from '@/vs/editor/browser/view/viewPart.js';
 
 /**
  * Margin is a vertical strip located on the left of the editor's content area.

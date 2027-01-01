@@ -40,8 +40,8 @@ import { ITerminalCommandSelector, TerminalSettingId } from '@vswork/platform/te
 import type { ITerminalAddon } from '@xterm/headless';
 import type { IDecoration, Terminal } from '@xterm/xterm';
 
-import { IExtensionService } from '../../../../services/extensions/common/extensions.js';
-import { DecorationSelector, updateLayout } from '../../../terminal/browser/xterm/decorationStyles.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { DecorationSelector, updateLayout } from '@/vs/workbench/contrib/terminal/browser/xterm/decorationStyles.js';
 import {
     ITerminalQuickFix,
     ITerminalQuickFixCommandAction,
@@ -54,7 +54,7 @@ import {
     ITerminalQuickFixTerminalCommandAction,
     ITerminalQuickFixUnresolvedExtensionOptions,
     TerminalQuickFixType
-} from './quickFix.js';
+} from '@/vs/workbench/contrib/terminalContrib/quickFix/browser/quickFix.js';
 
 const enum QuickFixDecorationSelector {
     QuickFix = 'quick-fix'

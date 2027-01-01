@@ -8,7 +8,7 @@ import * as nls from '@vswork/core/nls.js';
 import { ILocalizedString } from '@vswork/platform/action/common/action.js';
 import { IRelatedInformation, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
 
-import { Marker } from './markersModel.js';
+import { Marker } from '@/vs/workbench/contrib/markers/browser/markersModel.js';
 
 export default class Messages {
     public static MARKERS_PANEL_TOGGLE_LABEL: string = nls.localize(

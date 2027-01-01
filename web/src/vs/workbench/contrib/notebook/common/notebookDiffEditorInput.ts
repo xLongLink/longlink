@@ -11,13 +11,13 @@ import {
     IResourceSideBySideEditorInput,
     isResourceDiffEditorInput,
     IUntypedEditorInput
-} from '../../../common/editor.js';
-import { DiffEditorInput } from '../../../common/editor/diffEditorInput.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { EditorModel } from '../../../common/editor/editorModel.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { INotebookDiffEditorModel, IResolvedNotebookEditorModel } from './notebookCommon.js';
-import { NotebookEditorInput } from './notebookEditorInput.js';
+} from '@/vs/workbench/common/editor.js';
+import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { EditorModel } from '@/vs/workbench/common/editor/editorModel.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { INotebookDiffEditorModel, IResolvedNotebookEditorModel } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { NotebookEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookEditorInput.js';
 
 class NotebookDiffEditorModel extends EditorModel implements INotebookDiffEditorModel {
     constructor(

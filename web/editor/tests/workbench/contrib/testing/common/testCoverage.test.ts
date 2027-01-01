@@ -11,10 +11,10 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 import { createSandbox, SinonSandbox } from 'sinon';
 
-import { onObservableChange } from '../../../../../../src/vs/workbench/contrib/testing/common/observableUtils.js';
-import { ICoverageAccessor, TestCoverage } from '../../../../../../src/vs/workbench/contrib/testing/common/testCoverage.js';
-import { LiveTestResult } from '../../../../../../src/vs/workbench/contrib/testing/common/testResult.js';
-import { IFileCoverage } from '../../../../../../src/vs/workbench/contrib/testing/common/testTypes.js';
+import { onObservableChange } from '@/vs/workbench/contrib/testing/common/observableUtils.js';
+import { ICoverageAccessor, TestCoverage } from '@/vs/workbench/contrib/testing/common/testCoverage.js';
+import { LiveTestResult } from '@/vs/workbench/contrib/testing/common/testResult.js';
+import { IFileCoverage } from '@/vs/workbench/contrib/testing/common/testTypes.js';
 
 suite('TestCoverage', () => {
     let sandbox: SinonSandbox;

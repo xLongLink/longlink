@@ -12,8 +12,8 @@ import {
     ResolverResult
 } from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
 
-import { IExtensionDescriptionDelta } from './extensionHostProtocol.js';
-import { ActivationKind, ExtensionActivationReason } from './extensions.js';
+import { IExtensionDescriptionDelta } from '@/vs/workbench/services/extensions/common/extensionHostProtocol.js';
+import { ActivationKind, ExtensionActivationReason } from '@/vs/workbench/services/extensions/common/extensions.js';
 
 export interface IResolveAuthorityErrorResult {
     type: 'error';

@@ -5,7 +5,7 @@
 
 import { IDiffChange } from '@vswork/core/common/diff/diff.js';
 
-import { CellKind, INotebookDiffResult } from './notebookCommon.js';
+import { CellKind, INotebookDiffResult } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 
 export type CellDiffInfo =
     | { originalCellIndex: number; modifiedCellIndex: number; type: 'unchanged' | 'modified' }

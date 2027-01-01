@@ -17,8 +17,8 @@ import { ITextModel } from '@vswork/editor/common/model.js';
 import { IModelContentChangedEvent } from '@vswork/editor/common/textModelEvents.js';
 import { IEditorOptions, TextEditorSelectionRevealType } from '@vswork/platform/editor/common/editor.js';
 
-import { IEditorService, SIDE_GROUP } from '../../../../services/editor/common/editorService.js';
-import { ICustomTextEditorNavigation } from '../../../customEditor/common/customTextEditorNavigation.js';
+import { IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { ICustomTextEditorNavigation } from '@/vs/workbench/contrib/customEditor/common/customTextEditorNavigation.js';
 
 export interface IDocumentSymbolEditor {
     readonly onDidChangeModel: Event<unknown>;

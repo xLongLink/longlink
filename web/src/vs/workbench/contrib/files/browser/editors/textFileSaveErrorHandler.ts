@@ -28,21 +28,21 @@ import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 import { IProductService } from '@vswork/platform/product/common/productService.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { IWorkbenchContribution } from '../../../../common/contributions.js';
-import { IEditorIdentifier, SaveReason, SideBySideEditor } from '../../../../common/editor.js';
-import { DiffEditorInput } from '../../../../common/editor/diffEditorInput.js';
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
-import { IPreferencesService } from '../../../../services/preferences/common/preferences.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IEditorIdentifier, SaveReason, SideBySideEditor } from '@/vs/workbench/common/editor.js';
+import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
 import {
     ISaveErrorHandler,
     ITextFileEditorModel,
     ITextFileSaveAsOptions,
     ITextFileSaveOptions,
     ITextFileService
-} from '../../../../services/textfile/common/textfiles.js';
-import { TextFileContentProvider } from '../../common/files.js';
-import { SAVE_FILE_AS_LABEL } from '../fileConstants.js';
-import { FileEditorInput } from './fileEditorInput.js';
+} from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { TextFileContentProvider } from '@/vs/workbench/contrib/files/common/files.js';
+import { SAVE_FILE_AS_LABEL } from '@/vs/workbench/contrib/files/browser/fileConstants.js';
+import { FileEditorInput } from '@/vs/workbench/contrib/files/browser/editors/fileEditorInput.js';
 
 export const CONFLICT_RESOLUTION_CONTEXT = 'saveConflictResolutionContext';
 export const CONFLICT_RESOLUTION_SCHEME = 'conflictResolution';

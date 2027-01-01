@@ -22,8 +22,8 @@ import {
     AuthenticationSession,
     AuthenticationSessionsChangeEvent,
     IAuthenticationService
-} from '../../authentication/common/authentication.js';
-import { toGitHubAuthorizationContext } from '../common/githubService.js';
+} from '@/vs/workbench/services/authentication/common/authentication.js';
+import { toGitHubAuthorizationContext } from '@/vs/workbench/services/github/common/githubService.js';
 
 interface IGitHubSessionGrant {
     readonly accountId: string;

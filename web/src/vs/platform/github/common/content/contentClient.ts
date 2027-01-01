@@ -5,11 +5,11 @@
 
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 
-import { ApiRequestOptions, IApiRequestProvider } from '../client/request.js';
-import { pathSegment, pathSegments, repositoryPath, withQuery } from '../client/routing.js';
-import { parse } from '../client/schema.js';
-import { RepositoryRef } from '../client/types.js';
-import { GitHubRequestError } from '../githubTypes.js';
+import { ApiRequestOptions, IApiRequestProvider } from '@/vs/platform/github/common/client/request.js';
+import { pathSegment, pathSegments, repositoryPath, withQuery } from '@/vs/platform/github/common/client/routing.js';
+import { parse } from '@/vs/platform/github/common/client/schema.js';
+import { RepositoryRef } from '@/vs/platform/github/common/client/types.js';
+import { GitHubRequestError } from '@/vs/platform/github/common/githubTypes.js';
 import {
     ContentEntry,
     DirectoryContent,
@@ -22,7 +22,7 @@ import {
     RepositoryContent,
     SubmoduleContent,
     SymlinkContent
-} from './content.js';
+} from '@/vs/platform/github/common/content/content.js';
 
 export class ContentClient implements IContentClient {
     constructor(

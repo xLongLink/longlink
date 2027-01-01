@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/editorquickaccess.css';
+import '@/vs/workbench/browser/parts/editor/media/editorquickaccess.css';
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { Codicon } from '@vswork/core/common/codicons.js';
 import {
@@ -37,9 +37,9 @@ import {
     GroupIdentifier,
     IEditorIdentifier,
     SideBySideEditor
-} from '../../../common/editor.js';
-import { GroupsOrder, IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+} from '@/vs/workbench/common/editor.js';
+import { GroupsOrder, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 
 interface IEditorQuickPickItem extends IQuickPickItemWithResource, IPickerQuickAccessItem {
     groupId: GroupIdentifier;

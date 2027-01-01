@@ -12,10 +12,10 @@ import { IConfigurationService } from '@vswork/platform/configuration/common/con
 import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorAction2, ServicesAccessor } from '../../../browser/editorExtensions.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { StickyScrollController } from './stickyScrollController.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorAction2, ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { StickyScrollController } from '@/vs/editor/contrib/stickyScroll/browser/stickyScrollController.js';
 
 export class ToggleStickyScroll extends EditorAction2 {
     constructor() {

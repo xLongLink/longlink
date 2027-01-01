@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isSafari } from '../../../../src/vs/base/browser/browser.js';
+import { isSafari } from '@/vs/base/browser/browser.js';
 
 /**
  * Whether the tests run in WebKit on Linux, Playwright's port, which the merge queue runs. It reports the user agent

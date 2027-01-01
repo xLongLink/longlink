@@ -5,9 +5,9 @@
 
 import { splitLines } from '@vswork/core/common/strings.js';
 
-import { Position } from '../../../core/position.js';
-import { Range } from '../../../core/range.js';
-import { TextLength } from '../../../core/text/textLength.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { TextLength } from '@/vs/editor/common/core/text/textLength.js';
 
 /**
  * The end must be greater than or equal to the start.

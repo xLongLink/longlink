@@ -12,7 +12,7 @@ import { IContextMenuService } from '@vswork/platform/contextview/browser/contex
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 import { defaultButtonStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 
-import { CommentCommandId } from '../common/commentCommandIds.js';
+import { CommentCommandId } from '@/vs/workbench/contrib/comments/common/commentCommandIds.js';
 
 export class CommentFormActions implements IDisposable {
     private _buttonElements: HTMLElement[] = [];

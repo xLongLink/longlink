@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/userDataProfileView.css';
+import '@/vs/workbench/services/userDataProfile/browser/media/userDataProfileView.css';
 import { asPromise, CancelablePromise, createCancelablePromise } from '@vswork/core/common/async.js';
 import { VSBuffer } from '@vswork/core/common/buffer.js';
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
@@ -37,9 +37,9 @@ import {
     ProfileResourceTypeFlags
 } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
 
-import { ITreeItem, ITreeViewDataProvider } from '../../../common/views.js';
-import { IExtensionService } from '../../extensions/common/extensions.js';
-import { ITextFileService } from '../../textfile/common/textfiles.js';
+import { ITreeItem, ITreeViewDataProvider } from '@/vs/workbench/common/views.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import {
     IProfileImportOptions,
     IProfileResourceTreeItem,
@@ -54,15 +54,15 @@ import {
     PROFILE_URL_AUTHORITY_PREFIX,
     PROFILES_CATEGORY,
     toUserDataProfileUri
-} from '../common/userDataProfile.js';
+} from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 import {
     GlobalStateResource,
     GlobalStateResourceExportTreeItem,
     GlobalStateResourceTreeItem
-} from './globalStateResource.js';
-import { KeybindingsResource, KeybindingsResourceTreeItem } from './keybindingsResource.js';
-import { SettingsResource, SettingsResourceTreeItem } from './settingsResource.js';
-import { TasksResource, TasksResourceTreeItem } from './tasksResource.js';
+} from '@/vs/workbench/services/userDataProfile/browser/globalStateResource.js';
+import { KeybindingsResource, KeybindingsResourceTreeItem } from '@/vs/workbench/services/userDataProfile/browser/keybindingsResource.js';
+import { SettingsResource, SettingsResourceTreeItem } from '@/vs/workbench/services/userDataProfile/browser/settingsResource.js';
+import { TasksResource, TasksResourceTreeItem } from '@/vs/workbench/services/userDataProfile/browser/tasksResource.js';
 
 interface IUserDataProfileTemplate {
     readonly name: string;

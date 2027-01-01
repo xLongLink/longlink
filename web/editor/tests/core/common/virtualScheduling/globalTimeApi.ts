@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDisposable } from '../../../../../src/vs/base/common/lifecycle.js';
-import { captureGlobalTimeApi, realTimeApi, TimeApi } from './timeApi.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { captureGlobalTimeApi, realTimeApi, TimeApi } from '@web/editor/tests/core/common/virtualScheduling/timeApi.js';
 
 /** Cast through `unknown` so we don't widen our typed `TimeApi` shapes to `any`. */
 type AsGlobal<K extends keyof typeof globalThis> = (typeof globalThis)[K];

@@ -34,9 +34,9 @@ import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../../common/contributions.js';
-import { IEditorPane } from '../../../../common/editor.js';
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { IEditorPane } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     IBreadcrumbsDataSource,
     IBreadcrumbsOutlineElement,
@@ -48,13 +48,13 @@ import {
     OutlineConfigCollapseItemsValues,
     OutlineConfigKeys,
     OutlineTarget
-} from '../../../../services/outline/browser/outline.js';
-import { CustomEditorInput } from '../../../customEditor/browser/customEditorInput.js';
+} from '@/vs/workbench/services/outline/browser/outline.js';
+import { CustomEditorInput } from '@/vs/workbench/contrib/customEditor/browser/customEditorInput.js';
 import {
     codeEditorDocumentSymbolAdapter,
     customTextEditorDocumentSymbolAdapter,
     IDocumentSymbolEditor
-} from './documentSymbolEditor.js';
+} from '@/vs/workbench/contrib/codeEditor/browser/outline/documentSymbolEditor.js';
 import {
     DocumentSymbolAccessibilityProvider,
     DocumentSymbolComparator,
@@ -65,7 +65,7 @@ import {
     DocumentSymbolNavigationLabelProvider,
     DocumentSymbolRenderer,
     DocumentSymbolVirtualDelegate
-} from './documentSymbolsTree.js';
+} from '@/vs/workbench/contrib/codeEditor/browser/outline/documentSymbolsTree.js';
 
 type DocumentSymbolItem = OutlineGroup | OutlineElement;
 

@@ -9,13 +9,13 @@ import { Event } from '@vswork/core/common/event.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { IHostColorSchemeService } from '../../../../../../src/vs/workbench/services/themes/common/hostColorSchemeService.js';
-import { ThemeConfiguration } from '../../../../../../src/vs/workbench/services/themes/common/themeConfiguration.js';
+import { IHostColorSchemeService } from '@/vs/workbench/services/themes/common/hostColorSchemeService.js';
+import { ThemeConfiguration } from '@/vs/workbench/services/themes/common/themeConfiguration.js';
 import {
     migrateThemeSettingsId,
     ThemeSettingDefaults,
     ThemeSettings
-} from '../../../../../../src/vs/workbench/services/themes/common/workbenchThemeService.js';
+} from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
 
 class TestHostColorSchemeService implements IHostColorSchemeService {
     declare readonly _serviceBrand: undefined;

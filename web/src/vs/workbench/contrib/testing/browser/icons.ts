@@ -9,8 +9,8 @@ import { localize } from '@vswork/core/nls.js';
 import { registerIcon, spinningLoading } from '@vswork/platform/theme/common/iconRegistry.js';
 import { registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
 
-import { TestResultState } from '../common/testTypes.js';
-import { testingColorRunAction, testStatesToIconColors, testStatesToRetiredIconColors } from './theme.js';
+import { TestResultState } from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import { testingColorRunAction, testStatesToIconColors, testStatesToRetiredIconColors } from '@/vs/workbench/contrib/testing/browser/theme.js';
 
 export const testingViewIcon = registerIcon(
     'test-view-icon',

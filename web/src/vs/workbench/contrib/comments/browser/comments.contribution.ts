@@ -6,7 +6,7 @@
 import * as nls from '@vswork/core/nls.js';
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
-import './commentsEditorContribution.js';
+import '@/vs/workbench/contrib/comments/browser/commentsEditorContribution.js';
 import { Codicon } from '@vswork/core/common/codicons.js';
 import { Disposable, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
 import { CommentThreadState } from '@vswork/editor/common/languages.js';
@@ -21,26 +21,26 @@ import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { ViewAction } from '../../../browser/parts/views/viewPane.js';
-import { MarshalledCommentThreadInternal } from '../../../common/comments.js';
+import { ViewAction } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { MarshalledCommentThreadInternal } from '@/vs/workbench/common/comments.js';
 import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { IActivityService, NumberBadge } from '../../../services/activity/common/activity.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+} from '@/vs/workbench/common/contributions.js';
+import { IActivityService, NumberBadge } from '@/vs/workbench/services/activity/common/activity.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     accessibleViewCurrentProviderId,
     accessibleViewIsShown
-} from '../../accessibility/browser/accessibilityConfiguration.js';
-import { COMMENTS_THREAD_EXPERIMENTAL_STYLE_SETTING, CommentThreadStyle } from '../common/commentsConfiguration.js';
-import { CommentsAccessibilityHelp } from './commentsAccessibility.js';
-import { CommentsAccessibleView, CommentThreadAccessibleView } from './commentsAccessibleView.js';
-import { revealCommentThread } from './commentsController.js';
-import { CommentService, ICommentService, IWorkspaceCommentThreadsEvent } from './commentService.js';
-import { COMMENTS_VIEW_ID } from './commentsTreeViewer.js';
-import { CommentsPanel, CONTEXT_KEY_HAS_COMMENTS, CONTEXT_KEY_SOME_COMMENTS_EXPANDED } from './commentsView.js';
+} from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { COMMENTS_THREAD_EXPERIMENTAL_STYLE_SETTING, CommentThreadStyle } from '@/vs/workbench/contrib/comments/common/commentsConfiguration.js';
+import { CommentsAccessibilityHelp } from '@/vs/workbench/contrib/comments/browser/commentsAccessibility.js';
+import { CommentsAccessibleView, CommentThreadAccessibleView } from '@/vs/workbench/contrib/comments/browser/commentsAccessibleView.js';
+import { revealCommentThread } from '@/vs/workbench/contrib/comments/browser/commentsController.js';
+import { CommentService, ICommentService, IWorkspaceCommentThreadsEvent } from '@/vs/workbench/contrib/comments/browser/commentService.js';
+import { COMMENTS_VIEW_ID } from '@/vs/workbench/contrib/comments/browser/commentsTreeViewer.js';
+import { CommentsPanel, CONTEXT_KEY_HAS_COMMENTS, CONTEXT_KEY_SOME_COMMENTS_EXPANDED } from '@/vs/workbench/contrib/comments/browser/commentsView.js';
 
 registerAction2(
     class Collapse extends ViewAction<CommentsPanel> {

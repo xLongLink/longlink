@@ -20,7 +20,7 @@ import { IMarkdownRendererService } from '@vswork/platform/markdown/browser/mark
 import { badgeBackground, chartsBlue, chartsPurple, foreground } from '@vswork/platform/theme/common/colorRegistry.js';
 import { asCssVariable, ColorIdentifier, registerColor } from '@vswork/platform/theme/common/colorUtils.js';
 
-import { PANEL_BACKGROUND } from '../../../common/theme.js';
+import { PANEL_BACKGROUND } from '@/vs/workbench/common/theme.js';
 import {
     ISCMHistoryItem,
     ISCMHistoryItemGraphNode,
@@ -28,7 +28,7 @@ import {
     ISCMHistoryItemViewModel,
     SCMIncomingHistoryItemId,
     SCMOutgoingHistoryItemId
-} from '../common/history.js';
+} from '@/vs/workbench/contrib/scm/common/history.js';
 
 export const SWIMLANE_HEIGHT = 22;
 export const SWIMLANE_WIDTH = 11;

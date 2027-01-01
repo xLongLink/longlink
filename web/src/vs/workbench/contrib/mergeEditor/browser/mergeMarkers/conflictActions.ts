@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 
-import './conflicts.css';
+import '@/vs/workbench/contrib/mergeEditor/browser/mergeMarkers/conflicts.css';
 import { RunOnceScheduler } from '@vswork/core/common/async.js';
 import { Codicon } from '@vswork/core/common/codicons.js';
 import { CancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
@@ -22,11 +22,11 @@ import { ContextKeyExpr, IContextKeyService, RawContextKey } from '@vswork/platf
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../../common/contributions.js';
-import { GroupDirection, IEditorGroupsService } from '../../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../../../services/environment/browser/environmentService.js';
-import { Conflict, resolveConflict } from './conflicts.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { GroupDirection, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { Conflict, resolveConflict } from '@/vs/workbench/contrib/mergeEditor/browser/mergeMarkers/conflicts.js';
 
 Registry.as<IConfigurationRegistry>(Extensions.Configuration).registerConfiguration({
     id: 'merge-conflict',

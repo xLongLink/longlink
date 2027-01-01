@@ -21,22 +21,22 @@ import { PLAINTEXT_LANGUAGE_ID } from '@vswork/editor/common/languages/modesRegi
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import sinon from 'sinon';
 
-import { EditorInputCapabilities } from '../../../../../../src/vs/workbench/common/editor.js';
-import { LanguageDetectionLanguageEventSource } from '../../../../../../src/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
-import { snapshotToString } from '../../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
-import { UntitledTextEditorWorkingCopyEditorHandler } from '../../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorHandler.js';
-import { UntitledTextEditorInput } from '../../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
+import { EditorInputCapabilities } from '@/vs/workbench/common/editor.js';
+import { LanguageDetectionLanguageEventSource } from '@/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
+import { snapshotToString } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { UntitledTextEditorWorkingCopyEditorHandler } from '@/vs/workbench/services/untitled/common/untitledTextEditorHandler.js';
+import { UntitledTextEditorInput } from '@/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
 import {
     IUntitledTextEditorModel,
     UntitledTextEditorModel
-} from '../../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorModel.js';
-import { IUntitledTextEditorService } from '../../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorService.js';
-import { NO_TYPE_ID } from '../../../../../../src/vs/workbench/services/workingCopy/common/workingCopy.js';
+} from '@/vs/workbench/services/untitled/common/untitledTextEditorModel.js';
+import { IUntitledTextEditorService } from '@/vs/workbench/services/untitled/common/untitledTextEditorService.js';
+import { NO_TYPE_ID } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
 import {
     TestEditorInput,
     TestServiceAccessor,
     workbenchInstantiationService
-} from '../../../browser/workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('Untitled text editors', () => {
     class TestUntitledTextEditorInput extends UntitledTextEditorInput {

@@ -10,9 +10,9 @@ import { isObject } from '@vswork/core/common/types.js';
 import { URI } from '@vswork/core/common/uri.js';
 import type { ITerminalAddon, Terminal } from '@xterm/headless';
 
-import { ILogService } from '../../../log/common/log.js';
-import { ITelemetryService } from '../../../telemetry/common/telemetry.js';
-import { BufferMarkCapability } from '../capabilities/bufferMarkCapability.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { BufferMarkCapability } from '@/vs/platform/terminal/common/capabilities/bufferMarkCapability.js';
 import {
     IBufferMarkCapability,
     ICommandDetectionCapability,
@@ -21,15 +21,15 @@ import {
     ISerializedCommandDetectionCapability,
     IShellEnvDetectionCapability,
     TerminalCapability
-} from '../capabilities/capabilities.js';
-import { CommandDetectionCapability } from '../capabilities/commandDetectionCapability.js';
-import { CwdDetectionCapability } from '../capabilities/cwdDetectionCapability.js';
-import { PartialCommandDetectionCapability } from '../capabilities/partialCommandDetectionCapability.js';
-import { PromptTypeDetectionCapability } from '../capabilities/promptTypeDetectionCapability.js';
-import { ShellEnvDetectionCapability } from '../capabilities/shellEnvDetectionCapability.js';
-import { TerminalCapabilityStore } from '../capabilities/terminalCapabilityStore.js';
-import { IShellIntegration, ShellIntegrationStatus } from '../terminal.js';
-import { sanitizeCwd } from '../terminalEnvironment.js';
+} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { CommandDetectionCapability } from '@/vs/platform/terminal/common/capabilities/commandDetectionCapability.js';
+import { CwdDetectionCapability } from '@/vs/platform/terminal/common/capabilities/cwdDetectionCapability.js';
+import { PartialCommandDetectionCapability } from '@/vs/platform/terminal/common/capabilities/partialCommandDetectionCapability.js';
+import { PromptTypeDetectionCapability } from '@/vs/platform/terminal/common/capabilities/promptTypeDetectionCapability.js';
+import { ShellEnvDetectionCapability } from '@/vs/platform/terminal/common/capabilities/shellEnvDetectionCapability.js';
+import { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+import { IShellIntegration, ShellIntegrationStatus } from '@/vs/platform/terminal/common/terminal.js';
+import { sanitizeCwd } from '@/vs/platform/terminal/common/terminalEnvironment.js';
 
 // Shell integration is a feature that enhances the terminal's understanding of what's happening
 // in the shell by injecting special sequences into the shell's prompt using the "Set Text

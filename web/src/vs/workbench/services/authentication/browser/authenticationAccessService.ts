@@ -11,7 +11,7 @@ import { createDecorator } from '@vswork/platform/instantiation/common/instantia
 import { IProductService } from '@vswork/platform/product/common/productService.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { AllowedExtension } from '../common/authentication.js';
+import { AllowedExtension } from '@/vs/workbench/services/authentication/common/authentication.js';
 
 export const IAuthenticationAccessService =
     createDecorator<IAuthenticationAccessService>('IAuthenticationAccessService');

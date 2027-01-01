@@ -6,12 +6,12 @@
 import { compareBy } from '@vswork/core/common/arrays.js';
 import { findFirstMin, findLastMax } from '@vswork/core/common/arraysFind.js';
 
-import { Position } from '../core/position.js';
-import { Range } from '../core/range.js';
-import { ISelection, Selection } from '../core/selection.js';
-import { CursorState, PartialCursorState } from '../cursorCommon.js';
-import { CursorContext } from './cursorContext.js';
-import { Cursor } from './oneCursor.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ISelection, Selection } from '@/vs/editor/common/core/selection.js';
+import { CursorState, PartialCursorState } from '@/vs/editor/common/cursorCommon.js';
+import { CursorContext } from '@/vs/editor/common/cursor/cursorContext.js';
+import { Cursor } from '@/vs/editor/common/cursor/oneCursor.js';
 
 export class CursorCollection {
     private context: CursorContext;

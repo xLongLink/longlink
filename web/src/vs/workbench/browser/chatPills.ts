@@ -47,9 +47,9 @@ import {
     buttonSecondaryBackground
 } from '@vswork/platform/theme/common/colorRegistry.js';
 
-import { createChatImageHoverContent } from './chatImagePreview.js';
-import { createChatPillHoverElement } from './chatPillHover.js';
-import './media/chatPills.css';
+import { createChatImageHoverContent } from '@/vs/workbench/browser/chatImagePreview.js';
+import { createChatPillHoverElement } from '@/vs/workbench/browser/chatPillHover.js';
+import '@/vs/workbench/browser/media/chatPills.css';
 
 /**
  * A pill rendered by {@link ChatPillsWidget}. The caller owns the action and any

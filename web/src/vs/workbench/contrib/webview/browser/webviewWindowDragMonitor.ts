@@ -7,7 +7,7 @@ import * as DOM from '@vswork/core/browser/dom.js';
 import { CodeWindow } from '@vswork/core/browser/window.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { IWebview } from './webview.js';
+import { IWebview } from '@/vs/workbench/contrib/webview/browser/webview.js';
 
 /**
  * Allows webviews to monitor when an element in the VS Code editor is being dragged/dropped.

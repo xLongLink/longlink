@@ -15,24 +15,24 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { ExtensionIdentifier, IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
 import type * as vscode from 'vscode';
 
-import { MainThreadTimelineShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ArgumentProcessor, CommandsConverter, ExtHostCommands } from '../../../../../src/vs/workbench/api/common/extHostCommands.js';
-import { ExtHostTimeline } from '../../../../../src/vs/workbench/api/common/extHostTimeline.js';
+import { MainThreadTimelineShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ArgumentProcessor, CommandsConverter, ExtHostCommands } from '@/vs/workbench/api/common/extHostCommands.js';
+import { ExtHostTimeline } from '@/vs/workbench/api/common/extHostTimeline.js';
 import {
     MarkdownString,
     ThemeColor,
     ThemeIcon,
     TimelineItem,
     TimelineTriggerKind as ApiTimelineTriggerKind
-} from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
+} from '@/vs/workbench/api/common/extHostTypes.js';
 import {
     TimelineOptions,
     TimelineProviderDescriptor,
     TimelineTriggerKind,
     WorkspaceTimelineProviderDescriptor
-} from '../../../../../src/vs/workbench/contrib/timeline/common/timeline.js';
-import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
+} from '@/vs/workbench/contrib/timeline/common/timeline.js';
+import { nullExtensionDescription } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { SingleProxyRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('ExtHostTimeline', function () {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

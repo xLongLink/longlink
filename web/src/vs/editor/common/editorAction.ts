@@ -6,7 +6,7 @@
 import { ICommandMetadata } from '@vswork/platform/commands/common/commands.js';
 import { ContextKeyExpression, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
 
-import { IEditorAction } from './editorCommon.js';
+import { IEditorAction } from '@/vs/editor/common/editorCommon.js';
 
 export class InternalEditorAction implements IEditorAction {
     constructor(

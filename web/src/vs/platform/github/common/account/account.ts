@@ -5,19 +5,19 @@
 
 import { Event } from '@vswork/core/common/event.js';
 
-import { IGitHubAnonymousClient } from '../anonymous/anonymous.js';
-import { IActionsClient } from '../core/actions.js';
-import { IChecksClient } from '../core/checks.js';
-import { IIssuesClient } from '../core/issues.js';
-import { INotificationsClient } from '../core/notifications.js';
-import { IOrganizationsClient } from '../core/organizations.js';
-import { IPullRequestsClient } from '../core/pullRequests.js';
-import { IRepositoriesClient } from '../core/repositories.js';
-import { IReviewsClient } from '../core/reviews.js';
-import { ISearchClient } from '../core/search.js';
-import { IUsersClient } from '../core/users.js';
-import { IGistsClient } from '../gists/gists.js';
-import { GitHubAuthorizationContext } from '../githubTypes.js';
+import { IGitHubAnonymousClient } from '@/vs/platform/github/common/anonymous/anonymous.js';
+import { IActionsClient } from '@/vs/platform/github/common/core/actions.js';
+import { IChecksClient } from '@/vs/platform/github/common/core/checks.js';
+import { IIssuesClient } from '@/vs/platform/github/common/core/issues.js';
+import { INotificationsClient } from '@/vs/platform/github/common/core/notifications.js';
+import { IOrganizationsClient } from '@/vs/platform/github/common/core/organizations.js';
+import { IPullRequestsClient } from '@/vs/platform/github/common/core/pullRequests.js';
+import { IRepositoriesClient } from '@/vs/platform/github/common/core/repositories.js';
+import { IReviewsClient } from '@/vs/platform/github/common/core/reviews.js';
+import { ISearchClient } from '@/vs/platform/github/common/core/search.js';
+import { IUsersClient } from '@/vs/platform/github/common/core/users.js';
+import { IGistsClient } from '@/vs/platform/github/common/gists/gists.js';
+import { GitHubAuthorizationContext } from '@/vs/platform/github/common/githubTypes.js';
 
 /** A disposable GitHub client bound to a fixed authorization grant. */
 export interface IGitHubAccountClient extends IGitHubAnonymousClient {

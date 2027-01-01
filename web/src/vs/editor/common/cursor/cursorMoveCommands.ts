@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IPosition, Position } from '../core/position.js';
-import { Range } from '../core/range.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
 import {
     CursorState,
     ICursorSimpleModel,
     PartialCursorState,
     SelectionStartKind,
     SingleCursorState
-} from '../cursorCommon.js';
-import { TextDirection } from '../model.js';
-import { IViewModel } from '../viewModel.js';
-import * as CursorMove from './cursorMove.js';
-import { MoveOperations } from './cursorMoveOperations.js';
-import { WordOperations } from './cursorWordOperations.js';
+} from '@/vs/editor/common/cursorCommon.js';
+import { TextDirection } from '@/vs/editor/common/model.js';
+import { IViewModel } from '@/vs/editor/common/viewModel.js';
+import * as CursorMove from '@/vs/editor/common/cursor/cursorMove.js';
+import { MoveOperations } from '@/vs/editor/common/cursor/cursorMoveOperations.js';
+import { WordOperations } from '@/vs/editor/common/cursor/cursorWordOperations.js';
 
 export { CursorMove };
 

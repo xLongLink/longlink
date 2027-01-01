@@ -3,16 +3,15 @@ import { keyed } from 'lit/directives/keyed.js';
 import { repeat } from 'lit/directives/repeat.js';
 
 import { discover } from '@/discovery';
+import { editorsPath } from '@/platform/layouts/navigation';
 import type { NavigationGroup, Project, Session } from '@/session';
 
-import { editorsPath } from '../layouts/navigation';
-
-import './connection-form';
-import type { ConnectionFormModel } from './connection-form';
-import './launcher';
-import type { LauncherModel } from './launcher';
-import { recentServers, saveServers } from './recent-servers';
-import { Workspace } from './workspace';
+import '@/platform/workspaces/connection-form';
+import type { ConnectionFormModel } from '@/platform/workspaces/connection-form';
+import '@/platform/workspaces/launcher';
+import type { LauncherModel } from '@/platform/workspaces/launcher';
+import { recentServers, saveServers } from '@/platform/workspaces/recent-servers';
+import { Workspace } from '@/platform/workspaces/workspace';
 
 export interface WorkspaceHost {
     home: boolean;

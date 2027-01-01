@@ -10,8 +10,8 @@ import { ExtensionIdentifier, ExtensionIdentifierMap } from '@vswork/platform/ex
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
-import { ExtensionDescriptionRegistry } from '../../services/extensions/common/extensionDescriptionRegistry.js';
-import { ExtensionActivationReason, MissingExtensionDependency } from '../../services/extensions/common/extensions.js';
+import { ExtensionDescriptionRegistry } from '@/vs/workbench/services/extensions/common/extensionDescriptionRegistry.js';
+import { ExtensionActivationReason, MissingExtensionDependency } from '@/vs/workbench/services/extensions/common/extensions.js';
 
 /**
  * Represents the source code (module) of an extension.

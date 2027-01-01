@@ -9,8 +9,8 @@ import { suite, test } from 'node:test';
 import * as path from 'path';
 import * as vm from 'vm';
 
-import { serializeNlsData } from '../../build/core/nls/nlsMessages.ts';
-import { createNLSCollector, finalizeNLS } from '../../build/workbench/nls-plugin.ts';
+import { serializeNlsData } from '@web/editor/build/core/nls/nlsMessages.ts';
+import { createNLSCollector, finalizeNLS } from '@web/editor/build/workbench/nls-plugin.ts';
 
 suite('NLS JavaScript messages', () => {
     test('serialization preserves every UTF-16 code unit and missing translations', () => {

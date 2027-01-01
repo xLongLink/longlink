@@ -11,18 +11,18 @@ import { generateUuid } from '@vswork/core/common/uuid.js';
 import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
 import type * as vscode from 'vscode';
 
-import { EditorGroupColumn } from '../../services/editor/common/editorGroupColumn.js';
-import * as extHostProtocol from './extHost.protocol.js';
-import * as typeConverters from './extHostTypeConverters.js';
-import * as extHostTypes from './extHostTypes.js';
+import { EditorGroupColumn } from '@/vs/workbench/services/editor/common/editorGroupColumn.js';
+import * as extHostProtocol from '@/vs/workbench/api/common/extHost.protocol.js';
+import * as typeConverters from '@/vs/workbench/api/common/extHostTypeConverters.js';
+import * as extHostTypes from '@/vs/workbench/api/common/extHostTypes.js';
 import {
     ExtHostWebview,
     ExtHostWebviews,
     serializeWebviewOptions,
     shouldSerializeBuffersForPostMessage,
     toExtensionData
-} from './extHostWebview.js';
-import { IExtHostWorkspace } from './extHostWorkspace.js';
+} from '@/vs/workbench/api/common/extHostWebview.js';
+import { IExtHostWorkspace } from '@/vs/workbench/api/common/extHostWorkspace.js';
 
 class ExtHostWebviewPanel extends Disposable implements vscode.WebviewPanel {
     readonly #handle: extHostProtocol.WebviewHandle;

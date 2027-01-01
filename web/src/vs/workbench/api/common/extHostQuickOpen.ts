@@ -24,7 +24,7 @@ import {
     WorkspaceFolderPickOptions
 } from 'vscode';
 
-import { checkProposedApiEnabled } from '../../services/extensions/common/extensions.js';
+import { checkProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     ExtHostQuickOpenShape,
     IMainContext,
@@ -32,11 +32,11 @@ import {
     TransferQuickInput,
     TransferQuickInputButton,
     TransferQuickPickItemOrSeparator
-} from './extHost.protocol.js';
-import { ExtHostCommands } from './extHostCommands.js';
-import { IconPath, MarkdownString } from './extHostTypeConverters.js';
-import { InputBoxValidationSeverity, QuickInputButtons, QuickPickItemKind } from './extHostTypes.js';
-import { IExtHostWorkspaceProvider } from './extHostWorkspace.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostCommands } from '@/vs/workbench/api/common/extHostCommands.js';
+import { IconPath, MarkdownString } from '@/vs/workbench/api/common/extHostTypeConverters.js';
+import { InputBoxValidationSeverity, QuickInputButtons, QuickPickItemKind } from '@/vs/workbench/api/common/extHostTypes.js';
+import { IExtHostWorkspaceProvider } from '@/vs/workbench/api/common/extHostWorkspace.js';
 
 export type Item = string | QuickPickItem;
 function isSeparator(item: QuickPickItem) {

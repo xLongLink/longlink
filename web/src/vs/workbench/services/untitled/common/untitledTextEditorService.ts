@@ -12,8 +12,8 @@ import { IFilesConfiguration } from '@vswork/platform/files/common/files.js';
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 import { createDecorator, IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { UntitledTextEditorOrigin } from '../../../common/editor.js';
-import { IUntitledTextEditorModel, UntitledTextEditorModel } from './untitledTextEditorModel.js';
+import { UntitledTextEditorOrigin } from '@/vs/workbench/common/editor.js';
+import { IUntitledTextEditorModel, UntitledTextEditorModel } from '@/vs/workbench/services/untitled/common/untitledTextEditorModel.js';
 
 export const IUntitledTextEditorService = createDecorator<IUntitledTextEditorService>('untitledTextEditorService');
 

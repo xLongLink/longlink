@@ -5,9 +5,9 @@
 
 import * as strings from '@vswork/core/common/strings.js';
 
-import { Range } from '../../core/range.js';
-import * as stringBuilder from '../../core/stringBuilder.js';
-import { CharacterPair } from '../languageConfiguration.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import * as stringBuilder from '@/vs/editor/common/core/stringBuilder.js';
+import { CharacterPair } from '@/vs/editor/common/languages/languageConfiguration.js';
 
 interface InternalBracket {
     open: string[];

@@ -8,8 +8,8 @@ import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { IUserDataSyncLogService, IUserDataSyncStoreService, UserDataSyncErrorCode } from './userDataSync.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IUserDataSyncLogService, IUserDataSyncStoreService, UserDataSyncErrorCode } from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 export interface IUserDataSyncAccount {
     readonly authenticationProviderId: string;

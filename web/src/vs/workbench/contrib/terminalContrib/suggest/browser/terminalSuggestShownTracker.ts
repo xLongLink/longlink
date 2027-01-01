@@ -8,7 +8,7 @@ import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { TerminalShellType } from '@vswork/platform/terminal/common/terminal.js';
 
-import { IExtensionService } from '../../../../services/extensions/common/extensions.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 
 export const TERMINAL_SUGGEST_DISCOVERABILITY_KEY = 'terminal.suggest.increasedDiscoverability';
 export const TERMINAL_SUGGEST_DISCOVERABILITY_COUNT_KEY = 'terminal.suggest.increasedDiscoverabilityCount';

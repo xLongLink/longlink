@@ -11,8 +11,8 @@ import { ITextModelService } from '@vswork/editor/common/services/resolverServic
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
 
-import { NotebookCellTextModel } from '../../common/model/notebookCellTextModel.js';
-import { CellKind, INotebookFindOptions } from '../../common/notebookCommon.js';
+import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { CellKind, INotebookFindOptions } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     CellEditState,
     CellFindMatch,
@@ -24,11 +24,11 @@ import {
     ICellViewModel,
     MarkupCellLayoutChangeEvent,
     MarkupCellLayoutInfo
-} from '../notebookBrowser.js';
-import { NotebookOptionsChangeEvent } from '../notebookOptions.js';
-import { NotebookCellStateChangedEvent, NotebookLayoutInfo } from '../notebookViewEvents.js';
-import { BaseCellViewModel } from './baseCellViewModel.js';
-import { ViewContext } from './viewContext.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookOptionsChangeEvent } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
+import { NotebookCellStateChangedEvent, NotebookLayoutInfo } from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
+import { BaseCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/baseCellViewModel.js';
+import { ViewContext } from '@/vs/workbench/contrib/notebook/browser/viewModel/viewContext.js';
 
 export class MarkupCellViewModel extends BaseCellViewModel implements ICellViewModel {
     readonly cellKind = CellKind.Markup;

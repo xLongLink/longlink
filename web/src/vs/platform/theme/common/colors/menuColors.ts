@@ -6,11 +6,11 @@
 import * as nls from '@vswork/core/nls.js';
 
 // Import the effects we need
-import { registerColor, transparent } from '../colorUtils.js';
+import { registerColor, transparent } from '@/vs/platform/theme/common/colorUtils.js';
 // Import the colors we need
-import { activeContrastBorder, contrastBorder, foreground } from './baseColors.js';
-import { selectBackground, selectForeground } from './inputColors.js';
-import { listActiveSelectionBackground, listActiveSelectionForeground } from './listColors.js';
+import { activeContrastBorder, contrastBorder, foreground } from '@/vs/platform/theme/common/colors/baseColors.js';
+import { selectBackground, selectForeground } from '@/vs/platform/theme/common/colors/inputColors.js';
+import { listActiveSelectionBackground, listActiveSelectionForeground } from '@/vs/platform/theme/common/colors/listColors.js';
 
 export const menuBorder = registerColor(
     'menu.border',

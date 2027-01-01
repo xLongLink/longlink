@@ -8,19 +8,19 @@ import assert from 'assert';
 import { splitLines } from '@vswork/core/common/strings.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { Position } from '../../../../../../src/vs/editor/common/core/position.js';
-import { IRange, Range } from '../../../../../../src/vs/editor/common/core/range.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
 import {
     BeforeEditPositionMapper,
     TextEditInfo
-} from '../../../../../../src/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/beforeEditPositionMapper.js';
+} from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/beforeEditPositionMapper.js';
 import {
     Length,
     lengthOfString,
     lengthToObj,
     lengthToPosition,
     toLength
-} from '../../../../../../src/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/length.js';
+} from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/length.js';
 
 suite('Bracket Pair Colorizer - BeforeEditPositionMapper', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

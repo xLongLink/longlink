@@ -9,16 +9,16 @@ import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
 import { IObservable, observableSignalFromEvent } from '@vswork/core/common/observable.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { ILanguageIdCodec, TokenizationRegistry } from '../languages.js';
+import { ILanguageIdCodec, TokenizationRegistry } from '@/vs/editor/common/languages.js';
 import {
     ILanguageExtensionPoint,
     ILanguageIcon,
     ILanguageNameIdPair,
     ILanguageSelection,
     ILanguageService
-} from '../languages/language.js';
-import { PLAINTEXT_LANGUAGE_ID } from '../languages/modesRegistry.js';
-import { LanguagesRegistry } from './languagesRegistry.js';
+} from '@/vs/editor/common/languages/language.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
+import { LanguagesRegistry } from '@/vs/editor/common/services/languagesRegistry.js';
 
 export class LanguageService extends Disposable implements ILanguageService {
     public _serviceBrand: undefined;

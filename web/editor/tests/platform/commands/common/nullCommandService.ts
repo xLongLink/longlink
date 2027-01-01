@@ -5,7 +5,7 @@
 
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { ICommandService } from '../../../../../src/vs/platform/commands/common/commands.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 
 export const NullCommandService: ICommandService = {
     _serviceBrand: undefined,

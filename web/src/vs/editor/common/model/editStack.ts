@@ -17,12 +17,12 @@ import {
     UndoRedoGroup
 } from '@vswork/platform/undoRedo/common/undoRedo.js';
 
-import { ISingleEditOperation } from '../core/editOperation.js';
-import { Selection } from '../core/selection.js';
-import { compressConsecutiveTextChanges, TextChange } from '../core/textChange.js';
-import { EndOfLineSequence, ICursorStateComputer, ITextModel, IValidEditOperation } from '../model.js';
-import { EditSources, TextModelEditSource } from '../textModelEditSource.js';
-import { TextModel } from './textModel.js';
+import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { compressConsecutiveTextChanges, TextChange } from '@/vs/editor/common/core/textChange.js';
+import { EndOfLineSequence, ICursorStateComputer, ITextModel, IValidEditOperation } from '@/vs/editor/common/model.js';
+import { EditSources, TextModelEditSource } from '@/vs/editor/common/textModelEditSource.js';
+import { TextModel } from '@/vs/editor/common/model/textModel.js';
 
 function uriGetComparisonKey(resource: URI): string {
     return resource.toString();

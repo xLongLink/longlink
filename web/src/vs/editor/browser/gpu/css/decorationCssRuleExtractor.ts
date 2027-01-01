@@ -5,7 +5,7 @@
 
 import { $, getActiveDocument, getActiveWindow } from '@vswork/core/browser/dom.js';
 import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import './media/decorationCssRuleExtractor.css';
+import '@/vs/editor/browser/gpu/css/media/decorationCssRuleExtractor.css';
 
 /**
  * Extracts CSS rules that would be applied to certain decoration classes.

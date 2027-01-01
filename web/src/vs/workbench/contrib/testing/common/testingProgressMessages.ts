@@ -5,8 +5,8 @@
 
 import { localize } from '@vswork/core/nls.js';
 
-import { ITestResult } from './testResult.js';
-import { TestResultState } from './testTypes.js';
+import { ITestResult } from '@/vs/workbench/contrib/testing/common/testResult.js';
+import { TestResultState } from '@/vs/workbench/contrib/testing/common/testTypes.js';
 
 export type CountSummary = ReturnType<typeof collectTestStateCounts>;
 

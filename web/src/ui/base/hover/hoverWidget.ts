@@ -7,8 +7,8 @@ import { KeyCode } from '@vswork/core/common/keyCodes.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import * as dom from '@vswork/core/browser/dom.js';
 import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { DomScrollableElement } from '../scrollbar/scrollableElement.js';
-import './hoverWidget.css';
+import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
+import '@/ui/base/hover/hoverWidget.css';
 import { localize } from '@vswork/core/nls.js';
 
 const $ = dom.$;

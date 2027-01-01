@@ -18,19 +18,19 @@ import { CDPRequest } from '@vswork/platform/browserView/common/cdp/types.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
 
-import { BrowserEditorInput } from '../../contrib/browserView/common/browserEditorInput.js';
-import { IBrowserViewCDPService, IBrowserViewWorkbenchService } from '../../contrib/browserView/common/browserView.js';
-import { columnToEditorGroup, EditorGroupColumn } from '../../services/editor/common/editorGroupColumn.js';
-import { IEditorGroupsService } from '../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../services/editor/common/editorService.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+import { BrowserEditorInput } from '@/vs/workbench/contrib/browserView/common/browserEditorInput.js';
+import { IBrowserViewCDPService, IBrowserViewWorkbenchService } from '@/vs/workbench/contrib/browserView/common/browserView.js';
+import { columnToEditorGroup, EditorGroupColumn } from '@/vs/workbench/services/editor/common/editorGroupColumn.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     BrowserTabDto,
     ExtHostBrowsersShape,
     ExtHostContext,
     MainContext,
     MainThreadBrowsersShape
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadBrowsers)
 export class MainThreadBrowsers extends Disposable implements MainThreadBrowsersShape {

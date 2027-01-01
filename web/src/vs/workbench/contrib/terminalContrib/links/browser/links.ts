@@ -13,9 +13,9 @@ import { createDecorator } from '@vswork/platform/instantiation/common/instantia
 import { ITerminalBackend } from '@vswork/platform/terminal/common/terminal.js';
 import type { IBufferLine, IBufferRange, Terminal } from '@xterm/xterm';
 
-import { ITerminalExternalLinkProvider } from '../../../terminal/browser/terminal.js';
-import { ITerminalProcessManager } from '../../../terminal/common/terminal.js';
-import { IParsedLink } from './terminalLinkParsing.js';
+import { ITerminalExternalLinkProvider } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { ITerminalProcessManager } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { IParsedLink } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkParsing.js';
 
 export const ITerminalLinkProviderService =
     createDecorator<ITerminalLinkProviderService>('terminalLinkProviderService');

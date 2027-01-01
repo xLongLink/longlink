@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/languageStatus.css';
+import '@/vs/workbench/contrib/languageStatus/browser/media/languageStatus.css';
 import * as dom from '@vswork/core/browser/dom.js';
 import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
 import { renderLabelWithIcons } from '@vswork/ui/base/iconLabel/iconLabels.js';
@@ -28,13 +28,13 @@ import { Link } from '@vswork/platform/opener/browser/link.js';
 import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { IEditorGroupsService, IEditorPart } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IEditorGroupsService, IEditorPart } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     ILanguageStatus,
     ILanguageStatusService
-} from '../../../services/languageStatus/common/languageStatusService.js';
+} from '@/vs/workbench/services/languageStatus/common/languageStatusService.js';
 import {
     IStatusbarEntry,
     IStatusbarEntryAccessor,
@@ -42,7 +42,7 @@ import {
     ShowTooltipCommand,
     StatusbarAlignment,
     StatusbarEntryKind
-} from '../../../services/statusbar/browser/statusbar.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
 
 class LanguageStatusViewModel {
     constructor(

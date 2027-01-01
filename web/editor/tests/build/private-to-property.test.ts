@@ -9,8 +9,8 @@ import { Script } from 'node:vm';
 
 import { type RawSourceMap, SourceMapConsumer, SourceMapGenerator } from 'source-map';
 
-import { adjustSourceMap, convertPrivateFields } from '../../build/workbench/private-to-property.ts';
-import { parseSourceMap } from './fixture.ts';
+import { adjustSourceMap, convertPrivateFields } from '@web/editor/build/workbench/private-to-property.ts';
+import { parseSourceMap } from '@web/editor/tests/build/fixture.ts';
 
 function runTransformed(code: string): unknown {
     return new Script(`(function () {\n${code}\n})()`).runInNewContext();

@@ -7,9 +7,9 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import type { IBuffer, IBufferCell, IBufferLine, IMarker, Terminal } from '@xterm/headless';
 
-import { ILogService, LogLevel } from '../../../../log/common/log.js';
-import { PosixShellType, TerminalShellType } from '../../terminal.js';
-import type { ITerminalCommand } from '../capabilities.js';
+import { ILogService, LogLevel } from '@/vs/platform/log/common/log.js';
+import { PosixShellType, TerminalShellType } from '@/vs/platform/terminal/common/terminal.js';
+import type { ITerminalCommand } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
 
 export const enum PromptInputState {
     Unknown = 0,

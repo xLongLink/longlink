@@ -8,7 +8,7 @@ import { UriComponents } from '@vswork/core/common/uri.js';
 import {
     ISerializableEnvironmentVariableCollection,
     ISerializableEnvironmentVariableCollections
-} from './environmentVariable.js';
+} from '@/vs/platform/terminal/common/environmentVariable.js';
 import {
     IFixedTerminalDimensions,
     IRawTerminalTabLayoutInfo,
@@ -20,7 +20,7 @@ import {
     TerminalType,
     TitleEventSource,
     WaitOnExitValue
-} from './terminal.js';
+} from '@/vs/platform/terminal/common/terminal.js';
 
 export interface ISingleTerminalConfiguration<T> {
     userValue: T | undefined;

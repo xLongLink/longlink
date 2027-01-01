@@ -14,7 +14,7 @@ import {
     PolicyDefinition,
     PolicyValue,
     PolicyValueSource
-} from '../../../../../src/vs/platform/policy/common/policy.js';
+} from '@/vs/platform/policy/common/policy.js';
 
 class TestPolicyService extends AbstractPolicyService {
     update(name: PolicyName, value: PolicyValue | undefined, source: PolicyValueSource | undefined): boolean {

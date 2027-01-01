@@ -5,8 +5,8 @@
 
 import { FontInfo } from '@vswork/editor/common/config/fontInfo.js';
 
-import { NotebookCellTextModel } from '../common/model/notebookCellTextModel.js';
-import { NotebookDocumentMetadata } from '../common/notebookCommon.js';
+import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { NotebookDocumentMetadata } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 
 export interface NotebookLayoutInfo {
     width: number;

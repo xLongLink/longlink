@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Chord, Keybinding, KeyCodeChord, ScanCodeChord } from './keybindings.js';
-import { KeyCodeUtils, ScanCodeUtils } from './keyCodes.js';
+import { Chord, Keybinding, KeyCodeChord, ScanCodeChord } from '@/vs/base/common/keybindings.js';
+import { KeyCodeUtils, ScanCodeUtils } from '@/vs/base/common/keyCodes.js';
 
 export class KeybindingParser {
     private static _readModifiers(input: string) {

@@ -7,9 +7,9 @@ import { BugIndicatingError, onUnexpectedError } from '@vswork/core/common/error
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable, markAsSingleton } from '@vswork/core/common/lifecycle.js';
 
-import { RGBA8 } from '../core/misc/rgba.js';
-import { ColorId } from '../encodedTokenAttributes.js';
-import { TokenizationRegistry } from '../languages.js';
+import { RGBA8 } from '@/vs/editor/common/core/misc/rgba.js';
+import { ColorId } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { TokenizationRegistry } from '@/vs/editor/common/languages.js';
 
 export class MinimapTokensColorTracker extends Disposable {
     private static _INSTANCE: MinimapTokensColorTracker | null = null;

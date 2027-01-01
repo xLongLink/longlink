@@ -14,9 +14,9 @@ import '@vswork/editor/browser/widget/codeEditor/editor.css';
 import { ThemeTypeSelector } from '@vswork/platform/theme/common/theme.js';
 import { registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
 
-import { ColorThemeData } from '../../../../../src/vs/workbench/services/themes/common/colorThemeData.js';
-import type { IColorCustomizations } from '../../../../../src/vs/workbench/services/themes/common/workbenchThemeService.js';
-import { getThemeStyleSheet } from './fixtureUtilsCss.js';
+import { ColorThemeData } from '@/vs/workbench/services/themes/common/colorThemeData.js';
+import type { IColorCustomizations } from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
+import { getThemeStyleSheet } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtilsCss.js';
 
 interface ThemeVariant {
     readonly id: string;

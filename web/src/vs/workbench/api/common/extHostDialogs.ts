@@ -6,7 +6,7 @@
 import { URI } from '@vswork/core/common/uri.js';
 import type * as vscode from 'vscode';
 
-import { IMainContext, MainContext, MainThreadDiaglogsShape } from './extHost.protocol.js';
+import { IMainContext, MainContext, MainThreadDiaglogsShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 export class ExtHostDialogs {
     private readonly _proxy: MainThreadDiaglogsShape;

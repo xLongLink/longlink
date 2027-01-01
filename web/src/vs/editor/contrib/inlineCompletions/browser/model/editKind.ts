@@ -1,10 +1,10 @@
-import { StringEdit, StringReplacement } from '../../../../common/core/edits/stringEdit.js';
+import { StringEdit, StringReplacement } from '@/vs/editor/common/core/edits/stringEdit.js';
 /*---------------------------------------------------------------------------------------------
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { Position } from '../../../../common/core/position.js';
-import { ITextModel } from '../../../../common/model.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 const syntacticalChars = new Set([
     ';',

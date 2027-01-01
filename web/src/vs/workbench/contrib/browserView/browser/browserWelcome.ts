@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/browserWelcome.css';
+import '@/vs/workbench/contrib/browserView/browser/media/browserWelcome.css';
 import { $ } from '@vswork/core/browser/dom.js';
 import { renderIcon } from '@vswork/ui/base/iconLabel/iconLabels.js';
 import { Codicon } from '@vswork/core/common/codicons.js';

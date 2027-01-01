@@ -36,7 +36,7 @@ import {
     IOutputContentSource,
     LOG_MIME,
     OutputChannelUpdateMode
-} from '../../../services/output/common/output.js';
+} from '@/vs/workbench/services/output/common/output.js';
 
 const LOG_ENTRY_REGEX =
     /^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3})\s(\[(info|trace|debug|error|warning)\])\s(\[(.*?)\])?/;

@@ -5,14 +5,14 @@
 
 import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { IApiRequestProvider } from '../client/request.js';
-import { ContentClient } from '../content/contentClient.js';
-import { CoreClient } from '../core/coreClient.js';
-import { OrganizationsClient } from '../core/organizationsClient.js';
-import { SearchClient } from '../core/searchClient.js';
-import { GistsClient } from '../gists/gistsClient.js';
-import { GitHubRequestError } from '../githubTypes.js';
-import { IGitHubAnonymousClient } from './anonymous.js';
+import { IApiRequestProvider } from '@/vs/platform/github/common/client/request.js';
+import { ContentClient } from '@/vs/platform/github/common/content/contentClient.js';
+import { CoreClient } from '@/vs/platform/github/common/core/coreClient.js';
+import { OrganizationsClient } from '@/vs/platform/github/common/core/organizationsClient.js';
+import { SearchClient } from '@/vs/platform/github/common/core/searchClient.js';
+import { GistsClient } from '@/vs/platform/github/common/gists/gistsClient.js';
+import { GitHubRequestError } from '@/vs/platform/github/common/githubTypes.js';
+import { IGitHubAnonymousClient } from '@/vs/platform/github/common/anonymous/anonymous.js';
 
 export class AnonymousClient extends Disposable implements IGitHubAnonymousClient {
     readonly content: IGitHubAnonymousClient['content'];

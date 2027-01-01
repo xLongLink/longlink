@@ -13,8 +13,8 @@ import {
     isEditorInput,
     isEditorInputWithOptions,
     IUntypedEditorInput
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 import {
     getWindowMainPart,
     GroupsOrder,
@@ -23,7 +23,7 @@ import {
     IEditorGroupsService,
     IModalEditorPart,
     preferredSideBySideGroupDirection
-} from './editorGroupsService.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     AUX_WINDOW_GROUP,
     AUX_WINDOW_GROUP_TYPE,
@@ -33,7 +33,7 @@ import {
     SIDE_GROUP,
     USE_MODAL_EDITOR_SETTING,
     UseModalEditorMode
-} from './editorService.js';
+} from '@/vs/workbench/services/editor/common/editorService.js';
 
 type FindGroupResult =
     Promise<[IEditorGroup, EditorActivation | undefined]> | [IEditorGroup, EditorActivation | undefined];

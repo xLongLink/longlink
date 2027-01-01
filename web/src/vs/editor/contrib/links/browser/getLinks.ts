@@ -11,12 +11,12 @@ import { assertType } from '@vswork/core/common/types.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
 
-import { IRange, Range } from '../../../common/core/range.js';
-import { LanguageFeatureRegistry } from '../../../common/languageFeatureRegistry.js';
-import { ILink, ILinksList, LinkProvider } from '../../../common/languages.js';
-import { ITextModel } from '../../../common/model.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { IModelService } from '../../../common/services/model.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
+import { ILink, ILinksList, LinkProvider } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
 
 export class Link implements ILink {
     private _link: ILink;

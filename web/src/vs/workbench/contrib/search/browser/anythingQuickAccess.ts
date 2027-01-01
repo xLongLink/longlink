@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/anythingQuickAccess.css';
+import '@/vs/workbench/contrib/search/browser/media/anythingQuickAccess.css';
 import { top } from '@vswork/core/common/arrays.js';
 import { ThrottledDelayer } from '@vswork/core/common/async.js';
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
@@ -81,22 +81,22 @@ import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IWorkbenchQuickAccessConfiguration, PickerEditorState } from '../../../browser/quickaccess.js';
-import { EditorResourceAccessor, isEditorInput, IWorkbenchEditorConfiguration } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { ICustomEditorLabelService } from '../../../services/editor/common/customEditorLabelService.js';
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '../../../services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IFilesConfigurationService } from '../../../services/filesConfiguration/common/filesConfigurationService.js';
-import { IHistoryService } from '../../../services/history/common/history.js';
-import { IPathService } from '../../../services/path/common/pathService.js';
-import { IFileQueryBuilderOptions, QueryBuilder } from '../../../services/search/common/queryBuilder.js';
-import { ISearchComplete, ISearchService } from '../../../services/search/common/search.js';
-import { IWorkingCopyService } from '../../../services/workingCopy/common/workingCopyService.js';
-import { GotoSymbolQuickAccessProvider } from '../../codeEditor/browser/quickaccess/gotoSymbolQuickAccess.js';
-import { IExternalUriOpenerService, ILinkHandler } from '../../externalUriOpener/common/externalUriOpenerService.js';
-import { FileQueryCacheState } from '../common/cacheState.js';
+import { IWorkbenchQuickAccessConfiguration, PickerEditorState } from '@/vs/workbench/browser/quickaccess.js';
+import { EditorResourceAccessor, isEditorInput, IWorkbenchEditorConfiguration } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { ICustomEditorLabelService } from '@/vs/workbench/services/editor/common/customEditorLabelService.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { IHistoryService } from '@/vs/workbench/services/history/common/history.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { IFileQueryBuilderOptions, QueryBuilder } from '@/vs/workbench/services/search/common/queryBuilder.js';
+import { ISearchComplete, ISearchService } from '@/vs/workbench/services/search/common/search.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
+import { GotoSymbolQuickAccessProvider } from '@/vs/workbench/contrib/codeEditor/browser/quickaccess/gotoSymbolQuickAccess.js';
+import { IExternalUriOpenerService, ILinkHandler } from '@/vs/workbench/contrib/externalUriOpener/common/externalUriOpenerService.js';
+import { FileQueryCacheState } from '@/vs/workbench/contrib/search/common/cacheState.js';
 import {
     extractRangeFromFilter,
     getOutOfWorkspaceEditorResources,
@@ -104,8 +104,8 @@ import {
     IAnythingQuickAccessFileSearchDelegate,
     IAnythingQuickAccessProviderRunOptions,
     IWorkbenchSearchConfiguration
-} from '../common/search.js';
-import { SymbolsQuickAccessProvider } from './symbolsQuickAccess.js';
+} from '@/vs/workbench/contrib/search/common/search.js';
+import { SymbolsQuickAccessProvider } from '@/vs/workbench/contrib/search/browser/symbolsQuickAccess.js';
 
 export interface IAnythingQuickPickItem extends IPickerQuickAccessItem, IQuickPickItemWithResource {
     readonly editor?: EditorInput | IResourceEditorInput;

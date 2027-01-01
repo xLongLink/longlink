@@ -11,8 +11,8 @@ import {
     ComputedStateCache,
     IComputedStateAndDurationAccessor,
     refreshComputedState
-} from '../../../../../../src/vs/workbench/contrib/testing/common/getComputedState.js';
-import { TestResultState } from '../../../../../../src/vs/workbench/contrib/testing/common/testTypes.js';
+} from '@/vs/workbench/contrib/testing/common/getComputedState.js';
+import { TestResultState } from '@/vs/workbench/contrib/testing/common/testTypes.js';
 
 interface TestNode {
     computedStateCache?: ComputedStateCache;

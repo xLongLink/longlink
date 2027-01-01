@@ -7,16 +7,16 @@
 import { Color } from '@vswork/core/common/color.js';
 import * as nls from '@vswork/core/nls.js';
 
-import { darken, ifDefinedThenElse, lighten, registerColor, transparent } from '../colorUtils.js';
+import { darken, ifDefinedThenElse, lighten, registerColor, transparent } from '@/vs/platform/theme/common/colorUtils.js';
 // Import the colors we need
-import { activeContrastBorder, contrastBorder, focusBorder, foreground, iconForeground } from './baseColors.js';
+import { activeContrastBorder, contrastBorder, focusBorder, foreground, iconForeground } from '@/vs/platform/theme/common/colors/baseColors.js';
 import {
     editorFindMatchHighlight,
     editorFindMatchHighlightBorder,
     editorWidgetBackground,
     editorWidgetForeground,
     widgetShadow
-} from './editorColors.js';
+} from '@/vs/platform/theme/common/colors/editorColors.js';
 
 export const listFocusBackground = registerColor(
     'list.focusBackground',

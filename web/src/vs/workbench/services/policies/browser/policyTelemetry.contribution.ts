@@ -13,7 +13,7 @@ import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
+} from '@/vs/workbench/common/contributions.js';
 
 const enum PolicyNames {
     DefaultModel = 'ChatDefaultModel',

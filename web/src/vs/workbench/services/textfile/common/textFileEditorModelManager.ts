@@ -39,8 +39,8 @@ import {
     IStoredFileWorkingCopySaveParticipantContext,
     IWorkingCopyFileService,
     WorkingCopyFileEvent
-} from '../../workingCopy/common/workingCopyFileService.js';
-import { TextFileEditorModel } from './textFileEditorModel.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
+import { TextFileEditorModel } from '@/vs/workbench/services/textfile/common/textFileEditorModel.js';
 import {
     ITextFileEditorModel,
     ITextFileEditorModelManager,
@@ -48,8 +48,8 @@ import {
     ITextFileResolveEvent,
     ITextFileSaveEvent,
     ITextFileSaveParticipant
-} from './textfiles.js';
-import { TextFileSaveParticipant } from './textFileSaveParticipant.js';
+} from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { TextFileSaveParticipant } from '@/vs/workbench/services/textfile/common/textFileSaveParticipant.js';
 
 interface ITextFileEditorModelToRestore {
     readonly source: URI;

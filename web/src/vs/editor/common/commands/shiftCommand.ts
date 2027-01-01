@@ -6,15 +6,15 @@
 import { CharCode } from '@vswork/core/common/charCode.js';
 import * as strings from '@vswork/core/common/strings.js';
 
-import { EditorAutoIndentStrategy } from '../config/editorOptions.js';
-import { CursorColumns } from '../core/cursorColumns.js';
-import { Range } from '../core/range.js';
-import { Selection, SelectionDirection } from '../core/selection.js';
-import { createDictionary } from '../dictionary.js';
-import { ICommand, ICursorStateComputerData, IEditOperationBuilder } from '../editorCommon.js';
-import { getEnterAction } from '../languages/enterAction.js';
-import { ILanguageConfigurationService } from '../languages/languageConfigurationRegistry.js';
-import { ITextModel } from '../model.js';
+import { EditorAutoIndentStrategy } from '@/vs/editor/common/config/editorOptions.js';
+import { CursorColumns } from '@/vs/editor/common/core/cursorColumns.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection, SelectionDirection } from '@/vs/editor/common/core/selection.js';
+import { createDictionary } from '@/vs/editor/common/dictionary.js';
+import { ICommand, ICursorStateComputerData, IEditOperationBuilder } from '@/vs/editor/common/editorCommon.js';
+import { getEnterAction } from '@/vs/editor/common/languages/enterAction.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 export interface IShiftCommandOpts {
     isUnshift: boolean;

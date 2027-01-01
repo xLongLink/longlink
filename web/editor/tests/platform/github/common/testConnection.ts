@@ -12,8 +12,8 @@ import {
     GITHUB_CHANNEL_NAME,
     GITHUB_CREDENTIALS_CHANNEL_NAME,
     IGitHubCredentialBroker
-} from '../../../../../src/vs/platform/github/common/remote/ipc.js';
-import { GitHubCredentialsChannel } from '../../../../../src/vs/platform/github/common/remote/ipcClient.js';
+} from '@/vs/platform/github/common/remote/ipc.js';
+import { GitHubCredentialsChannel } from '@/vs/platform/github/common/remote/ipcClient.js';
 
 /** Bidirectional serialized IPC with controllable response delivery for lease-race tests. */
 export class TestConnection extends Disposable {

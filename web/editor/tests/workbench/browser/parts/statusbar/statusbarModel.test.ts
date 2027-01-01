@@ -10,9 +10,9 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import {
     IStatusbarViewModelEntry,
     StatusbarViewModel
-} from '../../../../../../src/vs/workbench/browser/parts/statusbar/statusbarModel.js';
-import { StatusbarAlignment } from '../../../../../../src/vs/workbench/services/statusbar/browser/statusbar.js';
-import { TestStorageService } from '../../../common/workbenchTestServices.js';
+} from '@/vs/workbench/browser/parts/statusbar/statusbarModel.js';
+import { StatusbarAlignment } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { TestStorageService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('Workbench status bar model', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

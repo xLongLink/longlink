@@ -35,12 +35,12 @@ import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInpu
 import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { IWorkbenchQuickAccessConfiguration } from '../../../browser/quickaccess.js';
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { createKeybindingCommandQuery } from '../../../services/preferences/browser/keybindingsEditorModel.js';
-import { IPreferencesService } from '../../../services/preferences/common/preferences.js';
+import { IWorkbenchQuickAccessConfiguration } from '@/vs/workbench/browser/quickaccess.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { createKeybindingCommandQuery } from '@/vs/workbench/services/preferences/browser/keybindingsEditorModel.js';
+import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
 
 export class CommandsQuickAccessProvider extends AbstractEditorCommandsQuickAccessProvider {
     // If extensions are not yet registered, we wait for a little moment to give them

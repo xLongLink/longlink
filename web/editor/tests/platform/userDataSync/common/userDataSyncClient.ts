@@ -16,45 +16,45 @@ import { URI } from '@vswork/core/common/uri.js';
 import { generateUuid } from '@vswork/core/common/uuid.js';
 import { IHeaders, IRequestContext, IRequestOptions } from '@vswork/core/parts/request/common/request.js';
 
-import { IConfigurationService } from '../../../../../src/vs/platform/configuration/common/configuration.js';
-import { ConfigurationService } from '../../../../../src/vs/platform/configuration/common/configurationService.js';
-import { IEnvironmentService } from '../../../../../src/vs/platform/environment/common/environment.js';
-import { GlobalExtensionEnablementService } from '../../../../../src/vs/platform/extensionManagement/common/extensionEnablementService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ConfigurationService } from '@/vs/platform/configuration/common/configurationService.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { GlobalExtensionEnablementService } from '@/vs/platform/extensionManagement/common/extensionEnablementService.js';
 import {
     DidUninstallExtensionEvent,
     IExtensionGalleryService,
     IExtensionManagementService,
     IGlobalExtensionEnablementService,
     InstallExtensionResult
-} from '../../../../../src/vs/platform/extensionManagement/common/extensionManagement.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
 import {
     ExtensionStorageService,
     IExtensionStorageService
-} from '../../../../../src/vs/platform/extensionManagement/common/extensionStorage.js';
-import { IFileService } from '../../../../../src/vs/platform/files/common/files.js';
-import { FileService } from '../../../../../src/vs/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '../../../../../src/vs/platform/files/common/inMemoryFilesystemProvider.js';
-import { ILogService, NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
-import { IMeteredConnectionService } from '../../../../../src/vs/platform/meteredConnection/common/meteredConnection.js';
-import { NullPolicyService } from '../../../../../src/vs/platform/policy/common/policy.js';
-import product from '../../../../../src/vs/platform/product/common/product.js';
-import { IProductService } from '../../../../../src/vs/platform/product/common/productService.js';
-import { AuthInfo, Credentials, IRequestCompleteEvent, IRequestService } from '../../../../../src/vs/platform/request/common/request.js';
-import { InMemoryStorageService, IStorageService } from '../../../../../src/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '../../../../../src/vs/platform/telemetry/common/telemetry.js';
-import { NullTelemetryService } from '../../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
-import { IUriIdentityService } from '../../../../../src/vs/platform/uriIdentity/common/uriIdentity.js';
-import { UriIdentityService } from '../../../../../src/vs/platform/uriIdentity/common/uriIdentityService.js';
+} from '@/vs/platform/extensionManagement/common/extensionStorage.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { FileService } from '@/vs/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
+import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
+import { IMeteredConnectionService } from '@/vs/platform/meteredConnection/common/meteredConnection.js';
+import { NullPolicyService } from '@/vs/platform/policy/common/policy.js';
+import product from '@/vs/platform/product/common/product.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { AuthInfo, Credentials, IRequestCompleteEvent, IRequestService } from '@/vs/platform/request/common/request.js';
+import { InMemoryStorageService, IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
 import {
     InMemoryUserDataProfilesService,
     IUserDataProfile,
     IUserDataProfilesService
-} from '../../../../../src/vs/platform/userDataProfile/common/userDataProfile.js';
-import { IUserDataProfileStorageService } from '../../../../../src/vs/platform/userDataProfile/common/userDataProfileStorageService.js';
+} from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { IUserDataProfileStorageService } from '@/vs/platform/userDataProfile/common/userDataProfileStorageService.js';
 import {
     IgnoredExtensionsManagementService,
     IIgnoredExtensionsManagementService
-} from '../../../../../src/vs/platform/userDataSync/common/ignoredExtensions.js';
+} from '@/vs/platform/userDataSync/common/ignoredExtensions.js';
 import {
     ALL_SYNC_RESOURCES,
     getDefaultIgnoredSettings,
@@ -72,24 +72,24 @@ import {
     ServerResource,
     SyncResource,
     USER_DATA_SYNC_SCHEME
-} from '../../../../../src/vs/platform/userDataSync/common/userDataSync.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
 import {
     IUserDataSyncAccountService,
     UserDataSyncAccountService
-} from '../../../../../src/vs/platform/userDataSync/common/userDataSyncAccount.js';
-import { UserDataSyncEnablementService } from '../../../../../src/vs/platform/userDataSync/common/userDataSyncEnablementService.js';
-import { UserDataSyncLocalStoreService } from '../../../../../src/vs/platform/userDataSync/common/userDataSyncLocalStoreService.js';
+} from '@/vs/platform/userDataSync/common/userDataSyncAccount.js';
+import { UserDataSyncEnablementService } from '@/vs/platform/userDataSync/common/userDataSyncEnablementService.js';
+import { UserDataSyncLocalStoreService } from '@/vs/platform/userDataSync/common/userDataSyncLocalStoreService.js';
 import {
     IUserDataSyncMachinesService,
     UserDataSyncMachinesService
-} from '../../../../../src/vs/platform/userDataSync/common/userDataSyncMachines.js';
-import { UserDataSyncService } from '../../../../../src/vs/platform/userDataSync/common/userDataSyncService.js';
+} from '@/vs/platform/userDataSync/common/userDataSyncMachines.js';
+import { UserDataSyncService } from '@/vs/platform/userDataSync/common/userDataSyncService.js';
 import {
     UserDataSyncStoreManagementService,
     UserDataSyncStoreService
-} from '../../../../../src/vs/platform/userDataSync/common/userDataSyncStoreService.js';
-import { TestInstantiationService } from '../../instantiation/common/instantiationServiceMock.js';
-import { TestUserDataProfileStorageService } from '../../userDataProfile/common/userDataProfileStorageService.test.js';
+} from '@/vs/platform/userDataSync/common/userDataSyncStoreService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { TestUserDataProfileStorageService } from '@web/editor/tests/platform/userDataProfile/common/userDataProfileStorageService.test.js';
 
 export class UserDataSyncClient extends Disposable {
     readonly instantiationService: TestInstantiationService;

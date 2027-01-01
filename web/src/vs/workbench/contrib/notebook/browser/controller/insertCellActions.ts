@@ -14,12 +14,12 @@ import { InputFocusedContext } from '@vswork/platform/contextkey/common/contextk
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { CellKind, NotebookSetting } from '../../common/notebookCommon.js';
-import { NOTEBOOK_CELL_LIST_FOCUSED, NOTEBOOK_EDITOR_EDITABLE } from '../../common/notebookContextKeys.js';
-import { INotebookKernelHistoryService } from '../../common/notebookKernelService.js';
-import { CellViewModel } from '../viewModel/notebookViewModelImpl.js';
-import { insertCell } from './cellOperations.js';
-import { INotebookActionContext, NotebookAction } from './coreActions.js';
+import { CellKind, NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { NOTEBOOK_CELL_LIST_FOCUSED, NOTEBOOK_EDITOR_EDITABLE } from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { INotebookKernelHistoryService } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { CellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+import { insertCell } from '@/vs/workbench/contrib/notebook/browser/controller/cellOperations.js';
+import { INotebookActionContext, NotebookAction } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
 
 const INSERT_CODE_CELL_ABOVE_COMMAND_ID = 'notebook.cell.insertCodeCellAbove';
 const INSERT_CODE_CELL_BELOW_COMMAND_ID = 'notebook.cell.insertCodeCellBelow';

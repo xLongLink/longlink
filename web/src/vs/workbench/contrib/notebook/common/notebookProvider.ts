@@ -8,8 +8,8 @@ import { basename } from '@vswork/core/common/path.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
 
-import { RegisteredEditorPriority } from '../../../services/editor/common/editorResolverService.js';
-import { INotebookExclusiveDocumentFilter, isDocumentExcludePattern, TransientOptions } from './notebookCommon.js';
+import { RegisteredEditorPriority } from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { INotebookExclusiveDocumentFilter, isDocumentExcludePattern, TransientOptions } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 
 type NotebookSelector = string | glob.IRelativePattern | INotebookExclusiveDocumentFilter;
 

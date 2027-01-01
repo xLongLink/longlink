@@ -15,17 +15,17 @@ import { InstantiationType, registerSingleton } from '@vswork/platform/instantia
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import { MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
 
-import { IPosition, Position } from '../../../common/core/position.js';
-import { IRange, Range } from '../../../common/core/range.js';
-import { LanguageFeatureRegistry } from '../../../common/languageFeatureRegistry.js';
-import { DocumentSymbol, DocumentSymbolProvider } from '../../../common/languages.js';
-import { ITextModel } from '../../../common/model.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
+import { DocumentSymbol, DocumentSymbolProvider } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 import {
     IFeatureDebounceInformation,
     ILanguageFeatureDebounceService
-} from '../../../common/services/languageFeatureDebounce.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { IModelService } from '../../../common/services/model.js';
+} from '@/vs/editor/common/services/languageFeatureDebounce.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
 
 export abstract class TreeElement {
     abstract id: string;

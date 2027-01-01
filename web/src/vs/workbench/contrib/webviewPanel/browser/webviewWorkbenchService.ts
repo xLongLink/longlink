@@ -13,14 +13,14 @@ import { EditorActivation } from '@vswork/platform/editor/common/editor.js';
 import { createDecorator, IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { GroupIdentifier } from '../../../common/editor.js';
-import { DiffEditorInput } from '../../../common/editor/diffEditorInput.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IEditorGroup, IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IOverlayWebview, IWebviewService, WebviewInitInfo } from '../../webview/browser/webview.js';
-import { CONTEXT_ACTIVE_WEBVIEW_PANEL_ID } from './webviewEditor.js';
-import { WebviewIconPath, WebviewInput, WebviewInputInitInfo } from './webviewEditorInput.js';
+import { GroupIdentifier } from '@/vs/workbench/common/editor.js';
+import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IOverlayWebview, IWebviewService, WebviewInitInfo } from '@/vs/workbench/contrib/webview/browser/webview.js';
+import { CONTEXT_ACTIVE_WEBVIEW_PANEL_ID } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditor.js';
+import { WebviewIconPath, WebviewInput, WebviewInputInitInfo } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
 
 export interface IWebViewShowOptions {
     readonly group?: IEditorGroup | GroupIdentifier;

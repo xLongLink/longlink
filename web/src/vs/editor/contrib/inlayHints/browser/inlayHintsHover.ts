@@ -15,19 +15,19 @@ import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 import { IMarkdownRendererService } from '@vswork/platform/markdown/browser/markdownRenderer.js';
 
-import { ICodeEditor, IEditorMouseEvent, MouseTargetType } from '../../../browser/editorBrowser.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { Position } from '../../../common/core/position.js';
-import { IModelDecoration } from '../../../common/model.js';
-import { ModelDecorationInjectedTextOptions } from '../../../common/model/textModel.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { ITextModelService } from '../../../common/services/resolverService.js';
-import { getHoverProviderResultsAsAsyncIterable } from '../../hover/browser/getHover.js';
-import { HoverStartSource } from '../../hover/browser/hoverOperation.js';
-import { HoverAnchor, HoverForeignElementAnchor, IEditorHoverParticipant } from '../../hover/browser/hoverTypes.js';
-import { MarkdownHover, MarkdownHoverParticipant } from '../../hover/browser/markdownHoverParticipant.js';
-import { asCommandLink } from './inlayHints.js';
-import { InlayHintsController, RenderedInlayHintLabelPart } from './inlayHintsController.js';
+import { ICodeEditor, IEditorMouseEvent, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IModelDecoration } from '@/vs/editor/common/model.js';
+import { ModelDecorationInjectedTextOptions } from '@/vs/editor/common/model/textModel.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { getHoverProviderResultsAsAsyncIterable } from '@/vs/editor/contrib/hover/browser/getHover.js';
+import { HoverStartSource } from '@/vs/editor/contrib/hover/browser/hoverOperation.js';
+import { HoverAnchor, HoverForeignElementAnchor, IEditorHoverParticipant } from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
+import { MarkdownHover, MarkdownHoverParticipant } from '@/vs/editor/contrib/hover/browser/markdownHoverParticipant.js';
+import { asCommandLink } from '@/vs/editor/contrib/inlayHints/browser/inlayHints.js';
+import { InlayHintsController, RenderedInlayHintLabelPart } from '@/vs/editor/contrib/inlayHints/browser/inlayHintsController.js';
 
 class InlayHintsHoverAnchor extends HoverForeignElementAnchor {
     constructor(

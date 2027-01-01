@@ -23,12 +23,12 @@ import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInpu
 import { GeneralShellType, TerminalSettingId, WindowsShellType } from '@vswork/platform/terminal/common/terminal.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IConfigurationResolverService } from '../../../../services/configurationResolver/common/configurationResolver.js';
-import { IHistoryService } from '../../../../services/history/common/history.js';
-import { ITerminalService } from '../../../terminal/browser/terminal.js';
-import { registerTerminalAction } from '../../../terminal/browser/terminalActions.js';
-import { TerminalCommandId } from '../../../terminal/common/terminal.js';
-import { TerminalContextKeys, TerminalContextKeyStrings } from '../../../terminal/common/terminalContextKey.js';
+import { IConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';
+import { IHistoryService } from '@/vs/workbench/services/history/common/history.js';
+import { ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { registerTerminalAction } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
+import { TerminalCommandId } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { TerminalContextKeys, TerminalContextKeyStrings } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
 
 export const enum TerminalSendSequenceCommandId {
     SendSequence = 'workbench.action.terminal.sendSequence'

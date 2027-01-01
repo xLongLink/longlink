@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IObservable } from '../base.js';
-import { getClassName } from '../debugName.js';
-import { Derived } from '../observables/derivedImpl.js';
-import { FromEventObservable } from '../observables/observableFromEvent.js';
-import { TransactionImpl } from '../transaction.js';
-import { addLogger, IChangeInformation, IObservableLogger, LoggedAutorun } from './logging.js';
+import { IObservable } from '@/vs/base/common/observableInternal/base.js';
+import { getClassName } from '@/vs/base/common/observableInternal/debugName.js';
+import { Derived } from '@/vs/base/common/observableInternal/observables/derivedImpl.js';
+import { FromEventObservable } from '@/vs/base/common/observableInternal/observables/observableFromEvent.js';
+import { TransactionImpl } from '@/vs/base/common/observableInternal/transaction.js';
+import { addLogger, IChangeInformation, IObservableLogger, LoggedAutorun } from '@/vs/base/common/observableInternal/logging/logging.js';
 
 let consoleObservableLogger: ConsoleObservableLogger | undefined;
 

@@ -7,11 +7,11 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { CoreEditingCommands, CoreNavigationCommands } from '../../../../../../src/vs/editor/browser/coreCommands.js';
-import { Selection } from '../../../../../../src/vs/editor/common/core/selection.js';
-import { Handler } from '../../../../../../src/vs/editor/common/editorCommon.js';
-import { CursorUndo, CursorUndoRedoController } from '../../../../../../src/vs/editor/contrib/cursorUndo/browser/cursorUndo.js';
-import { withTestCodeEditor } from '../../../browser/testCodeEditor.js';
+import { CoreEditingCommands, CoreNavigationCommands } from '@/vs/editor/browser/coreCommands.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { Handler } from '@/vs/editor/common/editorCommon.js';
+import { CursorUndo, CursorUndoRedoController } from '@/vs/editor/contrib/cursorUndo/browser/cursorUndo.js';
+import { withTestCodeEditor } from '@web/editor/tests/editor/browser/testCodeEditor.js';
 
 suite('FindController', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/openeditors.css';
+import '@/vs/workbench/contrib/files/browser/views/media/openeditors.css';
 import { DataTransfers, IDragAndDropData } from '@vswork/core/browser/dnd.js';
 import * as dom from '@vswork/core/browser/dom.js';
 import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
@@ -69,17 +69,17 @@ import {
 } from '@vswork/platform/theme/common/colorRegistry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { fillEditorsDragData, ResourcesDropHandler } from '../../../../browser/dnd.js';
-import { IResourceLabel, ResourceLabels } from '../../../../browser/labels.js';
+import { fillEditorsDragData, ResourcesDropHandler } from '@/vs/workbench/browser/dnd.js';
+import { IResourceLabel, ResourceLabels } from '@/vs/workbench/browser/labels.js';
 import {
     CloseAllEditorsAction,
     CloseEditorAction,
     UnpinEditorAction
-} from '../../../../browser/parts/editor/editorActions.js';
-import { EditorGroupView } from '../../../../browser/parts/editor/editorGroupView.js';
-import { ViewPane } from '../../../../browser/parts/views/viewPane.js';
-import { IViewletViewOptions } from '../../../../browser/parts/views/viewsViewlet.js';
-import { MultipleEditorGroupsContext, ResourceContextKey } from '../../../../common/contextkeys.js';
+} from '@/vs/workbench/browser/parts/editor/editorActions.js';
+import { EditorGroupView } from '@/vs/workbench/browser/parts/editor/editorGroupView.js';
+import { ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { IViewletViewOptions } from '@/vs/workbench/browser/parts/views/viewsViewlet.js';
+import { MultipleEditorGroupsContext, ResourceContextKey } from '@/vs/workbench/common/contextkeys.js';
 import {
     EditorCloseMethod,
     EditorResourceAccessor,
@@ -88,25 +88,25 @@ import {
     preventEditorClose,
     SideBySideEditor,
     Verbosity
-} from '../../../../common/editor.js';
-import { EditorInput } from '../../../../common/editor/editorInput.js';
-import { IViewDescriptorService } from '../../../../common/views.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
 import {
     GroupOrientation,
     GroupsOrder,
     IEditorGroup,
     IEditorGroupsService
-} from '../../../../services/editor/common/editorGroupsService.js';
-import { IFilesConfigurationService } from '../../../../services/filesConfiguration/common/filesConfigurationService.js';
-import { IWorkingCopy, WorkingCopyCapabilities } from '../../../../services/workingCopy/common/workingCopy.js';
-import { IWorkingCopyService } from '../../../../services/workingCopy/common/workingCopyService.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { IWorkingCopy, WorkingCopyCapabilities } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
 import {
     ExplorerFocusedContext,
     IFilesConfiguration,
     OpenEditor,
     OpenEditorsFocusedContext
-} from '../../common/files.js';
-import { CloseGroupAction, SaveAllInGroupAction } from '../fileActions.js';
+} from '@/vs/workbench/contrib/files/common/files.js';
+import { CloseGroupAction, SaveAllInGroupAction } from '@/vs/workbench/contrib/files/browser/fileActions.js';
 import {
     NEW_UNTITLED_FILE_COMMAND_ID,
     OpenEditorsDirtyEditorContext,
@@ -115,7 +115,7 @@ import {
     OpenEditorsSelectedFileOrUntitledContext,
     SAVE_ALL_COMMAND_ID,
     SAVE_ALL_LABEL
-} from '../fileConstants.js';
+} from '@/vs/workbench/contrib/files/browser/fileConstants.js';
 
 const $ = dom.$;
 

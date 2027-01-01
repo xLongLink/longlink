@@ -34,8 +34,8 @@ import {
 } from '@vswork/platform/files/common/files.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { SaveReason, SaveSourceRegistry } from '../../../../../../src/vs/workbench/common/editor.js';
-import { SnapshotContext } from '../../../../../../src/vs/workbench/services/workingCopy/common/fileWorkingCopy.js';
+import { SaveReason, SaveSourceRegistry } from '@/vs/workbench/common/editor.js';
+import { SnapshotContext } from '@/vs/workbench/services/workingCopy/common/fileWorkingCopy.js';
 import {
     isStoredFileWorkingCopySaveEvent,
     IStoredFileWorkingCopyModel,
@@ -44,12 +44,12 @@ import {
     IStoredFileWorkingCopySaveEvent,
     StoredFileWorkingCopy,
     StoredFileWorkingCopyState
-} from '../../../../../../src/vs/workbench/services/workingCopy/common/storedFileWorkingCopy.js';
+} from '@/vs/workbench/services/workingCopy/common/storedFileWorkingCopy.js';
 import {
     getLastResolvedFileStat,
     TestServiceAccessor,
     workbenchInstantiationService
-} from '../../../browser/workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 export class TestStoredFileWorkingCopyModel extends Disposable implements IStoredFileWorkingCopyModel {
     private readonly _onDidChangeContent = this._register(

@@ -11,7 +11,7 @@ import {
     PullRequestMergeMethod,
     PullRequestRef,
     PullRequestSnapshot
-} from './githubPullRequestService.js';
+} from '@/vs/platform/github/common/githubPullRequestService.js';
 
 export interface PullRequestMutationResult<T> {
     readonly outcome: 'succeeded' | 'reconciled' | 'indeterminate';

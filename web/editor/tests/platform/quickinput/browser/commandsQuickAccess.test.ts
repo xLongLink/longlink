@@ -10,19 +10,19 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IConfigurationService } from '../../../../../src/vs/platform/configuration/common/configuration.js';
-import { ILogService, NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
 import {
     AbstractCommandsQuickAccessProvider,
     ICommandQuickPick
-} from '../../../../../src/vs/platform/quickinput/browser/commandsQuickAccess.js';
-import { InMemoryStorageService, IStorageService } from '../../../../../src/vs/platform/storage/common/storage.js';
-import { NullTelemetryService } from '../../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
-import { NullCommandService } from '../../commands/common/nullCommandService.js';
-import { TestConfigurationService } from '../../configuration/common/testConfigurationService.js';
-import { TestDialogService } from '../../dialogs/common/testDialogService.js';
-import { TestInstantiationService } from '../../instantiation/common/instantiationServiceMock.js';
-import { MockKeybindingService } from '../../keybinding/common/mockKeybindingService.js';
+} from '@/vs/platform/quickinput/browser/commandsQuickAccess.js';
+import { InMemoryStorageService, IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { NullCommandService } from '@web/editor/tests/platform/commands/common/nullCommandService.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestDialogService } from '@web/editor/tests/platform/dialogs/common/testDialogService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { MockKeybindingService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 
 class TestCommandsQuickAccessProvider extends AbstractCommandsQuickAccessProvider {
     commandPicks: ICommandQuickPick[] = [];

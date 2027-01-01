@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/titlebarpart.css';
+import '@/vs/workbench/browser/parts/titlebar/media/titlebarpart.css';
 import {
     getWCOTitlebarAreaRect,
     getZoomFactor,
@@ -82,9 +82,9 @@ import {
     WindowControlsStyle
 } from '@vswork/platform/window/common/window.js';
 
-import { ACCOUNTS_ACTIVITY_ID } from '../../../common/activity.js';
-import { IsCompactTitleBarContext, TitleBarVisibleContext } from '../../../common/contextkeys.js';
-import { IEditorCommandsContext, IEditorPartOptionsChangeEvent, IToolbarActions } from '../../../common/editor.js';
+import { ACCOUNTS_ACTIVITY_ID } from '@/vs/workbench/common/activity.js';
+import { IsCompactTitleBarContext, TitleBarVisibleContext } from '@/vs/workbench/common/contextkeys.js';
+import { IEditorCommandsContext, IEditorPartOptionsChangeEvent, IToolbarActions } from '@/vs/workbench/common/editor.js';
 import {
     getModernUIShellBackground,
     TITLE_BAR_ACTIVE_BACKGROUND,
@@ -93,11 +93,11 @@ import {
     TITLE_BAR_INACTIVE_BACKGROUND,
     TITLE_BAR_INACTIVE_FOREGROUND,
     WORKBENCH_BACKGROUND
-} from '../../../common/theme.js';
-import { IEditorGroupsContainer, IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../../services/environment/browser/environmentService.js';
-import { IHostService } from '../../../services/host/browser/host.js';
+} from '@/vs/workbench/common/theme.js';
+import { IEditorGroupsContainer, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import {
     ActivityBarPosition,
     EditorActionsLocation,
@@ -106,18 +106,18 @@ import {
     IWorkbenchLayoutService,
     LayoutSettings,
     Parts
-} from '../../../services/layout/browser/layoutService.js';
-import { ITitleService } from '../../../services/title/browser/titleService.js';
-import { WORKBENCH_MENU_MOTION_CLASS, workbenchMenuCloseAnimation } from '../../actions/menuMotion.js';
-import { MultiWindowParts, Part } from '../../part.js';
-import { EDITOR_CORE_NAVIGATION_COMMANDS } from '../editor/editorCommands.js';
-import { EditorPane } from '../editor/editorPane.js';
-import { EditorCommandsContextActionRunner } from '../editor/editorTabsControl.js';
-import { SimpleAccountActivityActionViewItem } from '../globalCompositeBar.js';
-import { CommandCenterControl } from './commandCenterControl.js';
-import { CustomMenubarControl } from './menubarControl.js';
-import { ACCOUNTS_ACTIVITY_TILE_ACTION, TitleBarLeadingActionsGroup } from './titlebarActions.js';
-import { WindowTitle } from './windowTitle.js';
+} from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { ITitleService } from '@/vs/workbench/services/title/browser/titleService.js';
+import { WORKBENCH_MENU_MOTION_CLASS, workbenchMenuCloseAnimation } from '@/vs/workbench/browser/actions/menuMotion.js';
+import { MultiWindowParts, Part } from '@/vs/workbench/browser/part.js';
+import { EDITOR_CORE_NAVIGATION_COMMANDS } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
+import { EditorCommandsContextActionRunner } from '@/vs/workbench/browser/parts/editor/editorTabsControl.js';
+import { SimpleAccountActivityActionViewItem } from '@/vs/workbench/browser/parts/globalCompositeBar.js';
+import { CommandCenterControl } from '@/vs/workbench/browser/parts/titlebar/commandCenterControl.js';
+import { CustomMenubarControl } from '@/vs/workbench/browser/parts/titlebar/menubarControl.js';
+import { ACCOUNTS_ACTIVITY_TILE_ACTION, TitleBarLeadingActionsGroup } from '@/vs/workbench/browser/parts/titlebar/titlebarActions.js';
+import { WindowTitle } from '@/vs/workbench/browser/parts/titlebar/windowTitle.js';
 
 export interface ITitleVariable {
     readonly name: string;

@@ -6,7 +6,7 @@
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { IServerChannel, ProxyChannel } from '@vswork/core/parts/ipc/common/ipc.js';
 
-import { ILocalPtyService } from './terminal.js';
+import { ILocalPtyService } from '@/vs/platform/terminal/common/terminal.js';
 
 export function createLocalPtyChannel(service: ILocalPtyService, disposables: DisposableStore): IServerChannel {
     return ProxyChannel.fromService(service, disposables, {

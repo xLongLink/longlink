@@ -5,8 +5,8 @@
 
 import { RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
 
-import { IView } from '../../../common/views.js';
-import { CommentsFilters } from './commentsViewActions.js';
+import { IView } from '@/vs/workbench/common/views.js';
+import { CommentsFilters } from '@/vs/workbench/contrib/comments/browser/commentsViewActions.js';
 
 export const CommentsViewFilterFocusContextKey = new RawContextKey<boolean>('commentsFilterFocus', false);
 

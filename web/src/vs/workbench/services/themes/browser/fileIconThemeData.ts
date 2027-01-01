@@ -21,7 +21,7 @@ import {
     isThemeObject,
     IThemeExtensionPoint,
     IWorkbenchFileIconTheme
-} from '../common/workbenchThemeService.js';
+} from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
 
 export class FileIconThemeData implements IWorkbenchFileIconTheme {
     static readonly STORAGE_KEY = 'iconThemeData';

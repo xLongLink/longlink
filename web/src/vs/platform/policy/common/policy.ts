@@ -10,7 +10,7 @@ import { Iterable } from '@vswork/core/common/iterator.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { IManagedSettingsPolicyDefinitions, PolicyName } from '@vswork/core/common/policy.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export type PolicyValue = string | number | boolean;
 /** The source family that produced an effective policy value. */

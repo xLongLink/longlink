@@ -6,7 +6,7 @@
 import { Event } from '@vswork/core/common/event.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IWillInstantiateEditorPaneEvent } from '../../../common/editor.js';
+import { IWillInstantiateEditorPaneEvent } from '@/vs/workbench/common/editor.js';
 
 export const IEditorPaneService = createDecorator<IEditorPaneService>('editorPaneService');
 

@@ -5,7 +5,7 @@
 
 import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { IRequestScheduler } from './scheduler.js';
+import { IRequestScheduler } from '@/vs/platform/github/common/scheduler.js';
 
 interface IScheduledPullRequestTask {
     readonly key: string;

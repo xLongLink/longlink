@@ -7,8 +7,8 @@ import { URI } from '@vswork/core/common/uri.js';
 import { IResourceEditorInput } from '@vswork/platform/editor/common/editor.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { GroupIdentifier } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
+import { GroupIdentifier } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 
 export const IHistoryService = createDecorator<IHistoryService>('historyService');
 

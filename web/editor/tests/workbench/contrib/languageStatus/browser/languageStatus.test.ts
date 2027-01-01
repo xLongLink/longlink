@@ -19,15 +19,15 @@ import { createTextModel } from '@vswork/editor/tests/common/testTextModel.js';
 import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { LanguageStatusContribution } from '../../../../../../src/vs/workbench/contrib/languageStatus/browser/languageStatus.js';
-import { IEditorGroupsService, IEditorPart } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { LanguageStatusContribution } from '@/vs/workbench/contrib/languageStatus/browser/languageStatus.js';
+import { IEditorGroupsService, IEditorPart } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     ILanguageStatus,
     ILanguageStatusService
-} from '../../../../../../src/vs/workbench/services/languageStatus/common/languageStatusService.js';
-import { IStatusbarEntry, IStatusbarService } from '../../../../../../src/vs/workbench/services/statusbar/browser/statusbar.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
+} from '@/vs/workbench/services/languageStatus/common/languageStatusService.js';
+import { IStatusbarEntry, IStatusbarService } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('LanguageStatus - detail rendering', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

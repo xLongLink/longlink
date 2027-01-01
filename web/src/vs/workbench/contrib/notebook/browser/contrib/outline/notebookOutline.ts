@@ -50,9 +50,9 @@ import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { listErrorForeground, listWarningForeground } from '@vswork/platform/theme/common/colorRegistry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../../../common/contributions.js';
-import { IEditorPane } from '../../../../../common/editor.js';
-import { IEditorService, SIDE_GROUP } from '../../../../../services/editor/common/editorService.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { IEditorPane } from '@/vs/workbench/common/editor.js';
+import { IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     IBreadcrumbsDataSource,
     IBreadcrumbsOutlineElement,
@@ -67,13 +67,13 @@ import {
     OutlineConfigCollapseItemsValues,
     OutlineConfigKeys,
     OutlineTarget
-} from '../../../../../services/outline/browser/outline.js';
-import { CellKind, NotebookCellsChangeType, NotebookSetting } from '../../../common/notebookCommon.js';
+} from '@/vs/workbench/services/outline/browser/outline.js';
+import { CellKind, NotebookCellsChangeType, NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     INotebookExecutionStateService,
     NotebookExecutionType
-} from '../../../common/notebookExecutionStateService.js';
-import { NotebookOutlineEntryArgs } from '../../controller/sectionActions.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { NotebookOutlineEntryArgs } from '@/vs/workbench/contrib/notebook/browser/controller/sectionActions.js';
 import {
     CellFoldingState,
     CellRevealType,
@@ -84,16 +84,16 @@ import {
     INotebookEditorOptions,
     INotebookEditorPane,
     INotebookViewModel
-} from '../../notebookBrowser.js';
-import { NotebookEditor } from '../../notebookEditor.js';
-import { MarkupCellViewModel } from '../../viewModel/markupCellViewModel.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookEditor.js';
+import { MarkupCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
 import {
     INotebookCellOutlineDataSource,
     NotebookCellOutlineDataSource
-} from '../../viewModel/notebookOutlineDataSource.js';
-import { INotebookCellOutlineDataSourceFactory } from '../../viewModel/notebookOutlineDataSourceFactory.js';
-import { NotebookOutlineConstants } from '../../viewModel/notebookOutlineEntryFactory.js';
-import { OutlineEntry } from '../../viewModel/OutlineEntry.js';
+} from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineDataSource.js';
+import { INotebookCellOutlineDataSourceFactory } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineDataSourceFactory.js';
+import { NotebookOutlineConstants } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineEntryFactory.js';
+import { OutlineEntry } from '@/vs/workbench/contrib/notebook/browser/viewModel/OutlineEntry.js';
 
 class NotebookOutlineTemplate {
     static readonly templateId = 'NotebookOutlineRenderer';

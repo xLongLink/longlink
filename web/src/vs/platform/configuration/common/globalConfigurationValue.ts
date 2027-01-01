@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Registry } from '../../registry/common/platform.js';
-import { IConfigurationService } from './configuration.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     Extensions as ConfigurationExtensions,
     IConfigurationPropertySchema,
     IConfigurationRegistry
-} from './configurationRegistry.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
 
 function getRegistry(): IConfigurationRegistry {
     return Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Configuration);

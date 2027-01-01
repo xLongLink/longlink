@@ -18,14 +18,14 @@ import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instan
 import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { Memento } from '../../../../common/memento.js';
+import { Memento } from '@/vs/workbench/common/memento.js';
 import {
     EnablementState,
     IWorkbenchExtensionEnablementService
-} from '../../../../services/extensionManagement/common/extensionManagement.js';
-import { ILifecycleService } from '../../../../services/lifecycle/common/lifecycle.js';
-import { getInstalledExtensions, IExtensionStatus } from '../../../extensions/common/extensionsUtils.js';
-import { INotebookKeymapService } from '../../common/notebookKeymapService.js';
+} from '@/vs/workbench/services/extensionManagement/common/extensionManagement.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { getInstalledExtensions, IExtensionStatus } from '@/vs/workbench/contrib/extensions/common/extensionsUtils.js';
+import { INotebookKeymapService } from '@/vs/workbench/contrib/notebook/common/notebookKeymapService.js';
 
 function onExtensionChanged(accessor: ServicesAccessor): Event<IExtensionIdentifier[]> {
     const extensionService = accessor.get(IExtensionManagementService);

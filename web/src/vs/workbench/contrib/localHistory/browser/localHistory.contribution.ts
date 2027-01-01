@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './localHistoryCommands.js';
+import '@/vs/workbench/contrib/localHistory/browser/localHistoryCommands.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { IFileService } from '@vswork/platform/files/common/files.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { LocalHistoryFileSystemProvider } from './localHistoryFileSystemProvider.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { LocalHistoryFileSystemProvider } from '@/vs/workbench/contrib/localHistory/browser/localHistoryFileSystemProvider.js';
 
 class LocalHistoryContribution extends Disposable {
     constructor(@IFileService files: IFileService) {

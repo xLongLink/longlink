@@ -11,9 +11,9 @@ import {
     isDocumentExcludePattern,
     TransientCellMetadata,
     TransientDocumentMetadata
-} from '../../common/notebookCommon.js';
-import { INotebookKernelService } from '../../common/notebookKernelService.js';
-import { INotebookService } from '../../common/notebookService.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookKernelService } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
 
 CommandsRegistry.registerCommand(
     '_resolveNotebookContentProvider',

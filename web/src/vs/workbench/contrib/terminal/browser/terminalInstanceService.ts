@@ -20,11 +20,11 @@ import {
     TerminalLocation
 } from '@vswork/platform/terminal/common/terminal.js';
 
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { workspaceTerminal } from '../../../services/terminal/common/embedderTerminalService.js';
-import { TerminalContextKeys } from '../common/terminalContextKey.js';
-import { ITerminalInstance, ITerminalInstanceService } from './terminal.js';
-import { TerminalInstance } from './terminalInstance.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { workspaceTerminal } from '@/vs/workbench/services/terminal/common/embedderTerminalService.js';
+import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
+import { ITerminalInstance, ITerminalInstanceService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminalInstance.js';
 
 export class TerminalInstanceService extends Disposable implements ITerminalInstanceService {
     declare _serviceBrand: undefined;

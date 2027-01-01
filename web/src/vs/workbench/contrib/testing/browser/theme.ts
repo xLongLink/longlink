@@ -25,7 +25,7 @@ import {
 import { listErrorForeground, listWarningForeground } from '@vswork/platform/theme/common/colors/listColors.js';
 import { registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
 
-import { TestResultState } from '../common/testTypes.js';
+import { TestResultState } from '@/vs/workbench/contrib/testing/common/testTypes.js';
 
 export const testingColorIconFailed = registerColor(
     'testing.iconFailed',

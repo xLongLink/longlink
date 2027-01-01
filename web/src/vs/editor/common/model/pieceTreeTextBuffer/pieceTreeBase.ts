@@ -6,10 +6,10 @@
 import { CharCode } from '@vswork/core/common/charCode.js';
 import { isHighSurrogate } from '@vswork/core/common/strings.js';
 
-import { Position } from '../../core/position.js';
-import { Range } from '../../core/range.js';
-import { FindMatch, ITextSnapshot, SearchData } from '../../model.js';
-import { createFindMatch, isValidMatch, Searcher } from '../textModelSearch.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { FindMatch, ITextSnapshot, SearchData } from '@/vs/editor/common/model.js';
+import { createFindMatch, isValidMatch, Searcher } from '@/vs/editor/common/model/textModelSearch.js';
 import {
     fixInsert,
     leftest,
@@ -19,7 +19,7 @@ import {
     SENTINEL,
     TreeNode,
     updateTreeMetadata
-} from './rbTreeBase.js';
+} from '@/vs/editor/common/model/pieceTreeTextBuffer/rbTreeBase.js';
 
 // const lfRegex = new RegExp(/\r\n|\r|\n/g);
 const AverageBufferSize = 65535;

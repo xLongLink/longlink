@@ -13,11 +13,11 @@ import { NullLogService } from '@vswork/platform/log/common/log.js';
 import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetryUtils.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { ITestResult, LiveTestResult } from '../../../../../../src/vs/workbench/contrib/testing/common/testResult.js';
-import { InMemoryResultStorage, RETAIN_MAX_RESULTS } from '../../../../../../src/vs/workbench/contrib/testing/common/testResultStorage.js';
-import { TestRunProfileBitset } from '../../../../../../src/vs/workbench/contrib/testing/common/testTypes.js';
-import { TestStorageService } from '../../../common/workbenchTestServices.js';
-import { testStubs } from './testStubs.js';
+import { ITestResult, LiveTestResult } from '@/vs/workbench/contrib/testing/common/testResult.js';
+import { InMemoryResultStorage, RETAIN_MAX_RESULTS } from '@/vs/workbench/contrib/testing/common/testResultStorage.js';
+import { TestRunProfileBitset } from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import { TestStorageService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
+import { testStubs } from '@web/editor/tests/workbench/contrib/testing/common/testStubs.js';
 
 suite('Workbench - Test Result Storage', () => {
     let storage: InMemoryResultStorage;

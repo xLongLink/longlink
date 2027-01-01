@@ -37,8 +37,8 @@ import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIden
 import {
     DidChangeUserDataProfileEvent,
     IUserDataProfileService
-} from '../../userDataProfile/common/userDataProfile.js';
-import { DidChangeProfileEvent, IProfileAwareExtensionManagementService } from './extensionManagement.js';
+} from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { DidChangeProfileEvent, IProfileAwareExtensionManagementService } from '@/vs/workbench/services/extensionManagement/common/extensionManagement.js';
 
 export abstract class ProfileAwareExtensionManagementChannelClient
     extends BaseExtensionManagementChannelClient

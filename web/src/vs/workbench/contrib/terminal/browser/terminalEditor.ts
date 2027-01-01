@@ -29,21 +29,21 @@ import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.j
 import { ITerminalProfile, TerminalLocation } from '@vswork/platform/terminal/common/terminal.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { EditorPane } from '../../../browser/parts/editor/editorPane.js';
-import { IEditorOpenContext } from '../../../common/editor.js';
-import { IEditorGroup } from '../../../services/editor/common/editorGroupsService.js';
-import { ACTIVE_GROUP } from '../../../services/editor/common/editorService.js';
-import { IWorkbenchLayoutService, Parts } from '../../../services/layout/browser/layoutService.js';
-import { ITerminalProfileResolverService, ITerminalProfileService, TerminalCommandId } from '../common/terminal.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
+import { IEditorOpenContext } from '@/vs/workbench/common/editor.js';
+import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { ACTIVE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { ITerminalProfileResolverService, ITerminalProfileService, TerminalCommandId } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import {
     ITerminalConfigurationService,
     ITerminalEditorService,
     ITerminalService,
     terminalEditorId
-} from './terminal.js';
-import { openContextMenu } from './terminalContextMenu.js';
-import { TerminalEditorInput } from './terminalEditorInput.js';
-import { getTerminalActionBarArgs } from './terminalMenus.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { openContextMenu } from '@/vs/workbench/contrib/terminal/browser/terminalContextMenu.js';
+import { TerminalEditorInput } from '@/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
+import { getTerminalActionBarArgs } from '@/vs/workbench/contrib/terminal/browser/terminalMenus.js';
 
 export class TerminalEditorDropdownWithPrimaryActionViewItem extends DropdownWithPrimaryActionViewItem {
     readonly actionDisposables = this._register(new DisposableStore());

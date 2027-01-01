@@ -9,7 +9,7 @@ import { Codicon } from '@vswork/core/common/codicons.js';
 import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
 import { noBreakWhitespace } from '@vswork/core/common/strings.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
-import './inlineProgressWidget.css';
+import '@/vs/editor/contrib/inlineProgress/browser/inlineProgressWidget.css';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
 import {
@@ -17,13 +17,13 @@ import {
     ICodeEditor,
     IContentWidget,
     IContentWidgetPosition
-} from '../../../browser/editorBrowser.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { IPosition } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { IEditorDecorationsCollection } from '../../../common/editorCommon.js';
-import { TrackedRangeStickiness } from '../../../common/model.js';
-import { ModelDecorationOptions } from '../../../common/model/textModel.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IEditorDecorationsCollection } from '@/vs/editor/common/editorCommon.js';
+import { TrackedRangeStickiness } from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
 
 const inlineProgressDecoration = ModelDecorationOptions.register({
     description: 'inline-progress-widget',

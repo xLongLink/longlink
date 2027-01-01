@@ -29,18 +29,18 @@ import {
 import { INotificationService } from '@vswork/platform/notification/common/notification.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { ICodeEditor } from '../../../../browser/editorBrowser.js';
-import { ICodeEditorService } from '../../../../browser/services/codeEditorService.js';
-import { getOuterEditor } from '../../../../browser/widget/codeEditor/embeddedCodeEditorWidget.js';
-import { EditorOption } from '../../../../common/config/editorOptions.js';
-import { Position } from '../../../../common/core/position.js';
-import { Range } from '../../../../common/core/range.js';
-import { IEditorContribution } from '../../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../../common/editorContextKeys.js';
-import { Location } from '../../../../common/languages.js';
-import { PeekContext } from '../../../peekView/browser/peekView.js';
-import { OneReference, ReferencesModel } from '../referencesModel.js';
-import { LayoutData, ReferenceWidget } from './referencesWidget.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { getOuterEditor } from '@/vs/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { Location } from '@/vs/editor/common/languages.js';
+import { PeekContext } from '@/vs/editor/contrib/peekView/browser/peekView.js';
+import { OneReference, ReferencesModel } from '@/vs/editor/contrib/gotoSymbol/browser/referencesModel.js';
+import { LayoutData, ReferenceWidget } from '@/vs/editor/contrib/gotoSymbol/browser/peek/referencesWidget.js';
 
 export const ctxReferenceSearchVisible = new RawContextKey<boolean>(
     'referenceSearchVisible',

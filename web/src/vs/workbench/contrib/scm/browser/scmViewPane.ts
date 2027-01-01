@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/scm.css';
+import '@/vs/workbench/contrib/scm/browser/media/scm.css';
 import { asCSSUrl } from '@vswork/core/browser/cssValue.js';
 import { IDragAndDropData } from '@vswork/core/browser/dnd.js';
 import {
@@ -107,19 +107,19 @@ import { isDark } from '@vswork/platform/theme/common/theme.js';
 import { IFileIconTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { fillEditorsDragData } from '../../../browser/dnd.js';
-import { IFileLabelOptions, IResourceLabel, ResourceLabels } from '../../../browser/labels.js';
+import { fillEditorsDragData } from '@/vs/workbench/browser/dnd.js';
+import { IFileLabelOptions, IResourceLabel, ResourceLabels } from '@/vs/workbench/browser/labels.js';
 import {
     API_OPEN_DIFF_EDITOR_COMMAND_ID,
     API_OPEN_EDITOR_COMMAND_ID
-} from '../../../browser/parts/editor/editorCommands.js';
-import { IViewPaneOptions, ViewAction, ViewPane } from '../../../browser/parts/views/viewPane.js';
-import { EditorResourceAccessor, SideBySideEditor } from '../../../common/editor.js';
-import { IViewDescriptorService } from '../../../common/views.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { AccessibilityVerbositySettingId } from '../../accessibility/browser/accessibilityConfiguration.js';
-import { AccessibilityCommandId } from '../../accessibility/common/accessibilityCommands.js';
-import { OpenScmGroupAction } from '../../multiDiffEditor/browser/scmMultiDiffSourceResolver.js';
+} from '@/vs/workbench/browser/parts/editor/editorCommands.js';
+import { IViewPaneOptions, ViewAction, ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { EditorResourceAccessor, SideBySideEditor } from '@/vs/workbench/common/editor.js';
+import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { AccessibilityCommandId } from '@/vs/workbench/contrib/accessibility/common/accessibilityCommands.js';
+import { OpenScmGroupAction } from '@/vs/workbench/contrib/multiDiffEditor/browser/scmMultiDiffSourceResolver.js';
 import {
     ISCMActionButton,
     ISCMActionButtonDescriptor,
@@ -136,7 +136,7 @@ import {
     ISCMViewVisibleRepositoryChangeEvent,
     VIEW_PANE_ID,
     ViewMode
-} from '../common/scm.js';
+} from '@/vs/workbench/contrib/scm/common/scm.js';
 import {
     getSCMStructuralDiffAriaLabel,
     getSCMStructuralDiffLabel,
@@ -144,11 +144,11 @@ import {
     SCM_STRUCTURAL_DIFF_ID_PREFIX,
     SCMStructuralDiffElement,
     SCMStructuralDiffModel
-} from '../common/scmStructuralDiff.js';
-import { SCMInputWidget } from './scmInput.js';
-import { RepositoryActionRunner, RepositoryRenderer } from './scmRepositoryRenderer.js';
-import { openSCMStructuralDiff, SCMStructuralDiffRenderer } from './scmStructuralDiffRenderer.js';
-import { RepositoryContextKeys } from './scmViewService.js';
+} from '@/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
+import { SCMInputWidget } from '@/vs/workbench/contrib/scm/browser/scmInput.js';
+import { RepositoryActionRunner, RepositoryRenderer } from '@/vs/workbench/contrib/scm/browser/scmRepositoryRenderer.js';
+import { openSCMStructuralDiff, SCMStructuralDiffRenderer } from '@/vs/workbench/contrib/scm/browser/scmStructuralDiffRenderer.js';
+import { RepositoryContextKeys } from '@/vs/workbench/contrib/scm/browser/scmViewService.js';
 import {
     collectContextMenuActions,
     connectPrimaryMenu,
@@ -161,7 +161,7 @@ import {
     isSCMResourceGroup,
     isSCMResourceNode,
     isSCMViewService
-} from './util.js';
+} from '@/vs/workbench/contrib/scm/browser/util.js';
 
 type TreeElement =
     | ISCMRepository

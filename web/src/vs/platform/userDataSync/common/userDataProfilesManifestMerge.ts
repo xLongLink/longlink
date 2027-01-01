@@ -5,8 +5,8 @@
 
 import { equals } from '@vswork/core/common/objects.js';
 
-import { IUserDataProfile, UseDefaultProfileFlags } from '../../userDataProfile/common/userDataProfile.js';
-import { ISyncUserDataProfile } from './userDataSync.js';
+import { IUserDataProfile, UseDefaultProfileFlags } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { ISyncUserDataProfile } from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 interface IRelaxedMergeResult {
     local: { added: ISyncUserDataProfile[]; removed: IUserDataProfile[]; updated: ISyncUserDataProfile[] };

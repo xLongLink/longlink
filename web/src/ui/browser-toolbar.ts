@@ -10,9 +10,9 @@ import {
     invalidUrl
 } from '@vswork/workbench/contrib/browserView/common/simpleBrowser.js';
 
-import { EditorElement } from './element.js';
-import './icon.js';
-import './toolbar.js';
+import { EditorElement } from '@/ui/element.js';
+import '@/ui/icon.js';
+import '@/ui/toolbar.js';
 
 export class BrowserToolbar extends EditorElement {
     static override properties = { history: { attribute: false, hasChanged: () => true } };

@@ -9,10 +9,10 @@ import { upcastPartial } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 
-import { TestProfileService } from '../../../../../../src/vs/workbench/contrib/testing/common/testProfileService.js';
-import { IMainThreadTestController } from '../../../../../../src/vs/workbench/contrib/testing/common/testService.js';
-import { ITestRunProfile, TestRunProfileBitset } from '../../../../../../src/vs/workbench/contrib/testing/common/testTypes.js';
-import { TestStorageService } from '../../../common/workbenchTestServices.js';
+import { TestProfileService } from '@/vs/workbench/contrib/testing/common/testProfileService.js';
+import { IMainThreadTestController } from '@/vs/workbench/contrib/testing/common/testService.js';
+import { ITestRunProfile, TestRunProfileBitset } from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import { TestStorageService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('Workbench - TestProfileService', () => {
     let t: TestProfileService;

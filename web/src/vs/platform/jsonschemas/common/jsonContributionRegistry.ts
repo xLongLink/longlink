@@ -7,7 +7,7 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import { getCompressedContent, IJSONSchema } from '@vswork/core/common/jsonSchema.js';
 import { Disposable, DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 
-import * as platform from '../../registry/common/platform.js';
+import * as platform from '@/vs/platform/registry/common/platform.js';
 
 export const Extensions = { JSONContribution: 'base.contributions.json' };
 

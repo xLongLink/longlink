@@ -16,7 +16,7 @@ import {
     IFileService
 } from '@vswork/platform/files/common/files.js';
 
-import { IRemoteResourceProvider, IResourceUriProvider } from '../../../browser/web.api.js';
+import { IRemoteResourceProvider, IResourceUriProvider } from '@/vs/workbench/browser/web.api.js';
 
 export class BrowserRemoteResourceLoader extends Disposable {
     constructor(

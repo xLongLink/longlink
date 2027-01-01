@@ -16,18 +16,18 @@ import { createDecorator } from '@vswork/platform/instantiation/common/instantia
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
-import { USER_TASKS_GROUP_KEY } from '../../contrib/tasks/common/tasks.js';
-import { ExtHostTaskShape, MainContext, MainThreadTaskShape } from './extHost.protocol.js';
-import { IExtHostApiDeprecationService } from './extHostApiDeprecationService.js';
-import { IExtHostConfiguration } from './extHostConfiguration.js';
-import { IExtHostDocumentsAndEditors } from './extHostDocumentsAndEditors.js';
-import { IExtHostInitDataService } from './extHostInitDataService.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
-import { IExtHostTerminalService } from './extHostTerminalService.js';
-import * as types from './extHostTypes.js';
-import { IExtHostWorkspace, IExtHostWorkspaceProvider } from './extHostWorkspace.js';
-import * as tasks from './shared/tasks.js';
-import { ITaskProblemMatcherEndedDto, ITaskProblemMatcherStartedDto } from './shared/tasks.js';
+import { USER_TASKS_GROUP_KEY } from '@/vs/workbench/contrib/tasks/common/tasks.js';
+import { ExtHostTaskShape, MainContext, MainThreadTaskShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostApiDeprecationService } from '@/vs/workbench/api/common/extHostApiDeprecationService.js';
+import { IExtHostConfiguration } from '@/vs/workbench/api/common/extHostConfiguration.js';
+import { IExtHostDocumentsAndEditors } from '@/vs/workbench/api/common/extHostDocumentsAndEditors.js';
+import { IExtHostInitDataService } from '@/vs/workbench/api/common/extHostInitDataService.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
+import { IExtHostTerminalService } from '@/vs/workbench/api/common/extHostTerminalService.js';
+import * as types from '@/vs/workbench/api/common/extHostTypes.js';
+import { IExtHostWorkspace, IExtHostWorkspaceProvider } from '@/vs/workbench/api/common/extHostWorkspace.js';
+import * as tasks from '@/vs/workbench/api/common/shared/tasks.js';
+import { ITaskProblemMatcherEndedDto, ITaskProblemMatcherStartedDto } from '@/vs/workbench/api/common/shared/tasks.js';
 
 export interface IExtHostTask extends ExtHostTaskShape {
     readonly _serviceBrand: undefined;

@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ICoordinatesConverter } from '../coordinatesConverter.js';
-import { Position } from '../core/position.js';
-import { Range } from '../core/range.js';
-import { createDictionary } from '../dictionary.js';
-import { IModelDecoration, InjectedTextOptions, ITextModel, PositionAffinity } from '../model.js';
-import { isModelDecorationVisible, ViewModelDecoration } from './viewModelDecoration.js';
+import { ICoordinatesConverter } from '@/vs/editor/common/coordinatesConverter.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { createDictionary } from '@/vs/editor/common/dictionary.js';
+import { IModelDecoration, InjectedTextOptions, ITextModel, PositionAffinity } from '@/vs/editor/common/model.js';
+import { isModelDecorationVisible, ViewModelDecoration } from '@/vs/editor/common/viewModel/viewModelDecoration.js';
 
 export const enum InlineDecorationType {
     Regular = 0,

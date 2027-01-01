@@ -5,16 +5,16 @@
 
 import * as nls from '@vswork/core/nls.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     IActionOptions,
     registerEditorAction,
     ServicesAccessor
-} from '../../../browser/editorExtensions.js';
-import { ICommand } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { MoveCaretCommand } from './moveCaretCommand.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { ICommand } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { MoveCaretCommand } from '@/vs/editor/contrib/caretOperations/browser/moveCaretCommand.js';
 
 class MoveCaretAction extends EditorAction {
     private readonly left: boolean;

@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { $, addDisposableListener, append, EventType } from '../../../../src/vs/base/browser/dom.js';
+import { $, addDisposableListener, append, EventType } from '@/vs/base/browser/dom.js';
 import {
     hideOverlaysIn,
     IOverlayAnchorHost,
     OverlayLayoutElement,
     registerOverlayAnchor
-} from '../../../../src/vs/base/browser/overlayLayoutElement.js';
-import { mainWindow } from '../../../../src/vs/base/browser/window.js';
-import { DisposableStore, toDisposable } from '../../../../src/vs/base/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../common/utils.js';
+} from '@/vs/base/browser/overlayLayoutElement.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('Overlay anchors', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

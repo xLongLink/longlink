@@ -13,8 +13,8 @@ import { InstantiationType, registerSingleton } from '@vswork/platform/instantia
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { IStorageService, WillSaveStateReason } from '@vswork/platform/storage/common/storage.js';
 
-import { ILifecycleService, ShutdownReason, StartupKind } from '../common/lifecycle.js';
-import { AbstractLifecycleService } from '../common/lifecycleService.js';
+import { ILifecycleService, ShutdownReason, StartupKind } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { AbstractLifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycleService.js';
 
 export class BrowserLifecycleService extends AbstractLifecycleService {
     private beforeUnloadListener: IDisposable | undefined = undefined;

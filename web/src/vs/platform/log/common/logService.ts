@@ -7,7 +7,7 @@ import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { ILogger, ILogService, LogLevel, MultiplexLogger } from './log.js';
+import { ILogger, ILogService, LogLevel, MultiplexLogger } from '@/vs/platform/log/common/log.js';
 
 export class LogService extends Disposable implements ILogService {
     declare readonly _serviceBrand: undefined;

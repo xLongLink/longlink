@@ -15,16 +15,16 @@ import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
 
-import { ActivitybarPart } from '../../../../../src/vs/workbench/browser/parts/activitybar/activitybarPart.js';
-import { CompositeBar, ICompositeBarOptions } from '../../../../../src/vs/workbench/browser/parts/compositeBar.js';
-import { CompositeBarAction } from '../../../../../src/vs/workbench/browser/parts/compositeBarActions.js';
-import { IViewDescriptorService } from '../../../../../src/vs/workbench/common/views.js';
-import { workbenchInstantiationService } from '../workbenchTestServices.js';
+import { ActivitybarPart } from '@/vs/workbench/browser/parts/activitybar/activitybarPart.js';
+import { CompositeBar, ICompositeBarOptions } from '@/vs/workbench/browser/parts/compositeBar.js';
+import { CompositeBarAction } from '@/vs/workbench/browser/parts/compositeBarActions.js';
+import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 import '@vswork/ui/base/codicons/codiconStyles.js';
-import '../../../../../src/vs/workbench/browser/media/floatingPanels.css';
-import '../../../../../src/vs/workbench/browser/parts/activitybar/media/activityaction.css';
-import '../../../../../src/vs/workbench/browser/parts/activitybar/media/activitybarpart.css';
-import '../../../../../src/vs/workbench/browser/parts/media/paneCompositePart.css';
+import '@/vs/workbench/browser/media/floatingPanels.css';
+import '@/vs/workbench/browser/parts/activitybar/media/activityaction.css';
+import '@/vs/workbench/browser/parts/activitybar/media/activitybarpart.css';
+import '@/vs/workbench/browser/parts/media/paneCompositePart.css';
 
 interface ICompositeBarInternals {
     readonly compositeOverflowAction: { readonly value: IAction | undefined };

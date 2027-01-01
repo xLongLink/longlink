@@ -20,7 +20,7 @@ import { KeyCode } from '@vswork/core/common/keyCodes.js';
 import { DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { StopWatch } from '@vswork/core/common/stopwatch.js';
 import { assertType, isDefined } from '@vswork/core/common/types.js';
-import './renameWidget.css';
+import '@/vs/editor/contrib/rename/browser/renameWidget.css';
 import { HoverStyle } from '@vswork/ui/base/hover/hover.js';
 import * as nls from '@vswork/core/nls.js';
 import { IContextKey, IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
@@ -39,25 +39,25 @@ import {
 } from '@vswork/platform/theme/common/colorRegistry.js';
 import { IColorTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import * as domFontInfo from '../../../browser/config/domFontInfo.js';
+import * as domFontInfo from '@/vs/editor/browser/config/domFontInfo.js';
 import {
     ContentWidgetPositionPreference,
     ICodeEditor,
     IContentWidget,
     IContentWidgetPosition
-} from '../../../browser/editorBrowser.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { FontInfo } from '../../../common/config/fontInfo.js';
-import { IDimension } from '../../../common/core/2d/dimension.js';
-import { Position } from '../../../common/core/position.js';
-import { IRange, Range } from '../../../common/core/range.js';
-import { ScrollType } from '../../../common/editorCommon.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';
+import { IDimension } from '@/vs/editor/common/core/2d/dimension.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { ScrollType } from '@/vs/editor/common/editorCommon.js';
 import {
     NewSymbolName,
     NewSymbolNameTag,
     NewSymbolNameTriggerKind,
     ProviderResult
-} from '../../../common/languages.js';
+} from '@/vs/editor/common/languages.js';
 
 /** for debugging */
 const _sticky = false;

@@ -15,17 +15,17 @@ import {
     ConfigurationModel,
     ConfigurationModelParser,
     mergeChanges
-} from '../../../../../src/vs/platform/configuration/common/configurationModels.js';
+} from '@/vs/platform/configuration/common/configurationModels.js';
 import {
     ConfigurationScope,
     Extensions,
     IConfigurationNode,
     IConfigurationRegistry
-} from '../../../../../src/vs/platform/configuration/common/configurationRegistry.js';
-import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
-import { Registry } from '../../../../../src/vs/platform/registry/common/platform.js';
-import { WorkspaceFolder } from '../../../../../src/vs/platform/workspace/common/workspace.js';
-import { Workspace } from '../../workspace/common/testWorkspace.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { WorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
+import { Workspace } from '@web/editor/tests/platform/workspace/common/testWorkspace.js';
 
 suite('ConfigurationModelParser', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

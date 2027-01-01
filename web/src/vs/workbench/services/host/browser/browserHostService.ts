@@ -67,16 +67,16 @@ import {
 import { getWorkspaceIdentifier } from '@vswork/platform/workspaces/common/workspaceIdentifier.js';
 import { IWorkspaceFolderCreationData } from '@vswork/platform/workspaces/common/workspaces.js';
 
-import { whenEditorClosed } from '../../../browser/editor.js';
-import { IWorkspace, IWorkspaceProvider } from '../../../browser/web.api.js';
-import { isResourceEditorInput, pathsToEditors } from '../../../common/editor.js';
-import { IEditorService } from '../../editor/common/editorService.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../environment/browser/environmentService.js';
-import { BrowserLifecycleService } from '../../lifecycle/browser/lifecycleService.js';
-import { BeforeShutdownEvent, ILifecycleService, ShutdownReason } from '../../lifecycle/common/lifecycle.js';
-import { IWorkspaceEditingService } from '../../workspaces/common/workspaceEditing.js';
-import { IHostService, IToastOptions, IToastResult } from './host.js';
-import { showBrowserToast } from './toasts.js';
+import { whenEditorClosed } from '@/vs/workbench/browser/editor.js';
+import { IWorkspace, IWorkspaceProvider } from '@/vs/workbench/browser/web.api.js';
+import { isResourceEditorInput, pathsToEditors } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { BrowserLifecycleService } from '@/vs/workbench/services/lifecycle/browser/lifecycleService.js';
+import { BeforeShutdownEvent, ILifecycleService, ShutdownReason } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IWorkspaceEditingService } from '@/vs/workbench/services/workspaces/common/workspaceEditing.js';
+import { IHostService, IToastOptions, IToastResult } from '@/vs/workbench/services/host/browser/host.js';
+import { showBrowserToast } from '@/vs/workbench/services/host/browser/toasts.js';
 
 enum HostShutdownReason {
     /**

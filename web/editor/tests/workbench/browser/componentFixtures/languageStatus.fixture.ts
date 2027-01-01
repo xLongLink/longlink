@@ -22,20 +22,20 @@ import {
     MarkdownRendererService
 } from '@vswork/platform/markdown/browser/markdownRenderer.js';
 
-import { StatusbarEntryItem } from '../../../../../src/vs/workbench/browser/parts/statusbar/statusbarItem.js';
-import { LanguageStatusContribution } from '../../../../../src/vs/workbench/contrib/languageStatus/browser/languageStatus.js';
-import { IEditorGroupsService, IEditorPart } from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { StatusbarEntryItem } from '@/vs/workbench/browser/parts/statusbar/statusbarItem.js';
+import { LanguageStatusContribution } from '@/vs/workbench/contrib/languageStatus/browser/languageStatus.js';
+import { IEditorGroupsService, IEditorPart } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     ILanguageStatus,
     ILanguageStatusService,
     LanguageStatusServiceImpl
-} from '../../../../../src/vs/workbench/services/languageStatus/common/languageStatusService.js';
+} from '@/vs/workbench/services/languageStatus/common/languageStatusService.js';
 import {
     IStatusbarEntry,
     IStatusbarEntryAccessor,
     IStatusbarService
-} from '../../../../../src/vs/workbench/services/statusbar/browser/statusbar.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
 import {
     ComponentFixtureContext,
     createEditorServices,
@@ -43,11 +43,11 @@ import {
     defineComponentFixture,
     defineThemedFixtureGroup,
     waitForFixtureCondition
-} from './fixtureUtils.js';
+} from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
 import '@vswork/ui/base/hover/hoverWidget.css';
 import '@vswork/platform/hover/browser/hover.css';
-import '../../../../../src/vs/workbench/browser/parts/statusbar/media/statusbarpart.css';
+import '@/vs/workbench/browser/parts/statusbar/media/statusbarpart.css';
 
 const combinedEntryId = 'status.languageStatus';
 

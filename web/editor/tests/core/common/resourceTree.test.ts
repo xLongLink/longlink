@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { IResourceNode, ResourceTree } from '../../../../src/vs/base/common/resourceTree.js';
-import { URI } from '../../../../src/vs/base/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+import { IResourceNode, ResourceTree } from '@/vs/base/common/resourceTree.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('ResourceTree', function () {
     ensureNoDisposablesAreLeakedInTestSuite();

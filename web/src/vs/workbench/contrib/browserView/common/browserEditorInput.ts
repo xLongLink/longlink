@@ -40,9 +40,9 @@ import {
     IMoveResult,
     IUntypedEditorInput,
     Verbosity
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { TAB_ACTIVE_FOREGROUND } from '../../../common/theme.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { TAB_ACTIVE_FOREGROUND } from '@/vs/workbench/common/theme.js';
 import {
     BrowserViewEditorId,
     IBrowserEditorViewState,
@@ -50,7 +50,7 @@ import {
     IBrowserViewSessionRequest,
     IBrowserViewWorkbenchService,
     INavigateOptions
-} from './browserView.js';
+} from '@/vs/workbench/contrib/browserView/common/browserView.js';
 
 const LOADING_SPINNER_SVG = (color: string | undefined) => `
 	<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">

@@ -11,19 +11,19 @@ import { isMacintosh, isNative, isTahoeOrNewer, isWeb } from '@vswork/core/commo
 import { URI, UriComponents, UriDto } from '@vswork/core/common/uri.js';
 import { ISandboxConfiguration } from '@vswork/core/parts/sandbox/common/sandboxTypes.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { IEditorOptions } from '../../editor/common/editor.js';
-import { NativeParsedArgs } from '../../environment/common/argv.js';
-import { FileType } from '../../files/common/files.js';
-import { ILoggerResource, LogLevel } from '../../log/common/log.js';
-import { PolicyDefinition, PolicyValue } from '../../policy/common/policy.js';
-import { IPartsSplash } from '../../theme/common/themeService.js';
-import { IUserDataProfile } from '../../userDataProfile/common/userDataProfile.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { NativeParsedArgs } from '@/vs/platform/environment/common/argv.js';
+import { FileType } from '@/vs/platform/files/common/files.js';
+import { ILoggerResource, LogLevel } from '@/vs/platform/log/common/log.js';
+import { PolicyDefinition, PolicyValue } from '@/vs/platform/policy/common/policy.js';
+import { IPartsSplash } from '@/vs/platform/theme/common/themeService.js';
+import { IUserDataProfile } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 import {
     IAnyWorkspaceIdentifier,
     ISingleFolderWorkspaceIdentifier,
     IWorkspaceIdentifier
-} from '../../workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 
 export const WindowMinimumSize = { WIDTH: 400, WIDTH_WITH_VERTICAL_PANEL: 600, HEIGHT: 270 };
 

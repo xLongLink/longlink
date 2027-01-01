@@ -15,15 +15,15 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IExplorerService } from '../../../../../../src/vs/workbench/contrib/files/browser/files.js';
-import { ExplorerItem } from '../../../../../../src/vs/workbench/contrib/files/common/explorerModel.js';
-import { ImageCarouselEditorInput } from '../../../../../../src/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditorInput.js';
-import { IEditorService, MODAL_GROUP } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
-import { createFileStat, NullFilesConfigurationService } from '../../../common/workbenchTestServices.js';
+import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
+import { ExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
+import { ImageCarouselEditorInput } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditorInput.js';
+import { IEditorService, MODAL_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { createFileStat, NullFilesConfigurationService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 // Importing the contribution registers the actions
-import '../../../../../../src/vs/workbench/contrib/imageCarousel/browser/imageCarousel.contribution.js';
+import '@/vs/workbench/contrib/imageCarousel/browser/imageCarousel.contribution.js';
 
 function createExplorerItem(
     path: string,

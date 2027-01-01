@@ -18,7 +18,7 @@ import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
 import { FileOperationError } from '@vswork/platform/files/common/files.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { INotebookCellStatusBarService } from '../../contrib/notebook/common/notebookCellStatusBarService.js';
+import { INotebookCellStatusBarService } from '@/vs/workbench/contrib/notebook/common/notebookCellStatusBarService.js';
 import {
     INotebookCellStatusBarItemProvider,
     INotebookContributionData,
@@ -26,20 +26,20 @@ import {
     NotebookData,
     NotebookExtensionDescription,
     TransientOptions
-} from '../../contrib/notebook/common/notebookCommon.js';
-import { INotebookService, SimpleNotebookProviderInfo } from '../../contrib/notebook/common/notebookService.js';
-import { NotebookPriorityInfo } from '../../contrib/search/common/search.js';
-import { INotebookFileMatchNoModel } from '../../contrib/search/common/searchNotebookHelpers.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { SerializableObjectWithBuffers } from '../../services/extensions/common/proxyIdentifier.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookService, SimpleNotebookProviderInfo } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { NotebookPriorityInfo } from '@/vs/workbench/contrib/search/common/search.js';
+import { INotebookFileMatchNoModel } from '@/vs/workbench/contrib/search/common/searchNotebookHelpers.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { SerializableObjectWithBuffers } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
 import {
     ExtHostContext,
     ExtHostNotebookShape,
     MainContext,
     MainThreadNotebookShape,
     NotebookDataDto
-} from '../common/extHost.protocol.js';
-import { NotebookDto } from './mainThreadNotebookDto.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { NotebookDto } from '@/vs/workbench/api/browser/mainThreadNotebookDto.js';
 
 @extHostNamedCustomer(MainContext.MainThreadNotebook)
 export class MainThreadNotebooks implements MainThreadNotebookShape {

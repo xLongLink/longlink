@@ -5,7 +5,7 @@
 
 // This is a facade for the observable implementation. Only import from here!
 
-export { observableValueOpts } from './observables/observableValueOpts.js';
+export { observableValueOpts } from '@/vs/base/common/observableInternal/observables/observableValueOpts.js';
 export {
     autorun,
     autorunDelta,
@@ -17,7 +17,7 @@ export {
     autorunPerKeyedItem,
     autorunSelfDisposable,
     registerAutorunSelfDisposable
-} from './reactions/autorun.js';
+} from '@/vs/base/common/observableInternal/reactions/autorun.js';
 export {
     type IObservable,
     type IObservableWithChange,
@@ -27,8 +27,8 @@ export {
     type IReaderWithStore,
     type ISettableObservable,
     type ITransaction
-} from './base.js';
-export { disposableObservableValue } from './observables/observableValue.js';
+} from '@/vs/base/common/observableInternal/base.js';
+export { disposableObservableValue } from '@/vs/base/common/observableInternal/observables/observableValue.js';
 export {
     derived,
     derivedDisposable,
@@ -36,16 +36,16 @@ export {
     derivedOpts,
     derivedWithSetter,
     derivedWithStore
-} from './observables/derived.js';
-export { type IDerivedReader } from './observables/derivedImpl.js';
+} from '@/vs/base/common/observableInternal/observables/derived.js';
+export { type IDerivedReader } from '@/vs/base/common/observableInternal/observables/derivedImpl.js';
 export {
     ObservableLazy,
     ObservableLazyPromise,
     ObservablePromise,
     ObservableResolvedPromise,
     PromiseResult
-} from './utils/promise.js';
-export { derivedWithCancellationToken, waitForState } from './utils/utilsCancellation.js';
+} from '@/vs/base/common/observableInternal/utils/promise.js';
+export { derivedWithCancellationToken, waitForState } from '@/vs/base/common/observableInternal/utils/utilsCancellation.js';
 export {
     debouncedObservable,
     debouncedObservable2,
@@ -59,38 +59,38 @@ export {
     throttledObservable,
     wasEventTriggeredRecently,
     isObservable
-} from './utils/utils.js';
-export { type DebugOwner } from './debugName.js';
-export { type IChangeContext, type IChangeTracker, recordChanges, recordChangesLazy } from './changeTracker.js';
-export { constObservable } from './observables/constObservable.js';
-export { type IObservableSignal, observableSignal } from './observables/observableSignal.js';
-export { observableFromEventOpts } from './observables/observableFromEvent.js';
-export { observableSignalFromEvent } from './observables/observableSignalFromEvent.js';
-export { asyncTransaction, globalTransaction, subtransaction, transaction, TransactionImpl } from './transaction.js';
+} from '@/vs/base/common/observableInternal/utils/utils.js';
+export { type DebugOwner } from '@/vs/base/common/observableInternal/debugName.js';
+export { type IChangeContext, type IChangeTracker, recordChanges, recordChangesLazy } from '@/vs/base/common/observableInternal/changeTracker.js';
+export { constObservable } from '@/vs/base/common/observableInternal/observables/constObservable.js';
+export { type IObservableSignal, observableSignal } from '@/vs/base/common/observableInternal/observables/observableSignal.js';
+export { observableFromEventOpts } from '@/vs/base/common/observableInternal/observables/observableFromEvent.js';
+export { observableSignalFromEvent } from '@/vs/base/common/observableInternal/observables/observableSignalFromEvent.js';
+export { asyncTransaction, globalTransaction, subtransaction, transaction, TransactionImpl } from '@/vs/base/common/observableInternal/transaction.js';
 export {
     observableFromValueWithChangeEvent,
     ValueWithChangeEventFromObservable
-} from './utils/valueWithChangeEvent.js';
+} from '@/vs/base/common/observableInternal/utils/valueWithChangeEvent.js';
 export {
     runOnChange,
     runOnChangeWithCancellationToken,
     runOnChangeWithStore,
     type RemoveUndefined
-} from './utils/runOnChange.js';
-export { derivedConstOnceDefined, latestChangedValue } from './experimental/utils.js';
-export { observableFromEvent } from './observables/observableFromEvent.js';
-export { observableValue } from './observables/observableValue.js';
+} from '@/vs/base/common/observableInternal/utils/runOnChange.js';
+export { derivedConstOnceDefined, latestChangedValue } from '@/vs/base/common/observableInternal/experimental/utils.js';
+export { observableFromEvent } from '@/vs/base/common/observableInternal/observables/observableFromEvent.js';
+export { observableValue } from '@/vs/base/common/observableInternal/observables/observableValue.js';
 
-export { ObservableSet } from './set.js';
-export { ObservableMap } from './map.js';
-export { DebugLocation } from './debugLocation.js';
+export { ObservableSet } from '@/vs/base/common/observableInternal/set.js';
+export { ObservableMap } from '@/vs/base/common/observableInternal/map.js';
+export { DebugLocation } from '@/vs/base/common/observableInternal/debugLocation.js';
 
-import { env } from '../process.js';
-import { ConsoleObservableLogger, logObservableToConsole } from './logging/consoleObservableLogger.js';
-import { DevToolsLogger } from './logging/debugger/devToolsLogger.js';
-import { debugGetObservableGraph } from './logging/debugGetDependencyGraph.js';
-import { addLogger, setLogObservableFn } from './logging/logging.js';
-import { _setDebugGetObservableGraph } from './observables/baseObservable.js';
+import { env } from '@/vs/base/common/process.js';
+import { ConsoleObservableLogger, logObservableToConsole } from '@/vs/base/common/observableInternal/logging/consoleObservableLogger.js';
+import { DevToolsLogger } from '@/vs/base/common/observableInternal/logging/debugger/devToolsLogger.js';
+import { debugGetObservableGraph } from '@/vs/base/common/observableInternal/logging/debugGetDependencyGraph.js';
+import { addLogger, setLogObservableFn } from '@/vs/base/common/observableInternal/logging/logging.js';
+import { _setDebugGetObservableGraph } from '@/vs/base/common/observableInternal/observables/baseObservable.js';
 
 _setDebugGetObservableGraph(debugGetObservableGraph);
 setLogObservableFn(logObservableToConsole);

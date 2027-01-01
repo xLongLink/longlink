@@ -15,7 +15,7 @@ import { ILogService } from '@vswork/platform/log/common/log.js';
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 import { IResourceRefHandle } from '@vswork/platform/userDataSync/common/userDataSync.js';
 
-import { EditSessionsStoreClient } from './editSessionsStorageClient.js';
+import { EditSessionsStoreClient } from '@/vs/workbench/contrib/editSessions/common/editSessionsStorageClient.js';
 
 export const EDIT_SESSION_SYNC_CATEGORY = localize2('cloud changes', 'Cloud Changes');
 

@@ -32,16 +32,16 @@ import {
     ITerminalConfigurationService,
     ITerminalExternalLinkProvider,
     TerminalLinkQuickPickEvent
-} from '../../../terminal/browser/terminal.js';
-import { ILinkHoverTargetOptions, TerminalHover } from '../../../terminal/browser/widgets/terminalHoverWidget.js';
-import { TerminalWidgetManager } from '../../../terminal/browser/widgets/widgetManager.js';
-import { IXtermCore } from '../../../terminal/browser/xterm-private.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { ILinkHoverTargetOptions, TerminalHover } from '@/vs/workbench/contrib/terminal/browser/widgets/terminalHoverWidget.js';
+import { TerminalWidgetManager } from '@/vs/workbench/contrib/terminal/browser/widgets/widgetManager.js';
+import { IXtermCore } from '@/vs/workbench/contrib/terminal/browser/xterm-private.js';
 import {
     isTerminalProcessManager,
     ITerminalConfiguration,
     ITerminalProcessInfo,
     TERMINAL_CONFIG_SECTION
-} from '../../../terminal/common/terminal.js';
+} from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import {
     ITerminalLinkDetector,
     ITerminalLinkOpener,
@@ -50,22 +50,22 @@ import {
     OmitFirstArg,
     TerminalBuiltinLinkType,
     TerminalLinkType
-} from './links.js';
-import { TerminalExternalLinkDetector } from './terminalExternalLinkDetector.js';
-import { TerminalLink } from './terminalLink.js';
-import { TerminalLinkDetectorAdapter } from './terminalLinkDetectorAdapter.js';
-import { convertBufferRangeToViewport } from './terminalLinkHelpers.js';
+} from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';
+import { TerminalExternalLinkDetector } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalExternalLinkDetector.js';
+import { TerminalLink } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLink.js';
+import { TerminalLinkDetectorAdapter } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkDetectorAdapter.js';
+import { convertBufferRangeToViewport } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkHelpers.js';
 import {
     TerminalLocalFileLinkOpener,
     TerminalLocalFolderInWorkspaceLinkOpener,
     TerminalLocalFolderOutsideWorkspaceLinkOpener,
     TerminalSearchLinkOpener,
     TerminalUrlLinkOpener
-} from './terminalLinkOpeners.js';
-import { TerminalLocalLinkDetector } from './terminalLocalLinkDetector.js';
-import { TerminalMultiLineLinkDetector } from './terminalMultiLineLinkDetector.js';
-import { TerminalUriLinkDetector } from './terminalUriLinkDetector.js';
-import { TerminalWordLinkDetector } from './terminalWordLinkDetector.js';
+} from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkOpeners.js';
+import { TerminalLocalLinkDetector } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLocalLinkDetector.js';
+import { TerminalMultiLineLinkDetector } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalMultiLineLinkDetector.js';
+import { TerminalUriLinkDetector } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalUriLinkDetector.js';
+import { TerminalWordLinkDetector } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalWordLinkDetector.js';
 
 export type XtermLinkMatcherHandler = (event: MouseEvent | undefined, link: string) => Promise<void>;
 

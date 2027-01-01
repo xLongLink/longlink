@@ -5,13 +5,13 @@
 
 import * as strings from '@vswork/core/common/strings.js';
 
-import { EditOperation, ISingleEditOperation } from '../core/editOperation.js';
-import { Position } from '../core/position.js';
-import { Range } from '../core/range.js';
-import { Selection } from '../core/selection.js';
-import { ICommand, ICursorStateComputerData, IEditOperationBuilder } from '../editorCommon.js';
-import { StandardTokenType } from '../encodedTokenAttributes.js';
-import { ITextModel } from '../model.js';
+import { EditOperation, ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { ICommand, ICursorStateComputerData, IEditOperationBuilder } from '@/vs/editor/common/editorCommon.js';
+import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 export class TrimTrailingWhitespaceCommand implements ICommand {
     private readonly _selection: Selection;

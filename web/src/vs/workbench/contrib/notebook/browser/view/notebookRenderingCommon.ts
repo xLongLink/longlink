@@ -18,7 +18,7 @@ import { IContextKeyService } from '@vswork/platform/contextkey/common/contextke
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IWorkbenchListOptionsUpdate } from '@vswork/platform/list/browser/listService.js';
 
-import { ICellRange } from '../../common/notebookRange.js';
+import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
 import {
     CellRevealRangeType,
     CellRevealType,
@@ -26,10 +26,10 @@ import {
     ICellViewModel,
     INotebookCellOverlayChangeAccessor,
     INotebookViewZoneChangeAccessor
-} from '../notebookBrowser.js';
-import { CellViewModel, NotebookViewModel } from '../viewModel/notebookViewModelImpl.js';
-import { CellPartsCollection } from './cellPart.js';
-import { CellEditorOverflowWidgets } from './cellParts/cellEditorOverflowWidgets.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CellViewModel, NotebookViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+import { CellPartsCollection } from '@/vs/workbench/contrib/notebook/browser/view/cellPart.js';
+import { CellEditorOverflowWidgets } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellEditorOverflowWidgets.js';
 
 export interface INotebookCellList extends ICoordinatesConverter {
     isDisposed: boolean;

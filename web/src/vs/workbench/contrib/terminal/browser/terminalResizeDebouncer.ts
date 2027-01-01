@@ -7,7 +7,7 @@ import { getWindow, runWhenWindowIdle } from '@vswork/core/browser/dom.js';
 import { asPromise, RunOnceScheduler } from '@vswork/core/common/async.js';
 import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
 
-import type { XtermTerminal } from './xterm/xtermTerminal.js';
+import type { XtermTerminal } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal.js';
 
 const Constants = {
     /**

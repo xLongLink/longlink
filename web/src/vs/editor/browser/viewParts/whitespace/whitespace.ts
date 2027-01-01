@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './whitespace.css';
+import '@/vs/editor/browser/viewParts/whitespace/whitespace.css';
 import { CharCode } from '@vswork/core/common/charCode.js';
 import * as strings from '@vswork/core/common/strings.js';
 
-import { IEditorConfiguration } from '../../../common/config/editorConfiguration.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { editorWhitespaces } from '../../../common/core/editorColorRegistry.js';
-import { Position } from '../../../common/core/position.js';
-import { OffsetRange } from '../../../common/core/ranges/offsetRange.js';
-import { Selection } from '../../../common/core/selection.js';
-import * as viewEvents from '../../../common/viewEvents.js';
-import { ViewLineData } from '../../../common/viewModel.js';
-import { ViewContext } from '../../../common/viewModel/viewContext.js';
-import { DynamicViewOverlay } from '../../view/dynamicViewOverlay.js';
-import { RenderingContext } from '../../view/renderingContext.js';
+import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { editorWhitespaces } from '@/vs/editor/common/core/editorColorRegistry.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ViewLineData } from '@/vs/editor/common/viewModel.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { DynamicViewOverlay } from '@/vs/editor/browser/view/dynamicViewOverlay.js';
+import { RenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
 
 /**
  * The whitespace overlay will visual certain whitespace depending on the

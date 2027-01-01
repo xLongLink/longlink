@@ -5,10 +5,10 @@
 
 import { forEachWithNeighbors } from '@vswork/core/common/arrays.js';
 
-import { OffsetRange } from '../../core/ranges/offsetRange.js';
-import { ISequence, OffsetPair, SequenceDiff } from './algorithms/diffAlgorithm.js';
-import { LineSequence } from './lineSequence.js';
-import { LinesSliceCharSequence } from './linesSliceCharSequence.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { ISequence, OffsetPair, SequenceDiff } from '@/vs/editor/common/diff/defaultLinesDiffComputer/algorithms/diffAlgorithm.js';
+import { LineSequence } from '@/vs/editor/common/diff/defaultLinesDiffComputer/lineSequence.js';
+import { LinesSliceCharSequence } from '@/vs/editor/common/diff/defaultLinesDiffComputer/linesSliceCharSequence.js';
 
 export function optimizeSequenceDiffs(
     sequence1: ISequence,

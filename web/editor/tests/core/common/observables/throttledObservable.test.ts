@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { asPromise } from '../../../../../src/vs/base/common/async.js';
-import { autorun, observableValue, throttledObservable } from '../../../../../src/vs/base/common/observable.js';
-import { runWithFakedTimers } from '../timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../utils.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { autorun, observableValue, throttledObservable } from '@/vs/base/common/observable.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('throttledObservable', () => {
     const ds = ensureNoDisposablesAreLeakedInTestSuite();

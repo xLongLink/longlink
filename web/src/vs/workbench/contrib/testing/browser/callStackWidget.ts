@@ -58,9 +58,9 @@ import { INotificationService } from '@vswork/platform/notification/common/notif
 import { defaultButtonStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 import { registerColor } from '@vswork/platform/theme/common/colorRegistry.js';
 
-import { ResourceLabel } from '../../../browser/labels.js';
-import { IEditorService, SIDE_GROUP } from '../../../services/editor/common/editorService.js';
-import './media/callStackWidget.css';
+import { ResourceLabel } from '@/vs/workbench/browser/labels.js';
+import { IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import '@/vs/workbench/contrib/testing/browser/media/callStackWidget.css';
 
 registerColor(
     'editor.stackFrameHighlightBackground',

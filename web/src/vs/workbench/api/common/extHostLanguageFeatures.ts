@@ -32,15 +32,15 @@ import { ExtensionIdentifier, IExtensionDescription } from '@vswork/platform/ext
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
-import { checkProposedApiEnabled, isProposedApiEnabled } from '../../services/extensions/common/extensions.js';
-import { Cache } from './cache.js';
-import * as extHostProtocol from './extHost.protocol.js';
-import { IExtHostApiDeprecationService } from './extHostApiDeprecationService.js';
-import { CommandsConverter, ExtHostCommands } from './extHostCommands.js';
-import { ExtHostDiagnostics } from './extHostDiagnostics.js';
-import { ExtHostDocuments } from './extHostDocuments.js';
-import { ExtHostTelemetry, IExtHostTelemetry } from './extHostTelemetry.js';
-import * as typeConvert from './extHostTypeConverters.js';
+import { checkProposedApiEnabled, isProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { Cache } from '@/vs/workbench/api/common/cache.js';
+import * as extHostProtocol from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostApiDeprecationService } from '@/vs/workbench/api/common/extHostApiDeprecationService.js';
+import { CommandsConverter, ExtHostCommands } from '@/vs/workbench/api/common/extHostCommands.js';
+import { ExtHostDiagnostics } from '@/vs/workbench/api/common/extHostDiagnostics.js';
+import { ExtHostDocuments } from '@/vs/workbench/api/common/extHostDocuments.js';
+import { ExtHostTelemetry, IExtHostTelemetry } from '@/vs/workbench/api/common/extHostTelemetry.js';
+import * as typeConvert from '@/vs/workbench/api/common/extHostTypeConverters.js';
 import {
     CodeAction,
     CodeActionKind,
@@ -60,7 +60,7 @@ import {
     SemanticTokensEdits,
     SymbolInformation,
     syntaxTokenType
-} from './extHostTypes.js';
+} from '@/vs/workbench/api/common/extHostTypes.js';
 
 // --- adapter
 

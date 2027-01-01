@@ -8,7 +8,7 @@ import { Event } from '@vswork/core/common/event.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { SaveSource } from '../../../common/editor.js';
+import { SaveSource } from '@/vs/workbench/common/editor.js';
 
 export const IWorkingCopyHistoryService = createDecorator<IWorkingCopyHistoryService>('workingCopyHistoryService');
 

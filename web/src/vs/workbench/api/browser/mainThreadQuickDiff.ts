@@ -8,9 +8,9 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { DisposableMap, DisposableStore, IDisposable, IReference } from '@vswork/core/common/lifecycle.js';
 import { URI, UriComponents } from '@vswork/core/common/uri.js';
 
-import { IQuickDiffModelService, QuickDiffModel } from '../../contrib/scm/browser/quickDiffModel.js';
-import { IQuickDiffService, QuickDiffProvider } from '../../contrib/scm/common/quickDiff.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+import { IQuickDiffModelService, QuickDiffModel } from '@/vs/workbench/contrib/scm/browser/quickDiffModel.js';
+import { IQuickDiffService, QuickDiffProvider } from '@/vs/workbench/contrib/scm/common/quickDiff.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     ExtHostContext,
     ExtHostQuickDiffShape,
@@ -19,7 +19,7 @@ import {
     ITextEditorDiffInformation,
     MainContext,
     MainThreadQuickDiffShape
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadQuickDiff)
 export class MainThreadQuickDiff implements MainThreadQuickDiffShape {

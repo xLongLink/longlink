@@ -10,16 +10,16 @@ import { MouseWheelClassifier } from '@vswork/ui/base/scrollbar/scrollableElemen
 import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
 import * as platform from '@vswork/core/common/platform.js';
 
-import { EditorOption } from '../../common/config/editorOptions.js';
-import { EditorZoom } from '../../common/config/editorZoom.js';
-import { Position } from '../../common/core/position.js';
-import { Selection } from '../../common/core/selection.js';
-import { TextDirection } from '../../common/model.js';
-import { ViewEventHandler } from '../../common/viewEventHandler.js';
-import * as viewEvents from '../../common/viewEvents.js';
-import { ViewContext } from '../../common/viewModel/viewContext.js';
-import { NavigationCommandRevealType } from '../coreCommands.js';
-import { IMouseTarget, IMouseTargetViewZoneData, MouseTargetType } from '../editorBrowser.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { EditorZoom } from '@/vs/editor/common/config/editorZoom.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { TextDirection } from '@/vs/editor/common/model.js';
+import { ViewEventHandler } from '@/vs/editor/common/viewEventHandler.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { NavigationCommandRevealType } from '@/vs/editor/browser/coreCommands.js';
+import { IMouseTarget, IMouseTargetViewZoneData, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
 import {
     ClientCoordinates,
     createCoordinatesRelativeToEditor,
@@ -27,11 +27,11 @@ import {
     EditorMouseEvent,
     EditorMouseEventFactory,
     GlobalEditorPointerMoveMonitor
-} from '../editorDom.js';
-import { HorizontalPosition } from '../view/renderingContext.js';
-import { ViewController } from '../view/viewController.js';
-import { LeftRightDragScrolling, TopBottomDragScrolling } from './dragScrolling.js';
-import { HitTestContext, MouseTarget, MouseTargetFactory, PointerHandlerLastRenderData } from './mouseTarget.js';
+} from '@/vs/editor/browser/editorDom.js';
+import { HorizontalPosition } from '@/vs/editor/browser/view/renderingContext.js';
+import { ViewController } from '@/vs/editor/browser/view/viewController.js';
+import { LeftRightDragScrolling, TopBottomDragScrolling } from '@/vs/editor/browser/controller/dragScrolling.js';
+import { HitTestContext, MouseTarget, MouseTargetFactory, PointerHandlerLastRenderData } from '@/vs/editor/browser/controller/mouseTarget.js';
 
 export interface IViewLineHitTestProvider {
     getLineWidth(lineNumber: number): number | undefined;

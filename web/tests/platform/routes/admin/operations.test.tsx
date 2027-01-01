@@ -1,15 +1,14 @@
 // @vitest-environment happy-dom
 import userEvent from '@testing-library/user-event';
+import { mockFetch } from '@web/tests/http';
+import { TestAccountProvider } from '@web/tests/platform/render';
+import { waitForRender, withMounted } from '@web/tests/render';
 import { act } from 'react';
 import { expect, it } from 'vitest';
 
 import { ApiBoundary, ApiProvider } from '@/components/api';
 import { zOperationResponse } from '@/lib/generated/platform-api-v1/zod.gen';
 import Page from '@/platform/routes/admin/operations';
-
-import { mockFetch } from '../../../http';
-import { waitForRender, withMounted } from '../../../render';
-import { TestAccountProvider } from '../../render';
 
 const operation = zOperationResponse.parse({
     id: '00000000-0000-4000-8000-000000000003',

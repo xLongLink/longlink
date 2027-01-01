@@ -9,7 +9,7 @@ import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
 import { isFunction } from '@vswork/core/common/types.js';
 
-import { IQuickAccessProvider, IQuickAccessProviderRunOptions } from '../common/quickAccess.js';
+import { IQuickAccessProvider, IQuickAccessProviderRunOptions } from '@/vs/platform/quickinput/common/quickAccess.js';
 import {
     IKeyMods,
     IQuickInputButton,
@@ -18,7 +18,7 @@ import {
     IQuickPickItem,
     IQuickPickSeparator,
     isKeyModified
-} from '../common/quickInput.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
 
 export enum TriggerAction {
     /**

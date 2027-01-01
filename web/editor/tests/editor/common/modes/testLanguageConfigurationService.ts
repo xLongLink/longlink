@@ -5,13 +5,13 @@
 import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { LanguageConfiguration } from '../../../../../src/vs/editor/common/languages/languageConfiguration.js';
+import { LanguageConfiguration } from '@/vs/editor/common/languages/languageConfiguration.js';
 import {
     ILanguageConfigurationService,
     LanguageConfigurationRegistry,
     LanguageConfigurationServiceChangeEvent,
     ResolvedLanguageConfiguration
-} from '../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
+} from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
 
 export class TestLanguageConfigurationService extends Disposable implements ILanguageConfigurationService {
     _serviceBrand: undefined;

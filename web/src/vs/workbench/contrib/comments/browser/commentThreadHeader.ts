@@ -24,9 +24,9 @@ import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 
-import { MarshalledCommentThread } from '../../../common/comments.js';
-import { CommentCommandId } from '../common/commentCommandIds.js';
-import { CommentMenus } from './commentMenus.js';
+import { MarshalledCommentThread } from '@/vs/workbench/common/comments.js';
+import { CommentCommandId } from '@/vs/workbench/contrib/comments/common/commentCommandIds.js';
+import { CommentMenus } from '@/vs/workbench/contrib/comments/browser/commentMenus.js';
 
 const collapseIcon = registerIcon(
     'review-comment-collapse',

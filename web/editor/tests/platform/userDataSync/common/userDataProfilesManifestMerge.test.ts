@@ -8,9 +8,9 @@ import assert from 'assert';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IUserDataProfile, toUserDataProfile } from '../../../../../src/vs/platform/userDataProfile/common/userDataProfile.js';
-import { merge } from '../../../../../src/vs/platform/userDataSync/common/userDataProfilesManifestMerge.js';
-import { ISyncUserDataProfile } from '../../../../../src/vs/platform/userDataSync/common/userDataSync.js';
+import { IUserDataProfile, toUserDataProfile } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { merge } from '@/vs/platform/userDataSync/common/userDataProfilesManifestMerge.js';
+import { ISyncUserDataProfile } from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 suite('UserDataProfilesManifestMerge', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

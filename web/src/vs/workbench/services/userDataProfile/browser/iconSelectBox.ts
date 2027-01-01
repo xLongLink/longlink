@@ -19,7 +19,7 @@ import { localize } from '@vswork/core/nls.js';
 import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
 import { IContextKey, IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
 import { getIconRegistry } from '@vswork/platform/theme/common/iconRegistry.js';
-import './iconSelectBox.css';
+import '@/vs/workbench/services/userDataProfile/browser/iconSelectBox.css';
 
 export const WorkbenchIconSelectBoxFocusContextKey = new RawContextKey<boolean>('iconSelectBoxFocus', false);
 export const WorkbenchIconSelectBoxInputFocusContextKey = new RawContextKey<boolean>('iconSelectBoxInputFocus', false);

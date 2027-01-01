@@ -8,20 +8,20 @@ import assert from 'assert';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ISingleEditOperation } from '../../../../../src/vs/editor/common/core/editOperation.js';
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { ColorId, FontStyle, MetadataConsts, TokenMetadata } from '../../../../../src/vs/editor/common/encodedTokenAttributes.js';
+import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ColorId, FontStyle, MetadataConsts, TokenMetadata } from '@/vs/editor/common/encodedTokenAttributes.js';
 import {
     ILanguageConfigurationService,
     LanguageConfigurationService
-} from '../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { TextModel } from '../../../../../src/vs/editor/common/model/textModel.js';
-import { LanguageIdCodec } from '../../../../../src/vs/editor/common/services/languagesRegistry.js';
-import { LineTokens } from '../../../../../src/vs/editor/common/tokens/lineTokens.js';
-import { SparseMultilineTokens } from '../../../../../src/vs/editor/common/tokens/sparseMultilineTokens.js';
-import { SparseTokensStore } from '../../../../../src/vs/editor/common/tokens/sparseTokensStore.js';
-import { createModelServices, createTextModel, instantiateTextModel } from '../testTextModel.js';
+} from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { TextModel } from '@/vs/editor/common/model/textModel.js';
+import { LanguageIdCodec } from '@/vs/editor/common/services/languagesRegistry.js';
+import { LineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
+import { SparseMultilineTokens } from '@/vs/editor/common/tokens/sparseMultilineTokens.js';
+import { SparseTokensStore } from '@/vs/editor/common/tokens/sparseTokensStore.js';
+import { createModelServices, createTextModel, instantiateTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
 
 suite('TokensStore', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

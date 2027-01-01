@@ -3,12 +3,12 @@ import { relative, resolve, sep } from 'node:path';
 
 import { $ } from 'bun';
 
-import { buildBrowserLibraries } from './core/browserLibraries';
-import { getGitCommitDate } from './core/date';
-import { watchBuild } from './core/watchBuild';
-import { runtimeFiles } from './runtime';
-import { getResourcePaths } from './workbench/resources';
-import { compileBrowser } from './workbench/standalone';
+import { buildBrowserLibraries } from '@web/editor/build/core/browserLibraries';
+import { getGitCommitDate } from '@web/editor/build/core/date';
+import { watchBuild } from '@web/editor/build/core/watchBuild';
+import { runtimeFiles } from '@web/editor/build/runtime';
+import { getResourcePaths } from '@web/editor/build/workbench/resources';
+import { compileBrowser } from '@web/editor/build/workbench/standalone';
 
 const root = resolve(import.meta.dir, '..');
 const source = resolve(root, '../src');

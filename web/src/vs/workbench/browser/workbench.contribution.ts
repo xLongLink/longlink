@@ -23,12 +23,12 @@ import {
     problemsConfigurationNodeBase,
     windowConfigurationNodeBase,
     workbenchConfigurationNodeBase
-} from '../common/configuration.js';
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../common/contributions.js';
-import { NotificationsPosition, NotificationsSettings } from '../common/notifications.js';
-import { ACCOUNTS_AVATAR_SETTING } from '../services/authentication/common/authentication.js';
-import { CustomEditorLabelService } from '../services/editor/common/customEditorLabelService.js';
-import { MOUSE_BACK_FORWARD_NAVIGATION_SETTING } from '../services/history/common/history.js';
+} from '@/vs/workbench/common/configuration.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { NotificationsPosition, NotificationsSettings } from '@/vs/workbench/common/notifications.js';
+import { ACCOUNTS_AVATAR_SETTING } from '@/vs/workbench/services/authentication/common/authentication.js';
+import { CustomEditorLabelService } from '@/vs/workbench/services/editor/common/customEditorLabelService.js';
+import { MOUSE_BACK_FORWARD_NAVIGATION_SETTING } from '@/vs/workbench/services/history/common/history.js';
 import {
     ActivityBarPosition,
     EditorActionsLocation,
@@ -37,10 +37,10 @@ import {
     ModernUIDensity,
     ModernUIEditorTabStyle,
     ModernUIFrostedGlassOpacity
-} from '../services/layout/browser/layoutService.js';
-import { AppearanceCustomizationSettings } from './appearanceCustomization/appearanceCustomizationModel.js';
-import { NEW_TAB_BUTTON_SETTING } from './parts/editor/newTabButton.js';
-import { defaultWindowTitle, defaultWindowTitleSeparator } from './parts/titlebar/windowTitle.js';
+} from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { AppearanceCustomizationSettings } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
+import { NEW_TAB_BUTTON_SETTING } from '@/vs/workbench/browser/parts/editor/newTabButton.js';
+import { defaultWindowTitle, defaultWindowTitleSeparator } from '@/vs/workbench/browser/parts/titlebar/windowTitle.js';
 
 const registry = Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Configuration);
 

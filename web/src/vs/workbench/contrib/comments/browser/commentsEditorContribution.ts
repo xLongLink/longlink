@@ -5,7 +5,7 @@
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { KeyChord, KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import './media/review.css';
+import '@/vs/workbench/contrib/comments/browser/media/review.css';
 import * as nls from '@vswork/core/nls.js';
 import { IActiveCodeEditor, isCodeEditor, isDiffEditor } from '@vswork/editor/browser/editorBrowser.js';
 import {
@@ -25,19 +25,19 @@ import { IKeybindingService } from '@vswork/platform/keybinding/common/keybindin
 import { KeybindingsRegistry, KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 import { INotificationService } from '@vswork/platform/notification/common/notification.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     accessibilityHelpIsShown,
     accessibleViewCurrentProviderId
-} from '../../accessibility/browser/accessibilityConfiguration.js';
-import { CommentCommandId } from '../common/commentCommandIds.js';
-import { CommentContextKeys } from '../common/commentContextKeys.js';
-import { CommentController, ID } from './commentsController.js';
-import { ICommentService } from './commentService.js';
-import { CommentsInputContentProvider } from './commentsInputContentProvider.js';
-import { CommentWidgetFocus } from './commentThreadEditorWidget.js';
-import { ctxCommentEditorFocused, SimpleCommentEditor } from './simpleCommentEditor.js';
+} from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { CommentCommandId } from '@/vs/workbench/contrib/comments/common/commentCommandIds.js';
+import { CommentContextKeys } from '@/vs/workbench/contrib/comments/common/commentContextKeys.js';
+import { CommentController, ID } from '@/vs/workbench/contrib/comments/browser/commentsController.js';
+import { ICommentService } from '@/vs/workbench/contrib/comments/browser/commentService.js';
+import { CommentsInputContentProvider } from '@/vs/workbench/contrib/comments/browser/commentsInputContentProvider.js';
+import { CommentWidgetFocus } from '@/vs/workbench/contrib/comments/browser/commentThreadEditorWidget.js';
+import { ctxCommentEditorFocused, SimpleCommentEditor } from '@/vs/workbench/contrib/comments/browser/simpleCommentEditor.js';
 
 registerEditorContribution(ID, CommentController, EditorContributionInstantiation.AfterFirstRender);
 registerWorkbenchContribution2(

@@ -9,7 +9,7 @@ import { ServicesAccessor } from '@vswork/platform/instantiation/common/instanti
 import { ILanguagePackService } from '@vswork/platform/languagePacks/common/languagePacks.js';
 import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { ILocaleService } from '../../../services/localization/common/locale.js';
+import { ILocaleService } from '@/vs/workbench/services/localization/common/locale.js';
 
 export class ConfigureDisplayLanguageAction extends Action2 {
     public static readonly ID = 'workbench.action.configureLocale';

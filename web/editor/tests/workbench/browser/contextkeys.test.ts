@@ -26,28 +26,28 @@ import {
     WorkbenchMode,
     WorkbenchState
 } from '@vswork/platform/workspace/common/workspace.js';
-import '../../../../src/vs/workbench/browser/actions/layoutActions.js';
-import '../../../../src/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarActions.js';
-import { WorkbenchContextKeysHandler } from '../../../../src/vs/workbench/browser/contextkeys.js';
-import { DEFAULT_EDITOR_PART_OPTIONS } from '../../../../src/vs/workbench/browser/parts/editor/editor.js';
+import '@/vs/workbench/browser/actions/layoutActions.js';
+import '@/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarActions.js';
+import { WorkbenchContextKeysHandler } from '@/vs/workbench/browser/contextkeys.js';
+import { DEFAULT_EDITOR_PART_OPTIONS } from '@/vs/workbench/browser/parts/editor/editor.js';
 import {
     canSwitchUntitledEditor,
     VirtualWorkspaceContext,
     WorkbenchModeContext,
     WorkbenchScopeContext,
     WorkspaceHasVirtualContentContext
-} from '../../../../src/vs/workbench/common/contextkeys.js';
-import { DEFAULT_EDITOR_ASSOCIATION, EditorInputCapabilities } from '../../../../src/vs/workbench/common/editor.js';
-import { EditorInput } from '../../../../src/vs/workbench/common/editor/editorInput.js';
-import { SideBySideEditorInput } from '../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { IEditorGroupsService } from '../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../src/vs/workbench/services/editor/common/editorService.js';
+} from '@/vs/workbench/common/contextkeys.js';
+import { DEFAULT_EDITOR_ASSOCIATION, EditorInputCapabilities } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     IPartVisibilityChangeEvent,
     IWorkbenchLayoutService,
     Parts
-} from '../../../../src/vs/workbench/services/layout/browser/layoutService.js';
-import { TestLayoutService, workbenchInstantiationService } from './workbenchTestServices.js';
+} from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { TestLayoutService, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('Workbench Context Keys', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

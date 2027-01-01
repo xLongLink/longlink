@@ -66,18 +66,18 @@ import {
     UserDataSyncStoreType
 } from '@vswork/platform/userDataSync/common/userDataSync.js';
 
-import { ViewPaneContainer } from '../../../browser/parts/views/viewPaneContainer.js';
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { EditorResourceAccessor, SideBySideEditor } from '../../../common/editor.js';
-import { Extensions, IViewContainersRegistry, ViewContainer, ViewContainerLocation } from '../../../common/views.js';
-import { IActivityService, IBadge, NumberBadge, ProgressBadge } from '../../../services/activity/common/activity.js';
-import { IAuthenticationService } from '../../../services/authentication/common/authentication.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IHostService } from '../../../services/host/browser/host.js';
-import { IOutputService } from '../../../services/output/common/output.js';
-import { IPreferencesService } from '../../../services/preferences/common/preferences.js';
-import { ITextFileService } from '../../../services/textfile/common/textfiles.js';
-import { IUserDataProfileService } from '../../../services/userDataProfile/common/userDataProfile.js';
+import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { EditorResourceAccessor, SideBySideEditor } from '@/vs/workbench/common/editor.js';
+import { Extensions, IViewContainersRegistry, ViewContainer, ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { IActivityService, IBadge, NumberBadge, ProgressBadge } from '@/vs/workbench/services/activity/common/activity.js';
+import { IAuthenticationService } from '@/vs/workbench/services/authentication/common/authentication.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IOutputService } from '@/vs/workbench/services/output/common/output.js';
+import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 import {
     AccountStatus,
     CONFIGURE_SYNC_COMMAND_ID,
@@ -92,9 +92,9 @@ import {
     SYNC_TITLE,
     SYNC_VIEW_CONTAINER_ID,
     SYNC_VIEW_ICON
-} from '../../../services/userDataSync/common/userDataSync.js';
-import { ctxIsMergeResultEditor, ctxMergeBaseUri } from '../../mergeEditor/common/mergeEditor.js';
-import { UserDataSyncDataViews } from './userDataSyncViews.js';
+} from '@/vs/workbench/services/userDataSync/common/userDataSync.js';
+import { ctxIsMergeResultEditor, ctxMergeBaseUri } from '@/vs/workbench/contrib/mergeEditor/common/mergeEditor.js';
+import { UserDataSyncDataViews } from '@/vs/workbench/contrib/userDataSync/browser/userDataSyncViews.js';
 
 type ConfigureSyncQuickPickItem = { id: SyncResource; label: string; description?: string };
 

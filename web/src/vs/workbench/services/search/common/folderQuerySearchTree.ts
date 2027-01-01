@@ -6,7 +6,7 @@ import { TernarySearchTree, UriIterator } from '@vswork/core/common/ternarySearc
  *--------------------------------------------------------------------------------------------*/
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IFolderQuery } from './search.js';
+import { IFolderQuery } from '@/vs/workbench/services/search/common/search.js';
 
 /**
  * A ternary search tree that supports URI keys and query/fragment-aware substring matching, specifically for file search.

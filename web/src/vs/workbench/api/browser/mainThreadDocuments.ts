@@ -18,19 +18,19 @@ import { ISerializedModelContentChangedEvent } from '@vswork/editor/common/textM
 import { FileOperation, IFileService } from '@vswork/platform/files/common/files.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { IWorkbenchEnvironmentService } from '../../services/environment/common/environmentService.js';
-import { IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { IFilesConfigurationService } from '../../services/filesConfiguration/common/filesConfigurationService.js';
-import { IPathService } from '../../services/path/common/pathService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
 import {
     EncodingMode,
     ITextFileEditorModel,
     ITextFileService,
     TextFileResolveReason
-} from '../../services/textfile/common/textfiles.js';
-import { IUntitledTextEditorModel } from '../../services/untitled/common/untitledTextEditorModel.js';
-import { IWorkingCopyFileService } from '../../services/workingCopy/common/workingCopyFileService.js';
-import { ExtHostContext, ExtHostDocumentsShape, MainThreadDocumentsShape } from '../common/extHost.protocol.js';
+} from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { IUntitledTextEditorModel } from '@/vs/workbench/services/untitled/common/untitledTextEditorModel.js';
+import { IWorkingCopyFileService } from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
+import { ExtHostContext, ExtHostDocumentsShape, MainThreadDocumentsShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 export class BoundModelReferenceCollection {
     private _data = new Array<{ uri: URI; length: number; dispose(): void }>();

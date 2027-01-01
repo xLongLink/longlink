@@ -17,11 +17,11 @@ import {
     ISearchComplete,
     ITextQuery,
     ITextSearchQuery
-} from '../../../../services/search/common/search.js';
-import { isNotebookFileMatch } from '../notebookSearch/notebookSearchModelBase.js';
-import { IReplaceService } from '../replace.js';
-import { FolderMatchNoRootImpl, FolderMatchWorkspaceRootImpl } from './folderMatch.js';
-import { RangeHighlightDecorations } from './rangeDecorations.js';
+} from '@/vs/workbench/services/search/common/search.js';
+import { isNotebookFileMatch } from '@/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModelBase.js';
+import { IReplaceService } from '@/vs/workbench/contrib/search/browser/replace.js';
+import { FolderMatchNoRootImpl, FolderMatchWorkspaceRootImpl } from '@/vs/workbench/contrib/search/browser/searchTreeModel/folderMatch.js';
+import { RangeHighlightDecorations } from '@/vs/workbench/contrib/search/browser/searchTreeModel/rangeDecorations.js';
 import {
     IChangeEvent,
     IPlainTextSearchHeading,
@@ -37,7 +37,7 @@ import {
     ITextSearchHeading,
     PLAIN_TEXT_SEARCH__RESULT_ID,
     TEXT_SEARCH_HEADING_PREFIX
-} from './searchTreeCommon.js';
+} from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
 
 export abstract class TextSearchHeadingImpl<QueryType extends ITextSearchQuery>
     extends Disposable

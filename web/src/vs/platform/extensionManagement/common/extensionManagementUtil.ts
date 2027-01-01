@@ -18,10 +18,10 @@ import {
     IExtensionManifest,
     TargetPlatform,
     UNDEFINED_PUBLISHER
-} from '../../extensions/common/extensions.js';
-import { IFileService } from '../../files/common/files.js';
-import { ILogService } from '../../log/common/log.js';
-import { TelemetryTrustedValue } from '../../telemetry/common/telemetryUtils.js';
+} from '@/vs/platform/extensions/common/extensions.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { TelemetryTrustedValue } from '@/vs/platform/telemetry/common/telemetryUtils.js';
 import {
     ExtensionBlockingOrigin,
     getTargetPlatform,
@@ -30,7 +30,7 @@ import {
     IGalleryExtension,
     ILocalExtension,
     MaliciousExtensionInfo
-} from './extensionManagement.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
 
 export function areSameExtensions(a: IExtensionIdentifier, b: IExtensionIdentifier): boolean {
     if (a.uuid && b.uuid) {

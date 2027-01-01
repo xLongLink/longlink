@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isIterable } from './types.js';
+import { isIterable } from '@/vs/base/common/types.js';
 
 export const Iterable = (() => {
     function is<T = unknown>(thing: unknown): thing is Iterable<T> {

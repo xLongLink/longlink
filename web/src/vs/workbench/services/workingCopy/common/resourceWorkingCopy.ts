@@ -10,8 +10,8 @@ import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { FileChangesEvent, FileChangeType, IFileService } from '@vswork/platform/files/common/files.js';
 
-import { IRevertOptions, ISaveOptions } from '../../../common/editor.js';
-import { IWorkingCopy, IWorkingCopyBackup, IWorkingCopySaveEvent, WorkingCopyCapabilities } from './workingCopy.js';
+import { IRevertOptions, ISaveOptions } from '@/vs/workbench/common/editor.js';
+import { IWorkingCopy, IWorkingCopyBackup, IWorkingCopySaveEvent, WorkingCopyCapabilities } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
 
 /**
  * A resource based `IWorkingCopy` is backed by a `URI` from a

@@ -13,16 +13,16 @@ import { IActiveCodeEditor, IViewZone } from '@vswork/editor/browser/editorBrows
 import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
 import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
 
-import { IWebviewElement, IWebviewService } from '../../contrib/webview/browser/webview.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+import { IWebviewElement, IWebviewService } from '@/vs/workbench/contrib/webview/browser/webview.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     ExtHostContext,
     ExtHostEditorInsetsShape,
     IWebviewContentOptions,
     MainContext,
     MainThreadEditorInsetsShape
-} from '../common/extHost.protocol.js';
-import { reviveWebviewContentOptions } from './mainThreadWebviews.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { reviveWebviewContentOptions } from '@/vs/workbench/api/browser/mainThreadWebviews.js';
 
 // todo@jrieken move these things back into something like contrib/insets
 class EditorWebviewZone implements IViewZone {

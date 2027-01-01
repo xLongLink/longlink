@@ -17,17 +17,17 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { INotificationService, IPromptChoice, Severity } from '@vswork/platform/notification/common/notification.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { EditorOption, type IEditorOptions } from '../../common/config/editorOptions.js';
-import type { ViewportData } from '../../common/viewLayout/viewLinesViewportData.js';
-import { InlineDecorationType } from '../../common/viewModel/inlineDecorations.js';
-import type { ViewContext } from '../../common/viewModel/viewContext.js';
-import type { ViewLineOptions } from '../viewParts/viewLines/viewLineOptions.js';
-import { TextureAtlas } from './atlas/textureAtlas.js';
-import { DecorationCssRuleExtractor } from './css/decorationCssRuleExtractor.js';
-import { DecorationStyleCache } from './css/decorationStyleCache.js';
-import { GPULifecycle } from './gpuDisposable.js';
-import { ensureNonNullable, observeDevicePixelDimensions } from './gpuUtils.js';
-import { RectangleRenderer } from './rectangleRenderer.js';
+import { EditorOption, type IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import type { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
+import { InlineDecorationType } from '@/vs/editor/common/viewModel/inlineDecorations.js';
+import type { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import type { ViewLineOptions } from '@/vs/editor/browser/viewParts/viewLines/viewLineOptions.js';
+import { TextureAtlas } from '@/vs/editor/browser/gpu/atlas/textureAtlas.js';
+import { DecorationCssRuleExtractor } from '@/vs/editor/browser/gpu/css/decorationCssRuleExtractor.js';
+import { DecorationStyleCache } from '@/vs/editor/browser/gpu/css/decorationStyleCache.js';
+import { GPULifecycle } from '@/vs/editor/browser/gpu/gpuDisposable.js';
+import { ensureNonNullable, observeDevicePixelDimensions } from '@/vs/editor/browser/gpu/gpuUtils.js';
+import { RectangleRenderer } from '@/vs/editor/browser/gpu/rectangleRenderer.js';
 
 export class ViewGpuContext extends Disposable {
     /**

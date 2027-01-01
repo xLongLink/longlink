@@ -13,25 +13,25 @@ import { ServicesAccessor } from '@vswork/platform/instantiation/common/instanti
 import { WorkbenchCompressibleAsyncDataTree } from '@vswork/platform/list/browser/listService.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IConfigurationResolverService } from '../../../services/configurationResolver/common/configurationResolver.js';
-import { IHistoryService } from '../../../services/history/common/history.js';
+import { IConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';
+import { IHistoryService } from '@/vs/workbench/services/history/common/history.js';
 import {
     ISearchConfiguration,
     ISearchConfigurationProperties,
     VIEW_ID
-} from '../../../services/search/common/search.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import * as SearchEditorConstants from '../../searchEditor/browser/constants.js';
-import { OpenSearchEditorArgs } from '../../searchEditor/browser/searchEditor.contribution.js';
-import { searchComparer } from './searchCompare.js';
+} from '@/vs/workbench/services/search/common/search.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import * as SearchEditorConstants from '@/vs/workbench/contrib/searchEditor/browser/constants.js';
+import { OpenSearchEditorArgs } from '@/vs/workbench/contrib/searchEditor/browser/searchEditor.contribution.js';
+import { searchComparer } from '@/vs/workbench/contrib/search/browser/searchCompare.js';
 import {
     ISearchResult,
     isSearchTreeFileMatch,
     isSearchTreeFolderMatch,
     isSearchTreeMatch,
     RenderableMatch
-} from './searchTreeModel/searchTreeCommon.js';
-import { SearchView } from './searchView.js';
+} from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+import { SearchView } from '@/vs/workbench/contrib/search/browser/searchView.js';
 
 export const category = nls.localize2('search', 'Search');
 

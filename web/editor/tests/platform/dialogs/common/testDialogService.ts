@@ -18,7 +18,7 @@ import {
     IPromptResultWithCancel,
     IPromptWithCustomCancel,
     IPromptWithDefaultCancel
-} from '../../../../../src/vs/platform/dialogs/common/dialogs.js';
+} from '@/vs/platform/dialogs/common/dialogs.js';
 
 export class TestDialogService implements IDialogService {
     declare readonly _serviceBrand: undefined;

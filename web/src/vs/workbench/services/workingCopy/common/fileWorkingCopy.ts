@@ -9,7 +9,7 @@ import { Event } from '@vswork/core/common/event.js';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IWorkingCopy } from './workingCopy.js';
+import { IWorkingCopy } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
 
 export interface IFileWorkingCopyModelFactory<M extends IFileWorkingCopyModel> {
     /**

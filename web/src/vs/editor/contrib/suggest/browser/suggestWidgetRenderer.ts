@@ -17,14 +17,14 @@ import { FileKind } from '@vswork/platform/files/common/files.js';
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { CompletionItemKind, CompletionItemKinds, CompletionItemTag } from '../../../common/languages.js';
-import { ILanguageService } from '../../../common/languages/language.js';
-import { getIconClasses } from '../../../common/services/getIconClasses.js';
-import { IModelService } from '../../../common/services/model.js';
-import { CompletionItem } from './suggest.js';
-import { canExpandCompletionItem } from './suggestWidgetDetails.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { CompletionItemKind, CompletionItemKinds, CompletionItemTag } from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { getIconClasses } from '@/vs/editor/common/services/getIconClasses.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { CompletionItem } from '@/vs/editor/contrib/suggest/browser/suggest.js';
+import { canExpandCompletionItem } from '@/vs/editor/contrib/suggest/browser/suggestWidgetDetails.js';
 
 const suggestMoreInfoIcon = registerIcon(
     'suggest-more-info',

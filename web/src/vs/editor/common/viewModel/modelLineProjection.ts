@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Position } from '../core/position.js';
-import { IRange } from '../core/range.js';
-import { EndOfLinePreference, ITextModel, PositionAffinity } from '../model.js';
-import { getLineTokensWithInjections } from '../model/textModel.js';
-import { InjectedText, ModelLineProjectionData } from '../modelLineProjectionData.js';
-import { LineInjectedText } from '../textModelEvents.js';
-import { LineTokens } from '../tokens/lineTokens.js';
-import { ViewLineData } from '../viewModel.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { EndOfLinePreference, ITextModel, PositionAffinity } from '@/vs/editor/common/model.js';
+import { getLineTokensWithInjections } from '@/vs/editor/common/model/textModel.js';
+import { InjectedText, ModelLineProjectionData } from '@/vs/editor/common/modelLineProjectionData.js';
+import { LineInjectedText } from '@/vs/editor/common/textModelEvents.js';
+import { LineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
+import { ViewLineData } from '@/vs/editor/common/viewModel.js';
 import {
     IInjectedTextInlineDecorationsComputerContext,
     InjectedTextInlineDecorationsComputer,
     InlineDecoration
-} from './inlineDecorations.js';
+} from '@/vs/editor/common/viewModel/inlineDecorations.js';
 
 export interface IModelLineProjection {
     isVisible(): boolean;

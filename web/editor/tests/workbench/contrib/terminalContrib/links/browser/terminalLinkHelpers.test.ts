@@ -11,7 +11,7 @@ import { TestXtermLogger } from '@vswork/platform/tests/terminal/common/terminal
 import type { Terminal } from '@xterm/xterm';
 import * as sinon from 'sinon';
 
-import { TerminalLinkLine } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkHelpers.js';
+import { TerminalLinkLine } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkHelpers.js';
 
 suite('Workbench - Terminal Link Helpers', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

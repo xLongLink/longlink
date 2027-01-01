@@ -7,7 +7,7 @@
 import { Color, RGBA } from '@vswork/core/common/color.js';
 import * as nls from '@vswork/core/nls.js';
 
-import { registerColor, transparent, withOpacity } from '../colorUtils.js';
+import { registerColor, transparent, withOpacity } from '@/vs/platform/theme/common/colorUtils.js';
 // Import the colors we need
 import {
     editorFindMatchHighlightBorder,
@@ -18,12 +18,12 @@ import {
     editorWarningBorder,
     editorWarningForeground,
     overviewRulerFindMatchForeground
-} from './editorColors.js';
+} from '@/vs/platform/theme/common/colors/editorColors.js';
 import {
     scrollbarSliderActiveBackground,
     scrollbarSliderBackground,
     scrollbarSliderHoverBackground
-} from './miscColors.js';
+} from '@/vs/platform/theme/common/colors/miscColors.js';
 
 export const minimapFindMatch = registerColor(
     'minimap.findMatchHighlight',

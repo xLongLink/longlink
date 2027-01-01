@@ -5,8 +5,8 @@
 
 import { asPromise } from '@vswork/core/common/async.js';
 
-import { IPtyHostProcessReplayEvent } from './capabilities/capabilities.js';
-import { ReplayEntry } from './terminalProcess.js';
+import { IPtyHostProcessReplayEvent } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { ReplayEntry } from '@/vs/platform/terminal/common/terminalProcess.js';
 
 const Constants = {
     MaxRecorderDataSize: 10 * 1024 * 1024 // 10MB

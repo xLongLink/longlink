@@ -11,10 +11,10 @@ import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { BinaryEditorModel } from '../../../common/editor/binaryEditorModel.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IEditorGroup } from '../../../services/editor/common/editorGroupsService.js';
-import { EditorPlaceholder, IEditorPlaceholderContents } from './editorPlaceholder.js';
+import { BinaryEditorModel } from '@/vs/workbench/common/editor/binaryEditorModel.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { EditorPlaceholder, IEditorPlaceholderContents } from '@/vs/workbench/browser/parts/editor/editorPlaceholder.js';
 
 export interface IOpenCallbacks {
     openInternal: (input: EditorInput, options: IEditorOptions | undefined) => Promise<void>;

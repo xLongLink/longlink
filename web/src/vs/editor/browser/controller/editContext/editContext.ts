@@ -6,10 +6,10 @@
 import { FastDomNode } from '@vswork/core/browser/fastDomNode.js';
 import { Emitter, Event } from '@vswork/core/common/event.js';
 
-import { Position } from '../../../common/core/position.js';
-import { IEditorAriaOptions } from '../../editorBrowser.js';
-import { ViewPart } from '../../view/viewPart.js';
-import { IClipboardCopyEvent, IClipboardPasteEvent } from './clipboardUtils.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IEditorAriaOptions } from '@/vs/editor/browser/editorBrowser.js';
+import { ViewPart } from '@/vs/editor/browser/view/viewPart.js';
+import { IClipboardCopyEvent, IClipboardPasteEvent } from '@/vs/editor/browser/controller/editContext/clipboardUtils.js';
 
 export abstract class AbstractEditContext extends ViewPart {
     abstract domNode: FastDomNode<HTMLElement>;

@@ -19,7 +19,7 @@ import { TestInstantiationService } from '@vswork/platform/tests/instantiation/c
 import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 import { IWebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerService.js';
 
-import { ImageEncoderWorker } from '../../../../../../src/vs/workbench/contrib/mediaPreview/browser/imageEncoderWorker.js';
+import { ImageEncoderWorker } from '@/vs/workbench/contrib/mediaPreview/browser/imageEncoderWorker.js';
 import {
     getNextZoomLevel,
     getPreviousZoomLevel,
@@ -27,7 +27,7 @@ import {
     ImageViewer,
     ImageViewerContextMenuId,
     ImageViewerScale
-} from '../../../../../../src/vs/workbench/contrib/mediaPreview/browser/imageViewer.js';
+} from '@/vs/workbench/contrib/mediaPreview/browser/imageViewer.js';
 
 function createImageDataUrl(width: number, height: number, type = 'image/png'): string {
     const canvas = $<HTMLCanvasElement>('canvas');

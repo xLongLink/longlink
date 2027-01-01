@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Comparator } from './arrays.js';
+import { Comparator } from '@/vs/base/common/arrays.js';
 
 /**
  * Finds the last item where predicate is true using binary search.

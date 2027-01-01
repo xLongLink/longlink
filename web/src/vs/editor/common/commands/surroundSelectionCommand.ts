@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Position } from '../core/position.js';
-import { Range } from '../core/range.js';
-import { Selection } from '../core/selection.js';
-import { ICommand, ICursorStateComputerData, IEditOperationBuilder } from '../editorCommon.js';
-import { ITextModel } from '../model.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { ICommand, ICursorStateComputerData, IEditOperationBuilder } from '@/vs/editor/common/editorCommon.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 export class SurroundSelectionCommand implements ICommand {
     private readonly _range: Selection;

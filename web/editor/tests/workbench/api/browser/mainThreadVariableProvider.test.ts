@@ -10,11 +10,11 @@ import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/
 import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ExtHostNotebookKernelsShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { VariablesResult } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookKernelService.js';
-import { mock } from '../../common/workbenchTestServices.js';
-import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
-import { TestMainThreadNotebookKernels } from './TestMainThreadNotebookKernels.js';
+import { ExtHostNotebookKernelsShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { VariablesResult } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { mock } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
+import { SingleProxyRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
+import { TestMainThreadNotebookKernels } from '@web/editor/tests/workbench/api/browser/TestMainThreadNotebookKernels.js';
 
 type variableGetter = () => Promise<VariablesResult>;
 

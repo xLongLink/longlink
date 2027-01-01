@@ -16,18 +16,18 @@ import { IEnvironmentService } from '@vswork/platform/environment/common/environ
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 import { IMarker, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
 
-import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
-import { DocumentSymbol, SymbolKind } from '../../../../../../src/vs/editor/common/languages.js';
-import { LanguageFeatureDebounceService } from '../../../../../../src/vs/editor/common/services/languageFeatureDebounce.js';
-import { LanguageFeaturesService } from '../../../../../../src/vs/editor/common/services/languageFeaturesService.js';
-import { IModelService } from '../../../../../../src/vs/editor/common/services/model.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { DocumentSymbol, SymbolKind } from '@/vs/editor/common/languages.js';
+import { LanguageFeatureDebounceService } from '@/vs/editor/common/services/languageFeatureDebounce.js';
+import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFeaturesService.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
 import {
     OutlineElement,
     OutlineGroup,
     OutlineModel,
     OutlineModelService
-} from '../../../../../../src/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
-import { createModelServices, createTextModel } from '../../../common/testTextModel.js';
+} from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
+import { createModelServices, createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
 
 suite('OutlineModel', function () {
     const disposables = new DisposableStore();

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { OffsetRange } from '../../../core/ranges/offsetRange.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
 import {
     DiffAlgorithmResult,
     IDiffAlgorithm,
@@ -11,7 +11,7 @@ import {
     ISequence,
     ITimeout,
     SequenceDiff
-} from './diffAlgorithm.js';
+} from '@/vs/editor/common/diff/defaultLinesDiffComputer/algorithms/diffAlgorithm.js';
 
 /**
  * An O(ND) diff algorithm that has a quadratic space worst-case complexity.

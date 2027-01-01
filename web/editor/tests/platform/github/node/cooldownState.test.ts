@@ -9,9 +9,9 @@ import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
 import { isCancellationError } from '@vswork/core/common/errors.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { CooldownState } from '../../../../../src/vs/platform/github/common/cooldownState.js';
-import { BootstrapAccount } from '../../../../../src/vs/platform/github/common/types.js';
-import { FakeScheduler } from './fakeScheduler.js';
+import { CooldownState } from '@/vs/platform/github/common/cooldownState.js';
+import { BootstrapAccount } from '@/vs/platform/github/common/types.js';
+import { FakeScheduler } from '@web/editor/tests/platform/github/node/fakeScheduler.js';
 
 suite('Cooldown state', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

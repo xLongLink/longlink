@@ -1,16 +1,15 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { QueryClient } from '@tanstack/react-query';
+import { mockFetch } from '@web/tests/http';
+import { TestAccountProvider, user } from '@web/tests/platform/render';
+import { waitForRender, withMounted } from '@web/tests/render';
 import { act } from 'react';
 import { expect, it } from 'vitest';
 
 import { ApiErrorContext } from '@/lib/errors';
 import { currentUserKey } from '@/lib/react-query';
 import { useAuthenticatedUser, useUpdateUser } from '@/platform/hooks/use-user';
-
-import { mockFetch } from '../../http';
-import { TestAccountProvider, user } from '../../platform/render';
-import { waitForRender, withMounted } from '../../render';
 
 const newerUser = {
     ...user,

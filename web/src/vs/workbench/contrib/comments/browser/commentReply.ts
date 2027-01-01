@@ -31,18 +31,18 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 import { defaultProgressBarStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 
-import { ICellRange } from '../../notebook/common/notebookRange.js';
-import { CommentContextKeys } from '../common/commentContextKeys.js';
-import { ICommentThreadWidget } from '../common/commentThreadWidget.js';
-import { CommentFormActions } from './commentFormActions.js';
-import { CommentMenus } from './commentMenus.js';
-import { ICommentService } from './commentService.js';
+import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { CommentContextKeys } from '@/vs/workbench/contrib/comments/common/commentContextKeys.js';
+import { ICommentThreadWidget } from '@/vs/workbench/contrib/comments/common/commentThreadWidget.js';
+import { CommentFormActions } from '@/vs/workbench/contrib/comments/browser/commentFormActions.js';
+import { CommentMenus } from '@/vs/workbench/contrib/comments/browser/commentMenus.js';
+import { ICommentService } from '@/vs/workbench/contrib/comments/browser/commentService.js';
 import {
     calculateEditorHeight,
     LayoutableEditor,
     MIN_EDITOR_HEIGHT,
     SimpleCommentEditor
-} from './simpleCommentEditor.js';
+} from '@/vs/workbench/contrib/comments/browser/simpleCommentEditor.js';
 
 let INMEM_MODEL_ID = 0;
 

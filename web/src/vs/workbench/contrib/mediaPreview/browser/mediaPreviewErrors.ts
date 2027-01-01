@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DEFAULT_EDITOR_ASSOCIATION, EditorsOrder } from '../../../common/editor.js';
-import { DiffEditorInput } from '../../../common/editor/diffEditorInput.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+import { DEFAULT_EDITOR_ASSOCIATION, EditorsOrder } from '@/vs/workbench/common/editor.js';
+import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 
 /**
  * Replaces a media preview with the default text editor in all groups it is opened in. When the

@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { ScrollbarState } from '../../../../../../src/ui/base/scrollbar/scrollbarState.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
+import { ScrollbarState } from '@/ui/base/scrollbar/scrollbarState.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('ScrollbarState', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

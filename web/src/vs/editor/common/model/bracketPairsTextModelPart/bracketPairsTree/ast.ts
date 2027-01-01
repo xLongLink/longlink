@@ -5,12 +5,12 @@
 
 import { BugIndicatingError } from '@vswork/core/common/errors.js';
 
-import { CursorColumns } from '../../../core/cursorColumns.js';
-import { BracketKind } from '../../../languages/supports/languageBracketsConfiguration.js';
-import { ITextModel } from '../../../model.js';
-import { Length, lengthAdd, lengthGetLineCount, lengthToObj, lengthZero } from './length.js';
-import { SmallImmutableSet } from './smallImmutableSet.js';
-import { OpeningBracketId } from './tokenizer.js';
+import { CursorColumns } from '@/vs/editor/common/core/cursorColumns.js';
+import { BracketKind } from '@/vs/editor/common/languages/supports/languageBracketsConfiguration.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { Length, lengthAdd, lengthGetLineCount, lengthToObj, lengthZero } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/length.js';
+import { SmallImmutableSet } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/smallImmutableSet.js';
+import { OpeningBracketId } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/tokenizer.js';
 
 export const enum AstNodeKind {
     Text = 0,

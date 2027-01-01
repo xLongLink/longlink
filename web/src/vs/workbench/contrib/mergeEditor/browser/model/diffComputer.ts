@@ -12,8 +12,8 @@ import { IEditorWorkerService } from '@vswork/editor/common/services/editorWorke
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { observableConfigValue } from '@vswork/platform/observable/common/platformObservableUtils.js';
 
-import { MergeEditorLineRange } from './lineRange.js';
-import { DetailedLineRangeMapping, RangeMapping } from './mapping.js';
+import { MergeEditorLineRange } from '@/vs/workbench/contrib/mergeEditor/browser/model/lineRange.js';
+import { DetailedLineRangeMapping, RangeMapping } from '@/vs/workbench/contrib/mergeEditor/browser/model/mapping.js';
 
 export interface IMergeDiffComputer {
     computeDiff(textModel1: ITextModel, textModel2: ITextModel, reader: IReader): Promise<IMergeDiffComputerResult>;

@@ -23,25 +23,25 @@ import { localize } from '@vswork/core/nls.js';
 import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { EditorOption } from '../../../../common/config/editorOptions.js';
-import { Position } from '../../../../common/core/position.js';
-import { Range } from '../../../../common/core/range.js';
-import { LineRange } from '../../../../common/core/ranges/lineRange.js';
-import { CursorChangeReason } from '../../../../common/cursorEvents.js';
-import { SymbolKind, SymbolKinds } from '../../../../common/languages.js';
-import { IModelDecorationOptions, IModelDeltaDecoration, ITextModel } from '../../../../common/model.js';
-import { ICodeEditor } from '../../../editorBrowser.js';
-import { observableCodeEditor } from '../../../observableCodeEditor.js';
-import { DiffEditorEditors } from '../components/diffEditorEditors.js';
-import { DiffEditorOptions, DiffEditorVariant } from '../diffEditorOptions.js';
-import { DiffEditorViewModel, RevealPreference, UnchangedRegion } from '../diffEditorViewModel.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { CursorChangeReason } from '@/vs/editor/common/cursorEvents.js';
+import { SymbolKind, SymbolKinds } from '@/vs/editor/common/languages.js';
+import { IModelDecorationOptions, IModelDeltaDecoration, ITextModel } from '@/vs/editor/common/model.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { DiffEditorEditors } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorEditors.js';
+import { DiffEditorOptions, DiffEditorVariant } from '@/vs/editor/browser/widget/diffEditor/diffEditorOptions.js';
+import { DiffEditorViewModel, RevealPreference, UnchangedRegion } from '@/vs/editor/browser/widget/diffEditor/diffEditorViewModel.js';
 import {
     applyObservableDecorations,
     applyStyle,
     IObservableViewZone,
     PlaceholderViewZone,
     ViewZoneOverlayWidget
-} from '../utils.js';
+} from '@/vs/editor/browser/widget/diffEditor/utils.js';
 
 /**
  * Make sure to add the view zones to the editor!

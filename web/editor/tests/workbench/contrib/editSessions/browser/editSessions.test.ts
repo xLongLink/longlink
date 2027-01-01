@@ -42,27 +42,27 @@ import { IEditSessionIdentityService } from '@vswork/platform/workspace/common/e
 import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
 import * as sinon from 'sinon';
 
-import { IViewDescriptorService } from '../../../../../../src/vs/workbench/common/views.js';
-import { EditSessionsContribution } from '../../../../../../src/vs/workbench/contrib/editSessions/browser/editSessions.contribution.js';
+import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { EditSessionsContribution } from '@/vs/workbench/contrib/editSessions/browser/editSessions.contribution.js';
 import {
     ChangeType,
     FileType,
     IEditSessionsLogService,
     IEditSessionsStorageService
-} from '../../../../../../src/vs/workbench/contrib/editSessions/common/editSessions.js';
-import { ISCMService } from '../../../../../../src/vs/workbench/contrib/scm/common/scm.js';
-import { SCMService } from '../../../../../../src/vs/workbench/contrib/scm/common/scmService.js';
-import { IEditorService, ISaveAllEditorsOptions } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IExtensionService } from '../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { ILifecycleService } from '../../../../../../src/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { ProgressService } from '../../../../../../src/vs/workbench/services/progress/browser/progressService.js';
-import { IRemoteAgentService } from '../../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
+} from '@/vs/workbench/contrib/editSessions/common/editSessions.js';
+import { ISCMService } from '@/vs/workbench/contrib/scm/common/scm.js';
+import { SCMService } from '@/vs/workbench/contrib/scm/common/scmService.js';
+import { IEditorService, ISaveAllEditorsOptions } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { ProgressService } from '@/vs/workbench/services/progress/browser/progressService.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import {
     IWorkspaceIdentityService,
     WorkspaceIdentityService
-} from '../../../../../../src/vs/workbench/services/workspaces/common/workspaceIdentityService.js';
-import { TestEnvironmentService } from '../../../browser/workbenchTestServices.js';
-import { TestStorageService } from '../../../common/workbenchTestServices.js';
+} from '@/vs/workbench/services/workspaces/common/workspaceIdentityService.js';
+import { TestEnvironmentService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { TestStorageService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 const folderName = 'test-folder';
 const folderUri = URI.file(`/${folderName}`);

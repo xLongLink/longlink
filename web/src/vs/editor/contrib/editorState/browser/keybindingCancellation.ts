@@ -12,8 +12,8 @@ import { InstantiationType, registerSingleton } from '@vswork/platform/instantia
 import { createDecorator, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorCommand, registerEditorCommand } from '../../../browser/editorExtensions.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorCommand, registerEditorCommand } from '@/vs/editor/browser/editorExtensions.js';
 
 const IEditorCancellationTokens = createDecorator<IEditorCancellationTokens>('IEditorCancelService');
 

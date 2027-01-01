@@ -7,7 +7,7 @@ import { VSBufferReadable, VSBufferReadableStream } from '@vswork/core/common/bu
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IWorkingCopyBackupMeta, IWorkingCopyIdentifier } from './workingCopy.js';
+import { IWorkingCopyBackupMeta, IWorkingCopyIdentifier } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
 
 export const IWorkingCopyBackupService = createDecorator<IWorkingCopyBackupService>('workingCopyBackupService');
 

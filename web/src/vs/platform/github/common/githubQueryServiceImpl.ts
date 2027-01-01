@@ -9,12 +9,12 @@ import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { ISettableObservable, observableValue } from '@vswork/core/common/observable.js';
 import { hasKey } from '@vswork/core/common/types.js';
 
-import { ILogService } from '../../log/common/log.js';
-import { backoffDelay, BackoffPolicy } from './backoff.js';
-import { getGraphQLErrorKind } from './client/graphql.js';
-import { GitHubCredential, GitHubCredentialInvalidation, IGitHubCredentials } from './githubCredentialService.js';
-import { IGitHubCapabilities } from './githubHostCapabilitiesService.js';
-import { FragmentState, GitHubActor } from './githubPullRequestService.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { backoffDelay, BackoffPolicy } from '@/vs/platform/github/common/backoff.js';
+import { getGraphQLErrorKind } from '@/vs/platform/github/common/client/graphql.js';
+import { GitHubCredential, GitHubCredentialInvalidation, IGitHubCredentials } from '@/vs/platform/github/common/githubCredentialService.js';
+import { IGitHubCapabilities } from '@/vs/platform/github/common/githubHostCapabilitiesService.js';
+import { FragmentState, GitHubActor } from '@/vs/platform/github/common/githubPullRequestService.js';
 import {
     GitHubCommit,
     GitHubCommitRef,
@@ -32,7 +32,7 @@ import {
     GitHubRepositorySubscription,
     GitHubResourcePriority,
     GitHubResourceSubscriptionOptions
-} from './githubQueryService.js';
+} from '@/vs/platform/github/common/githubQueryService.js';
 import {
     arrayProperty,
     asObject,
@@ -44,12 +44,12 @@ import {
     requiredNumber,
     requiredString,
     stringProperty
-} from './githubResponse.js';
-import { GitHubGraphQLError, GitHubRequestError, IGitHubTransport } from './githubTransport.js';
-import { IGitHubEndpointProvider } from './githubTypes.js';
-import { PullRequestScheduler } from './pullRequestScheduler.js';
-import { IRequestScheduler, systemRequestScheduler } from './scheduler.js';
-import { AccountHandle } from './types.js';
+} from '@/vs/platform/github/common/githubResponse.js';
+import { GitHubGraphQLError, GitHubRequestError, IGitHubTransport } from '@/vs/platform/github/common/githubTransport.js';
+import { IGitHubEndpointProvider } from '@/vs/platform/github/common/githubTypes.js';
+import { PullRequestScheduler } from '@/vs/platform/github/common/pullRequestScheduler.js';
+import { IRequestScheduler, systemRequestScheduler } from '@/vs/platform/github/common/scheduler.js';
+import { AccountHandle } from '@/vs/platform/github/common/types.js';
 
 export interface GitHubEntityPollingPolicy {
     readonly dormantGrace: number;
@@ -1062,7 +1062,7 @@ function requiredActor(value: object): GitHubActor {
 
 function toFragmentError(error: unknown): {
     readonly message: string;
-    readonly kind: import('./types.js').RequestErrorKind;
+    readonly kind: import('@/vs/platform/github/common/types.js').RequestErrorKind;
     readonly statusCode?: number;
 } {
     if (error instanceof GitHubRequestError) {

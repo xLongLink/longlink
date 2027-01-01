@@ -14,8 +14,8 @@ import { getFlatContextMenuActions } from '@vswork/platform/actions/browser/menu
 import { IMenu } from '@vswork/platform/actions/common/actions.js';
 import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
 
-import { ISerializedTerminalInstanceContext, TerminalCommandId } from '../common/terminal.js';
-import { ITerminalInstance } from './terminal.js';
+import { ISerializedTerminalInstanceContext, TerminalCommandId } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { ITerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 
 /**
  * A context that is passed to actions as arguments to represent the terminal instance(s) being

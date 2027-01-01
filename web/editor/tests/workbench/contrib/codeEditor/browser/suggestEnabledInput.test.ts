@@ -18,8 +18,8 @@ import {
     MockUserInteractionService
 } from '@vswork/platform/userInteraction/browser/userInteractionService.js';
 
-import { SuggestEnabledInput } from '../../../../../../src/vs/workbench/contrib/codeEditor/browser/suggestEnabledInput/suggestEnabledInput.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
+import { SuggestEnabledInput } from '@/vs/workbench/contrib/codeEditor/browser/suggestEnabledInput/suggestEnabledInput.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('SuggestEnabledInput', function () {
     const disposables = new DisposableStore();

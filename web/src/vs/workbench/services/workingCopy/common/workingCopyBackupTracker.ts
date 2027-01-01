@@ -9,20 +9,20 @@ import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { EditorsOrder } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IEditorService } from '../../editor/common/editorService.js';
-import { IFilesConfigurationService } from '../../filesConfiguration/common/filesConfigurationService.js';
+import { EditorsOrder } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
 import {
     ILifecycleService,
     InternalBeforeShutdownEvent,
     LifecyclePhase,
     ShutdownReason
-} from '../../lifecycle/common/lifecycle.js';
-import { IWorkingCopy, IWorkingCopyIdentifier, WorkingCopyCapabilities } from './workingCopy.js';
-import { IWorkingCopyBackupService } from './workingCopyBackup.js';
-import { IWorkingCopyEditorHandler, IWorkingCopyEditorService } from './workingCopyEditorService.js';
-import { IWorkingCopyService } from './workingCopyService.js';
+} from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IWorkingCopy, IWorkingCopyIdentifier, WorkingCopyCapabilities } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
+import { IWorkingCopyBackupService } from '@/vs/workbench/services/workingCopy/common/workingCopyBackup.js';
+import { IWorkingCopyEditorHandler, IWorkingCopyEditorService } from '@/vs/workbench/services/workingCopy/common/workingCopyEditorService.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
 
 /**
  * The working copy backup tracker deals with:

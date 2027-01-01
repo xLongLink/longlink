@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { safeIntl } from './date.js';
-import { Lazy } from './lazy.js';
-import { sep } from './path.js';
+import { safeIntl } from '@/vs/base/common/date.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
+import { sep } from '@/vs/base/common/path.js';
 
 // When comparing large numbers of strings it's better for performance to create an
 // Intl.Collator object and use the function provided by its compare property

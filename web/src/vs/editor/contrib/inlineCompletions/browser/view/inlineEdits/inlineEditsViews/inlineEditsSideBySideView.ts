@@ -20,19 +20,19 @@ import { asCssVariable } from '@vswork/platform/theme/common/colorUtils.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IUserInteractionService } from '@vswork/platform/userInteraction/browser/userInteractionService.js';
 
-import { ICodeEditor } from '../../../../../../browser/editorBrowser.js';
-import { observableCodeEditor } from '../../../../../../browser/observableCodeEditor.js';
-import { EmbeddedCodeEditorWidget } from '../../../../../../browser/widget/codeEditor/embeddedCodeEditorWidget.js';
-import { Rect } from '../../../../../../common/core/2d/rect.js';
-import { Position } from '../../../../../../common/core/position.js';
-import { Range } from '../../../../../../common/core/range.js';
-import { OffsetRange } from '../../../../../../common/core/ranges/offsetRange.js';
-import { ITextModel } from '../../../../../../common/model.js';
-import { StickyScrollController } from '../../../../../stickyScroll/browser/stickyScrollController.js';
-import { InlineCompletionContextKeys } from '../../../controller/inlineCompletionContextKeys.js';
-import { InlineCompletionEditorType } from '../../../model/provideInlineCompletions.js';
-import { IInlineEditsView, InlineEditClickEvent, InlineEditTabAction } from '../inlineEditsViewInterface.js';
-import { InlineEditWithChanges } from '../inlineEditWithChanges.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { EmbeddedCodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
+import { Rect } from '@/vs/editor/common/core/2d/rect.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { StickyScrollController } from '@/vs/editor/contrib/stickyScroll/browser/stickyScrollController.js';
+import { InlineCompletionContextKeys } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionContextKeys.js';
+import { InlineCompletionEditorType } from '@/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
+import { IInlineEditsView, InlineEditClickEvent, InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+import { InlineEditWithChanges } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditWithChanges.js';
 import {
     getEditorBackgroundColor,
     getEditorBlendedColor,
@@ -41,7 +41,7 @@ import {
     INLINE_EDITS_BORDER_RADIUS,
     modifiedBackgroundColor,
     originalBackgroundColor
-} from '../theme.js';
+} from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
 import {
     getContentRenderWidth,
     getOffsetForPos,
@@ -49,7 +49,7 @@ import {
     maxContentWidthInRange,
     observeEditorBoundingClientRect,
     PathBuilder
-} from '../utils/utils.js';
+} from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
 
 const HORIZONTAL_PADDING = 0;
 const VERTICAL_PADDING = 0;

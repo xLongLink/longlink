@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IObservable, IReader } from '../base.js';
-import { BugIndicatingError, DisposableStore } from '../commonFacade/deps.js';
-import { DebugNameData, DebugOwner, getDebugName } from '../debugName.js';
-import { observableFromEvent } from '../observables/observableFromEvent.js';
-import { autorunOpts } from '../reactions/autorun.js';
-import { derivedObservableWithCache } from '../utils/utils.js';
+import { IObservable, IReader } from '@/vs/base/common/observableInternal/base.js';
+import { BugIndicatingError, DisposableStore } from '@/vs/base/common/observableInternal/commonFacade/deps.js';
+import { DebugNameData, DebugOwner, getDebugName } from '@/vs/base/common/observableInternal/debugName.js';
+import { observableFromEvent } from '@/vs/base/common/observableInternal/observables/observableFromEvent.js';
+import { autorunOpts } from '@/vs/base/common/observableInternal/reactions/autorun.js';
+import { derivedObservableWithCache } from '@/vs/base/common/observableInternal/utils/utils.js';
 
 /**
  * Creates an observable that has the latest changed value of the given observables.

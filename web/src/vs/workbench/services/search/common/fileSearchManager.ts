@@ -12,7 +12,7 @@ import { StopWatch } from '@vswork/core/common/stopwatch.js';
 import * as strings from '@vswork/core/common/strings.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { FolderQuerySearchTree } from './folderQuerySearchTree.js';
+import { FolderQuerySearchTree } from '@/vs/workbench/services/search/common/folderQuerySearchTree.js';
 import {
     DEFAULT_MAX_SEARCH_RESULTS,
     excludeToGlobPattern,
@@ -25,9 +25,9 @@ import {
     QueryGlobTester,
     resolveExcludePatternsForProvider,
     resolvePatternsForProvider
-} from './search.js';
-import { OldFileSearchProviderConverter } from './searchExtConversionTypes.js';
-import { FileSearchProvider2, FileSearchProviderFolderOptions, FileSearchProviderOptions } from './searchExtTypes.js';
+} from '@/vs/workbench/services/search/common/search.js';
+import { OldFileSearchProviderConverter } from '@/vs/workbench/services/search/common/searchExtConversionTypes.js';
+import { FileSearchProvider2, FileSearchProviderFolderOptions, FileSearchProviderOptions } from '@/vs/workbench/services/search/common/searchExtTypes.js';
 
 interface IInternalFileMatch {
     base: URI;

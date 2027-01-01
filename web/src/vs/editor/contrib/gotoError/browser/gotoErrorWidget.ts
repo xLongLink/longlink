@@ -14,7 +14,7 @@ import { DisposableStore, dispose } from '@vswork/core/common/lifecycle.js';
 import { basename } from '@vswork/core/common/resources.js';
 import { ScrollbarVisibility } from '@vswork/core/common/scrollable.js';
 import { splitLines } from '@vswork/core/common/strings.js';
-import './media/gotoErrorWidget.css';
+import '@/vs/editor/contrib/gotoError/browser/media/gotoErrorWidget.css';
 import { SeverityIcon } from '@vswork/ui/base/severityIcon/severityIcon.js';
 import * as nls from '@vswork/core/nls.js';
 import { getFlatActionBarActions } from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
@@ -39,15 +39,15 @@ import {
 } from '@vswork/platform/theme/common/colorRegistry.js';
 import { IColorTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { Range } from '../../../common/core/range.js';
-import { ScrollType } from '../../../common/editorCommon.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ScrollType } from '@/vs/editor/common/editorCommon.js';
 import {
     peekViewTitleForeground,
     peekViewTitleInfoForeground,
     PeekViewWidget
-} from '../../peekView/browser/peekView.js';
+} from '@/vs/editor/contrib/peekView/browser/peekView.js';
 
 class MessageWidget {
     private _lines: number = 0;

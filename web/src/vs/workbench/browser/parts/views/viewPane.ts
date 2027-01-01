@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/paneviewlet.css';
+import '@/vs/workbench/browser/parts/views/media/paneviewlet.css';
 import { asCSSUrl, asCssValueWithDefault } from '@vswork/core/browser/cssValue.js';
 import {
     $,
@@ -71,7 +71,7 @@ import {
     SIDE_BAR_STICKY_SCROLL_BACKGROUND,
     SIDE_BAR_STICKY_SCROLL_BORDER,
     SIDE_BAR_STICKY_SCROLL_SHADOW
-} from '../../../common/theme.js';
+} from '@/vs/workbench/common/theme.js';
 import {
     defaultViewIcon,
     Extensions as ViewContainerExtensions,
@@ -81,17 +81,17 @@ import {
     IViewsRegistry,
     ViewContainerLocation,
     ViewContainerLocationToString
-} from '../../../common/views.js';
-import { IAccessibleViewInformationService } from '../../../services/accessibility/common/accessibleViewInformationService.js';
-import { ILifecycleService } from '../../../services/lifecycle/common/lifecycle.js';
+} from '@/vs/workbench/common/views.js';
+import { IAccessibleViewInformationService } from '@/vs/workbench/services/accessibility/common/accessibleViewInformationService.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
 import {
     AbstractProgressScope,
     ScopedProgressIndicator
-} from '../../../services/progress/browser/progressIndicator.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { FilterWidget, IFilterWidgetOptions } from './viewFilter.js';
-import { ViewMenuActions } from './viewMenuActions.js';
-import { ViewTitleBadgeWidget } from './viewTitleBadge.js';
+} from '@/vs/workbench/services/progress/browser/progressIndicator.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { FilterWidget, IFilterWidgetOptions } from '@/vs/workbench/browser/parts/views/viewFilter.js';
+import { ViewMenuActions } from '@/vs/workbench/browser/parts/views/viewMenuActions.js';
+import { ViewTitleBadgeWidget } from '@/vs/workbench/browser/parts/views/viewTitleBadge.js';
 
 export enum ViewPaneShowActions {
     /** Show the actions when the view is hovered. This is the default behavior. */

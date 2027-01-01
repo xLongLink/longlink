@@ -18,13 +18,13 @@ import {
     transaction
 } from '@vswork/core/common/observable.js';
 
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { TextLength } from '../../../common/core/text/textLength.js';
-import { DetailedLineRangeMapping } from '../../../common/diff/rangeMapping.js';
-import { IModelDeltaDecoration } from '../../../common/model.js';
-import { ElementSizeObserver } from '../../config/elementSizeObserver.js';
-import { ICodeEditor, IOverlayWidget, IViewZone } from '../../editorBrowser.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { TextLength } from '@/vs/editor/common/core/text/textLength.js';
+import { DetailedLineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { IModelDeltaDecoration } from '@/vs/editor/common/model.js';
+import { ElementSizeObserver } from '@/vs/editor/browser/config/elementSizeObserver.js';
+import { ICodeEditor, IOverlayWidget, IViewZone } from '@/vs/editor/browser/editorBrowser.js';
 
 export function joinCombine<T>(
     arr1: readonly T[],

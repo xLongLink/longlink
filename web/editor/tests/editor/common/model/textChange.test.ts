@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { compressConsecutiveTextChanges, TextChange } from '../../../../../src/vs/editor/common/core/textChange.js';
+import { compressConsecutiveTextChanges, TextChange } from '@/vs/editor/common/core/textChange.js';
 
 const GENERATE_TESTS = false;
 

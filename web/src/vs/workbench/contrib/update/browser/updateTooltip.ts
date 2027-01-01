@@ -38,8 +38,8 @@ import {
     formatDate,
     formatTimeRemaining,
     tryParseDate
-} from '../common/updateUtils.js';
-import './media/updateTooltip.css';
+} from '@/vs/workbench/contrib/update/common/updateUtils.js';
+import '@/vs/workbench/contrib/update/browser/media/updateTooltip.css';
 
 /**
  * A stateful tooltip control for the update status.

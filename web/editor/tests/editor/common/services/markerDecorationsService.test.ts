@@ -13,12 +13,12 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { IMarkerData, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
 import { MarkerService } from '@vswork/platform/markers/common/markerService.js';
 
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { ITextModel } from '../../../../../src/vs/editor/common/model.js';
-import { IMarkerLimit } from '../../../../../src/vs/editor/common/services/markerDecorations.js';
-import { MarkerDecorationsService } from '../../../../../src/vs/editor/common/services/markerDecorationsService.js';
-import { IModelService } from '../../../../../src/vs/editor/common/services/model.js';
-import { createModelServices } from '../testTextModel.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IMarkerLimit } from '@/vs/editor/common/services/markerDecorations.js';
+import { MarkerDecorationsService } from '@/vs/editor/common/services/markerDecorationsService.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { createModelServices } from '@web/editor/tests/editor/common/testTextModel.js';
 
 suite('MarkerDecorationsService', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

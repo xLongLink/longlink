@@ -13,14 +13,14 @@ import {
     IEditorIdentifier,
     isEditorCommandsContext,
     isEditorIdentifier
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 import {
     IEditorGroup,
     IEditorGroupsService,
     isEditorGroup
-} from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 
 export interface IResolvedEditorCommandsContext {
     readonly groupedEditors: { readonly group: IEditorGroup; readonly editors: EditorInput[] }[];

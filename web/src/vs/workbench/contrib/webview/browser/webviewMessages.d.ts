@@ -4,8 +4,8 @@
  *--------------------------------------------------------------------------------------------*/
 
 import type { IMouseWheelEvent } from '@vswork/core/browser/mouseEvent.js';
-import type { WebviewMouseActivity } from '../common/webview.js';
-import type { WebviewStyles } from './webview.js';
+import type { WebviewMouseActivity } from '@/vs/workbench/contrib/webview/common/webview.js';
+import type { WebviewStyles } from '@/vs/workbench/contrib/webview/browser/webview.js';
 
 type KeyEvent = {
 	readonly key: string;

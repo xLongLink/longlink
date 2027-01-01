@@ -21,7 +21,7 @@ import {
     INotebookDeltaDecoration,
     INotebookEditor,
     NotebookOverviewRulerLane
-} from '../../notebookBrowser.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 
 export class FindMatchDecorationModel extends Disposable {
     private _allMatchesDecorations: ICellModelDecorations[] = [];

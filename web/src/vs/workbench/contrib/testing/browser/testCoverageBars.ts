@@ -23,16 +23,16 @@ import {
     ExplorerExtensions,
     IExplorerFileContribution,
     IExplorerFileContributionRegistry
-} from '../../files/browser/explorerFileContrib.js';
+} from '@/vs/workbench/contrib/files/browser/explorerFileContrib.js';
 import {
     getTestingConfiguration,
     ITestingCoverageBarThresholds,
     observeTestingConfiguration,
     TestingConfigKeys
-} from '../common/configuration.js';
-import { AbstractFileCoverage } from '../common/testCoverage.js';
-import { ITestCoverageService } from '../common/testCoverageService.js';
-import * as coverUtils from './codeCoverageDisplayUtils.js';
+} from '@/vs/workbench/contrib/testing/common/configuration.js';
+import { AbstractFileCoverage } from '@/vs/workbench/contrib/testing/common/testCoverage.js';
+import { ITestCoverageService } from '@/vs/workbench/contrib/testing/common/testCoverageService.js';
+import * as coverUtils from '@/vs/workbench/contrib/testing/browser/codeCoverageDisplayUtils.js';
 
 export interface TestCoverageBarsOptions {
     /**

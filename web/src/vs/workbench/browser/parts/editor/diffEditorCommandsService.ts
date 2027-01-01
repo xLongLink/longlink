@@ -11,7 +11,7 @@ import { ITextResourceConfigurationService } from '@vswork/editor/common/service
 import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { ActiveCustomEditorDiffCanToggleLayoutContext } from '../../../common/contextkeys.js';
+import { ActiveCustomEditorDiffCanToggleLayoutContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     EditorResourceAccessor,
     IEditorPane,
@@ -19,11 +19,11 @@ import {
     isEditorCommandsContext,
     IUntypedEditorInput,
     SideBySideEditor
-} from '../../../common/editor.js';
-import { DiffEditorInput } from '../../../common/editor/diffEditorInput.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { TextDiffEditor } from './textDiffEditor.js';
+} from '@/vs/workbench/common/editor.js';
+import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { TextDiffEditor } from '@/vs/workbench/browser/parts/editor/textDiffEditor.js';
 
 interface IDiffEditorWidthBasedLayoutReset {
     resetDiffEditorWidthBasedLayout(): void;

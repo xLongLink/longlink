@@ -15,7 +15,7 @@ import { TerminalSettingId } from '@vswork/platform/terminal/common/terminal.js'
 import { listErrorForeground, listWarningForeground } from '@vswork/platform/theme/common/colorRegistry.js';
 import { spinningLoading } from '@vswork/platform/theme/common/iconRegistry.js';
 
-import { ITerminalStatus } from '../common/terminal.js';
+import { ITerminalStatus } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 
 /**
  * The set of _internal_ terminal statuses, other components building on the terminal should put

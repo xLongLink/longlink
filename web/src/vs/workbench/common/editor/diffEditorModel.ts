@@ -5,7 +5,7 @@
 
 import { IResolvableEditorModel } from '@vswork/platform/editor/common/editor.js';
 
-import { EditorModel } from './editorModel.js';
+import { EditorModel } from '@/vs/workbench/common/editor/editorModel.js';
 
 /**
  * The base editor model for the diff editor. It is made up of two editor models, the original version

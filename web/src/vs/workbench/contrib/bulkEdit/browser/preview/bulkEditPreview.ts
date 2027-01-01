@@ -26,7 +26,7 @@ import { ITextModelContentProvider, ITextModelService } from '@vswork/editor/com
 import { IFileService } from '@vswork/platform/files/common/files.js';
 import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { ConflictDetector } from '../conflicts.js';
+import { ConflictDetector } from '@/vs/workbench/contrib/bulkEdit/browser/conflicts.js';
 
 export class CheckedStates<T extends object> {
     private readonly _states = new WeakMap<T, boolean>();

@@ -24,7 +24,7 @@ import {
     IBrowserViewService,
     reviveBrowserViewInfo,
     serializeBrowserViewInfo
-} from '../../../../../src/vs/platform/browserView/common/browserView.js';
+} from '@/vs/platform/browserView/common/browserView.js';
 
 class QueuedProtocol extends Disposable implements IMessagePassingProtocol {
     private readonly messages = this._register(new Emitter<VSBuffer>());

@@ -16,11 +16,11 @@ import { ILogService } from '@vswork/platform/log/common/log.js';
 import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import type { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorAction, registerEditorAction, type ServicesAccessor } from '../../../browser/editorExtensions.js';
-import { ensureNonNullable } from '../../../browser/gpu/gpuUtils.js';
-import { GlyphRasterizer } from '../../../browser/gpu/raster/glyphRasterizer.js';
-import { ViewGpuContext } from '../../../browser/gpu/viewGpuContext.js';
+import type { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorAction, registerEditorAction, type ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { ensureNonNullable } from '@/vs/editor/browser/gpu/gpuUtils.js';
+import { GlyphRasterizer } from '@/vs/editor/browser/gpu/raster/glyphRasterizer.js';
+import { ViewGpuContext } from '@/vs/editor/browser/gpu/viewGpuContext.js';
 
 class DebugEditorGpuRendererAction extends EditorAction {
     constructor() {

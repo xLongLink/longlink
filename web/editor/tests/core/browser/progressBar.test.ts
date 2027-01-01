@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { ProgressBar } from '../../../../src/ui/base/progressbar/progressbar.js';
-import { mainWindow } from '../../../../src/vs/base/browser/window.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../common/utils.js';
+import { ProgressBar } from '@/ui/base/progressbar/progressbar.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('ProgressBar', () => {
     let fixture: HTMLElement;

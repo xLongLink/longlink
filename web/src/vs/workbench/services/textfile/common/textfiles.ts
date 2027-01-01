@@ -24,10 +24,10 @@ import {
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IProgress, IProgressStep } from '@vswork/platform/progress/common/progress.js';
 
-import { IRevertOptions, ISaveOptions, SaveReason } from '../../../common/editor.js';
-import { IUntitledTextEditorModelManager } from '../../untitled/common/untitledTextEditorService.js';
-import { IWorkingCopy, IWorkingCopySaveEvent } from '../../workingCopy/common/workingCopy.js';
-import { IFileOperationUndoRedoInfo } from '../../workingCopy/common/workingCopyFileService.js';
+import { IRevertOptions, ISaveOptions, SaveReason } from '@/vs/workbench/common/editor.js';
+import { IUntitledTextEditorModelManager } from '@/vs/workbench/services/untitled/common/untitledTextEditorService.js';
+import { IWorkingCopy, IWorkingCopySaveEvent } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
+import { IFileOperationUndoRedoInfo } from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
 
 export const ITextFileService = createDecorator<ITextFileService>('textFileService');
 

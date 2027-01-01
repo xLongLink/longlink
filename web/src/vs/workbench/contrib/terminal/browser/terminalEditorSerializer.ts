@@ -6,15 +6,15 @@
 import { isNumber, isObject } from '@vswork/core/common/types.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IEditorSerializer } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
+import { IEditorSerializer } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 import {
     type IDeserializedTerminalEditorInput,
     ISerializedTerminalEditorInput,
     ITerminalEditorService,
     ITerminalInstance
-} from './terminal.js';
-import { TerminalEditorInput } from './terminalEditorInput.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalEditorInput } from '@/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
 
 export class TerminalInputSerializer implements IEditorSerializer {
     constructor(

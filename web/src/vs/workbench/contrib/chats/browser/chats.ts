@@ -5,9 +5,9 @@ import { localize } from '@vswork/core/nls.js';
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import type { ChatRequest, WorkspaceChat } from '../../../../../protocol.js';
-import type { IWorkbenchConstructionOptions } from '../../../browser/web.api.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../../services/environment/browser/environmentService.js';
+import type { ChatRequest, WorkspaceChat } from '@/protocol.js';
+import type { IWorkbenchConstructionOptions } from '@/vs/workbench/browser/web.api.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
 
 export interface Chat {
     id: string;

@@ -20,16 +20,16 @@ import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import sinon from 'sinon';
 
-import { EditorPart } from '../../../../../../src/vs/workbench/browser/parts/editor/editorPart.js';
+import { EditorPart } from '@/vs/workbench/browser/parts/editor/editorPart.js';
 import {
     ConfigurationMigration,
     Extensions as WorkbenchExtensions,
     IConfigurationMigrationRegistry
-} from '../../../../../../src/vs/workbench/common/configuration.js';
-import { DEFAULT_EDITOR_ASSOCIATION, IUntypedEditorInput } from '../../../../../../src/vs/workbench/common/editor.js';
-import { DiffEditorInput } from '../../../../../../src/vs/workbench/common/editor/diffEditorInput.js';
-import { EditorResolverService } from '../../../../../../src/vs/workbench/services/editor/browser/editorResolverService.js';
-import { IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '@/vs/workbench/common/configuration.js';
+import { DEFAULT_EDITOR_ASSOCIATION, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
+import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
+import { EditorResolverService } from '@/vs/workbench/services/editor/browser/editorResolverService.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     diffEditorsAssociationsAgentsWindowDefault,
     diffEditorsAssociationsSettingId,
@@ -43,16 +43,16 @@ import {
     MarkdownDefaultEditorMode,
     RegisteredEditorPriority,
     ResolvedStatus
-} from '../../../../../../src/vs/workbench/services/editor/common/editorResolverService.js';
-import { IExtensionService } from '../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+} from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     createEditorPart,
     ITestInstantiationService,
     TestFileEditorInput,
     TestServiceAccessor,
     workbenchInstantiationService
-} from '../../../browser/workbenchTestServices.js';
-import { TestExtensionService, TestFileService } from '../../../common/workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { TestExtensionService, TestFileService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('EditorResolverService', () => {
     test('Agents window editor defaults use the Integrated Browser for HTML when available and follow the Markdown editor setting', () => {

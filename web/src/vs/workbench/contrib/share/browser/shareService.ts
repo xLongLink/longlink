@@ -20,9 +20,9 @@ import { ILabelService } from '@vswork/platform/label/common/label.js';
 import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { ToggleTitleBarConfigAction } from '../../../browser/parts/titlebar/titlebarActions.js';
-import { IsCompactTitleBarContext, WorkspaceFolderCountContext } from '../../../common/contextkeys.js';
-import { IShareableItem, IShareProvider, IShareService } from '../common/share.js';
+import { ToggleTitleBarConfigAction } from '@/vs/workbench/browser/parts/titlebar/titlebarActions.js';
+import { IsCompactTitleBarContext, WorkspaceFolderCountContext } from '@/vs/workbench/common/contextkeys.js';
+import { IShareableItem, IShareProvider, IShareService } from '@/vs/workbench/contrib/share/common/share.js';
 
 export const ShareProviderCountContext = new RawContextKey<number>(
     'shareProviderCount',

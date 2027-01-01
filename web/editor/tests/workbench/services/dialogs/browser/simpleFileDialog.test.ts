@@ -35,8 +35,8 @@ import {
 } from '@vswork/platform/quickinput/common/quickInput.js';
 import { TestAccessibilityService } from '@vswork/platform/tests/accessibility/common/testAccessibilityService.js';
 
-import { SimpleFileDialog } from '../../../../../../src/vs/workbench/services/dialogs/browser/simpleFileDialog.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
+import { SimpleFileDialog } from '@/vs/workbench/services/dialogs/browser/simpleFileDialog.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('SimpleFileDialog', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

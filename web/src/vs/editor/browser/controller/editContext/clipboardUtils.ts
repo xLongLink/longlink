@@ -5,15 +5,15 @@ import { generateUuid } from '@vswork/core/common/uuid.js';
 import { getPathForFile } from '@vswork/platform/dnd/browser/dnd.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { Range } from '../../../common/core/range.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
 /*---------------------------------------------------------------------------------------------
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { IViewModel } from '../../../common/viewModel.js';
-import { ViewContext } from '../../../common/viewModel/viewContext.js';
-import { toExternalVSDataTransfer } from '../../dataTransfer.js';
+import { IViewModel } from '@/vs/editor/common/viewModel.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { toExternalVSDataTransfer } from '@/vs/editor/browser/dataTransfer.js';
 
 function storeMetadataInMemory(textToCopy: string, metadata: ClipboardStoredMetadata, isFirefox: boolean): void {
     InMemoryClipboardMetadataManager.INSTANCE.set(

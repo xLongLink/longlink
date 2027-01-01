@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 
-import { Command } from '../../../../common/languages.js';
+import { Command } from '@/vs/editor/common/languages.js';
 
 export type InlineSuggestAlternativeAction = {
     label: string;

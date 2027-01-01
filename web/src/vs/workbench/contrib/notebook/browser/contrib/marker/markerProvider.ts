@@ -16,15 +16,15 @@ import { IConfigurationService } from '@vswork/platform/configuration/common/con
 import { IMarkerService, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
 import { editorErrorForeground, editorWarningForeground } from '@vswork/platform/theme/common/colorRegistry.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../../../common/contributions.js';
-import { CellUri } from '../../../common/notebookCommon.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { CellUri } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     INotebookDeltaDecoration,
     INotebookEditor,
     INotebookEditorContribution,
     NotebookOverviewRulerLane
-} from '../../notebookBrowser.js';
-import { registerNotebookContribution } from '../../notebookEditorExtensions.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { registerNotebookContribution } from '@/vs/workbench/contrib/notebook/browser/notebookEditorExtensions.js';
 
 class MarkerListProvider implements IMarkerListProvider {
     static readonly ID = 'workbench.contrib.markerListProvider';

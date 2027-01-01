@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/scm.css';
+import '@/vs/workbench/contrib/scm/browser/media/scm.css';
 import { IDragAndDropData } from '@vswork/core/browser/dnd.js';
 import { $, append, h, reset } from '@vswork/core/browser/dom.js';
 import { IActionViewItem } from '@vswork/ui/base/actionbar/actionbar.js';
@@ -112,13 +112,13 @@ import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.j
 import { asCssVariable, ColorIdentifier } from '@vswork/platform/theme/common/colorRegistry.js';
 import { IFileIconTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { IResourceLabel, ResourceLabels } from '../../../browser/labels.js';
-import { IViewPaneOptions, ViewAction, ViewPane, ViewPaneShowActions } from '../../../browser/parts/views/viewPane.js';
-import { IResourceDiffEditorInput, isResourceDiffEditorInput } from '../../../common/editor.js';
-import { IViewDescriptorService, ViewContainerLocation } from '../../../common/views.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { ScmHistoryItemResolver } from '../../multiDiffEditor/browser/scmMultiDiffSourceResolver.js';
+import { IResourceLabel, ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import { IViewPaneOptions, ViewAction, ViewPane, ViewPaneShowActions } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { IResourceDiffEditorInput, isResourceDiffEditorInput } from '@/vs/workbench/common/editor.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { ScmHistoryItemResolver } from '@/vs/workbench/contrib/multiDiffEditor/browser/scmMultiDiffSourceResolver.js';
 import {
     ISCMHistoryItem,
     ISCMHistoryItemChange,
@@ -131,7 +131,7 @@ import {
     SCMHistoryItemViewModelTreeElement,
     SCMIncomingHistoryItemId,
     SCMOutgoingHistoryItemId
-} from '../common/history.js';
+} from '@/vs/workbench/contrib/scm/common/history.js';
 import {
     HISTORY_VIEW_PANE_ID,
     ISCMProvider,
@@ -139,7 +139,7 @@ import {
     ISCMService,
     ISCMViewService,
     ViewMode
-} from '../common/scm.js';
+} from '@/vs/workbench/contrib/scm/common/scm.js';
 import {
     getSCMStructuralDiffAriaLabel,
     getSCMStructuralDiffLabel,
@@ -147,7 +147,7 @@ import {
     IStructuralDiffResourceAdapter,
     SCMStructuralDiffElement,
     StructuralDiffModel
-} from '../common/scmStructuralDiff.js';
+} from '@/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
 import {
     getHistoryItemIndex,
     historyItemHoverDefaultLabelBackground,
@@ -158,9 +158,9 @@ import {
     SWIMLANE_WIDTH,
     toHistoryItemHoverContent,
     toISCMHistoryItemViewModelArray
-} from './scmHistory.js';
-import { openStructuralDiff, SCMStructuralDiffRenderer } from './scmStructuralDiffRenderer.js';
-import { ContextKeys, shouldAlignSCMTreeIconsAndTwisties } from './scmViewPane.js';
+} from '@/vs/workbench/contrib/scm/browser/scmHistory.js';
+import { openStructuralDiff, SCMStructuralDiffRenderer } from '@/vs/workbench/contrib/scm/browser/scmStructuralDiffRenderer.js';
+import { ContextKeys, shouldAlignSCMTreeIconsAndTwisties } from '@/vs/workbench/contrib/scm/browser/scmViewPane.js';
 import {
     getHistoryItemEditorTitle,
     getProviderKey,
@@ -169,7 +169,7 @@ import {
     isSCMHistoryItemLoadMoreTreeElement,
     isSCMHistoryItemViewModelTreeElement,
     isSCMRepository
-} from './util.js';
+} from '@/vs/workbench/contrib/scm/browser/util.js';
 
 const PICK_REPOSITORY_ACTION_ID = 'workbench.scm.action.graph.pickRepository';
 const PICK_HISTORY_ITEM_REFS_ACTION_ID = 'workbench.scm.action.graph.pickHistoryItemRefs';

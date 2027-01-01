@@ -15,13 +15,13 @@ import { IEditorWorkerService } from '@vswork/editor/common/services/editorWorke
 import { IModelService } from '@vswork/editor/common/services/model.js';
 import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
 
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     ExtHostContext,
     ExtHostDocumentContentProvidersShape,
     MainContext,
     MainThreadDocumentContentProvidersShape
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadDocumentContentProviders)
 export class MainThreadDocumentContentProviders implements MainThreadDocumentContentProvidersShape {

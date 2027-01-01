@@ -11,11 +11,11 @@ import { IContextKeyService } from '@vswork/platform/contextkey/common/contextke
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ICommentService, INotebookCommentInfo } from '../../../../comments/browser/commentService.js';
-import { CommentThreadWidget } from '../../../../comments/browser/commentThreadWidget.js';
-import { ICellRange } from '../../../common/notebookRange.js';
-import { ICellViewModel, INotebookEditorDelegate } from '../../notebookBrowser.js';
-import { CellContentPart } from '../cellPart.js';
+import { ICommentService, INotebookCommentInfo } from '@/vs/workbench/contrib/comments/browser/commentService.js';
+import { CommentThreadWidget } from '@/vs/workbench/contrib/comments/browser/commentThreadWidget.js';
+import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { ICellViewModel, INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CellContentPart } from '@/vs/workbench/contrib/notebook/browser/view/cellPart.js';
 
 export class CellComments extends CellContentPart {
     // keyed by threadId

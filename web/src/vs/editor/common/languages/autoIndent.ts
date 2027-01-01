@@ -5,19 +5,19 @@
 
 import * as strings from '@vswork/core/common/strings.js';
 
-import { EditorAutoIndentStrategy } from '../config/editorOptions.js';
-import { Range } from '../core/range.js';
-import { CursorConfiguration } from '../cursorCommon.js';
-import { ITextModel } from '../model.js';
-import { IViewLineTokens } from '../tokens/lineTokens.js';
-import { IndentAction } from './languageConfiguration.js';
-import { ILanguageConfigurationService } from './languageConfigurationRegistry.js';
+import { EditorAutoIndentStrategy } from '@/vs/editor/common/config/editorOptions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { CursorConfiguration } from '@/vs/editor/common/cursorCommon.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IViewLineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
+import { IndentAction } from '@/vs/editor/common/languages/languageConfiguration.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
 import {
     IndentationContextProcessor,
     isLanguageDifferentFromLineStart,
     ProcessedIndentRulesSupport
-} from './supports/indentationLineProcessor.js';
-import { IndentConsts } from './supports/indentRules.js';
+} from '@/vs/editor/common/languages/supports/indentationLineProcessor.js';
+import { IndentConsts } from '@/vs/editor/common/languages/supports/indentRules.js';
 
 export interface IVirtualModel {
     tokenization: {

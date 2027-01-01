@@ -34,11 +34,11 @@ import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIden
 import { IUserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
 import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IEditorService } from '../../editor/common/editorService.js';
-import { IFilesConfigurationService } from '../../filesConfiguration/common/filesConfigurationService.js';
-import { IOpenSettingsOptions, IPreferencesService } from '../../preferences/common/preferences.js';
-import { ITextFileService } from '../../textfile/common/textfiles.js';
-import { IUserDataProfileService } from '../../userDataProfile/common/userDataProfile.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { IOpenSettingsOptions, IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 import {
     APPLICATION_SCOPES,
     FOLDER_SCOPES,
@@ -50,7 +50,7 @@ import {
     TASKS_DEFAULT,
     USER_STANDALONE_CONFIGURATIONS,
     WORKSPACE_STANDALONE_CONFIGURATIONS
-} from './configuration.js';
+} from '@/vs/workbench/services/configuration/common/configuration.js';
 
 export const enum ConfigurationEditingErrorCode {
     /**

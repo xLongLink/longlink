@@ -20,15 +20,15 @@ import { IDecorationOptions, ScrollType } from '@vswork/editor/common/editorComm
 import { ITextModel, ITextModelUpdateOptions } from '@vswork/editor/common/model.js';
 import { IModelService } from '@vswork/editor/common/services/model.js';
 
-import { IEditorPane } from '../../common/editor.js';
+import { IEditorPane } from '@/vs/workbench/common/editor.js';
 import {
     IApplyEditsOptions,
     IEditorPropertiesChangeData,
     IResolvedTextEditorConfiguration,
     ITextEditorConfigurationUpdate,
     TextEditorRevealType
-} from '../common/extHost.protocol.js';
-import { MainThreadDocuments } from './mainThreadDocuments.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { MainThreadDocuments } from '@/vs/workbench/api/browser/mainThreadDocuments.js';
 
 export interface IFocusTracker {
     onGainedFocus(): void;

@@ -14,7 +14,7 @@ import {
     katexContainerLatexAttributeName,
     MarkedKatexExtension,
     MarkedKatexOptions
-} from '../common/markedKatexExtension.js';
+} from '@/vs/workbench/contrib/markdown/common/markedKatexExtension.js';
 
 export class MarkedKatexSupport {
     public static getSanitizerOptions(baseConfig: {

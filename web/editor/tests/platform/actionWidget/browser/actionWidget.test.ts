@@ -15,29 +15,29 @@ import { mock, upcastPartial } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import sinon from 'sinon';
 
-import { ActionListItemKind, IActionListItem } from '../../../../../src/vs/platform/actionWidget/browser/actionList.js';
-import { ActionWidgetService, IActionWidgetService } from '../../../../../src/vs/platform/actionWidget/browser/actionWidget.js';
+import { ActionListItemKind, IActionListItem } from '@/vs/platform/actionWidget/browser/actionList.js';
+import { ActionWidgetService, IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
 import {
     actionWidgetDropdownCloseAnimation,
     withActionWidgetDropdownMotion
-} from '../../../../../src/vs/platform/actionWidget/browser/actionWidgetDropdown.js';
+} from '@/vs/platform/actionWidget/browser/actionWidgetDropdown.js';
 import {
     ACTION_WIDGET_ANIMATED_CLASS,
     ACTION_WIDGET_DROPDOWN_MOTION_CLASS,
     ACTION_WIDGET_DROPDOWN_MOTION_CLOSING_CLASS
-} from '../../../../../src/vs/platform/actionWidget/browser/actionWidgetMotion.js';
-import { IContextKeyService } from '../../../../../src/vs/platform/contextkey/common/contextkey.js';
-import { IContextViewService } from '../../../../../src/vs/platform/contextview/browser/contextView.js';
-import { ContextViewService } from '../../../../../src/vs/platform/contextview/browser/contextViewService.js';
-import { IHoverService } from '../../../../../src/vs/platform/hover/browser/hover.js';
-import { getSingletonServiceDescriptors } from '../../../../../src/vs/platform/instantiation/common/extensions.js';
-import { IKeybindingService } from '../../../../../src/vs/platform/keybinding/common/keybinding.js';
-import { ILayoutService } from '../../../../../src/vs/platform/layout/browser/layoutService.js';
-import { IOpenerService } from '../../../../../src/vs/platform/opener/common/opener.js';
-import { NullHoverService } from '../../hover/browser/nullHoverService.js';
-import { createServices, TestInstantiationService } from '../../instantiation/common/instantiationServiceMock.js';
-import { MockContextKeyService, MockKeybindingService } from '../../keybinding/common/mockKeybindingService.js';
-import { NullOpenerService } from '../../opener/common/nullOpenerService.js';
+} from '@/vs/platform/actionWidget/browser/actionWidgetMotion.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { ContextViewService } from '@/vs/platform/contextview/browser/contextViewService.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { getSingletonServiceDescriptors } from '@/vs/platform/instantiation/common/extensions.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { NullHoverService } from '@web/editor/tests/platform/hover/browser/nullHoverService.js';
+import { createServices, TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { MockContextKeyService, MockKeybindingService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
+import { NullOpenerService } from '@web/editor/tests/platform/opener/common/nullOpenerService.js';
 
 suite('ActionWidgetService', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

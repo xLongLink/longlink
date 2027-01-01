@@ -8,11 +8,11 @@ import { Event } from '@vswork/core/common/event.js';
 import { derived, IObservable } from '@vswork/core/common/observable.js';
 import { setTimeout0 } from '@vswork/core/common/platform.js';
 
-import { InlineCompletionsModel, isSuggestionInViewport } from '../../model/inlineCompletionsModel.js';
-import { InlineSuggestHint } from '../../model/inlineSuggestionItem.js';
-import { InlineCompletionEditorType } from '../../model/provideInlineCompletions.js';
-import { InlineCompletionViewData, InlineCompletionViewKind, InlineEditTabAction } from './inlineEditsViewInterface.js';
-import { InlineEditWithChanges } from './inlineEditWithChanges.js';
+import { InlineCompletionsModel, isSuggestionInViewport } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
+import { InlineSuggestHint } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineSuggestionItem.js';
+import { InlineCompletionEditorType } from '@/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
+import { InlineCompletionViewData, InlineCompletionViewKind, InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+import { InlineEditWithChanges } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditWithChanges.js';
 
 /**
  * Warning: This is not per inline edit id and gets created often.

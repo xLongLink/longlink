@@ -15,19 +15,19 @@ import { URI } from '@vswork/core/common/uri.js';
 import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ConfigurationTarget, isConfigured } from '../../../../../src/vs/platform/configuration/common/configuration.js';
+import { ConfigurationTarget, isConfigured } from '@/vs/platform/configuration/common/configuration.js';
 import {
     Extensions as ConfigurationExtensions,
     IConfigurationNode,
     IConfigurationRegistry
-} from '../../../../../src/vs/platform/configuration/common/configurationRegistry.js';
-import { ConfigurationService } from '../../../../../src/vs/platform/configuration/common/configurationService.js';
-import { IFileService } from '../../../../../src/vs/platform/files/common/files.js';
-import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
-import { FilePolicyService } from '../../../../../src/vs/platform/policy/common/filePolicyService.js';
-import { NullPolicyService } from '../../../../../src/vs/platform/policy/common/policy.js';
-import { Registry } from '../../../../../src/vs/platform/registry/common/platform.js';
-import { createInMemoryFileService } from '../../files/common/inMemoryFileService.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { ConfigurationService } from '@/vs/platform/configuration/common/configurationService.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { FilePolicyService } from '@/vs/platform/policy/common/filePolicyService.js';
+import { NullPolicyService } from '@/vs/platform/policy/common/policy.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { createInMemoryFileService } from '@web/editor/tests/platform/files/common/inMemoryFileService.js';
 
 suite('ConfigurationService.test.ts', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

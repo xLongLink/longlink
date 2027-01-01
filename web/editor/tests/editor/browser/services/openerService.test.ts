@@ -15,8 +15,8 @@ import { defaultExternalUriOpenerId, IExternalOpener } from '@vswork/platform/op
 import { NullCommandService } from '@vswork/platform/tests/commands/common/nullCommandService.js';
 import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
 
-import { OpenerService } from '../../../../../src/vs/editor/browser/services/openerService.js';
-import { TestCodeEditorService } from '../editorTestServices.js';
+import { OpenerService } from '@/vs/editor/browser/services/openerService.js';
+import { TestCodeEditorService } from '@web/editor/tests/editor/browser/editorTestServices.js';
 
 suite('OpenerService', function () {
     const themeService = new TestThemeService();

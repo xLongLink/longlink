@@ -16,22 +16,22 @@ import {
 } from '@vswork/core/common/observable.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ICodeEditor } from '../../../../../../browser/editorBrowser.js';
-import { ObservableCodeEditor, observableCodeEditor } from '../../../../../../browser/observableCodeEditor.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ObservableCodeEditor, observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
 import {
     LineSource,
     renderLines,
     RenderOptions
-} from '../../../../../../browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
-import { EditorOption } from '../../../../../../common/config/editorOptions.js';
-import { Rect } from '../../../../../../common/core/2d/rect.js';
-import { LineRange } from '../../../../../../common/core/ranges/lineRange.js';
-import { InlineCompletionHintStyle } from '../../../../../../common/languages.js';
-import { ILanguageService } from '../../../../../../common/languages/language.js';
-import { LineTokens, TokenArray } from '../../../../../../common/tokens/lineTokens.js';
-import { InlineSuggestHint } from '../../../model/inlineSuggestionItem.js';
-import { InlineCompletionEditorType } from '../../../model/provideInlineCompletions.js';
-import { IInlineEditsView, InlineEditClickEvent, InlineEditTabAction } from '../inlineEditsViewInterface.js';
+} from '@/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Rect } from '@/vs/editor/common/core/2d/rect.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { InlineCompletionHintStyle } from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { LineTokens, TokenArray } from '@/vs/editor/common/tokens/lineTokens.js';
+import { InlineSuggestHint } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineSuggestionItem.js';
+import { InlineCompletionEditorType } from '@/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
+import { IInlineEditsView, InlineEditClickEvent, InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
 import {
     getEditorBackgroundColor,
     getEditorBlendedColor,
@@ -39,8 +39,8 @@ import {
     inlineEditIndicatorPrimaryBackground,
     inlineEditIndicatorSecondaryBackground,
     inlineEditIndicatorSuccessfulBackground
-} from '../theme.js';
-import { getContentRenderWidth, maxContentWidthInRange, rectToProps } from '../utils/utils.js';
+} from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
+import { getContentRenderWidth, maxContentWidthInRange, rectToProps } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
 
 const MIN_END_OF_LINE_PADDING = 14;
 const PADDING_VERTICALLY = 0;

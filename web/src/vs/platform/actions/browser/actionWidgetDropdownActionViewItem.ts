@@ -12,11 +12,11 @@ import { IAction } from '@vswork/core/common/actions.js';
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { IActionWidgetService } from '../../actionWidget/browser/actionWidget.js';
-import { ActionWidgetDropdown, IActionWidgetDropdownOptions } from '../../actionWidget/browser/actionWidgetDropdown.js';
-import { IContextKeyService } from '../../contextkey/common/contextkey.js';
-import { IKeybindingService } from '../../keybinding/common/keybinding.js';
-import { ITelemetryService } from '../../telemetry/common/telemetry.js';
+import { IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
+import { ActionWidgetDropdown, IActionWidgetDropdownOptions } from '@/vs/platform/actionWidget/browser/actionWidgetDropdown.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 /**
  * Action view item for the custom action widget dropdown widget.

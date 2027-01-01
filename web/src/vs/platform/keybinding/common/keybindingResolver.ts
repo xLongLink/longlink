@@ -9,9 +9,9 @@ import {
     IContext,
     IContextKeyService,
     implies
-} from '../../contextkey/common/contextkey.js';
-import { IKeybindingAlias } from './keybindingsRegistry.js';
-import { ResolvedKeybindingItem } from './resolvedKeybindingItem.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { IKeybindingAlias } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { ResolvedKeybindingItem } from '@/vs/platform/keybinding/common/resolvedKeybindingItem.js';
 
 //#region resolution-result
 

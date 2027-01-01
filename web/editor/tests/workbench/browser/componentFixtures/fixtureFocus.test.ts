@@ -10,7 +10,7 @@ import { mainWindow } from '@vswork/core/browser/window.js';
 import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { applyFixtureFocus, createFixtureUserInteractionService } from './fixtureFocus.js';
+import { applyFixtureFocus, createFixtureUserInteractionService } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureFocus.js';
 
 suite('Component fixture focus', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

@@ -21,8 +21,8 @@ import {
     ReactionAction,
     ReactionActionViewItem,
     ToggleReactionsAction
-} from '../../../../../../src/vs/workbench/contrib/comments/browser/reactionsAction.js';
-import '../../../../../../src/vs/workbench/contrib/comments/browser/media/review.css';
+} from '@/vs/workbench/contrib/comments/browser/reactionsAction.js';
+import '@/vs/workbench/contrib/comments/browser/media/review.css';
 
 function getStyleRules(): CSSStyleRule[] {
     return [...mainWindow.document.styleSheets, ...mainWindow.document.adoptedStyleSheets]

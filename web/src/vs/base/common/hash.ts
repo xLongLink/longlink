@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { assert } from './assert.js';
-import { encodeHex, VSBuffer } from './buffer.js';
-import * as strings from './strings.js';
+import { assert } from '@/vs/base/common/assert.js';
+import { encodeHex, VSBuffer } from '@/vs/base/common/buffer.js';
+import * as strings from '@/vs/base/common/strings.js';
 
 type NotSyncHashable = ArrayBufferLike | ArrayBufferView;
 

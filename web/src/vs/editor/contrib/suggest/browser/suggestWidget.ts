@@ -19,19 +19,19 @@ import { Emitter, Event, PauseableEmitter } from '@vswork/core/common/event.js';
 import { DisposableStore, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
 import { clamp } from '@vswork/core/common/numbers.js';
 import * as strings from '@vswork/core/common/strings.js';
-import './media/suggest.css';
+import '@/vs/editor/contrib/suggest/browser/media/suggest.css';
 import {
     ContentWidgetPositionPreference,
     ICodeEditor,
     IContentWidget,
     IContentWidgetPosition,
     IEditorMouseEvent
-} from '../../../browser/editorBrowser.js';
-import { EmbeddedCodeEditorWidget } from '../../../browser/widget/codeEditor/embeddedCodeEditorWidget.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { IPosition } from '../../../common/core/position.js';
-import { SuggestWidgetStatus } from './suggestWidgetStatus.js';
-import '../../symbolIcons/browser/symbolIcons.js'; // The codicon symbol colors are defined here and must be loaded to get colors
+} from '@/vs/editor/browser/editorBrowser.js';
+import { EmbeddedCodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { SuggestWidgetStatus } from '@/vs/editor/contrib/suggest/browser/suggestWidgetStatus.js';
+import '@/vs/editor/contrib/symbolIcons/browser/symbolIcons.js'; // The codicon symbol colors are defined here and must be loaded to get colors
 import { status } from '@vswork/ui/base/aria/aria.js';
 import { ResizableHTMLElement } from '@vswork/ui/base/resizable/resizable.js';
 import { isWindows } from '@vswork/core/common/platform.js';
@@ -57,11 +57,11 @@ import {
 } from '@vswork/platform/theme/common/colorRegistry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { CompletionItemKinds } from '../../../common/languages.js';
-import { CompletionModel } from './completionModel.js';
-import { CompletionItem, Context as SuggestContext, suggestWidgetStatusbarMenu } from './suggest.js';
-import { canExpandCompletionItem, SuggestDetailsOverlay, SuggestDetailsWidget } from './suggestWidgetDetails.js';
-import { ItemRenderer } from './suggestWidgetRenderer.js';
+import { CompletionItemKinds } from '@/vs/editor/common/languages.js';
+import { CompletionModel } from '@/vs/editor/contrib/suggest/browser/completionModel.js';
+import { CompletionItem, Context as SuggestContext, suggestWidgetStatusbarMenu } from '@/vs/editor/contrib/suggest/browser/suggest.js';
+import { canExpandCompletionItem, SuggestDetailsOverlay, SuggestDetailsWidget } from '@/vs/editor/contrib/suggest/browser/suggestWidgetDetails.js';
+import { ItemRenderer } from '@/vs/editor/contrib/suggest/browser/suggestWidgetRenderer.js';
 
 /**
  * Suggest widget colors

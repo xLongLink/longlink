@@ -10,13 +10,13 @@ import { mainWindow } from '@vswork/core/browser/window.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import * as platform from '@vswork/core/common/platform.js';
 
-import { ViewContext } from '../../common/viewModel/viewContext.js';
-import { NavigationCommandRevealType } from '../coreCommands.js';
-import { IMouseTarget, MouseTargetType } from '../editorBrowser.js';
-import { EditorMouseEvent, EditorPointerEventFactory } from '../editorDom.js';
-import { ViewController } from '../view/viewController.js';
-import { TextAreaSyntethicEvents } from './editContext/textArea/textAreaEditContextInput.js';
-import { IPointerHandlerHelper, MouseHandler } from './mouseHandler.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { NavigationCommandRevealType } from '@/vs/editor/browser/coreCommands.js';
+import { IMouseTarget, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorMouseEvent, EditorPointerEventFactory } from '@/vs/editor/browser/editorDom.js';
+import { ViewController } from '@/vs/editor/browser/view/viewController.js';
+import { TextAreaSyntethicEvents } from '@/vs/editor/browser/controller/editContext/textArea/textAreaEditContextInput.js';
+import { IPointerHandlerHelper, MouseHandler } from '@/vs/editor/browser/controller/mouseHandler.js';
 
 /**
  * Currently only tested on iOS 13/ iPadOS.

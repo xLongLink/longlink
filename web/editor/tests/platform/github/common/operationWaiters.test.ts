@@ -11,9 +11,9 @@ import { isCancellationError } from '@vswork/core/common/errors.js';
 import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { OperationWaiters } from '../../../../../src/vs/platform/github/common/operationWaiters.js';
-import { systemRequestScheduler } from '../../../../../src/vs/platform/github/common/scheduler.js';
-import { RequestRateLimitError, RequestTimeoutError } from '../../../../../src/vs/platform/github/common/types.js';
+import { OperationWaiters } from '@/vs/platform/github/common/operationWaiters.js';
+import { systemRequestScheduler } from '@/vs/platform/github/common/scheduler.js';
+import { RequestRateLimitError, RequestTimeoutError } from '@/vs/platform/github/common/types.js';
 
 suite('Operation waiters', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

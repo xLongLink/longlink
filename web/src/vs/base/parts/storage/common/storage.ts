@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ThrottledDelayer } from '../../../common/async.js';
-import { onUnexpectedError } from '../../../common/errors.js';
-import { Event, PauseableEmitter } from '../../../common/event.js';
-import { Disposable, IDisposable } from '../../../common/lifecycle.js';
-import { parse, stringify } from '../../../common/marshalling.js';
-import { isObject, isUndefined, isUndefinedOrNull } from '../../../common/types.js';
+import { ThrottledDelayer } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event, PauseableEmitter } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { parse, stringify } from '@/vs/base/common/marshalling.js';
+import { isObject, isUndefined, isUndefinedOrNull } from '@/vs/base/common/types.js';
 
 export enum StorageHint {
     // A hint to the storage that the storage

@@ -15,8 +15,8 @@ import {
 } from '@vswork/core/common/lifecycle.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 
-import type { IPartGridRect } from './partGrid.js';
-import { unclipCells } from './partGridMotion.js';
+import type { IPartGridRect } from '@/vs/workbench/browser/parts/partGrid/partGrid.js';
+import { unclipCells } from '@/vs/workbench/browser/parts/partGrid/partGridMotion.js';
 
 /**
  * How long cards take to make way for what goes among them, and to settle,

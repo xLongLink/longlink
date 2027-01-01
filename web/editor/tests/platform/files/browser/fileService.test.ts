@@ -39,11 +39,11 @@ import {
     IFileSystemProviderWithFileAtomicWriteCapability,
     isFileSystemWatcher,
     IStat
-} from '../../../../../src/vs/platform/files/common/files.js';
-import { FileService } from '../../../../../src/vs/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '../../../../../src/vs/platform/files/common/inMemoryFilesystemProvider.js';
-import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
-import { NullFileSystemProvider } from '../common/nullFileSystemProvider.js';
+} from '@/vs/platform/files/common/files.js';
+import { FileService } from '@/vs/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { NullFileSystemProvider } from '@web/editor/tests/platform/files/common/nullFileSystemProvider.js';
 
 class BufferedWriteFileSystemProvider extends InMemoryFileSystemProvider {
     override get capabilities(): FileSystemProviderCapabilities {

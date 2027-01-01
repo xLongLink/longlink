@@ -17,7 +17,7 @@ import {
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { NotebookTextModel } from '../../common/model/notebookTextModel.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     CellEditType,
     CellUri,
@@ -26,8 +26,8 @@ import {
     NotebookCellInternalMetadata,
     NotebookExecutionState,
     NotebookTextModelWillAddRemoveEvent
-} from '../../common/notebookCommon.js';
-import { CellExecutionUpdateType, INotebookExecutionService } from '../../common/notebookExecutionService.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { CellExecutionUpdateType, INotebookExecutionService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionService.js';
 import {
     ICellExecuteUpdate,
     ICellExecutionComplete,
@@ -40,9 +40,9 @@ import {
     INotebookExecutionStateService,
     INotebookFailStateChangedEvent,
     NotebookExecutionType
-} from '../../common/notebookExecutionStateService.js';
-import { INotebookKernelService } from '../../common/notebookKernelService.js';
-import { INotebookService } from '../../common/notebookService.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookKernelService } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
 
 export class NotebookExecutionStateService extends Disposable implements INotebookExecutionStateService {
     declare _serviceBrand: undefined;

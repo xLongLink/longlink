@@ -5,7 +5,7 @@
 
 import { readUInt32BE, writeUInt32BE } from '@vswork/core/common/buffer.js';
 
-import { ContiguousMultilineTokens } from './contiguousMultilineTokens.js';
+import { ContiguousMultilineTokens } from '@/vs/editor/common/tokens/contiguousMultilineTokens.js';
 
 export class ContiguousMultilineTokensBuilder {
     public static deserialize(buff: Uint8Array): ContiguousMultilineTokens[] {

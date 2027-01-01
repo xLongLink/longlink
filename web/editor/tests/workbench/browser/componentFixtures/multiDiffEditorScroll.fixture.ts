@@ -41,9 +41,9 @@ import {
     createMultiDiffEditorFixtureDocuments,
     createMultiDiffEditorFixtureServices,
     createMultiDiffEditorFixtureWidget
-} from './editor/multiDiffEditorFixtureUtils.js';
-import { ComponentFixtureContext, defineComponentFixture, defineThemedFixtureGroup } from './fixtureUtils.js';
-import './multiDiffEditorScroll.fixture.css';
+} from '@web/editor/tests/workbench/browser/componentFixtures/editor/multiDiffEditorFixtureUtils.js';
+import { ComponentFixtureContext, defineComponentFixture, defineThemedFixtureGroup } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
+import '@web/editor/tests/workbench/browser/componentFixtures/multiDiffEditorScroll.fixture.css';
 
 type BindingPhase = 'unbound' | 'binding' | 'projecting' | 'active';
 type GeometryChangeOrdering = 'atomic' | 'lines-first' | 'offset-first';

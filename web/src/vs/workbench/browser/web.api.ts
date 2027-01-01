@@ -26,17 +26,17 @@ import type { IShellLaunchConfig } from '@vswork/platform/terminal/common/termin
 import type { TunnelProviderFeatures } from '@vswork/platform/tunnel/common/tunnel.js';
 import type { IFolderToOpen, IWorkspaceToOpen } from '@vswork/platform/window/common/window.js';
 
-import type { ChatRequest, GitRequest, GitStatus, ProcessRequest, ProcessResult, WorkspaceChat, WorkspaceProcess } from '../../../protocol.js';
-import type { IAuthenticationProvider } from '../services/authentication/common/authentication.js';
-import type { EditorGroupLayout } from '../services/editor/common/editorGroupsService.js';
-import type { DiffRequest, DiffResult, Operation, Reply } from '../../../protocol.js';
-import type { Session } from '../../../session.js';
+import type { ChatRequest, GitRequest, GitStatus, ProcessRequest, ProcessResult, WorkspaceChat, WorkspaceProcess } from '@/protocol.js';
+import type { IAuthenticationProvider } from '@/vs/workbench/services/authentication/common/authentication.js';
+import type { EditorGroupLayout } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import type { DiffRequest, DiffResult, Operation, Reply } from '@/protocol.js';
+import type { Session } from '@/session.js';
 import type {
     IEmbedderTerminalOptions,
     IEmbedderTerminalPty
-} from '../services/terminal/common/embedderTerminalService.js';
-import type { IUpdateProvider } from '../services/update/browser/updateService.js';
-import type { IURLCallbackProvider } from '../services/url/browser/urlService.js';
+} from '@/vs/workbench/services/terminal/common/embedderTerminalService.js';
+import type { IUpdateProvider } from '@/vs/workbench/services/update/browser/updateService.js';
+import type { IURLCallbackProvider } from '@/vs/workbench/services/url/browser/urlService.js';
 
 /**
  * The `IWorkbench` interface is the API facade for web embedders

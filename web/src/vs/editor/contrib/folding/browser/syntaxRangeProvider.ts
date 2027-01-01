@@ -7,10 +7,10 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { onUnexpectedExternalError } from '@vswork/core/common/errors.js';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 
-import { FoldingContext, FoldingRange, FoldingRangeProvider } from '../../../common/languages.js';
-import { ITextModel } from '../../../common/model.js';
-import { FoldingLimitReporter, RangeProvider } from './folding.js';
-import { FoldingRegions, MAX_LINE_NUMBER } from './foldingRanges.js';
+import { FoldingContext, FoldingRange, FoldingRangeProvider } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { FoldingLimitReporter, RangeProvider } from '@/vs/editor/contrib/folding/browser/folding.js';
+import { FoldingRegions, MAX_LINE_NUMBER } from '@/vs/editor/contrib/folding/browser/foldingRanges.js';
 
 export interface IFoldingRangeData extends FoldingRange {
     rank: number;

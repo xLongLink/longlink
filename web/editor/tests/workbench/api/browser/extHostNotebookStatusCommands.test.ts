@@ -14,19 +14,19 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
-import { MainThreadNotebookShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { CommandsConverter, ExtHostCommands } from '../../../../../src/vs/workbench/api/common/extHostCommands.js';
-import { ExtHostDocumentData } from '../../../../../src/vs/workbench/api/common/extHostDocumentData.js';
-import { ExtHostDocuments } from '../../../../../src/vs/workbench/api/common/extHostDocuments.js';
-import { ExtHostDocumentsAndEditors } from '../../../../../src/vs/workbench/api/common/extHostDocumentsAndEditors.js';
-import { IExtHostConsumerFileSystem } from '../../../../../src/vs/workbench/api/common/extHostFileSystemConsumer.js';
-import { ExtHostNotebookController } from '../../../../../src/vs/workbench/api/common/extHostNotebook.js';
-import { IExtHostSearch } from '../../../../../src/vs/workbench/api/common/extHostSearch.js';
-import { Disposable, NotebookCellStatusBarAlignment } from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
-import { CellKind, CellUri } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { SerializableObjectWithBuffers } from '../../../../../src/vs/workbench/services/extensions/common/proxyIdentifier.js';
-import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
+import { MainThreadNotebookShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { CommandsConverter, ExtHostCommands } from '@/vs/workbench/api/common/extHostCommands.js';
+import { ExtHostDocumentData } from '@/vs/workbench/api/common/extHostDocumentData.js';
+import { ExtHostDocuments } from '@/vs/workbench/api/common/extHostDocuments.js';
+import { ExtHostDocumentsAndEditors } from '@/vs/workbench/api/common/extHostDocumentsAndEditors.js';
+import { IExtHostConsumerFileSystem } from '@/vs/workbench/api/common/extHostFileSystemConsumer.js';
+import { ExtHostNotebookController } from '@/vs/workbench/api/common/extHostNotebook.js';
+import { IExtHostSearch } from '@/vs/workbench/api/common/extHostSearch.js';
+import { Disposable, NotebookCellStatusBarAlignment } from '@/vs/workbench/api/common/extHostTypes.js';
+import { CellKind, CellUri } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { nullExtensionDescription } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { SerializableObjectWithBuffers } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
+import { SingleProxyRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('Notebook cell status command lifetime', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

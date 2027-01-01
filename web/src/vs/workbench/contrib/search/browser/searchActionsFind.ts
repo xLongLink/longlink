@@ -18,24 +18,24 @@ import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindings
 import { IListService, WorkbenchCompressibleAsyncDataTree } from '@vswork/platform/list/browser/listService.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IsSessionsWindowContext } from '../../../common/contextkeys.js';
-import { ViewContainerLocation } from '../../../common/views.js';
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IPaneCompositePartService } from '../../../services/panecomposite/browser/panecomposite.js';
-import { resolveResourcesForSearchIncludes } from '../../../services/search/common/queryBuilder.js';
-import { ISearchConfiguration, ISearchConfigurationProperties } from '../../../services/search/common/search.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { ExplorerViewPaneContainer } from '../../files/browser/explorerViewlet.js';
-import { getMultiSelectedResources, IExplorerService } from '../../files/browser/files.js';
+import { IsSessionsWindowContext } from '@/vs/workbench/common/contextkeys.js';
+import { ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { resolveResourcesForSearchIncludes } from '@/vs/workbench/services/search/common/queryBuilder.js';
+import { ISearchConfiguration, ISearchConfigurationProperties } from '@/vs/workbench/services/search/common/search.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { ExplorerViewPaneContainer } from '@/vs/workbench/contrib/files/browser/explorerViewlet.js';
+import { getMultiSelectedResources, IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
 import {
     ExplorerFolderContext,
     ExplorerRootContext,
     FilesExplorerFocusCondition,
     VIEWLET_ID as VIEWLET_ID_FILES
-} from '../../files/common/files.js';
-import * as SearchEditorConstants from '../../searchEditor/browser/constants.js';
-import * as Constants from '../common/constants.js';
+} from '@/vs/workbench/contrib/files/common/files.js';
+import * as SearchEditorConstants from '@/vs/workbench/contrib/searchEditor/browser/constants.js';
+import * as Constants from '@/vs/workbench/contrib/search/common/constants.js';
 import {
     category,
     findInFilesCommand,
@@ -43,8 +43,8 @@ import {
     getSearchView,
     IFindInFilesArgs,
     openSearchView
-} from './searchActionsBase.js';
-import { forcedExpandRecursively } from './searchActionsTopBar.js';
+} from '@/vs/workbench/contrib/search/browser/searchActionsBase.js';
+import { forcedExpandRecursively } from '@/vs/workbench/contrib/search/browser/searchActionsTopBar.js';
 import {
     ISearchResult,
     ISearchTreeFileMatch,
@@ -52,7 +52,7 @@ import {
     isSearchTreeFileMatch,
     isSearchTreeMatch,
     RenderableMatch
-} from './searchTreeModel/searchTreeCommon.js';
+} from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
 
 registerAction2(
     class RestrictSearchToFolderAction extends Action2 {

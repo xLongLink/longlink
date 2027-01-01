@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CursorColumns } from '../core/cursorColumns.js';
-import { Range } from '../core/range.js';
-import { Selection } from '../core/selection.js';
-import { ICommand, ICursorStateComputerData, IEditOperationBuilder } from '../editorCommon.js';
-import { ITextModel } from '../model.js';
-import { ReplaceCommand, ReplaceOvertypeCommand } from './replaceCommand.js';
+import { CursorColumns } from '@/vs/editor/common/core/cursorColumns.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { ICommand, ICursorStateComputerData, IEditOperationBuilder } from '@/vs/editor/common/editorCommon.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ReplaceCommand, ReplaceOvertypeCommand } from '@/vs/editor/common/commands/replaceCommand.js';
 
 export class ColumnSelectionPasteCommand implements ICommand {
     constructor(

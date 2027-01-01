@@ -14,15 +14,15 @@ import {
     HorizontalRange,
     ILinesVisibleRangesRequest,
     LineVisibleRanges
-} from '../../../../../src/vs/editor/browser/view/renderingContext.js';
-import { IViewLinesTextRenderer, ViewLines } from '../../../../../src/vs/editor/browser/viewParts/viewLines/viewLines.js';
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
-import { ViewportData } from '../../../../../src/vs/editor/common/viewLayout/viewLinesViewportData.js';
-import { ViewContext } from '../../../../../src/vs/editor/common/viewModel/viewContext.js';
-import { ViewModel } from '../../../../../src/vs/editor/common/viewModel/viewModelImpl.js';
-import { testViewModel } from '../viewModel/testViewModel.js';
+} from '@/vs/editor/browser/view/renderingContext.js';
+import { IViewLinesTextRenderer, ViewLines } from '@/vs/editor/browser/viewParts/viewLines/viewLines.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { ViewModel } from '@/vs/editor/common/viewModel/viewModelImpl.js';
+import { testViewModel } from '@web/editor/tests/editor/browser/viewModel/testViewModel.js';
 
 suite('ViewLines', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

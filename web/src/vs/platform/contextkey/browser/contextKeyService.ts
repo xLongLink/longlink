@@ -21,9 +21,9 @@ import { TernarySearchTree } from '@vswork/core/common/ternarySearchTree.js';
 import { isUriComponents, URI, UriComponents } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { CommandsRegistry } from '../../commands/common/commands.js';
-import { ConfigurationTarget, IConfigurationService } from '../../configuration/common/configuration.js';
-import { ServicesAccessor } from '../../instantiation/common/instantiation.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 import {
     ContextKeyExpression,
     ContextKeyInfo,
@@ -36,8 +36,8 @@ import {
     IReadableSet,
     IScopedContextKeyService,
     RawContextKey
-} from '../common/contextkey.js';
-import { InputFocusedContext } from '../common/contextkeys.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { InputFocusedContext } from '@/vs/platform/contextkey/common/contextkeys.js';
 
 const KEYBINDING_CONTEXT_ATTR = 'data-keybinding-context';
 

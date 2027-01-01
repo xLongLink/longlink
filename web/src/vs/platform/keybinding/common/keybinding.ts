@@ -9,10 +9,10 @@ import { Keybinding, ResolvedKeybinding } from '@vswork/core/common/keybindings.
 import { KeyCode } from '@vswork/core/common/keyCodes.js';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { IContextKeyService, IContextKeyServiceTarget } from '../../contextkey/common/contextkey.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { ResolutionResult } from './keybindingResolver.js';
-import { ResolvedKeybindingItem } from './resolvedKeybindingItem.js';
+import { IContextKeyService, IContextKeyServiceTarget } from '@/vs/platform/contextkey/common/contextkey.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ResolutionResult } from '@/vs/platform/keybinding/common/keybindingResolver.js';
+import { ResolvedKeybindingItem } from '@/vs/platform/keybinding/common/resolvedKeybindingItem.js';
 
 export interface IUserFriendlyKeybinding {
     key: string;

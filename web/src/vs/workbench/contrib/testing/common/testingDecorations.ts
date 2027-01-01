@@ -11,7 +11,7 @@ import { Position } from '@vswork/editor/common/core/position.js';
 import { IModelDeltaDecoration } from '@vswork/editor/common/model.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { ITestMessage } from './testTypes.js';
+import { ITestMessage } from '@/vs/workbench/contrib/testing/common/testTypes.js';
 
 export interface ITestingDecorationsService {
     _serviceBrand: undefined;

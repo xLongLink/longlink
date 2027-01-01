@@ -25,13 +25,13 @@ import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { EditorInputCapabilities, IEditorOpenContext } from '../../common/editor.js';
-import { EditorInput } from '../../common/editor/editorInput.js';
-import { IEditorGroup } from '../../services/editor/common/editorGroupsService.js';
-import { EditorPane } from '../parts/editor/editorPane.js';
-import { accessibilityHelpCommandId, appearanceCustomizationVerbositySettingKey } from './appearanceCustomization.js';
-import { AppearanceCustomizationControl, IAppearanceCustomizationOptions } from './appearanceCustomizationModel.js';
-import { AppearanceEditorWidget, IAppearanceEditorState } from './appearanceEditorWidget.js';
+import { EditorInputCapabilities, IEditorOpenContext } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
+import { accessibilityHelpCommandId, appearanceCustomizationVerbositySettingKey } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomization.js';
+import { AppearanceCustomizationControl, IAppearanceCustomizationOptions } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
+import { AppearanceEditorWidget, IAppearanceEditorState } from '@/vs/workbench/browser/appearanceCustomization/appearanceEditorWidget.js';
 
 export interface IAppearanceEditorInputOptions {
     readonly title: string;

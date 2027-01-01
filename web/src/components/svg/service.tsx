@@ -1,6 +1,6 @@
 import { amber } from '@xlonglink/core/brand';
 
-import { Sketch } from './sketch';
+import { Sketch } from '@/components/svg/sketch';
 
 export function ServiceSketch() {
     return (

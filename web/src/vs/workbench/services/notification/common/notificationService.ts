@@ -34,7 +34,7 @@ import {
 } from '@vswork/platform/notification/common/notificationTelemetry.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { ChoiceAction, NotificationChangeType, NotificationsModel } from '../../../common/notifications.js';
+import { ChoiceAction, NotificationChangeType, NotificationsModel } from '@/vs/workbench/common/notifications.js';
 
 export class NotificationService extends Disposable implements INotificationService {
     declare readonly _serviceBrand: undefined;

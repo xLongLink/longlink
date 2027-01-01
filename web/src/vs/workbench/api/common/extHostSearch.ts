@@ -11,7 +11,7 @@ import { createDecorator } from '@vswork/platform/instantiation/common/instantia
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
-import { FileSearchManager } from '../../services/search/common/fileSearchManager.js';
+import { FileSearchManager } from '@/vs/workbench/services/search/common/fileSearchManager.js';
 import {
     IAITextQuery,
     IFileQuery,
@@ -22,15 +22,15 @@ import {
     IRawTextQuery,
     ISearchCompleteStats,
     ITextQuery
-} from '../../services/search/common/search.js';
+} from '@/vs/workbench/services/search/common/search.js';
 import {
     OldFileSearchProviderConverter,
     OldTextSearchProviderConverter
-} from '../../services/search/common/searchExtConversionTypes.js';
-import { TextSearchManager } from '../../services/search/common/textSearchManager.js';
-import { ExtHostSearchShape, MainContext, MainThreadSearchShape } from './extHost.protocol.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
-import { IURITransformerService } from './extHostUriTransformerService.js';
+} from '@/vs/workbench/services/search/common/searchExtConversionTypes.js';
+import { TextSearchManager } from '@/vs/workbench/services/search/common/textSearchManager.js';
+import { ExtHostSearchShape, MainContext, MainThreadSearchShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
+import { IURITransformerService } from '@/vs/workbench/api/common/extHostUriTransformerService.js';
 
 export interface IExtHostSearch extends ExtHostSearchShape {
     registerTextSearchProviderOld(scheme: string, provider: vscode.TextSearchProvider): IDisposable;

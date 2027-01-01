@@ -22,8 +22,8 @@ import { FileService } from '@vswork/platform/files/common/fileService.js';
 import { InMemoryFileSystemProvider } from '@vswork/platform/files/common/inMemoryFilesystemProvider.js';
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 
-import { FileSystemFileSearchProvider } from '../../../../../../src/vs/workbench/services/search/common/fileSystemFileSearchProvider.js';
-import { IFileQuery, QueryType } from '../../../../../../src/vs/workbench/services/search/common/search.js';
+import { FileSystemFileSearchProvider } from '@/vs/workbench/services/search/common/fileSystemFileSearchProvider.js';
+import { IFileQuery, QueryType } from '@/vs/workbench/services/search/common/search.js';
 
 suite('FileSystemFileSearchProvider', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

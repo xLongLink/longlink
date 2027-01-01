@@ -17,15 +17,15 @@ import { ILogService } from '@vswork/platform/log/common/log.js';
 import {
     CopyOptions,
     InMemoryClipboardMetadataManager
-} from '../../../browser/controller/editContext/clipboardUtils.js';
-import { NativeEditContextRegistry } from '../../../browser/controller/editContext/native/nativeEditContextRegistry.js';
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { Command, EditorAction, MultiCommand, registerEditorAction } from '../../../browser/editorExtensions.js';
-import { ICodeEditorService } from '../../../browser/services/codeEditorService.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { Handler } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { CopyPasteController } from '../../dropOrPasteInto/browser/copyPasteController.js';
+} from '@/vs/editor/browser/controller/editContext/clipboardUtils.js';
+import { NativeEditContextRegistry } from '@/vs/editor/browser/controller/editContext/native/nativeEditContextRegistry.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { Command, EditorAction, MultiCommand, registerEditorAction } from '@/vs/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Handler } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { CopyPasteController } from '@/vs/editor/contrib/dropOrPasteInto/browser/copyPasteController.js';
 
 const CLIPBOARD_CONTEXT_MENU_GROUP = '9_cutcopypaste';
 

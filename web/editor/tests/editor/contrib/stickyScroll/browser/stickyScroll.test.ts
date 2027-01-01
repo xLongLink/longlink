@@ -15,27 +15,27 @@ import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptor
 import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
 import { ILogService, NullLogService } from '@vswork/platform/log/common/log.js';
 
-import { EditorOption } from '../../../../../../src/vs/editor/common/config/editorOptions.js';
-import { DocumentSymbol, SymbolKind } from '../../../../../../src/vs/editor/common/languages.js';
-import { ILanguageConfigurationService } from '../../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { DocumentSymbol, SymbolKind } from '@/vs/editor/common/languages.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
 import {
     ILanguageFeatureDebounceService,
     LanguageFeatureDebounceService
-} from '../../../../../../src/vs/editor/common/services/languageFeatureDebounce.js';
-import { ILanguageFeaturesService } from '../../../../../../src/vs/editor/common/services/languageFeatures.js';
-import { LanguageFeaturesService } from '../../../../../../src/vs/editor/common/services/languageFeaturesService.js';
+} from '@/vs/editor/common/services/languageFeatureDebounce.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFeaturesService.js';
 import {
     IOutlineModelService,
     OutlineModelService
-} from '../../../../../../src/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
-import { StickyScrollController } from '../../../../../../src/vs/editor/contrib/stickyScroll/browser/stickyScrollController.js';
+} from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
+import { StickyScrollController } from '@/vs/editor/contrib/stickyScroll/browser/stickyScrollController.js';
 import {
     StickyLineCandidate,
     StickyLineCandidateProvider
-} from '../../../../../../src/vs/editor/contrib/stickyScroll/browser/stickyScrollProvider.js';
-import { withAsyncTestCodeEditor } from '../../../browser/testCodeEditor.js';
-import { TestLanguageConfigurationService } from '../../../common/modes/testLanguageConfigurationService.js';
-import { createTextModel } from '../../../common/testTextModel.js';
+} from '@/vs/editor/contrib/stickyScroll/browser/stickyScrollProvider.js';
+import { withAsyncTestCodeEditor } from '@web/editor/tests/editor/browser/testCodeEditor.js';
+import { TestLanguageConfigurationService } from '@web/editor/tests/editor/common/modes/testLanguageConfigurationService.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
 
 suite('Sticky Scroll Tests', () => {
     const disposables = new DisposableStore();

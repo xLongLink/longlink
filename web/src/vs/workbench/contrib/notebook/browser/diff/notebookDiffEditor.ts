@@ -34,7 +34,7 @@ import {
 } from '@vswork/platform/theme/common/colorRegistry.js';
 import { IThemeService, registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
 
-import { EditorPane } from '../../../../browser/parts/editor/editorPane.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
 import {
     EditorPaneSelectionChangeReason,
     EditorPaneSelectionCompareResult,
@@ -44,19 +44,19 @@ import {
     IEditorPaneSelectionChangeEvent,
     IEditorPaneWithScrolling,
     IEditorPaneWithSelection
-} from '../../../../common/editor.js';
-import { IEditorGroup } from '../../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
+} from '@/vs/workbench/common/editor.js';
+import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     CellUri,
     INotebookDiffEditorModel,
     NOTEBOOK_DIFF_EDITOR_ID,
     NotebookSetting
-} from '../../common/notebookCommon.js';
-import { NotebookDiffEditorInput } from '../../common/notebookDiffEditorInput.js';
-import { cellIndexesToRanges, cellRangesToIndexes } from '../../common/notebookRange.js';
-import { INotebookService } from '../../common/notebookService.js';
-import { INotebookEditorWorkerService } from '../../common/services/notebookWorkerService.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { NotebookDiffEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookDiffEditorInput.js';
+import { cellIndexesToRanges, cellRangesToIndexes } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { INotebookEditorWorkerService } from '@/vs/workbench/contrib/notebook/common/services/notebookWorkerService.js';
 import {
     CellEditState,
     ICellOutputViewModel,
@@ -65,27 +65,27 @@ import {
     IInsetRenderOutput,
     INotebookEditorCreationOptions,
     INotebookEditorOptions
-} from '../notebookBrowser.js';
-import { getDefaultNotebookCreationOptions } from '../notebookEditorWidget.js';
-import { NotebookOptions } from '../notebookOptions.js';
-import { NotebookLayoutInfo } from '../notebookViewEvents.js';
-import { BackLayerWebView, INotebookDelegateForWebview } from '../view/renderers/backLayerWebView.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { getDefaultNotebookCreationOptions } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { NotebookOptions } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
+import { NotebookLayoutInfo } from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
+import { BackLayerWebView, INotebookDelegateForWebview } from '@/vs/workbench/contrib/notebook/browser/view/renderers/backLayerWebView.js';
 import {
     DiffElementCellViewModelBase,
     IDiffElementViewModelBase,
     SideBySideDiffElementViewModel
-} from './diffElementViewModel.js';
-import { DiffNestedCellViewModel } from './diffNestedCellViewModel.js';
-import { DiffEditorHeightCalculatorService, IDiffEditorHeightCalculatorService } from './editorHeightCalculator.js';
-import { NotebookDiffEditorEventDispatcher, NotebookDiffLayoutChangedEvent } from './eventDispatcher.js';
-import { NotebookInlineDiffWidget } from './inlineDiff/notebookInlineDiffWidget.js';
+} from '@/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
+import { DiffNestedCellViewModel } from '@/vs/workbench/contrib/notebook/browser/diff/diffNestedCellViewModel.js';
+import { DiffEditorHeightCalculatorService, IDiffEditorHeightCalculatorService } from '@/vs/workbench/contrib/notebook/browser/diff/editorHeightCalculator.js';
+import { NotebookDiffEditorEventDispatcher, NotebookDiffLayoutChangedEvent } from '@/vs/workbench/contrib/notebook/browser/diff/eventDispatcher.js';
+import { NotebookInlineDiffWidget } from '@/vs/workbench/contrib/notebook/browser/diff/inlineDiff/notebookInlineDiffWidget.js';
 import {
     DIFF_CELL_MARGIN,
     DiffSide,
     IDiffCellInfo,
     INotebookDiffViewModel,
     INotebookTextDiffEditor
-} from './notebookDiffEditorBrowser.js';
+} from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
 import {
     CellDiffPlaceholderRenderer,
     CellDiffSideBySideRenderer,
@@ -93,9 +93,9 @@ import {
     NotebookCellTextDiffListDelegate,
     NotebookDocumentMetadataDiffRenderer,
     NotebookTextDiffList
-} from './notebookDiffList.js';
-import { NotebookDiffOverviewRuler } from './notebookDiffOverviewRuler.js';
-import { NotebookDiffViewModel } from './notebookDiffViewModel.js';
+} from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffList.js';
+import { NotebookDiffOverviewRuler } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffOverviewRuler.js';
+import { NotebookDiffViewModel } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffViewModel.js';
 
 const $ = DOM.$;
 

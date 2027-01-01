@@ -5,7 +5,7 @@
 
 import { ArrayQueue } from '@vswork/core/common/arrays.js';
 
-import { TextEditInfo } from './beforeEditPositionMapper.js';
+import { TextEditInfo } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/beforeEditPositionMapper.js';
 import {
     Length,
     lengthAdd,
@@ -15,7 +15,7 @@ import {
     lengthToObj,
     lengthZero,
     sumLengths
-} from './length.js';
+} from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/length.js';
 
 export function combineTextEditInfos(
     textEditInfoFirst: TextEditInfo[],

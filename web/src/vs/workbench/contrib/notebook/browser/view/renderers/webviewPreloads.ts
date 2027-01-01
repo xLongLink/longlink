@@ -8,8 +8,8 @@ import type { IDisposable } from '@vswork/core/common/lifecycle.js';
 import type { NotebookCellOutputTransferData } from '@vswork/platform/dnd/browser/dnd.js';
 import type * as rendererApi from 'vscode-notebook-renderer';
 
-import type { NotebookCellMetadata } from '../../../common/notebookCommon.js';
-import type * as webviewMessages from './webviewMessages.js';
+import type { NotebookCellMetadata } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import type * as webviewMessages from '@/vs/workbench/contrib/notebook/browser/view/renderers/webviewMessages.js';
 
 // !! IMPORTANT !! ----------------------------------------------------------------------------------
 // import { RenderOutputType } from 'vs/workbench/contrib/notebook/browser/notebookBrowser';

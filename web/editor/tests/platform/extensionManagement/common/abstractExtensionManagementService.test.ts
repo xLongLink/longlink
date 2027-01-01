@@ -10,13 +10,13 @@ import { marked } from '@vswork/core/common/marked/marked.js';
 import { isWeb } from '@vswork/core/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { CommontExtensionManagementService } from '../../../../../src/vs/platform/extensionManagement/common/abstractExtensionManagementService.js';
+import { CommontExtensionManagementService } from '@/vs/platform/extensionManagement/common/abstractExtensionManagementService.js';
 import {
     IAllowedExtensionsService,
     IGalleryExtension
-} from '../../../../../src/vs/platform/extensionManagement/common/extensionManagement.js';
-import { TargetPlatform } from '../../../../../src/vs/platform/extensions/common/extensions.js';
-import { IProductService } from '../../../../../src/vs/platform/product/common/productService.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
+import { TargetPlatform } from '@/vs/platform/extensions/common/extensions.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
 
 suite('CommontExtensionManagementService - canInstall', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

@@ -16,10 +16,10 @@ import { IMarkdownRendererService } from '@vswork/platform/markdown/browser/mark
 import { isHighContrast } from '@vswork/platform/theme/common/theme.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ICodeEditor, IOverlayWidget, IOverlayWidgetPosition } from '../../../browser/editorBrowser.js';
-import { getEditorMarkdownSanitizerConfig } from '../../../browser/editorMarkdownSanitizer.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { CompletionItem } from './suggest.js';
+import { ICodeEditor, IOverlayWidget, IOverlayWidgetPosition } from '@/vs/editor/browser/editorBrowser.js';
+import { getEditorMarkdownSanitizerConfig } from '@/vs/editor/browser/editorMarkdownSanitizer.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { CompletionItem } from '@/vs/editor/contrib/suggest/browser/suggest.js';
 
 export function canExpandCompletionItem(item: CompletionItem | undefined): boolean {
     return (

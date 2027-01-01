@@ -6,13 +6,13 @@
 import { BugIndicatingError } from '@vswork/core/common/errors.js';
 import * as strings from '@vswork/core/common/strings.js';
 
-import { CursorColumns } from '../core/cursorColumns.js';
-import { IPosition, Position } from '../core/position.js';
-import { Range } from '../core/range.js';
+import { CursorColumns } from '@/vs/editor/common/core/cursorColumns.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
 import {
     ILanguageConfigurationService,
     ResolvedLanguageConfiguration
-} from '../languages/languageConfigurationRegistry.js';
+} from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
 import {
     BracketGuideOptions,
     HorizontalGuidesState,
@@ -20,10 +20,10 @@ import {
     IGuidesTextModelPart,
     IndentGuide,
     IndentGuideHorizontalLine
-} from '../textModelGuides.js';
-import type { TextModel } from './textModel.js';
-import { TextModelPart } from './textModelPart.js';
-import { computeIndentLevel } from './utils.js';
+} from '@/vs/editor/common/textModelGuides.js';
+import type { TextModel } from '@/vs/editor/common/model/textModel.js';
+import { TextModelPart } from '@/vs/editor/common/model/textModelPart.js';
+import { computeIndentLevel } from '@/vs/editor/common/model/utils.js';
 
 export class GuidesTextModelPart extends TextModelPart implements IGuidesTextModelPart {
     constructor(

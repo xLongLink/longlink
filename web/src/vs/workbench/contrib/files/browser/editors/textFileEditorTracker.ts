@@ -11,16 +11,16 @@ import { Schemas } from '@vswork/core/common/network.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
 
-import { IWorkbenchContribution } from '../../../../common/contributions.js';
-import { DEFAULT_EDITOR_ASSOCIATION } from '../../../../common/editor.js';
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
-import { IFilesConfigurationService } from '../../../../services/filesConfiguration/common/filesConfigurationService.js';
-import { IHostService } from '../../../../services/host/browser/host.js';
-import { ILifecycleService } from '../../../../services/lifecycle/common/lifecycle.js';
-import { ITextFileService, TextFileEditorModelState } from '../../../../services/textfile/common/textfiles.js';
-import { UntitledTextEditorInput } from '../../../../services/untitled/common/untitledTextEditorInput.js';
-import { IWorkingCopyEditorService } from '../../../../services/workingCopy/common/workingCopyEditorService.js';
-import { FILE_EDITOR_INPUT_ID } from '../../common/files.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { DEFAULT_EDITOR_ASSOCIATION } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { ITextFileService, TextFileEditorModelState } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { UntitledTextEditorInput } from '@/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
+import { IWorkingCopyEditorService } from '@/vs/workbench/services/workingCopy/common/workingCopyEditorService.js';
+import { FILE_EDITOR_INPUT_ID } from '@/vs/workbench/contrib/files/common/files.js';
 
 export class TextFileEditorTracker extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.textFileEditorTracker';

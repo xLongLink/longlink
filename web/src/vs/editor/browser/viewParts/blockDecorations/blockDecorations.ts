@@ -4,12 +4,12 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
-import './blockDecorations.css';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import * as viewEvents from '../../../common/viewEvents.js';
-import { ViewContext } from '../../../common/viewModel/viewContext.js';
-import { RenderingContext, RestrictedRenderingContext } from '../../view/renderingContext.js';
-import { ViewPart } from '../../view/viewPart.js';
+import '@/vs/editor/browser/viewParts/blockDecorations/blockDecorations.css';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { RenderingContext, RestrictedRenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
+import { ViewPart } from '@/vs/editor/browser/view/viewPart.js';
 
 export class BlockDecorations extends ViewPart {
     public domNode: FastDomNode<HTMLElement>;

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as marked from './marked/marked.js';
+import * as marked from '@/vs/base/common/marked/marked.js';
 
 export interface IMarkdownEdit {
     readonly start: number;

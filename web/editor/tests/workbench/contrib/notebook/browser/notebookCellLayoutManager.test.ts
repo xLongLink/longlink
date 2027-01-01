@@ -7,13 +7,13 @@ import * as assert from 'assert';
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ICellViewModel } from '../../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookCellLayoutManager } from '../../../../../../src/vs/workbench/contrib/notebook/browser/notebookCellLayoutManager.js';
-import { NotebookEditorWidget } from '../../../../../../src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
-import { INotebookCellList } from '../../../../../../src/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
-import { NotebookViewModel } from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
-import { INotebookLoggingService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
-import { ICellRange } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookCellLayoutManager } from '@/vs/workbench/contrib/notebook/browser/notebookCellLayoutManager.js';
+import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { INotebookCellList } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
+import { NotebookViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
 
 suite('NotebookCellLayoutManager', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -9,18 +9,18 @@ import { IAction } from '@vswork/core/common/actions.js';
 import { disposableTimeout } from '@vswork/core/common/async.js';
 import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import './actionWidget.css';
+import '@/vs/platform/actionWidget/browser/actionWidget.css';
 import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
 import { IListAccessibilityProvider } from '@vswork/ui/base/list/listWidget.js';
 import { localize, localize2 } from '@vswork/core/nls.js';
 
-import { Action2, registerAction2 } from '../../actions/common/actions.js';
-import { ContextKeyExpr, IContextKeyService, RawContextKey } from '../../contextkey/common/contextkey.js';
-import { IContextViewService } from '../../contextview/browser/contextView.js';
-import { InstantiationType, registerSingleton } from '../../instantiation/common/extensions.js';
-import { createDecorator, IInstantiationService, ServicesAccessor } from '../../instantiation/common/instantiation.js';
-import { KeybindingWeight } from '../../keybinding/common/keybindingsRegistry.js';
-import { inputActiveOptionBackground, registerColor } from '../../theme/common/colorRegistry.js';
+import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { ContextKeyExpr, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { createDecorator, IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { inputActiveOptionBackground, registerColor } from '@/vs/platform/theme/common/colorRegistry.js';
 import {
     acceptSelectedActionCommand,
     ActionList,
@@ -29,12 +29,12 @@ import {
     IActionListOptions,
     IActionListUpdateOptions,
     previewSelectedActionCommand
-} from './actionList.js';
+} from '@/vs/platform/actionWidget/browser/actionList.js';
 import {
     ACTION_WIDGET_ANIMATED_CLASS,
     ACTION_WIDGET_DROPDOWN_MOTION_CLASS,
     finishActionWidgetOpeningAnimation
-} from './actionWidgetMotion.js';
+} from '@/vs/platform/actionWidget/browser/actionWidgetMotion.js';
 
 registerColor(
     'actionBar.toggledBackground',

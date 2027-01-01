@@ -36,10 +36,10 @@ import { withGitHubCredentialDeadline } from '@vswork/platform/github/common/git
 import { RequestError, RequestErrorKind } from '@vswork/platform/github/common/types.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { IAuthenticationAccessService } from '../../services/authentication/browser/authenticationAccessService.js';
-import { AuthenticationSession, IAuthenticationService } from '../../services/authentication/common/authentication.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { IWorkbenchGitHubService } from '../../services/github/common/githubService.js';
+import { IAuthenticationAccessService } from '@/vs/workbench/services/authentication/browser/authenticationAccessService.js';
+import { AuthenticationSession, IAuthenticationService } from '@/vs/workbench/services/authentication/common/authentication.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { IWorkbenchGitHubService } from '@/vs/workbench/services/github/common/githubService.js';
 import {
     GitHubErrorCodeDto,
     GitHubResultDto,
@@ -48,7 +48,7 @@ import {
     IGitHubGistDto,
     MainContext,
     MainThreadGitHubShape
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 /** The internal module binds only GitHub.com sessions; Enterprise sessions are not selectable. */
 const gitHubProviderId = 'github';

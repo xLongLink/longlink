@@ -11,19 +11,19 @@ import { ILogService } from '@vswork/platform/log/common/log.js';
 import { IMarkerService } from '@vswork/platform/markers/common/markers.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { EditorInputCapabilities, GroupIdentifier, IEditorIdentifier, SaveReason } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { EditorInputCapabilities, GroupIdentifier, IEditorIdentifier, SaveReason } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     AutoSaveDisabledReason,
     AutoSaveMode,
     IFilesConfigurationService
-} from '../../../services/filesConfiguration/common/filesConfigurationService.js';
-import { IHostService } from '../../../services/host/browser/host.js';
-import { IWorkingCopy, WorkingCopyCapabilities } from '../../../services/workingCopy/common/workingCopy.js';
-import { IWorkingCopyService } from '../../../services/workingCopy/common/workingCopyService.js';
+} from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IWorkingCopy, WorkingCopyCapabilities } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
 
 export class EditorAutoSave extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.editorAutoSave';

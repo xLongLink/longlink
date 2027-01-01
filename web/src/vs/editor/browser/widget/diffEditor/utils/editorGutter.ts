@@ -17,9 +17,9 @@ import {
     transaction
 } from '@vswork/core/common/observable.js';
 
-import { LineRange } from '../../../../common/core/ranges/lineRange.js';
-import { OffsetRange } from '../../../../common/core/ranges/offsetRange.js';
-import { CodeEditorWidget } from '../../codeEditor/codeEditorWidget.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
 
 export class EditorGutter<T extends IGutterItemInfo = IGutterItemInfo> extends Disposable {
     private readonly scrollTop;

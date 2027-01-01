@@ -23,9 +23,9 @@ import {
     IMatchEditorOptions,
     IUntypedEditorInput,
     SideBySideEditor
-} from '../editor.js';
-import { EditorInput } from './editorInput.js';
-import { SideBySideEditorInput } from './sideBySideEditorInput.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
 
 const EditorOpenPositioning = { LEFT: 'left', RIGHT: 'right', FIRST: 'first', LAST: 'last' };
 

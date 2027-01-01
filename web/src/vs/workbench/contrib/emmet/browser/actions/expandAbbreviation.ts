@@ -10,8 +10,8 @@ import { MenuId } from '@vswork/platform/actions/common/actions.js';
 import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { IsSessionsWindowContext } from '../../../../common/contextkeys.js';
-import { EmmetEditorAction } from '../emmetActions.js';
+import { IsSessionsWindowContext } from '@/vs/workbench/common/contextkeys.js';
+import { EmmetEditorAction } from '@/vs/workbench/contrib/emmet/browser/emmetActions.js';
 
 class ExpandAbbreviationAction extends EmmetEditorAction {
     constructor() {

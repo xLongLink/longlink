@@ -22,21 +22,21 @@ import {
 } from '@vswork/platform/terminal/common/terminal.js';
 import type { Terminal } from '@xterm/xterm';
 
-import { AppearanceCustomizationSettings } from '../../../../browser/appearanceCustomization/appearanceCustomizationModel.js';
+import { AppearanceCustomizationSettings } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
 import {
     AccessibilityVerbositySettingId,
     accessibleViewCurrentProviderId,
     accessibleViewIsShown
-} from '../../../accessibility/browser/accessibilityConfiguration.js';
-import { AccessibilityCommandId } from '../../../accessibility/common/accessibilityCommands.js';
-import { ITerminalInstance, IXtermTerminal } from '../../../terminal/browser/terminal.js';
-import { TerminalCommandId } from '../../../terminal/common/terminal.js';
-import { TerminalHistoryCommandId } from '../../history/common/terminal.history.js';
-import { TerminalLinksCommandId } from '../../links/common/terminal.links.js';
-import { TerminalSuggestCommandId } from '../../suggest/common/terminal.suggest.js';
-import { TerminalSuggestSettingId } from '../../suggest/common/terminalSuggestConfiguration.js';
-import { TerminalAccessibilityCommandId } from '../common/terminal.accessibility.js';
-import { TerminalAccessibilitySettingId } from '../common/terminalAccessibilityConfiguration.js';
+} from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { AccessibilityCommandId } from '@/vs/workbench/contrib/accessibility/common/accessibilityCommands.js';
+import { ITerminalInstance, IXtermTerminal } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalCommandId } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { TerminalHistoryCommandId } from '@/vs/workbench/contrib/terminalContrib/history/common/terminal.history.js';
+import { TerminalLinksCommandId } from '@/vs/workbench/contrib/terminalContrib/links/common/terminal.links.js';
+import { TerminalSuggestCommandId } from '@/vs/workbench/contrib/terminalContrib/suggest/common/terminal.suggest.js';
+import { TerminalSuggestSettingId } from '@/vs/workbench/contrib/terminalContrib/suggest/common/terminalSuggestConfiguration.js';
+import { TerminalAccessibilityCommandId } from '@/vs/workbench/contrib/terminalContrib/accessibility/common/terminal.accessibility.js';
+import { TerminalAccessibilitySettingId } from '@/vs/workbench/contrib/terminalContrib/accessibility/common/terminalAccessibilityConfiguration.js';
 
 export const enum ClassName {
     Active = 'active',

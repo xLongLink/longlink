@@ -20,7 +20,7 @@ import {
     defineComponentFixture,
     defineThemedFixtureGroup,
     registerWorkbenchServices
-} from '../fixtureUtils.js';
+} from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
 import '@vswork/platform/actionWidget/browser/actionWidget.css';
 import '@vswork/ui/base/codicons/codiconStyles.js';

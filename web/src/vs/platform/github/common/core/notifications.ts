@@ -5,9 +5,9 @@
 
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 
-import { ApiPaginationOptions, ApiRequestOptions } from '../client/request.js';
-import { PageOptions, RepositoryRef } from '../client/types.js';
-import { RepositoryIdentity } from './core.js';
+import { ApiPaginationOptions, ApiRequestOptions } from '@/vs/platform/github/common/client/request.js';
+import { PageOptions, RepositoryRef } from '@/vs/platform/github/common/client/types.js';
+import { RepositoryIdentity } from '@/vs/platform/github/common/core/core.js';
 
 /** One notification thread, distinct from a pull request review thread. */
 export interface NotificationThread {

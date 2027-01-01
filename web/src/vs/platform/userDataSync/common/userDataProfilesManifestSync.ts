@@ -9,16 +9,16 @@ import { toFormattedString } from '@vswork/core/common/jsonFormatter.js';
 import { isArrayOf } from '@vswork/core/common/types.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { IEnvironmentService } from '../../environment/common/environment.js';
-import { IFileService } from '../../files/common/files.js';
-import { IStorageService } from '../../storage/common/storage.js';
-import { ITelemetryService } from '../../telemetry/common/telemetry.js';
-import { IUriIdentityService } from '../../uriIdentity/common/uriIdentity.js';
-import { IUserDataProfile, IUserDataProfilesService } from '../../userDataProfile/common/userDataProfile.js';
-import { AbstractSynchroniser, IAcceptResult, IMergeResult, IResourcePreview } from './abstractSynchronizer.js';
-import { isSyncObject } from './syncData.js';
-import { merge } from './userDataProfilesManifestMerge.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUserDataProfile, IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { AbstractSynchroniser, IAcceptResult, IMergeResult, IResourcePreview } from '@/vs/platform/userDataSync/common/abstractSynchronizer.js';
+import { isSyncObject } from '@/vs/platform/userDataSync/common/syncData.js';
+import { merge } from '@/vs/platform/userDataSync/common/userDataProfilesManifestMerge.js';
 import {
     Change,
     IRemoteUserData,
@@ -34,7 +34,7 @@ import {
     USER_DATA_SYNC_SCHEME,
     UserDataSyncError,
     UserDataSyncErrorCode
-} from './userDataSync.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 interface IUserDataProfileManifestResourceMergeResult extends IAcceptResult {
     readonly local: { added: ISyncUserDataProfile[]; removed: IUserDataProfile[]; updated: ISyncUserDataProfile[] };

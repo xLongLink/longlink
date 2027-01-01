@@ -11,10 +11,10 @@ import { Disposable, DisposableMap, DisposableStore, dispose, IDisposable } from
 import * as types from '@vswork/core/common/types.js';
 import * as DOM from '@vswork/core/browser/dom.js';
 import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { IHoverDelegate } from '../hover/hoverDelegate.js';
-import { createInstantHoverDelegate } from '../hover/hoverDelegateFactory.js';
-import { ActionViewItem, BaseActionViewItem, IActionViewItemOptions } from './actionViewItems.js';
-import './actionbar.css';
+import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
+import { createInstantHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { ActionViewItem, BaseActionViewItem, IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
+import '@/ui/base/actionbar/actionbar.css';
 
 export interface IActionViewItem extends IDisposable {
     action: IAction;

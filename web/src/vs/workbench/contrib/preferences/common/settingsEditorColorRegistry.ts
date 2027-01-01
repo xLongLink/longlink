@@ -22,7 +22,7 @@ import {
     transparent
 } from '@vswork/platform/theme/common/colorRegistry.js';
 
-import { PANEL_BORDER } from '../../../common/theme.js';
+import { PANEL_BORDER } from '@/vs/workbench/common/theme.js';
 
 // General setting colors
 export const settingsHeaderForeground = registerColor(

@@ -7,9 +7,9 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { Schemas } from '@vswork/core/common/network.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IFileService } from '../../files/common/files.js';
-import { asTextOrError, IRequestService } from '../../request/common/request.js';
-import { IDownloadService } from './download.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { asTextOrError, IRequestService } from '@/vs/platform/request/common/request.js';
+import { IDownloadService } from '@/vs/platform/download/common/download.js';
 
 export class DownloadService implements IDownloadService {
     declare readonly _serviceBrand: undefined;

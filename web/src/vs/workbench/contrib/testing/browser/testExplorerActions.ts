@@ -46,27 +46,27 @@ import {
 import { widgetClose } from '@vswork/platform/theme/common/iconRegistry.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { ViewAction } from '../../../browser/parts/views/viewPane.js';
-import { FocusedViewContext } from '../../../common/contextkeys.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { getTestingConfiguration, TestingConfigKeys, TestingResultsViewLayout } from '../common/configuration.js';
+import { ViewAction } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { FocusedViewContext } from '@/vs/workbench/common/contextkeys.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { getTestingConfiguration, TestingConfigKeys, TestingResultsViewLayout } from '@/vs/workbench/contrib/testing/common/configuration.js';
 import {
     TestCommandId,
     testConfigurationGroupNames,
     TestExplorerViewMode,
     TestExplorerViewSorting,
     Testing
-} from '../common/constants.js';
-import { ITestCoverageService } from '../common/testCoverageService.js';
-import { TestId } from '../common/testId.js';
-import { TestingContextKeys } from '../common/testingContextKeys.js';
-import { ITestingContinuousRunService } from '../common/testingContinuousRunService.js';
-import { ITestingPeekOpener } from '../common/testingPeekOpener.js';
-import { isFailedState } from '../common/testingStates.js';
-import { canUseProfileWithTest, ITestProfileService } from '../common/testProfileService.js';
-import { ITestResult } from '../common/testResult.js';
-import { ITestResultService } from '../common/testResultService.js';
+} from '@/vs/workbench/contrib/testing/common/constants.js';
+import { ITestCoverageService } from '@/vs/workbench/contrib/testing/common/testCoverageService.js';
+import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
+import { TestingContextKeys } from '@/vs/workbench/contrib/testing/common/testingContextKeys.js';
+import { ITestingContinuousRunService } from '@/vs/workbench/contrib/testing/common/testingContinuousRunService.js';
+import { ITestingPeekOpener } from '@/vs/workbench/contrib/testing/common/testingPeekOpener.js';
+import { isFailedState } from '@/vs/workbench/contrib/testing/common/testingStates.js';
+import { canUseProfileWithTest, ITestProfileService } from '@/vs/workbench/contrib/testing/common/testProfileService.js';
+import { ITestResult } from '@/vs/workbench/contrib/testing/common/testResult.js';
+import { ITestResultService } from '@/vs/workbench/contrib/testing/common/testResultService.js';
 import {
     expandAndGetTestById,
     IMainThreadTestCollection,
@@ -74,18 +74,18 @@ import {
     ITestService,
     testsInFile,
     testsUnderUri
-} from '../common/testService.js';
+} from '@/vs/workbench/contrib/testing/common/testService.js';
 import {
     ExtTestRunProfileKind,
     InternalTestItem,
     ITestRunProfile,
     TestItemExpandState,
     TestRunProfileBitset
-} from '../common/testTypes.js';
-import { TestExplorerTreeElement, TestItemTreeElement } from './explorerProjections/index.js';
-import * as icons from './icons.js';
-import { TestingExplorerView } from './testingExplorerView.js';
-import { TestResultsView } from './testingOutputPeek.js';
+} from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import { TestExplorerTreeElement, TestItemTreeElement } from '@/vs/workbench/contrib/testing/browser/explorerProjections/index.js';
+import * as icons from '@/vs/workbench/contrib/testing/browser/icons.js';
+import { TestingExplorerView } from '@/vs/workbench/contrib/testing/browser/testingExplorerView.js';
+import { TestResultsView } from '@/vs/workbench/contrib/testing/browser/testingOutputPeek.js';
 
 const category = Categories.Test;
 

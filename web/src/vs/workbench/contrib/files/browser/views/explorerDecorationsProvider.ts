@@ -12,10 +12,10 @@ import { localize } from '@vswork/core/nls.js';
 import { listDeemphasizedForeground, listInvalidItemForeground } from '@vswork/platform/theme/common/colorRegistry.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IDecorationData, IDecorationsProvider } from '../../../../services/decorations/common/decorations.js';
-import { ExplorerItem } from '../../common/explorerModel.js';
-import { IExplorerService } from '../files.js';
-import { explorerRootErrorEmitter } from './explorerViewer.js';
+import { IDecorationData, IDecorationsProvider } from '@/vs/workbench/services/decorations/common/decorations.js';
+import { ExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
+import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
+import { explorerRootErrorEmitter } from '@/vs/workbench/contrib/files/browser/views/explorerViewer.js';
 
 export function provideDecorations(fileStat: ExplorerItem): IDecorationData | undefined {
     if (fileStat.isRoot && fileStat.error) {

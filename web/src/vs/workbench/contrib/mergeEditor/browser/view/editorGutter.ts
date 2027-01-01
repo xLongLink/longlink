@@ -15,7 +15,7 @@ import {
 } from '@vswork/core/common/observable.js';
 import { CodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
 
-import { MergeEditorLineRange } from '../model/lineRange.js';
+import { MergeEditorLineRange } from '@/vs/workbench/contrib/mergeEditor/browser/model/lineRange.js';
 
 export class EditorGutter<T extends IGutterItemInfo = IGutterItemInfo> extends Disposable {
     private readonly scrollTop;

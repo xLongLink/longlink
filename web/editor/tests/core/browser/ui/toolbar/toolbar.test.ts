@@ -7,18 +7,18 @@ import assert from 'assert';
 
 import * as sinon from 'sinon';
 
-import { IContextMenuProvider } from '../../../../../../src/vs/base/browser/contextmenu.js';
-import { addDisposableListener } from '../../../../../../src/vs/base/browser/dom.js';
-import { ActionBar } from '../../../../../../src/ui/base/actionbar/actionbar.js';
-import { BaseActionViewItem } from '../../../../../../src/ui/base/actionbar/actionViewItems.js';
+import { IContextMenuProvider } from '@/vs/base/browser/contextmenu.js';
+import { addDisposableListener } from '@/vs/base/browser/dom.js';
+import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
+import { BaseActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
 import {
     ActionWithDropdownActionViewItem,
     DropdownMenuActionViewItem
-} from '../../../../../../src/ui/base/dropdown/dropdownActionViewItem.js';
-import { ToggleMenuAction, ToolBar } from '../../../../../../src/ui/base/toolbar/toolbar.js';
-import { mainWindow } from '../../../../../../src/vs/base/browser/window.js';
-import { Action, IAction, Separator, SubmenuAction } from '../../../../../../src/vs/base/common/actions.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
+} from '@/ui/base/dropdown/dropdownActionViewItem.js';
+import { ToggleMenuAction, ToolBar } from '@/ui/base/toolbar/toolbar.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Action, IAction, Separator, SubmenuAction } from '@/vs/base/common/actions.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 class FixedWidthActionViewItem extends BaseActionViewItem {
     constructor(

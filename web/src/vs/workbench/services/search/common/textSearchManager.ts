@@ -11,7 +11,7 @@ import * as path from '@vswork/core/common/path.js';
 import * as resources from '@vswork/core/common/resources.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { FolderQuerySearchTree } from './folderQuerySearchTree.js';
+import { FolderQuerySearchTree } from '@/vs/workbench/services/search/common/folderQuerySearchTree.js';
 import {
     DEFAULT_MAX_SEARCH_RESULTS,
     DEFAULT_TEXT_SEARCH_PREVIEW_OPTIONS,
@@ -33,7 +33,7 @@ import {
     resolveExcludeExceptionsForProvider,
     resolveExcludePatternsForProvider,
     resolvePatternsForProvider
-} from './search.js';
+} from '@/vs/workbench/services/search/common/search.js';
 import {
     AISearchKeyword,
     AISearchResult,
@@ -44,8 +44,8 @@ import {
     TextSearchProviderOptions,
     TextSearchQuery2,
     TextSearchResult2
-} from './searchExtTypes.js';
-import { supportsExcludeExceptions, TextSearchProviderFolderOptionsRipgrep } from './searchExtTypesInternal.js';
+} from '@/vs/workbench/services/search/common/searchExtTypes.js';
+import { supportsExcludeExceptions, TextSearchProviderFolderOptionsRipgrep } from '@/vs/workbench/services/search/common/searchExtTypesInternal.js';
 
 export interface IFileUtils {
     readdir: (resource: URI) => Promise<string[]>;

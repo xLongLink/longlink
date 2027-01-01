@@ -26,15 +26,15 @@ import {
 import { getIconRegistry, IIconRegistry } from '@vswork/platform/theme/common/iconRegistry.js';
 import { IWorkspaceContextService, IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IConfigurationResolverService } from '../../../services/configurationResolver/common/configurationResolver.js';
-import { IHistoryService } from '../../../services/history/common/history.js';
-import { IRemoteAgentService } from '../../../services/remote/common/remoteAgentService.js';
+import { IConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';
+import { IHistoryService } from '@/vs/workbench/services/history/common/history.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import {
     IShellLaunchConfigResolveOptions,
     ITerminalProfileResolverService,
     ITerminalProfileService
-} from '../common/terminal.js';
-import { ITerminalInstanceService } from './terminal.js';
+} from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { ITerminalInstanceService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 
 export interface IProfileContextProvider {
     getDefaultSystemShell(remoteAuthority: string | undefined, os: OperatingSystem): Promise<string>;

@@ -8,17 +8,17 @@ import { toDisposable } from '@vswork/core/common/lifecycle.js';
 import { autorun, derived, IObservable, ObservablePromise } from '@vswork/core/common/observable.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { LineRange } from '../../../core/ranges/lineRange.js';
-import { StandardTokenType } from '../../../encodedTokenAttributes.js';
-import { ILanguageIdCodec } from '../../../languages.js';
-import { ITreeSitterLibraryService } from '../../../services/treeSitter/treeSitterLibraryService.js';
-import { IModelContentChangedEvent } from '../../../textModelEvents.js';
-import { BackgroundTokenizationState } from '../../../tokenizationTextModelPart.js';
-import { LineTokens } from '../../../tokens/lineTokens.js';
-import { TextModel } from '../../textModel.js';
-import { AbstractSyntaxTokenBackend } from '../abstractSyntaxTokenBackend.js';
-import { TreeSitterTokenizationImpl } from './treeSitterTokenizationImpl.js';
-import { TreeSitterTree } from './treeSitterTree.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { ILanguageIdCodec } from '@/vs/editor/common/languages.js';
+import { ITreeSitterLibraryService } from '@/vs/editor/common/services/treeSitter/treeSitterLibraryService.js';
+import { IModelContentChangedEvent } from '@/vs/editor/common/textModelEvents.js';
+import { BackgroundTokenizationState } from '@/vs/editor/common/tokenizationTextModelPart.js';
+import { LineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
+import { TextModel } from '@/vs/editor/common/model/textModel.js';
+import { AbstractSyntaxTokenBackend } from '@/vs/editor/common/model/tokens/abstractSyntaxTokenBackend.js';
+import { TreeSitterTokenizationImpl } from '@/vs/editor/common/model/tokens/treeSitter/treeSitterTokenizationImpl.js';
+import { TreeSitterTree } from '@/vs/editor/common/model/tokens/treeSitter/treeSitterTree.js';
 
 export class TreeSitterSyntaxTokenBackend extends AbstractSyntaxTokenBackend {
     protected _backgroundTokenizationState: BackgroundTokenizationState = BackgroundTokenizationState.InProgress;

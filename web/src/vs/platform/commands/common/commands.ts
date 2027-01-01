@@ -10,8 +10,8 @@ import { IDisposable, markAsSingleton, toDisposable } from '@vswork/core/common/
 import { LinkedList } from '@vswork/core/common/linkedList.js';
 import { TypeConstraint, validateConstraints } from '@vswork/core/common/types.js';
 
-import { ILocalizedString } from '../../action/common/action.js';
-import { createDecorator, ServicesAccessor } from '../../instantiation/common/instantiation.js';
+import { ILocalizedString } from '@/vs/platform/action/common/action.js';
+import { createDecorator, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export const ICommandService = createDecorator<ICommandService>('commandService');
 

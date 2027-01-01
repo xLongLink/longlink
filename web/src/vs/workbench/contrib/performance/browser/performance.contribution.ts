@@ -18,11 +18,11 @@ import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instan
 import { InstantiationService, Trace } from '@vswork/platform/instantiation/common/instantiationService.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { EditorExtensions, IEditorFactoryRegistry, IEditorSerializer } from '../../../common/editor.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { InputLatencyContrib } from './inputLatencyContrib.js';
-import { PerfviewContrib, PerfviewInput } from './perfviewEditor.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { EditorExtensions, IEditorFactoryRegistry, IEditorSerializer } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { InputLatencyContrib } from '@/vs/workbench/contrib/performance/browser/inputLatencyContrib.js';
+import { PerfviewContrib, PerfviewInput } from '@/vs/workbench/contrib/performance/browser/perfviewEditor.js';
 
 // -- startup performance view
 

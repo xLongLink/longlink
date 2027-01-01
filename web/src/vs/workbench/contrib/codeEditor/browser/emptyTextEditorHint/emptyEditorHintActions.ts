@@ -32,17 +32,17 @@ import { IKeybindingService } from '@vswork/platform/keybinding/common/keybindin
 import { INotificationService } from '@vswork/platform/notification/common/notification.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { WatermarkActionViewItem } from '../../../../browser/parts/editor/editorGroupWatermark.js';
-import { ChangeLanguageAction } from '../../../../browser/parts/editor/editorStatus.js';
-import { IEditorResolverService } from '../../../../services/editor/common/editorResolverService.js';
-import { IUntitledDocumentTelemetryService } from '../../../../services/untitled/common/untitledDocumentTelemetry.js';
-import { AccessibilityVerbositySettingId } from '../../../accessibility/browser/accessibilityConfiguration.js';
-import { EmptyEditorHintReopener, markdownEditorId } from './emptyEditorHintReopen.js';
+import { WatermarkActionViewItem } from '@/vs/workbench/browser/parts/editor/editorGroupWatermark.js';
+import { ChangeLanguageAction } from '@/vs/workbench/browser/parts/editor/editorStatus.js';
+import { IEditorResolverService } from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { IUntitledDocumentTelemetryService } from '@/vs/workbench/services/untitled/common/untitledDocumentTelemetry.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { EmptyEditorHintReopener, markdownEditorId } from '@/vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyEditorHintReopen.js';
 import {
     EmptyEditorHintAction,
     EmptyEditorHintVariant,
     logEmptyEditorHintEvent
-} from './emptyTextEditorHintTelemetry.js';
+} from '@/vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyTextEditorHintTelemetry.js';
 
 export const emptyEditorHintActionsSetting = 'workbench.editor.experimental.emptyEditorHintActions';
 

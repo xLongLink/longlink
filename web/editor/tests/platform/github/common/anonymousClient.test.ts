@@ -13,22 +13,22 @@ import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { AnonymousClient } from '../../../../../src/vs/platform/github/common/anonymous/anonymousClient.js';
-import { LocalApiRequestProvider } from '../../../../../src/vs/platform/github/common/client/localApiRequestProvider.js';
-import { ApiRequest, IApiRequestProvider } from '../../../../../src/vs/platform/github/common/client/request.js';
-import { parse, SchemaError } from '../../../../../src/vs/platform/github/common/client/schema.js';
-import { GitHubService } from '../../../../../src/vs/platform/github/common/githubService.js';
+import { AnonymousClient } from '@/vs/platform/github/common/anonymous/anonymousClient.js';
+import { LocalApiRequestProvider } from '@/vs/platform/github/common/client/localApiRequestProvider.js';
+import { ApiRequest, IApiRequestProvider } from '@/vs/platform/github/common/client/request.js';
+import { parse, SchemaError } from '@/vs/platform/github/common/client/schema.js';
+import { GitHubService } from '@/vs/platform/github/common/githubService.js';
 import {
     GitHubClientOptions,
     GitHubCredentialChange,
     GitHubRequestError,
     GitHubServiceOptions
-} from '../../../../../src/vs/platform/github/common/githubTypes.js';
-import { RequestFetch, RequestOptions } from '../../../../../src/vs/platform/github/common/types.js';
-import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
-import { NullTelemetryService } from '../../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
-import { requestUrl } from './fetchRequest.js';
-import { getGitHubClientInternals } from './githubClientTestUtils.js';
+} from '@/vs/platform/github/common/githubTypes.js';
+import { RequestFetch, RequestOptions } from '@/vs/platform/github/common/types.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { requestUrl } from '@web/editor/tests/platform/github/common/fetchRequest.js';
+import { getGitHubClientInternals } from '@web/editor/tests/platform/github/common/githubClientTestUtils.js';
 
 const apiBaseUri = 'https://api.github.com';
 const rawBaseUri = 'https://raw.githubusercontent.com';

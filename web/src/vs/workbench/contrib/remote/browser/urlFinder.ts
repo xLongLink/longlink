@@ -8,7 +8,7 @@ import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable, DisposableMap, IDisposable } from '@vswork/core/common/lifecycle.js';
 import { removeAnsiEscapeCodes } from '@vswork/core/common/strings.js';
 
-import { ITerminalInstance, ITerminalService } from '../../terminal/browser/terminal.js';
+import { ITerminalInstance, ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 
 export class UrlFinder extends Disposable {
     /**

@@ -12,7 +12,7 @@ import { IGitHubClient, IGitHubService } from '@vswork/platform/github/common/gi
 import { GitHubAuthorizationContext } from '@vswork/platform/github/common/githubTypes.js';
 import { refineServiceDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { AuthenticationSession } from '../../authentication/common/authentication.js';
+import { AuthenticationSession } from '@/vs/workbench/services/authentication/common/authentication.js';
 
 export const IWorkbenchGitHubService = refineServiceDecorator<IGitHubService, IWorkbenchGitHubService>(IGitHubService);
 

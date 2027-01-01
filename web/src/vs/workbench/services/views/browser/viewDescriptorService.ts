@@ -35,7 +35,7 @@ import {
     ViewPaneContainer,
     ViewPaneContainerAction,
     ViewsSubMenu
-} from '../../../browser/parts/views/viewPaneContainer.js';
+} from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
 import {
     defaultViewIcon,
     Extensions as ViewExtensions,
@@ -50,12 +50,12 @@ import {
     VIEWS_LOG_NAME,
     ViewVisibilityState,
     WindowEnablement
-} from '../../../common/views.js';
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
-import { IExtensionService } from '../../extensions/common/extensions.js';
-import { windowLogGroup } from '../../log/common/logConstants.js';
-import { getViewsStateStorageId, ViewContainerModel } from '../common/viewContainerModel.js';
-import { IViewsService } from '../common/viewsService.js';
+} from '@/vs/workbench/common/views.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { windowLogGroup } from '@/vs/workbench/services/log/common/logConstants.js';
+import { getViewsStateStorageId, ViewContainerModel } from '@/vs/workbench/services/views/common/viewContainerModel.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 
 interface IViewsCustomizations {
     viewContainerLocations: IStringDictionary<ViewContainerLocation>;

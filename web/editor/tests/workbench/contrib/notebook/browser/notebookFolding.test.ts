@@ -13,9 +13,9 @@ import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
 import {
     FoldingModel,
     updateFoldingStateAtIndex
-} from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
-import { CellKind } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { setupInstantiationService, withTestNotebook } from './testNotebookEditor.js';
+} from '@/vs/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
+import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { setupInstantiationService, withTestNotebook } from '@web/editor/tests/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('Notebook Folding', () => {
     let disposables: DisposableStore;

@@ -68,36 +68,36 @@ import { isDark } from '@vswork/platform/theme/common/theme.js';
 import { IThemeService, Themable } from '@vswork/platform/theme/common/themeService.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { VirtualWorkspaceContext } from '../../../common/contextkeys.js';
-import { GroupIdentifier } from '../../../common/editor.js';
-import { columnToEditorGroup } from '../../../services/editor/common/editorGroupColumn.js';
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
+import { VirtualWorkspaceContext } from '@/vs/workbench/common/contextkeys.js';
+import { GroupIdentifier } from '@/vs/workbench/common/editor.js';
+import { columnToEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupColumn.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     ACTIVE_GROUP,
     AUX_WINDOW_GROUP,
     IEditorService,
     SIDE_GROUP
-} from '../../../services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { LayoutSettings } from '../../../services/layout/browser/layoutService.js';
+} from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { LayoutSettings } from '@/vs/workbench/services/layout/browser/layoutService.js';
 import {
     ILifecycleService,
     ShutdownReason,
     StartupKind,
     WillShutdownEvent
-} from '../../../services/lifecycle/common/lifecycle.js';
-import { IRemoteAgentService } from '../../../services/remote/common/remoteAgentService.js';
-import { embedderProcess, workspaceTerminal } from '../../../services/terminal/common/embedderTerminalService.js';
-import { ITimerService } from '../../../services/timer/browser/timerService.js';
+} from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
+import { embedderProcess, workspaceTerminal } from '@/vs/workbench/services/terminal/common/embedderTerminalService.js';
+import { ITimerService } from '@/vs/workbench/services/timer/browser/timerService.js';
 import {
     IRemoteTerminalAttachTarget,
     IStartExtensionTerminalRequest,
     ITerminalProcessExtHostProxy,
     ITerminalProfileService
-} from '../common/terminal.js';
-import { TerminalContextKeys } from '../common/terminalContextKey.js';
-import { DetachedTerminal } from './detachedTerminal.js';
+} from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
+import { DetachedTerminal } from '@/vs/workbench/contrib/terminal/browser/detachedTerminal.js';
 import {
     ICreateTerminalOptions,
     IDetachedTerminalInstance,
@@ -115,15 +115,15 @@ import {
     ITerminalServiceNativeDelegate,
     TerminalConnectionState,
     TerminalEditorLocation
-} from './terminal.js';
-import { getCwdForSplit } from './terminalActions.js';
-import { TerminalEditorInput } from './terminalEditorInput.js';
-import { createInstanceCapabilityEventMultiplexer } from './terminalEvents.js';
-import { getColorStyleContent, getUriClasses } from './terminalIcon.js';
-import { TerminalInstance } from './terminalInstance.js';
-import { TerminalProfileQuickpick } from './terminalProfileQuickpick.js';
-import { getInstanceFromResource, getTerminalUri, parseTerminalUri } from './terminalUri.js';
-import { XtermTerminal } from './xterm/xtermTerminal.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { getCwdForSplit } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
+import { TerminalEditorInput } from '@/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
+import { createInstanceCapabilityEventMultiplexer } from '@/vs/workbench/contrib/terminal/browser/terminalEvents.js';
+import { getColorStyleContent, getUriClasses } from '@/vs/workbench/contrib/terminal/browser/terminalIcon.js';
+import { TerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminalInstance.js';
+import { TerminalProfileQuickpick } from '@/vs/workbench/contrib/terminal/browser/terminalProfileQuickpick.js';
+import { getInstanceFromResource, getTerminalUri, parseTerminalUri } from '@/vs/workbench/contrib/terminal/browser/terminalUri.js';
+import { XtermTerminal } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal.js';
 
 interface IBackgroundTerminal {
     instance: ITerminalInstance;

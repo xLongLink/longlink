@@ -41,21 +41,21 @@ import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.j
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { ISharedWebContentExtractorService } from '@vswork/platform/webContentExtractor/common/webContentExtractor.js';
 
-import { downloadFile } from '../../../browser/download.js';
-import { EditorPane } from '../../../browser/parts/editor/editorPane.js';
-import { IEditorOpenContext } from '../../../common/editor.js';
-import { IEditorCloseHandler } from '../../../common/editor/editorInput.js';
-import { IEditorGroup } from '../../../services/editor/common/editorGroupsService.js';
-import { IImageViewerEditorPane, ImageViewer } from '../../mediaPreview/browser/imageViewer.js';
-import { IWebviewElement, IWebviewService } from '../../webview/browser/webview.js';
-import { ImageCarouselEditorInput } from './imageCarouselEditorInput.js';
+import { downloadFile } from '@/vs/workbench/browser/download.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
+import { IEditorOpenContext } from '@/vs/workbench/common/editor.js';
+import { IEditorCloseHandler } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IImageViewerEditorPane, ImageViewer } from '@/vs/workbench/contrib/mediaPreview/browser/imageViewer.js';
+import { IWebviewElement, IWebviewService } from '@/vs/workbench/contrib/webview/browser/webview.js';
+import { ImageCarouselEditorInput } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditorInput.js';
 import {
     ICarouselImage,
     ICarouselSection,
     IImageCarouselMarkUp,
     IImageCarouselMarkUpResult,
     isVideoMimeType
-} from './imageCarouselTypes.js';
+} from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselTypes.js';
 
 /** Whether the Images Preview shows the markup of an image instead of its preview. */
 export const ImageCarouselMarkingUpContext = new RawContextKey<boolean>(

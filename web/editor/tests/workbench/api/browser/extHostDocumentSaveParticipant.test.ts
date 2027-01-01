@@ -14,15 +14,15 @@ import {
     IWorkspaceEditDto,
     IWorkspaceTextEditDto,
     MainThreadBulkEditsShape
-} from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostDocuments } from '../../../../../src/vs/workbench/api/common/extHostDocuments.js';
-import { ExtHostDocumentsAndEditors } from '../../../../../src/vs/workbench/api/common/extHostDocumentsAndEditors.js';
-import { ExtHostDocumentSaveParticipant } from '../../../../../src/vs/workbench/api/common/extHostDocumentSaveParticipant.js';
-import { EndOfLine, Position, TextDocumentSaveReason, TextEdit } from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
-import { SaveReason } from '../../../../../src/vs/workbench/common/editor.js';
-import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { SerializableObjectWithBuffers } from '../../../../../src/vs/workbench/services/extensions/common/proxyIdentifier.js';
-import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostDocuments } from '@/vs/workbench/api/common/extHostDocuments.js';
+import { ExtHostDocumentsAndEditors } from '@/vs/workbench/api/common/extHostDocumentsAndEditors.js';
+import { ExtHostDocumentSaveParticipant } from '@/vs/workbench/api/common/extHostDocumentSaveParticipant.js';
+import { EndOfLine, Position, TextDocumentSaveReason, TextEdit } from '@/vs/workbench/api/common/extHostTypes.js';
+import { SaveReason } from '@/vs/workbench/common/editor.js';
+import { nullExtensionDescription } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { SerializableObjectWithBuffers } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
+import { SingleProxyRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 function timeout(n: number) {
     return new Promise((resolve) => {

@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { SetWithKey } from './collections.js';
-import { Event } from './event.js';
-import { IDisposable } from './lifecycle.js';
-import { ArrayNavigator, INavigator } from './navigator.js';
+import { SetWithKey } from '@/vs/base/common/collections.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ArrayNavigator, INavigator } from '@/vs/base/common/navigator.js';
 
 export interface IHistory<T> {
     delete(t: T): boolean;

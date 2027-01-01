@@ -20,9 +20,9 @@ import { IResourceEditorInput } from '@vswork/platform/editor/common/editor.js';
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { IWorkbenchEditorConfiguration } from '../../../common/editor.js';
-import { applyTextEditorOptions } from '../../../common/editor/editorOptions.js';
-import { ACTIVE_GROUP, IEditorService, MODAL_GROUP, SIDE_GROUP } from '../common/editorService.js';
+import { IWorkbenchEditorConfiguration } from '@/vs/workbench/common/editor.js';
+import { applyTextEditorOptions } from '@/vs/workbench/common/editor/editorOptions.js';
+import { ACTIVE_GROUP, IEditorService, MODAL_GROUP, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
 
 export class CodeEditorService extends AbstractCodeEditorService {
     constructor(

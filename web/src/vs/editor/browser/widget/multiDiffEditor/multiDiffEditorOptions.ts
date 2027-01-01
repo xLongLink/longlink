@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDiffEditorOptions } from '../../../common/config/editorOptions.js';
-import type { MultiDiffEditorVariant } from '../../../common/multiDiffEditor.js';
-import type { DiffEditorVariant } from '../diffEditor/diffEditorOptions.js';
+import { IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import type { MultiDiffEditorVariant } from '@/vs/editor/common/multiDiffEditor.js';
+import type { DiffEditorVariant } from '@/vs/editor/browser/widget/diffEditor/diffEditorOptions.js';
 
-export type { MultiDiffEditorVariant } from '../../../common/multiDiffEditor.js';
-export { multiDiffEditorVariants } from '../../../common/multiDiffEditor.js';
+export type { MultiDiffEditorVariant } from '@/vs/editor/common/multiDiffEditor.js';
+export { multiDiffEditorVariants } from '@/vs/editor/common/multiDiffEditor.js';
 
 export interface IMultiDiffEditorWidgetOptions {
     /** Selects the layout and density treatment for the multi-diff editor. */

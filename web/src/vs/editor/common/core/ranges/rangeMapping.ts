@@ -5,9 +5,9 @@
 
 import { findLastMonotonous } from '@vswork/core/common/arraysFind.js';
 
-import { Position } from '../position.js';
-import { Range } from '../range.js';
-import { TextLength } from '../text/textLength.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { TextLength } from '@/vs/editor/common/core/text/textLength.js';
 
 /**
  * Represents a list of mappings of ranges from one document to another.

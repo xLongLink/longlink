@@ -1,10 +1,9 @@
 // @vitest-environment happy-dom
+import { withMounted } from '@web/tests/render';
 import { act } from 'react';
 import { expect, it } from 'vitest';
 
 import { useDialog, useSelection } from '@/lib/hooks/use-selection';
-
-import { withMounted } from '../../render';
 
 it('keeps replacement attempts open when an older render closes, including an empty render', async () => {
     // Arrange

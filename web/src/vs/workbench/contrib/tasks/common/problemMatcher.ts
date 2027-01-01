@@ -32,8 +32,8 @@ import { IMarkerData, MarkerSeverity } from '@vswork/platform/markers/common/mar
 import {
     ExtensionMessageCollector,
     ExtensionsRegistry
-} from '../../../services/extensions/common/extensionsRegistry.js';
-import * as Config from './problemMatcherConfig.js';
+} from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
+import * as Config from '@/vs/workbench/contrib/tasks/common/problemMatcherConfig.js';
 
 enum FileLocationKindValue {
     Default,

@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ArrayText } from '../core/text/abstractText.js';
-import { LinesDiff } from './linesDiffComputer.js';
-import { DetailedLineRangeMapping } from './rangeMapping.js';
+import { ArrayText } from '@/vs/editor/common/core/text/abstractText.js';
+import { LinesDiff } from '@/vs/editor/common/diff/linesDiffComputer.js';
+import { DetailedLineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
 
 /**
  * Whether a diff is correct: applying its inner changes to the original reproduces the modified text.

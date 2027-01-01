@@ -19,11 +19,11 @@ import {
     DEFAULT_MAX_SEARCH_RESULTS,
     SEARCH_EXCLUDE_CONFIG,
     SearchSortOrder
-} from '../../../services/search/common/search.js';
-import { searchConfigurationNode } from '../common/search.js';
-import { ISearchHistoryService, SearchHistoryService } from '../common/searchHistoryService.js';
-import { registerContributions as notebookSearchContributions } from './notebookSearch/notebookSearchContributions.js';
-import { registerContributions as replaceContributions } from './replaceContributions.js';
+} from '@/vs/workbench/services/search/common/search.js';
+import { searchConfigurationNode } from '@/vs/workbench/contrib/search/common/search.js';
+import { ISearchHistoryService, SearchHistoryService } from '@/vs/workbench/contrib/search/common/searchHistoryService.js';
+import { registerContributions as notebookSearchContributions } from '@/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchContributions.js';
+import { registerContributions as replaceContributions } from '@/vs/workbench/contrib/search/browser/replaceContributions.js';
 
 replaceContributions();
 notebookSearchContributions();

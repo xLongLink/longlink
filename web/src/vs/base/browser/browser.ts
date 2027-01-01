@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter } from '../common/event.js';
-import { isIOS } from '../common/platform.js';
-import { CodeWindow, mainWindow } from './window.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { isIOS } from '@/vs/base/common/platform.js';
+import { CodeWindow, mainWindow } from '@/vs/base/browser/window.js';
 
 class WindowManager {
     static readonly INSTANCE = new WindowManager();

@@ -23,7 +23,7 @@ import { ServicesAccessor } from '@vswork/platform/instantiation/common/instanti
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
 
-import { showWindowLogActionId } from '../../../services/log/common/logConstants.js';
+import { showWindowLogActionId } from '@/vs/workbench/services/log/common/logConstants.js';
 
 class ToggleKeybindingsLogAction extends Action2 {
     static disposable: IDisposable | undefined;

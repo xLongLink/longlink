@@ -7,7 +7,7 @@ import { equals } from '@vswork/core/common/arrays.js';
 import { Range } from '@vswork/editor/common/core/range.js';
 import { IIdentifiedSingleEditOperation } from '@vswork/editor/common/model.js';
 
-import { MergeEditorLineRange } from './lineRange.js';
+import { MergeEditorLineRange } from '@/vs/workbench/contrib/mergeEditor/browser/model/lineRange.js';
 
 /**
  * Represents an edit, expressed in whole lines:

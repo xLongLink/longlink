@@ -9,8 +9,8 @@ import { localize } from '@vswork/core/nls.js';
 import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
 import { AbstractLogger, ILogger, ILoggerService } from '@vswork/platform/log/common/log.js';
 
-import { windowLogGroup } from '../../../services/log/common/logConstants.js';
-import { editSessionsLogId, IEditSessionsLogService } from './editSessions.js';
+import { windowLogGroup } from '@/vs/workbench/services/log/common/logConstants.js';
+import { editSessionsLogId, IEditSessionsLogService } from '@/vs/workbench/contrib/editSessions/common/editSessions.js';
 
 export class EditSessionsLogService extends AbstractLogger implements IEditSessionsLogService {
     declare readonly _serviceBrand: undefined;

@@ -14,22 +14,22 @@ import { IContextKey, IContextKeyService, RawContextKey } from '@vswork/platform
 import { observableConfigValue } from '@vswork/platform/observable/common/platformObservableUtils.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { EditorResourceAccessor } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IActivityService, NumberBadge } from '../../../services/activity/common/activity.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { EditorResourceAccessor } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IActivityService, NumberBadge } from '@/vs/workbench/services/activity/common/activity.js';
 import {
     IEditorGroupContextKeyProvider,
     IEditorGroupsService
-} from '../../../services/editor/common/editorGroupsService.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     IStatusbarEntry,
     IStatusbarService,
     StatusbarAlignment as MainThreadStatusBarAlignment
-} from '../../../services/statusbar/browser/statusbar.js';
-import { ITitleService } from '../../../services/title/browser/titleService.js';
-import { ISCMProvider, ISCMRepository, ISCMService, ISCMViewService, VIEW_PANE_ID } from '../common/scm.js';
-import { getRepositoryResourceCount, getSCMRepositoryIcon, getStatusBarCommandGenericName } from './util.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { ITitleService } from '@/vs/workbench/services/title/browser/titleService.js';
+import { ISCMProvider, ISCMRepository, ISCMService, ISCMViewService, VIEW_PANE_ID } from '@/vs/workbench/contrib/scm/common/scm.js';
+import { getRepositoryResourceCount, getSCMRepositoryIcon, getStatusBarCommandGenericName } from '@/vs/workbench/contrib/scm/browser/util.js';
 
 const ActiveRepositoryContextKeys = {
     ActiveRepositoryName: new RawContextKey<string>('scmActiveRepositoryName', ''),

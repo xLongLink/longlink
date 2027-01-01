@@ -1,5 +1,8 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
+import { mockFetch } from '@web/tests/http';
+import { membership, TestAccountProvider } from '@web/tests/platform/render';
+import { waitForRender, withMounted } from '@web/tests/render';
 import { act, useEffect } from 'react';
 import { Route, Routes } from 'react-router';
 import { expect, it, vi } from 'vitest';
@@ -7,10 +10,6 @@ import { expect, it, vi } from 'vitest';
 import { ApiError } from '@/lib/api';
 import { ApiErrorContext } from '@/lib/errors';
 import Layout from '@/platform/layouts/organization-access';
-
-import { mockFetch } from '../../http';
-import { waitForRender, withMounted } from '../../render';
-import { membership, TestAccountProvider } from '../render';
 
 function ProtectedContent({ onMount, label }: { onMount: () => void; label: string }) {
     useEffect(onMount, [onMount]);

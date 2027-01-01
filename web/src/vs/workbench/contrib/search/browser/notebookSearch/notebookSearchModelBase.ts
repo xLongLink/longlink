@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ITextSearchMatch } from '../../../../services/search/common/search.js';
-import { ICellViewModel } from '../../../notebook/browser/notebookBrowser.js';
-import { NotebookEditorWidget } from '../../../notebook/browser/notebookEditorWidget.js';
-import { INotebookCellMatchNoModel } from '../../common/searchNotebookHelpers.js';
+import { ITextSearchMatch } from '@/vs/workbench/services/search/common/search.js';
+import { ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { INotebookCellMatchNoModel } from '@/vs/workbench/contrib/search/common/searchNotebookHelpers.js';
 import {
     hasSearchMethod,
     ISearchTreeFileMatch,
     ISearchTreeMatch,
     isSearchTreeFileMatch
-} from '../searchTreeModel/searchTreeCommon.js';
-import { INotebookCellMatchWithModel } from './searchNotebookHelpers.js';
+} from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+import { INotebookCellMatchWithModel } from '@/vs/workbench/contrib/search/browser/notebookSearch/searchNotebookHelpers.js';
 
 export interface INotebookFileInstanceMatch extends ISearchTreeFileMatch {
     bindNotebookEditorWidget(editor: NotebookEditorWidget): void;

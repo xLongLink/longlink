@@ -12,19 +12,19 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { BackoffPolicy } from '../../../../../src/vs/platform/github/common/backoff.js';
-import { GitHubCredentialService } from '../../../../../src/vs/platform/github/common/githubCredentialService.js';
-import { GitHubRequestError, GitHubTransport } from '../../../../../src/vs/platform/github/common/githubTransport.js';
-import { IGitHubTokenProvider } from '../../../../../src/vs/platform/github/common/githubTypes.js';
-import { FakeScheduler } from './fakeScheduler.js';
-import { nodeFetch } from './nodeFetch.js';
+import { BackoffPolicy } from '@/vs/platform/github/common/backoff.js';
+import { GitHubCredentialService } from '@/vs/platform/github/common/githubCredentialService.js';
+import { GitHubRequestError, GitHubTransport } from '@/vs/platform/github/common/githubTransport.js';
+import { IGitHubTokenProvider } from '@/vs/platform/github/common/githubTypes.js';
+import { FakeScheduler } from '@web/editor/tests/platform/github/node/fakeScheduler.js';
+import { nodeFetch } from '@web/editor/tests/platform/github/node/nodeFetch.js';
 import {
     gitHubDisconnectResponse,
     gitHubJsonResponse,
     gitHubRateLimitResponse,
     gitHubRestStep,
     ProgrammableGitHubServer
-} from './programmableGitHubServer.js';
+} from '@web/editor/tests/platform/github/node/programmableGitHubServer.js';
 
 /** Jitter-free so every asserted delay is exact. */
 const testBackoffPolicy: BackoffPolicy = { immediateRetries: 1, base: 1_000, maximum: 8_000, decay: 60_000, jitter: 0 };

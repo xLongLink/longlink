@@ -14,10 +14,10 @@ import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { ITextFileService } from '../../textfile/common/textfiles.js';
-import { ITextMateTokenizationService } from './textMateTokenizationFeature.js';
-import { TextMateTokenizationFeature } from './textMateTokenizationFeatureImpl.js';
+} from '@/vs/workbench/common/contributions.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { ITextMateTokenizationService } from '@/vs/workbench/services/textMate/browser/textMateTokenizationFeature.js';
+import { TextMateTokenizationFeature } from '@/vs/workbench/services/textMate/browser/textMateTokenizationFeatureImpl.js';
 
 /**
  * Makes sure the ITextMateTokenizationService is instantiated

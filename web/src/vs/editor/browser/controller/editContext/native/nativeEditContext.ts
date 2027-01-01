@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { handleAsync } from '@vswork/core/common/errors.js';
-import './nativeEditContext.css';
+import '@/vs/editor/browser/controller/editContext/native/nativeEditContext.css';
 import { isFirefox } from '@vswork/core/browser/browser.js';
 import {
     addDisposableListener,
@@ -24,13 +24,13 @@ import { isHighSurrogate, isLowSurrogate } from '@vswork/core/common/strings.js'
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { EditorOption } from '../../../../common/config/editorOptions.js';
-import { Position } from '../../../../common/core/position.js';
-import { Range } from '../../../../common/core/range.js';
-import { OffsetRange } from '../../../../common/core/ranges/offsetRange.js';
-import { Selection } from '../../../../common/core/selection.js';
-import { PositionOffsetTransformer } from '../../../../common/core/text/positionToOffset.js';
-import { EndOfLinePreference, IModelDeltaDecoration } from '../../../../common/model.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { PositionOffsetTransformer } from '@/vs/editor/common/core/text/positionToOffset.js';
+import { EndOfLinePreference, IModelDeltaDecoration } from '@/vs/editor/common/model.js';
 import {
     ViewConfigurationChangedEvent,
     ViewCursorStateChangedEvent,
@@ -42,18 +42,18 @@ import {
     ViewLinesInsertedEvent,
     ViewScrollChangedEvent,
     ViewZonesChangedEvent
-} from '../../../../common/viewEvents.js';
-import { ViewContext } from '../../../../common/viewModel/viewContext.js';
-import { IEditorAriaOptions } from '../../../editorBrowser.js';
-import { HorizontalPosition, RenderingContext, RestrictedRenderingContext } from '../../../view/renderingContext.js';
-import { ViewController } from '../../../view/viewController.js';
-import { createClipboardCopyEvent, createClipboardPasteEvent } from '../clipboardUtils.js';
-import { AbstractEditContext } from '../editContext.js';
-import { IVisibleRangeProvider } from '../textArea/textAreaEditContext.js';
-import { EditContext } from './editContextFactory.js';
-import { NativeEditContextRegistry } from './nativeEditContextRegistry.js';
-import { editContextAddDisposableListener, FocusTracker, ITypeData } from './nativeEditContextUtils.js';
-import { ScreenReaderSupport } from './screenReaderSupport.js';
+} from '@/vs/editor/common/viewEvents.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { IEditorAriaOptions } from '@/vs/editor/browser/editorBrowser.js';
+import { HorizontalPosition, RenderingContext, RestrictedRenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
+import { ViewController } from '@/vs/editor/browser/view/viewController.js';
+import { createClipboardCopyEvent, createClipboardPasteEvent } from '@/vs/editor/browser/controller/editContext/clipboardUtils.js';
+import { AbstractEditContext } from '@/vs/editor/browser/controller/editContext/editContext.js';
+import { IVisibleRangeProvider } from '@/vs/editor/browser/controller/editContext/textArea/textAreaEditContext.js';
+import { EditContext } from '@/vs/editor/browser/controller/editContext/native/editContextFactory.js';
+import { NativeEditContextRegistry } from '@/vs/editor/browser/controller/editContext/native/nativeEditContextRegistry.js';
+import { editContextAddDisposableListener, FocusTracker, ITypeData } from '@/vs/editor/browser/controller/editContext/native/nativeEditContextUtils.js';
+import { ScreenReaderSupport } from '@/vs/editor/browser/controller/editContext/native/screenReaderSupport.js';
 
 // Corresponds to classes in nativeEditContext.css
 enum CompositionClassName {

@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './accessibility.css';
+import '@/vs/workbench/contrib/codeEditor/browser/accessibility/accessibility.css';
 import { alert } from '@vswork/ui/base/aria/aria.js';
 import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import * as nls from '@vswork/core/nls.js';
@@ -22,7 +22,7 @@ import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { accessibilityHelpIsShown } from '../../../accessibility/browser/accessibilityConfiguration.js';
+import { accessibilityHelpIsShown } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 
 class ToggleScreenReaderMode extends Action2 {
     constructor() {

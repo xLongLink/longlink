@@ -17,9 +17,9 @@ import { IConfigurationService } from '@vswork/platform/configuration/common/con
 import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
 import { IColorTheme } from '@vswork/platform/theme/common/themeService.js';
 
-import { getCommentThreadStateBorderColor } from './commentColors.js';
-import { CommentGlyphWidget } from './commentGlyphWidget.js';
-import { ICommentService } from './commentService.js';
+import { getCommentThreadStateBorderColor } from '@/vs/workbench/contrib/comments/browser/commentColors.js';
+import { CommentGlyphWidget } from '@/vs/workbench/contrib/comments/browser/commentGlyphWidget.js';
+import { ICommentService } from '@/vs/workbench/contrib/comments/browser/commentService.js';
 
 export enum CommentWidgetFocus {
     None = 0,

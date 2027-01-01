@@ -10,14 +10,14 @@ import { EditorOption } from '@vswork/editor/common/config/editorOptions.js';
 import { CursorColumns } from '@vswork/editor/common/core/cursorColumns.js';
 import { IRange, Range } from '@vswork/editor/common/core/range.js';
 
-import { commentThreadStateColorVar } from './commentColors.js';
+import { commentThreadStateColorVar } from '@/vs/workbench/contrib/comments/browser/commentColors.js';
 import {
     EDGE_MARGIN,
     getConnectorPath,
     getRowsOutlinePath,
     IConnectorAnchor,
     IRect
-} from './commentThreadFloatingWidgetLayout.js';
+} from '@/vs/workbench/contrib/comments/browser/commentThreadFloatingWidgetLayout.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 

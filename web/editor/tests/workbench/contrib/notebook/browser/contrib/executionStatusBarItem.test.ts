@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { formatCellDuration } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/contrib/cellStatusBar/executionStatusBarItemController.js';
+import { formatCellDuration } from '@/vs/workbench/contrib/notebook/browser/contrib/cellStatusBar/executionStatusBarItemController.js';
 
 suite('notebookBrowser', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

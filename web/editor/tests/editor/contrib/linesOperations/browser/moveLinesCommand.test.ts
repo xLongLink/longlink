@@ -5,15 +5,15 @@
 import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { EditorAutoIndentStrategy } from '../../../../../../src/vs/editor/common/config/editorOptions.js';
-import { Selection } from '../../../../../../src/vs/editor/common/core/selection.js';
-import { ILanguageService } from '../../../../../../src/vs/editor/common/languages/language.js';
-import { IndentationRule } from '../../../../../../src/vs/editor/common/languages/languageConfiguration.js';
-import { ILanguageConfigurationService } from '../../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { LanguageService } from '../../../../../../src/vs/editor/common/services/languageService.js';
-import { MoveLinesCommand } from '../../../../../../src/vs/editor/contrib/linesOperations/browser/moveLinesCommand.js';
-import { testCommand } from '../../../browser/testCommand.js';
-import { TestLanguageConfigurationService } from '../../../common/modes/testLanguageConfigurationService.js';
+import { EditorAutoIndentStrategy } from '@/vs/editor/common/config/editorOptions.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { IndentationRule } from '@/vs/editor/common/languages/languageConfiguration.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { LanguageService } from '@/vs/editor/common/services/languageService.js';
+import { MoveLinesCommand } from '@/vs/editor/contrib/linesOperations/browser/moveLinesCommand.js';
+import { testCommand } from '@web/editor/tests/editor/browser/testCommand.js';
+import { TestLanguageConfigurationService } from '@web/editor/tests/editor/common/modes/testLanguageConfigurationService.js';
 
 const enum MoveLinesDirection {
     Up,

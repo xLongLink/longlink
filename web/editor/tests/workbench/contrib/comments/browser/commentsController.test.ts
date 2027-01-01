@@ -30,22 +30,22 @@ import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 import sinon from 'sinon';
 
-import { IsSessionsWindowContext } from '../../../../../../src/vs/workbench/common/contextkeys.js';
-import { CommentGlyphWidget } from '../../../../../../src/vs/workbench/contrib/comments/browser/commentGlyphWidget.js';
+import { IsSessionsWindowContext } from '@/vs/workbench/common/contextkeys.js';
+import { CommentGlyphWidget } from '@/vs/workbench/contrib/comments/browser/commentGlyphWidget.js';
 import {
     CommentController,
     isContextMenuMouseEvent
-} from '../../../../../../src/vs/workbench/contrib/comments/browser/commentsController.js';
+} from '@/vs/workbench/contrib/comments/browser/commentsController.js';
 import {
     CommentUserAction,
     ICommentInfo,
     ICommentService
-} from '../../../../../../src/vs/workbench/contrib/comments/browser/commentService.js';
-import { ReviewFloatingWidget } from '../../../../../../src/vs/workbench/contrib/comments/browser/commentThreadFloatingWidget.js';
-import { ReviewZoneWidget } from '../../../../../../src/vs/workbench/contrib/comments/browser/commentThreadZoneWidget.js';
-import { ICommentThreadChangedEvent } from '../../../../../../src/vs/workbench/contrib/comments/common/commentModel.js';
-import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IViewsService } from '../../../../../../src/vs/workbench/services/views/common/viewsService.js';
+} from '@/vs/workbench/contrib/comments/browser/commentService.js';
+import { ReviewFloatingWidget } from '@/vs/workbench/contrib/comments/browser/commentThreadFloatingWidget.js';
+import { ReviewZoneWidget } from '@/vs/workbench/contrib/comments/browser/commentThreadZoneWidget.js';
+import { ICommentThreadChangedEvent } from '@/vs/workbench/contrib/comments/common/commentModel.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 
 suite('CommentController', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

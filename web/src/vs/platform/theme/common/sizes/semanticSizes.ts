@@ -5,8 +5,8 @@
 
 import { localize } from '@vswork/core/nls.js';
 
-import { registerSize } from '../sizeUtils.js';
-import { cornerRadiusLarge, spacingSize40 } from './baseSizes.js';
+import { registerSize } from '@/vs/platform/theme/common/sizeUtils.js';
+import { cornerRadiusLarge, spacingSize40 } from '@/vs/platform/theme/common/sizes/baseSizes.js';
 
 const cornerRadiusCustomization = { minimum: 0, maximum: 8 };
 

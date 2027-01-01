@@ -7,12 +7,12 @@ import { AsyncIterableProducer } from '@vswork/core/common/async.js';
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { onUnexpectedExternalError } from '@vswork/core/common/errors.js';
 
-import { registerModelAndPositionCommand } from '../../../browser/editorExtensions.js';
-import { Position } from '../../../common/core/position.js';
-import { LanguageFeatureRegistry } from '../../../common/languageFeatureRegistry.js';
-import { Hover, HoverProvider } from '../../../common/languages.js';
-import { ITextModel } from '../../../common/model.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
+import { registerModelAndPositionCommand } from '@/vs/editor/browser/editorExtensions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
+import { Hover, HoverProvider } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
 
 export class HoverProviderResult {
     constructor(

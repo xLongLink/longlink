@@ -20,8 +20,8 @@ import { SymbolKinds } from '@vswork/editor/common/languages.js';
 import { IEditorOptions, TextEditorSelectionSource } from '@vswork/platform/editor/common/editor.js';
 import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
 
-import { DEFAULT_EDITOR_ASSOCIATION, IResourceDiffEditorInput } from '../../../common/editor.js';
-import { IEditorService, SIDE_GROUP } from '../../../services/editor/common/editorService.js';
+import { DEFAULT_EDITOR_ASSOCIATION, IResourceDiffEditorInput } from '@/vs/workbench/common/editor.js';
+import { IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     getSCMStructuralDiffAriaLabel,
     getSCMStructuralDiffChange,
@@ -30,9 +30,9 @@ import {
     getSCMStructuralDiffTarget,
     SCMStructuralDiffElement,
     SCMStructuralDiffNode
-} from '../common/scmStructuralDiff.js';
+} from '@/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
 import '@vswork/editor/contrib/symbolIcons/browser/symbolIcons.js';
-import './media/scmStructuralDiff.css';
+import '@/vs/workbench/contrib/scm/browser/media/scmStructuralDiff.css';
 
 interface StructuralDiffTemplate extends IDisposable {
     readonly icon: HTMLElement;

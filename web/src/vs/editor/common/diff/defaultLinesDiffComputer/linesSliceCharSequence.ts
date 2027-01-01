@@ -6,11 +6,11 @@
 import { findFirstMonotonous, findLastIdxMonotonous, findLastMonotonous } from '@vswork/core/common/arraysFind.js';
 import { CharCode } from '@vswork/core/common/charCode.js';
 
-import { Position } from '../../core/position.js';
-import { Range } from '../../core/range.js';
-import { OffsetRange } from '../../core/ranges/offsetRange.js';
-import { ISequence } from './algorithms/diffAlgorithm.js';
-import { isSpace } from './utils.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { ISequence } from '@/vs/editor/common/diff/defaultLinesDiffComputer/algorithms/diffAlgorithm.js';
+import { isSpace } from '@/vs/editor/common/diff/defaultLinesDiffComputer/utils.js';
 
 export class LinesSliceCharSequence implements ISequence {
     private readonly elements: number[] = [];

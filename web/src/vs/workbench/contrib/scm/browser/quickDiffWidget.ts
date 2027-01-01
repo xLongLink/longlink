@@ -64,7 +64,7 @@ import { gotoNextLocation, gotoPreviousLocation } from '@vswork/platform/theme/c
 import { IColorTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { hasNativeContextMenu } from '@vswork/platform/window/common/window.js';
 
-import { TextCompareEditorActiveContext } from '../../../common/contextkeys.js';
+import { TextCompareEditorActiveContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     ChangeType,
     getChangeHeight,
@@ -75,9 +75,9 @@ import {
     lineIntersectsChange,
     QuickDiff,
     QuickDiffChange
-} from '../common/quickDiff.js';
-import { quickDiffDecorationCount } from './quickDiffDecorator.js';
-import { IQuickDiffModelService, QuickDiffModel } from './quickDiffModel.js';
+} from '@/vs/workbench/contrib/scm/common/quickDiff.js';
+import { quickDiffDecorationCount } from '@/vs/workbench/contrib/scm/browser/quickDiffDecorator.js';
+import { IQuickDiffModelService, QuickDiffModel } from '@/vs/workbench/contrib/scm/browser/quickDiffModel.js';
 
 export const isQuickDiffVisible = new RawContextKey<boolean>('dirtyDiffVisible', false);
 

@@ -5,12 +5,12 @@
 
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 
-import { mergeArrayPages } from '../client/pagination.js';
-import { ApiPaginationOptions, ApiRequestOptions } from '../client/request.js';
-import { numberSegment, repositoryPath, withQuery } from '../client/routing.js';
-import { parse } from '../client/schema.js';
-import { PageOptions, RepositoryRef } from '../client/types.js';
-import { Connection, CursorOptions, NodeIdentity } from './core.js';
+import { mergeArrayPages } from '@/vs/platform/github/common/client/pagination.js';
+import { ApiPaginationOptions, ApiRequestOptions } from '@/vs/platform/github/common/client/request.js';
+import { numberSegment, repositoryPath, withQuery } from '@/vs/platform/github/common/client/routing.js';
+import { parse } from '@/vs/platform/github/common/client/schema.js';
+import { PageOptions, RepositoryRef } from '@/vs/platform/github/common/client/types.js';
+import { Connection, CursorOptions, NodeIdentity } from '@/vs/platform/github/common/core/core.js';
 import {
     CoreClient,
     cursorVariables,
@@ -19,9 +19,9 @@ import {
     parseConnection,
     parseNodeIdentity,
     parseTeam
-} from './coreClient.js';
-import { PullRequestSummary } from './pullRequests.js';
-import { parsePullRequestSummary, pullRequestPath } from './pullRequestsClient.js';
+} from '@/vs/platform/github/common/core/coreClient.js';
+import { PullRequestSummary } from '@/vs/platform/github/common/core/pullRequests.js';
+import { parsePullRequestSummary, pullRequestPath } from '@/vs/platform/github/common/core/pullRequestsClient.js';
 import {
     CreateReviewCommentRequest,
     CreateReviewRequest,
@@ -40,7 +40,7 @@ import {
     SubmitReviewRequest,
     ThreadComment,
     ThreadResolution
-} from './reviews.js';
+} from '@/vs/platform/github/common/core/reviews.js';
 
 export class ReviewsClient implements IReviewsClient {
     constructor(private readonly _client: CoreClient) {}

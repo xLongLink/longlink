@@ -13,8 +13,8 @@ import { Range } from '@vswork/editor/common/core/range.js';
 import { Selection } from '@vswork/editor/common/core/selection.js';
 import { createTextModel } from '@vswork/editor/tests/common/testTextModel.js';
 
-import { MainThreadCustomTextEditorNavigation } from '../../../../../src/vs/workbench/api/browser/mainThreadCustomTextEditorNavigation.js';
-import { ExtHostCustomEditorsShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { MainThreadCustomTextEditorNavigation } from '@/vs/workbench/api/browser/mainThreadCustomTextEditorNavigation.js';
+import { ExtHostCustomEditorsShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 suite('MainThreadCustomTextEditorNavigation', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

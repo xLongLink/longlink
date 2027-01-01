@@ -20,8 +20,8 @@ import {
     IWindowControlsOverlaySize,
     IWindowControlsOverlayTitlebarRect,
     IWindowControlsOverlayViewport
-} from './windowControlsOverlay.js';
-import './contextview.css';
+} from '@/ui/base/contextview/windowControlsOverlay.js';
+import '@/ui/base/contextview/contextview.css';
 
 export { AnchorAlignment, AnchorAxisAlignment, AnchorPosition } from '@vswork/core/common/layout.js';
 

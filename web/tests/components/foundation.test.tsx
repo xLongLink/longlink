@@ -1,9 +1,8 @@
 // @vitest-environment happy-dom
+import { withMounted } from '@web/tests/render';
 import { expect, it } from 'vitest';
 
 import Home from '@/platform/routes/index';
-
-import { withMounted } from '../render';
 
 it('exposes the homepage examples as distinct named lists', async () => {
     await withMounted(<Home />, async (output) => {

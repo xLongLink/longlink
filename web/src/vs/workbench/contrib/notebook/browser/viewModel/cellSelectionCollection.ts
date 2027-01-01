@@ -6,7 +6,7 @@
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { cellRangesEqual, ICellRange } from '../../common/notebookRange.js';
+import { cellRangesEqual, ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
 
 // Challenge is List View talks about `element`, which needs extra work to convert to ICellRange as we support Folding and Cell Move
 export class NotebookCellSelectionCollection extends Disposable {

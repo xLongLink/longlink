@@ -5,23 +5,23 @@
 
 import * as strings from '@vswork/core/common/strings.js';
 
-import { ShiftCommand } from '../../../common/commands/shiftCommand.js';
-import { EditorAutoIndentStrategy } from '../../../common/config/editorOptions.js';
-import { Range } from '../../../common/core/range.js';
-import { Selection } from '../../../common/core/selection.js';
-import { ICommand, ICursorStateComputerData, IEditOperationBuilder } from '../../../common/editorCommon.js';
+import { ShiftCommand } from '@/vs/editor/common/commands/shiftCommand.js';
+import { EditorAutoIndentStrategy } from '@/vs/editor/common/config/editorOptions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { ICommand, ICursorStateComputerData, IEditOperationBuilder } from '@/vs/editor/common/editorCommon.js';
 import {
     getGoodIndentForLine,
     getIndentMetadata,
     IIndentConverter,
     IVirtualModel
-} from '../../../common/languages/autoIndent.js';
-import { getEnterAction } from '../../../common/languages/enterAction.js';
-import { CompleteEnterAction, IndentAction } from '../../../common/languages/languageConfiguration.js';
-import { ILanguageConfigurationService } from '../../../common/languages/languageConfigurationRegistry.js';
-import { IndentConsts } from '../../../common/languages/supports/indentRules.js';
-import { ITextModel } from '../../../common/model.js';
-import * as indentUtils from '../../indentation/common/indentUtils.js';
+} from '@/vs/editor/common/languages/autoIndent.js';
+import { getEnterAction } from '@/vs/editor/common/languages/enterAction.js';
+import { CompleteEnterAction, IndentAction } from '@/vs/editor/common/languages/languageConfiguration.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { IndentConsts } from '@/vs/editor/common/languages/supports/indentRules.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import * as indentUtils from '@/vs/editor/contrib/indentation/common/indentUtils.js';
 
 export class MoveLinesCommand implements ICommand {
     private readonly _selection: Selection;

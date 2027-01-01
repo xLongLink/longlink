@@ -10,8 +10,8 @@ import * as nls from '@vswork/core/nls.js';
 import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
 import { ITextModel } from '@vswork/editor/common/model.js';
 
-import { MergeEditorLineRange } from '../model/lineRange.js';
-import { MergeEditorViewModel } from '../view/viewModel.js';
+import { MergeEditorLineRange } from '@/vs/workbench/contrib/mergeEditor/browser/model/lineRange.js';
+import { MergeEditorViewModel } from '@/vs/workbench/contrib/mergeEditor/browser/view/viewModel.js';
 
 export const conflictMarkers = { start: '<<<<<<<', end: '>>>>>>>' };
 

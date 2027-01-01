@@ -17,11 +17,11 @@ import { ISecretStorageService } from '@vswork/platform/secrets/common/secrets.j
 import {
     AuthenticationSessionInfo,
     getCurrentAuthenticationSessionInfo
-} from '../../../../services/authentication/browser/authenticationService.js';
+} from '@/vs/workbench/services/authentication/browser/authenticationService.js';
 import {
     IAuthenticationProvider,
     IAuthenticationService
-} from '../../../../services/authentication/common/authentication.js';
+} from '@/vs/workbench/services/authentication/common/authentication.js';
 
 export class ManageAccountsAction extends Action2 {
     constructor() {

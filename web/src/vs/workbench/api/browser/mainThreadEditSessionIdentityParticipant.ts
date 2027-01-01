@@ -14,8 +14,8 @@ import {
 } from '@vswork/platform/workspace/common/editSessions.js';
 import { WorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
 
-import { extHostCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { ExtHostContext, ExtHostWorkspaceShape } from '../common/extHost.protocol.js';
+import { extHostCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { ExtHostContext, ExtHostWorkspaceShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 class ExtHostEditSessionIdentityCreateParticipant implements IEditSessionIdentityCreateParticipant {
     private readonly _proxy: ExtHostWorkspaceShape;

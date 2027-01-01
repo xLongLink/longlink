@@ -18,12 +18,12 @@ import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { IQuickDiffService } from '../common/quickDiff.js';
-import { QuickDiffService } from '../common/quickDiffService.js';
-import { QuickDiffWorkbenchController } from './quickDiffDecorator.js';
-import { IQuickDiffModelService, QuickDiffModelService } from './quickDiffModel.js';
-import { QuickDiffEditorController } from './quickDiffWidget.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { IQuickDiffService } from '@/vs/workbench/contrib/scm/common/quickDiff.js';
+import { QuickDiffService } from '@/vs/workbench/contrib/scm/common/quickDiffService.js';
+import { QuickDiffWorkbenchController } from '@/vs/workbench/contrib/scm/browser/quickDiffDecorator.js';
+import { IQuickDiffModelService, QuickDiffModelService } from '@/vs/workbench/contrib/scm/browser/quickDiffModel.js';
+import { QuickDiffEditorController } from '@/vs/workbench/contrib/scm/browser/quickDiffWidget.js';
 
 MenuRegistry.appendMenuItem(MenuId.EditorLineNumberContext, {
     title: localize('quickDiffDecoration', 'Diff Decorations'),

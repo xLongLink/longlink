@@ -15,7 +15,7 @@ import {
     MANAGED_SETTINGS_FRESHNESS_NOT_REQUIRED,
     ManagedSettingsFreshnessFailure,
     ManagedSettingsFreshnessState
-} from '../../../../../src/vs/platform/policy/common/managedSettingsFreshness.js';
+} from '@/vs/platform/policy/common/managedSettingsFreshness.js';
 
 suite('Managed settings freshness', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

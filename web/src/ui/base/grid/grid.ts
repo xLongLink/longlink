@@ -6,9 +6,9 @@
 import { equals, tail } from '@vswork/core/common/arrays.js';
 import { Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { IBoundarySashes, Orientation } from '../sash/sash.js';
-import './gridview.css';
-import type { AutoSizing as SplitViewAutoSizing } from '../splitview/splitview.js';
+import { IBoundarySashes, Orientation } from '@/ui/base/sash/sash.js';
+import '@/ui/base/grid/gridview.css';
+import type { AutoSizing as SplitViewAutoSizing } from '@/ui/base/splitview/splitview.js';
 import {
     Box,
     GridLocation,
@@ -19,10 +19,10 @@ import {
     IViewSize,
     orthogonal,
     Sizing as GridViewSizing
-} from './gridview.js';
+} from '@/ui/base/grid/gridview.js';
 
 export type { IViewSize };
-export { LayoutPriority, Orientation, orthogonal } from './gridview.js';
+export { LayoutPriority, Orientation, orthogonal } from '@/ui/base/grid/gridview.js';
 
 export const enum Direction {
     Up,

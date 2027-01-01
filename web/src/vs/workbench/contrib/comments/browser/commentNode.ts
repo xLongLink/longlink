@@ -51,22 +51,22 @@ import {
 import { INotificationService } from '@vswork/platform/notification/common/notification.js';
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 
-import { MarshalledCommentThread } from '../../../common/comments.js';
-import { ICellRange } from '../../notebook/common/notebookRange.js';
-import { CommentContextKeys } from '../common/commentContextKeys.js';
-import { COMMENTS_SECTION, ICommentsConfiguration } from '../common/commentsConfiguration.js';
-import { ICommentThreadWidget } from '../common/commentThreadWidget.js';
-import { CommentFormActions } from './commentFormActions.js';
-import { CommentMenus } from './commentMenus.js';
-import { ICommentService } from './commentService.js';
-import { ReactionAction, ReactionActionViewItem, ToggleReactionsAction } from './reactionsAction.js';
+import { MarshalledCommentThread } from '@/vs/workbench/common/comments.js';
+import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { CommentContextKeys } from '@/vs/workbench/contrib/comments/common/commentContextKeys.js';
+import { COMMENTS_SECTION, ICommentsConfiguration } from '@/vs/workbench/contrib/comments/common/commentsConfiguration.js';
+import { ICommentThreadWidget } from '@/vs/workbench/contrib/comments/common/commentThreadWidget.js';
+import { CommentFormActions } from '@/vs/workbench/contrib/comments/browser/commentFormActions.js';
+import { CommentMenus } from '@/vs/workbench/contrib/comments/browser/commentMenus.js';
+import { ICommentService } from '@/vs/workbench/contrib/comments/browser/commentService.js';
+import { ReactionAction, ReactionActionViewItem, ToggleReactionsAction } from '@/vs/workbench/contrib/comments/browser/reactionsAction.js';
 import {
     calculateEditorHeight,
     LayoutableEditor,
     MIN_EDITOR_HEIGHT,
     SimpleCommentEditor
-} from './simpleCommentEditor.js';
-import { TimestampWidget } from './timestamp.js';
+} from '@/vs/workbench/contrib/comments/browser/simpleCommentEditor.js';
+import { TimestampWidget } from '@/vs/workbench/contrib/comments/browser/timestamp.js';
 
 const defaultCommentAvatarIcon = registerIcon(
     'review-comment-avatar',

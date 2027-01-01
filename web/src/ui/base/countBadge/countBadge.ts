@@ -5,9 +5,9 @@
 
 import { format } from '@vswork/core/common/strings.js';
 import { $, append } from '@vswork/core/browser/dom.js';
-import './countBadge.css';
+import '@/ui/base/countBadge/countBadge.css';
 import { Disposable, IDisposable, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { getBaseLayerHoverDelegate } from '../hover/hoverDelegate2.js';
+import { getBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
 
 export interface ICountBadgeOptions {
     readonly count?: number;

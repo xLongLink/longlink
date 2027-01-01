@@ -5,10 +5,10 @@
 
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 
-import { ApiPaginationOptions, ApiRequestOptions } from '../client/request.js';
-import { numberSegment, repositoryPath, withQuery } from '../client/routing.js';
-import { parse } from '../client/schema.js';
-import { PageOptions, RepositoryRef } from '../client/types.js';
+import { ApiPaginationOptions, ApiRequestOptions } from '@/vs/platform/github/common/client/request.js';
+import { numberSegment, repositoryPath, withQuery } from '@/vs/platform/github/common/client/routing.js';
+import { parse } from '@/vs/platform/github/common/client/schema.js';
+import { PageOptions, RepositoryRef } from '@/vs/platform/github/common/client/types.js';
 import {
     GetWorkflowRunOptions,
     IActionsClient,
@@ -19,9 +19,9 @@ import {
     WorkflowJobsPage,
     WorkflowRun,
     WorkflowRunsPage
-} from './actions.js';
-import { DownloadRedirect } from './core.js';
-import { CoreClient, parseCheckConclusion, parseCheckStatus } from './coreClient.js';
+} from '@/vs/platform/github/common/core/actions.js';
+import { DownloadRedirect } from '@/vs/platform/github/common/core/core.js';
+import { CoreClient, parseCheckConclusion, parseCheckStatus } from '@/vs/platform/github/common/core/coreClient.js';
 
 export class ActionsClient implements IActionsClient {
     constructor(private readonly _client: CoreClient) {}

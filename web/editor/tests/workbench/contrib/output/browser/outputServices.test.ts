@@ -15,17 +15,17 @@ import { Workspace } from '@vswork/platform/tests/workspace/common/testWorkspace
 import { IWebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerService.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { OutputService } from '../../../../../../src/vs/workbench/contrib/output/browser/outputServices.js';
-import { IDefaultLogLevelsService } from '../../../../../../src/vs/workbench/services/log/common/defaultLogLevels.js';
+import { OutputService } from '@/vs/workbench/contrib/output/browser/outputServices.js';
+import { IDefaultLogLevelsService } from '@/vs/workbench/services/log/common/defaultLogLevels.js';
 import {
     Extensions,
     IOutputChannel,
     IOutputChannelDescriptor,
     IOutputChannelRegistry
-} from '../../../../../../src/vs/workbench/services/output/common/output.js';
-import { IViewsService } from '../../../../../../src/vs/workbench/services/views/common/viewsService.js';
-import { TestViewsService, workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
-import { TestContextService } from '../../../common/workbenchTestServices.js';
+} from '@/vs/workbench/services/output/common/output.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { TestViewsService, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { TestContextService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('OutputService channel disposal', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './minimap.css';
+import '@/vs/editor/browser/viewParts/minimap/minimap.css';
 import * as dom from '@vswork/core/browser/dom.js';
 import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
 import { DEFAULT_FONT_FAMILY } from '@vswork/core/browser/fonts.js';
@@ -25,33 +25,33 @@ import {
     minimapSelection
 } from '@vswork/platform/theme/common/colorRegistry.js';
 
-import { IEditorConfiguration } from '../../../common/config/editorConfiguration.js';
+import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
 import {
     EditorLayoutInfoComputer,
     EditorOption,
     MINIMAP_GUTTER_WIDTH,
     RenderMinimap
-} from '../../../common/config/editorOptions.js';
-import { RGBA8 } from '../../../common/core/misc/rgba.js';
-import { Range } from '../../../common/core/range.js';
-import { Selection } from '../../../common/core/selection.js';
-import { ScrollType } from '../../../common/editorCommon.js';
-import { EditorTheme } from '../../../common/editorTheme.js';
-import { ColorId } from '../../../common/encodedTokenAttributes.js';
-import { MinimapPosition, MinimapSectionHeaderStyle, TextModelResolvedOptions } from '../../../common/model.js';
-import { ModelDecorationMinimapOptions } from '../../../common/model/textModel.js';
-import * as viewEvents from '../../../common/viewEvents.js';
-import { IViewLayout, ViewLineData } from '../../../common/viewModel.js';
-import { MinimapTokensColorTracker } from '../../../common/viewModel/minimapTokensColorTracker.js';
-import { ViewContext } from '../../../common/viewModel/viewContext.js';
-import { ViewModelDecoration } from '../../../common/viewModel/viewModelDecoration.js';
-import { RenderingContext, RestrictedRenderingContext } from '../../view/renderingContext.js';
-import { ILine, RenderedLinesCollection } from '../../view/viewLayer.js';
-import { PartFingerprint, PartFingerprints, ViewPart } from '../../view/viewPart.js';
-import { MinimapCharRenderer } from './minimapCharRenderer.js';
-import { MinimapCharRendererFactory } from './minimapCharRendererFactory.js';
-import { Constants } from './minimapCharSheet.js';
-import { RecordedFrame, RowSignatures } from './minimapDirtyRows.js';
+} from '@/vs/editor/common/config/editorOptions.js';
+import { RGBA8 } from '@/vs/editor/common/core/misc/rgba.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { EditorTheme } from '@/vs/editor/common/editorTheme.js';
+import { ColorId } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { MinimapPosition, MinimapSectionHeaderStyle, TextModelResolvedOptions } from '@/vs/editor/common/model.js';
+import { ModelDecorationMinimapOptions } from '@/vs/editor/common/model/textModel.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { IViewLayout, ViewLineData } from '@/vs/editor/common/viewModel.js';
+import { MinimapTokensColorTracker } from '@/vs/editor/common/viewModel/minimapTokensColorTracker.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { ViewModelDecoration } from '@/vs/editor/common/viewModel/viewModelDecoration.js';
+import { RenderingContext, RestrictedRenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
+import { ILine, RenderedLinesCollection } from '@/vs/editor/browser/view/viewLayer.js';
+import { PartFingerprint, PartFingerprints, ViewPart } from '@/vs/editor/browser/view/viewPart.js';
+import { MinimapCharRenderer } from '@/vs/editor/browser/viewParts/minimap/minimapCharRenderer.js';
+import { MinimapCharRendererFactory } from '@/vs/editor/browser/viewParts/minimap/minimapCharRendererFactory.js';
+import { Constants } from '@/vs/editor/browser/viewParts/minimap/minimapCharSheet.js';
+import { RecordedFrame, RowSignatures } from '@/vs/editor/browser/viewParts/minimap/minimapDirtyRows.js';
 
 /**
  * The orthogonal distance to the slider at which dragging "resets". This implements "snapping"

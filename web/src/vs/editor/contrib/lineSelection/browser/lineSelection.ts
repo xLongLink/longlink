@@ -7,11 +7,11 @@ import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import * as nls from '@vswork/core/nls.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorAction, registerEditorAction, ServicesAccessor } from '../../../browser/editorExtensions.js';
-import { CursorMoveCommands } from '../../../common/cursor/cursorMoveCommands.js';
-import { CursorChangeReason } from '../../../common/cursorEvents.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorAction, registerEditorAction, ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { CursorMoveCommands } from '@/vs/editor/common/cursor/cursorMoveCommands.js';
+import { CursorChangeReason } from '@/vs/editor/common/cursorEvents.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
 
 interface ExpandLinesSelectionArgs {
     source?: string;

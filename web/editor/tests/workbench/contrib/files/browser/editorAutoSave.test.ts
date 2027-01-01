@@ -16,14 +16,14 @@ import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/
 import { TestWorkspace } from '@vswork/platform/tests/workspace/common/testWorkspace.js';
 import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentityService.js';
 
-import { EditorAutoSave } from '../../../../../../src/vs/workbench/browser/parts/editor/editorAutoSave.js';
-import { DEFAULT_EDITOR_ASSOCIATION } from '../../../../../../src/vs/workbench/common/editor.js';
-import { EditorService } from '../../../../../../src/vs/workbench/services/editor/browser/editorService.js';
-import { IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IFilesConfigurationService } from '../../../../../../src/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
-import { TextFileEditorModelManager } from '../../../../../../src/vs/workbench/services/textfile/common/textFileEditorModelManager.js';
-import { ITextFileEditorModel } from '../../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
+import { EditorAutoSave } from '@/vs/workbench/browser/parts/editor/editorAutoSave.js';
+import { DEFAULT_EDITOR_ASSOCIATION } from '@/vs/workbench/common/editor.js';
+import { EditorService } from '@/vs/workbench/services/editor/browser/editorService.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { TextFileEditorModelManager } from '@/vs/workbench/services/textfile/common/textFileEditorModelManager.js';
+import { ITextFileEditorModel } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import {
     createEditorPart,
     registerTestFileEditor,
@@ -32,8 +32,8 @@ import {
     TestServiceAccessor,
     TestTextResourceConfigurationService,
     workbenchInstantiationService
-} from '../../../browser/workbenchTestServices.js';
-import { TestContextService, TestFileService, TestMarkerService } from '../../../common/workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { TestContextService, TestFileService, TestMarkerService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('EditorAutoSave', () => {
     const disposables = new DisposableStore();

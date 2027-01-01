@@ -22,8 +22,8 @@ import {
     getChatPillEntryHoverContents,
     getChatPillEntryHoverOptions,
     type IChatPillEntry
-} from './chatPills.js';
-import { ResourceLabels } from './labels.js';
+} from '@/vs/workbench/browser/chatPills.js';
+import { ResourceLabels } from '@/vs/workbench/browser/labels.js';
 
 interface IChatResourcePillActionViewItemOptions extends IActionViewItemOptions {
     readonly promotedActionIcon?: ThemeIcon;

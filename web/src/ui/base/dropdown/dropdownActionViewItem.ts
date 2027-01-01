@@ -14,18 +14,18 @@ import * as nls from '@vswork/core/nls.js';
 import { IContextMenuProvider } from '@vswork/core/browser/contextmenu.js';
 import { $, addDisposableListener, append, EventType, h } from '@vswork/core/browser/dom.js';
 import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { IActionViewItemProvider } from '../actionbar/actionbar.js';
+import { IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
 import {
     ActionViewItem,
     BaseActionViewItem,
     IActionViewItemOptions,
     IBaseActionViewItemOptions
-} from '../actionbar/actionViewItems.js';
-import { AnchorAlignment, IContextViewCloseAnimation } from '../contextview/contextview.js';
-import { getBaseLayerHoverDelegate } from '../hover/hoverDelegate2.js';
-import { getDefaultHoverDelegate } from '../hover/hoverDelegateFactory.js';
-import './dropdown.css';
-import { DropdownMenu, IActionProvider, IDropdownMenuOptions, ILabelRenderer } from './dropdown.js';
+} from '@/ui/base/actionbar/actionViewItems.js';
+import { AnchorAlignment, IContextViewCloseAnimation } from '@/ui/base/contextview/contextview.js';
+import { getBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
+import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import '@/ui/base/dropdown/dropdown.css';
+import { DropdownMenu, IActionProvider, IDropdownMenuOptions, ILabelRenderer } from '@/ui/base/dropdown/dropdown.js';
 
 export interface IKeybindingProvider {
     (action: IAction): ResolvedKeybinding | undefined;

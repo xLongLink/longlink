@@ -7,10 +7,10 @@ import { IRemoteConsoleLog, log } from '@vswork/core/common/console.js';
 import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
 import { ILogService, isDevConsoleLogForwardingEnabled } from '@vswork/platform/log/common/log.js';
 
-import { parseExtensionDevOptions } from '../../services/extensions/common/extensionDevOptions.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { logRemoteEntry, logRemoteEntryIfError } from '../../services/extensions/common/remoteConsoleUtil.js';
-import { MainContext, MainThreadConsoleShape } from '../common/extHost.protocol.js';
+import { parseExtensionDevOptions } from '@/vs/workbench/services/extensions/common/extensionDevOptions.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { logRemoteEntry, logRemoteEntryIfError } from '@/vs/workbench/services/extensions/common/remoteConsoleUtil.js';
+import { MainContext, MainThreadConsoleShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadConsole)
 export class MainThreadConsole implements MainThreadConsoleShape {

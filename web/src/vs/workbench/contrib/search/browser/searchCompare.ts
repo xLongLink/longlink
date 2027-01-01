@@ -6,16 +6,16 @@
 import { compareFileExtensions, compareFileNames, comparePaths } from '@vswork/core/common/comparers.js';
 import { Range } from '@vswork/editor/common/core/range.js';
 
-import { SearchSortOrder } from '../../../services/search/common/search.js';
-import { isSearchTreeAIFileMatch } from './AISearch/aiSearchModelBase.js';
-import { IMatchInNotebook, isIMatchInNotebook } from './notebookSearch/notebookSearchModelBase.js';
+import { SearchSortOrder } from '@/vs/workbench/services/search/common/search.js';
+import { isSearchTreeAIFileMatch } from '@/vs/workbench/contrib/search/browser/AISearch/aiSearchModelBase.js';
+import { IMatchInNotebook, isIMatchInNotebook } from '@/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModelBase.js';
 import {
     createParentList,
     isSearchTreeFileMatch,
     isSearchTreeFolderMatch,
     isSearchTreeMatch,
     RenderableMatch
-} from './searchTreeModel/searchTreeCommon.js';
+} from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
 
 let elemAIndex: number = -1;
 let elemBIndex: number = -1;

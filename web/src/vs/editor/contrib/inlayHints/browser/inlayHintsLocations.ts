@@ -14,19 +14,19 @@ import { IContextMenuService } from '@vswork/platform/contextview/browser/contex
 import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
 
-import { IActiveCodeEditor, ICodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { Range } from '../../../common/core/range.js';
-import { Location } from '../../../common/languages.js';
-import { ITextModelService } from '../../../common/services/resolverService.js';
+import { IActiveCodeEditor, ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Location } from '@/vs/editor/common/languages.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
 import {
     DefinitionAction,
     SymbolNavigationAction,
     SymbolNavigationAnchor
-} from '../../gotoSymbol/browser/goToCommands.js';
-import { ClickLinkMouseEvent } from '../../gotoSymbol/browser/link/clickLinkGesture.js';
-import { PeekContext } from '../../peekView/browser/peekView.js';
-import { RenderedInlayHintLabelPart } from './inlayHintsController.js';
+} from '@/vs/editor/contrib/gotoSymbol/browser/goToCommands.js';
+import { ClickLinkMouseEvent } from '@/vs/editor/contrib/gotoSymbol/browser/link/clickLinkGesture.js';
+import { PeekContext } from '@/vs/editor/contrib/peekView/browser/peekView.js';
+import { RenderedInlayHintLabelPart } from '@/vs/editor/contrib/inlayHints/browser/inlayHintsController.js';
 
 export async function showGoToContextMenu(
     accessor: ServicesAccessor,

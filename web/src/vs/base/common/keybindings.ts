@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { illegalArgument } from './errors.js';
-import { KeyCode, ScanCode } from './keyCodes.js';
-import { OperatingSystem } from './platform.js';
+import { illegalArgument } from '@/vs/base/common/errors.js';
+import { KeyCode, ScanCode } from '@/vs/base/common/keyCodes.js';
+import { OperatingSystem } from '@/vs/base/common/platform.js';
 
 /**
  * Binary encoding strategy:

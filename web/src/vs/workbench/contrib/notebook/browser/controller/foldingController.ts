@@ -14,21 +14,21 @@ import { InputFocusedContextKey } from '@vswork/platform/contextkey/common/conte
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
-import { CellKind } from '../../common/notebookCommon.js';
-import { NOTEBOOK_EDITOR_FOCUSED, NOTEBOOK_IS_ACTIVE_EDITOR } from '../../common/notebookContextKeys.js';
-import { ICellRange } from '../../common/notebookRange.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { NOTEBOOK_EDITOR_FOCUSED, NOTEBOOK_IS_ACTIVE_EDITOR } from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
 import {
     CellFoldingState,
     getNotebookEditorFromEditorPane,
     INotebookEditor,
     INotebookEditorContribution,
     INotebookEditorMouseEvent
-} from '../notebookBrowser.js';
-import { registerNotebookContribution } from '../notebookEditorExtensions.js';
-import { FoldingModel } from '../viewModel/foldingModel.js';
-import { NotebookViewModel } from '../viewModel/notebookViewModelImpl.js';
-import { NOTEBOOK_ACTIONS_CATEGORY } from './coreActions.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { registerNotebookContribution } from '@/vs/workbench/contrib/notebook/browser/notebookEditorExtensions.js';
+import { FoldingModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
+import { NotebookViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+import { NOTEBOOK_ACTIONS_CATEGORY } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
 
 export class FoldingController extends Disposable implements INotebookEditorContribution {
     static id: string = 'workbench.notebook.foldingController';

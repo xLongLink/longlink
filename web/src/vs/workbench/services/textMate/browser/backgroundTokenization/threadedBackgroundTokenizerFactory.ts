@@ -25,11 +25,11 @@ import { WebWorkerDescriptor } from '@vswork/platform/webWorker/browser/webWorke
 import { IWebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerService.js';
 import type { IRawTheme } from 'vscode-textmate';
 
-import { IValidGrammarDefinition } from '../../common/TMScopeRegistry.js';
-import { getTextMateWasm, getTextMateWasmUri } from '../textMateWasm.js';
-import { TextMateWorkerTokenizerController } from './textMateWorkerTokenizerController.js';
-import { ICreateData, StateDeltas, TextMateTokenizationWorker } from './worker/textMateTokenizationWorker.worker.js';
-import { TextMateWorkerHost } from './worker/textMateWorkerHost.js';
+import { IValidGrammarDefinition } from '@/vs/workbench/services/textMate/common/TMScopeRegistry.js';
+import { getTextMateWasm, getTextMateWasmUri } from '@/vs/workbench/services/textMate/browser/textMateWasm.js';
+import { TextMateWorkerTokenizerController } from '@/vs/workbench/services/textMate/browser/backgroundTokenization/textMateWorkerTokenizerController.js';
+import { ICreateData, StateDeltas, TextMateTokenizationWorker } from '@/vs/workbench/services/textMate/browser/backgroundTokenization/worker/textMateTokenizationWorker.worker.js';
+import { TextMateWorkerHost } from '@/vs/workbench/services/textMate/browser/backgroundTokenization/worker/textMateWorkerHost.js';
 
 export class ThreadedBackgroundTokenizerFactory implements IDisposable {
     private static _reportedMismatchingTokens = false;

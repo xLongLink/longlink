@@ -33,14 +33,14 @@ import {
 import { isHighContrast } from '@vswork/platform/theme/common/theme.js';
 import { registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { IPosition, Position } from '../../../common/core/position.js';
-import { IEditorContribution, ScrollType } from '../../../common/editorCommon.js';
-import { CodeActionTriggerType } from '../../../common/languages.js';
-import { IModelDeltaDecoration } from '../../../common/model.js';
-import { ModelDecorationOptions } from '../../../common/model/textModel.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { MessageController } from '../../message/browser/messageController.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { IEditorContribution, ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { CodeActionTriggerType } from '@/vs/editor/common/languages.js';
+import { IModelDeltaDecoration } from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { MessageController } from '@/vs/editor/contrib/message/browser/messageController.js';
 import {
     CodeActionAutoApply,
     CodeActionFilter,
@@ -49,12 +49,12 @@ import {
     CodeActionSet,
     CodeActionTrigger,
     CodeActionTriggerSource
-} from '../common/types.js';
-import { applyCodeAction, ApplyCodeActionReason, autoFixCommandId, quickFixCommandId } from './codeAction.js';
-import { CodeActionKeybindingResolver } from './codeActionKeybindingResolver.js';
-import { toMenuItems } from './codeActionMenu.js';
-import { CodeActionModel, CodeActionsState, CodeActionsStateType } from './codeActionModel.js';
-import { computeLightBulbInfo, LightBulbInfo, LightBulbWidget } from './lightBulbWidget.js';
+} from '@/vs/editor/contrib/codeAction/common/types.js';
+import { applyCodeAction, ApplyCodeActionReason, autoFixCommandId, quickFixCommandId } from '@/vs/editor/contrib/codeAction/browser/codeAction.js';
+import { CodeActionKeybindingResolver } from '@/vs/editor/contrib/codeAction/browser/codeActionKeybindingResolver.js';
+import { toMenuItems } from '@/vs/editor/contrib/codeAction/browser/codeActionMenu.js';
+import { CodeActionModel, CodeActionsState, CodeActionsStateType } from '@/vs/editor/contrib/codeAction/browser/codeActionModel.js';
+import { computeLightBulbInfo, LightBulbInfo, LightBulbWidget } from '@/vs/editor/contrib/codeAction/browser/lightBulbWidget.js';
 
 interface IActionShowOptions {
     readonly includeDisabledActions?: boolean;

@@ -14,13 +14,13 @@ import {
     observableValue
 } from '@vswork/core/common/observable.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { observableCodeEditor } from '../../../browser/observableCodeEditor.js';
-import { appendRemoveOnDispose } from '../../../browser/widget/diffEditor/utils.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { Point } from '../../../common/core/2d/point.js';
-import { IEditorContribution, INewScrollPosition } from '../../../common/editorCommon.js';
-import './middleScroll.css';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { appendRemoveOnDispose } from '@/vs/editor/browser/widget/diffEditor/utils.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Point } from '@/vs/editor/common/core/2d/point.js';
+import { IEditorContribution, INewScrollPosition } from '@/vs/editor/common/editorCommon.js';
+import '@/vs/editor/contrib/middleScroll/browser/middleScroll.css';
 
 export class MiddleScrollController extends Disposable implements IEditorContribution {
     public static readonly ID = 'editor.contrib.middleScroll';

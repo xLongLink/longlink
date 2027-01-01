@@ -2,7 +2,7 @@ import { afterAll, afterEach, beforeEach, expect, test } from 'bun:test';
 
 import { chromium, type Page } from 'playwright';
 
-import { serve } from './server';
+import { serve } from '@web/editor/tests/browser/server';
 
 const token = Bun.env.VSWORK_TOKEN!;
 const fixture = Bun.env.VSWORK_BROWSER_FIXTURE!;

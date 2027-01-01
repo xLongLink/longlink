@@ -6,11 +6,11 @@
 import * as fs from 'fs';
 import * as path from 'path';
 
-import { analyzeLocalizeCalls, TextModel } from '../core/nls/nls-analysis.ts';
-import { serializeNlsData } from '../core/nls/nlsMessages.ts';
+import { analyzeLocalizeCalls, TextModel } from '@web/editor/build/core/nls/nls-analysis.ts';
+import { serializeNlsData } from '@web/editor/build/core/nls/nlsMessages.ts';
 import { SourceMapGenerator } from 'source-map';
 
-import type { TextEdit } from './private-to-property.ts';
+import type { TextEdit } from '@web/editor/build/workbench/private-to-property.ts';
 
 // ============================================================================
 // Types

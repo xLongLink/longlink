@@ -11,12 +11,12 @@ import { IURITransformer } from '@vswork/core/common/uriIpc.js';
 import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
 import type * as vscode from 'vscode';
 
-import { checkProposedApiEnabled } from '../../services/extensions/common/extensions.js';
-import { ExtHostLanguagesShape, IMainContext, MainContext, MainThreadLanguagesShape } from './extHost.protocol.js';
-import { CommandsConverter } from './extHostCommands.js';
-import { ExtHostDocuments } from './extHostDocuments.js';
-import * as typeConvert from './extHostTypeConverters.js';
-import { LanguageStatusSeverity, Position, Range, StandardTokenType } from './extHostTypes.js';
+import { checkProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { ExtHostLanguagesShape, IMainContext, MainContext, MainThreadLanguagesShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { CommandsConverter } from '@/vs/workbench/api/common/extHostCommands.js';
+import { ExtHostDocuments } from '@/vs/workbench/api/common/extHostDocuments.js';
+import * as typeConvert from '@/vs/workbench/api/common/extHostTypeConverters.js';
+import { LanguageStatusSeverity, Position, Range, StandardTokenType } from '@/vs/workbench/api/common/extHostTypes.js';
 
 export class ExtHostLanguages implements ExtHostLanguagesShape {
     private readonly _proxy: MainThreadLanguagesShape;

@@ -2,16 +2,15 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import { QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
+import { mockFetch } from '@web/tests/http';
+import { base, usage } from '@web/tests/platform/routes/orgs/capacity-fixture';
+import { waitForRender, withMounted } from '@web/tests/render';
 import { noop } from 'es-toolkit';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
 
 import { ApiErrorContext } from '@/lib/errors';
 import Usage from '@/platform/routes/orgs/usage';
-
-import { mockFetch } from '../../../http';
-import { waitForRender, withMounted } from '../../../render';
-import { base, usage } from './capacity-fixture';
 
 const available = { ...usage, has_payment_method: false, database_storage_bytes: 2_147_483_648 };
 

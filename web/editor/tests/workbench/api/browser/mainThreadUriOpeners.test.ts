@@ -17,12 +17,12 @@ import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensio
 import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 import { TestNotificationService } from '@vswork/platform/tests/notification/common/testNotificationService.js';
 
-import { MainThreadUriOpeners } from '../../../../../src/vs/workbench/api/browser/mainThreadUriOpeners.js';
-import { ExtHostUriOpenersShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { IExternalUriOpenerService } from '../../../../../src/vs/workbench/contrib/externalUriOpener/common/externalUriOpenerService.js';
-import { IHostService } from '../../../../../src/vs/workbench/services/host/browser/host.js';
-import { TestExtensionService, TestStorageService } from '../../common/workbenchTestServices.js';
-import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
+import { MainThreadUriOpeners } from '@/vs/workbench/api/browser/mainThreadUriOpeners.js';
+import { ExtHostUriOpenersShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExternalUriOpenerService } from '@/vs/workbench/contrib/externalUriOpener/common/externalUriOpenerService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { TestExtensionService, TestStorageService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
+import { SingleProxyRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('MainThreadUriOpeners', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -6,8 +6,8 @@
 import { ITreeFilter, ITreeFilterDataResult, TreeVisibility } from '@vswork/ui/base/tree/tree.js';
 import { matchesFuzzyIconAware, parseLabelWithIcons } from '@vswork/core/common/iconLabels.js';
 
-import { IQuickTreeItem } from '../../common/quickInput.js';
-import { IQuickTreeFilterData } from './quickInputTree.js';
+import { IQuickTreeItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IQuickTreeFilterData } from '@/vs/platform/quickinput/browser/tree/quickInputTree.js';
 
 export class QuickInputTreeFilter implements ITreeFilter<IQuickTreeItem, IQuickTreeFilterData> {
     filterValue: string = '';

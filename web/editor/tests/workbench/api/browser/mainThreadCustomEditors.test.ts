@@ -30,41 +30,41 @@ import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { MainThreadCustomEditors } from '../../../../../src/vs/workbench/api/browser/mainThreadCustomEditors.js';
-import { MainThreadWebviewPanels } from '../../../../../src/vs/workbench/api/browser/mainThreadWebviewPanels.js';
-import { MainThreadWebviews } from '../../../../../src/vs/workbench/api/browser/mainThreadWebviews.js';
+import { MainThreadCustomEditors } from '@/vs/workbench/api/browser/mainThreadCustomEditors.js';
+import { MainThreadWebviewPanels } from '@/vs/workbench/api/browser/mainThreadWebviewPanels.js';
+import { MainThreadWebviews } from '@/vs/workbench/api/browser/mainThreadWebviews.js';
 import {
     CustomEditorProviderCapabilities,
     ExtHostCustomEditorsShape
-} from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { CustomEditorDiffInput } from '../../../../../src/vs/workbench/contrib/customEditor/browser/customEditorDiffInput.js';
-import { CustomEditorInput } from '../../../../../src/vs/workbench/contrib/customEditor/browser/customEditorInput.js';
-import { ICustomEditorService } from '../../../../../src/vs/workbench/contrib/customEditor/common/customEditor.js';
-import { CustomEditorModelManager } from '../../../../../src/vs/workbench/contrib/customEditor/common/customEditorModelManager.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { CustomEditorDiffInput } from '@/vs/workbench/contrib/customEditor/browser/customEditorDiffInput.js';
+import { CustomEditorInput } from '@/vs/workbench/contrib/customEditor/browser/customEditorInput.js';
+import { ICustomEditorService } from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
+import { CustomEditorModelManager } from '@/vs/workbench/contrib/customEditor/common/customEditorModelManager.js';
 import {
     IOverlayWebview,
     WebviewContentOptions,
     WebviewExtensionDescription,
     WebviewOptions
-} from '../../../../../src/vs/workbench/contrib/webview/browser/webview.js';
-import { WebviewEditor } from '../../../../../src/vs/workbench/contrib/webviewPanel/browser/webviewEditor.js';
-import { WebviewInput } from '../../../../../src/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
-import { IWebviewWorkbenchService } from '../../../../../src/vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.js';
-import { ICustomEditorLabelService } from '../../../../../src/vs/workbench/services/editor/common/customEditorLabelService.js';
-import { IEditorGroup, IEditorGroupsService } from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../../../../src/vs/workbench/services/environment/common/environmentService.js';
-import { IExtensionService } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { IFilesConfigurationService } from '../../../../../src/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
-import { IWorkbenchLayoutService } from '../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
-import { IOutlineService } from '../../../../../src/vs/workbench/services/outline/browser/outline.js';
-import { IPathService } from '../../../../../src/vs/workbench/services/path/common/pathService.js';
-import { ITextFileEditorModelManager, ITextFileService } from '../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
-import { IUntitledTextEditorService } from '../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorService.js';
-import { IWorkingCopyFileService } from '../../../../../src/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
-import { IWorkingCopyService } from '../../../../../src/vs/workbench/services/workingCopy/common/workingCopyService.js';
-import { workbenchInstantiationService } from '../../browser/workbenchTestServices.js';
-import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
+} from '@/vs/workbench/contrib/webview/browser/webview.js';
+import { WebviewEditor } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditor.js';
+import { WebviewInput } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
+import { IWebviewWorkbenchService } from '@/vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.js';
+import { ICustomEditorLabelService } from '@/vs/workbench/services/editor/common/customEditorLabelService.js';
+import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { IOutlineService } from '@/vs/workbench/services/outline/browser/outline.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { ITextFileEditorModelManager, ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { IUntitledTextEditorService } from '@/vs/workbench/services/untitled/common/untitledTextEditorService.js';
+import { IWorkingCopyFileService } from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { SingleProxyRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 type WebviewResolver = Parameters<IWebviewWorkbenchService['registerResolver']>[0];
 

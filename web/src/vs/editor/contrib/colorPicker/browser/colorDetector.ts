@@ -12,20 +12,20 @@ import { StopWatch } from '@vswork/core/common/stopwatch.js';
 import { noBreakWhitespace } from '@vswork/core/common/strings.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { DynamicCssRules } from '../../../browser/editorDom.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { IEditorContribution, IEditorDecorationsCollection } from '../../../common/editorCommon.js';
-import { IModelDecoration, IModelDeltaDecoration, TrackedRangeStickiness } from '../../../common/model.js';
-import { ModelDecorationOptions } from '../../../common/model/textModel.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { DynamicCssRules } from '@/vs/editor/browser/editorDom.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IEditorContribution, IEditorDecorationsCollection } from '@/vs/editor/common/editorCommon.js';
+import { IModelDecoration, IModelDeltaDecoration, TrackedRangeStickiness } from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
 import {
     IFeatureDebounceInformation,
     ILanguageFeatureDebounceService
-} from '../../../common/services/languageFeatureDebounce.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { getColors, IColorData } from './color.js';
+} from '@/vs/editor/common/services/languageFeatureDebounce.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { getColors, IColorData } from '@/vs/editor/contrib/colorPicker/browser/color.js';
 
 export const ColorDecorationInjectedTextMarker = {};
 

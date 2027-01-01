@@ -18,9 +18,9 @@ import {
     IMergedEnvironmentVariableCollection
 } from '@vswork/platform/terminal/common/environmentVariable.js';
 
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
-import { registerActiveInstanceAction } from '../../../terminal/browser/terminalActions.js';
-import { TerminalCommandId } from '../../../terminal/common/terminal.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { registerActiveInstanceAction } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
+import { TerminalCommandId } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 
 // TODO: The rest of the terminal environment changes feature should move here https://github.com/microsoft/vscode/issues/177241
 

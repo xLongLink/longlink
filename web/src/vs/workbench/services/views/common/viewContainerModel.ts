@@ -31,8 +31,8 @@ import {
     ViewContainer,
     VIEWS_LOG_ID,
     VIEWS_LOG_NAME
-} from '../../../common/views.js';
-import { windowLogGroup } from '../../log/common/logConstants.js';
+} from '@/vs/workbench/common/views.js';
+import { windowLogGroup } from '@/vs/workbench/services/log/common/logConstants.js';
 
 export function getViewsStateStorageId(viewContainerStorageId: string): string {
     return `${viewContainerStorageId}.hidden`;

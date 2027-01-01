@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '../../errors.js';
-import { IObservableWithChange } from '../base.js';
-import { CancellationToken, cancelOnDispose } from '../commonFacade/cancellation.js';
-import { DisposableStore, IDisposable } from '../commonFacade/deps.js';
-import { autorunWithStoreHandleChanges } from '../reactions/autorun.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IObservableWithChange } from '@/vs/base/common/observableInternal/base.js';
+import { CancellationToken, cancelOnDispose } from '@/vs/base/common/observableInternal/commonFacade/cancellation.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/observableInternal/commonFacade/deps.js';
+import { autorunWithStoreHandleChanges } from '@/vs/base/common/observableInternal/reactions/autorun.js';
 
 export type RemoveUndefined<T> = T extends undefined ? never : T;
 

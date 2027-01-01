@@ -12,12 +12,12 @@ import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import * as sinon from 'sinon';
 
-import { MainThreadQuickOpenShape, TransferQuickInput } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostCommands } from '../../../../../src/vs/workbench/api/common/extHostCommands.js';
-import { createExtHostQuickOpen } from '../../../../../src/vs/workbench/api/common/extHostQuickOpen.js';
-import { IExtHostWorkspaceProvider } from '../../../../../src/vs/workbench/api/common/extHostWorkspace.js';
-import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { SingleProxyRPCProtocol } from './testRPCProtocol.js';
+import { MainThreadQuickOpenShape, TransferQuickInput } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostCommands } from '@/vs/workbench/api/common/extHostCommands.js';
+import { createExtHostQuickOpen } from '@/vs/workbench/api/common/extHostQuickOpen.js';
+import { IExtHostWorkspaceProvider } from '@/vs/workbench/api/common/extHostWorkspace.js';
+import { nullExtensionDescription } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { SingleProxyRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('ExtHostQuickOpen', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

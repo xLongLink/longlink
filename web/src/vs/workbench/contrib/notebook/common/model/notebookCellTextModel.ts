@@ -20,7 +20,7 @@ import { PieceTreeTextBuffer } from '@vswork/editor/common/model/pieceTreeTextBu
 import { createTextBuffer, TextModel } from '@vswork/editor/common/model/textModel.js';
 import { IModelContentChangedEvent } from '@vswork/editor/common/textModelEvents.js';
 
-import { ILanguageDetectionService } from '../../../../services/languageDetection/common/languageDetectionWorkerService.js';
+import { ILanguageDetectionService } from '@/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
 import {
     CellInternalMetadataChangedEvent,
     CellKind,
@@ -35,9 +35,9 @@ import {
     NotebookCellOutputsSplice,
     TransientCellMetadata,
     TransientOptions
-} from '../notebookCommon.js';
-import { INotebookLoggingService } from '../notebookLoggingService.js';
-import { NotebookCellOutputTextModel } from './notebookCellOutputTextModel.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { NotebookCellOutputTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellOutputTextModel.js';
 
 export class NotebookCellTextModel extends Disposable implements ICell {
     private readonly _onDidChangeTextModel = this._register(new Emitter<void>());

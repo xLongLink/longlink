@@ -6,7 +6,7 @@
 import { hash } from '@vswork/core/common/hash.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { ISingleFolderWorkspaceIdentifier, IWorkspaceIdentifier } from '../../workspace/common/workspace.js';
+import { ISingleFolderWorkspaceIdentifier, IWorkspaceIdentifier } from '@/vs/platform/workspace/common/workspace.js';
 
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 // NOTE: DO NOT CHANGE. IDENTIFIERS HAVE TO REMAIN STABLE

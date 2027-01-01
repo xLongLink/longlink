@@ -6,10 +6,10 @@
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { Event } from '@vswork/core/common/event.js';
 
-import { ITextModel } from '../model.js';
-import { MovedText } from './linesDiffComputer.js';
-import { DetailedLineRangeMapping } from './rangeMapping.js';
-import { LinesDiffValidity } from './verifyLinesDiff.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { MovedText } from '@/vs/editor/common/diff/linesDiffComputer.js';
+import { DetailedLineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { LinesDiffValidity } from '@/vs/editor/common/diff/verifyLinesDiff.js';
 
 /**
  * A document diff provider computes the diff between two text models.

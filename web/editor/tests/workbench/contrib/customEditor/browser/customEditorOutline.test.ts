@@ -16,8 +16,8 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import {
     CustomEditorOutline,
     CustomEditorOutlineModel
-} from '../../../../../../src/vs/workbench/contrib/customEditor/browser/customEditorOutline.js';
-import { OutlineChangeEvent, OutlineTarget } from '../../../../../../src/vs/workbench/services/outline/browser/outline.js';
+} from '@/vs/workbench/contrib/customEditor/browser/customEditorOutline.js';
+import { OutlineChangeEvent, OutlineTarget } from '@/vs/workbench/services/outline/browser/outline.js';
 
 suite('CustomEditorOutline', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

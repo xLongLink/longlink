@@ -27,7 +27,7 @@ import {
     Extensions as WorkbenchExtensions,
     IConfigurationMigrationRegistry,
     workbenchConfigurationNodeBase
-} from '../../../common/configuration.js';
+} from '@/vs/workbench/common/configuration.js';
 import {
     DEFAULT_EDITOR_ASSOCIATION,
     EditorInputWithOptions,
@@ -37,9 +37,9 @@ import {
     IResourceMultiDiffEditorInput,
     IUntitledTextResourceEditorInput,
     IUntypedEditorInput
-} from '../../../common/editor.js';
-import { IEditorGroup } from './editorGroupsService.js';
-import { PreferredGroup } from './editorService.js';
+} from '@/vs/workbench/common/editor.js';
+import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { PreferredGroup } from '@/vs/workbench/services/editor/common/editorService.js';
 
 export const IEditorResolverService = createDecorator<IEditorResolverService>('editorResolverService');
 

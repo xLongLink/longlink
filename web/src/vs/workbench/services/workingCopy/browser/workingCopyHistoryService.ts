@@ -10,10 +10,10 @@ import { ILabelService } from '@vswork/platform/label/common/label.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
-import { IRemoteAgentService } from '../../remote/common/remoteAgentService.js';
-import { IWorkingCopyHistoryService } from '../common/workingCopyHistory.js';
-import { IWorkingCopyHistoryModelOptions, WorkingCopyHistoryService } from '../common/workingCopyHistoryService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
+import { IWorkingCopyHistoryService } from '@/vs/workbench/services/workingCopy/common/workingCopyHistory.js';
+import { IWorkingCopyHistoryModelOptions, WorkingCopyHistoryService } from '@/vs/workbench/services/workingCopy/common/workingCopyHistoryService.js';
 
 export class BrowserWorkingCopyHistoryService extends WorkingCopyHistoryService {
     constructor(

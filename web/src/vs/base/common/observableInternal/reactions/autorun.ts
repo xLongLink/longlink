@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IObservable, IReader, IReaderWithStore, ISettableObservable } from '../base.js';
-import { IChangeTracker } from '../changeTracker.js';
-import { DisposableStore, IDisposable, toDisposable } from '../commonFacade/deps.js';
-import { DebugLocation } from '../debugLocation.js';
-import { DebugNameData, IDebugNameData } from '../debugName.js';
-import { observableValue } from '../observables/observableValue.js';
-import { transaction } from '../transaction.js';
-import { AutorunObserver } from './autorunImpl.js';
+import { IObservable, IReader, IReaderWithStore, ISettableObservable } from '@/vs/base/common/observableInternal/base.js';
+import { IChangeTracker } from '@/vs/base/common/observableInternal/changeTracker.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/observableInternal/commonFacade/deps.js';
+import { DebugLocation } from '@/vs/base/common/observableInternal/debugLocation.js';
+import { DebugNameData, IDebugNameData } from '@/vs/base/common/observableInternal/debugName.js';
+import { observableValue } from '@/vs/base/common/observableInternal/observables/observableValue.js';
+import { transaction } from '@/vs/base/common/observableInternal/transaction.js';
+import { AutorunObserver } from '@/vs/base/common/observableInternal/reactions/autorunImpl.js';
 
 /**
  * Runs immediately and whenever a transaction ends and an observed observable changed.

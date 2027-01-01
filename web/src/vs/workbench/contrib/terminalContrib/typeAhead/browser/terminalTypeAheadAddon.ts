@@ -13,16 +13,16 @@ import { IConfigurationService } from '@vswork/platform/configuration/common/con
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import type { IBuffer, IDisposable, IMarker, ITerminalAddon, Terminal } from '@xterm/xterm';
 
-import { IXtermCore, XtermAttributes } from '../../../terminal/browser/xterm-private.js';
+import { IXtermCore, XtermAttributes } from '@/vs/workbench/contrib/terminal/browser/xterm-private.js';
 import {
     IBeforeProcessDataEvent,
     ITerminalProcessManager,
     TERMINAL_CONFIG_SECTION
-} from '../../../terminal/common/terminal.js';
+} from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import {
     DEFAULT_LOCAL_ECHO_EXCLUDE,
     type ITerminalTypeAheadConfiguration
-} from '../common/terminalTypeAheadConfiguration.js';
+} from '@/vs/workbench/contrib/terminalContrib/typeAhead/common/terminalTypeAheadConfiguration.js';
 
 const VT = {
     Esc: '\x1b',

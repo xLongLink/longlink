@@ -6,7 +6,7 @@
 import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { IPromptTypeDetectionCapability, TerminalCapability } from './capabilities.js';
+import { IPromptTypeDetectionCapability, TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
 
 export class PromptTypeDetectionCapability extends Disposable implements IPromptTypeDetectionCapability {
     readonly type = TerminalCapability.PromptTypeDetection;

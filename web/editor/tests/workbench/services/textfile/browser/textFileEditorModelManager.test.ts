@@ -27,17 +27,17 @@ import { InMemoryFileSystemProvider } from '@vswork/platform/files/common/inMemo
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 
-import { TextFileEditorModel } from '../../../../../../src/vs/workbench/services/textfile/common/textFileEditorModel.js';
+import { TextFileEditorModel } from '@/vs/workbench/services/textfile/common/textFileEditorModel.js';
 import {
     ITextFileEditorModel,
     ITextFileService,
     TextFileReconcileResult
-} from '../../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
+} from '@/vs/workbench/services/textfile/common/textfiles.js';
 import {
     ITestTextFileEditorModelManager,
     TestServiceAccessor,
     workbenchInstantiationService
-} from '../../../browser/workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('Files - TextFileEditorModelManager', () => {
     const disposables = new DisposableStore();

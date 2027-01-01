@@ -7,7 +7,7 @@ import { FileAccess } from '@vswork/core/common/network.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { ExtensionData, IThemeExtensionPoint, migrateThemeSettingsId } from './workbenchThemeService.js';
+import { ExtensionData, IThemeExtensionPoint, migrateThemeSettingsId } from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
 
 interface ThemeDefinition extends IThemeExtensionPoint {
     folder: string;

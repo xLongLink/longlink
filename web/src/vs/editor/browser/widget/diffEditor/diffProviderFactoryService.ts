@@ -12,15 +12,15 @@ import { InstantiationType, registerSingleton } from '@vswork/platform/instantia
 import { createDecorator, IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { LineRange } from '../../../common/core/ranges/lineRange.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
 import {
     IDocumentDiff,
     IDocumentDiffProvider,
     IDocumentDiffProviderOptions
-} from '../../../common/diff/documentDiffProvider.js';
-import { DetailedLineRangeMapping, RangeMapping } from '../../../common/diff/rangeMapping.js';
-import { ITextModel } from '../../../common/model.js';
-import { DiffAlgorithmName, IEditorWorkerService } from '../../../common/services/editorWorker.js';
+} from '@/vs/editor/common/diff/documentDiffProvider.js';
+import { DetailedLineRangeMapping, RangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { DiffAlgorithmName, IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
 
 export const IDiffProviderFactoryService = createDecorator<IDiffProviderFactoryService>('diffProviderFactoryService');
 

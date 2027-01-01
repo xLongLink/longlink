@@ -11,15 +11,15 @@ import {
     IMarkdownRendererExtraOptions
 } from '@vswork/platform/markdown/browser/markdownRenderer.js';
 
-import { EditorOption, IEditorOptions } from '../../../../common/config/editorOptions.js';
-import { BareFontInfo } from '../../../../common/config/fontInfo.js';
-import { createBareFontInfoFromRawSettings } from '../../../../common/config/fontInfoFromSettings.js';
-import { ILanguageService } from '../../../../common/languages/language.js';
-import { PLAINTEXT_LANGUAGE_ID } from '../../../../common/languages/modesRegistry.js';
-import { tokenizeToString } from '../../../../common/languages/textToHtmlTokenizer.js';
-import { applyFontInfo } from '../../../config/domFontInfo.js';
-import { ICodeEditor, isCodeEditor } from '../../../editorBrowser.js';
-import './renderedMarkdown.css';
+import { EditorOption, IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { BareFontInfo } from '@/vs/editor/common/config/fontInfo.js';
+import { createBareFontInfoFromRawSettings } from '@/vs/editor/common/config/fontInfoFromSettings.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
+import { tokenizeToString } from '@/vs/editor/common/languages/textToHtmlTokenizer.js';
+import { applyFontInfo } from '@/vs/editor/browser/config/domFontInfo.js';
+import { ICodeEditor, isCodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import '@/vs/editor/browser/widget/markdownRenderer/browser/renderedMarkdown.css';
 
 /**
  * Renders markdown code blocks using the editor's tokenization and font settings.

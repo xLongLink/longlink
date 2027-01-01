@@ -12,7 +12,7 @@ import { Disposable, DisposableMap, DisposableStore, IDisposable } from '@vswork
 import { ThemeColor } from '@vswork/core/common/themables.js';
 import { asCssVariable } from '@vswork/platform/theme/common/colorRegistry.js';
 
-import { ICodeEditor } from './editorBrowser.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 
 /**
  * Coordinates relative to the whole document (e.g. mouse event's pageX and pageY)

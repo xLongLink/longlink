@@ -13,7 +13,7 @@ import { Emitter } from '@vswork/core/common/event.js';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import * as objects from '@vswork/core/common/objects.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
-import './media/peekViewWidget.css';
+import '@/vs/editor/contrib/peekView/browser/media/peekViewWidget.css';
 import * as nls from '@vswork/core/nls.js';
 import { createActionViewItem } from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
 import { IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
@@ -27,13 +27,13 @@ import {
     registerColor
 } from '@vswork/platform/theme/common/colorRegistry.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorContributionInstantiation, registerEditorContribution } from '../../../browser/editorExtensions.js';
-import { observableCodeEditor } from '../../../browser/observableCodeEditor.js';
-import { EmbeddedCodeEditorWidget } from '../../../browser/widget/codeEditor/embeddedCodeEditorWidget.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { IEditorContribution } from '../../../common/editorCommon.js';
-import { IOptions, IStyles, ZoneWidget } from '../../zoneWidget/browser/zoneWidget.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorContributionInstantiation, registerEditorContribution } from '@/vs/editor/browser/editorExtensions.js';
+import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { EmbeddedCodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { IOptions, IStyles, ZoneWidget } from '@/vs/editor/contrib/zoneWidget/browser/zoneWidget.js';
 
 export const IPeekViewService = createDecorator<IPeekViewService>('IPeekViewService');
 export interface IPeekViewService {

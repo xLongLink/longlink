@@ -16,8 +16,8 @@ import {
     ActiveCustomEditorDiffCanToggleLayoutContext,
     TextCompareEditorActiveContext,
     TextCompareEditorVisibleContext
-} from '../../../common/contextkeys.js';
-import { FocusTextDiffEditorMode, IDiffEditorCommandsService } from './diffEditorCommandsService.js';
+} from '@/vs/workbench/common/contextkeys.js';
+import { FocusTextDiffEditorMode, IDiffEditorCommandsService } from '@/vs/workbench/browser/parts/editor/diffEditorCommandsService.js';
 
 export const TOGGLE_DIFF_SIDE_BY_SIDE = 'toggle.diff.renderSideBySide';
 export const SET_DIFF_VIEW_MODE_INLINE = 'diffEditor.setViewMode.inline';

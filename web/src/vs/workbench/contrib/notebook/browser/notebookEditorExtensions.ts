@@ -10,7 +10,7 @@ import {
     INotebookEditorContribution,
     INotebookEditorContributionCtor,
     INotebookEditorContributionDescription
-} from './notebookBrowser.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 
 class EditorContributionRegistry {
     public static readonly INSTANCE = new EditorContributionRegistry();

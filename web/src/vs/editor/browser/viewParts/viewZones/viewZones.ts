@@ -6,18 +6,18 @@
 import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
 
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { Position } from '../../../common/core/position.js';
-import * as viewEvents from '../../../common/viewEvents.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
 import {
     IEditorWhitespace,
     IViewWhitespaceViewportData,
     IWhitespaceChangeAccessor
-} from '../../../common/viewModel.js';
-import { ViewContext } from '../../../common/viewModel/viewContext.js';
-import { IViewZone, IViewZoneChangeAccessor } from '../../editorBrowser.js';
-import { RenderingContext, RestrictedRenderingContext } from '../../view/renderingContext.js';
-import { ViewPart } from '../../view/viewPart.js';
+} from '@/vs/editor/common/viewModel.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { IViewZone, IViewZoneChangeAccessor } from '@/vs/editor/browser/editorBrowser.js';
+import { RenderingContext, RestrictedRenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
+import { ViewPart } from '@/vs/editor/browser/view/viewPart.js';
 
 interface IMyViewZone {
     whitespaceId: string;

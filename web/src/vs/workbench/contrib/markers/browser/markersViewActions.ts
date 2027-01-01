@@ -13,10 +13,10 @@ import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
 import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
 
-import { MarkersContextKeys } from '../common/markers.js';
-import { Marker } from './markersModel.js';
-import Messages from './messages.js';
-import './markersViewActions.css';
+import { MarkersContextKeys } from '@/vs/workbench/contrib/markers/common/markers.js';
+import { Marker } from '@/vs/workbench/contrib/markers/browser/markersModel.js';
+import Messages from '@/vs/workbench/contrib/markers/browser/messages.js';
+import '@/vs/workbench/contrib/markers/browser/markersViewActions.css';
 
 export interface IMarkersFiltersChangeEvent {
     excludedFiles?: boolean;

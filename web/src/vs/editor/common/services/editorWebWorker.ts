@@ -12,30 +12,30 @@ import { isHighSurrogate } from '@vswork/core/common/strings.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { IWebWorkerServerRequestHandler } from '@vswork/core/common/worker/webWorker.js';
 
-import { ISerializedStringEdit, StringEdit } from '../core/edits/stringEdit.js';
-import { TextEdit as CoreTextEdit } from '../core/edits/textEdit.js';
-import { Position } from '../core/position.js';
-import { IRange, Range } from '../core/range.js';
-import { StringText } from '../core/text/abstractText.js';
-import { ensureDependenciesAreSet } from '../core/text/positionToOffset.js';
-import { createDictionary } from '../dictionary.js';
-import { IDocumentDiffProviderOptions } from '../diff/documentDiffProvider.js';
+import { ISerializedStringEdit, StringEdit } from '@/vs/editor/common/core/edits/stringEdit.js';
+import { TextEdit as CoreTextEdit } from '@/vs/editor/common/core/edits/textEdit.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { StringText } from '@/vs/editor/common/core/text/abstractText.js';
+import { ensureDependenciesAreSet } from '@/vs/editor/common/core/text/positionToOffset.js';
+import { createDictionary } from '@/vs/editor/common/dictionary.js';
+import { IDocumentDiffProviderOptions } from '@/vs/editor/common/diff/documentDiffProvider.js';
 import {
     ExternalLinesDiffComputer,
     getPackageDiffComputer,
     IPackageDiffComputer
-} from '../diff/externalLinesDiffComputer.js';
-import { DiffComputer, IChange } from '../diff/legacyLinesDiffComputer.js';
-import { ILinesDiffComputer, ILinesDiffComputerOptions } from '../diff/linesDiffComputer.js';
-import { linesDiffComputers } from '../diff/linesDiffComputers.js';
-import { ILinesDiffWithFallback, resolveLinesDiffComputerWithFallback } from '../diff/linesDiffWithFallback.js';
-import { DetailedLineRangeMapping, lineRangeMappingToChange } from '../diff/rangeMapping.js';
-import { IColorInformation, IInplaceReplaceSupportResult, ILink, TextEdit } from '../languages.js';
-import { computeDefaultDocumentColors } from '../languages/defaultDocumentColorsComputer.js';
-import { computeLinks } from '../languages/linkComputer.js';
-import { BasicInplaceReplace } from '../languages/supports/inplaceReplaceSupport.js';
-import { EndOfLineSequence, ITextModel } from '../model.js';
-import { IMirrorTextModel, IModelChangedEvent } from '../model/mirrorTextModel.js';
+} from '@/vs/editor/common/diff/externalLinesDiffComputer.js';
+import { DiffComputer, IChange } from '@/vs/editor/common/diff/legacyLinesDiffComputer.js';
+import { ILinesDiffComputer, ILinesDiffComputerOptions } from '@/vs/editor/common/diff/linesDiffComputer.js';
+import { linesDiffComputers } from '@/vs/editor/common/diff/linesDiffComputers.js';
+import { ILinesDiffWithFallback, resolveLinesDiffComputerWithFallback } from '@/vs/editor/common/diff/linesDiffWithFallback.js';
+import { DetailedLineRangeMapping, lineRangeMappingToChange } from '@/vs/editor/common/diff/rangeMapping.js';
+import { IColorInformation, IInplaceReplaceSupportResult, ILink, TextEdit } from '@/vs/editor/common/languages.js';
+import { computeDefaultDocumentColors } from '@/vs/editor/common/languages/defaultDocumentColorsComputer.js';
+import { computeLinks } from '@/vs/editor/common/languages/linkComputer.js';
+import { BasicInplaceReplace } from '@/vs/editor/common/languages/supports/inplaceReplaceSupport.js';
+import { EndOfLineSequence, ITextModel } from '@/vs/editor/common/model.js';
+import { IMirrorTextModel, IModelChangedEvent } from '@/vs/editor/common/model/mirrorTextModel.js';
 import {
     computePackageStringDiff,
     DiffTimingRecorder,
@@ -45,8 +45,8 @@ import {
     IResolvedPackageDiffComputer,
     IStringDiffChange,
     noPackageDiffComputer
-} from './diffTiming.js';
-import { createMonacoBaseAPI } from './editorBaseApi.js';
+} from '@/vs/editor/common/services/diffTiming.js';
+import { createMonacoBaseAPI } from '@/vs/editor/common/services/editorBaseApi.js';
 import {
     DiffAlgorithmName,
     IDiffComputationResult,
@@ -54,11 +54,11 @@ import {
     IStringDiffOptions,
     IStringEditFromDiff,
     IUnicodeHighlightsResult
-} from './editorWorker.js';
-import { FindSectionHeaderOptions, findSectionHeaders, SectionHeader } from './findSectionHeaders.js';
-import { ICommonModel, WorkerTextModelSyncServer } from './textModelSync/textModelSync.impl.js';
-import { IRawModelData, IWorkerTextModelSyncChannelServer } from './textModelSync/textModelSync.protocol.js';
-import { UnicodeHighlighterOptions, UnicodeTextModelHighlighter } from './unicodeTextModelHighlighter.js';
+} from '@/vs/editor/common/services/editorWorker.js';
+import { FindSectionHeaderOptions, findSectionHeaders, SectionHeader } from '@/vs/editor/common/services/findSectionHeaders.js';
+import { ICommonModel, WorkerTextModelSyncServer } from '@/vs/editor/common/services/textModelSync/textModelSync.impl.js';
+import { IRawModelData, IWorkerTextModelSyncChannelServer } from '@/vs/editor/common/services/textModelSync/textModelSync.protocol.js';
+import { UnicodeHighlighterOptions, UnicodeTextModelHighlighter } from '@/vs/editor/common/services/unicodeTextModelHighlighter.js';
 
 export interface IMirrorModel extends IMirrorTextModel {
     readonly uri: URI;

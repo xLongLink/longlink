@@ -17,14 +17,14 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { QueryBuilder } from '../../../../../../src/vs/workbench/services/search/common/queryBuilder.js';
+import { QueryBuilder } from '@/vs/workbench/services/search/common/queryBuilder.js';
 import {
     DEFAULT_MAX_SEARCH_RESULTS,
     ISearchConfigurationProperties,
     SearchSortOrder
-} from '../../../../../../src/vs/workbench/services/search/common/search.js';
-import { TestContextService } from '../../../common/workbenchTestServices.js';
-import '../../../../../../src/vs/workbench/contrib/search/browser/search.common.contribution.js';
+} from '@/vs/workbench/services/search/common/search.js';
+import { TestContextService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
+import '@/vs/workbench/contrib/search/browser/search.common.contribution.js';
 
 // Capture the common contribution before configuration tests clear the global registry.
 const sharedSearchConfiguration = deepClone(

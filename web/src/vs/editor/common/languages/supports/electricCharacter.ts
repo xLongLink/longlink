@@ -5,8 +5,8 @@
 
 import { distinct } from '@vswork/core/common/arrays.js';
 
-import { ignoreBracketsInToken, ScopedLineTokens } from '../supports.js';
-import { BracketsUtils, RichEditBrackets } from './richEditBrackets.js';
+import { ignoreBracketsInToken, ScopedLineTokens } from '@/vs/editor/common/languages/supports.js';
+import { BracketsUtils, RichEditBrackets } from '@/vs/editor/common/languages/supports/richEditBrackets.js';
 
 /**
  * Interface used to support electric characters

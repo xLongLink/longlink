@@ -15,13 +15,13 @@ import {
     ContentWidgetPositionPreference,
     ICodeEditor,
     IContentWidgetPosition
-} from '../../../browser/editorBrowser.js';
-import { ConfigurationChangedEvent, EditorOption } from '../../../common/config/editorOptions.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { PositionAffinity } from '../../../common/model.js';
-import { RenderedContentHover } from './contentHoverRendered.js';
-import { HoverStartSource } from './hoverOperation.js';
-import { ResizableContentWidget } from './resizableContentWidget.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { ConfigurationChangedEvent, EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { PositionAffinity } from '@/vs/editor/common/model.js';
+import { RenderedContentHover } from '@/vs/editor/contrib/hover/browser/contentHoverRendered.js';
+import { HoverStartSource } from '@/vs/editor/contrib/hover/browser/hoverOperation.js';
+import { ResizableContentWidget } from '@/vs/editor/contrib/hover/browser/resizableContentWidget.js';
 
 const HORIZONTAL_SCROLLING_BY = 30;
 

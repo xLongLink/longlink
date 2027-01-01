@@ -20,13 +20,13 @@ import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInpu
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { workbenchConfigurationNodeBase } from '../../../common/configuration.js';
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { ExternalUriResolverContribution } from './externalUriResolver.js';
-import { manageTrustedDomainSettingsCommand } from './trustedDomains.js';
-import { ITrustedDomainService, TrustedDomainService } from './trustedDomainService.js';
-import { TrustedDomainsFileSystemProvider } from './trustedDomainsFileSystemProvider.js';
-import { OpenerValidatorContributions } from './trustedDomainsValidator.js';
+import { workbenchConfigurationNodeBase } from '@/vs/workbench/common/configuration.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { ExternalUriResolverContribution } from '@/vs/workbench/contrib/url/browser/externalUriResolver.js';
+import { manageTrustedDomainSettingsCommand } from '@/vs/workbench/contrib/url/browser/trustedDomains.js';
+import { ITrustedDomainService, TrustedDomainService } from '@/vs/workbench/contrib/url/browser/trustedDomainService.js';
+import { TrustedDomainsFileSystemProvider } from '@/vs/workbench/contrib/url/browser/trustedDomainsFileSystemProvider.js';
+import { OpenerValidatorContributions } from '@/vs/workbench/contrib/url/browser/trustedDomainsValidator.js';
 
 class OpenUrlAction extends Action2 {
     static readonly STORAGE_KEY = 'workbench.action.url.openUrl.lastInput';

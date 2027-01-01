@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { _runWhenIdle, AbstractIdleValue, IdleDeadline, IntervalTimer, TimeoutTimer } from '../common/async.js';
-import { BugIndicatingError, onUnexpectedError } from '../common/errors.js';
-import * as event from '../common/event.js';
-import { hash } from '../common/hash.js';
-import { KeyCode } from '../common/keyCodes.js';
+import { _runWhenIdle, AbstractIdleValue, IdleDeadline, IntervalTimer, TimeoutTimer } from '@/vs/base/common/async.js';
+import { BugIndicatingError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import * as event from '@/vs/base/common/event.js';
+import { hash } from '@/vs/base/common/hash.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
 import {
     Disposable,
     DisposableStore,
@@ -15,18 +15,18 @@ import {
     markAsSingleton,
     MutableDisposable,
     toDisposable
-} from '../common/lifecycle.js';
-import { RemoteAuthorities } from '../common/network.js';
-import { isPointWithinTriangle } from '../common/numbers.js';
-import { derived, derivedOpts, IObservable, IReader, isObservable, observableValue } from '../common/observable.js';
-import * as platform from '../common/platform.js';
-import { URI } from '../common/uri.js';
-import * as browser from './browser.js';
-import { BrowserFeatures } from './canIUse.js';
-import { hasModifierKeys, StandardKeyboardEvent } from './keyboardEvent.js';
-import { StandardMouseEvent } from './mouseEvent.js';
-import type { EventType as GestureType, GestureEvent } from './touch.js';
-import { CodeWindow, ensureCodeWindow, mainWindow } from './window.js';
+} from '@/vs/base/common/lifecycle.js';
+import { RemoteAuthorities } from '@/vs/base/common/network.js';
+import { isPointWithinTriangle } from '@/vs/base/common/numbers.js';
+import { derived, derivedOpts, IObservable, IReader, isObservable, observableValue } from '@/vs/base/common/observable.js';
+import * as platform from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as browser from '@/vs/base/browser/browser.js';
+import { BrowserFeatures } from '@/vs/base/browser/canIUse.js';
+import { hasModifierKeys, StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import type { EventType as GestureType, GestureEvent } from '@/vs/base/browser/touch.js';
+import { CodeWindow, ensureCodeWindow, mainWindow } from '@/vs/base/browser/window.js';
 
 export interface IRegisteredCodeWindow {
     readonly window: CodeWindow;

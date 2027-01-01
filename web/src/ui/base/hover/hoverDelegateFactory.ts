@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { Lazy } from '@vswork/core/common/lazy.js';
-import { IHoverDelegate, IScopedHoverDelegate } from './hoverDelegate.js';
+import { IHoverDelegate, IScopedHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
 
 const nullHoverDelegateFactory = () => ({
     get delay(): number {

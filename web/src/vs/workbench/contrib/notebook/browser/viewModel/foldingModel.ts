@@ -12,9 +12,9 @@ import { FoldingLimitReporter } from '@vswork/editor/contrib/folding/browser/fol
 import { FoldingRegion, FoldingRegions } from '@vswork/editor/contrib/folding/browser/foldingRanges.js';
 import { IFoldingRangeData, sanitizeRanges } from '@vswork/editor/contrib/folding/browser/syntaxRangeProvider.js';
 
-import { CellKind } from '../../common/notebookCommon.js';
-import { cellRangesToIndexes, ICellRange } from '../../common/notebookRange.js';
-import { INotebookViewModel } from '../notebookBrowser.js';
+import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { cellRangesToIndexes, ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { INotebookViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 
 type RegionFilter = (r: FoldingRegion) => boolean;
 type RegionFilterWithLevel = (r: FoldingRegion, level: number) => boolean;

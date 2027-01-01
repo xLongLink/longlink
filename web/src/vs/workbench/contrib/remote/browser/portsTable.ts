@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/tunnelView.css';
+import '@/vs/workbench/contrib/remote/browser/media/tunnelView.css';
 import * as dom from '@vswork/core/browser/dom.js';
 import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
 import { IHoverDelegate } from '@vswork/ui/base/hover/hoverDelegate.js';

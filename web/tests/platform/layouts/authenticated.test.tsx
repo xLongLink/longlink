@@ -1,5 +1,8 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
+import { mockFetch } from '@web/tests/http';
+import { user } from '@web/tests/platform/render';
+import { waitForRender, withMounted } from '@web/tests/render';
 import { act, useEffect } from 'react';
 import { Route, Routes } from 'react-router';
 import { expect, it, vi } from 'vitest';
@@ -7,10 +10,6 @@ import { expect, it, vi } from 'vitest';
 import { ApiProvider } from '@/components/api';
 import { AccountProvider } from '@/platform/account';
 import Layout from '@/platform/layouts/authenticated';
-
-import { mockFetch } from '../../http';
-import { waitForRender, withMounted } from '../../render';
-import { user } from '../render';
 
 function ProtectedOrganizations({ onMount }: { onMount: () => void }) {
     useEffect(onMount, [onMount]);

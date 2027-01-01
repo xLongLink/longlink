@@ -12,9 +12,9 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
 import type * as vscode from 'vscode';
 
-import { MainThreadSpeechShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostSpeech } from '../../../../../src/vs/workbench/api/common/extHostSpeech.js';
-import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
+import { MainThreadSpeechShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostSpeech } from '@/vs/workbench/api/common/extHostSpeech.js';
+import { SingleProxyRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('ExtHostSpeech', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

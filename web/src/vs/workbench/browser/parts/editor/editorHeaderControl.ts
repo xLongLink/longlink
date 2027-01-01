@@ -9,9 +9,9 @@ import { localize } from '@vswork/core/nls.js';
 import { MenuWorkbenchToolBar } from '@vswork/platform/actions/browser/toolbar.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { EditorResourceAccessor, IEditorCommandsContext, SideBySideEditor } from '../../../common/editor.js';
-import { BreadcrumbsControl, BreadcrumbsControlFactory } from './breadcrumbsControl.js';
-import { IEditorGroupMenuIds, IEditorGroupsView, IEditorGroupView, IEditorGroupViewOptions } from './editor.js';
+import { EditorResourceAccessor, IEditorCommandsContext, SideBySideEditor } from '@/vs/workbench/common/editor.js';
+import { BreadcrumbsControl, BreadcrumbsControlFactory } from '@/vs/workbench/browser/parts/editor/breadcrumbsControl.js';
+import { IEditorGroupMenuIds, IEditorGroupsView, IEditorGroupView, IEditorGroupViewOptions } from '@/vs/workbench/browser/parts/editor/editor.js';
 
 export class EditorHeaderControl extends Disposable {
     static readonly DEFAULT_HEIGHT = 32;

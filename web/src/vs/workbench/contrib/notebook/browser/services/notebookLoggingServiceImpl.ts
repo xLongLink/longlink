@@ -7,8 +7,8 @@ import { Disposable } from '@vswork/core/common/lifecycle.js';
 import * as nls from '@vswork/core/nls.js';
 import { ILogger, ILoggerService } from '@vswork/platform/log/common/log.js';
 
-import { windowLogGroup } from '../../../../services/log/common/logConstants.js';
-import { INotebookLoggingService } from '../../common/notebookLoggingService.js';
+import { windowLogGroup } from '@/vs/workbench/services/log/common/logConstants.js';
+import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
 
 const logChannelId = 'notebook.rendering';
 

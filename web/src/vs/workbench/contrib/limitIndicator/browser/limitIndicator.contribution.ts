@@ -22,12 +22,12 @@ import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+} from '@/vs/workbench/common/contributions.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     ILanguageStatus,
     ILanguageStatusService
-} from '../../../services/languageStatus/common/languageStatusService.js';
+} from '@/vs/workbench/services/languageStatus/common/languageStatusService.js';
 
 const openSettingsCommand = 'workbench.action.openSettings';
 const configureSettingsLabel = nls.localize('status.button.configure', 'Configure');

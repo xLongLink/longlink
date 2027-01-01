@@ -10,7 +10,7 @@ import { GitHubCommit } from '@vswork/platform/github/common/githubQueryService.
 import { IGitHubCommitTarget } from '@vswork/platform/github/common/githubUrls.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { IWorkbenchGitHubService } from '../../../services/github/common/githubService.js';
+import { IWorkbenchGitHubService } from '@/vs/workbench/services/github/common/githubService.js';
 
 interface IGitHubCommitEntry {
     readonly target: IGitHubCommitTarget;

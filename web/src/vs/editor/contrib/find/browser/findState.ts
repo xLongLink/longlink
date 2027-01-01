@@ -6,8 +6,8 @@
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { Range } from '../../../common/core/range.js';
-import { MATCHES_LIMIT } from './findModel.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { MATCHES_LIMIT } from '@/vs/editor/contrib/find/browser/findModel.js';
 
 export interface FindReplaceStateChangedEvent {
     moveCursor: boolean;

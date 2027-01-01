@@ -74,9 +74,9 @@ import {
 } from '@vswork/platform/quickinput/common/quickInput.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { FloatingEditorClickMenu } from '../../../browser/codeeditor.js';
-import { getSimpleEditorOptions } from '../../codeEditor/browser/simpleEditorOptions.js';
-import { AccessibilityCommandId } from '../common/accessibilityCommands.js';
+import { FloatingEditorClickMenu } from '@/vs/workbench/browser/codeeditor.js';
+import { getSimpleEditorOptions } from '@/vs/workbench/contrib/codeEditor/browser/simpleEditorOptions.js';
+import { AccessibilityCommandId } from '@/vs/workbench/contrib/accessibility/common/accessibilityCommands.js';
 import {
     accessibilityHelpIsShown,
     AccessibilityVerbositySettingId,
@@ -91,8 +91,8 @@ import {
     accessibleViewOnLastLine,
     accessibleViewSupportsNavigation,
     accessibleViewVerbosityEnabled
-} from './accessibilityConfiguration.js';
-import { resolveContentAndKeybindingItems } from './accessibleViewKeybindingResolver.js';
+} from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { resolveContentAndKeybindingItems } from '@/vs/workbench/contrib/accessibility/browser/accessibleViewKeybindingResolver.js';
 
 const enum DIMENSIONS {
     MAX_WIDTH = 900,

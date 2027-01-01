@@ -24,7 +24,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { IFileContent, IFileService } from '@vswork/platform/files/common/files.js';
 import sinon from 'sinon';
 
-import { createChatImageHoverContent } from '../../../../src/vs/workbench/browser/chatImagePreview.js';
+import { createChatImageHoverContent } from '@/vs/workbench/browser/chatImagePreview.js';
 import {
     type ChatPillsCompactMode,
     ChatPillsRow,
@@ -36,10 +36,10 @@ import {
     type IChatPill,
     type IChatPillEntry,
     withChatPillHoverLabel
-} from '../../../../src/vs/workbench/browser/chatPills.js';
-import { ChatResourcePillActionViewItem } from '../../../../src/vs/workbench/browser/chatResourcePill.js';
-import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '../../../../src/vs/workbench/browser/labels.js';
-import { workbenchInstantiationService } from './workbenchTestServices.js';
+} from '@/vs/workbench/browser/chatPills.js';
+import { ChatResourcePillActionViewItem } from '@/vs/workbench/browser/chatResourcePill.js';
+import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 const getResourcePillHoverOptions = Reflect.get(ChatResourcePillActionViewItem.prototype, 'getHoverOptions') as (
     this: ChatResourcePillActionViewItem

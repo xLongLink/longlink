@@ -10,22 +10,22 @@ import { ILogService, NullLogService } from '@vswork/platform/log/common/log.js'
 import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { IAuthenticationAccessService } from '../../../../../../src/vs/workbench/services/authentication/browser/authenticationAccessService.js';
-import { AuthenticationQueryService } from '../../../../../../src/vs/workbench/services/authentication/browser/authenticationQueryService.js';
-import { IAuthenticationUsageService } from '../../../../../../src/vs/workbench/services/authentication/browser/authenticationUsageService.js';
+import { IAuthenticationAccessService } from '@/vs/workbench/services/authentication/browser/authenticationAccessService.js';
+import { AuthenticationQueryService } from '@/vs/workbench/services/authentication/browser/authenticationQueryService.js';
+import { IAuthenticationUsageService } from '@/vs/workbench/services/authentication/browser/authenticationUsageService.js';
 import {
     IAuthenticationExtensionsService,
     IAuthenticationService
-} from '../../../../../../src/vs/workbench/services/authentication/common/authentication.js';
-import { IAuthenticationQueryService } from '../../../../../../src/vs/workbench/services/authentication/common/authenticationQuery.js';
-import { TestStorageService } from '../../../common/workbenchTestServices.js';
+} from '@/vs/workbench/services/authentication/common/authentication.js';
+import { IAuthenticationQueryService } from '@/vs/workbench/services/authentication/common/authenticationQuery.js';
+import { TestStorageService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 import {
     createProvider,
     TestAccessService,
     TestAuthenticationService,
     TestExtensionsService,
     TestUsageService
-} from './authenticationQueryServiceMocks.js';
+} from '@web/editor/tests/workbench/services/authentication/browser/authenticationQueryServiceMocks.js';
 
 /**
  * Real integration tests for AuthenticationQueryService

@@ -7,10 +7,10 @@ import { getActiveElement, isEditableElement } from '@vswork/core/browser/dom.js
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { IViewModel } from '../common/viewModel.js';
-import { ICodeEditor } from './editorBrowser.js';
-import { EditorCommand, MultiCommand } from './editorExtensions.js';
-import { ICodeEditorService } from './services/codeEditorService.js';
+import { IViewModel } from '@/vs/editor/common/viewModel.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorCommand, MultiCommand } from '@/vs/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
 
 export const CORE_WEIGHT = KeybindingWeight.EditorCore;
 

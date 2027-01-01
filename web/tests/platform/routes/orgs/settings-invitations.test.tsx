@@ -1,13 +1,12 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import userEvent from '@testing-library/user-event';
+import { mockFetch } from '@web/tests/http';
+import { membership } from '@web/tests/platform/render';
+import { base, members, withOrganizationSettings } from '@web/tests/platform/routes/orgs/settings-fixture';
+import { waitForRender } from '@web/tests/render';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
-
-import { mockFetch } from '../../../http';
-import { waitForRender } from '../../../render';
-import { membership } from '../../render';
-import { base, members, withOrganizationSettings } from './settings-fixture';
 
 const invitation = {
     id: '00000000-0000-4000-8000-000000000005',

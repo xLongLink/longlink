@@ -7,8 +7,7 @@ import { GaugeSketch } from '@/components/svg/gauge';
 import { api, ApiError } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
-
-import { type CapacitySection, type OrganizationUsage, sections } from './capacity';
+import { type CapacitySection, type OrganizationUsage, sections } from '@/platform/routes/orgs/capacity';
 
 function useCapacityForm(section: CapacitySection, usage: OrganizationUsage) {
     const { fields } = sections[section];

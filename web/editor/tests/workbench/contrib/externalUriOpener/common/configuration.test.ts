@@ -13,7 +13,7 @@ import {
     externalUriOpenersSettingId,
     registerBuiltInExternalUriOpener,
     updateContributedOpeners
-} from '../../../../../../src/vs/workbench/contrib/externalUriOpener/common/configuration.js';
+} from '@/vs/workbench/contrib/externalUriOpener/common/configuration.js';
 
 suite('External URI opener configuration', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

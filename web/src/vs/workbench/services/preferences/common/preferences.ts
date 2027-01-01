@@ -23,9 +23,9 @@ import { IExtensionDescription } from '@vswork/platform/extensions/common/extens
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import { ResolvedKeybindingItem } from '@vswork/platform/keybinding/common/resolvedKeybindingItem.js';
 
-import { DEFAULT_EDITOR_ASSOCIATION, IEditorPane } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { Settings2EditorModel } from './preferencesModels.js';
+import { DEFAULT_EDITOR_ASSOCIATION, IEditorPane } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { Settings2EditorModel } from '@/vs/workbench/services/preferences/common/preferencesModels.js';
 
 export enum SettingValueType {
     Null = 'null',

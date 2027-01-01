@@ -32,10 +32,10 @@ import {
     IUntitledTextResourceEditorInput,
     IUntypedEditorInput,
     IVisibleEditorPane
-} from '../../../common/editor.js';
-import { IGroupModelChangeEvent } from '../../../common/editor/editorGroupModel.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { ICloseEditorOptions, IEditorGroup, IEditorGroupsContainer, isEditorGroup } from './editorGroupsService.js';
+} from '@/vs/workbench/common/editor.js';
+import { IGroupModelChangeEvent } from '@/vs/workbench/common/editor/editorGroupModel.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { ICloseEditorOptions, IEditorGroup, IEditorGroupsContainer, isEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 
 export const IEditorService = createDecorator<IEditorService>('editorService');
 

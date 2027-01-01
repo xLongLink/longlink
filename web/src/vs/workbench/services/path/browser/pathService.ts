@@ -8,9 +8,9 @@ import { URI } from '@vswork/core/common/uri.js';
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
-import { IRemoteAgentService } from '../../remote/common/remoteAgentService.js';
-import { AbstractPathService, IPathService } from '../common/pathService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
+import { AbstractPathService, IPathService } from '@/vs/workbench/services/path/common/pathService.js';
 
 export class BrowserPathService extends AbstractPathService {
     constructor(

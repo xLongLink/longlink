@@ -9,11 +9,11 @@ import { IJSONSchema, IJSONSchemaMap } from '@vswork/core/common/jsonSchema.js';
 import * as Objects from '@vswork/core/common/objects.js';
 import * as nls from '@vswork/core/nls.js';
 
-import { inputsSchema } from '../../../services/configurationResolver/common/configurationResolverSchema.js';
-import * as ConfigurationResolverUtils from '../../../services/configurationResolver/common/configurationResolverUtils.js';
-import commonSchema from './jsonSchemaCommon.js';
-import { ProblemMatcherRegistry } from './problemMatcher.js';
-import { TaskDefinitionRegistry } from './taskDefinitionRegistry.js';
+import { inputsSchema } from '@/vs/workbench/services/configurationResolver/common/configurationResolverSchema.js';
+import * as ConfigurationResolverUtils from '@/vs/workbench/services/configurationResolver/common/configurationResolverUtils.js';
+import commonSchema from '@/vs/workbench/contrib/tasks/common/jsonSchemaCommon.js';
+import { ProblemMatcherRegistry } from '@/vs/workbench/contrib/tasks/common/problemMatcher.js';
+import { TaskDefinitionRegistry } from '@/vs/workbench/contrib/tasks/common/taskDefinitionRegistry.js';
 
 function fixReferences(literal: Record<string, unknown> | unknown[]) {
     if (Array.isArray(literal)) {

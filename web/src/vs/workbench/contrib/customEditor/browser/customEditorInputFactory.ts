@@ -10,23 +10,23 @@ import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { IEditorSerializer } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IWorkingCopyBackupMeta, IWorkingCopyIdentifier } from '../../../services/workingCopy/common/workingCopy.js';
-import { IWorkingCopyBackupService } from '../../../services/workingCopy/common/workingCopyBackup.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IEditorSerializer } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IWorkingCopyBackupMeta, IWorkingCopyIdentifier } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
+import { IWorkingCopyBackupService } from '@/vs/workbench/services/workingCopy/common/workingCopyBackup.js';
 import {
     IWorkingCopyEditorHandler,
     IWorkingCopyEditorService
-} from '../../../services/workingCopy/common/workingCopyEditorService.js';
-import { NotebookEditorInput } from '../../notebook/common/notebookEditorInput.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopyEditorService.js';
+import { NotebookEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookEditorInput.js';
 import {
     IWebviewService,
     WebviewContentOptions,
     WebviewContentPurpose,
     WebviewExtensionDescription,
     WebviewOptions
-} from '../../webview/browser/webview.js';
+} from '@/vs/workbench/contrib/webview/browser/webview.js';
 import {
     DeserializedWebview,
     restoreWebviewContentOptions,
@@ -36,14 +36,14 @@ import {
     SerializedWebview,
     SerializedWebviewOptions,
     WebviewEditorInputSerializer
-} from '../../webviewPanel/browser/webviewEditorInputSerializer.js';
-import { IWebviewWorkbenchService } from '../../webviewPanel/browser/webviewWorkbenchService.js';
+} from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditorInputSerializer.js';
+import { IWebviewWorkbenchService } from '@/vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.js';
 import {
     CustomEditorDiffInput,
     CustomEditorSideBySideDiffInput,
     CustomEditorSideBySideDiffSide
-} from './customEditorDiffInput.js';
-import { CustomEditorInput } from './customEditorInput.js';
+} from '@/vs/workbench/contrib/customEditor/browser/customEditorDiffInput.js';
+import { CustomEditorInput } from '@/vs/workbench/contrib/customEditor/browser/customEditorInput.js';
 
 export interface CustomDocumentBackupData extends IWorkingCopyBackupMeta {
     readonly viewType: string;

@@ -5,7 +5,7 @@
 
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 
-import { IIntegrityService, IntegrityTestResult } from '../common/integrity.js';
+import { IIntegrityService, IntegrityTestResult } from '@/vs/workbench/services/integrity/common/integrity.js';
 
 export class IntegrityService implements IIntegrityService {
     declare readonly _serviceBrand: undefined;

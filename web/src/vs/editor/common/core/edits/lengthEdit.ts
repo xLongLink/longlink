@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { OffsetRange } from '../ranges/offsetRange.js';
-import { AnyEdit, BaseEdit, BaseReplacement } from './edit.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { AnyEdit, BaseEdit, BaseReplacement } from '@/vs/editor/common/core/edits/edit.js';
 
 /**
  * Like a normal edit, but only captures the length information.

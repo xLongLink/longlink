@@ -12,9 +12,9 @@ import { URI } from '@vswork/core/common/uri.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import { WindowState } from 'vscode';
 
-import { ExtHostWindowShape, IOpenUriOptions, MainContext, MainThreadWindowShape } from './extHost.protocol.js';
-import { IExtHostInitDataService } from './extHostInitDataService.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
+import { ExtHostWindowShape, IOpenUriOptions, MainContext, MainThreadWindowShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostInitDataService } from '@/vs/workbench/api/common/extHostInitDataService.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
 
 export class ExtHostWindow implements ExtHostWindowShape {
     declare _serviceBrand: undefined;

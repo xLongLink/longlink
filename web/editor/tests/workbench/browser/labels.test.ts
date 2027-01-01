@@ -16,10 +16,10 @@ import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeS
 import { UnthemedProductIconTheme } from '@vswork/platform/theme/browser/iconsStyleSheet.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '../../../../src/vs/workbench/browser/labels.js';
-import { DecorationsService } from '../../../../src/vs/workbench/services/decorations/browser/decorationsService.js';
-import { IDecorationData, IDecorationsService } from '../../../../src/vs/workbench/services/decorations/common/decorations.js';
-import { workbenchInstantiationService } from './workbenchTestServices.js';
+import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import { DecorationsService } from '@/vs/workbench/services/decorations/browser/decorationsService.js';
+import { IDecorationData, IDecorationsService } from '@/vs/workbench/services/decorations/common/decorations.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('Resource labels - text badges', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

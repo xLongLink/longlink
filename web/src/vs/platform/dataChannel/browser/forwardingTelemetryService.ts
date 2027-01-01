@@ -8,9 +8,9 @@ import {
     IGDPRProperty,
     OmitMetadata,
     StrictPropertyCheck
-} from '../../telemetry/common/gdprTypings.js';
-import { ITelemetryData, ITelemetryService, TelemetryLevel } from '../../telemetry/common/telemetry.js';
-import { IDataChannelService } from '../common/dataChannel.js';
+} from '@/vs/platform/telemetry/common/gdprTypings.js';
+import { ITelemetryData, ITelemetryService, TelemetryLevel } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IDataChannelService } from '@/vs/platform/dataChannel/common/dataChannel.js';
 
 export class InterceptingTelemetryService implements ITelemetryService {
     _serviceBrand: undefined;

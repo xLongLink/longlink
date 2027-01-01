@@ -7,10 +7,10 @@ import { decodeBase64, VSBuffer } from '@vswork/core/common/buffer.js';
 import { joinPath } from '@vswork/core/common/resources.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IFileService } from '../../files/common/files.js';
-import { InstantiationType, registerSingleton } from '../../instantiation/common/extensions.js';
-import { ILogService } from '../../log/common/log.js';
-import { IImageResizeService } from '../common/imageResizeService.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IImageResizeService } from '@/vs/platform/imageResize/common/imageResizeService.js';
 
 export class ImageResizeService implements IImageResizeService {
     declare readonly _serviceBrand: undefined;

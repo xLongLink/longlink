@@ -6,13 +6,13 @@
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { BugIndicatingError } from '@vswork/core/common/errors.js';
 
-import { mergeArrayPages } from '../client/pagination.js';
-import { ApiPaginationOptions, ApiRequestOptions } from '../client/request.js';
-import { numberSegment, pathSegment, repositoryPath, withQuery } from '../client/routing.js';
-import { parse } from '../client/schema.js';
-import { PageOptions, RepositoryRef } from '../client/types.js';
-import { Account, Label, Milestone, Reaction, ReactionContent } from './core.js';
-import { CoreClient, parseAccount, parseLabel, parseMilestone, parseReaction } from './coreClient.js';
+import { mergeArrayPages } from '@/vs/platform/github/common/client/pagination.js';
+import { ApiPaginationOptions, ApiRequestOptions } from '@/vs/platform/github/common/client/request.js';
+import { numberSegment, pathSegment, repositoryPath, withQuery } from '@/vs/platform/github/common/client/routing.js';
+import { parse } from '@/vs/platform/github/common/client/schema.js';
+import { PageOptions, RepositoryRef } from '@/vs/platform/github/common/client/types.js';
+import { Account, Label, Milestone, Reaction, ReactionContent } from '@/vs/platform/github/common/core/core.js';
+import { CoreClient, parseAccount, parseLabel, parseMilestone, parseReaction } from '@/vs/platform/github/common/core/coreClient.js';
 import {
     CreateIssueRequest,
     CreateLabelRequest,
@@ -26,7 +26,7 @@ import {
     ReactionTarget,
     TimelineEvent,
     UpdateIssueRequest
-} from './issues.js';
+} from '@/vs/platform/github/common/core/issues.js';
 
 const maximumIssueBatchSize = 50;
 

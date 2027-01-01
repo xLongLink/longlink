@@ -1,10 +1,10 @@
-import { Connection, workspaceChats } from './connection';
-import { type Engine, type Resource, workspaceFiles } from './files';
-import { workspaceGit } from './git';
-import type { DiffRequest } from './protocol';
-import type { Project, Session } from './session';
-import { workspaceTerminals } from './terminal';
-import type { ICommand } from './vs/workbench/browser/web.api';
+import { Connection, workspaceChats } from '@/connection';
+import { type Engine, type Resource, workspaceFiles } from '@/files';
+import { workspaceGit } from '@/git';
+import type { DiffRequest } from '@/protocol';
+import type { Project, Session } from '@/session';
+import { workspaceTerminals } from '@/terminal';
+import type { ICommand } from '@/vs/workbench/browser/web.api';
 
 async function loadEngine(): Promise<Engine> {
     const out = new URL('./out/', location.href).href;

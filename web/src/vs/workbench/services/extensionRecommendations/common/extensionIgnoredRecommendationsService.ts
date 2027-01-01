@@ -13,8 +13,8 @@ import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/s
 import {
     IExtensionIgnoredRecommendationsService,
     IgnoredRecommendationChangeNotification
-} from './extensionRecommendations.js';
-import { IWorkspaceExtensionsConfigService } from './workspaceExtensionsConfig.js';
+} from '@/vs/workbench/services/extensionRecommendations/common/extensionRecommendations.js';
+import { IWorkspaceExtensionsConfigService } from '@/vs/workbench/services/extensionRecommendations/common/workspaceExtensionsConfig.js';
 
 const ignoredRecommendationsStorageKey = 'extensionsAssistant/ignored_recommendations';
 

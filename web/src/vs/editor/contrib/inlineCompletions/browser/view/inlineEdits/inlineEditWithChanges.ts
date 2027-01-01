@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { LineReplacement } from '../../../../../common/core/edits/lineEdit.js';
-import { TextEdit } from '../../../../../common/core/edits/textEdit.js';
-import { Position } from '../../../../../common/core/position.js';
-import { LineRange } from '../../../../../common/core/ranges/lineRange.js';
-import { InlineCompletionCommand } from '../../../../../common/languages.js';
-import { InlineSuggestionAction, InlineSuggestionItem } from '../../model/inlineSuggestionItem.js';
-import { TextModelValueReference } from '../../model/textModelValueReference.js';
+import { LineReplacement } from '@/vs/editor/common/core/edits/lineEdit.js';
+import { TextEdit } from '@/vs/editor/common/core/edits/textEdit.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { InlineCompletionCommand } from '@/vs/editor/common/languages.js';
+import { InlineSuggestionAction, InlineSuggestionItem } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineSuggestionItem.js';
+import { TextModelValueReference } from '@/vs/editor/contrib/inlineCompletions/browser/model/textModelValueReference.js';
 
 export class InlineEditWithChanges {
     // TODO@hediet: Move the next 3 fields into the action

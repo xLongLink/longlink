@@ -13,8 +13,8 @@ import { escape } from '@vswork/core/common/strings.js';
 import { ILanguageService } from '@vswork/editor/common/languages/language.js';
 import { tokenizeToString } from '@vswork/editor/common/languages/textToHtmlTokenizer.js';
 
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { markedGfmHeadingIdPlugin } from './markedGfmHeadingIdPlugin.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { markedGfmHeadingIdPlugin } from '@/vs/workbench/contrib/markdown/browser/markedGfmHeadingIdPlugin.js';
 
 export const DEFAULT_MARKDOWN_STYLES = `
 body {

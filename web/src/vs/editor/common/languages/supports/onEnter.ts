@@ -6,8 +6,8 @@
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import * as strings from '@vswork/core/common/strings.js';
 
-import { EditorAutoIndentStrategy } from '../../config/editorOptions.js';
-import { CharacterPair, EnterAction, IndentAction, OnEnterRule } from '../languageConfiguration.js';
+import { EditorAutoIndentStrategy } from '@/vs/editor/common/config/editorOptions.js';
+import { CharacterPair, EnterAction, IndentAction, OnEnterRule } from '@/vs/editor/common/languages/languageConfiguration.js';
 
 export interface IOnEnterSupportOptions {
     brackets?: CharacterPair[];

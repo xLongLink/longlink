@@ -5,8 +5,8 @@
 
 import { initialize } from '@vswork/core/common/worker/webWorkerBootstrap.js';
 
-import { EditorWorker, IWorkerContext } from './common/services/editorWebWorker.js';
-import { EditorWorkerHost } from './common/services/editorWorkerHost.js';
+import { EditorWorker, IWorkerContext } from '@/vs/editor/common/services/editorWebWorker.js';
+import { EditorWorkerHost } from '@/vs/editor/common/services/editorWorkerHost.js';
 
 /**
  * Used by `monaco-editor` to hook up web worker rpc.

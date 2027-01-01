@@ -13,16 +13,16 @@ import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 
-import { ICodeEditor, IEditorMouseEvent, MouseTargetType } from '../../../browser/editorBrowser.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { Range } from '../../../common/core/range.js';
-import { TokenizationRegistry } from '../../../common/languages.js';
-import { HoverVerbosityAction } from '../../../common/standalone/standaloneEnums.js';
-import { ContentHoverComputer, ContentHoverComputerOptions } from './contentHoverComputer.js';
-import { RenderedContentHover } from './contentHoverRendered.js';
-import { ContentHoverResult } from './contentHoverTypes.js';
-import { ContentHoverWidget } from './contentHoverWidget.js';
-import { HoverOperation, HoverResult, HoverStartMode, HoverStartSource } from './hoverOperation.js';
+import { ICodeEditor, IEditorMouseEvent, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { TokenizationRegistry } from '@/vs/editor/common/languages.js';
+import { HoverVerbosityAction } from '@/vs/editor/common/standalone/standaloneEnums.js';
+import { ContentHoverComputer, ContentHoverComputerOptions } from '@/vs/editor/contrib/hover/browser/contentHoverComputer.js';
+import { RenderedContentHover } from '@/vs/editor/contrib/hover/browser/contentHoverRendered.js';
+import { ContentHoverResult } from '@/vs/editor/contrib/hover/browser/contentHoverTypes.js';
+import { ContentHoverWidget } from '@/vs/editor/contrib/hover/browser/contentHoverWidget.js';
+import { HoverOperation, HoverResult, HoverStartMode, HoverStartSource } from '@/vs/editor/contrib/hover/browser/hoverOperation.js';
 import {
     HoverAnchor,
     HoverParticipantRegistry,
@@ -31,8 +31,8 @@ import {
     IEditorHoverParticipant,
     IHoverPart,
     IHoverWidget
-} from './hoverTypes.js';
-import { isMousePositionWithinElement } from './hoverUtils.js';
+} from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
+import { isMousePositionWithinElement } from '@/vs/editor/contrib/hover/browser/hoverUtils.js';
 
 export class ContentHoverWidgetWrapper extends Disposable implements IHoverWidget {
     private _currentResult: ContentHoverResult | null = null;

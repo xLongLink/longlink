@@ -8,7 +8,7 @@ import { IDragAndDropData } from '@vswork/core/browser/dnd.js';
 import { IKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
 import { IMouseEvent } from '@vswork/core/browser/mouseEvent.js';
 import { GestureEvent } from '@vswork/core/browser/touch.js';
-import { ListViewTargetSector } from './listView.js';
+import { ListViewTargetSector } from '@/ui/base/list/listView.js';
 
 export interface IListVirtualDelegate<T> {
     getHeight(element: T): number;

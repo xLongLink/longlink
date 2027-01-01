@@ -11,25 +11,25 @@ import { scrollbarShadow } from '@vswork/platform/theme/common/colorRegistry.js'
 import { asCssVariable } from '@vswork/platform/theme/common/colorUtils.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { IEditorMouseEvent, IViewZoneChangeAccessor } from '../../../../../../browser/editorBrowser.js';
-import { EditorMouseEvent } from '../../../../../../browser/editorDom.js';
-import { ObservableCodeEditor } from '../../../../../../browser/observableCodeEditor.js';
+import { IEditorMouseEvent, IViewZoneChangeAccessor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorMouseEvent } from '@/vs/editor/browser/editorDom.js';
+import { ObservableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
 import {
     LineSource,
     renderLines,
     RenderOptions
-} from '../../../../../../browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
-import { EditorOption } from '../../../../../../common/config/editorOptions.js';
-import { Point } from '../../../../../../common/core/2d/point.js';
-import { Rect } from '../../../../../../common/core/2d/rect.js';
-import { Range } from '../../../../../../common/core/range.js';
-import { LineRange } from '../../../../../../common/core/ranges/lineRange.js';
-import { OffsetRange } from '../../../../../../common/core/ranges/offsetRange.js';
-import { ILanguageService } from '../../../../../../common/languages/language.js';
-import { LineTokens, TokenArray } from '../../../../../../common/tokens/lineTokens.js';
-import { InlineDecoration, InlineDecorationType } from '../../../../../../common/viewModel/inlineDecorations.js';
-import { InlineCompletionEditorType } from '../../../model/provideInlineCompletions.js';
-import { IInlineEditsView, InlineEditClickEvent, InlineEditTabAction } from '../inlineEditsViewInterface.js';
+} from '@/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Point } from '@/vs/editor/common/core/2d/point.js';
+import { Rect } from '@/vs/editor/common/core/2d/rect.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { LineTokens, TokenArray } from '@/vs/editor/common/tokens/lineTokens.js';
+import { InlineDecoration, InlineDecorationType } from '@/vs/editor/common/viewModel/inlineDecorations.js';
+import { InlineCompletionEditorType } from '@/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
+import { IInlineEditsView, InlineEditClickEvent, InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
 import {
     getEditorBackgroundColor,
     getEditorBlendedColor,
@@ -38,8 +38,8 @@ import {
     INLINE_EDITS_BORDER_RADIUS,
     modifiedChangedLineBackgroundColor,
     originalBackgroundColor
-} from '../theme.js';
-import { getEditorValidOverlayRect, getPrefixTrim, mapOutFalsy, rectToProps } from '../utils/utils.js';
+} from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
+import { getEditorValidOverlayRect, getPrefixTrim, mapOutFalsy, rectToProps } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
 
 export class InlineEditsLineReplacementView extends Disposable implements IInlineEditsView {
     private readonly _onDidClick = this._register(new Emitter<InlineEditClickEvent>());

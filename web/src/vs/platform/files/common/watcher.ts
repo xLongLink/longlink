@@ -11,7 +11,7 @@ import { isAbsolute } from '@vswork/core/common/path.js';
 import { isLinux } from '@vswork/core/common/platform.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { FileChangeFilter, FileChangeType, IFileChange, isParent } from './files.js';
+import { FileChangeFilter, FileChangeType, IFileChange, isParent } from '@/vs/platform/files/common/files.js';
 
 interface IWatchRequest {
     /**

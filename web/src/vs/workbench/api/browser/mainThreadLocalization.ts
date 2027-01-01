@@ -8,8 +8,8 @@ import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { IFileService } from '@vswork/platform/files/common/files.js';
 import { ILanguagePackService } from '@vswork/platform/languagePacks/common/languagePacks.js';
 
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { MainContext, MainThreadLocalizationShape } from '../common/extHost.protocol.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { MainContext, MainThreadLocalizationShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadLocalization)
 export class MainThreadLocalization extends Disposable implements MainThreadLocalizationShape {

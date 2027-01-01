@@ -19,19 +19,19 @@ import { INotificationSource } from '@vswork/platform/notification/common/notifi
 import { Progress } from '@vswork/platform/progress/common/progress.js';
 import type { ProgressOptions } from 'vscode';
 
-import { IProgressStepDto, MainThreadAuthenticationShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { IProgressStepDto, MainThreadAuthenticationShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 import {
     DynamicAuthProvider,
     IAuthorizationToken,
     reviveAccountIcon,
     TokenStore
-} from '../../../../../src/vs/workbench/api/common/extHostAuthentication.js';
-import { IExtHostInitDataService } from '../../../../../src/vs/workbench/api/common/extHostInitDataService.js';
-import { IExtHostProgress } from '../../../../../src/vs/workbench/api/common/extHostProgress.js';
-import { IExtHostUrlsService } from '../../../../../src/vs/workbench/api/common/extHostUrls.js';
-import { IExtHostWindow } from '../../../../../src/vs/workbench/api/common/extHostWindow.js';
-import { IAuthenticationProviderSessionOptions } from '../../../../../src/vs/workbench/services/authentication/common/authentication.js';
-import { Proxied } from '../../../../../src/vs/workbench/services/extensions/common/proxyIdentifier.js';
+} from '@/vs/workbench/api/common/extHostAuthentication.js';
+import { IExtHostInitDataService } from '@/vs/workbench/api/common/extHostInitDataService.js';
+import { IExtHostProgress } from '@/vs/workbench/api/common/extHostProgress.js';
+import { IExtHostUrlsService } from '@/vs/workbench/api/common/extHostUrls.js';
+import { IExtHostWindow } from '@/vs/workbench/api/common/extHostWindow.js';
+import { IAuthenticationProviderSessionOptions } from '@/vs/workbench/services/authentication/common/authentication.js';
+import { Proxied } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
 
 /** Builds a structurally-valid JWT carrying the given claims. */
 function jwt(claims: object): string {

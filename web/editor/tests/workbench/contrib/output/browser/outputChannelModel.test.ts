@@ -20,8 +20,8 @@ import { TestInstantiationService } from '@vswork/platform/tests/instantiation/c
 import {
     AbstractFileOutputChannelModel,
     parseLogEntryAt
-} from '../../../../../../src/vs/workbench/contrib/output/common/outputChannelModel.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
+} from '@/vs/workbench/contrib/output/common/outputChannelModel.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('Logs Parsing', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

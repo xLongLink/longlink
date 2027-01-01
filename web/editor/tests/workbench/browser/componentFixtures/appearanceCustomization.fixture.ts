@@ -20,16 +20,16 @@ import {
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { defaultMenuStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 
-import { AppearanceCustomization } from '../../../../../src/vs/workbench/browser/appearanceCustomization/appearanceCustomization.js';
+import { AppearanceCustomization } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomization.js';
 import {
     IAppearanceMenuOptions,
     mixedAppearanceValue
-} from '../../../../../src/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
+} from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
 import {
     APPEARANCE_OTHER_COLORS,
     APPEARANCE_PRESET_COLORS
-} from '../../../../../src/vs/workbench/common/appearanceCustomization/appearanceValue.js';
-import { IHostService } from '../../../../../src/vs/workbench/services/host/browser/host.js';
+} from '@/vs/workbench/common/appearanceCustomization/appearanceValue.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import {
     ComponentFixtureContext,
     createEditorServices,
@@ -38,7 +38,7 @@ import {
     registerFixtureHoverService,
     registerWorkbenchServices,
     waitForFixtureCondition
-} from './fixtureUtils.js';
+} from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
 /** `panel` is the Appearance flyout with both rows collapsed. */
 type Scene =

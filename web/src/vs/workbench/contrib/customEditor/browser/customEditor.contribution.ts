@@ -7,21 +7,21 @@ import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptor
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { EditorPaneDescriptor, IEditorPaneRegistry } from '../../../browser/editor.js';
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { EditorExtensions, IEditorFactoryRegistry } from '../../../common/editor.js';
-import { WebviewEditor } from '../../webviewPanel/browser/webviewEditor.js';
-import { ICustomEditorService } from '../common/customEditor.js';
-import { CustomEditorDiffInput, CustomEditorSideBySideDiffInput } from './customEditorDiffInput.js';
-import { CustomEditorInput } from './customEditorInput.js';
+import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { EditorExtensions, IEditorFactoryRegistry } from '@/vs/workbench/common/editor.js';
+import { WebviewEditor } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditor.js';
+import { ICustomEditorService } from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
+import { CustomEditorDiffInput, CustomEditorSideBySideDiffInput } from '@/vs/workbench/contrib/customEditor/browser/customEditorDiffInput.js';
+import { CustomEditorInput } from '@/vs/workbench/contrib/customEditor/browser/customEditorInput.js';
 import {
     ComplexCustomWorkingCopyEditorHandler,
     CustomEditorDiffInputSerializer,
     CustomEditorInputSerializer,
     CustomEditorSideBySideDiffInputSerializer
-} from './customEditorInputFactory.js';
-import { CustomEditorOutlineCreator } from './customEditorOutline.js';
-import { CustomEditorResolverContribution, CustomEditorService } from './customEditors.js';
+} from '@/vs/workbench/contrib/customEditor/browser/customEditorInputFactory.js';
+import { CustomEditorOutlineCreator } from '@/vs/workbench/contrib/customEditor/browser/customEditorOutline.js';
+import { CustomEditorResolverContribution, CustomEditorService } from '@/vs/workbench/contrib/customEditor/browser/customEditors.js';
 
 registerSingleton(ICustomEditorService, CustomEditorService, InstantiationType.Delayed);
 

@@ -18,7 +18,7 @@ import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { IAnyWorkspaceIdentifier } from '@vswork/platform/workspace/common/workspace.js';
 import { IWorkspaceFolderCreationData } from '@vswork/platform/workspaces/common/workspaces.js';
 
-import { IWorkbenchWorkspaceContextService } from '../../workspaces/common/workbenchWorkspaceContextService.js';
+import { IWorkbenchWorkspaceContextService } from '@/vs/workbench/services/workspaces/common/workbenchWorkspaceContextService.js';
 
 export const FOLDER_CONFIG_FOLDER_NAME = '.vscode';
 export const FOLDER_SETTINGS_NAME = 'settings';

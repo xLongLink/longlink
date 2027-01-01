@@ -6,14 +6,14 @@
 import { throttle } from '@vswork/core/common/decorators.js';
 import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { IUserActivityService } from '../../../../../services/userActivity/common/userActivityService.js';
-import { NotebookCellExecutionState } from '../../../common/notebookCommon.js';
+import { IUserActivityService } from '@/vs/workbench/services/userActivity/common/userActivityService.js';
+import { NotebookCellExecutionState } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     INotebookCellExecution,
     INotebookExecutionStateService
-} from '../../../common/notebookExecutionStateService.js';
-import { INotebookEditor, INotebookEditorContribution } from '../../notebookBrowser.js';
-import { registerNotebookContribution } from '../../notebookEditorExtensions.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookEditor, INotebookEditorContribution } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { registerNotebookContribution } from '@/vs/workbench/contrib/notebook/browser/notebookEditorExtensions.js';
 
 export class ExecutionEditorProgressController extends Disposable implements INotebookEditorContribution {
     static id: string = 'workbench.notebook.executionEditorProgress';

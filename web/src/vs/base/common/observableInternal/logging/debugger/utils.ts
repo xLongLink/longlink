@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDisposable } from '../../../lifecycle.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
 
 export class Debouncer implements IDisposable {
     private _timeout: ReturnType<typeof setTimeout> | undefined = undefined;

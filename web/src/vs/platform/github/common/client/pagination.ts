@@ -5,9 +5,9 @@
 
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 
-import { nextLink } from '../githubResponse.js';
-import { GitHubRequestError } from '../githubTypes.js';
-import { ApiRequest, ApiRequestOptions, ApiResponseMetadata, PaginationOptions } from './request.js';
+import { nextLink } from '@/vs/platform/github/common/githubResponse.js';
+import { GitHubRequestError } from '@/vs/platform/github/common/githubTypes.js';
+import { ApiRequest, ApiRequestOptions, ApiResponseMetadata, PaginationOptions } from '@/vs/platform/github/common/client/request.js';
 
 export type PaginatedApiRequest = ApiRequest & {
     readonly method: 'GET';

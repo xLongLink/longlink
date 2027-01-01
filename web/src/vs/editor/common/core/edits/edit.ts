@@ -6,7 +6,7 @@
 import { sumBy } from '@vswork/core/common/arrays.js';
 import { BugIndicatingError } from '@vswork/core/common/errors.js';
 
-import { OffsetRange } from '../ranges/offsetRange.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
 
 export abstract class BaseEdit<
     T extends BaseReplacement<T> = AnyReplacement,

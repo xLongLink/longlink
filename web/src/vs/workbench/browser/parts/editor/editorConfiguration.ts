@@ -20,8 +20,8 @@ import {
 import { ByteSize, getLargeFileConfirmationLimit } from '@vswork/platform/files/common/files.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { workbenchConfigurationNodeBase } from '../../../common/configuration.js';
-import { IWorkbenchContribution } from '../../../common/contributions.js';
+import { workbenchConfigurationNodeBase } from '@/vs/workbench/common/configuration.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import {
     diffEditorsAssociationsAgentsWindowDefault,
     diffEditorsAssociationsSettingId,
@@ -33,9 +33,9 @@ import {
     RegisteredEditorInfo,
     RegisteredEditorPriority,
     toRegisteredEditorPriorityInfo
-} from '../../../services/editor/common/editorResolverService.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
+} from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 
 export class DynamicEditorConfigurations extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.dynamicEditorConfigurations';

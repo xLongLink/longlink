@@ -26,15 +26,15 @@ import {
 import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
 import { renderAsPlaintext, renderMarkdown } from '@vswork/core/browser/markdownRenderer.js';
 import { EventType as TouchEventType, Gesture } from '@vswork/core/browser/touch.js';
-import { IHoverDelegate } from '../hover/hoverDelegate.js';
-import { createInstantHoverDelegate, getDefaultHoverDelegate } from '../hover/hoverDelegateFactory.js';
-import { renderLabelWithIcons } from '../iconLabel/iconLabels.js';
-import './button.css';
+import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
+import { createInstantHoverDelegate, getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
+import '@/ui/base/button/button.css';
 import { localize } from '@vswork/core/nls.js';
 import { DomSanitizerConfig, safeSetInnerHtml } from '@vswork/core/browser/domSanitize.js';
-import { IActionProvider, isActionProvider } from '../dropdown/dropdown.js';
-import type { IManagedHover } from '../hover/hover.js';
-import { getBaseLayerHoverDelegate } from '../hover/hoverDelegate2.js';
+import { IActionProvider, isActionProvider } from '@/ui/base/dropdown/dropdown.js';
+import type { IManagedHover } from '@/ui/base/hover/hover.js';
+import { getBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
 
 export interface IButtonOptions extends Partial<IButtonStyles> {
     readonly title?: boolean | string;

@@ -13,10 +13,10 @@ import { createTextBufferFactoryFromStream } from '@vswork/editor/common/model/t
 import { IModelService } from '@vswork/editor/common/services/model.js';
 import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { SEARCH_RESULT_LANGUAGE_ID } from '../../../services/search/common/search.js';
-import { IWorkingCopyBackupService } from '../../../services/workingCopy/common/workingCopyBackup.js';
-import { SearchConfiguration, SearchEditorWorkingCopyTypeId } from './constants.js';
-import { parseSavedSearchEditor, parseSerializedSearchEditor } from './searchEditorSerialization.js';
+import { SEARCH_RESULT_LANGUAGE_ID } from '@/vs/workbench/services/search/common/search.js';
+import { IWorkingCopyBackupService } from '@/vs/workbench/services/workingCopy/common/workingCopyBackup.js';
+import { SearchConfiguration, SearchEditorWorkingCopyTypeId } from '@/vs/workbench/contrib/searchEditor/browser/constants.js';
+import { parseSavedSearchEditor, parseSerializedSearchEditor } from '@/vs/workbench/contrib/searchEditor/browser/searchEditorSerialization.js';
 
 export type SearchEditorData = { resultsModel: ITextModel; configurationModel: SearchConfigurationModel };
 

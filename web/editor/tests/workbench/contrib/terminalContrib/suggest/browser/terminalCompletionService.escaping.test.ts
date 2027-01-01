@@ -13,7 +13,7 @@ import {
     WindowsShellType
 } from '@vswork/platform/terminal/common/terminal.js';
 
-import { escapeTerminalCompletionLabel } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.js';
+import { escapeTerminalCompletionLabel } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.js';
 
 suite('escapeTerminalCompletionLabel', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

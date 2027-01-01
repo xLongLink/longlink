@@ -19,15 +19,15 @@ import { IUserDataProfile, ProfileResourceType } from '@vswork/platform/userData
 import { updateIgnoredSettings } from '@vswork/platform/userDataSync/common/settingsMerge.js';
 import { IUserDataSyncUtilService } from '@vswork/platform/userDataSync/common/userDataSync.js';
 
-import { API_OPEN_EDITOR_COMMAND_ID } from '../../../browser/parts/editor/editorCommands.js';
-import { ITreeItemCheckboxState, TreeItemCollapsibleState } from '../../../common/views.js';
+import { API_OPEN_EDITOR_COMMAND_ID } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
+import { ITreeItemCheckboxState, TreeItemCollapsibleState } from '@/vs/workbench/common/views.js';
 import {
     IProfileResource,
     IProfileResourceChildTreeItem,
     IProfileResourceInitializer,
     IProfileResourceTreeItem,
     IUserDataProfileService
-} from '../common/userDataProfile.js';
+} from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 
 interface ISettingsContent {
     settings: string | null;

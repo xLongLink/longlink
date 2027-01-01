@@ -5,9 +5,9 @@
 
 import { Emitter, Event } from '@vswork/core/common/event.js';
 
-import { ExtHostThemingShape } from './extHost.protocol.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
-import { ColorTheme, ColorThemeKind } from './extHostTypes.js';
+import { ExtHostThemingShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
+import { ColorTheme, ColorThemeKind } from '@/vs/workbench/api/common/extHostTypes.js';
 
 export class ExtHostTheming implements ExtHostThemingShape {
     readonly _serviceBrand: undefined;

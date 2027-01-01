@@ -20,9 +20,9 @@ import {
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import type { IBufferRange, IDecoration, IMarker, ITerminalAddon, Terminal } from '@xterm/xterm';
 
-import { TERMINAL_OVERVIEW_RULER_CURSOR_FOREGROUND_COLOR } from '../../common/terminalColorRegistry.js';
-import { TerminalContribSettingId } from '../../terminalContribExports.js';
-import { IMarkTracker } from '../terminal.js';
+import { TERMINAL_OVERVIEW_RULER_CURSOR_FOREGROUND_COLOR } from '@/vs/workbench/contrib/terminal/common/terminalColorRegistry.js';
+import { TerminalContribSettingId } from '@/vs/workbench/contrib/terminal/terminalContribExports.js';
+import { IMarkTracker } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 
 enum Boundary {
     Top,

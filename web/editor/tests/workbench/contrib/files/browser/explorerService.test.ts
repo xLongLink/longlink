@@ -29,24 +29,24 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import { UndoRedoGroup } from '@vswork/platform/undoRedo/common/undoRedo.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { IEditableData } from '../../../../../../src/vs/workbench/common/views.js';
-import { BulkFileEdits } from '../../../../../../src/vs/workbench/contrib/bulkEdit/browser/bulkFileEdits.js';
-import { ExplorerService } from '../../../../../../src/vs/workbench/contrib/files/browser/explorerService.js';
-import { IExplorerView } from '../../../../../../src/vs/workbench/contrib/files/browser/files.js';
-import { ExplorerItem, NewExplorerItem } from '../../../../../../src/vs/workbench/contrib/files/common/explorerModel.js';
-import { SESSIONS_FILES_VIEW_ID, VIEW_ID } from '../../../../../../src/vs/workbench/contrib/files/common/files.js';
-import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
-import { IHostService } from '../../../../../../src/vs/workbench/services/host/browser/host.js';
+import { IEditableData } from '@/vs/workbench/common/views.js';
+import { BulkFileEdits } from '@/vs/workbench/contrib/bulkEdit/browser/bulkFileEdits.js';
+import { ExplorerService } from '@/vs/workbench/contrib/files/browser/explorerService.js';
+import { IExplorerView } from '@/vs/workbench/contrib/files/browser/files.js';
+import { ExplorerItem, NewExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
+import { SESSIONS_FILES_VIEW_ID, VIEW_ID } from '@/vs/workbench/contrib/files/common/files.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import {
     IWorkingCopyFileService,
     WorkingCopyFileEvent
-} from '../../../../../../src/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 import {
     createFileStat,
     NullFilesConfigurationService,
     TestFileService
-} from '../../../common/workbenchTestServices.js';
+} from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('Files - ExplorerService', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

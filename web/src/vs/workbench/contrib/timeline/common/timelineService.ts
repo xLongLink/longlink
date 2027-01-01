@@ -20,7 +20,7 @@ import {
     TimelineRequest,
     TimelineSource,
     WorkspaceTimelineProvider
-} from './timeline.js';
+} from '@/vs/workbench/contrib/timeline/common/timeline.js';
 
 export const TimelineHasProviderContext = new RawContextKey<boolean>('timelineHasProvider', false);
 export const TimelineHasWorkspaceProviderContext = new RawContextKey<boolean>('timelineHasWorkspaceProvider', false);

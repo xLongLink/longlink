@@ -19,19 +19,19 @@ import { NullLogService } from '@vswork/platform/log/common/log.js';
 import * as sinon from 'sinon';
 import type * as vscode from 'vscode';
 
-import { MainThreadDocumentSemanticTokensProvider } from '../../../../../src/vs/workbench/api/browser/mainThreadLanguageFeatures.js';
-import { ExtHostContext, MainThreadLanguageFeaturesShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { NullApiDeprecationService } from '../../../../../src/vs/workbench/api/common/extHostApiDeprecationService.js';
-import { ExtHostCommands } from '../../../../../src/vs/workbench/api/common/extHostCommands.js';
-import { ExtHostDiagnostics } from '../../../../../src/vs/workbench/api/common/extHostDiagnostics.js';
-import { ExtHostDocuments } from '../../../../../src/vs/workbench/api/common/extHostDocuments.js';
-import { ExtHostLanguageFeatures } from '../../../../../src/vs/workbench/api/common/extHostLanguageFeatures.js';
-import { IExtHostTelemetry } from '../../../../../src/vs/workbench/api/common/extHostTelemetry.js';
-import { SemanticTokens, SemanticTokensEdits, SemanticTokensLegend } from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
-import { URITransformerService } from '../../../../../src/vs/workbench/api/common/extHostUriTransformerService.js';
-import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { RPCProtocol } from '../../../../../src/vs/workbench/services/extensions/common/rpcProtocol.js';
-import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
+import { MainThreadDocumentSemanticTokensProvider } from '@/vs/workbench/api/browser/mainThreadLanguageFeatures.js';
+import { ExtHostContext, MainThreadLanguageFeaturesShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { NullApiDeprecationService } from '@/vs/workbench/api/common/extHostApiDeprecationService.js';
+import { ExtHostCommands } from '@/vs/workbench/api/common/extHostCommands.js';
+import { ExtHostDiagnostics } from '@/vs/workbench/api/common/extHostDiagnostics.js';
+import { ExtHostDocuments } from '@/vs/workbench/api/common/extHostDocuments.js';
+import { ExtHostLanguageFeatures } from '@/vs/workbench/api/common/extHostLanguageFeatures.js';
+import { IExtHostTelemetry } from '@/vs/workbench/api/common/extHostTelemetry.js';
+import { SemanticTokens, SemanticTokensEdits, SemanticTokensLegend } from '@/vs/workbench/api/common/extHostTypes.js';
+import { URITransformerService } from '@/vs/workbench/api/common/extHostUriTransformerService.js';
+import { nullExtensionDescription } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { RPCProtocol } from '@/vs/workbench/services/extensions/common/rpcProtocol.js';
+import { SingleProxyRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('Extension host semantic tokens cache', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

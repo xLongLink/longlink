@@ -19,9 +19,9 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
 import { IWorkspaceTrustManagementService } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { EditorPaneDescriptor, EditorPaneRegistry } from '../../../../../../src/vs/workbench/browser/editor.js';
-import { EditorMemento, EditorPane } from '../../../../../../src/vs/workbench/browser/parts/editor/editorPane.js';
-import { WorkspaceTrustRequiredPlaceholderEditor } from '../../../../../../src/vs/workbench/browser/parts/editor/editorPlaceholder.js';
+import { EditorPaneDescriptor, EditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
+import { EditorMemento, EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
+import { WorkspaceTrustRequiredPlaceholderEditor } from '@/vs/workbench/browser/parts/editor/editorPlaceholder.js';
 import {
     EditorExtensions,
     EditorInputCapabilities,
@@ -29,13 +29,13 @@ import {
     IEditorFactoryRegistry,
     IEditorPane,
     IEditorSerializer
-} from '../../../../../../src/vs/workbench/common/editor.js';
-import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { TextResourceEditorInput } from '../../../../../../src/vs/workbench/common/editor/textResourceEditorInput.js';
-import { EditorService } from '../../../../../../src/vs/workbench/services/editor/browser/editorService.js';
-import { IEditorGroup, IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { TestStorageService, TestWorkspaceTrustManagementService } from '../../../common/workbenchTestServices.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { TextResourceEditorInput } from '@/vs/workbench/common/editor/textResourceEditorInput.js';
+import { EditorService } from '@/vs/workbench/services/editor/browser/editorService.js';
+import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { TestStorageService, TestWorkspaceTrustManagementService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 import {
     createEditorPart,
     registerTestResourceEditor,
@@ -44,7 +44,7 @@ import {
     TestEditorInput,
     TestTextResourceConfigurationService,
     workbenchInstantiationService
-} from '../../workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 const NullThemeService = new TestThemeService();
 

@@ -15,8 +15,8 @@ import { URI } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IPosition } from '../../../common/core/position.js';
-import { IRange } from '../../../common/core/range.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
 import {
     DocumentDropEditProvider,
     DocumentDropEditsSession,
@@ -25,10 +25,10 @@ import {
     DocumentPasteEditProvider,
     DocumentPasteEditsSession,
     DocumentPasteTriggerKind
-} from '../../../common/languages.js';
-import { LanguageFilter } from '../../../common/languageSelector.js';
-import { ITextModel } from '../../../common/model.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
+} from '@/vs/editor/common/languages.js';
+import { LanguageFilter } from '@/vs/editor/common/languageSelector.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
 
 abstract class SimplePasteAndDropProvider implements DocumentDropEditProvider, DocumentPasteEditProvider {
     readonly kind: HierarchicalKind;

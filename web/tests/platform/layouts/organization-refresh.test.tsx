@@ -2,6 +2,9 @@
 // @vitest-environment-options {"url":"http://localhost"}
 
 import { QueryClient } from '@tanstack/react-query';
+import { mockFetch } from '@web/tests/http';
+import { membership, TestAccountProvider } from '@web/tests/platform/render';
+import { waitForRender, withMounted } from '@web/tests/render';
 import { act } from 'react';
 import { Route, Routes, useNavigate } from 'react-router';
 import { expect, it, vi } from 'vitest';
@@ -9,10 +12,6 @@ import { expect, it, vi } from 'vitest';
 import { ApiErrorContext } from '@/lib/errors';
 import Layout from '@/platform/layouts/organization-access';
 import Settings from '@/platform/routes/orgs/settings';
-
-import { mockFetch } from '../../http';
-import { waitForRender, withMounted } from '../../render';
-import { membership, TestAccountProvider } from '../render';
 
 const other = '00000000-0000-4000-8000-000000000005';
 const base = `/api/v1/organizations/${membership.organization.id}`;

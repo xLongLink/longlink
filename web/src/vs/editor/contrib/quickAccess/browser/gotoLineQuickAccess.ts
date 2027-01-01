@@ -16,16 +16,16 @@ import {
 } from '@vswork/platform/quickinput/common/quickInput.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { getCodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorOption, RenderLineNumbersType } from '../../../common/config/editorOptions.js';
-import { CursorColumns } from '../../../common/core/cursorColumns.js';
-import { IPosition } from '../../../common/core/position.js';
-import { IRange } from '../../../common/core/range.js';
-import { IEditor, ScrollType } from '../../../common/editorCommon.js';
+import { getCodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption, RenderLineNumbersType } from '@/vs/editor/common/config/editorOptions.js';
+import { CursorColumns } from '@/vs/editor/common/core/cursorColumns.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { IEditor, ScrollType } from '@/vs/editor/common/editorCommon.js';
 import {
     AbstractEditorNavigationQuickAccessProvider,
     IQuickAccessTextEditorContext
-} from './editorNavigationQuickAccess.js';
+} from '@/vs/editor/contrib/quickAccess/browser/editorNavigationQuickAccess.js';
 
 interface IGotoLineQuickPickItem extends IQuickPickItem, Partial<IPosition> {}
 

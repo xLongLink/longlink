@@ -10,21 +10,21 @@ import { Iterable } from '@vswork/core/common/iterator.js';
 import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IActiveCodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { ILanguageConfigurationService } from '../../../common/languages/languageConfigurationRegistry.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
+import { IActiveCodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
 import {
     IOutlineModelService,
     OutlineElement,
     OutlineGroup,
     OutlineModel
-} from '../../documentSymbols/browser/outlineModel.js';
-import { FoldingController, RangesLimitReporter } from '../../folding/browser/folding.js';
-import { FoldingRegions } from '../../folding/browser/foldingRanges.js';
-import { IndentRangeProvider } from '../../folding/browser/indentRangeProvider.js';
-import { SyntaxRangeProvider } from '../../folding/browser/syntaxRangeProvider.js';
-import { StickyElement, StickyModel, StickyRange } from './stickyScrollElement.js';
+} from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
+import { FoldingController, RangesLimitReporter } from '@/vs/editor/contrib/folding/browser/folding.js';
+import { FoldingRegions } from '@/vs/editor/contrib/folding/browser/foldingRanges.js';
+import { IndentRangeProvider } from '@/vs/editor/contrib/folding/browser/indentRangeProvider.js';
+import { SyntaxRangeProvider } from '@/vs/editor/contrib/folding/browser/syntaxRangeProvider.js';
+import { StickyElement, StickyModel, StickyRange } from '@/vs/editor/contrib/stickyScroll/browser/stickyScrollElement.js';
 
 const ModelProvider = {
     OUTLINE_MODEL: 'outlineModel',

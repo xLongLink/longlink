@@ -31,12 +31,12 @@ import {
 } from '@vswork/platform/quickinput/common/quickInput.js';
 import { testUrlMatchesGlob } from '@vswork/platform/url/common/urlGlob.js';
 
-import { IPreferencesService } from '../../../services/preferences/common/preferences.js';
+import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
 import {
     defaultExternalUriOpenerId,
     ExternalUriOpenersConfiguration,
     externalUriOpenersSettingId
-} from './configuration.js';
+} from '@/vs/workbench/contrib/externalUriOpener/common/configuration.js';
 
 export const IExternalUriOpenerService = createDecorator<IExternalUriOpenerService>('externalUriOpenerService');
 

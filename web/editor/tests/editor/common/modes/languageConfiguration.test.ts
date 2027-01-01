@@ -7,9 +7,9 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { StandardTokenType } from '../../../../../src/vs/editor/common/encodedTokenAttributes.js';
-import { StandardAutoClosingPairConditional } from '../../../../../src/vs/editor/common/languages/languageConfiguration.js';
-import { TestLanguageConfigurationService } from './testLanguageConfigurationService.js';
+import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { StandardAutoClosingPairConditional } from '@/vs/editor/common/languages/languageConfiguration.js';
+import { TestLanguageConfigurationService } from '@web/editor/tests/editor/common/modes/testLanguageConfigurationService.js';
 
 suite('StandardAutoClosingPairConditional', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

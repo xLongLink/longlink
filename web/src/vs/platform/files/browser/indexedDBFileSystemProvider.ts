@@ -28,7 +28,7 @@ import {
     IFileWriteOptions,
     IStat,
     IWatchOptions
-} from '../common/files.js';
+} from '@/vs/platform/files/common/files.js';
 
 // Standard FS Errors (expected to be thrown in production when invalid FS operations are requested)
 const ERR_FILE_NOT_FOUND = createFileSystemProviderError(

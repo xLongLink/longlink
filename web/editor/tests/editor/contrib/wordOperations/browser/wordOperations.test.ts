@@ -11,14 +11,14 @@ import { isFirefox } from '@vswork/core/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { CoreEditingCommands } from '../../../../../../src/vs/editor/browser/coreCommands.js';
-import { ICodeEditor } from '../../../../../../src/vs/editor/browser/editorBrowser.js';
-import { EditorCommand } from '../../../../../../src/vs/editor/browser/editorExtensions.js';
-import { Position } from '../../../../../../src/vs/editor/common/core/position.js';
-import { Selection } from '../../../../../../src/vs/editor/common/core/selection.js';
-import { ILanguageService } from '../../../../../../src/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '../../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { ViewModel } from '../../../../../../src/vs/editor/common/viewModel/viewModelImpl.js';
+import { CoreEditingCommands } from '@/vs/editor/browser/coreCommands.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorCommand } from '@/vs/editor/browser/editorExtensions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { ViewModel } from '@/vs/editor/common/viewModel/viewModelImpl.js';
 import {
     CursorWordAccessibilityLeft,
     CursorWordAccessibilityLeftSelect,
@@ -43,18 +43,18 @@ import {
     DeleteWordRight,
     DeleteWordStartLeft,
     DeleteWordStartRight
-} from '../../../../../../src/vs/editor/contrib/wordOperations/browser/wordOperations.js';
+} from '@/vs/editor/contrib/wordOperations/browser/wordOperations.js';
 import {
     createCodeEditorServices,
     instantiateTestCodeEditor,
     withTestCodeEditor
-} from '../../../browser/testCodeEditor.js';
-import { instantiateTextModel } from '../../../common/testTextModel.js';
+} from '@web/editor/tests/editor/browser/testCodeEditor.js';
+import { instantiateTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
 import {
     deserializePipePositions,
     serializePipePositions,
     testRepeatedActionAndExtractPositions
-} from './wordTestUtils.js';
+} from '@web/editor/tests/editor/contrib/wordOperations/browser/wordTestUtils.js';
 
 suite('WordOperations', () => {
     const _cursorWordStartLeft = new CursorWordStartLeft();

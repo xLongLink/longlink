@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IObservable, IObserver } from '../base.js';
-import { Derived } from '../observables/derivedImpl.js';
-import { FromEventObservable } from '../observables/observableFromEvent.js';
-import { ObservableValue } from '../observables/observableValue.js';
-import { AutorunObserver } from '../reactions/autorunImpl.js';
-import { formatValue } from './consoleObservableLogger.js';
+import { IObservable, IObserver } from '@/vs/base/common/observableInternal/base.js';
+import { Derived } from '@/vs/base/common/observableInternal/observables/derivedImpl.js';
+import { FromEventObservable } from '@/vs/base/common/observableInternal/observables/observableFromEvent.js';
+import { ObservableValue } from '@/vs/base/common/observableInternal/observables/observableValue.js';
+import { AutorunObserver } from '@/vs/base/common/observableInternal/reactions/autorunImpl.js';
+import { formatValue } from '@/vs/base/common/observableInternal/logging/consoleObservableLogger.js';
 
 interface IOptions {
     type: 'dependencies' | 'observers';

@@ -4,11 +4,11 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { Iterable } from '@vswork/core/common/iterator.js';
-import { IListVirtualDelegate } from '../list/list.js';
-import { AbstractTree, IAbstractTreeOptions } from './abstractTree.js';
-import { IndexTreeModel } from './indexTreeModel.js';
-import { ITreeElement, ITreeModel, ITreeRenderer, TreeError } from './tree.js';
-import './media/tree.css';
+import { IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { AbstractTree, IAbstractTreeOptions } from '@/ui/base/tree/abstractTree.js';
+import { IndexTreeModel } from '@/ui/base/tree/indexTreeModel.js';
+import { ITreeElement, ITreeModel, ITreeRenderer, TreeError } from '@/ui/base/tree/tree.js';
+import '@/ui/base/tree/media/tree.css';
 
 export type IIndexTreeOptions<T, TFilterData = void> = IAbstractTreeOptions<T, TFilterData>;
 

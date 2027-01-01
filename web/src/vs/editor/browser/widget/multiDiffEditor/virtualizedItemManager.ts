@@ -16,12 +16,12 @@ import {
     transaction
 } from '@vswork/core/common/observable.js';
 
-import { OffsetRange } from '../../../common/core/ranges/offsetRange.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
 import {
     ICompressedVirtualizedScrollItem,
     ICompressedVirtualizedScrollItemContext,
     ICompressedVirtualizedScrollViewContext
-} from './compressedVirtualizedScrollView.js';
+} from '@/vs/editor/browser/widget/multiDiffEditor/compressedVirtualizedScrollView.js';
 
 export interface IVirtualizedItemBindingContext {
     readonly initialSize: number;

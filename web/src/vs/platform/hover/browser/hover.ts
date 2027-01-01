@@ -14,8 +14,8 @@ import { IHoverDelegate, IHoverDelegateOptions } from '@vswork/ui/base/hover/hov
 import { KeyCode } from '@vswork/core/common/keyCodes.js';
 import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export const IHoverService = createDecorator<IHoverService>('hoverService');
 

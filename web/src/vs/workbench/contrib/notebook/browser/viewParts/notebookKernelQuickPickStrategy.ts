@@ -26,20 +26,20 @@ import {
     QuickPickInput
 } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { IExtensionService } from '../../../../services/extensions/common/extensions.js';
-import { NotebookTextModel } from '../../common/model/notebookTextModel.js';
-import { INotebookTextModel } from '../../common/notebookCommon.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { INotebookTextModel } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     INotebookKernel,
     INotebookKernelHistoryService,
     INotebookKernelMatchResult,
     INotebookKernelService,
     ISourceAction
-} from '../../common/notebookKernelService.js';
-import { SELECT_KERNEL_ID } from '../controller/coreActions.js';
-import { IActiveNotebookEditor, JUPYTER_EXTENSION_ID } from '../notebookBrowser.js';
-import { NotebookEditorWidget } from '../notebookEditorWidget.js';
-import { executingStateIcon, selectKernelIcon } from '../notebookIcons.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { SELECT_KERNEL_ID } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
+import { IActiveNotebookEditor, JUPYTER_EXTENSION_ID } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { executingStateIcon, selectKernelIcon } from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
 
 type KernelPick = IQuickPickItem & { kernel: INotebookKernel };
 function isKernelPick(item: QuickPickInput<IQuickPickItem>): item is KernelPick {

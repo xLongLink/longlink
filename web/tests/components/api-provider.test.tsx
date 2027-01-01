@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { mountRoot, waitForRender, withMounted } from '@web/tests/render';
 import { act, StrictMode, useEffect } from 'react';
 import { toast } from 'sonner';
 import { expect, it, vi } from 'vitest';
@@ -10,8 +11,6 @@ import { ApiProvider } from '@/components/api';
 import { ApiError } from '@/lib/api';
 import { useApiError } from '@/lib/errors';
 import { apiQueryOptions } from '@/lib/react-query';
-
-import { mountRoot, waitForRender, withMounted } from '../render';
 
 /** Reports a workflow failure discovered by an initial mounted effect. */
 function InitialFailure({ failure }: { failure: ApiError }) {

@@ -8,7 +8,7 @@ import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { isTextStreamMime } from '@vswork/core/common/mime.js';
 
-import { compressOutputItemStreams, ICellOutput, IOutputDto, IOutputItemDto } from '../notebookCommon.js';
+import { compressOutputItemStreams, ICellOutput, IOutputDto, IOutputItemDto } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 
 export class NotebookCellOutputTextModel extends Disposable implements ICellOutput {
     private _onDidChangeData = this._register(new Emitter<void>());

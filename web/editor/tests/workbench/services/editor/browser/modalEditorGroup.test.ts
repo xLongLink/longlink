@@ -35,46 +35,46 @@ import {
 } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { EditorPaneDescriptor, IEditorPaneRegistry } from '../../../../../../src/vs/workbench/browser/editor.js';
-import { IEditorGroupView } from '../../../../../../src/vs/workbench/browser/parts/editor/editor.js';
-import { CLOSE_MODAL_EDITOR_COMMAND_ID } from '../../../../../../src/vs/workbench/browser/parts/editor/editorCommands.js';
-import { EditorPane } from '../../../../../../src/vs/workbench/browser/parts/editor/editorPane.js';
+import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
+import { IEditorGroupView } from '@/vs/workbench/browser/parts/editor/editor.js';
+import { CLOSE_MODAL_EDITOR_COMMAND_ID } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
 import {
     EditorPartModalCanMaximizeContext,
     EditorPartModalVisibleContext
-} from '../../../../../../src/vs/workbench/common/contextkeys.js';
+} from '@/vs/workbench/common/contextkeys.js';
 import {
     EditorExtensions,
     EditorInputCapabilities,
     IEditorFactoryRegistry,
     IEditorOpenContext
-} from '../../../../../../src/vs/workbench/common/editor.js';
-import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { SideBySideEditorInput } from '../../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { Memento } from '../../../../../../src/vs/workbench/common/memento.js';
-import { EditorService } from '../../../../../../src/vs/workbench/services/editor/browser/editorService.js';
-import { findGroup } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupFinder.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { Memento } from '@/vs/workbench/common/memento.js';
+import { EditorService } from '@/vs/workbench/services/editor/browser/editorService.js';
+import { findGroup } from '@/vs/workbench/services/editor/common/editorGroupFinder.js';
 import {
     GroupsOrder,
     IEditorGroup,
     IEditorGroupsService,
     IModalEditorPart
-} from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     IEditorService,
     MODAL_GROUP,
     MODAL_GROUP_TYPE,
     UseModalEditorMode
-} from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IWorkbenchLayoutService, Parts } from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
+} from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
 import {
     createEditorParts,
     registerTestEditor,
     TestFileEditorInput,
     TestLayoutService,
     workbenchInstantiationService
-} from '../../../browser/workbenchTestServices.js';
-import { TestStorageService } from '../../../common/workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { TestStorageService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 class TestModalOptionsEditorInput extends TestFileEditorInput implements IModalEditorOptionsProvider {
     private readonly _onDidChangeModalEditorOptions = this._register(new Emitter<void>());

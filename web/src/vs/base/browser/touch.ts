@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { memoize } from '../common/decorators.js';
-import { Event as EventUtils } from '../common/event.js';
-import { Disposable, IDisposable, markAsSingleton, toDisposable } from '../common/lifecycle.js';
-import { LinkedList } from '../common/linkedList.js';
-import * as DomUtils from './dom.js';
-import { mainWindow } from './window.js';
+import { memoize } from '@/vs/base/common/decorators.js';
+import { Event as EventUtils } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable, markAsSingleton, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { LinkedList } from '@/vs/base/common/linkedList.js';
+import * as DomUtils from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
 
 export const EventType = {
     Tap: '-monaco-gesturetap',

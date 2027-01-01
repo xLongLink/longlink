@@ -10,8 +10,8 @@
 
 import { isString, isStringArray } from '@vswork/core/common/types.js';
 
-import * as monarchCommon from './monarchCommon.js';
-import { IMonarchLanguage, IMonarchLanguageBracket, IMonarchLanguageRule } from './monarchTypes.js';
+import * as monarchCommon from '@/vs/editor/standalone/common/monarch/monarchCommon.js';
+import { IMonarchLanguage, IMonarchLanguageBracket, IMonarchLanguageRule } from '@/vs/editor/standalone/common/monarch/monarchTypes.js';
 
 /*
  * Type helpers

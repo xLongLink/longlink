@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/notebookFind.css';
+import '@/vs/workbench/contrib/notebook/browser/contrib/find/media/notebookFind.css';
 import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import { Schemas } from '@vswork/core/common/network.js';
 import { isEqual } from '@vswork/core/common/resources.js';
@@ -30,17 +30,17 @@ import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { IEditorService } from '../../../../../services/editor/common/editorService.js';
-import { CellUri, NotebookFindScopeType } from '../../../common/notebookCommon.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { CellUri, NotebookFindScopeType } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     INTERACTIVE_WINDOW_IS_ACTIVE_EDITOR,
     NOTEBOOK_EDITOR_FOCUSED,
     NOTEBOOK_IS_ACTIVE_EDITOR
-} from '../../../common/notebookContextKeys.js';
-import { INotebookCommandContext, NotebookMultiCellAction } from '../../controller/coreActions.js';
-import { getNotebookEditorFromEditorPane, INotebookEditor } from '../../notebookBrowser.js';
-import { registerNotebookContribution } from '../../notebookEditorExtensions.js';
-import { IShowNotebookFindWidgetOptions, NotebookFindContrib } from './notebookFindWidget.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { INotebookCommandContext, NotebookMultiCellAction } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
+import { getNotebookEditorFromEditorPane, INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { registerNotebookContribution } from '@/vs/workbench/contrib/notebook/browser/notebookEditorExtensions.js';
+import { IShowNotebookFindWidgetOptions, NotebookFindContrib } from '@/vs/workbench/contrib/notebook/browser/contrib/find/notebookFindWidget.js';
 
 registerNotebookContribution(NotebookFindContrib.id, NotebookFindContrib);
 

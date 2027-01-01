@@ -7,11 +7,11 @@ import { findFirstIdxMonotonousOrArrLen } from '@vswork/core/common/arraysFind.j
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { countEOL } from '../../../common/core/misc/eolCounter.js';
-import { IRange, Range } from '../../../common/core/range.js';
-import { Selection } from '../../../common/core/selection.js';
-import { IModelContentChangedEvent } from '../../../common/textModelEvents.js';
-import { FoldingModel } from './foldingModel.js';
+import { countEOL } from '@/vs/editor/common/core/misc/eolCounter.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { IModelContentChangedEvent } from '@/vs/editor/common/textModelEvents.js';
+import { FoldingModel } from '@/vs/editor/contrib/folding/browser/foldingModel.js';
 
 export class HiddenRangeModel implements IDisposable {
     private readonly _foldingModel: FoldingModel;

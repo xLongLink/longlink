@@ -5,7 +5,7 @@
 
 import { asPromise } from '@vswork/core/common/async.js';
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/customEditor.css';
+import '@/vs/workbench/contrib/customEditor/browser/media/customEditor.css';
 import { coalesce } from '@vswork/core/common/arrays.js';
 import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable, DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
@@ -33,29 +33,29 @@ import {
     ActiveCustomEditorDiffCanToggleLayoutContext,
     ActiveCustomEditorTextDiffContext,
     EditorAreaFocusContext
-} from '../../../common/contextkeys.js';
-import { IWorkbenchContribution } from '../../../common/contributions.js';
+} from '@/vs/workbench/common/contextkeys.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import {
     DEFAULT_EDITOR_ASSOCIATION,
     EditorExtensions,
     GroupIdentifier,
     IEditorFactoryRegistry,
     IResourceDiffEditorInput
-} from '../../../common/editor.js';
-import { DiffEditorInput } from '../../../common/editor/diffEditorInput.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
+} from '@/vs/workbench/common/editor.js';
+import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 import {
     IEditorGroup,
     IEditorGroupContextKeyProvider,
     IEditorGroupsService
-} from '../../../services/editor/common/editorGroupsService.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     IEditorResolverService,
     RegisteredEditorPriority
-} from '../../../services/editor/common/editorResolverService.js';
-import { IEditorService, IUntypedEditorReplacement } from '../../../services/editor/common/editorService.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { ContributedCustomEditors } from '../common/contributedCustomEditors.js';
+} from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { IEditorService, IUntypedEditorReplacement } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { ContributedCustomEditors } from '@/vs/workbench/contrib/customEditor/common/contributedCustomEditors.js';
 import {
     CONTEXT_ACTIVE_CUSTOM_EDITOR_ID,
     CONTEXT_FOCUSED_CUSTOM_EDITOR_IS_EDITABLE,
@@ -66,10 +66,10 @@ import {
     ICustomEditorModelManager,
     ICustomEditorService,
     isCustomEditorCompatibleInput
-} from '../common/customEditor.js';
-import { CustomEditorModelManager } from '../common/customEditorModelManager.js';
-import { CustomEditorDiffInput, CustomEditorSideBySideDiffInput } from './customEditorDiffInput.js';
-import { CustomEditorInput } from './customEditorInput.js';
+} from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
+import { CustomEditorModelManager } from '@/vs/workbench/contrib/customEditor/common/customEditorModelManager.js';
+import { CustomEditorDiffInput, CustomEditorSideBySideDiffInput } from '@/vs/workbench/contrib/customEditor/browser/customEditorDiffInput.js';
+import { CustomEditorInput } from '@/vs/workbench/contrib/customEditor/browser/customEditorInput.js';
 
 interface CustomEditorDiffInputInfo {
     readonly viewType: string;

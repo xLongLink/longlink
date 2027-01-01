@@ -9,7 +9,7 @@ import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.j
 import { ICommandDetectionCapability } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
 import { IPromptInputModel } from '@vswork/platform/terminal/common/capabilities/commandDetection/promptInputModel.js';
 
-import { ITerminalCompletion, TerminalCompletionItemKind } from './terminalCompletionItem.js';
+import { ITerminalCompletion, TerminalCompletionItemKind } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionItem.js';
 
 export class TerminalSuggestTelemetry extends Disposable {
     private _acceptedCompletions:

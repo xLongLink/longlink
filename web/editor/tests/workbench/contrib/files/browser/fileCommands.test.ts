@@ -14,13 +14,13 @@ import { IListService } from '@vswork/platform/list/browser/listService.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { REVEAL_IN_EXPLORER_COMMAND_ID } from '../../../../../../src/vs/workbench/contrib/files/browser/fileConstants.js';
-import { IExplorerService } from '../../../../../../src/vs/workbench/contrib/files/browser/files.js';
-import { ExplorerView } from '../../../../../../src/vs/workbench/contrib/files/browser/views/explorerView.js';
-import { SESSIONS_FILES_VIEW_ID, VIEW_ID } from '../../../../../../src/vs/workbench/contrib/files/common/files.js';
-import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IViewsService } from '../../../../../../src/vs/workbench/services/views/common/viewsService.js';
-import '../../../../../../src/vs/workbench/contrib/files/browser/fileCommands.js';
+import { REVEAL_IN_EXPLORER_COMMAND_ID } from '@/vs/workbench/contrib/files/browser/fileConstants.js';
+import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
+import { ExplorerView } from '@/vs/workbench/contrib/files/browser/views/explorerView.js';
+import { SESSIONS_FILES_VIEW_ID, VIEW_ID } from '@/vs/workbench/contrib/files/common/files.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import '@/vs/workbench/contrib/files/browser/fileCommands.js';
 
 suite('Reveal in Explorer command', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

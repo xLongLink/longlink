@@ -9,35 +9,35 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import { derived, IObservable, ISettableObservable, observableValue } from '@vswork/core/common/observable.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { countEOL } from '../../core/misc/eolCounter.js';
-import { IPosition, Position } from '../../core/position.js';
-import { Range } from '../../core/range.js';
-import { IWordAtPosition } from '../../core/wordHelper.js';
-import { StandardTokenType } from '../../encodedTokenAttributes.js';
-import { ILanguageService } from '../../languages/language.js';
+import { countEOL } from '@/vs/editor/common/core/misc/eolCounter.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IWordAtPosition } from '@/vs/editor/common/core/wordHelper.js';
+import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
 import {
     ILanguageConfigurationService,
     LanguageConfigurationServiceChangeEvent
-} from '../../languages/languageConfigurationRegistry.js';
-import { createScopedLineTokens, getWordAtColumn } from '../../languages/supports.js';
-import { ITreeSitterLibraryService } from '../../services/treeSitter/treeSitterLibraryService.js';
+} from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { createScopedLineTokens, getWordAtColumn } from '@/vs/editor/common/languages/supports.js';
+import { ITreeSitterLibraryService } from '@/vs/editor/common/services/treeSitter/treeSitterLibraryService.js';
 import {
     IModelContentChangedEvent,
     IModelFontTokensChangedEvent,
     IModelLanguageChangedEvent,
     IModelLanguageConfigurationChangedEvent,
     IModelTokensChangedEvent
-} from '../../textModelEvents.js';
-import { ITokenizationTextModelPart } from '../../tokenizationTextModelPart.js';
-import { LineTokens } from '../../tokens/lineTokens.js';
-import { SparseMultilineTokens } from '../../tokens/sparseMultilineTokens.js';
-import { SparseTokensStore } from '../../tokens/sparseTokensStore.js';
-import { BracketPairsTextModelPart } from '../bracketPairsTextModelPart/bracketPairsImpl.js';
-import { TextModel } from '../textModel.js';
-import { TextModelPart } from '../textModelPart.js';
-import { AbstractSyntaxTokenBackend, AttachedViews } from './abstractSyntaxTokenBackend.js';
-import { TokenizerSyntaxTokenBackend } from './tokenizerSyntaxTokenBackend.js';
-import { TreeSitterSyntaxTokenBackend } from './treeSitter/treeSitterSyntaxTokenBackend.js';
+} from '@/vs/editor/common/textModelEvents.js';
+import { ITokenizationTextModelPart } from '@/vs/editor/common/tokenizationTextModelPart.js';
+import { LineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
+import { SparseMultilineTokens } from '@/vs/editor/common/tokens/sparseMultilineTokens.js';
+import { SparseTokensStore } from '@/vs/editor/common/tokens/sparseTokensStore.js';
+import { BracketPairsTextModelPart } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsImpl.js';
+import { TextModel } from '@/vs/editor/common/model/textModel.js';
+import { TextModelPart } from '@/vs/editor/common/model/textModelPart.js';
+import { AbstractSyntaxTokenBackend, AttachedViews } from '@/vs/editor/common/model/tokens/abstractSyntaxTokenBackend.js';
+import { TokenizerSyntaxTokenBackend } from '@/vs/editor/common/model/tokens/tokenizerSyntaxTokenBackend.js';
+import { TreeSitterSyntaxTokenBackend } from '@/vs/editor/common/model/tokens/treeSitter/treeSitterSyntaxTokenBackend.js';
 
 export class TokenizationTextModelPart extends TextModelPart implements ITokenizationTextModelPart {
     private readonly _semanticTokens: SparseTokensStore;

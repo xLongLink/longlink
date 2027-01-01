@@ -19,10 +19,10 @@ import {
 import { ITextModel } from '@vswork/editor/common/model.js';
 import { UndoRedoGroup } from '@vswork/platform/undoRedo/common/undoRedo.js';
 
-import { IMergeDiffComputer } from './diffComputer.js';
-import { LineRangeEdit } from './editing.js';
-import { MergeEditorLineRange } from './lineRange.js';
-import { DetailedLineRangeMapping } from './mapping.js';
+import { IMergeDiffComputer } from '@/vs/workbench/contrib/mergeEditor/browser/model/diffComputer.js';
+import { LineRangeEdit } from '@/vs/workbench/contrib/mergeEditor/browser/model/editing.js';
+import { MergeEditorLineRange } from '@/vs/workbench/contrib/mergeEditor/browser/model/lineRange.js';
+import { DetailedLineRangeMapping } from '@/vs/workbench/contrib/mergeEditor/browser/model/mapping.js';
 
 export class TextModelDiffs extends Disposable {
     private _recomputeCount = 0;

@@ -43,28 +43,28 @@ import {
     IClipboardCopyEvent,
     IClipboardPasteEvent,
     IWritableClipboardData
-} from '../../../browser/controller/editContext/clipboardUtils.js';
-import { ICodeEditor, PastePayload } from '../../../browser/editorBrowser.js';
-import { IBulkEditService } from '../../../browser/services/bulkEditService.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { Selection } from '../../../common/core/selection.js';
-import { Handler, IEditorContribution } from '../../../common/editorCommon.js';
+} from '@/vs/editor/browser/controller/editContext/clipboardUtils.js';
+import { ICodeEditor, PastePayload } from '@/vs/editor/browser/editorBrowser.js';
+import { IBulkEditService } from '@/vs/editor/browser/services/bulkEditService.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { Handler, IEditorContribution } from '@/vs/editor/common/editorCommon.js';
 import {
     DocumentPasteContext,
     DocumentPasteEdit,
     DocumentPasteEditProvider,
     DocumentPasteTriggerKind
-} from '../../../common/languages.js';
-import { ITextModel } from '../../../common/model.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { CodeEditorStateFlag, EditorStateCancellationTokenSource } from '../../editorState/browser/editorState.js';
-import { InlineProgressManager } from '../../inlineProgress/browser/inlineProgress.js';
-import { MessageController } from '../../message/browser/messageController.js';
-import { PreferredPasteConfiguration } from './copyPasteContribution.js';
-import { DefaultTextPasteOrDropEditProvider } from './defaultProviders.js';
-import { createCombinedWorkspaceEdit, sortEditsByYieldTo } from './edit.js';
-import { PasteEditSession } from './pasteEditSession.js';
-import { PostEditWidgetManager } from './postEditWidget.js';
+} from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { CodeEditorStateFlag, EditorStateCancellationTokenSource } from '@/vs/editor/contrib/editorState/browser/editorState.js';
+import { InlineProgressManager } from '@/vs/editor/contrib/inlineProgress/browser/inlineProgress.js';
+import { MessageController } from '@/vs/editor/contrib/message/browser/messageController.js';
+import { PreferredPasteConfiguration } from '@/vs/editor/contrib/dropOrPasteInto/browser/copyPasteContribution.js';
+import { DefaultTextPasteOrDropEditProvider } from '@/vs/editor/contrib/dropOrPasteInto/browser/defaultProviders.js';
+import { createCombinedWorkspaceEdit, sortEditsByYieldTo } from '@/vs/editor/contrib/dropOrPasteInto/browser/edit.js';
+import { PasteEditSession } from '@/vs/editor/contrib/dropOrPasteInto/browser/pasteEditSession.js';
+import { PostEditWidgetManager } from '@/vs/editor/contrib/dropOrPasteInto/browser/postEditWidget.js';
 
 export const changePasteTypeCommandId = 'editor.changePasteType';
 

@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IObservable, IObservableWithChange, IReader, ISettableObservable, ITransaction } from '../base.js';
-import { IChangeTracker } from '../changeTracker.js';
-import { DisposableStore, EqualityComparer, IDisposable, strictEquals } from '../commonFacade/deps.js';
-import { DebugLocation } from '../debugLocation.js';
-import { DebugNameData, DebugOwner, IDebugNameData } from '../debugName.js';
-import { _setDerivedOpts } from './baseObservable.js';
-import { Derived, DerivedWithSetter, IDerivedReader } from './derivedImpl.js';
+import { IObservable, IObservableWithChange, IReader, ISettableObservable, ITransaction } from '@/vs/base/common/observableInternal/base.js';
+import { IChangeTracker } from '@/vs/base/common/observableInternal/changeTracker.js';
+import { DisposableStore, EqualityComparer, IDisposable, strictEquals } from '@/vs/base/common/observableInternal/commonFacade/deps.js';
+import { DebugLocation } from '@/vs/base/common/observableInternal/debugLocation.js';
+import { DebugNameData, DebugOwner, IDebugNameData } from '@/vs/base/common/observableInternal/debugName.js';
+import { _setDerivedOpts } from '@/vs/base/common/observableInternal/observables/baseObservable.js';
+import { Derived, DerivedWithSetter, IDerivedReader } from '@/vs/base/common/observableInternal/observables/derivedImpl.js';
 
 /**
  * Creates an observable that is derived from other observables.

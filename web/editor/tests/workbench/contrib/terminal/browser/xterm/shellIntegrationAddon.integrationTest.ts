@@ -21,19 +21,19 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import { TestXtermLogger } from '@vswork/platform/tests/terminal/common/terminalTestHelpers.js';
 import type { Terminal } from '@xterm/xterm';
 
-import { ITerminalConfigurationService } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
-import type { ITerminalConfiguration } from '../../../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
+import { ITerminalConfigurationService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import type { ITerminalConfiguration } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import {
     type TestTerminalConfigurationService,
     workbenchInstantiationService
-} from '../../../../browser/workbenchTestServices.js';
-import { events as basic_macos_zsh_p10k_ls_one_time } from './recordings/basic/macos_zsh_p10k_ls_one_time.js';
-import { events as rich_macos_zsh_omz_echo_3_times } from './recordings/rich/macos_zsh_omz_echo_3_times.js';
-import { events as rich_macos_zsh_omz_ls_one_time } from './recordings/rich/macos_zsh_omz_ls_one_time.js';
-import { events as rich_windows11_pwsh7_echo_3_times } from './recordings/rich/windows11_pwsh7_echo_3_times.js';
-import { events as rich_windows11_pwsh7_ls_one_time } from './recordings/rich/windows11_pwsh7_ls_one_time.js';
-import { events as rich_windows11_pwsh7_type_foo } from './recordings/rich/windows11_pwsh7_type_foo.js';
-import { events as rich_windows11_pwsh7_type_foo_left_twice } from './recordings/rich/windows11_pwsh7_type_foo_left_twice.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { events as basic_macos_zsh_p10k_ls_one_time } from '@web/editor/tests/workbench/contrib/terminal/browser/xterm/recordings/basic/macos_zsh_p10k_ls_one_time.js';
+import { events as rich_macos_zsh_omz_echo_3_times } from '@web/editor/tests/workbench/contrib/terminal/browser/xterm/recordings/rich/macos_zsh_omz_echo_3_times.js';
+import { events as rich_macos_zsh_omz_ls_one_time } from '@web/editor/tests/workbench/contrib/terminal/browser/xterm/recordings/rich/macos_zsh_omz_ls_one_time.js';
+import { events as rich_windows11_pwsh7_echo_3_times } from '@web/editor/tests/workbench/contrib/terminal/browser/xterm/recordings/rich/windows11_pwsh7_echo_3_times.js';
+import { events as rich_windows11_pwsh7_ls_one_time } from '@web/editor/tests/workbench/contrib/terminal/browser/xterm/recordings/rich/windows11_pwsh7_ls_one_time.js';
+import { events as rich_windows11_pwsh7_type_foo } from '@web/editor/tests/workbench/contrib/terminal/browser/xterm/recordings/rich/windows11_pwsh7_type_foo.js';
+import { events as rich_windows11_pwsh7_type_foo_left_twice } from '@web/editor/tests/workbench/contrib/terminal/browser/xterm/recordings/rich/windows11_pwsh7_type_foo_left_twice.js';
 
 // These are test cases recorded with the `Developer: Record Terminal Session` command. Once that is
 // run, a terminal is created and the test case is manually executed. After nothing happens for a

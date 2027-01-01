@@ -7,10 +7,10 @@ import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { ICodeEditor } from '../../../../browser/editorBrowser.js';
-import { IEditorContribution } from '../../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../../common/editorContextKeys.js';
-import { StandaloneColorPickerWidget } from './standaloneColorPickerWidget.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { StandaloneColorPickerWidget } from '@/vs/editor/contrib/colorPicker/browser/standaloneColorPicker/standaloneColorPickerWidget.js';
 
 export class StandaloneColorPickerController extends Disposable implements IEditorContribution {
     public static ID = 'editor.contrib.standaloneColorPickerController';

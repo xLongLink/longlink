@@ -6,12 +6,12 @@
 import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
 import type * as vscode from 'vscode';
 
-import { checkProposedApiEnabled } from '../../services/extensions/common/extensions.js';
-import { SerializableObjectWithBuffers } from '../../services/extensions/common/proxyIdentifier.js';
-import { IWorkspaceEditStepDto, MainContext, MainThreadBulkEditsShape } from './extHost.protocol.js';
-import { ExtHostDocumentsAndEditors } from './extHostDocumentsAndEditors.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
-import { IVersionInformationProvider, WorkspaceEdit } from './extHostTypeConverters.js';
+import { checkProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { SerializableObjectWithBuffers } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
+import { IWorkspaceEditStepDto, MainContext, MainThreadBulkEditsShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostDocumentsAndEditors } from '@/vs/workbench/api/common/extHostDocumentsAndEditors.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
+import { IVersionInformationProvider, WorkspaceEdit } from '@/vs/workbench/api/common/extHostTypeConverters.js';
 
 export class ExtHostBulkEdits {
     private readonly _proxy: MainThreadBulkEditsShape;

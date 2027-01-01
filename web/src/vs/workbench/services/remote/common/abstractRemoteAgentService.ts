@@ -25,10 +25,10 @@ import { IRemoteAuthorityResolverService } from '@vswork/platform/remote/common/
 import { IRemoteSocketFactoryService } from '@vswork/platform/remote/common/remoteSocketFactoryService.js';
 import { ISignService } from '@vswork/platform/sign/common/sign.js';
 
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
-import { IUserDataProfileService } from '../../userDataProfile/common/userDataProfile.js';
-import { RemoteExtensionEnvironmentChannelClient } from './remoteAgentEnvironmentChannel.js';
-import { IExtensionHostExitInfo, IRemoteAgentConnection, IRemoteAgentService } from './remoteAgentService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { RemoteExtensionEnvironmentChannelClient } from '@/vs/workbench/services/remote/common/remoteAgentEnvironmentChannel.js';
+import { IExtensionHostExitInfo, IRemoteAgentConnection, IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 
 export abstract class AbstractRemoteAgentService extends Disposable implements IRemoteAgentService {
     declare readonly _serviceBrand: undefined;

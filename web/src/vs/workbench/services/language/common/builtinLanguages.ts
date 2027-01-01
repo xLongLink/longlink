@@ -5,7 +5,7 @@
 
 import type { ILanguageExtensionPoint } from '@vswork/editor/common/languages/language.js';
 
-import type { ITMSyntaxExtensionPoint } from '../../textMate/common/TMGrammars.js';
+import type { ITMSyntaxExtensionPoint } from '@/vs/workbench/services/textMate/common/TMGrammars.js';
 
 interface BuiltinLanguage {
     folder: string;

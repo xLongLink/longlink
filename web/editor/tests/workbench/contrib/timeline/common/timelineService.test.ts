@@ -9,8 +9,8 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 
-import { TimelineProvidersChangeEvent } from '../../../../../../src/vs/workbench/contrib/timeline/common/timeline.js';
-import { TimelineService } from '../../../../../../src/vs/workbench/contrib/timeline/common/timelineService.js';
+import { TimelineProvidersChangeEvent } from '@/vs/workbench/contrib/timeline/common/timeline.js';
+import { TimelineService } from '@/vs/workbench/contrib/timeline/common/timelineService.js';
 
 suite('TimelineService', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -20,10 +20,10 @@ import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/
 import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ITerminalInstance, ITerminalInstanceService } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
-import { TerminalEditorInput } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
-import { ILifecycleService, ShutdownReason } from '../../../../../../src/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { TestLifecycleService } from '../../../common/workbenchTestServices.js';
+import { ITerminalInstance, ITerminalInstanceService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalEditorInput } from '@/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
+import { ILifecycleService, ShutdownReason } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { TestLifecycleService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('TerminalEditorInput', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

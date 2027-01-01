@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '../../../common/buffer.js';
-import { Emitter, Event } from '../../../common/event.js';
-import { Disposable, DisposableStore, IDisposable } from '../../../common/lifecycle.js';
-import { isFunction, isObject } from '../../../common/types.js';
-import { IIPCLogger, IMessagePassingProtocol, IPCClient } from './ipc.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { isFunction, isObject } from '@/vs/base/common/types.js';
+import { IIPCLogger, IMessagePassingProtocol, IPCClient } from '@/vs/base/parts/ipc/common/ipc.js';
 
 export const enum SocketDiagnosticsEventType {
     Created = 'created',

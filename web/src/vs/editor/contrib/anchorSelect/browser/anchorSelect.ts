@@ -7,23 +7,23 @@ import { alert } from '@vswork/ui/base/aria/aria.js';
 import { MarkdownString } from '@vswork/core/common/htmlContent.js';
 import { KeyChord, KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import './anchorSelect.css';
+import '@/vs/editor/contrib/anchorSelect/browser/anchorSelect.css';
 import { localize, localize2 } from '@vswork/core/nls.js';
 import { IContextKey, IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     EditorContributionInstantiation,
     registerEditorAction,
     registerEditorContribution,
     ServicesAccessor
-} from '../../../browser/editorExtensions.js';
-import { Selection } from '../../../common/core/selection.js';
-import { IEditorContribution, ScrollType } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { TrackedRangeStickiness } from '../../../common/model.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { IEditorContribution, ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { TrackedRangeStickiness } from '@/vs/editor/common/model.js';
 
 export const SelectionAnchorSet = new RawContextKey('selectionAnchorSet', false);
 

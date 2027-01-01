@@ -11,11 +11,11 @@ import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInpu
 import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IEditorService } from '../../editor/common/editorService.js';
-import { IExtensionService } from '../../extensions/common/extensions.js';
-import { IPathService } from '../../path/common/pathService.js';
-import { IConfigurationResolverService } from '../common/configurationResolver.js';
-import { BaseConfigurationResolverService } from './baseConfigurationResolverService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { IConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';
+import { BaseConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/browser/baseConfigurationResolverService.js';
 
 export class ConfigurationResolverService extends BaseConfigurationResolverService {
     constructor(

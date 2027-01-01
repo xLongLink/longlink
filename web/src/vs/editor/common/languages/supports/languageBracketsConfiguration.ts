@@ -6,8 +6,8 @@
 import { CachedFunction } from '@vswork/core/common/cache.js';
 import { RegExpOptions } from '@vswork/core/common/strings.js';
 
-import { LanguageConfiguration } from '../languageConfiguration.js';
-import { createBracketOrRegExp } from './richEditBrackets.js';
+import { LanguageConfiguration } from '@/vs/editor/common/languages/languageConfiguration.js';
+import { createBracketOrRegExp } from '@/vs/editor/common/languages/supports/richEditBrackets.js';
 
 /**
  * Captures all bracket related configurations for a single language.

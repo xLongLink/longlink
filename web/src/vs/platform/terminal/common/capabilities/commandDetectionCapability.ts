@@ -11,8 +11,8 @@ import { Disposable, MandatoryMutableDisposable, MutableDisposable } from '@vswo
 import { isString } from '@vswork/core/common/types.js';
 import type { IBuffer, IDisposable, IMarker, Terminal } from '@xterm/headless';
 
-import { ILogService } from '../../../log/common/log.js';
-import { ITerminalOutputMatcher } from '../terminal.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { ITerminalOutputMatcher } from '@/vs/platform/terminal/common/terminal.js';
 import {
     CommandInvalidationReason,
     ICommandDetectionCapability,
@@ -22,14 +22,14 @@ import {
     ISerializedTerminalCommand,
     ITerminalCommand,
     TerminalCapability
-} from './capabilities.js';
-import { type IPromptInputModel, PromptInputModel } from './commandDetection/promptInputModel.js';
+} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { type IPromptInputModel, PromptInputModel } from '@/vs/platform/terminal/common/capabilities/commandDetection/promptInputModel.js';
 import {
     ICurrentPartialCommand,
     isFullTerminalCommand,
     PartialTerminalCommand,
     TerminalCommand
-} from './commandDetection/terminalCommand.js';
+} from '@/vs/platform/terminal/common/capabilities/commandDetection/terminalCommand.js';
 
 interface ITerminalDimensions {
     cols: number;

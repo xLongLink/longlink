@@ -19,14 +19,14 @@ import { IOutlineModelService } from '@vswork/editor/contrib/documentSymbols/bro
 import { TestDiffProviderFactoryService } from '@vswork/editor/tests/browser/diff/testDiffProviderFactoryService.js';
 import { z } from 'zod';
 
-import { ComponentFixtureContext, defineComponentFixture, defineThemedFixtureGroup } from '../fixtureUtils.js';
-import chatInputChanges from './multiDiffEditorChatChanges.json' with { type: 'json' };
+import { ComponentFixtureContext, defineComponentFixture, defineThemedFixtureGroup } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
+import chatInputChanges from '@web/editor/tests/workbench/browser/componentFixtures/editor/multiDiffEditorChatChanges.json' with { type: 'json' };
 import {
     createMultiDiffEditorFixtureDocument,
     createMultiDiffEditorFixtureDocuments,
     createMultiDiffEditorFixtureServices,
     createMultiDiffEditorFixtureWidget
-} from './multiDiffEditorFixtureUtils.js';
+} from '@web/editor/tests/workbench/browser/componentFixtures/editor/multiDiffEditorFixtureUtils.js';
 
 import '@vswork/editor/contrib/diffEditorBreadcrumbs/browser/contribution.js';
 

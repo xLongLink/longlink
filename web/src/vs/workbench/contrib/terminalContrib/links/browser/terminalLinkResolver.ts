@@ -11,9 +11,9 @@ import { URI } from '@vswork/core/common/uri.js';
 import { IFileService } from '@vswork/platform/files/common/files.js';
 import { ITerminalBackend } from '@vswork/platform/terminal/common/terminal.js';
 
-import { ITerminalProcessManager } from '../../../terminal/common/terminal.js';
-import { ITerminalLinkResolver, ResolvedLink } from './links.js';
-import { removeLinkQueryString, removeLinkSuffix, winDrivePrefix } from './terminalLinkParsing.js';
+import { ITerminalProcessManager } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { ITerminalLinkResolver, ResolvedLink } from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';
+import { removeLinkQueryString, removeLinkSuffix, winDrivePrefix } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkParsing.js';
 
 export class TerminalLinkResolver implements ITerminalLinkResolver {
     // Link cache could be shared across all terminals, but that could lead to weird results when

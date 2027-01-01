@@ -24,11 +24,11 @@ import { Disposable, DisposableMap, MutableDisposable, toDisposable } from '@vsw
 import { isMacintosh } from '@vswork/core/common/platform.js';
 import { LocalSelectionTransfer } from '@vswork/platform/dnd/browser/dnd.js';
 
-import { EditorInputCapabilities, IEditorIdentifier } from '../../../common/editor.js';
-import { DraggedEditorIdentifier } from '../../dnd.js';
-import { disposeEditorDropOverlays } from '../editor/editorDropTarget.js';
-import type { IPartGridRect, PartGridLocation } from './partGrid.js';
-import { IPartGridReflowCell, PART_GRID_REFLOW_DURATION, PartGridReflow } from './partGridReflow.js';
+import { EditorInputCapabilities, IEditorIdentifier } from '@/vs/workbench/common/editor.js';
+import { DraggedEditorIdentifier } from '@/vs/workbench/browser/dnd.js';
+import { disposeEditorDropOverlays } from '@/vs/workbench/browser/parts/editor/editorDropTarget.js';
+import type { IPartGridRect, PartGridLocation } from '@/vs/workbench/browser/parts/partGrid/partGrid.js';
+import { IPartGridReflowCell, PART_GRID_REFLOW_DURATION, PartGridReflow } from '@/vs/workbench/browser/parts/partGrid/partGridReflow.js';
 
 /**
  * How close to an edge of the window, in pixels, a drop goes to that edge of

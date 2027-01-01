@@ -15,8 +15,8 @@ import { IContextKeyService, IScopedContextKeyService } from '@vswork/platform/c
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
 
-import { CellFocusMode, ICellViewModel, INotebookEditorDelegate } from '../notebookBrowser.js';
-import { CellEditorOptions, cellEditorViewBackgrounds } from './cellParts/cellEditorOptions.js';
+import { CellFocusMode, ICellViewModel, INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CellEditorOptions, cellEditorViewBackgrounds } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellEditorOptions.js';
 
 export class NotebookCellEditorPool extends Disposable {
     private readonly _focusedEditorDOM: HTMLElement;

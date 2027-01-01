@@ -8,7 +8,7 @@ import { createSingleCallFunction } from '@vswork/core/common/functional.js';
 import { IReference } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { ICustomEditorModel, ICustomEditorModelManager } from './customEditor.js';
+import { ICustomEditorModel, ICustomEditorModelManager } from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
 
 export class CustomEditorModelManager implements ICustomEditorModelManager {
     private readonly _references = new Map<

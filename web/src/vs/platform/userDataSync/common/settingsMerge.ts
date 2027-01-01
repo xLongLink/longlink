@@ -11,10 +11,10 @@ import { Edit, FormattingOptions, getEOL } from '@vswork/core/common/jsonFormatt
 import * as objects from '@vswork/core/common/objects.js';
 import { isStringArray } from '@vswork/core/common/types.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import * as contentUtil from './content.js';
-import { isSyncObject } from './syncData.js';
-import { getDisallowedIgnoredSettings, IConflictSetting } from './userDataSync.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import * as contentUtil from '@/vs/platform/userDataSync/common/content.js';
+import { isSyncObject } from '@/vs/platform/userDataSync/common/syncData.js';
+import { getDisallowedIgnoredSettings, IConflictSetting } from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 export interface IMergeResult {
     localContent: string | null;

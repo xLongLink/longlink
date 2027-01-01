@@ -7,7 +7,7 @@ import { URI } from '@vswork/core/common/uri.js';
 import * as editorRange from '@vswork/editor/common/core/range.js';
 import type * as vscode from 'vscode';
 
-import { TestId, TestIdPathParts } from '../../contrib/testing/common/testId.js';
+import { TestId, TestIdPathParts } from '@/vs/workbench/contrib/testing/common/testId.js';
 import {
     createTestItemChildren,
     ExtHostTestItemEvent,
@@ -16,11 +16,11 @@ import {
     ITestItemChildren,
     TestItemCollection,
     TestItemEventOp
-} from '../../contrib/testing/common/testItemCollection.js';
-import { denamespaceTestTag, ITestItem, ITestItemContext } from '../../contrib/testing/common/testTypes.js';
-import { ExtHostDocumentsAndEditors } from './extHostDocumentsAndEditors.js';
-import { createPrivateApiFor, getPrivateApiFor, IExtHostTestItemApi } from './extHostTestingPrivateApi.js';
-import * as Convert from './extHostTypeConverters.js';
+} from '@/vs/workbench/contrib/testing/common/testItemCollection.js';
+import { denamespaceTestTag, ITestItem, ITestItemContext } from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import { ExtHostDocumentsAndEditors } from '@/vs/workbench/api/common/extHostDocumentsAndEditors.js';
+import { createPrivateApiFor, getPrivateApiFor, IExtHostTestItemApi } from '@/vs/workbench/api/common/extHostTestingPrivateApi.js';
+import * as Convert from '@/vs/workbench/api/common/extHostTypeConverters.js';
 
 const testItemPropAccessor = <K extends keyof vscode.TestItem>(
     api: IExtHostTestItemApi,

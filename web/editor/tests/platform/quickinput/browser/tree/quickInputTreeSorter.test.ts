@@ -7,8 +7,8 @@ import * as assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { QuickInputTreeSorter } from '../../../../../../src/vs/platform/quickinput/browser/tree/quickInputTreeSorter.js';
-import { IQuickTreeItem } from '../../../../../../src/vs/platform/quickinput/common/quickInput.js';
+import { QuickInputTreeSorter } from '@/vs/platform/quickinput/browser/tree/quickInputTreeSorter.js';
+import { IQuickTreeItem } from '@/vs/platform/quickinput/common/quickInput.js';
 
 suite('QuickInputTreeSorter', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

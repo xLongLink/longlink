@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './scrollDecoration.css';
+import '@/vs/editor/browser/viewParts/scrollDecoration/scrollDecoration.css';
 import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
 
-import { EditorOption, RenderMinimap } from '../../../common/config/editorOptions.js';
-import * as viewEvents from '../../../common/viewEvents.js';
-import { ViewContext } from '../../../common/viewModel/viewContext.js';
-import { RenderingContext, RestrictedRenderingContext } from '../../view/renderingContext.js';
-import { ViewPart } from '../../view/viewPart.js';
+import { EditorOption, RenderMinimap } from '@/vs/editor/common/config/editorOptions.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { RenderingContext, RestrictedRenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
+import { ViewPart } from '@/vs/editor/browser/view/viewPart.js';
 
 export class ScrollDecorationViewPart extends ViewPart {
     private readonly _domNode: FastDomNode<HTMLElement>;

@@ -19,7 +19,7 @@ import {
     ProgressLocation
 } from '@vswork/platform/progress/common/progress.js';
 
-import { ITextFileEditorModel, ITextFileSaveParticipant, ITextFileSaveParticipantContext } from './textfiles.js';
+import { ITextFileEditorModel, ITextFileSaveParticipant, ITextFileSaveParticipantContext } from '@/vs/workbench/services/textfile/common/textfiles.js';
 
 export class TextFileSaveParticipant extends Disposable {
     private readonly saveParticipants = new LinkedList<ITextFileSaveParticipant>();

@@ -19,7 +19,7 @@ import { createDecorator } from '@vswork/platform/instantiation/common/instantia
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { IWebviewPortMapping } from '@vswork/platform/webview/common/webviewPortMapping.js';
 
-import { Memento } from '../../../common/memento.js';
+import { Memento } from '@/vs/workbench/common/memento.js';
 
 /**
  * Set when the find widget in a webview in a webview is visible.

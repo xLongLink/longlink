@@ -17,9 +17,9 @@ import {
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { InlineEditsGutterIndicator } from './components/gutterIndicatorView.js';
-import { ModelPerInlineEdit } from './inlineEditsModel.js';
-import { InlineEditsCollapsedView } from './inlineEditsViews/inlineEditsCollapsedView.js';
+import { InlineEditsGutterIndicator } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/components/gutterIndicatorView.js';
+import { ModelPerInlineEdit } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsModel.js';
+import { InlineEditsCollapsedView } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViews/inlineEditsCollapsedView.js';
 
 enum UserKind {
     FirstTime = 'firstTime',

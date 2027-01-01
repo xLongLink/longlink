@@ -34,8 +34,8 @@ import {
 } from '@vswork/platform/files/common/files.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { IWorkingCopyBackupMeta, IWorkingCopyIdentifier, NO_TYPE_ID } from './workingCopy.js';
-import { IResolvedWorkingCopyBackup, IWorkingCopyBackupService } from './workingCopyBackup.js';
+import { IWorkingCopyBackupMeta, IWorkingCopyIdentifier, NO_TYPE_ID } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
+import { IResolvedWorkingCopyBackup, IWorkingCopyBackupService } from '@/vs/workbench/services/workingCopy/common/workingCopyBackup.js';
 
 export class WorkingCopyBackupsModel {
     private readonly cache = new ResourceMap<{ versionId?: number; meta?: IWorkingCopyBackupMeta }>();

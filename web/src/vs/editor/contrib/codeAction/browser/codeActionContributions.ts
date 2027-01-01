@@ -17,8 +17,8 @@ import {
     registerEditorAction,
     registerEditorCommand,
     registerEditorContribution
-} from '../../../browser/editorExtensions.js';
-import { editorConfigurationBaseNode } from '../../../common/config/editorConfigurationSchema.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { editorConfigurationBaseNode } from '@/vs/editor/common/config/editorConfigurationSchema.js';
 import {
     AutoFixAction,
     CodeActionCommand,
@@ -27,9 +27,9 @@ import {
     QuickFixAction,
     RefactorAction,
     SourceAction
-} from './codeActionCommands.js';
-import { CodeActionController } from './codeActionController.js';
-import { LightBulbWidget } from './lightBulbWidget.js';
+} from '@/vs/editor/contrib/codeAction/browser/codeActionCommands.js';
+import { CodeActionController } from '@/vs/editor/contrib/codeAction/browser/codeActionController.js';
+import { LightBulbWidget } from '@/vs/editor/contrib/codeAction/browser/lightBulbWidget.js';
 
 registerEditorContribution(CodeActionController.ID, CodeActionController, EditorContributionInstantiation.Eventually);
 registerEditorContribution(LightBulbWidget.ID, LightBulbWidget, EditorContributionInstantiation.Lazy);

@@ -12,16 +12,16 @@ import * as types from '@vswork/core/common/types.js';
 import { URI as uri } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { ILabelService } from '../../label/common/label.js';
-import { IWorkspaceFolderData } from '../../workspace/common/workspace.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { IWorkspaceFolderData } from '@/vs/platform/workspace/common/workspace.js';
 import {
     allVariableKinds,
     IConfigurationResolverService,
     ResolvedConfiguration,
     VariableError,
     VariableKind
-} from './configurationResolver.js';
-import { ConfigurationResolverExpression, IResolvedValue, Replacement } from './configurationResolverExpression.js';
+} from '@/vs/platform/configuration/common/configurationResolver.js';
+import { ConfigurationResolverExpression, IResolvedValue, Replacement } from '@/vs/platform/configuration/common/configurationResolverExpression.js';
 
 interface IVariableResolveContext {
     getFolderUri(folderName: string): uri | undefined;

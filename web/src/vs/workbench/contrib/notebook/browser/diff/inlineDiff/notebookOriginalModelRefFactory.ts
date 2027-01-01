@@ -10,8 +10,8 @@ import { URI } from '@vswork/core/common/uri.js';
 import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
 import { createDecorator, IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { NotebookTextModel } from '../../../common/model/notebookTextModel.js';
-import { INotebookService } from '../../../common/notebookService.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
 
 export const INotebookOriginalModelReferenceFactory = createDecorator<INotebookOriginalModelReferenceFactory>(
     'INotebookOriginalModelReferenceFactory'

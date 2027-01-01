@@ -14,7 +14,7 @@ import { mixin } from '@vswork/core/common/objects.js';
 import { isMacintosh } from '@vswork/core/common/platform.js';
 import { isEqual } from '@vswork/core/common/resources.js';
 import { URI as uri } from '@vswork/core/common/uri.js';
-import './suggestEnabledInput.css';
+import '@/vs/workbench/contrib/codeEditor/browser/suggestEnabledInput/suggestEnabledInput.css';
 import { IEditorConstructionOptions } from '@vswork/editor/browser/config/editorConfiguration.js';
 import { EditorExtensionsRegistry } from '@vswork/editor/browser/editorExtensions.js';
 import { CodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
@@ -47,9 +47,9 @@ import {
     inputPlaceholderForeground
 } from '@vswork/platform/theme/common/colorRegistry.js';
 
-import { MenuPreventer } from '../menuPreventer.js';
-import { SelectionClipboardContributionID } from '../selectionClipboard.js';
-import { getSimpleEditorOptions, setupSimpleEditorSelectionStyling } from '../simpleEditorOptions.js';
+import { MenuPreventer } from '@/vs/workbench/contrib/codeEditor/browser/menuPreventer.js';
+import { SelectionClipboardContributionID } from '@/vs/workbench/contrib/codeEditor/browser/selectionClipboard.js';
+import { getSimpleEditorOptions, setupSimpleEditorSelectionStyling } from '@/vs/workbench/contrib/codeEditor/browser/simpleEditorOptions.js';
 
 export interface SuggestResultsProvider {
     /**

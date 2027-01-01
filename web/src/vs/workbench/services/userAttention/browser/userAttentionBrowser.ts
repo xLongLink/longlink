@@ -13,8 +13,8 @@ import { InstantiationType, registerSingleton } from '@vswork/platform/instantia
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { ILogService, LogLevel } from '@vswork/platform/log/common/log.js';
 
-import { IHostService } from '../../host/browser/host.js';
-import { IUserAttentionService } from '../common/userAttentionService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IUserAttentionService } from '@/vs/workbench/services/userAttention/common/userAttentionService.js';
 
 /**
  * The user attention timeout in milliseconds.

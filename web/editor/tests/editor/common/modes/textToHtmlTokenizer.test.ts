@@ -9,13 +9,13 @@ import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { ColorId, FontStyle, MetadataConsts } from '../../../../../src/vs/editor/common/encodedTokenAttributes.js';
-import { EncodedTokenizationResult, IState, TokenizationRegistry } from '../../../../../src/vs/editor/common/languages.js';
-import { ILanguageService } from '../../../../../src/vs/editor/common/languages/language.js';
-import { _tokenizeToString, tokenizeLineToHTML } from '../../../../../src/vs/editor/common/languages/textToHtmlTokenizer.js';
-import { LanguageIdCodec } from '../../../../../src/vs/editor/common/services/languagesRegistry.js';
-import { TestLineToken, TestLineTokens } from '../core/testLineToken.js';
-import { createModelServices } from '../testTextModel.js';
+import { ColorId, FontStyle, MetadataConsts } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { EncodedTokenizationResult, IState, TokenizationRegistry } from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { _tokenizeToString, tokenizeLineToHTML } from '@/vs/editor/common/languages/textToHtmlTokenizer.js';
+import { LanguageIdCodec } from '@/vs/editor/common/services/languagesRegistry.js';
+import { TestLineToken, TestLineTokens } from '@web/editor/tests/editor/common/core/testLineToken.js';
+import { createModelServices } from '@web/editor/tests/editor/common/testTextModel.js';
 
 suite('Editor Modes - textToHtmlTokenizer', () => {
     let disposables: DisposableStore;

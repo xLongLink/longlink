@@ -35,23 +35,23 @@ import { IKeybindingService } from '@vswork/platform/keybinding/common/keybindin
 import { KeybindingsRegistry, KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 import { defaultInputBoxStyles, defaultToggleStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 
-import { GroupModelChangeKind } from '../../../common/editor.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { ISearchConfigurationProperties } from '../../../services/search/common/search.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { NotebookFindFilters } from '../../notebook/browser/contrib/find/findFilters.js';
-import { NotebookFindScopeType } from '../../notebook/common/notebookCommon.js';
-import { NotebookEditorInput } from '../../notebook/common/notebookEditorInput.js';
-import { ToggleSearchEditorContextLinesCommandId } from '../../searchEditor/browser/constants.js';
-import * as Constants from '../common/constants.js';
-import { getSearchView, isSearchViewFocused } from './searchActionsBase.js';
-import { SearchFindInput } from './searchFindInput.js';
+import { GroupModelChangeKind } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { ISearchConfigurationProperties } from '@/vs/workbench/services/search/common/search.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { NotebookFindFilters } from '@/vs/workbench/contrib/notebook/browser/contrib/find/findFilters.js';
+import { NotebookFindScopeType } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { NotebookEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookEditorInput.js';
+import { ToggleSearchEditorContextLinesCommandId } from '@/vs/workbench/contrib/searchEditor/browser/constants.js';
+import * as Constants from '@/vs/workbench/contrib/search/common/constants.js';
+import { getSearchView, isSearchViewFocused } from '@/vs/workbench/contrib/search/browser/searchActionsBase.js';
+import { SearchFindInput } from '@/vs/workbench/contrib/search/browser/searchFindInput.js';
 import {
     searchHideReplaceIcon,
     searchReplaceAllIcon,
     searchShowContextIcon,
     searchShowReplaceIcon
-} from './searchIcons.js';
+} from '@/vs/workbench/contrib/search/browser/searchIcons.js';
 
 /** Specified in searchview.css */
 const SingleLineInputHeight = 26;

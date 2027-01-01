@@ -11,13 +11,13 @@ import { isDefined } from '@vswork/core/common/types.js';
 import { CodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
 import { ScrollType } from '@vswork/editor/common/editorCommon.js';
 
-import { DocumentLineRangeMap } from '../model/mapping.js';
-import { BaseCodeEditorView } from './editors/baseCodeEditorView.js';
-import { CodeEditorView } from './editors/codeEditorView.js';
-import { InputCodeEditorView } from './editors/inputCodeEditorView.js';
-import { ResultCodeEditorView } from './editors/resultCodeEditorView.js';
-import { IMergeEditorLayout } from './mergeEditor.js';
-import { MergeEditorViewModel } from './viewModel.js';
+import { DocumentLineRangeMap } from '@/vs/workbench/contrib/mergeEditor/browser/model/mapping.js';
+import { BaseCodeEditorView } from '@/vs/workbench/contrib/mergeEditor/browser/view/editors/baseCodeEditorView.js';
+import { CodeEditorView } from '@/vs/workbench/contrib/mergeEditor/browser/view/editors/codeEditorView.js';
+import { InputCodeEditorView } from '@/vs/workbench/contrib/mergeEditor/browser/view/editors/inputCodeEditorView.js';
+import { ResultCodeEditorView } from '@/vs/workbench/contrib/mergeEditor/browser/view/editors/resultCodeEditorView.js';
+import { IMergeEditorLayout } from '@/vs/workbench/contrib/mergeEditor/browser/view/mergeEditor.js';
+import { MergeEditorViewModel } from '@/vs/workbench/contrib/mergeEditor/browser/view/viewModel.js';
 
 export class ScrollSynchronizer extends Disposable {
     private get model() {

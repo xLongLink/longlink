@@ -28,9 +28,9 @@ import {
     IActiveNotebookEditorDelegate,
     ICellViewModel,
     INotebookEditorDelegate
-} from '../../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { CellTitleToolbarPart } from '../../../../../../src/vs/workbench/contrib/notebook/browser/view/cellParts/cellToolbars.js';
-import { setupInstantiationService } from './testNotebookEditor.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CellTitleToolbarPart } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellToolbars.js';
+import { setupInstantiationService } from '@web/editor/tests/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('Notebook cell toolbars', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

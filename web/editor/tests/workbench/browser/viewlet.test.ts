@@ -14,7 +14,7 @@ import {
     PaneComposite,
     PaneCompositeDescriptor,
     PaneCompositeRegistry
-} from '../../../../src/vs/workbench/browser/panecomposite.js';
+} from '@/vs/workbench/browser/panecomposite.js';
 
 suite('Viewlets', () => {
     class TestViewlet extends PaneComposite {

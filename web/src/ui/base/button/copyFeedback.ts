@@ -6,7 +6,7 @@
 import { RunOnceScheduler } from '@vswork/core/common/async.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { localize } from '@vswork/core/nls.js';
-import { status } from '../aria/aria.js';
+import { status } from '@/ui/base/aria/aria.js';
 
 /**
  * Shares transient success feedback across copy buttons and custom action renderers.

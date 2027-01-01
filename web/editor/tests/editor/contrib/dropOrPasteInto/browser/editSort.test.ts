@@ -7,8 +7,8 @@ import assert from 'assert';
 import { HierarchicalKind } from '@vswork/core/common/hierarchicalKind.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { DocumentDropEdit } from '../../../../../../src/vs/editor/common/languages.js';
-import { sortEditsByYieldTo } from '../../../../../../src/vs/editor/contrib/dropOrPasteInto/browser/edit.js';
+import { DocumentDropEdit } from '@/vs/editor/common/languages.js';
+import { sortEditsByYieldTo } from '@/vs/editor/contrib/dropOrPasteInto/browser/edit.js';
 
 function createTestEdit(kind: string, args?: Partial<DocumentDropEdit>): DocumentDropEdit {
     return { title: '', insertText: '', kind: new HierarchicalKind(kind), ...args };

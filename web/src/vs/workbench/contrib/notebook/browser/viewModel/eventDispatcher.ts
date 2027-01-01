@@ -12,7 +12,7 @@ import {
     NotebookMetadataChangedEvent,
     NotebookViewEvent,
     NotebookViewEventType
-} from '../notebookViewEvents.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
 
 export class NotebookEventDispatcher extends Disposable {
     private readonly _onDidChangeLayout = this._register(new Emitter<NotebookLayoutChangedEvent>());

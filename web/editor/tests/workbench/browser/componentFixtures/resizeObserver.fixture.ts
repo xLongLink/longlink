@@ -6,7 +6,7 @@
 import * as dom from '@vswork/core/browser/dom.js';
 import { IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { ComponentFixtureContext, defineComponentFixture, defineThemedFixtureGroup } from './fixtureUtils.js';
+import { ComponentFixtureContext, defineComponentFixture, defineThemedFixtureGroup } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
 function renderLoopContextProbe(context: ComponentFixtureContext): void {
     const targetWindow = dom.getWindow(context.container);

@@ -8,8 +8,8 @@ import { UriComponents } from '@vswork/core/common/uri.js';
 import {
     ISerializableEnvironmentDescriptionMap,
     ISerializableEnvironmentVariableCollection
-} from './environmentVariable.js';
-import { IShellLaunchConfigDto, ITerminalEnvironment, ITerminalProcessOptions } from './terminal.js';
+} from '@/vs/platform/terminal/common/environmentVariable.js';
+import { IShellLaunchConfigDto, ITerminalEnvironment, ITerminalProcessOptions } from '@/vs/platform/terminal/common/terminal.js';
 
 export const REMOTE_TERMINAL_CHANNEL_NAME = 'remoteterminal';
 

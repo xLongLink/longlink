@@ -8,8 +8,8 @@ import assert from 'assert';
 import * as strings from '@vswork/core/common/strings.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { DefaultEndOfLine } from '../../../../../../src/vs/editor/common/model.js';
-import { createTextBufferFactory } from '../../../../../../src/vs/editor/common/model/textModel.js';
+import { DefaultEndOfLine } from '@/vs/editor/common/model.js';
+import { createTextBufferFactory } from '@/vs/editor/common/model/textModel.js';
 
 function testTextBufferFactory(
     text: string,

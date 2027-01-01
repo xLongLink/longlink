@@ -12,8 +12,8 @@ import { PLAINTEXT_LANGUAGE_ID } from '@vswork/editor/common/languages/modesRegi
 import { EndOfLinePreference, IReadonlyTextBuffer } from '@vswork/editor/common/model.js';
 import { INotificationService } from '@vswork/platform/notification/common/notification.js';
 
-import { ResourceNotebookCellEdit } from '../../../bulkEdit/browser/bulkCellEdits.js';
-import { cloneNotebookCellTextModel } from '../../common/model/notebookCellTextModel.js';
+import { ResourceNotebookCellEdit } from '@/vs/workbench/contrib/bulkEdit/browser/bulkCellEdits.js';
+import { cloneNotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
 import {
     CellEditType,
     CellKind,
@@ -23,18 +23,18 @@ import {
     ISelectionState,
     NotebookCellMetadata,
     SelectionStateType
-} from '../../common/notebookCommon.js';
-import { INotebookKernelHistoryService } from '../../common/notebookKernelService.js';
-import { cellRangeContains, cellRangesToIndexes, ICellRange } from '../../common/notebookRange.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookKernelHistoryService } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { cellRangeContains, cellRangesToIndexes, ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
 import {
     CellEditState,
     CellFocusMode,
     expandCellRangesWithHiddenCells,
     IActiveNotebookEditor,
     ICellViewModel
-} from '../notebookBrowser.js';
-import { CellViewModel, NotebookViewModel } from '../viewModel/notebookViewModelImpl.js';
-import { INotebookActionContext, INotebookCellActionContext } from './coreActions.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CellViewModel, NotebookViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+import { INotebookActionContext, INotebookCellActionContext } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
 
 export async function changeCellToKind(
     kind: CellKind,

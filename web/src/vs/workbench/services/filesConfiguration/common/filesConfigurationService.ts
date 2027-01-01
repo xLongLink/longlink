@@ -35,9 +35,9 @@ import { IMarkerService, MarkerSeverity } from '@vswork/platform/markers/common/
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { EditorResourceAccessor, SaveReason, SideBySideEditor } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { ResourceGlobMatcher } from '../../../common/resources.js';
+import { EditorResourceAccessor, SaveReason, SideBySideEditor } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { ResourceGlobMatcher } from '@/vs/workbench/common/resources.js';
 
 export const AutoSaveAfterShortDelayContext = new RawContextKey<boolean>('autoSaveAfterShortDelayContext', false, true);
 

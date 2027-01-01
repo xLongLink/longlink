@@ -16,18 +16,18 @@ import { TerminalCapabilityStore } from '@vswork/platform/terminal/common/capabi
 import { IMergedEnvironmentVariableCollection } from '@vswork/platform/terminal/common/environmentVariable.js';
 import { ITerminalBackend } from '@vswork/platform/terminal/common/terminal.js';
 
-import { IEnvironmentVariableInfo } from '../common/environmentVariable.js';
-import { ITerminalProcessInfo, ProcessState } from '../common/terminal.js';
+import { IEnvironmentVariableInfo } from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';
+import { ITerminalProcessInfo, ProcessState } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import {
     IDetachedTerminalInstance,
     IDetachedXTermOptions,
     IDetachedXtermTerminal,
     ITerminalContribution,
     IXtermAttachToElementOptions
-} from './terminal.js';
-import { TerminalExtensionsRegistry } from './terminalExtensions.js';
-import { TerminalWidgetManager } from './widgets/widgetManager.js';
-import { XtermTerminal } from './xterm/xtermTerminal.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalExtensionsRegistry } from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
+import { TerminalWidgetManager } from '@/vs/workbench/contrib/terminal/browser/widgets/widgetManager.js';
+import { XtermTerminal } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal.js';
 
 export class DetachedTerminal extends Disposable implements IDetachedTerminalInstance {
     private readonly _widgets = this._register(new TerminalWidgetManager());

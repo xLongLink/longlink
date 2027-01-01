@@ -9,7 +9,7 @@ import { $, getActiveDocument } from '@vswork/core/browser/dom.js';
 import { generateUuid } from '@vswork/core/common/uuid.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { DecorationCssRuleExtractor } from '../../../../../src/vs/editor/browser/gpu/css/decorationCssRuleExtractor.js';
+import { DecorationCssRuleExtractor } from '@/vs/editor/browser/gpu/css/decorationCssRuleExtractor.js';
 
 function randomClass(): string {
     return 'test-class-' + generateUuid();

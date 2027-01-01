@@ -18,13 +18,13 @@ import { IContextKeyService } from '@vswork/platform/contextkey/common/contextke
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { ILabelService } from '@vswork/platform/label/common/label.js';
 
-import { ctxIsMergeResultEditor } from '../../../common/mergeEditor.js';
-import { MergeEditorLineRange } from '../../model/lineRange.js';
-import { applyObservableDecorations, join } from '../../utils.js';
-import { handledConflictMinimapOverViewRulerColor, unhandledConflictMinimapOverViewRulerColor } from '../colors.js';
-import { EditorGutter } from '../editorGutter.js';
-import { MergeEditorViewModel } from '../viewModel.js';
-import { CodeEditorView, createSelectionsAutorun, TitleMenu } from './codeEditorView.js';
+import { ctxIsMergeResultEditor } from '@/vs/workbench/contrib/mergeEditor/common/mergeEditor.js';
+import { MergeEditorLineRange } from '@/vs/workbench/contrib/mergeEditor/browser/model/lineRange.js';
+import { applyObservableDecorations, join } from '@/vs/workbench/contrib/mergeEditor/browser/utils.js';
+import { handledConflictMinimapOverViewRulerColor, unhandledConflictMinimapOverViewRulerColor } from '@/vs/workbench/contrib/mergeEditor/browser/view/colors.js';
+import { EditorGutter } from '@/vs/workbench/contrib/mergeEditor/browser/view/editorGutter.js';
+import { MergeEditorViewModel } from '@/vs/workbench/contrib/mergeEditor/browser/view/viewModel.js';
+import { CodeEditorView, createSelectionsAutorun, TitleMenu } from '@/vs/workbench/contrib/mergeEditor/browser/view/editors/codeEditorView.js';
 
 export class ResultCodeEditorView extends CodeEditorView {
     constructor(

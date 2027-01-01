@@ -79,25 +79,25 @@ import {
     WorkbenchState
 } from '@vswork/platform/workspace/common/workspace.js';
 
-import { ViewPaneContainer } from '../../../browser/parts/views/viewPaneContainer.js';
-import { workbenchConfigurationNodeBase } from '../../../common/configuration.js';
-import { VirtualWorkspaceContext, WorkspaceFolderCountContext } from '../../../common/contextkeys.js';
+import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { workbenchConfigurationNodeBase } from '@/vs/workbench/common/configuration.js';
+import { VirtualWorkspaceContext, WorkspaceFolderCountContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { Extensions as ViewExtensions, IViewContainersRegistry, ViewContainerLocation } from '../../../common/views.js';
-import { IActivityService, NumberBadge } from '../../../services/activity/common/activity.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IExtensionService, isProposedApiEnabled } from '../../../services/extensions/common/extensions.js';
-import { ExtensionsRegistry } from '../../../services/extensions/common/extensionsRegistry.js';
-import { ILifecycleService, ShutdownReason } from '../../../services/lifecycle/common/lifecycle.js';
-import { IOutputService } from '../../../services/output/common/output.js';
-import { IRemoteAgentService } from '../../../services/remote/common/remoteAgentService.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { IWorkspaceIdentityService } from '../../../services/workspaces/common/workspaceIdentityService.js';
-import { ISCMRepository, ISCMService } from '../../scm/common/scm.js';
+} from '@/vs/workbench/common/contributions.js';
+import { Extensions as ViewExtensions, IViewContainersRegistry, ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { IActivityService, NumberBadge } from '@/vs/workbench/services/activity/common/activity.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IExtensionService, isProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { ExtensionsRegistry } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
+import { ILifecycleService, ShutdownReason } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IOutputService } from '@/vs/workbench/services/output/common/output.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { IWorkspaceIdentityService } from '@/vs/workbench/services/workspaces/common/workspaceIdentityService.js';
+import { ISCMRepository, ISCMService } from '@/vs/workbench/contrib/scm/common/scm.js';
 import {
     Change,
     ChangeType,
@@ -117,13 +117,13 @@ import {
     hashedEditSessionId,
     IEditSessionsLogService,
     IEditSessionsStorageService
-} from '../common/editSessions.js';
-import { EditSessionsLogService } from '../common/editSessionsLogService.js';
-import { EditSessionsStoreClient } from '../common/editSessionsStorageClient.js';
-import { WorkspaceStateSynchroniser } from '../common/workspaceStateSync.js';
-import { EditSessionsFileSystemProvider } from './editSessionsFileSystemProvider.js';
-import { EditSessionsWorkbenchService } from './editSessionsStorageService.js';
-import { EditSessionsDataViews } from './editSessionsViews.js';
+} from '@/vs/workbench/contrib/editSessions/common/editSessions.js';
+import { EditSessionsLogService } from '@/vs/workbench/contrib/editSessions/common/editSessionsLogService.js';
+import { EditSessionsStoreClient } from '@/vs/workbench/contrib/editSessions/common/editSessionsStorageClient.js';
+import { WorkspaceStateSynchroniser } from '@/vs/workbench/contrib/editSessions/common/workspaceStateSync.js';
+import { EditSessionsFileSystemProvider } from '@/vs/workbench/contrib/editSessions/browser/editSessionsFileSystemProvider.js';
+import { EditSessionsWorkbenchService } from '@/vs/workbench/contrib/editSessions/browser/editSessionsStorageService.js';
+import { EditSessionsDataViews } from '@/vs/workbench/contrib/editSessions/browser/editSessionsViews.js';
 
 registerSingleton(IEditSessionsLogService, EditSessionsLogService, InstantiationType.Delayed);
 registerSingleton(IEditSessionsStorageService, EditSessionsWorkbenchService, InstantiationType.Delayed);

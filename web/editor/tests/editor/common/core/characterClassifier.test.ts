@@ -7,7 +7,7 @@ import assert from 'assert';
 import { CharCode } from '@vswork/core/common/charCode.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { CharacterClassifier } from '../../../../../src/vs/editor/common/core/characterClassifier.js';
+import { CharacterClassifier } from '@/vs/editor/common/core/characterClassifier.js';
 
 suite('CharacterClassifier', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

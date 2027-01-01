@@ -13,14 +13,14 @@ import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.j
 import { IUpdateService } from '@vswork/platform/update/common/update.js';
 import { IWorkspaceTrustManagementService } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { ViewContainerLocation } from '../../../common/views.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../../services/environment/browser/environmentService.js';
-import { ILifecycleService, StartupKind, StartupKindToString } from '../../../services/lifecycle/common/lifecycle.js';
-import { IPaneCompositePartService } from '../../../services/panecomposite/browser/panecomposite.js';
-import { ITimerService } from '../../../services/timer/browser/timerService.js';
-import * as files from '../../files/common/files.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { ILifecycleService, StartupKind, StartupKindToString } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { ITimerService } from '@/vs/workbench/services/timer/browser/timerService.js';
+import * as files from '@/vs/workbench/contrib/files/common/files.js';
 
 export abstract class StartupTimings {
     constructor(

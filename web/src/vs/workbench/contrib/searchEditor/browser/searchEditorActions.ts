@@ -6,7 +6,7 @@
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Schemas } from '@vswork/core/common/network.js';
 import { URI } from '@vswork/core/common/uri.js';
-import './media/searchEditor.css';
+import '@/vs/workbench/contrib/searchEditor/browser/media/searchEditor.css';
 import { ICodeEditor, isDiffEditor } from '@vswork/editor/browser/editorBrowser.js';
 import { IEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
@@ -15,19 +15,19 @@ import { ILabelService } from '@vswork/platform/label/common/label.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { EditorsOrder } from '../../../common/editor.js';
-import { IConfigurationResolverService } from '../../../services/configurationResolver/common/configurationResolver.js';
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '../../../services/editor/common/editorService.js';
-import { IHistoryService } from '../../../services/history/common/history.js';
-import { ISearchConfigurationProperties } from '../../../services/search/common/search.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { getSearchView } from '../../search/browser/searchActionsBase.js';
-import { ISearchResult } from '../../search/browser/searchTreeModel/searchTreeCommon.js';
-import { OpenSearchEditorArgs } from './searchEditor.contribution.js';
-import { SearchEditor } from './searchEditor.js';
-import { getOrMakeSearchEditorInput, SearchEditorInput } from './searchEditorInput.js';
-import { serializeSearchResultForEditor } from './searchEditorSerialization.js';
+import { EditorsOrder } from '@/vs/workbench/common/editor.js';
+import { IConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IHistoryService } from '@/vs/workbench/services/history/common/history.js';
+import { ISearchConfigurationProperties } from '@/vs/workbench/services/search/common/search.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { getSearchView } from '@/vs/workbench/contrib/search/browser/searchActionsBase.js';
+import { ISearchResult } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+import { OpenSearchEditorArgs } from '@/vs/workbench/contrib/searchEditor/browser/searchEditor.contribution.js';
+import { SearchEditor } from '@/vs/workbench/contrib/searchEditor/browser/searchEditor.js';
+import { getOrMakeSearchEditorInput, SearchEditorInput } from '@/vs/workbench/contrib/searchEditor/browser/searchEditorInput.js';
+import { serializeSearchResultForEditor } from '@/vs/workbench/contrib/searchEditor/browser/searchEditorSerialization.js';
 
 export const toggleSearchEditorCaseSensitiveCommand = (accessor: ServicesAccessor) => {
     const editorService = accessor.get(IEditorService);

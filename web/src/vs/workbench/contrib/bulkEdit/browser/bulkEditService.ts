@@ -35,13 +35,13 @@ import { IProgress, IProgressStep, Progress } from '@vswork/platform/progress/co
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { UndoRedoGroup, UndoRedoSource } from '@vswork/platform/undoRedo/common/undoRedo.js';
 
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { ILifecycleService, ShutdownReason } from '../../../services/lifecycle/common/lifecycle.js';
-import { IWorkingCopyService } from '../../../services/workingCopy/common/workingCopyService.js';
-import { BulkCellEdits, ResourceNotebookCellEdit } from './bulkCellEdits.js';
-import { BulkFileEdits } from './bulkFileEdits.js';
-import { BulkTextEdits, BulkTextEditSequence, IBulkTextEditStep } from './bulkTextEdits.js';
-import { OpaqueEdits, ResourceAttachmentEdit } from './opaqueEdits.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { ILifecycleService, ShutdownReason } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
+import { BulkCellEdits, ResourceNotebookCellEdit } from '@/vs/workbench/contrib/bulkEdit/browser/bulkCellEdits.js';
+import { BulkFileEdits } from '@/vs/workbench/contrib/bulkEdit/browser/bulkFileEdits.js';
+import { BulkTextEdits, BulkTextEditSequence, IBulkTextEditStep } from '@/vs/workbench/contrib/bulkEdit/browser/bulkTextEdits.js';
+import { OpaqueEdits, ResourceAttachmentEdit } from '@/vs/workbench/contrib/bulkEdit/browser/opaqueEdits.js';
 
 function liftEdits(edits: ResourceEdit[]): ResourceEdit[] {
     return edits.map((edit) => {

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './standaloneQuickInput.css';
+import '@/vs/editor/standalone/browser/quickInput/standaloneQuickInput.css';
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { Event } from '@vswork/core/common/event.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
@@ -31,11 +31,11 @@ import {
 } from '@vswork/platform/quickinput/common/quickInput.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ICodeEditor, IOverlayWidget, IOverlayWidgetPosition } from '../../../browser/editorBrowser.js';
-import { EditorContributionInstantiation, registerEditorContribution } from '../../../browser/editorExtensions.js';
-import { ICodeEditorService } from '../../../browser/services/codeEditorService.js';
-import { IEditorContribution } from '../../../common/editorCommon.js';
-import { EditorScopedLayoutService } from '../standaloneLayoutService.js';
+import { ICodeEditor, IOverlayWidget, IOverlayWidgetPosition } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorContributionInstantiation, registerEditorContribution } from '@/vs/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { EditorScopedLayoutService } from '@/vs/editor/standalone/browser/standaloneLayoutService.js';
 
 class EditorScopedQuickInputService extends QuickInputService {
     private host: IQuickInputControllerHost | undefined = undefined;

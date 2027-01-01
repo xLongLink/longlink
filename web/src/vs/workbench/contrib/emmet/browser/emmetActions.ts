@@ -7,7 +7,7 @@ import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
 import { EditorAction, IActionOptions, ServicesAccessor } from '@vswork/editor/browser/editorExtensions.js';
 import { ICommandService } from '@vswork/platform/commands/common/commands.js';
 
-import { builtinLanguages } from '../../../services/language/common/builtinLanguages.js';
+import { builtinLanguages } from '@/vs/workbench/services/language/common/builtinLanguages.js';
 
 export interface IGrammarContributions {
     getGrammar(mode: string): string;

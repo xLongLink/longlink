@@ -9,14 +9,14 @@ import { mainWindow } from '@vswork/core/browser/window.js';
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '../../contextkey/common/contextkey.js';
-import { ILayoutService } from '../../layout/browser/layoutService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
 import {
     AccessibilitySupport,
     CONTEXT_ACCESSIBILITY_MODE_ENABLED,
     IAccessibilityService
-} from '../common/accessibility.js';
+} from '@/vs/platform/accessibility/common/accessibility.js';
 
 export class AccessibilityService extends Disposable implements IAccessibilityService {
     declare readonly _serviceBrand: undefined;

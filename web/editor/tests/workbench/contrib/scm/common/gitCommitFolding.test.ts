@@ -9,7 +9,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { FoldingRangeKind } from '@vswork/editor/common/languages.js';
 import { createTextModel } from '@vswork/editor/tests/common/testTextModel.js';
 
-import { getGitCommitFoldingRanges } from '../../../../../../src/vs/workbench/contrib/scm/common/gitCommitFolding.js';
+import { getGitCommitFoldingRanges } from '@/vs/workbench/contrib/scm/common/gitCommitFolding.js';
 
 suite('Git commit folding', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

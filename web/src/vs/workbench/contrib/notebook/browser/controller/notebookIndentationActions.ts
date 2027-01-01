@@ -16,10 +16,10 @@ import { IConfigurationService } from '@vswork/platform/configuration/common/con
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
-import { NotebookSetting } from '../../common/notebookCommon.js';
-import { isNotebookEditorInput } from '../../common/notebookEditorInput.js';
-import { INotebookEditorService } from '../services/notebookEditorService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { isNotebookEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookEditorInput.js';
+import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
 
 export class NotebookIndentUsingTabs extends Action2 {
     public static readonly ID = 'notebook.action.indentUsingTabs';

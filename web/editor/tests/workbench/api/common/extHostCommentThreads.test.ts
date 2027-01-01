@@ -17,14 +17,14 @@ import {
     MainContext,
     MainThreadCommandsShape,
     MainThreadCommentsShape
-} from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostCommands } from '../../../../../src/vs/workbench/api/common/extHostCommands.js';
-import { createExtHostComments } from '../../../../../src/vs/workbench/api/common/extHostComments.js';
-import { ExtHostDocuments } from '../../../../../src/vs/workbench/api/common/extHostDocuments.js';
-import { IExtHostTelemetry } from '../../../../../src/vs/workbench/api/common/extHostTelemetry.js';
-import { CommentMode, Range } from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
-import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { TestRPCProtocol } from './testRPCProtocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostCommands } from '@/vs/workbench/api/common/extHostCommands.js';
+import { createExtHostComments } from '@/vs/workbench/api/common/extHostComments.js';
+import { ExtHostDocuments } from '@/vs/workbench/api/common/extHostDocuments.js';
+import { IExtHostTelemetry } from '@/vs/workbench/api/common/extHostTelemetry.js';
+import { CommentMode, Range } from '@/vs/workbench/api/common/extHostTypes.js';
+import { nullExtensionDescription } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { TestRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('ExtHostCommentThreads', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

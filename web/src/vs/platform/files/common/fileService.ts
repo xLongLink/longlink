@@ -39,7 +39,7 @@ import { TernarySearchTree } from '@vswork/core/common/ternarySearchTree.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { ILogService } from '../../log/common/log.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import {
     ensureFileSystemProviderError,
     etag,
@@ -96,8 +96,8 @@ import {
     toFileOperationResult,
     toFileSystemProviderErrorCode,
     TooLargeFileOperationError
-} from './files.js';
-import { readFileIntoStream } from './io.js';
+} from '@/vs/platform/files/common/files.js';
+import { readFileIntoStream } from '@/vs/platform/files/common/io.js';
 
 export class FileService extends Disposable implements IFileService {
     declare readonly _serviceBrand: undefined;

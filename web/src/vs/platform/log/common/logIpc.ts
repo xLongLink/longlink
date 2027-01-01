@@ -21,7 +21,7 @@ import {
     ILoggerService,
     isLogLevel,
     LogLevel
-} from './log.js';
+} from '@/vs/platform/log/common/log.js';
 
 export class LoggerChannelClient extends AbstractLoggerService implements ILoggerService {
     constructor(

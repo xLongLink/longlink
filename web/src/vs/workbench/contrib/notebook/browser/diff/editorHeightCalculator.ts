@@ -9,8 +9,8 @@ import { IEditorWorkerService } from '@vswork/editor/common/services/editorWorke
 import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 
-import { getEditorPadding } from './diffCellEditorOptions.js';
-import { HeightOfHiddenLinesRegionInDiffEditor } from './diffElementViewModel.js';
+import { getEditorPadding } from '@/vs/workbench/contrib/notebook/browser/diff/diffCellEditorOptions.js';
+import { HeightOfHiddenLinesRegionInDiffEditor } from '@/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
 
 export interface IDiffEditorHeightCalculatorService {
     diffAndComputeHeight(original: URI, modified: URI): Promise<number>;

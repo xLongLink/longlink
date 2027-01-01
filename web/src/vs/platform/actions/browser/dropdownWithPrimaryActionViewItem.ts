@@ -15,14 +15,14 @@ import { Event } from '@vswork/core/common/event.js';
 import { ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
 import { KeyCode } from '@vswork/core/common/keyCodes.js';
 
-import { IAccessibilityService } from '../../accessibility/common/accessibility.js';
-import { IContextKeyService } from '../../contextkey/common/contextkey.js';
-import { IContextMenuService } from '../../contextview/browser/contextView.js';
-import { IKeybindingService } from '../../keybinding/common/keybinding.js';
-import { INotificationService } from '../../notification/common/notification.js';
-import { IThemeService } from '../../theme/common/themeService.js';
-import { MenuItemAction } from '../common/actions.js';
-import { MenuEntryActionViewItem } from './menuEntryActionViewItem.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { MenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { MenuEntryActionViewItem } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
 
 export interface IDropdownWithPrimaryActionViewItemOptions {
     actionRunner?: IActionRunner;

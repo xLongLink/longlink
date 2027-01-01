@@ -9,18 +9,18 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { AccessibilityService } from '../../../../../src/vs/platform/accessibility/browser/accessibilityService.js';
+import { AccessibilityService } from '@/vs/platform/accessibility/browser/accessibilityService.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationOverrides,
     IConfigurationService,
     IConfigurationValue
-} from '../../../../../src/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '../../../../../src/vs/platform/contextkey/common/contextkey.js';
-import { ILayoutService } from '../../../../../src/vs/platform/layout/browser/layoutService.js';
-import { TestConfigurationService } from '../../configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '../../instantiation/common/instantiationServiceMock.js';
-import { MockContextKeyService } from '../../keybinding/common/mockKeybindingService.js';
+} from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { MockContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 
 class InspectCountingConfigurationService extends TestConfigurationService {
     inspectCount = 0;

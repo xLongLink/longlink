@@ -8,7 +8,7 @@ import { localize, localize2 } from '@vswork/core/nls.js';
 import { RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { ISearchResult, ISettingsEditorModel } from '../../../services/preferences/common/preferences.js';
+import { ISearchResult, ISettingsEditorModel } from '@/vs/workbench/services/preferences/common/preferences.js';
 
 export interface IWorkbenchSettingsConfiguration {
     workbench: {

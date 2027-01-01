@@ -18,9 +18,9 @@ import { getIconClasses } from '@vswork/editor/common/services/getIconClasses.js
 import { IModelService } from '@vswork/editor/common/services/model.js';
 import { IExtensionResourceLoaderService } from '@vswork/platform/extensionResourceLoader/common/extensionResourceLoader.js';
 
-import { FileIconThemeData, FileIconThemeLoader } from '../../../../../../src/vs/workbench/services/themes/browser/fileIconThemeData.js';
-import { isThemeObject } from '../../../../../../src/vs/workbench/services/themes/common/workbenchThemeService.js';
-import { mock } from '../../../common/workbenchTestServices.js';
+import { FileIconThemeData, FileIconThemeLoader } from '@/vs/workbench/services/themes/browser/fileIconThemeData.js';
+import { isThemeObject } from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
+import { mock } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 declare const __readFileInTests: (path: string) => Promise<string>;
 

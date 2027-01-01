@@ -6,9 +6,9 @@
 import { ITreeNode } from '@vswork/ui/base/tree/tree.js';
 import { WorkbenchObjectTree } from '@vswork/platform/list/browser/listService.js';
 
-import { TestId } from '../../common/testId.js';
-import { TestExplorerTreeElement, TestItemTreeElement } from './index.js';
-import { ISerializedTestTreeCollapseState } from './testingViewState.js';
+import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
+import { TestExplorerTreeElement, TestItemTreeElement } from '@/vs/workbench/contrib/testing/browser/explorerProjections/index.js';
+import { ISerializedTestTreeCollapseState } from '@/vs/workbench/contrib/testing/browser/explorerProjections/testingViewState.js';
 
 export class TestingObjectTree<TFilterData = void> extends WorkbenchObjectTree<TestExplorerTreeElement, TFilterData> {
     /**

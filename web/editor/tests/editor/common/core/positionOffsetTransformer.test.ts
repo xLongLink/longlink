@@ -7,8 +7,8 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { OffsetRange } from '../../../../../src/vs/editor/common/core/ranges/offsetRange.js';
-import { PositionOffsetTransformer } from '../../../../../src/vs/editor/common/core/text/positionToOffset.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { PositionOffsetTransformer } from '@/vs/editor/common/core/text/positionToOffset.js';
 
 suite('PositionOffsetTransformer', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

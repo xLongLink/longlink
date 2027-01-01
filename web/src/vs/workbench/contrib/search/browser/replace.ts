@@ -6,7 +6,7 @@
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IProgress, IProgressStep } from '@vswork/platform/progress/common/progress.js';
 
-import { FileMatchOrMatch, ISearchTreeFileMatch, ISearchTreeMatch } from './searchTreeModel/searchTreeCommon.js';
+import { FileMatchOrMatch, ISearchTreeFileMatch, ISearchTreeMatch } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
 
 export const IReplaceService = createDecorator<IReplaceService>('replaceService');
 

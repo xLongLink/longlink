@@ -7,10 +7,10 @@
 import { Color, RGBA } from '@vswork/core/common/color.js';
 import * as nls from '@vswork/core/nls.js';
 
-import { darken, lessProminent, lighten, opaque, registerColor, transparent } from '../colorUtils.js';
+import { darken, lessProminent, lighten, opaque, registerColor, transparent } from '@/vs/platform/theme/common/colorUtils.js';
 // Import the colors we need
-import { activeContrastBorder, contrastBorder, foreground } from './baseColors.js';
-import { badgeBackground, scrollbarShadow } from './miscColors.js';
+import { activeContrastBorder, contrastBorder, foreground } from '@/vs/platform/theme/common/colors/baseColors.js';
+import { badgeBackground, scrollbarShadow } from '@/vs/platform/theme/common/colors/miscColors.js';
 
 // ----- editor
 

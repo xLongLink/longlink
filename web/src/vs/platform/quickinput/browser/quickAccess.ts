@@ -8,9 +8,9 @@ import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
 import { Event } from '@vswork/core/common/event.js';
 import { Disposable, DisposableStore, IDisposable, isDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { IContextKeyService } from '../../contextkey/common/contextkey.js';
-import { IInstantiationService } from '../../instantiation/common/instantiation.js';
-import { Registry } from '../../registry/common/platform.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 import {
     DefaultQuickAccessFilterValue,
     Extensions,
@@ -19,8 +19,8 @@ import {
     IQuickAccessProvider,
     IQuickAccessProviderDescriptor,
     IQuickAccessRegistry
-} from '../common/quickAccess.js';
-import { IQuickInputService, IQuickPick, IQuickPickItem, ItemActivation } from '../common/quickInput.js';
+} from '@/vs/platform/quickinput/common/quickAccess.js';
+import { IQuickInputService, IQuickPick, IQuickPickItem, ItemActivation } from '@/vs/platform/quickinput/common/quickInput.js';
 
 export class QuickAccessController extends Disposable implements IQuickAccessController {
     private readonly registry = Registry.as<IQuickAccessRegistry>(Extensions.Quickaccess);

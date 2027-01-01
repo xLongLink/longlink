@@ -11,11 +11,11 @@ import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { BINARY_DIFF_EDITOR_ID } from '../../../common/editor.js';
-import { IEditorGroup, IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { BaseBinaryResourceEditor } from './binaryEditor.js';
-import { SideBySideEditor } from './sideBySideEditor.js';
+import { BINARY_DIFF_EDITOR_ID } from '@/vs/workbench/common/editor.js';
+import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { BaseBinaryResourceEditor } from '@/vs/workbench/browser/parts/editor/binaryEditor.js';
+import { SideBySideEditor } from '@/vs/workbench/browser/parts/editor/sideBySideEditor.js';
 
 /**
  * An implementation of editor for diffing binary files like images or videos.

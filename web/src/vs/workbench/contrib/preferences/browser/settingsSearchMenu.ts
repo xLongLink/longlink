@@ -11,7 +11,7 @@ import { localize } from '@vswork/core/nls.js';
 import { SuggestController } from '@vswork/editor/contrib/suggest/browser/suggestController.js';
 import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
 
-import { SuggestEnabledInput } from '../../codeEditor/browser/suggestEnabledInput/suggestEnabledInput.js';
+import { SuggestEnabledInput } from '@/vs/workbench/contrib/codeEditor/browser/suggestEnabledInput/suggestEnabledInput.js';
 import {
     ADVANCED_SETTING_TAG,
     EXTENSION_SETTING_TAG,
@@ -21,7 +21,7 @@ import {
     LANGUAGE_SETTING_TAG,
     MODIFIED_SETTING_TAG,
     POLICY_SETTING_TAG
-} from '../common/preferences.js';
+} from '@/vs/workbench/contrib/preferences/common/preferences.js';
 
 export class SettingsSearchFilterDropdownMenuActionViewItem extends DropdownMenuActionViewItem {
     private readonly suggestController: SuggestController | null;

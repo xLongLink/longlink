@@ -15,7 +15,7 @@ import {
     IOpenExtensionWindowResult,
     IReloadSessionEvent,
     ITerminateSessionEvent
-} from './extensionHostDebug.js';
+} from '@/vs/platform/debug/common/extensionHostDebug.js';
 
 export class ExtensionHostDebugBroadcastChannel<TContext> extends Disposable implements IServerChannel<TContext> {
     static readonly ChannelName = 'extensionhostdebugservice';

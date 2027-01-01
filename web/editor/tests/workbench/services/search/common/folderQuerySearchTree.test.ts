@@ -8,8 +8,8 @@ import assert from 'assert';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { FolderQuerySearchTree } from '../../../../../../src/vs/workbench/services/search/common/folderQuerySearchTree.js';
-import { IFolderQuery } from '../../../../../../src/vs/workbench/services/search/common/search.js';
+import { FolderQuerySearchTree } from '@/vs/workbench/services/search/common/folderQuerySearchTree.js';
+import { IFolderQuery } from '@/vs/workbench/services/search/common/search.js';
 
 suite('FolderQuerySearchTree', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

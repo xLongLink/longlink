@@ -9,7 +9,7 @@ import { KeyChord, KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import { OperatingSystem } from '@vswork/core/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { createUSLayoutResolvedKeybinding } from './keybindingsTestUtils.js';
+import { createUSLayoutResolvedKeybinding } from '@web/editor/tests/platform/keybinding/common/keybindingsTestUtils.js';
 
 suite('KeybindingLabels', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

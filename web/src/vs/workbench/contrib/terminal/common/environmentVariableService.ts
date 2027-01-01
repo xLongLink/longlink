@@ -23,9 +23,9 @@ import {
     serializeEnvironmentVariableCollection
 } from '@vswork/platform/terminal/common/environmentVariableShared.js';
 
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { IEnvironmentVariableCollectionWithPersistence, IEnvironmentVariableService } from './environmentVariable.js';
-import { TerminalStorageKeys } from './terminalStorageKeys.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IEnvironmentVariableCollectionWithPersistence, IEnvironmentVariableService } from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';
+import { TerminalStorageKeys } from '@/vs/workbench/contrib/terminal/common/terminalStorageKeys.js';
 
 interface ISerializableExtensionEnvironmentVariableCollection {
     extensionIdentifier: string;

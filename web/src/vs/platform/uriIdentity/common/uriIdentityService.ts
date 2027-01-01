@@ -14,9 +14,9 @@ import {
     IFileService,
     IFileSystemProviderCapabilitiesChangeEvent,
     IFileSystemProviderRegistrationEvent
-} from '../../files/common/files.js';
-import { InstantiationType, registerSingleton } from '../../instantiation/common/extensions.js';
-import { IUriIdentityService } from './uriIdentity.js';
+} from '@/vs/platform/files/common/files.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 class Entry {
     static _clock = 0;

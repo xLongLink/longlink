@@ -25,13 +25,13 @@ import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetr
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 import { TestNotificationService } from '@vswork/platform/tests/notification/common/testNotificationService.js';
 
-import { MainThreadTreeViews } from '../../../../../src/vs/workbench/api/browser/mainThreadTreeViews.js';
+import { MainThreadTreeViews } from '@/vs/workbench/api/browser/mainThreadTreeViews.js';
 import {
     DataTransferDTO,
     ExtHostTreeViewsShape,
     TreeChildrenGroupDto
-} from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { CustomTreeView, CustomTreeViewDragAndDrop } from '../../../../../src/vs/workbench/browser/parts/views/treeView.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { CustomTreeView, CustomTreeViewDragAndDrop } from '@/vs/workbench/browser/parts/views/treeView.js';
 import {
     Extensions,
     ITreeItem,
@@ -44,11 +44,11 @@ import {
     TreeItemCollapsibleState,
     ViewContainer,
     ViewContainerLocation
-} from '../../../../../src/vs/workbench/common/views.js';
-import { ViewDescriptorService } from '../../../../../src/vs/workbench/services/views/browser/viewDescriptorService.js';
-import { TestViewsService, workbenchInstantiationService } from '../../browser/workbenchTestServices.js';
-import { TestExtensionService } from '../../common/workbenchTestServices.js';
-import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
+} from '@/vs/workbench/common/views.js';
+import { ViewDescriptorService } from '@/vs/workbench/services/views/browser/viewDescriptorService.js';
+import { TestViewsService, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { TestExtensionService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
+import { SingleProxyRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('MainThreadHostTreeView', function () {
     const testTreeViewId = 'testTreeView';

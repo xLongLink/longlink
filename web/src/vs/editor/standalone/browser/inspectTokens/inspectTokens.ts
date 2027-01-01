@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './inspectTokens.css';
+import '@/vs/editor/standalone/browser/inspectTokens/inspectTokens.css';
 import { $, append, reset } from '@vswork/core/browser/dom.js';
 import { CharCode } from '@vswork/core/common/charCode.js';
 import { Color } from '@vswork/core/common/color.js';
@@ -16,29 +16,29 @@ import {
     ICodeEditor,
     IContentWidget,
     IContentWidgetPosition
-} from '../../../browser/editorBrowser.js';
+} from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     EditorContributionInstantiation,
     registerEditorAction,
     registerEditorContribution,
     ServicesAccessor
-} from '../../../browser/editorExtensions.js';
-import { Position } from '../../../common/core/position.js';
-import { IEditorContribution } from '../../../common/editorCommon.js';
-import { FontStyle, StandardTokenType, TokenMetadata } from '../../../common/encodedTokenAttributes.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { FontStyle, StandardTokenType, TokenMetadata } from '@/vs/editor/common/encodedTokenAttributes.js';
 import {
     ILanguageIdCodec,
     IState,
     ITokenizationSupport,
     Token,
     TokenizationRegistry
-} from '../../../common/languages.js';
-import { ILanguageService } from '../../../common/languages/language.js';
-import { NullState, nullTokenize, nullTokenizeEncoded } from '../../../common/languages/nullTokenize.js';
-import { ITextModel } from '../../../common/model.js';
-import { InspectTokensNLS } from '../../../common/standaloneStrings.js';
-import { IStandaloneThemeService } from '../../common/standaloneTheme.js';
+} from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { NullState, nullTokenize, nullTokenizeEncoded } from '@/vs/editor/common/languages/nullTokenize.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { InspectTokensNLS } from '@/vs/editor/common/standaloneStrings.js';
+import { IStandaloneThemeService } from '@/vs/editor/standalone/common/standaloneTheme.js';
 
 class InspectTokensController extends Disposable implements IEditorContribution {
     public static readonly ID = 'editor.contrib.inspectTokens';

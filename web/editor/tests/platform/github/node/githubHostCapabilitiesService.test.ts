@@ -10,12 +10,12 @@ import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/
 import { isCancellationError } from '@vswork/core/common/errors.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { GitHubHostCapabilitiesService } from '../../../../../src/vs/platform/github/common/githubHostCapabilitiesService.js';
-import { GitHubTransport } from '../../../../../src/vs/platform/github/common/githubTransport.js';
-import { TestWarningLogService } from '../../log/common/testWarningLogService.js';
-import { FakeScheduler } from './fakeScheduler.js';
-import { nodeFetch } from './nodeFetch.js';
-import { gitHubGraphQLResponse, gitHubGraphQLStep, ProgrammableGitHubServer } from './programmableGitHubServer.js';
+import { GitHubHostCapabilitiesService } from '@/vs/platform/github/common/githubHostCapabilitiesService.js';
+import { GitHubTransport } from '@/vs/platform/github/common/githubTransport.js';
+import { TestWarningLogService } from '@web/editor/tests/platform/log/common/testWarningLogService.js';
+import { FakeScheduler } from '@web/editor/tests/platform/github/node/fakeScheduler.js';
+import { nodeFetch } from '@web/editor/tests/platform/github/node/nodeFetch.js';
+import { gitHubGraphQLResponse, gitHubGraphQLStep, ProgrammableGitHubServer } from '@web/editor/tests/platform/github/node/programmableGitHubServer.js';
 
 suite('GitHubHostCapabilitiesService', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

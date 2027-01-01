@@ -6,14 +6,14 @@
 import { ProgressBar } from '@vswork/ui/base/progressbar/progressbar.js';
 import { defaultProgressBarStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 
-import { NotebookCellExecutionState } from '../../../common/notebookCommon.js';
+import { NotebookCellExecutionState } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     ICellExecutionStateChangedEvent,
     INotebookExecutionStateService
-} from '../../../common/notebookExecutionStateService.js';
-import { ICellViewModel } from '../../notebookBrowser.js';
-import { CellViewModelStateChangeEvent } from '../../notebookViewEvents.js';
-import { CellContentPart } from '../cellPart.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CellViewModelStateChangeEvent } from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
+import { CellContentPart } from '@/vs/workbench/contrib/notebook/browser/view/cellPart.js';
 
 export class CellProgressBar extends CellContentPart {
     private readonly _progressBar: ProgressBar;

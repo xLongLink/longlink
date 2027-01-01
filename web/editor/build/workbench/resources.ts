@@ -6,10 +6,10 @@
 import * as fs from 'fs';
 import * as path from 'path';
 
-import { copyFile } from '../core/transpile.ts';
+import { copyFile } from '@web/editor/build/core/transpile.ts';
 import { type RawSourceMap, SourceMapConsumer } from 'source-map';
 
-import { rewriteSourceMappingURL } from './source-map-url.ts';
+import { rewriteSourceMappingURL } from '@web/editor/build/workbench/source-map-url.ts';
 
 const uiResources = [
     'vs/workbench/services/themes/media/**/*',

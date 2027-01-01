@@ -14,10 +14,10 @@ import { IExtUri } from '@vswork/core/common/resources.js';
 import * as types from '@vswork/core/common/types.js';
 import { URI, UriComponents } from '@vswork/core/common/uri.js';
 
-import { FileOperation, IFileService } from '../../files/common/files.js';
-import { ILogService } from '../../log/common/log.js';
-import { Registry } from '../../registry/common/platform.js';
-import { Workspace } from '../../workspace/common/workspace.js';
+import { FileOperation, IFileService } from '@/vs/platform/files/common/files.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { Workspace } from '@/vs/platform/workspace/common/workspace.js';
 import {
     addToValueTree,
     ConfigurationTarget,
@@ -34,7 +34,7 @@ import {
     IOverrides,
     removeFromValueTree,
     toValuesTree
-} from './configuration.js';
+} from '@/vs/platform/configuration/common/configuration.js';
 import {
     ConfigurationScope,
     Extensions,
@@ -43,7 +43,7 @@ import {
     IRegisteredConfigurationPropertySchema,
     OVERRIDE_PROPERTY_REGEX,
     overrideIdentifiersFromKey
-} from './configurationRegistry.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
 
 function freeze<T>(data: T): T {
     return Object.isFrozen(data) ? data : objects.deepFreeze(data);

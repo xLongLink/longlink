@@ -7,8 +7,8 @@ import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { IDownloadService } from '@vswork/platform/download/common/download.js';
 
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { MainContext, MainThreadDownloadServiceShape } from '../common/extHost.protocol.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { MainContext, MainThreadDownloadServiceShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadDownloadService)
 export class MainThreadDownloadService extends Disposable implements MainThreadDownloadServiceShape {

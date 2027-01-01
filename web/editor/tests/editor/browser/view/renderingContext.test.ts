@@ -15,10 +15,10 @@ import {
     IViewLines,
     LineVisibleRanges,
     RenderingContext
-} from '../../../../../src/vs/editor/browser/view/renderingContext.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { ViewportData } from '../../../../../src/vs/editor/common/viewLayout/viewLinesViewportData.js';
-import { IViewLayout, Viewport } from '../../../../../src/vs/editor/common/viewModel.js';
+} from '@/vs/editor/browser/view/renderingContext.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
+import { IViewLayout, Viewport } from '@/vs/editor/common/viewModel.js';
 
 suite('RenderingContext', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

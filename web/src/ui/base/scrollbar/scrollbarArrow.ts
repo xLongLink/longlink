@@ -7,7 +7,7 @@ import { TimeoutTimer } from '@vswork/core/common/async.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 import * as dom from '@vswork/core/browser/dom.js';
 import { GlobalPointerMoveMonitor } from '@vswork/core/browser/globalPointerMoveMonitor.js';
-import { Widget } from '../widget.js';
+import { Widget } from '@/ui/base/widget.js';
 
 /**
  * The arrow image size.

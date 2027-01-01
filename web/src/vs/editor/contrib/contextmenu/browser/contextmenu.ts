@@ -23,18 +23,18 @@ import { IKeybindingService } from '@vswork/platform/keybinding/common/keybindin
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 import { isStandaloneEditorWorkspace, IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { ICodeEditor, IEditorMouseEvent, MouseTargetType } from '../../../browser/editorBrowser.js';
+import { ICodeEditor, IEditorMouseEvent, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     EditorContributionInstantiation,
     registerEditorAction,
     registerEditorContribution,
     ServicesAccessor
-} from '../../../browser/editorExtensions.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { IEditorContribution, ScrollType } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { ITextModel } from '../../../common/model.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { IEditorContribution, ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 export class ContextMenuController implements IEditorContribution {
     public static readonly ID = 'editor.contrib.contextmenu';

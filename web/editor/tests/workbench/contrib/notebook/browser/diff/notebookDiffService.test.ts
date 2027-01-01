@@ -16,9 +16,9 @@ import {
     IMainCellDto,
     IOutputDto,
     NotebookCellMetadata
-} from '../../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { matchCellBasedOnSimilarties } from '../../../../../../../src/vs/workbench/contrib/notebook/common/services/notebookCellMatching.js';
-import { NotebookWorker } from '../../../../../../../src/vs/workbench/contrib/notebook/common/services/notebookWebWorker.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { matchCellBasedOnSimilarties } from '@/vs/workbench/contrib/notebook/common/services/notebookCellMatching.js';
+import { NotebookWorker } from '@/vs/workbench/contrib/notebook/common/services/notebookWebWorker.js';
 
 suite('NotebookDiff Diff Service', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -1,18 +1,17 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import { act } from 'react';
-import { expect, it, vi } from 'vitest';
-
-import { mockFetch } from '../../../http';
-import { referencedElement, waitForRender } from '../../../render';
-import { membership, user } from '../../render';
+import { mockFetch } from '@web/tests/http';
+import { membership, user } from '@web/tests/platform/render';
 import {
     base,
     members,
     type OrganizationMemberAccessResponse,
     type UserOrganizationMembership,
     withOrganizationSettings
-} from './settings-fixture';
+} from '@web/tests/platform/routes/orgs/settings-fixture';
+import { referencedElement, waitForRender } from '@web/tests/render';
+import { act } from 'react';
+import { expect, it, vi } from 'vitest';
 
 /** Chooses a member action through its row menu rather than invoking callbacks directly. */
 async function chooseMemberAction(output: HTMLElement, name: string, label: string) {

@@ -6,22 +6,22 @@
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { IApiRequestProvider } from '../client/request.js';
-import { ContentClient } from '../content/contentClient.js';
-import { ActionsClient } from '../core/actionsClient.js';
-import { ChecksClient } from '../core/checksClient.js';
-import { CoreClient } from '../core/coreClient.js';
-import { IssuesClient } from '../core/issuesClient.js';
-import { NotificationsClient } from '../core/notificationsClient.js';
-import { OrganizationsClient } from '../core/organizationsClient.js';
-import { PullRequestsClient } from '../core/pullRequestsClient.js';
-import { RepositoriesClient } from '../core/repositoriesClient.js';
-import { ReviewsClient } from '../core/reviewsClient.js';
-import { SearchClient } from '../core/searchClient.js';
-import { UsersClient } from '../core/usersClient.js';
-import { GistsClient } from '../gists/gistsClient.js';
-import { GitHubAuthorizationContext } from '../githubTypes.js';
-import { IGitHubAccountClient } from './account.js';
+import { IApiRequestProvider } from '@/vs/platform/github/common/client/request.js';
+import { ContentClient } from '@/vs/platform/github/common/content/contentClient.js';
+import { ActionsClient } from '@/vs/platform/github/common/core/actionsClient.js';
+import { ChecksClient } from '@/vs/platform/github/common/core/checksClient.js';
+import { CoreClient } from '@/vs/platform/github/common/core/coreClient.js';
+import { IssuesClient } from '@/vs/platform/github/common/core/issuesClient.js';
+import { NotificationsClient } from '@/vs/platform/github/common/core/notificationsClient.js';
+import { OrganizationsClient } from '@/vs/platform/github/common/core/organizationsClient.js';
+import { PullRequestsClient } from '@/vs/platform/github/common/core/pullRequestsClient.js';
+import { RepositoriesClient } from '@/vs/platform/github/common/core/repositoriesClient.js';
+import { ReviewsClient } from '@/vs/platform/github/common/core/reviewsClient.js';
+import { SearchClient } from '@/vs/platform/github/common/core/searchClient.js';
+import { UsersClient } from '@/vs/platform/github/common/core/usersClient.js';
+import { GistsClient } from '@/vs/platform/github/common/gists/gistsClient.js';
+import { GitHubAuthorizationContext } from '@/vs/platform/github/common/githubTypes.js';
+import { IGitHubAccountClient } from '@/vs/platform/github/common/account/account.js';
 
 interface AccountClientProviders {
     readonly rest: IApiRequestProvider;

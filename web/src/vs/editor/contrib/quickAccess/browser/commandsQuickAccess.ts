@@ -17,7 +17,7 @@ import {
 } from '@vswork/platform/quickinput/browser/commandsQuickAccess.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { IEditor } from '../../../common/editorCommon.js';
+import { IEditor } from '@/vs/editor/common/editorCommon.js';
 
 export abstract class AbstractEditorCommandsQuickAccessProvider extends AbstractCommandsQuickAccessProvider {
     constructor(

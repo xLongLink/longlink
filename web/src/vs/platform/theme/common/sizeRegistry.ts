@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-export * from './sizeUtils.js';
+export * from '@/vs/platform/theme/common/sizeUtils.js';
 
 // Make sure all size files are exported
-export * from './sizes/baseSizes.js';
-export * from './sizes/semanticSizes.js';
+export * from '@/vs/platform/theme/common/sizes/baseSizes.js';
+export * from '@/vs/platform/theme/common/sizes/semanticSizes.js';

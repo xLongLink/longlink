@@ -17,9 +17,9 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { MultiDiffEditorFileListPosition, MultiDiffEditorFileListViewMode } from '../common/multiDiffEditor.js';
-import { MultiDiffEditorFileList } from './multiDiffEditorFileList.js';
-import './media/multiDiffEditorWithFileList.css';
+import { MultiDiffEditorFileListPosition, MultiDiffEditorFileListViewMode } from '@/vs/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
+import { MultiDiffEditorFileList } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorFileList.js';
+import '@/vs/workbench/contrib/multiDiffEditor/browser/media/multiDiffEditorWithFileList.css';
 
 /**
  * Composes a {@link MultiDiffEditorWidget} with a list of its files docked on

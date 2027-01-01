@@ -16,13 +16,13 @@ import { IFileService } from '@vswork/platform/files/common/files.js';
 import { INotificationService } from '@vswork/platform/notification/common/notification.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { AuxiliaryBarMaximizedContext } from '../../../common/contextkeys.js';
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IWorkbenchLayoutService, Parts } from '../../../services/layout/browser/layoutService.js';
-import { ILifecycleService, StartupKind } from '../../../services/lifecycle/common/lifecycle.js';
-import { TerminalCommandId } from '../../terminal/common/terminal.js';
+import { AuxiliaryBarMaximizedContext } from '@/vs/workbench/common/contextkeys.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { ILifecycleService, StartupKind } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { TerminalCommandId } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 
 class StartupEditor {
     constructor(

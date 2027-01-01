@@ -16,10 +16,10 @@ import {
     ICompleteTextAreaWrapper,
     ITextAreaInputHost,
     TextAreaInput
-} from '../../../../../src/vs/editor/browser/controller/editContext/textArea/textAreaEditContextInput.js';
-import { TextAreaState } from '../../../../../src/vs/editor/browser/controller/editContext/textArea/textAreaEditContextState.js';
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { IRecorded, IRecordedEvent, IRecordedTextareaState } from './imeRecordedTypes.js';
+} from '@/vs/editor/browser/controller/editContext/textArea/textAreaEditContextInput.js';
+import { TextAreaState } from '@/vs/editor/browser/controller/editContext/textArea/textAreaEditContextState.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IRecorded, IRecordedEvent, IRecordedTextareaState } from '@web/editor/tests/editor/browser/controller/imeRecordedTypes.js';
 
 suite('TextAreaInput', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

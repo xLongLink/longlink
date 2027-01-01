@@ -10,7 +10,7 @@ import { Event } from '@vswork/core/common/event.js';
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 import { ILayoutOffsetInfo, ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
 
-import { ICodeEditorService } from '../../browser/services/codeEditorService.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
 
 class StandaloneLayoutService implements ILayoutService {
     declare readonly _serviceBrand: undefined;

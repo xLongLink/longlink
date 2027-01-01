@@ -14,9 +14,9 @@ import {
     parseTree,
     ScanError,
     SyntaxKind
-} from '../../../../src/vs/base/common/json.js';
-import { getParseErrorMessage } from '../../../../src/vs/base/common/jsonErrorMessages.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+} from '@/vs/base/common/json.js';
+import { getParseErrorMessage } from '@/vs/base/common/jsonErrorMessages.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 function assertKinds(text: string, ...kinds: SyntaxKind[]): void {
     const scanner = createScanner(text);

@@ -9,13 +9,13 @@ import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
 import * as platform from '@vswork/core/common/platform.js';
 
-import { cloneNotebookCellTextModel } from '../../../common/model/notebookCellTextModel.js';
-import { CellEditType, ICellMoveEdit, SelectionStateType } from '../../../common/notebookCommon.js';
-import { cellRangesToIndexes, ICellRange } from '../../../common/notebookRange.js';
-import { expandCellRangesWithHiddenCells, ICellViewModel, INotebookEditorDelegate } from '../../notebookBrowser.js';
-import { CellViewModelStateChangeEvent } from '../../notebookViewEvents.js';
-import { CellContentPart } from '../cellPart.js';
-import { BaseCellRenderTemplate, INotebookCellList } from '../notebookRenderingCommon.js';
+import { cloneNotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { CellEditType, ICellMoveEdit, SelectionStateType } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { cellRangesToIndexes, ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { expandCellRangesWithHiddenCells, ICellViewModel, INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CellViewModelStateChangeEvent } from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
+import { CellContentPart } from '@/vs/workbench/contrib/notebook/browser/view/cellPart.js';
+import { BaseCellRenderTemplate, INotebookCellList } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
 
 const $ = DOM.$;
 

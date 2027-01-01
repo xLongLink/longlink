@@ -1,13 +1,12 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
+import { base, capacitySession, usage } from '@web/tests/platform/routes/orgs/capacity-fixture';
+import { waitForRender, withMounted } from '@web/tests/render';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
 
 import { ApiErrorContext } from '@/lib/errors';
 import Usage from '@/platform/routes/orgs/usage';
-
-import { waitForRender, withMounted } from '../../../render';
-import { base, capacitySession, usage } from './capacity-fixture';
 
 type Session = ReturnType<typeof capacitySession>;
 

@@ -12,8 +12,8 @@ import { Position } from '@vswork/editor/common/core/position.js';
 import { Range } from '@vswork/editor/common/core/range.js';
 import { ITextModel } from '@vswork/editor/common/model.js';
 
-import { CoverageDetailsModel } from '../../../../../../src/vs/workbench/contrib/testing/browser/codeCoverageDecorations.js';
-import { CoverageDetails, DetailType } from '../../../../../../src/vs/workbench/contrib/testing/common/testTypes.js';
+import { CoverageDetailsModel } from '@/vs/workbench/contrib/testing/browser/codeCoverageDecorations.js';
+import { CoverageDetails, DetailType } from '@/vs/workbench/contrib/testing/common/testTypes.js';
 
 suite('Code Coverage Decorations', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

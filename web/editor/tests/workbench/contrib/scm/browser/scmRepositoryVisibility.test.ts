@@ -11,8 +11,8 @@ import { ContextKeyService } from '@vswork/platform/contextkey/browser/contextKe
 import { RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { ContextKeys } from '../../../../../../src/vs/workbench/contrib/scm/browser/scmViewPane.js';
-import { ISCMProvider, ISCMRepository } from '../../../../../../src/vs/workbench/contrib/scm/common/scm.js';
+import { ContextKeys } from '@/vs/workbench/contrib/scm/browser/scmViewPane.js';
+import { ISCMProvider, ISCMRepository } from '@/vs/workbench/contrib/scm/common/scm.js';
 
 suite('SCM repository visibility context keys', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

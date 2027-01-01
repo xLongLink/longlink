@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { Disposable } from '@vswork/core/common/lifecycle.js';
-import type { IHoverDelegate2 } from './hover.js';
+import type { IHoverDelegate2 } from '@/ui/base/hover/hover.js';
 
 let baseHoverDelegate: IHoverDelegate2 = {
     showInstantHover: () => undefined,

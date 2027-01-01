@@ -12,11 +12,11 @@ import {
     FoldingRange,
     FoldingRangeProvider,
     ProviderResult
-} from '../../../../../../src/vs/editor/common/languages.js';
-import { ITextModel } from '../../../../../../src/vs/editor/common/model.js';
-import { FoldingLimitReporter } from '../../../../../../src/vs/editor/contrib/folding/browser/folding.js';
-import { SyntaxRangeProvider } from '../../../../../../src/vs/editor/contrib/folding/browser/syntaxRangeProvider.js';
-import { createTextModel } from '../../../common/testTextModel.js';
+} from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { FoldingLimitReporter } from '@/vs/editor/contrib/folding/browser/folding.js';
+import { SyntaxRangeProvider } from '@/vs/editor/contrib/folding/browser/syntaxRangeProvider.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
 
 interface IndentRange {
     start: number;

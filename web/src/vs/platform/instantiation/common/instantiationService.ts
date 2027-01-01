@@ -9,16 +9,16 @@ import { Event } from '@vswork/core/common/event.js';
 import { DisposableStore, dispose, IDisposable, isDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { LinkedList } from '@vswork/core/common/linkedList.js';
 
-import { SyncDescriptor, SyncDescriptor0 } from './descriptors.js';
-import { Graph } from './graph.js';
+import { SyncDescriptor, SyncDescriptor0 } from '@/vs/platform/instantiation/common/descriptors.js';
+import { Graph } from '@/vs/platform/instantiation/common/graph.js';
 import {
     _util,
     GetLeadingNonServiceArgs,
     IInstantiationService,
     ServiceIdentifier,
     ServicesAccessor
-} from './instantiation.js';
-import { ServiceCollection } from './serviceCollection.js';
+} from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
 
 // TRACING
 const _enableAllTracing = false;

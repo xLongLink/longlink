@@ -8,7 +8,7 @@ import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Disposable, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
 import { splitLines } from '@vswork/core/common/strings.js';
 import { URI } from '@vswork/core/common/uri.js';
-import './standalone-tokens.css';
+import '@/vs/editor/standalone/browser/standalone-tokens.css';
 import { IMenuItem, MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
 import { CommandsRegistry, ICommandHandler } from '@vswork/platform/commands/common/commands.js';
 import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
@@ -18,26 +18,26 @@ import { IMarker, IMarkerData, IMarkerService } from '@vswork/platform/markers/c
 import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 import { IWebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerService.js';
 
-import { FontMeasurements } from '../../browser/config/fontMeasurements.js';
-import { ICodeEditor } from '../../browser/editorBrowser.js';
-import { EditorCommand, ServicesAccessor } from '../../browser/editorExtensions.js';
-import { ICodeEditorService } from '../../browser/services/codeEditorService.js';
-import { MultiDiffEditorWidget } from '../../browser/widget/multiDiffEditor/multiDiffEditorWidget.js';
-import { ApplyUpdateResult, ConfigurationChangedEvent, EditorOptions } from '../../common/config/editorOptions.js';
-import { EditorZoom } from '../../common/config/editorZoom.js';
-import { BareFontInfo, FontInfo } from '../../common/config/fontInfo.js';
-import { IPosition } from '../../common/core/position.js';
-import { IRange } from '../../common/core/range.js';
-import { EditorType, IDiffEditor } from '../../common/editorCommon.js';
-import * as languages from '../../common/languages.js';
-import { ILanguageService } from '../../common/languages/language.js';
-import { PLAINTEXT_LANGUAGE_ID } from '../../common/languages/modesRegistry.js';
-import { NullState, nullTokenize } from '../../common/languages/nullTokenize.js';
-import { FindMatch, ITextModel, TextModelResolvedOptions } from '../../common/model.js';
-import { IModelService } from '../../common/services/model.js';
-import * as standaloneEnums from '../../common/standalone/standaloneEnums.js';
-import { IStandaloneThemeData, IStandaloneThemeService } from '../common/standaloneTheme.js';
-import { Colorizer, IColorizerElementOptions, IColorizerOptions } from './colorizer.js';
+import { FontMeasurements } from '@/vs/editor/browser/config/fontMeasurements.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorCommand, ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { MultiDiffEditorWidget } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidget.js';
+import { ApplyUpdateResult, ConfigurationChangedEvent, EditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { EditorZoom } from '@/vs/editor/common/config/editorZoom.js';
+import { BareFontInfo, FontInfo } from '@/vs/editor/common/config/fontInfo.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { EditorType, IDiffEditor } from '@/vs/editor/common/editorCommon.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
+import { NullState, nullTokenize } from '@/vs/editor/common/languages/nullTokenize.js';
+import { FindMatch, ITextModel, TextModelResolvedOptions } from '@/vs/editor/common/model.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import * as standaloneEnums from '@/vs/editor/common/standalone/standaloneEnums.js';
+import { IStandaloneThemeData, IStandaloneThemeService } from '@/vs/editor/standalone/common/standaloneTheme.js';
+import { Colorizer, IColorizerElementOptions, IColorizerOptions } from '@/vs/editor/standalone/browser/colorizer.js';
 import {
     createTextModel,
     IActionDescriptor,
@@ -47,14 +47,14 @@ import {
     IStandaloneEditorConstructionOptions,
     StandaloneDiffEditor2,
     StandaloneEditor
-} from './standaloneCodeEditor.js';
-import { IEditorOverrideServices, StandaloneKeybindingService, StandaloneServices } from './standaloneServices.js';
-import { StandaloneThemeService } from './standaloneThemeService.js';
+} from '@/vs/editor/standalone/browser/standaloneCodeEditor.js';
+import { IEditorOverrideServices, StandaloneKeybindingService, StandaloneServices } from '@/vs/editor/standalone/browser/standaloneServices.js';
+import { StandaloneThemeService } from '@/vs/editor/standalone/browser/standaloneThemeService.js';
 import {
     createWebWorker as actualCreateWebWorker,
     IInternalWebWorkerOptions,
     MonacoWebWorker
-} from './standaloneWebWorker.js';
+} from '@/vs/editor/standalone/browser/standaloneWebWorker.js';
 
 /**
  * Create a new editor under `domElement`.

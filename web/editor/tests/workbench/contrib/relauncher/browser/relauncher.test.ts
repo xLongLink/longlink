@@ -30,11 +30,11 @@ import {
 import {
     SettingsChangeRelauncher,
     WorkspaceChangeExtHostRelauncher
-} from '../../../../../../src/vs/workbench/contrib/relauncher/browser/relauncher.contribution.js';
-import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
-import { IExtensionService } from '../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { IHostService } from '../../../../../../src/vs/workbench/services/host/browser/host.js';
-import { IUserDataSyncWorkbenchService } from '../../../../../../src/vs/workbench/services/userDataSync/common/userDataSync.js';
+} from '@/vs/workbench/contrib/relauncher/browser/relauncher.contribution.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IUserDataSyncWorkbenchService } from '@/vs/workbench/services/userDataSync/common/userDataSync.js';
 
 suite('SettingsChangeRelauncher', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

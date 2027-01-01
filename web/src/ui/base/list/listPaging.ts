@@ -10,7 +10,7 @@ import { Event } from '@vswork/core/common/event.js';
 import { Disposable, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
 import { IPagedModel } from '@vswork/core/common/paging.js';
 import { ScrollbarVisibility } from '@vswork/core/common/scrollable.js';
-import './list.css';
+import '@/ui/base/list/list.css';
 import { isActiveElement } from '@vswork/core/browser/dom.js';
 import {
     IListContextMenuEvent,
@@ -19,7 +19,7 @@ import {
     IListMouseEvent,
     IListRenderer,
     IListVirtualDelegate
-} from './list.js';
+} from '@/ui/base/list/list.js';
 import {
     IListAccessibilityProvider,
     IListOptions,
@@ -27,7 +27,7 @@ import {
     IListStyles,
     List,
     TypeNavigationMode
-} from './listWidget.js';
+} from '@/ui/base/list/listWidget.js';
 
 export interface IPagedRenderer<TElement, TTemplateData> extends IListRenderer<TElement, TTemplateData> {
     renderPlaceholder(index: number, templateData: TTemplateData): void;

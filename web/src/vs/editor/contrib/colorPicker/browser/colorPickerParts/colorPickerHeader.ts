@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import '../colorPicker.css';
+import '@/vs/editor/contrib/colorPicker/browser/colorPicker.css';
 import * as dom from '@vswork/core/browser/dom.js';
 import { Color } from '@vswork/core/common/color.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
@@ -11,9 +11,9 @@ import { localize } from '@vswork/core/nls.js';
 import { editorHoverBackground } from '@vswork/platform/theme/common/colorRegistry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ColorPickerModel } from '../colorPickerModel.js';
-import { ColorPickerWidgetType } from '../colorPickerParticipantUtils.js';
-import { CloseButton } from './colorPickerCloseButton.js';
+import { ColorPickerModel } from '@/vs/editor/contrib/colorPicker/browser/colorPickerModel.js';
+import { ColorPickerWidgetType } from '@/vs/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
+import { CloseButton } from '@/vs/editor/contrib/colorPicker/browser/colorPickerParts/colorPickerCloseButton.js';
 
 const $ = dom.$;
 

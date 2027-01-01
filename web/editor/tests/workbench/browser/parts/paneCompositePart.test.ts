@@ -24,20 +24,20 @@ import {
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import sinon from 'sinon';
 
-import { PaneComposite } from '../../../../../src/vs/workbench/browser/panecomposite.js';
-import { CompositeBar } from '../../../../../src/vs/workbench/browser/parts/compositeBar.js';
-import { CompositeBarAction } from '../../../../../src/vs/workbench/browser/parts/compositeBarActions.js';
-import { PanelPart } from '../../../../../src/vs/workbench/browser/parts/panel/panelPart.js';
-import { IViewDescriptorService, ViewContainerLocation } from '../../../../../src/vs/workbench/common/views.js';
-import { ActivityService } from '../../../../../src/vs/workbench/services/activity/browser/activityService.js';
-import { IActivityService } from '../../../../../src/vs/workbench/services/activity/common/activity.js';
+import { PaneComposite } from '@/vs/workbench/browser/panecomposite.js';
+import { CompositeBar } from '@/vs/workbench/browser/parts/compositeBar.js';
+import { CompositeBarAction } from '@/vs/workbench/browser/parts/compositeBarActions.js';
+import { PanelPart } from '@/vs/workbench/browser/parts/panel/panelPart.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { ActivityService } from '@/vs/workbench/services/activity/browser/activityService.js';
+import { IActivityService } from '@/vs/workbench/services/activity/common/activity.js';
 import {
     IWorkbenchLayoutService,
     LayoutSettings,
     Parts,
     Position
-} from '../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
-import { TestLayoutService, workbenchInstantiationService } from '../workbenchTestServices.js';
+} from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { TestLayoutService, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 class TestPaneCompositeLayoutService extends TestLayoutService {
     floatingPanelsEnabled = false;

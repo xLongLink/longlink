@@ -9,7 +9,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { TunnelProtocol } from '@vswork/platform/tunnel/common/tunnel.js';
 
-import { OnPortForward, PortsAttributes } from '../../../../../../src/vs/workbench/services/remote/common/tunnelModel.js';
+import { OnPortForward, PortsAttributes } from '@/vs/workbench/services/remote/common/tunnelModel.js';
 
 suite('PortsAttributes', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

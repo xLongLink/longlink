@@ -6,7 +6,7 @@
 import { Event } from '@vswork/core/common/event.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { AbstractLogger, DEFAULT_LOG_LEVEL, ILogger, ILoggerService, LogLevel } from '../../../../../src/vs/platform/log/common/log.js';
+import { AbstractLogger, DEFAULT_LOG_LEVEL, ILogger, ILoggerService, LogLevel } from '@/vs/platform/log/common/log.js';
 
 class TestTelemetryLogger extends AbstractLogger implements ILogger {
     public logs: string[] = [];

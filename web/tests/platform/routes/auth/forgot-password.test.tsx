@@ -1,15 +1,14 @@
 // @vitest-environment happy-dom
 import userEvent from '@testing-library/user-event';
+import { mockFetch } from '@web/tests/http';
+import { observeAnnouncements } from '@web/tests/platform/routes/auth/announcements';
+import { referencedElement, withMounted } from '@web/tests/render';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
 
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import Page from '@/platform/routes/auth/forgot-password';
-
-import { mockFetch } from '../../../http';
-import { referencedElement, withMounted } from '../../../render';
-import { observeAnnouncements } from './announcements';
 
 function resetRequest() {
     const payloads: unknown[] = [];

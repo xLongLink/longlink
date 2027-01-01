@@ -5,7 +5,7 @@
 
 import { OperatingSystem } from '@vswork/core/common/platform.js';
 
-import { IBrowser } from '../../../../../src/vs/editor/browser/controller/editContext/textArea/textAreaEditContextInput.js';
+import { IBrowser } from '@/vs/editor/browser/controller/editContext/textArea/textAreaEditContextInput.js';
 
 export interface IRecordedTextareaState {
     selectionDirection: 'forward' | 'backward' | 'none';

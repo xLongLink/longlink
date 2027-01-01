@@ -16,7 +16,7 @@ import {
     NotebookRendererEntrypoint,
     NotebookRendererMatch,
     RendererMessagingSpec
-} from './notebookCommon.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 
 class DependencyList {
     private readonly value: ReadonlySet<string>;

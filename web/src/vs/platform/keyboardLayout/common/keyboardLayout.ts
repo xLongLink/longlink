@@ -6,9 +6,9 @@
 import { Event } from '@vswork/core/common/event.js';
 import { ScanCode, ScanCodeUtils } from '@vswork/core/common/keyCodes.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { IKeyboardEvent } from '../../keybinding/common/keybinding.js';
-import { IKeyboardMapper } from './keyboardMapper.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeyboardEvent } from '@/vs/platform/keybinding/common/keybinding.js';
+import { IKeyboardMapper } from '@/vs/platform/keyboardLayout/common/keyboardMapper.js';
 
 export const IKeyboardLayoutService = createDecorator<IKeyboardLayoutService>('keyboardLayoutService');
 

@@ -11,14 +11,14 @@ import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instan
 import { WorkbenchList } from '@vswork/platform/list/browser/listService.js';
 import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { EditorPaneDescriptor, IEditorPaneRegistry } from '../../../browser/editor.js';
-import { ViewPane } from '../../../browser/parts/views/viewPane.js';
-import { ViewPaneContainer } from '../../../browser/parts/views/viewPaneContainer.js';
-import { EditorExtensions, IEditorFactoryRegistry } from '../../../common/editor.js';
-import { Extensions, IViewContainersRegistry, IViewsRegistry, ViewContainerLocation } from '../../../common/views.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { ChatEditor, ChatInput } from './chatEditor.js';
-import { Chat, IChats, title } from './chats.js';
+import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
+import { ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { EditorExtensions, IEditorFactoryRegistry } from '@/vs/workbench/common/editor.js';
+import { Extensions, IViewContainersRegistry, IViewsRegistry, ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { ChatEditor, ChatInput } from '@/vs/workbench/contrib/chats/browser/chatEditor.js';
+import { Chat, IChats, title } from '@/vs/workbench/contrib/chats/browser/chats.js';
 
 const containerId = 'vswork.chats';
 const viewId = 'vswork.chatList';

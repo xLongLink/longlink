@@ -26,17 +26,17 @@ import { INotificationService } from '@vswork/platform/notification/common/notif
 import { IProgress, Progress } from '@vswork/platform/progress/common/progress.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { IBulkEditService } from '../../../browser/services/bulkEditService.js';
-import { Range } from '../../../common/core/range.js';
-import { Selection } from '../../../common/core/selection.js';
-import { LanguageFeatureRegistry } from '../../../common/languageFeatureRegistry.js';
-import * as languages from '../../../common/languages.js';
-import { ITextModel } from '../../../common/model.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { IModelService } from '../../../common/services/model.js';
-import { EditSources } from '../../../common/textModelEditSource.js';
-import { TextModelCancellationTokenSource } from '../../editorState/browser/editorState.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { IBulkEditService } from '@/vs/editor/browser/services/bulkEditService.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { EditSources } from '@/vs/editor/common/textModelEditSource.js';
+import { TextModelCancellationTokenSource } from '@/vs/editor/contrib/editorState/browser/editorState.js';
 import {
     CodeActionFilter,
     CodeActionItem,
@@ -46,7 +46,7 @@ import {
     CodeActionTriggerSource,
     filtersAction,
     mayIncludeActionsOfKind
-} from '../common/types.js';
+} from '@/vs/editor/contrib/codeAction/common/types.js';
 
 export const codeActionCommandId = 'editor.action.codeAction';
 export const quickFixCommandId = 'editor.action.quickFix';

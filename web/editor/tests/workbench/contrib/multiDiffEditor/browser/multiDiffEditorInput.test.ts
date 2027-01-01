@@ -31,17 +31,17 @@ import { instantiateTextModel } from '@vswork/editor/tests/common/testTextModel.
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
 
-import { MultiDiffEditorInput } from '../../../../../../src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.js';
+import { MultiDiffEditorInput } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.js';
 import {
     IMultiDiffSourceResolverService,
     MultiDiffEditorItem
-} from '../../../../../../src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffSourceResolverService.js';
+} from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffSourceResolverService.js';
 import {
     ITextFileEditorModelManager,
     ITextFileService,
     TextFileOperationError,
     TextFileOperationResult
-} from '../../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
+} from '@/vs/workbench/services/textfile/common/textfiles.js';
 
 suite('MultiDiffEditorInput', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

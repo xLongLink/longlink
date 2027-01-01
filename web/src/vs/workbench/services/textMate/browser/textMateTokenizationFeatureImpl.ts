@@ -36,21 +36,21 @@ import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.j
 import { IFontTokenOptions } from '@vswork/platform/theme/common/themeService.js';
 import type { IGrammar, IOnigLib, IRawTheme } from 'vscode-textmate';
 
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
-import { builtinLanguages } from '../../language/common/builtinLanguages.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { builtinLanguages } from '@/vs/workbench/services/language/common/builtinLanguages.js';
 import {
     ITextMateThemingRule,
     IWorkbenchColorTheme,
     IWorkbenchThemeService
-} from '../../themes/common/workbenchThemeService.js';
-import { missingTMGrammarErrorMessage, TMGrammarFactory } from '../common/TMGrammarFactory.js';
-import { ITMSyntaxExtensionPoint } from '../common/TMGrammars.js';
-import { IValidEmbeddedLanguagesMap, IValidGrammarDefinition, IValidTokenTypeMap } from '../common/TMScopeRegistry.js';
-import { ThreadedBackgroundTokenizerFactory } from './backgroundTokenization/threadedBackgroundTokenizerFactory.js';
-import { ITextMateTokenizationService } from './textMateTokenizationFeature.js';
-import { createTextMateWasmOnigLib, getTextMateWasm } from './textMateWasm.js';
-import { TextMateTokenizationSupport } from './tokenizationSupport/textMateTokenizationSupport.js';
-import { TokenizationSupportWithLineLimit } from './tokenizationSupport/tokenizationSupportWithLineLimit.js';
+} from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
+import { missingTMGrammarErrorMessage, TMGrammarFactory } from '@/vs/workbench/services/textMate/common/TMGrammarFactory.js';
+import { ITMSyntaxExtensionPoint } from '@/vs/workbench/services/textMate/common/TMGrammars.js';
+import { IValidEmbeddedLanguagesMap, IValidGrammarDefinition, IValidTokenTypeMap } from '@/vs/workbench/services/textMate/common/TMScopeRegistry.js';
+import { ThreadedBackgroundTokenizerFactory } from '@/vs/workbench/services/textMate/browser/backgroundTokenization/threadedBackgroundTokenizerFactory.js';
+import { ITextMateTokenizationService } from '@/vs/workbench/services/textMate/browser/textMateTokenizationFeature.js';
+import { createTextMateWasmOnigLib, getTextMateWasm } from '@/vs/workbench/services/textMate/browser/textMateWasm.js';
+import { TextMateTokenizationSupport } from '@/vs/workbench/services/textMate/browser/tokenizationSupport/textMateTokenizationSupport.js';
+import { TokenizationSupportWithLineLimit } from '@/vs/workbench/services/textMate/browser/tokenizationSupport/tokenizationSupportWithLineLimit.js';
 
 export class TextMateTokenizationFeature extends Disposable implements ITextMateTokenizationService {
     private static reportTokenizationTimeCounter = { sync: 0, async: 0 };

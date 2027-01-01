@@ -5,7 +5,7 @@
 
 import { registerAction2 } from '@vswork/platform/actions/common/actions.js';
 
-import { EditorContributionInstantiation, registerEditorContribution } from '../../../browser/editorExtensions.js';
+import { EditorContributionInstantiation, registerEditorContribution } from '@/vs/editor/browser/editorExtensions.js';
 import {
     FocusStickyScroll,
     GoToStickyScrollLine,
@@ -13,8 +13,8 @@ import {
     SelectNextStickyScrollLine,
     SelectPreviousStickyScrollLine,
     ToggleStickyScroll
-} from './stickyScrollActions.js';
-import { StickyScrollController } from './stickyScrollController.js';
+} from '@/vs/editor/contrib/stickyScroll/browser/stickyScrollActions.js';
+import { StickyScrollController } from '@/vs/editor/contrib/stickyScroll/browser/stickyScrollController.js';
 
 registerEditorContribution(
     StickyScrollController.ID,

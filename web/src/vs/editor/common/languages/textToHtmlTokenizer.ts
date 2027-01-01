@@ -6,11 +6,11 @@
 import { CharCode } from '@vswork/core/common/charCode.js';
 import * as strings from '@vswork/core/common/strings.js';
 
-import { LanguageId } from '../encodedTokenAttributes.js';
-import { ILanguageIdCodec, IState, ITokenizationSupport, TokenizationRegistry } from '../languages.js';
-import { IViewLineTokens, LineTokens } from '../tokens/lineTokens.js';
-import { ILanguageService } from './language.js';
-import { NullState, nullTokenizeEncoded } from './nullTokenize.js';
+import { LanguageId } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { ILanguageIdCodec, IState, ITokenizationSupport, TokenizationRegistry } from '@/vs/editor/common/languages.js';
+import { IViewLineTokens, LineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { NullState, nullTokenizeEncoded } from '@/vs/editor/common/languages/nullTokenize.js';
 
 export type IReducedTokenizationSupport = Omit<ITokenizationSupport, 'tokenize'>;
 

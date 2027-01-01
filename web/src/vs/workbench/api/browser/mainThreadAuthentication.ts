@@ -26,9 +26,9 @@ import { ISecretStorageService } from '@vswork/platform/secrets/common/secrets.j
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IURLService } from '@vswork/platform/url/common/url.js';
 
-import { IAuthenticationAccessService } from '../../services/authentication/browser/authenticationAccessService.js';
-import { getAuthenticationProviderActivationEvent } from '../../services/authentication/browser/authenticationService.js';
-import { IAuthenticationUsageService } from '../../services/authentication/browser/authenticationUsageService.js';
+import { IAuthenticationAccessService } from '@/vs/workbench/services/authentication/browser/authenticationAccessService.js';
+import { getAuthenticationProviderActivationEvent } from '@/vs/workbench/services/authentication/browser/authenticationService.js';
+import { IAuthenticationUsageService } from '@/vs/workbench/services/authentication/browser/authenticationUsageService.js';
 import {
     AuthenticationSession,
     AuthenticationSessionAccount,
@@ -42,12 +42,12 @@ import {
     IAuthenticationWwwAuthenticateRequest,
     isAuthenticationWwwAuthenticateRequest,
     withoutWorkbenchOnlySessionOptions
-} from '../../services/authentication/common/authentication.js';
-import { IDynamicAuthenticationProviderStorageService } from '../../services/authentication/common/dynamicAuthenticationProviderStorage.js';
-import { ExtensionHostKind } from '../../services/extensions/common/extensionHostKind.js';
-import { ActivationKind, IExtensionService } from '../../services/extensions/common/extensions.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { Dto, Proxied } from '../../services/extensions/common/proxyIdentifier.js';
+} from '@/vs/workbench/services/authentication/common/authentication.js';
+import { IDynamicAuthenticationProviderStorageService } from '@/vs/workbench/services/authentication/common/dynamicAuthenticationProviderStorage.js';
+import { ExtensionHostKind } from '@/vs/workbench/services/extensions/common/extensionHostKind.js';
+import { ActivationKind, IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { Dto, Proxied } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
 import {
     AuthenticationGetSessionOptions,
     AuthenticationInteractiveOptions,
@@ -57,7 +57,7 @@ import {
     IRegisterDynamicAuthenticationProviderDetails,
     MainContext,
     MainThreadAuthenticationShape
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 /** Revives session URIs received from the extension host. */
 export function reviveAuthenticationSession(session: Dto<AuthenticationSession>): AuthenticationSession {

@@ -9,7 +9,7 @@ import { UriComponents } from '@vswork/core/common/uri.js';
 import { FileSystemProviderCapabilities } from '@vswork/platform/files/common/files.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { ExtHostFileSystemInfoShape } from './extHost.protocol.js';
+import { ExtHostFileSystemInfoShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 export class ExtHostFileSystemInfo implements ExtHostFileSystemInfoShape {
     declare readonly _serviceBrand: undefined;

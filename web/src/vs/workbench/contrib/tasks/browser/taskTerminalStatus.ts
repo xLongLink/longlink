@@ -16,17 +16,17 @@ import { MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
 import { spinningLoading } from '@vswork/platform/theme/common/iconRegistry.js';
 import type { IMarker } from '@xterm/xterm';
 
-import { ITerminalInstance } from '../../terminal/browser/terminal.js';
-import { ITerminalStatus } from '../../terminal/common/terminal.js';
-import { AbstractProblemCollector, StartStopProblemCollector } from '../common/problemCollectors.js';
+import { ITerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { ITerminalStatus } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { AbstractProblemCollector, StartStopProblemCollector } from '@/vs/workbench/contrib/tasks/common/problemCollectors.js';
 import {
     ITaskGeneralEvent,
     ITaskProcessEndedEvent,
     ITaskProcessStartedEvent,
     TaskEventKind,
     TaskRunType
-} from '../common/tasks.js';
-import { ITaskService, Task } from '../common/taskService.js';
+} from '@/vs/workbench/contrib/tasks/common/tasks.js';
+import { ITaskService, Task } from '@/vs/workbench/contrib/tasks/common/taskService.js';
 
 interface ITerminalData extends IDisposable {
     terminal: ITerminalInstance;

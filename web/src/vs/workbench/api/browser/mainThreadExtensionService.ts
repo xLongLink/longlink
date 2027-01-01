@@ -20,31 +20,31 @@ import {
     WebSocketRemoteConnection
 } from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
 
-import { IWorkbenchEnvironmentService } from '../../services/environment/common/environmentService.js';
-import { ExtensionHostKind } from '../../services/extensions/common/extensionHostKind.js';
-import { IExtensionDescriptionDelta } from '../../services/extensions/common/extensionHostProtocol.js';
-import { IExtensionHostProxy, IResolveAuthorityResult } from '../../services/extensions/common/extensionHostProxy.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { ExtensionHostKind } from '@/vs/workbench/services/extensions/common/extensionHostKind.js';
+import { IExtensionDescriptionDelta } from '@/vs/workbench/services/extensions/common/extensionHostProtocol.js';
+import { IExtensionHostProxy, IResolveAuthorityResult } from '@/vs/workbench/services/extensions/common/extensionHostProxy.js';
 import {
     ActivationKind,
     ExtensionActivationReason,
     IExtensionService,
     IInternalExtensionService,
     MissingExtensionDependency
-} from '../../services/extensions/common/extensions.js';
+} from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     extHostNamedCustomer,
     IExtHostContext,
     IInternalExtHostContext
-} from '../../services/extensions/common/extHostCustomers.js';
-import { Dto } from '../../services/extensions/common/proxyIdentifier.js';
-import { ITimerService } from '../../services/timer/browser/timerService.js';
+} from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { Dto } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
+import { ITimerService } from '@/vs/workbench/services/timer/browser/timerService.js';
 import {
     ExtHostContext,
     ExtHostExtensionServiceShape,
     MainContext,
     MainThreadExtensionServiceShape
-} from '../common/extHost.protocol.js';
-import { MainThreadExtensionLocks } from './mainThreadExtensionLocks.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { MainThreadExtensionLocks } from '@/vs/workbench/api/browser/mainThreadExtensionLocks.js';
 
 @extHostNamedCustomer(MainContext.MainThreadExtensionService)
 export class MainThreadExtensionService implements MainThreadExtensionServiceShape {

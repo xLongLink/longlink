@@ -6,8 +6,8 @@
 import { UriComponents } from '@vswork/core/common/uri.js';
 import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
 
-import { ITaskExecution } from '../../../contrib/tasks/common/tasks.js';
-import type { Dto } from '../../../services/extensions/common/proxyIdentifier.js';
+import { ITaskExecution } from '@/vs/workbench/contrib/tasks/common/tasks.js';
+import type { Dto } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
 
 export interface ITaskDefinitionDTO {
     type: string;

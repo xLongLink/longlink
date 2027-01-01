@@ -48,9 +48,9 @@ import {
     WorkbenchState
 } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IWorkbenchConfigurationService } from '../../../services/configuration/common/configuration.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { settingsEditIcon, settingsScopeDropDownIcon } from './preferencesIcons.js';
+import { IWorkbenchConfigurationService } from '@/vs/workbench/services/configuration/common/configuration.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { settingsEditIcon, settingsScopeDropDownIcon } from '@/vs/workbench/contrib/preferences/browser/preferencesIcons.js';
 
 export class FolderSettingsActionViewItem extends BaseActionViewItem {
     private _folder: IWorkspaceFolder | null;

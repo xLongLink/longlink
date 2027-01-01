@@ -34,31 +34,31 @@ import {
 } from '@vswork/platform/userInteraction/browser/userInteractionService.js';
 import sinon from 'sinon';
 
-import { ICodeEditor } from '../../../../../src/vs/editor/browser/editorBrowser.js';
-import { DiffEditorWidget } from '../../../../../src/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
-import { IDiffProviderFactoryService } from '../../../../../src/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
-import { RefCounted } from '../../../../../src/vs/editor/browser/widget/diffEditor/utils.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { DiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
+import { IDiffProviderFactoryService } from '@/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
+import { RefCounted } from '@/vs/editor/browser/widget/diffEditor/utils.js';
 import {
     DiffItemSource,
     IDocumentDiffItem,
     IMultiDiffEditorModel
-} from '../../../../../src/vs/editor/browser/widget/multiDiffEditor/model.js';
+} from '@/vs/editor/browser/widget/multiDiffEditor/model.js';
 import {
     getMultiDiffEditorVariantConfiguration,
     multiDiffEditorVariants
-} from '../../../../../src/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorOptions.js';
-import { MultiDiffEditorWidget } from '../../../../../src/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidget.js';
-import { IWorkbenchUIElementFactory } from '../../../../../src/vs/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
-import { EditorOption, IDiffEditorOptions } from '../../../../../src/vs/editor/common/config/editorOptions.js';
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { IDocumentDiff, IDocumentDiffProvider } from '../../../../../src/vs/editor/common/diff/documentDiffProvider.js';
-import { DetailedLineRangeMapping } from '../../../../../src/vs/editor/common/diff/rangeMapping.js';
-import { EditorContextKeys } from '../../../../../src/vs/editor/common/editorContextKeys.js';
-import { MULTI_DIFF_EDITOR_SYNC_SPLIT_VIEW_SETTING } from '../../../../../src/vs/editor/common/multiDiffEditor.js';
-import { instantiateTextModel } from '../../common/testTextModel.js';
-import { TestDiffProviderFactoryService } from '../diff/testDiffProviderFactoryService.js';
-import { createCodeEditorServices } from '../testCodeEditor.js';
+} from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorOptions.js';
+import { MultiDiffEditorWidget } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidget.js';
+import { IWorkbenchUIElementFactory } from '@/vs/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
+import { EditorOption, IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IDocumentDiff, IDocumentDiffProvider } from '@/vs/editor/common/diff/documentDiffProvider.js';
+import { DetailedLineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { MULTI_DIFF_EDITOR_SYNC_SPLIT_VIEW_SETTING } from '@/vs/editor/common/multiDiffEditor.js';
+import { instantiateTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
+import { TestDiffProviderFactoryService } from '@web/editor/tests/editor/browser/diff/testDiffProviderFactoryService.js';
+import { createCodeEditorServices } from '@web/editor/tests/editor/browser/testCodeEditor.js';
 
 suite('MultiDiffEditorWidget', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

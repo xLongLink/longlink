@@ -14,18 +14,18 @@ import {
     IOverlayWidget,
     IOverlayWidgetPosition,
     MouseTargetType
-} from '../../../browser/editorBrowser.js';
-import { getEditorMarkdownSanitizerConfig } from '../../../browser/editorMarkdownSanitizer.js';
-import { ConfigurationChangedEvent, EditorOption } from '../../../common/config/editorOptions.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { getEditorMarkdownSanitizerConfig } from '@/vs/editor/browser/editorMarkdownSanitizer.js';
+import { ConfigurationChangedEvent, EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import {
     GlyphHoverComputer,
     GlyphHoverComputerOptions,
     IHoverMessage,
     LaneOrLineNumber
-} from './glyphHoverComputer.js';
-import { HoverOperation, HoverResult, HoverStartMode } from './hoverOperation.js';
-import { IHoverWidget } from './hoverTypes.js';
-import { isMousePositionWithinElement } from './hoverUtils.js';
+} from '@/vs/editor/contrib/hover/browser/glyphHoverComputer.js';
+import { HoverOperation, HoverResult, HoverStartMode } from '@/vs/editor/contrib/hover/browser/hoverOperation.js';
+import { IHoverWidget } from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
+import { isMousePositionWithinElement } from '@/vs/editor/contrib/hover/browser/hoverUtils.js';
 
 const $ = dom.$;
 

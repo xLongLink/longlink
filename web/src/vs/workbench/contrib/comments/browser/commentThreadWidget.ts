@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/review.css';
+import '@/vs/workbench/contrib/comments/browser/media/review.css';
 import * as dom from '@vswork/core/browser/dom.js';
 import { DomScrollableElement } from '@vswork/ui/base/scrollbar/scrollableElement.js';
 import { Emitter } from '@vswork/core/common/event.js';
@@ -22,20 +22,20 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 import { IMarkdownRendererExtraOptions } from '@vswork/platform/markdown/browser/markdownRenderer.js';
 
-import { registerNavigableContainer } from '../../../browser/actions/widgetNavigationCommands.js';
-import { AccessibilityVerbositySettingId } from '../../accessibility/browser/accessibilityConfiguration.js';
-import { AccessibilityCommandId } from '../../accessibility/common/accessibilityCommands.js';
-import { ICellRange } from '../../notebook/common/notebookRange.js';
-import { CommentContextKeys } from '../common/commentContextKeys.js';
-import { COMMENTS_SECTION, ICommentsConfiguration } from '../common/commentsConfiguration.js';
-import { ICommentThreadWidget } from '../common/commentThreadWidget.js';
-import { CommentMenus } from './commentMenus.js';
-import { CommentReply } from './commentReply.js';
-import { ICommentService } from './commentService.js';
-import { CommentThreadAdditionalActions } from './commentThreadAdditionalActions.js';
-import { CommentThreadBody } from './commentThreadBody.js';
-import { CommentThreadHeader, ICommentThreadCollapseActionPresentation } from './commentThreadHeader.js';
-import { LayoutableEditor } from './simpleCommentEditor.js';
+import { registerNavigableContainer } from '@/vs/workbench/browser/actions/widgetNavigationCommands.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { AccessibilityCommandId } from '@/vs/workbench/contrib/accessibility/common/accessibilityCommands.js';
+import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { CommentContextKeys } from '@/vs/workbench/contrib/comments/common/commentContextKeys.js';
+import { COMMENTS_SECTION, ICommentsConfiguration } from '@/vs/workbench/contrib/comments/common/commentsConfiguration.js';
+import { ICommentThreadWidget } from '@/vs/workbench/contrib/comments/common/commentThreadWidget.js';
+import { CommentMenus } from '@/vs/workbench/contrib/comments/browser/commentMenus.js';
+import { CommentReply } from '@/vs/workbench/contrib/comments/browser/commentReply.js';
+import { ICommentService } from '@/vs/workbench/contrib/comments/browser/commentService.js';
+import { CommentThreadAdditionalActions } from '@/vs/workbench/contrib/comments/browser/commentThreadAdditionalActions.js';
+import { CommentThreadBody } from '@/vs/workbench/contrib/comments/browser/commentThreadBody.js';
+import { CommentThreadHeader, ICommentThreadCollapseActionPresentation } from '@/vs/workbench/contrib/comments/browser/commentThreadHeader.js';
+import { LayoutableEditor } from '@/vs/workbench/contrib/comments/browser/simpleCommentEditor.js';
 
 export const COMMENTEDITOR_DECORATION_KEY = 'commenteditordecoration';
 

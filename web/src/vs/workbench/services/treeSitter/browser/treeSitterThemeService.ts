@@ -6,8 +6,8 @@
 import { derived, IObservable, IReader, observableFromEvent } from '@vswork/core/common/observable.js';
 import { ITreeSitterThemeService } from '@vswork/editor/common/services/treeSitter/treeSitterThemeService.js';
 
-import { ColorThemeData, findMetadata } from '../../themes/common/colorThemeData.js';
-import { IWorkbenchThemeService } from '../../themes/common/workbenchThemeService.js';
+import { ColorThemeData, findMetadata } from '@/vs/workbench/services/themes/common/colorThemeData.js';
+import { IWorkbenchThemeService } from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
 
 export class TreeSitterThemeService implements ITreeSitterThemeService {
     _serviceBrand: undefined;

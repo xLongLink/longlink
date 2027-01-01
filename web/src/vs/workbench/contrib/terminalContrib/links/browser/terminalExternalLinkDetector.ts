@@ -5,9 +5,9 @@
 
 import type { IBufferLine, Terminal } from '@xterm/xterm';
 
-import { ITerminalExternalLinkProvider } from '../../../terminal/browser/terminal.js';
-import { ITerminalLinkDetector, ITerminalSimpleLink, OmitFirstArg } from './links.js';
-import { TerminalLinkLine } from './terminalLinkHelpers.js';
+import { ITerminalExternalLinkProvider } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { ITerminalLinkDetector, ITerminalSimpleLink, OmitFirstArg } from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';
+import { TerminalLinkLine } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkHelpers.js';
 
 export class TerminalExternalLinkDetector implements ITerminalLinkDetector {
     readonly maxLinkLength = 2000;

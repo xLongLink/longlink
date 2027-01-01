@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/editordroptarget.css';
+import '@/vs/workbench/browser/parts/editor/media/editordroptarget.css';
 import { DataTransfers } from '@vswork/core/browser/dnd.js';
 import {
     $,
@@ -40,9 +40,9 @@ import { activeContrastBorder } from '@vswork/platform/theme/common/colorRegistr
 import { IThemeService, Themable } from '@vswork/platform/theme/common/themeService.js';
 import { isTemporaryWorkspace, IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { EditorInputCapabilities, IEditorIdentifier, IUntypedEditorInput } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { EDITOR_DRAG_AND_DROP_BACKGROUND } from '../../../common/theme.js';
+import { EditorInputCapabilities, IEditorIdentifier, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { EDITOR_DRAG_AND_DROP_BACKGROUND } from '@/vs/workbench/common/theme.js';
 import {
     GroupDirection,
     IEditorDropTargetDelegate,
@@ -50,8 +50,8 @@ import {
     IEditorGroupsService,
     IMergeGroupOptions,
     MergeGroupMode
-} from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     DraggedEditorGroupIdentifier,
     DraggedEditorIdentifier,
@@ -63,16 +63,16 @@ import {
     PASS_THROUGH_MODIFIER_LABEL,
     registerPassThroughDropTarget,
     ResourcesDropHandler
-} from '../../dnd.js';
+} from '@/vs/workbench/browser/dnd.js';
 import {
     DEFAULT_EDITOR_MIN_DIMENSIONS,
     GroupTransferKind,
     IEditorGroupsView,
     IEditorGroupView,
     prepareMoveCopyEditors
-} from './editor.js';
-import { getPartName } from './editorPartActions.js';
-import { getEditorsTransferVeto, showEditorTransferVeto } from './editorTransferVeto.js';
+} from '@/vs/workbench/browser/parts/editor/editor.js';
+import { getPartName } from '@/vs/workbench/browser/parts/editor/editorPartActions.js';
+import { getEditorsTransferVeto, showEditorTransferVeto } from '@/vs/workbench/browser/parts/editor/editorTransferVeto.js';
 
 interface IDropOperation {
     splitDirection?: GroupDirection;

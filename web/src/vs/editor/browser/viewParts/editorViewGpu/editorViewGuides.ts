@@ -26,10 +26,10 @@ import {
     editorBracketPairGuideBackground4,
     editorBracketPairGuideBackground5,
     editorBracketPairGuideBackground6
-} from '../../../common/core/editorColorRegistry.js';
-import { BracketPairGuidesClassNames } from '../../../common/model/guidesTextModelPart.js';
-import { IndentGuide } from '../../../common/textModelGuides.js';
-import { BracketGuideInput } from './editorViewTypes.js';
+} from '@/vs/editor/common/core/editorColorRegistry.js';
+import { BracketPairGuidesClassNames } from '@/vs/editor/common/model/guidesTextModelPart.js';
+import { IndentGuide } from '@/vs/editor/common/textModelGuides.js';
+import { BracketGuideInput } from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewTypes.js';
 
 export class EditorViewBracketGuideColors {
     private readonly _colors = new Map<string, Color | undefined>();

@@ -5,7 +5,7 @@
 
 import { BugIndicatingError } from '@vswork/core/common/errors.js';
 
-import { OffsetRange } from '../../../common/core/ranges/offsetRange.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
 
 export type CompressedVirtualizedItemVisibility = 'before' | 'visible' | 'after';
 

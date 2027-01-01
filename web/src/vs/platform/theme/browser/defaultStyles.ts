@@ -121,7 +121,7 @@ import {
     treeIndentGuidesStroke,
     widgetBorder,
     widgetShadow
-} from '../common/colorRegistry.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
 
 export type IStyleOverride<T> = { [P in keyof T]?: ColorIdentifier | undefined };
 

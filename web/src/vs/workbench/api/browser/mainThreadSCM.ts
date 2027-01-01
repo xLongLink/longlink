@@ -36,8 +36,8 @@ import {
     historyItemBaseRefColor,
     historyItemRefColor,
     historyItemRemoteRefColor
-} from '../../contrib/scm/browser/scmHistory.js';
-import { ISCMArtifact, ISCMArtifactGroup, ISCMArtifactProvider } from '../../contrib/scm/common/artifact.js';
+} from '@/vs/workbench/contrib/scm/browser/scmHistory.js';
+import { ISCMArtifact, ISCMArtifactGroup, ISCMArtifactProvider } from '@/vs/workbench/contrib/scm/common/artifact.js';
 import {
     ISCMHistoryItem,
     ISCMHistoryItemChange,
@@ -45,8 +45,8 @@ import {
     ISCMHistoryItemRefsChangeEvent,
     ISCMHistoryOptions,
     ISCMHistoryProvider
-} from '../../contrib/scm/common/history.js';
-import { IQuickDiffService } from '../../contrib/scm/common/quickDiff.js';
+} from '@/vs/workbench/contrib/scm/common/history.js';
+import { IQuickDiffService } from '@/vs/workbench/contrib/scm/common/quickDiff.js';
 import {
     IInputValidation,
     InputValidationType,
@@ -58,8 +58,8 @@ import {
     ISCMResourceGroup,
     ISCMService,
     ISCMViewService
-} from '../../contrib/scm/common/scm.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+} from '@/vs/workbench/contrib/scm/common/scm.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     ExtHostContext,
     ExtHostSCMShape,
@@ -71,7 +71,7 @@ import {
     SCMHistoryItemRefsChangeEventDto,
     SCMProviderFeatures,
     SCMRawResourceSplices
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 function getIconFromIconDto(
     iconDto?: UriComponents | { light: UriComponents; dark: UriComponents } | ThemeIcon

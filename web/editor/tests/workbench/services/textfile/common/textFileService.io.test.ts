@@ -22,14 +22,14 @@ import {
     UTF16be_BOM,
     UTF16le,
     UTF16le_BOM
-} from '../../../../../../src/vs/workbench/services/textfile/common/encoding.js';
+} from '@/vs/workbench/services/textfile/common/encoding.js';
 import {
     ITextFileService,
     snapshotToString,
     stringToSnapshot,
     TextFileOperationError,
     TextFileOperationResult
-} from '../../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
+} from '@/vs/workbench/services/textfile/common/textfiles.js';
 
 export interface Params {
     setup(): Promise<{ service: ITextFileService; testDir: string }>;

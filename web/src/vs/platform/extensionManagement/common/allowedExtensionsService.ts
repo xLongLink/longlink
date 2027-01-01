@@ -9,15 +9,15 @@ import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { isBoolean, isObject, isUndefined } from '@vswork/core/common/types.js';
 import * as nls from '@vswork/core/nls.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { ExtensionType, IExtension, TargetPlatform } from '../../extensions/common/extensions.js';
-import { IProductService } from '../../product/common/productService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ExtensionType, IExtension, TargetPlatform } from '@/vs/platform/extensions/common/extensions.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
 import {
     AllowedExtensionsConfigKey,
     AllowedExtensionsConfigValueType,
     IAllowedExtensionsService,
     IGalleryExtension
-} from './extensionManagement.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
 
 function isGalleryExtension(extension: unknown): extension is IGalleryExtension {
     return (extension as IGalleryExtension).type === 'gallery';

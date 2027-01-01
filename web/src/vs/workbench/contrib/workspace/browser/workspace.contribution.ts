@@ -5,7 +5,7 @@
 
 import { asPromise } from '@vswork/core/common/async.js';
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/workspaceTrustEditor.css';
+import '@/vs/workbench/contrib/workspace/browser/media/workspaceTrustEditor.css';
 import { Codicon } from '@vswork/core/common/codicons.js';
 import { IMarkdownString, MarkdownString } from '@vswork/core/common/htmlContent.js';
 import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
@@ -52,38 +52,38 @@ import {
     WorkspaceTrustUriResponse
 } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { EditorPaneDescriptor, IEditorPaneRegistry } from '../../../browser/editor.js';
-import { securityConfigurationNodeBase } from '../../../common/configuration.js';
+import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
+import { securityConfigurationNodeBase } from '@/vs/workbench/common/configuration.js';
 import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { EditorExtensions, IEditorFactoryRegistry, IEditorSerializer } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IBannerItem, IBannerService } from '../../../services/banner/browser/bannerService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IHostService } from '../../../services/host/browser/host.js';
-import { IPreferencesService } from '../../../services/preferences/common/preferences.js';
-import { IRemoteAgentService } from '../../../services/remote/common/remoteAgentService.js';
+} from '@/vs/workbench/common/contributions.js';
+import { EditorExtensions, IEditorFactoryRegistry, IEditorSerializer } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IBannerItem, IBannerService } from '@/vs/workbench/services/banner/browser/bannerService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import {
     IStatusbarEntry,
     IStatusbarEntryAccessor,
     IStatusbarService,
     StatusbarAlignment
-} from '../../../services/statusbar/browser/statusbar.js';
-import { WorkspaceTrustEditorInput } from '../../../services/workspaces/browser/workspaceTrustEditorInput.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { WorkspaceTrustEditorInput } from '@/vs/workbench/services/workspaces/browser/workspaceTrustEditorInput.js';
 import {
     WORKSPACE_TRUST_BANNER,
     WORKSPACE_TRUST_EMPTY_WINDOW,
     WORKSPACE_TRUST_ENABLED,
     WORKSPACE_TRUST_STARTUP_PROMPT,
     WORKSPACE_TRUST_UNTRUSTED_FILES
-} from '../../../services/workspaces/common/workspaceTrust.js';
-import { WORKSPACE_TRUST_SETTING_TAG } from '../../preferences/common/preferences.js';
-import { MANAGE_TRUST_COMMAND_ID, WorkspaceTrustContext } from '../common/workspace.js';
-import { shieldIcon, WorkspaceTrustEditor } from './workspaceTrustEditor.js';
+} from '@/vs/workbench/services/workspaces/common/workspaceTrust.js';
+import { WORKSPACE_TRUST_SETTING_TAG } from '@/vs/workbench/contrib/preferences/common/preferences.js';
+import { MANAGE_TRUST_COMMAND_ID, WorkspaceTrustContext } from '@/vs/workbench/contrib/workspace/common/workspace.js';
+import { shieldIcon, WorkspaceTrustEditor } from '@/vs/workbench/contrib/workspace/browser/workspaceTrustEditor.js';
 
 const BANNER_RESTRICTED_MODE = 'workbench.banner.restrictedMode';
 const STARTUP_PROMPT_SHOWN_KEY = 'workspace.trust.startupPrompt.shown';

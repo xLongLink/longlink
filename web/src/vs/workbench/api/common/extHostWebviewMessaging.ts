@@ -5,7 +5,7 @@
 
 import { VSBuffer } from '@vswork/core/common/buffer.js';
 
-import * as extHostProtocol from './extHost.protocol.js';
+import * as extHostProtocol from '@/vs/workbench/api/common/extHost.protocol.js';
 
 class ArrayBufferSet {
     public readonly buffers: ArrayBufferLike[] = [];

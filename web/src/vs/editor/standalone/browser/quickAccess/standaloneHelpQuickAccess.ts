@@ -7,7 +7,7 @@ import { HelpQuickAccessProvider } from '@vswork/platform/quickinput/browser/hel
 import { Extensions, IQuickAccessRegistry } from '@vswork/platform/quickinput/common/quickAccess.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { QuickHelpNLS } from '../../../common/standaloneStrings.js';
+import { QuickHelpNLS } from '@/vs/editor/common/standaloneStrings.js';
 
 Registry.as<IQuickAccessRegistry>(Extensions.Quickaccess).registerQuickAccessProvider({
     ctor: HelpQuickAccessProvider,

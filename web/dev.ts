@@ -1,5 +1,6 @@
-import { develop } from './editor/build/develop';
-import platform from './src/platform/index.html';
+import { develop } from '@web/editor/build/develop';
+
+import platform from '@/platform/index.html';
 
 const editor = await develop();
 const server = Bun.serve({

@@ -47,12 +47,12 @@ import {
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IHostService } from '../../../services/host/browser/host.js';
-import { IWorkspaceEditingService } from '../../../services/workspaces/common/workspaceEditing.js';
-import { ExplorerItem } from '../common/explorerModel.js';
-import { IFilesConfiguration, UndoConfirmLevel, VIEW_ID } from '../common/files.js';
-import { IExplorerService } from './files.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IWorkspaceEditingService } from '@/vs/workbench/services/workspaces/common/workspaceEditing.js';
+import { ExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
+import { IFilesConfiguration, UndoConfirmLevel, VIEW_ID } from '@/vs/workbench/contrib/files/common/files.js';
+import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
 
 //#region Browser File Upload (drag and drop, input element)
 

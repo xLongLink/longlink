@@ -10,11 +10,11 @@ import { matchesScheme, Schemas } from '@vswork/core/common/network.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { ISandboxNetworkRestrictions } from '../../sandbox/common/sandboxSettingsResolutionHelper.js';
-import { extractDomainFromUri, isDomainAllowed } from './domainMatcher.js';
-import { AgentNetworkDomainSettingId } from './settings.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ISandboxNetworkRestrictions } from '@/vs/platform/sandbox/common/sandboxSettingsResolutionHelper.js';
+import { extractDomainFromUri, isDomainAllowed } from '@/vs/platform/networkFilter/common/domainMatcher.js';
+import { AgentNetworkDomainSettingId } from '@/vs/platform/networkFilter/common/settings.js';
 
 export const IAgentNetworkFilterService = createDecorator<IAgentNetworkFilterService>('agentNetworkFilterService');
 

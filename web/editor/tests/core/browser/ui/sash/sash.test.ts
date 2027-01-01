@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { Orientation, Sash } from '../../../../../../src/ui/base/sash/sash.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
+import { Orientation, Sash } from '@/ui/base/sash/sash.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('Sash', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

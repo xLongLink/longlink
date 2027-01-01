@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { asPromise } from '@vswork/core/common/async.js';
-import './media/bannerpart.css';
+import '@/vs/workbench/browser/parts/banner/media/bannerpart.css';
 import { asCSSUrl } from '@vswork/core/browser/cssValue.js';
 import { $, addDisposableListener, append, clearNode, EventType, isHTMLElement } from '@vswork/core/browser/dom.js';
 import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
@@ -28,10 +28,10 @@ import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { widgetClose } from '@vswork/platform/theme/common/iconRegistry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { BannerFocused } from '../../../common/contextkeys.js';
-import { IBannerItem, IBannerService } from '../../../services/banner/browser/bannerService.js';
-import { IWorkbenchLayoutService, Parts } from '../../../services/layout/browser/layoutService.js';
-import { Part } from '../../part.js';
+import { BannerFocused } from '@/vs/workbench/common/contextkeys.js';
+import { IBannerItem, IBannerService } from '@/vs/workbench/services/banner/browser/bannerService.js';
+import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { Part } from '@/vs/workbench/browser/part.js';
 
 // Banner Part
 

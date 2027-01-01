@@ -21,8 +21,8 @@ import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instan
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { API_OPEN_EDITOR_COMMAND_ID } from '../../../browser/parts/editor/editorCommands.js';
-import { TreeView, TreeViewPane } from '../../../browser/parts/views/treeView.js';
+import { API_OPEN_EDITOR_COMMAND_ID } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
+import { TreeView, TreeViewPane } from '@/vs/workbench/browser/parts/views/treeView.js';
 import {
     Extensions,
     ITreeItem,
@@ -32,7 +32,7 @@ import {
     TreeItemCollapsibleState,
     TreeViewItemHandleArg,
     ViewContainer
-} from '../../../common/views.js';
+} from '@/vs/workbench/common/views.js';
 import {
     ChangeType,
     EDIT_SESSIONS_DATA_VIEW_ID,
@@ -41,7 +41,7 @@ import {
     EDIT_SESSIONS_TITLE,
     EditSession,
     IEditSessionsStorageService
-} from '../common/editSessions.js';
+} from '@/vs/workbench/contrib/editSessions/common/editSessions.js';
 
 const EDIT_SESSIONS_COUNT_KEY = 'editSessionsCount';
 const EDIT_SESSIONS_COUNT_CONTEXT_KEY = new RawContextKey<number>(EDIT_SESSIONS_COUNT_KEY, 0);

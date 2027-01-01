@@ -25,7 +25,7 @@ import {
     defineComponentFixture,
     defineThemedFixtureGroup,
     registerWorkbenchServices
-} from '../fixtureUtils.js';
+} from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
 import '@vswork/ui/base/hover/hoverWidget.css';
 import '@vswork/platform/actionWidget/browser/actionWidget.css';

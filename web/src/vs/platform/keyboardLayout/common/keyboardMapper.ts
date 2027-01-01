@@ -5,7 +5,7 @@
 
 import { Keybinding, ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
 
-import { IKeyboardEvent } from '../../keybinding/common/keybinding.js';
+import { IKeyboardEvent } from '@/vs/platform/keybinding/common/keybinding.js';
 
 export interface IKeyboardMapper {
     dumpDebugInfo(): string;

@@ -8,24 +8,24 @@ import { IMouseEvent } from '@vswork/core/browser/mouseEvent.js';
 import { KeyCode } from '@vswork/core/common/keyCodes.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { isMacintosh } from '@vswork/core/common/platform.js';
-import './dnd.css';
+import '@/vs/editor/contrib/dnd/browser/dnd.css';
 import {
     ICodeEditor,
     IEditorMouseEvent,
     IMouseTarget,
     IPartialEditorMouseEvent,
     MouseTargetType
-} from '../../../browser/editorBrowser.js';
-import { EditorContributionInstantiation, registerEditorContribution } from '../../../browser/editorExtensions.js';
-import { CodeEditorWidget } from '../../../browser/widget/codeEditor/codeEditorWidget.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { Selection } from '../../../common/core/selection.js';
-import { CursorChangeReason } from '../../../common/cursorEvents.js';
-import { IEditorContribution, IEditorDecorationsCollection, ScrollType } from '../../../common/editorCommon.js';
-import { ModelDecorationOptions } from '../../../common/model/textModel.js';
-import { DragAndDropCommand } from './dragAndDropCommand.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { EditorContributionInstantiation, registerEditorContribution } from '@/vs/editor/browser/editorExtensions.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { CursorChangeReason } from '@/vs/editor/common/cursorEvents.js';
+import { IEditorContribution, IEditorDecorationsCollection, ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
+import { DragAndDropCommand } from '@/vs/editor/contrib/dnd/browser/dragAndDropCommand.js';
 
 function hasTriggerModifier(e: IKeyboardEvent | IMouseEvent): boolean {
     if (isMacintosh) {

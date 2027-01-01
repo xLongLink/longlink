@@ -15,11 +15,11 @@ import { createDecorator } from '@vswork/platform/instantiation/common/instantia
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import * as vscode from 'vscode';
 
-import { ExtHostDocumentsAndEditorsShape, IDocumentsAndEditorsDelta, MainContext } from './extHost.protocol.js';
-import { ExtHostDocumentData } from './extHostDocumentData.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
-import { ExtHostTextEditor } from './extHostTextEditor.js';
-import * as typeConverters from './extHostTypeConverters.js';
+import { ExtHostDocumentsAndEditorsShape, IDocumentsAndEditorsDelta, MainContext } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostDocumentData } from '@/vs/workbench/api/common/extHostDocumentData.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
+import { ExtHostTextEditor } from '@/vs/workbench/api/common/extHostTextEditor.js';
+import * as typeConverters from '@/vs/workbench/api/common/extHostTypeConverters.js';
 
 class Reference<T> {
     private _count = 0;

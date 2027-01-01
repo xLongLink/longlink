@@ -5,7 +5,7 @@
 
 import { CharCode } from '@vswork/core/common/charCode.js';
 
-import { CursorColumns } from '../core/cursorColumns.js';
+import { CursorColumns } from '@/vs/editor/common/core/cursorColumns.js';
 
 export const enum Direction {
     Left,

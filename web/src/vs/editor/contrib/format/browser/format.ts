@@ -21,29 +21,29 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { IProgress } from '@vswork/platform/progress/common/progress.js';
 
-import { IActiveCodeEditor, isCodeEditor } from '../../../browser/editorBrowser.js';
-import { ServicesAccessor } from '../../../browser/editorExtensions.js';
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { Selection } from '../../../common/core/selection.js';
-import { ScrollType } from '../../../common/editorCommon.js';
-import { LanguageFeatureRegistry } from '../../../common/languageFeatureRegistry.js';
+import { IActiveCodeEditor, isCodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
 import {
     DocumentFormattingEditProvider,
     DocumentRangeFormattingEditProvider,
     FormattingOptions,
     TextEdit
-} from '../../../common/languages.js';
-import { ITextModel } from '../../../common/model.js';
-import { IEditorWorkerService } from '../../../common/services/editorWorker.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { IResolvedTextEditorModel, ITextModelService } from '../../../common/services/resolverService.js';
+} from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
 import {
     CodeEditorStateFlag,
     EditorStateCancellationTokenSource,
     TextModelCancellationTokenSource
-} from '../../editorState/browser/editorState.js';
-import { FormattingEdit } from './formattingEdit.js';
+} from '@/vs/editor/contrib/editorState/browser/editorState.js';
+import { FormattingEdit } from '@/vs/editor/contrib/format/browser/formattingEdit.js';
 
 export function getRealAndSyntheticDocumentFormattersOrdered(
     documentFormattingEditProvider: LanguageFeatureRegistry<DocumentFormattingEditProvider>,

@@ -15,7 +15,7 @@ import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
+} from '@/vs/workbench/common/contributions.js';
 
 export class ToggleMultiCursorModifierAction extends Action2 {
     static readonly ID = 'workbench.action.toggleMultiCursorModifier';

@@ -21,20 +21,20 @@ import { IProgressService, ProgressLocation } from '@vswork/platform/progress/co
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     IFileOperationUndoRedoInfo,
     IWorkingCopyFileOperationParticipant,
     IWorkingCopyFileService,
     SourceTargetPair
-} from '../../services/workingCopy/common/workingCopyFileService.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
 import {
     ExtHostContext,
     ExtHostFileSystemEventServiceShape,
     MainContext,
     MainThreadFileSystemEventServiceShape
-} from '../common/extHost.protocol.js';
-import { reviveWorkspaceEditDto } from './mainThreadBulkEdits.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { reviveWorkspaceEditDto } from '@/vs/workbench/api/browser/mainThreadBulkEdits.js';
 
 @extHostNamedCustomer(MainContext.MainThreadFileSystemEventService)
 export class MainThreadFileSystemEventService implements MainThreadFileSystemEventServiceShape {

@@ -5,7 +5,7 @@
 
 import { mapValues } from '@vswork/core/common/objects.js';
 
-import { TestResultState } from './testTypes.js';
+import { TestResultState } from '@/vs/workbench/contrib/testing/common/testTypes.js';
 
 export type TreeStateNode = { statusNode: true; state: TestResultState; priority: number };
 

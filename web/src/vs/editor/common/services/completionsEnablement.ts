@@ -8,7 +8,7 @@ import { URI } from '@vswork/core/common/uri.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import product from '@vswork/platform/product/common/product.js';
 
-import { ITextResourceConfigurationService } from './textResourceConfiguration.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
 
 /**
  * Get the completions enablement setting name from product configuration.

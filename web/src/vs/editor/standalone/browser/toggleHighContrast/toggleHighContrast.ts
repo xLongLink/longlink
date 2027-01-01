@@ -5,16 +5,16 @@
 
 import { isDark, isHighContrast } from '@vswork/platform/theme/common/theme.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorAction, registerEditorAction, ServicesAccessor } from '../../../browser/editorExtensions.js';
-import { ToggleHighContrastNLS } from '../../../common/standaloneStrings.js';
-import { IStandaloneThemeService } from '../../common/standaloneTheme.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorAction, registerEditorAction, ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { ToggleHighContrastNLS } from '@/vs/editor/common/standaloneStrings.js';
+import { IStandaloneThemeService } from '@/vs/editor/standalone/common/standaloneTheme.js';
 import {
     HC_BLACK_THEME_NAME,
     HC_LIGHT_THEME_NAME,
     VS_DARK_THEME_NAME,
     VS_LIGHT_THEME_NAME
-} from '../standaloneThemeService.js';
+} from '@/vs/editor/standalone/browser/standaloneThemeService.js';
 
 class ToggleHighContrast extends EditorAction {
     private _originalThemeName: string | null;

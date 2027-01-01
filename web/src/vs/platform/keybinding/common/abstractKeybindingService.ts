@@ -14,14 +14,14 @@ import { KeyCode } from '@vswork/core/common/keyCodes.js';
 import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
 import * as nls from '@vswork/core/nls.js';
 
-import { ICommandService } from '../../commands/common/commands.js';
-import { IContext, IContextKeyService, IContextKeyServiceTarget } from '../../contextkey/common/contextkey.js';
-import { ILogService } from '../../log/common/log.js';
-import { INotificationService, IStatusHandle } from '../../notification/common/notification.js';
-import { ITelemetryService } from '../../telemetry/common/telemetry.js';
-import { IKeybindingService, IKeyboardEvent, KeybindingsSchemaContribution } from './keybinding.js';
-import { KeybindingResolver, NoMatchingKb, ResolutionResult, ResultKind } from './keybindingResolver.js';
-import { ResolvedKeybindingItem } from './resolvedKeybindingItem.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IContext, IContextKeyService, IContextKeyServiceTarget } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { INotificationService, IStatusHandle } from '@/vs/platform/notification/common/notification.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IKeybindingService, IKeyboardEvent, KeybindingsSchemaContribution } from '@/vs/platform/keybinding/common/keybinding.js';
+import { KeybindingResolver, NoMatchingKb, ResolutionResult, ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
+import { ResolvedKeybindingItem } from '@/vs/platform/keybinding/common/resolvedKeybindingItem.js';
 
 interface CurrentChord {
     keypress: string;

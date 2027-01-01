@@ -19,9 +19,9 @@ import {
     TabInputKind,
     TabModelOperationKind,
     TabOperation
-} from './extHost.protocol.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
-import * as typeConverters from './extHostTypeConverters.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
+import * as typeConverters from '@/vs/workbench/api/common/extHostTypeConverters.js';
 import {
     ChatEditorTabInput,
     CustomEditorTabInput,
@@ -34,7 +34,7 @@ import {
     TextMultiDiffTabInput,
     TextTabInput,
     WebviewEditorTabInput
-} from './extHostTypes.js';
+} from '@/vs/workbench/api/common/extHostTypes.js';
 
 export interface IExtHostEditorTabs extends IExtHostEditorTabsShape {
     readonly _serviceBrand: undefined;

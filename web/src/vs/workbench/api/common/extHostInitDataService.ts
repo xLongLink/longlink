@@ -5,7 +5,7 @@
 
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IExtensionHostInitData } from '../../services/extensions/common/extensionHostProtocol.js';
+import { IExtensionHostInitData } from '@/vs/workbench/services/extensions/common/extensionHostProtocol.js';
 
 export const IExtHostInitDataService = createDecorator<IExtHostInitDataService>('IExtHostInitDataService');
 

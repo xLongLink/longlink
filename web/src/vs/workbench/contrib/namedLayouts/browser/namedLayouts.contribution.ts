@@ -36,27 +36,27 @@ import { IStorageService, StorageScope } from '@vswork/platform/storage/common/s
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 import { hasNativeContextMenu, MenuSettings } from '@vswork/platform/window/common/window.js';
 
-import { ToggleSidebarVisibilityAction } from '../../../browser/actions/layoutActions.js';
-import { LayoutDensityMenu } from '../../../browser/actions/layoutDensityActions.js';
-import { ToggleAuxiliaryBarAction } from '../../../browser/parts/auxiliarybar/auxiliaryBarActions.js';
-import { TogglePanelAction } from '../../../browser/parts/panel/panelActions.js';
-import { workbenchConfigurationNodeBase } from '../../../common/configuration.js';
+import { ToggleSidebarVisibilityAction } from '@/vs/workbench/browser/actions/layoutActions.js';
+import { LayoutDensityMenu } from '@/vs/workbench/browser/actions/layoutDensityActions.js';
+import { ToggleAuxiliaryBarAction } from '@/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarActions.js';
+import { TogglePanelAction } from '@/vs/workbench/browser/parts/panel/panelActions.js';
+import { workbenchConfigurationNodeBase } from '@/vs/workbench/common/configuration.js';
 import {
     IsAuxiliaryWindowContext,
     LayoutModeContext,
     PanelVisibleContext,
     SecondarySideBarVisibleContext,
     SideBarVisibleContext
-} from '../../../common/contextkeys.js';
+} from '@/vs/workbench/common/contextkeys.js';
 import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { IWorkbenchConfigurationService } from '../../../services/configuration/common/configuration.js';
-import { LayoutSettings } from '../../../services/layout/browser/layoutService.js';
-import { IPaneCompositePartService } from '../../../services/panecomposite/browser/panecomposite.js';
-import { LayoutSettingsFileSystemProvider } from './layoutSettingsFileSystemProvider.js';
+} from '@/vs/workbench/common/contributions.js';
+import { IWorkbenchConfigurationService } from '@/vs/workbench/services/configuration/common/configuration.js';
+import { LayoutSettings } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { LayoutSettingsFileSystemProvider } from '@/vs/workbench/contrib/namedLayouts/browser/layoutSettingsFileSystemProvider.js';
 import {
     ActiveNamedLayoutContext,
     DEFAULT_NAMED_LAYOUT_ID,
@@ -65,13 +65,13 @@ import {
     INamedLayoutsService,
     NAMED_LAYOUTS_ENABLED_SETTING,
     NamedLayoutsEnabledContext
-} from './namedLayouts.js';
+} from '@/vs/workbench/contrib/namedLayouts/browser/namedLayouts.js';
 import {
     applyNamedLayoutSettingsAtStartup,
     NamedLayoutSettingsStore,
     NamedLayoutsService,
     shareProfilePinnedViewContainersUnlessNamedLayoutActive
-} from './namedLayoutsService.js';
+} from '@/vs/workbench/contrib/namedLayouts/browser/namedLayoutsService.js';
 
 Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Configuration).registerConfiguration({
     ...workbenchConfigurationNodeBase,

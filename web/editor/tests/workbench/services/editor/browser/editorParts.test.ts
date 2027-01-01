@@ -28,17 +28,17 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import { MockScopableContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { EditorPaneDescriptor, IEditorPaneRegistry } from '../../../../../../src/vs/workbench/browser/editor.js';
-import { AuxiliaryEditorPartImpl } from '../../../../../../src/vs/workbench/browser/parts/editor/auxiliaryEditorPart.js';
+import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
+import { AuxiliaryEditorPartImpl } from '@/vs/workbench/browser/parts/editor/auxiliaryEditorPart.js';
 import {
     IEditorGroupView,
     IEditorGroupViewOptions,
     IEditorPartsView
-} from '../../../../../../src/vs/workbench/browser/parts/editor/editor.js';
-import { EditorPane } from '../../../../../../src/vs/workbench/browser/parts/editor/editorPane.js';
-import { EditorPart } from '../../../../../../src/vs/workbench/browser/parts/editor/editorPart.js';
-import { PART_GRID_CLASS } from '../../../../../../src/vs/workbench/browser/parts/editor/partGridClass.js';
-import { EditorGroupLockActionsHiddenContext } from '../../../../../../src/vs/workbench/common/contextkeys.js';
+} from '@/vs/workbench/browser/parts/editor/editor.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
+import { EditorPart } from '@/vs/workbench/browser/parts/editor/editorPart.js';
+import { PART_GRID_CLASS } from '@/vs/workbench/browser/parts/editor/partGridClass.js';
+import { EditorGroupLockActionsHiddenContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     EditorCloseContext,
     EditorExtensions,
@@ -46,9 +46,9 @@ import {
     IEditorFactoryRegistry,
     IEditorOpenContext,
     IEditorSerializer
-} from '../../../../../../src/vs/workbench/common/editor.js';
-import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { IAuxiliaryWindowService } from '../../../../../../src/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IAuxiliaryWindowService } from '@/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
 import {
     GroupDirection,
     GroupsOrder,
@@ -57,18 +57,18 @@ import {
     IEditorPart,
     IEditorWorkingSet,
     IEditorWorkingSetOptions
-} from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IHostService } from '../../../../../../src/vs/workbench/services/host/browser/host.js';
-import { IWorkbenchLayoutService } from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
-import { UntitledTextEditorInput } from '../../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
-import { IUntitledTextEditorService } from '../../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorService.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { UntitledTextEditorInput } from '@/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
+import { IUntitledTextEditorService } from '@/vs/workbench/services/untitled/common/untitledTextEditorService.js';
 import {
     createEditorParts,
     registerTestEditor,
     TestEditorParts,
     TestFileEditorInput,
     workbenchInstantiationService
-} from '../../../browser/workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 /**
  * An editor part that is created by someone else than the editor parts

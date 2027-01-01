@@ -12,16 +12,16 @@ import { Categories } from '@vswork/platform/action/common/actionCommonCategorie
 import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
 import { IsDevelopmentContext } from '@vswork/platform/contextkey/common/contextkeys.js';
 
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     getNotebookEditorFromEditorPane,
     INotebookViewCellsUpdateEvent,
     INotebookViewZone,
     INotebookViewZoneChangeAccessor
-} from '../notebookBrowser.js';
-import { NotebookCellListView } from '../view/notebookCellListView.js';
-import { ICoordinatesConverter } from '../view/notebookRenderingCommon.js';
-import { CellViewModel } from '../viewModel/notebookViewModelImpl.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookCellListView } from '@/vs/workbench/contrib/notebook/browser/view/notebookCellListView.js';
+import { ICoordinatesConverter } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
+import { CellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
 
 const invalidFunc = () => {
     throw new Error(`Invalid notebook view zone change accessor`);

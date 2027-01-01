@@ -8,8 +8,8 @@ import assert from 'assert';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { Memento } from '../../../../src/vs/workbench/common/memento.js';
-import { TestStorageService } from './workbenchTestServices.js';
+import { Memento } from '@/vs/workbench/common/memento.js';
+import { TestStorageService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('Memento', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

@@ -20,15 +20,15 @@ import {
     IConfigurationService
 } from '@vswork/platform/configuration/common/configuration.js';
 
-import { NotebookTextModel } from '../common/model/notebookTextModel.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     InteractiveWindowCollapseCodeCells,
     NotebookCellDefaultCollapseConfig,
     NotebookCellInternalMetadata,
     NotebookSetting,
     ShowCellStatusBarType
-} from '../common/notebookCommon.js';
-import { INotebookExecutionStateService } from '../common/notebookExecutionStateService.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
 
 const SCROLLABLE_ELEMENT_PADDING_TOP = 18;
 

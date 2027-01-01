@@ -64,7 +64,7 @@ import {
     EditorPartMultipleEditorGroupsContext,
     EditorTabsVisibleContext,
     IsTopRightEditorGroupContext
-} from '../../../common/contextkeys.js';
+} from '@/vs/workbench/common/contextkeys.js';
 import {
     EditorCloseContext,
     EditorInputWithOptions,
@@ -73,11 +73,11 @@ import {
     IEditorPartOptions,
     IEditorPartOptionsChangeEvent,
     SideBySideEditor
-} from '../../../common/editor.js';
-import { ISerializedEditorGroupModel, isSerializedEditorGroupModel } from '../../../common/editor/editorGroupModel.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { EDITOR_GROUP_BORDER, EDITOR_PANE_BACKGROUND } from '../../../common/theme.js';
-import { findGroup } from '../../../services/editor/common/editorGroupFinder.js';
+} from '@/vs/workbench/common/editor.js';
+import { ISerializedEditorGroupModel, isSerializedEditorGroupModel } from '@/vs/workbench/common/editor/editorGroupModel.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { EDITOR_GROUP_BORDER, EDITOR_PANE_BACKGROUND } from '@/vs/workbench/common/theme.js';
+import { findGroup } from '@/vs/workbench/services/editor/common/editorGroupFinder.js';
 import {
     EditorGroupLayout,
     GroupActivationReason,
@@ -94,9 +94,9 @@ import {
     IFindGroupScope,
     IMergeGroupOptions,
     MergeGroupMode
-} from '../../../services/editor/common/editorGroupsService.js';
-import { SIDE_GROUP } from '../../../services/editor/common/editorService.js';
-import { IHostService } from '../../../services/host/browser/host.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import {
     getFloatingEditorVerticalMargins,
     getFloatingEditorVerticalOuterEdges,
@@ -105,9 +105,9 @@ import {
     IWorkbenchLayoutService,
     Parts,
     Position
-} from '../../../services/layout/browser/layoutService.js';
-import { CompositeDragAndDropObserver } from '../../dnd.js';
-import { Part } from '../../part.js';
+} from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { CompositeDragAndDropObserver } from '@/vs/workbench/browser/dnd.js';
+import { Part } from '@/vs/workbench/browser/part.js';
 import {
     getEditorPartOptions,
     GroupTransferKind,
@@ -117,10 +117,10 @@ import {
     IEditorPartCreationOptions,
     IEditorPartsView,
     impactsEditorPartOptions
-} from './editor.js';
-import { EditorDropTarget } from './editorDropTarget.js';
-import { EditorGroupView } from './editorGroupView.js';
-import { getGroupTransferVeto } from './editorTransferVeto.js';
+} from '@/vs/workbench/browser/parts/editor/editor.js';
+import { EditorDropTarget } from '@/vs/workbench/browser/parts/editor/editorDropTarget.js';
+import { EditorGroupView } from '@/vs/workbench/browser/parts/editor/editorGroupView.js';
+import { getGroupTransferVeto } from '@/vs/workbench/browser/parts/editor/editorTransferVeto.js';
 
 /**
  * The width (in pixels) of each visible editor card border when the

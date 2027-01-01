@@ -15,11 +15,11 @@ import {
     ComputedStateCache,
     IComputedStateAndDurationAccessor,
     refreshComputedState
-} from '../../common/getComputedState.js';
-import { TestId } from '../../common/testId.js';
-import { TestResultItemChangeReason } from '../../common/testResult.js';
-import { ITestResultService } from '../../common/testResultService.js';
-import { ITestService } from '../../common/testService.js';
+} from '@/vs/workbench/contrib/testing/common/getComputedState.js';
+import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
+import { TestResultItemChangeReason } from '@/vs/workbench/contrib/testing/common/testResult.js';
+import { ITestResultService } from '@/vs/workbench/contrib/testing/common/testResultService.js';
+import { ITestService } from '@/vs/workbench/contrib/testing/common/testService.js';
 import {
     applyTestItemUpdate,
     InternalTestItem,
@@ -28,7 +28,7 @@ import {
     TestItemExpandState,
     TestResultState,
     TestsDiff
-} from '../../common/testTypes.js';
+} from '@/vs/workbench/contrib/testing/common/testTypes.js';
 import {
     getChildrenForParent,
     ITestTreeProjection,
@@ -36,8 +36,8 @@ import {
     testIdentityProvider,
     TestItemTreeElement,
     TestTreeErrorMessage
-} from './index.js';
-import { isCollapsedInSerializedTestTree, ISerializedTestTreeCollapseState } from './testingViewState.js';
+} from '@/vs/workbench/contrib/testing/browser/explorerProjections/index.js';
+import { isCollapsedInSerializedTestTree, ISerializedTestTreeCollapseState } from '@/vs/workbench/contrib/testing/browser/explorerProjections/testingViewState.js';
 
 const computedStateAccessor: IComputedStateAndDurationAccessor<TreeTestItemElement> = {
     getCache: (i) => i.computedStateCache,

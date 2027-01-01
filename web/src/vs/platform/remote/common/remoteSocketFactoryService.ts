@@ -6,8 +6,8 @@
 import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { ISocket } from '@vswork/core/parts/ipc/common/ipc.net.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { RemoteConnection, RemoteConnectionOfType, RemoteConnectionType } from './remoteAuthorityResolver.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { RemoteConnection, RemoteConnectionOfType, RemoteConnectionType } from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
 
 export const IRemoteSocketFactoryService = createDecorator<IRemoteSocketFactoryService>('remoteSocketFactoryService');
 

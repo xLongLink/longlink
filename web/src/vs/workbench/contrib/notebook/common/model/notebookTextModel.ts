@@ -29,8 +29,8 @@ import {
     UndoRedoGroup
 } from '@vswork/platform/undoRedo/common/undoRedo.js';
 
-import { ILanguageDetectionService } from '../../../../services/languageDetection/common/languageDetectionWorkerService.js';
-import { SnapshotContext } from '../../../../services/workingCopy/common/fileWorkingCopy.js';
+import { ILanguageDetectionService } from '@/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
+import { SnapshotContext } from '@/vs/workbench/services/workingCopy/common/fileWorkingCopy.js';
 import {
     CellEditType,
     CellUri,
@@ -58,12 +58,12 @@ import {
     NullablePartialNotebookCellInternalMetadata,
     NullablePartialNotebookCellMetadata,
     TransientOptions
-} from '../notebookCommon.js';
-import { INotebookExecutionStateService } from '../notebookExecutionStateService.js';
-import { INotebookLoggingService } from '../notebookLoggingService.js';
-import { CellMetadataEdit, MoveCellEdit, SpliceCellsEdit } from './cellEdit.js';
-import { NotebookCellOutputTextModel } from './notebookCellOutputTextModel.js';
-import { NotebookCellTextModel } from './notebookCellTextModel.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { CellMetadataEdit, MoveCellEdit, SpliceCellsEdit } from '@/vs/workbench/contrib/notebook/common/model/cellEdit.js';
+import { NotebookCellOutputTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellOutputTextModel.js';
+import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
 
 class StackOperation implements IWorkspaceUndoRedoElement {
     type: UndoRedoElementType.Workspace;

@@ -27,9 +27,9 @@ import {
     ViewContainer,
     ViewContainerLocation,
     ViewContainerLocationToString
-} from '../../../../../../src/vs/workbench/common/views.js';
-import { ViewDescriptorService } from '../../../../../../src/vs/workbench/services/views/browser/viewDescriptorService.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
+} from '@/vs/workbench/common/views.js';
+import { ViewDescriptorService } from '@/vs/workbench/services/views/browser/viewDescriptorService.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 const ViewsRegistry = Registry.as<IViewsRegistry>(ViewContainerExtensions.ViewsRegistry);
 const ViewContainersRegistry = Registry.as<IViewContainersRegistry>(ViewContainerExtensions.ViewContainersRegistry);

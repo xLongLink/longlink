@@ -9,10 +9,10 @@ import * as dom from '@vswork/core/browser/dom.js';
 import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
 import { GlobalPointerMoveMonitor } from '@vswork/core/browser/globalPointerMoveMonitor.js';
 import { StandardWheelEvent } from '@vswork/core/browser/mouseEvent.js';
-import { Widget } from '../widget.js';
-import { ScrollbarArrow, ScrollbarArrowOptions } from './scrollbarArrow.js';
-import { ScrollbarState } from './scrollbarState.js';
-import { ScrollbarVisibilityController } from './scrollbarVisibilityController.js';
+import { Widget } from '@/ui/base/widget.js';
+import { ScrollbarArrow, ScrollbarArrowOptions } from '@/ui/base/scrollbar/scrollbarArrow.js';
+import { ScrollbarState } from '@/ui/base/scrollbar/scrollbarState.js';
+import { ScrollbarVisibilityController } from '@/ui/base/scrollbar/scrollbarVisibilityController.js';
 
 /**
  * The orthogonal distance to the slider at which dragging "resets". This implements "snapping"

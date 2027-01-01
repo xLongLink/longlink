@@ -14,7 +14,7 @@ import { TestInstantiationService } from '@vswork/platform/tests/instantiation/c
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentityService.js';
 
-import { FilterOptions } from '../../../../../../src/vs/workbench/contrib/markers/browser/markersFilterOptions.js';
+import { FilterOptions } from '@/vs/workbench/contrib/markers/browser/markersFilterOptions.js';
 
 suite('MarkersFilterOptions', () => {
     let instantiationService: TestInstantiationService;

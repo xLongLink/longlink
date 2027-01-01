@@ -14,18 +14,18 @@ import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@vswork/cor
 import { FileOperation } from '@vswork/platform/files/common/files.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { TextFileEditorModel } from '../../../../../../src/vs/workbench/services/textfile/common/textFileEditorModel.js';
-import { TextFileEditorModelManager } from '../../../../../../src/vs/workbench/services/textfile/common/textFileEditorModelManager.js';
+import { TextFileEditorModel } from '@/vs/workbench/services/textfile/common/textFileEditorModel.js';
+import { TextFileEditorModelManager } from '@/vs/workbench/services/textfile/common/textFileEditorModelManager.js';
 import {
     ICopyOperation,
     WorkingCopyFileOperationCancellationError
-} from '../../../../../../src/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
 import {
     ITestTextFileEditorModelManager,
     TestServiceAccessor,
     workbenchInstantiationService
-} from '../../../browser/workbenchTestServices.js';
-import { TestWorkingCopy } from '../../../common/workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { TestWorkingCopy } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('WorkingCopyFileService', () => {
     const disposables = new DisposableStore();

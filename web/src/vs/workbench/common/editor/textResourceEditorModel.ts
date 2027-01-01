@@ -8,8 +8,8 @@ import { ILanguageService } from '@vswork/editor/common/languages/language.js';
 import { IModelService } from '@vswork/editor/common/services/model.js';
 import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
 
-import { ILanguageDetectionService } from '../../services/languageDetection/common/languageDetectionWorkerService.js';
-import { BaseTextEditorModel } from './textEditorModel.js';
+import { ILanguageDetectionService } from '@/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
+import { BaseTextEditorModel } from '@/vs/workbench/common/editor/textEditorModel.js';
 
 /**
  * An editor model for in-memory, readonly text content that

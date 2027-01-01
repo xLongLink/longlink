@@ -18,8 +18,8 @@ import { ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
 import { MutableDisposable } from '@vswork/core/common/lifecycle.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 
-import { IKeybindingService } from '../../keybinding/common/keybinding.js';
-import { ITelemetryService } from '../../telemetry/common/telemetry.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 import {
     ActionListItemKind,
     IActionListCloseAnimation,
@@ -28,17 +28,17 @@ import {
     IActionListItemHover,
     IActionListItemInlineToggle,
     IActionListOptions
-} from './actionList.js';
-import { IActionWidgetService } from './actionWidget.js';
+} from '@/vs/platform/actionWidget/browser/actionList.js';
+import { IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
 import {
     ACTION_WIDGET_DROPDOWN_MOTION_CLASS,
     ACTION_WIDGET_DROPDOWN_MOTION_CLOSING_CLASS
-} from './actionWidgetMotion.js';
+} from '@/vs/platform/actionWidget/browser/actionWidgetMotion.js';
 
 export {
     ACTION_WIDGET_DROPDOWN_MOTION_CLASS,
     ACTION_WIDGET_DROPDOWN_MOTION_CLOSING_CLASS
-} from './actionWidgetMotion.js';
+} from '@/vs/platform/actionWidget/browser/actionWidgetMotion.js';
 
 export const actionWidgetDropdownCloseAnimation: IActionListCloseAnimation = {
     className: ACTION_WIDGET_DROPDOWN_MOTION_CLOSING_CLASS,

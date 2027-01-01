@@ -1,4 +1,7 @@
 // @vitest-environment happy-dom
+import { mockFetch } from '@web/tests/http';
+import { membership, user } from '@web/tests/platform/render';
+import { waitForRender, withMounted } from '@web/tests/render';
 import { act } from 'react';
 import { Route, Routes } from 'react-router';
 import { expect, it, vi } from 'vitest';
@@ -7,10 +10,6 @@ import Authenticated from '@/platform/layouts/authenticated';
 import OrganizationAccess from '@/platform/layouts/organization-access';
 import PlatformRoot from '@/platform/root';
 import Settings from '@/platform/routes/orgs/settings';
-
-import { mockFetch } from '../http';
-import { waitForRender, withMounted } from '../render';
-import { membership, user } from './render';
 
 const base = `/api/v1/organizations/${membership.organization.id}`;
 

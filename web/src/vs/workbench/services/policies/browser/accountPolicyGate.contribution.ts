@@ -5,9 +5,9 @@
 
 import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { IAccountPolicyGateService, whenAccountPolicySettled } from '../common/accountPolicyService.js';
-import { AccountPolicyGateContribution } from './accountPolicyGateContribution.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { IAccountPolicyGateService, whenAccountPolicySettled } from '@/vs/workbench/services/policies/common/accountPolicyService.js';
+import { AccountPolicyGateContribution } from '@/vs/workbench/services/policies/browser/accountPolicyGateContribution.js';
 
 registerWorkbenchContribution2(
     AccountPolicyGateContribution.ID,

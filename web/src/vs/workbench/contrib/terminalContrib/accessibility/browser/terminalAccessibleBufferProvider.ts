@@ -19,13 +19,13 @@ import {
     isFullTerminalCommand
 } from '@vswork/platform/terminal/common/capabilities/commandDetection/terminalCommand.js';
 
-import { AccessibilityVerbositySettingId } from '../../../accessibility/browser/accessibilityConfiguration.js';
-import { ITerminalInstance, ITerminalService } from '../../../terminal/browser/terminal.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { ITerminalInstance, ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import {
     TerminalAccessibilitySettingId,
     TerminalAccessibleViewPreserveCursorPosition
-} from '../common/terminalAccessibilityConfiguration.js';
-import { BufferContentTracker } from './bufferContentTracker.js';
+} from '@/vs/workbench/contrib/terminalContrib/accessibility/common/terminalAccessibilityConfiguration.js';
+import { BufferContentTracker } from '@/vs/workbench/contrib/terminalContrib/accessibility/browser/bufferContentTracker.js';
 
 export class TerminalAccessibleBufferProvider extends Disposable implements IAccessibleViewContentProvider {
     readonly id = AccessibleViewProviderId.Terminal;

@@ -23,8 +23,8 @@ import { IKeyMods, IQuickInputService } from '@vswork/platform/quickinput/common
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 
-import { IWorkbenchEditorConfiguration } from '../../../../common/editor.js';
-import { IEditorService, SIDE_GROUP } from '../../../../services/editor/common/editorService.js';
+import { IWorkbenchEditorConfiguration } from '@/vs/workbench/common/editor.js';
+import { IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
 
 export class GotoLineQuickAccessProvider extends AbstractGotoLineQuickAccessProvider {
     protected readonly onDidActiveTextEditorControlChange: Event<void>;

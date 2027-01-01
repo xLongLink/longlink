@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { StableEditorScrollState } from '../../../browser/stableEditorScroll.js';
-import { EditOperation, ISingleEditOperation } from '../../../common/core/editOperation.js';
-import { Range } from '../../../common/core/range.js';
-import { TextEdit } from '../../../common/languages.js';
-import { EndOfLineSequence } from '../../../common/model.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { StableEditorScrollState } from '@/vs/editor/browser/stableEditorScroll.js';
+import { EditOperation, ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { TextEdit } from '@/vs/editor/common/languages.js';
+import { EndOfLineSequence } from '@/vs/editor/common/model.js';
 
 export class FormattingEdit {
     private static _handleEolEdits(editor: ICodeEditor, edits: TextEdit[]): ISingleEditOperation[] {

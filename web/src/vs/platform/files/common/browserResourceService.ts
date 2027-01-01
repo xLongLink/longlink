@@ -7,7 +7,7 @@ import { VSBuffer } from '@vswork/core/common/buffer.js';
 import { IDisposable, IReference } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export const IBrowserResourceService = createDecorator<IBrowserResourceService>('browserResourceService');
 

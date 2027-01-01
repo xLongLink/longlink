@@ -5,7 +5,7 @@
 
 import { ContextKeyExpr, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
 
-import { INTERACTIVE_WINDOW_EDITOR_ID, NOTEBOOK_EDITOR_ID, REPL_EDITOR_ID } from './notebookCommon.js';
+import { INTERACTIVE_WINDOW_EDITOR_ID, NOTEBOOK_EDITOR_ID, REPL_EDITOR_ID } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 
 //#region Context Keys
 export const HAS_OPENED_NOTEBOOK = new RawContextKey<boolean>('userHasOpenedNotebook', false);

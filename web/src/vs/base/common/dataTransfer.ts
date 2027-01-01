@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { distinct } from './arrays.js';
-import { Iterable } from './iterator.js';
-import { URI } from './uri.js';
-import { generateUuid } from './uuid.js';
+import { distinct } from '@/vs/base/common/arrays.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
 
 export interface IDataTransferFile {
     readonly id: string;

@@ -2,6 +2,9 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import { QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
+import { mockFetch } from '@web/tests/http';
+import { TestAccountProvider, user } from '@web/tests/platform/render';
+import { waitForRender, withMounted } from '@web/tests/render';
 import { act } from 'react';
 import { expect, it } from 'vitest';
 
@@ -9,10 +12,6 @@ import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import { currentUserKey } from '@/lib/react-query';
 import Page from '@/platform/routes/user/settings';
-
-import { mockFetch } from '../../../http';
-import { waitForRender, withMounted } from '../../../render';
-import { TestAccountProvider, user } from '../../render';
 
 function accountSettings() {
     const client = new QueryClient();

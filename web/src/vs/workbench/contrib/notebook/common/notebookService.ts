@@ -12,12 +12,12 @@ import { ConfigurationTarget } from '@vswork/platform/configuration/common/confi
 import { IFileStatWithMetadata, IWriteFileOptions } from '@vswork/platform/files/common/files.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { ITextQuery } from '../../../services/search/common/search.js';
-import { SnapshotContext } from '../../../services/workingCopy/common/fileWorkingCopy.js';
-import { NotebookPriorityInfo } from '../../search/common/search.js';
-import { INotebookFileMatchNoModel } from '../../search/common/searchNotebookHelpers.js';
-import { NotebookCellTextModel } from './model/notebookCellTextModel.js';
-import { NotebookTextModel } from './model/notebookTextModel.js';
+import { ITextQuery } from '@/vs/workbench/services/search/common/search.js';
+import { SnapshotContext } from '@/vs/workbench/services/workingCopy/common/fileWorkingCopy.js';
+import { NotebookPriorityInfo } from '@/vs/workbench/contrib/search/common/search.js';
+import { INotebookFileMatchNoModel } from '@/vs/workbench/contrib/search/common/searchNotebookHelpers.js';
+import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     INotebookContributionData,
     INotebookRendererInfo,
@@ -27,8 +27,8 @@ import {
     NotebookData,
     NotebookExtensionDescription,
     TransientOptions
-} from './notebookCommon.js';
-import { NotebookProviderInfo } from './notebookProvider.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { NotebookProviderInfo } from '@/vs/workbench/contrib/notebook/common/notebookProvider.js';
 
 export const INotebookService = createDecorator<INotebookService>('notebookService');
 

@@ -31,14 +31,14 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 import { themeColorFromId } from '@vswork/platform/theme/common/themeService.js';
 
-import { WindowsNativeResolvedKeybinding } from '../../../services/keybinding/common/windowsKeyboardMapper.js';
+import { WindowsNativeResolvedKeybinding } from '@/vs/workbench/services/keybinding/common/windowsKeyboardMapper.js';
 import {
     DEFINE_KEYBINDING_EDITOR_CONTRIB_ID,
     IDefineKeybindingEditorContribution
-} from '../../../services/preferences/common/preferences.js';
-import { IUserDataProfileService } from '../../../services/userDataProfile/common/userDataProfile.js';
-import { KeybindingInserter } from '../common/keybindingInserter.js';
-import { DefineKeybindingOverlayWidget } from './keybindingWidgets.js';
+} from '@/vs/workbench/services/preferences/common/preferences.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { KeybindingInserter } from '@/vs/workbench/contrib/preferences/common/keybindingInserter.js';
+import { DefineKeybindingOverlayWidget } from '@/vs/workbench/contrib/preferences/browser/keybindingWidgets.js';
 
 const NLS_KB_LAYOUT_ERROR_MESSAGE = nls.localize(
     'defineKeybinding.kbLayoutErrorMessage',

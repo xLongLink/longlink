@@ -19,11 +19,11 @@ import {
     ITextEditorPositionData,
     MainContext,
     MainThreadTextEditorsShape
-} from './extHost.protocol.js';
-import { ExtHostDocumentsAndEditors } from './extHostDocumentsAndEditors.js';
-import { ExtHostTextEditor, TextEditorDecorationType } from './extHostTextEditor.js';
-import * as TypeConverters from './extHostTypeConverters.js';
-import { selectionChangeKind, TextEditorChangeKind } from './extHostTypes.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostDocumentsAndEditors } from '@/vs/workbench/api/common/extHostDocumentsAndEditors.js';
+import { ExtHostTextEditor, TextEditorDecorationType } from '@/vs/workbench/api/common/extHostTextEditor.js';
+import * as TypeConverters from '@/vs/workbench/api/common/extHostTypeConverters.js';
+import { selectionChangeKind, TextEditorChangeKind } from '@/vs/workbench/api/common/extHostTypes.js';
 
 export class ExtHostEditors extends Disposable implements ExtHostEditorsShape {
     private readonly _onDidChangeTextEditorSelection = this._register(

@@ -26,52 +26,52 @@ import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instan
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { EditorPaneDescriptor, IEditorPaneRegistry } from '../../../browser/editor.js';
+import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
 import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { EditorExtensions, IEditorControl, IEditorFactoryRegistry, IEditorSerializer } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
+} from '@/vs/workbench/common/contributions.js';
+import { EditorExtensions, IEditorControl, IEditorFactoryRegistry, IEditorSerializer } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 import {
     IEditorResolverService,
     RegisteredEditorPriority
-} from '../../../services/editor/common/editorResolverService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { IWorkingCopyIdentifier } from '../../../services/workingCopy/common/workingCopy.js';
+} from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IWorkingCopyIdentifier } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
 import {
     IWorkingCopyEditorHandler,
     IWorkingCopyEditorService
-} from '../../../services/workingCopy/common/workingCopyEditorService.js';
-import { ResourceNotebookCellEdit } from '../../bulkEdit/browser/bulkCellEdits.js';
-import { IInteractiveHistoryService } from '../../interactive/browser/interactiveHistoryService.js';
-import { NOTEBOOK_EDITOR_WIDGET_ACTION_WEIGHT } from '../../notebook/browser/controller/coreActions.js';
-import { INotebookEditorOptions } from '../../notebook/browser/notebookBrowser.js';
-import { NotebookEditorWidget } from '../../notebook/browser/notebookEditorWidget.js';
-import * as icons from '../../notebook/browser/notebookIcons.js';
-import { ReplEditorAccessibleView } from '../../notebook/browser/replEditorAccessibleView.js';
-import { INotebookEditorService } from '../../notebook/browser/services/notebookEditorService.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopyEditorService.js';
+import { ResourceNotebookCellEdit } from '@/vs/workbench/contrib/bulkEdit/browser/bulkCellEdits.js';
+import { IInteractiveHistoryService } from '@/vs/workbench/contrib/interactive/browser/interactiveHistoryService.js';
+import { NOTEBOOK_EDITOR_WIDGET_ACTION_WEIGHT } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
+import { INotebookEditorOptions } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import * as icons from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
+import { ReplEditorAccessibleView } from '@/vs/workbench/contrib/notebook/browser/replEditorAccessibleView.js';
+import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
 import {
     CellEditType,
     CellKind,
     NotebookSetting,
     NotebookWorkingCopyTypeIdentifier,
     REPL_EDITOR_ID
-} from '../../notebook/common/notebookCommon.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     IS_COMPOSITE_NOTEBOOK,
     MOST_RECENT_REPL_EDITOR,
     NOTEBOOK_CELL_LIST_FOCUSED,
     NOTEBOOK_EDITOR_FOCUSED
-} from '../../notebook/common/notebookContextKeys.js';
-import { NotebookEditorInputOptions } from '../../notebook/common/notebookEditorInput.js';
-import { INotebookEditorModelResolverService } from '../../notebook/common/notebookEditorModelResolverService.js';
-import { INotebookService } from '../../notebook/common/notebookService.js';
-import { isReplEditorControl, ReplEditor, ReplEditorControl } from './replEditor.js';
-import { ReplEditorHistoryAccessibilityHelp, ReplEditorInputAccessibilityHelp } from './replEditorAccessibilityHelp.js';
-import { ReplEditorInput } from './replEditorInput.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { NotebookEditorInputOptions } from '@/vs/workbench/contrib/notebook/common/notebookEditorInput.js';
+import { INotebookEditorModelResolverService } from '@/vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { isReplEditorControl, ReplEditor, ReplEditorControl } from '@/vs/workbench/contrib/replNotebook/browser/replEditor.js';
+import { ReplEditorHistoryAccessibilityHelp, ReplEditorInputAccessibilityHelp } from '@/vs/workbench/contrib/replNotebook/browser/replEditorAccessibilityHelp.js';
+import { ReplEditorInput } from '@/vs/workbench/contrib/replNotebook/browser/replEditorInput.js';
 
 type SerializedNotebookEditorData = {
     resource: URI;

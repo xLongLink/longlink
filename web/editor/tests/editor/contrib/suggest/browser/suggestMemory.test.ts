@@ -7,12 +7,12 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IPosition } from '../../../../../../src/vs/editor/common/core/position.js';
-import { ITextModel } from '../../../../../../src/vs/editor/common/model.js';
-import { CompletionItem } from '../../../../../../src/vs/editor/contrib/suggest/browser/suggest.js';
-import { LRUMemory, Memory, NoMemory, PrefixMemory } from '../../../../../../src/vs/editor/contrib/suggest/browser/suggestMemory.js';
-import { createTextModel } from '../../../common/testTextModel.js';
-import { createSuggestItem } from './completionModel.test.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { CompletionItem } from '@/vs/editor/contrib/suggest/browser/suggest.js';
+import { LRUMemory, Memory, NoMemory, PrefixMemory } from '@/vs/editor/contrib/suggest/browser/suggestMemory.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
+import { createSuggestItem } from '@web/editor/tests/editor/contrib/suggest/browser/completionModel.test.js';
 
 suite('SuggestMemories', function () {
     let pos: IPosition;

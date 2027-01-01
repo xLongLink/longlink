@@ -8,30 +8,30 @@ import type { IConfigurationNode } from '@vswork/platform/configuration/common/c
 import {
     defaultTerminalAccessibilityCommandsToSkipShell,
     TerminalAccessibilityCommandId
-} from '../terminalContrib/accessibility/common/terminal.accessibility.js';
-import { terminalAccessibilityConfiguration } from '../terminalContrib/accessibility/common/terminalAccessibilityConfiguration.js';
-import { terminalAutoRepliesConfiguration } from '../terminalContrib/autoReplies/common/terminalAutoRepliesConfiguration.js';
-import { terminalCommandGuideConfiguration } from '../terminalContrib/commandGuide/common/terminalCommandGuideConfiguration.js';
-import { TerminalDeveloperCommandId } from '../terminalContrib/developer/common/terminal.developer.js';
-import { defaultTerminalFindCommandToSkipShell } from '../terminalContrib/find/common/terminal.find.js';
+} from '@/vs/workbench/contrib/terminalContrib/accessibility/common/terminal.accessibility.js';
+import { terminalAccessibilityConfiguration } from '@/vs/workbench/contrib/terminalContrib/accessibility/common/terminalAccessibilityConfiguration.js';
+import { terminalAutoRepliesConfiguration } from '@/vs/workbench/contrib/terminalContrib/autoReplies/common/terminalAutoRepliesConfiguration.js';
+import { terminalCommandGuideConfiguration } from '@/vs/workbench/contrib/terminalContrib/commandGuide/common/terminalCommandGuideConfiguration.js';
+import { TerminalDeveloperCommandId } from '@/vs/workbench/contrib/terminalContrib/developer/common/terminal.developer.js';
+import { defaultTerminalFindCommandToSkipShell } from '@/vs/workbench/contrib/terminalContrib/find/common/terminal.find.js';
 import {
     defaultTerminalHistoryCommandsToSkipShell,
     terminalHistoryConfiguration
-} from '../terminalContrib/history/common/terminal.history.js';
-import { terminalInitialHintConfiguration } from '../terminalContrib/inlineHint/common/terminalInitialHintConfiguration.js';
-import { terminalOscNotificationsConfiguration } from '../terminalContrib/notification/common/terminalNotificationConfiguration.js';
-import { terminalResizeDimensionsOverlayConfiguration } from '../terminalContrib/resizeDimensionsOverlay/common/terminalResizeDimensionsOverlayConfiguration.js';
+} from '@/vs/workbench/contrib/terminalContrib/history/common/terminal.history.js';
+import { terminalInitialHintConfiguration } from '@/vs/workbench/contrib/terminalContrib/inlineHint/common/terminalInitialHintConfiguration.js';
+import { terminalOscNotificationsConfiguration } from '@/vs/workbench/contrib/terminalContrib/notification/common/terminalNotificationConfiguration.js';
+import { terminalResizeDimensionsOverlayConfiguration } from '@/vs/workbench/contrib/terminalContrib/resizeDimensionsOverlay/common/terminalResizeDimensionsOverlayConfiguration.js';
 import {
     terminalStickyScrollConfiguration,
     TerminalStickyScrollSettingId
-} from '../terminalContrib/stickyScroll/common/terminalStickyScrollConfiguration.js';
-import { defaultTerminalSuggestCommandsToSkipShell } from '../terminalContrib/suggest/common/terminal.suggest.js';
+} from '@/vs/workbench/contrib/terminalContrib/stickyScroll/common/terminalStickyScrollConfiguration.js';
+import { defaultTerminalSuggestCommandsToSkipShell } from '@/vs/workbench/contrib/terminalContrib/suggest/common/terminal.suggest.js';
 import {
     terminalSuggestConfiguration,
     TerminalSuggestSettingId
-} from '../terminalContrib/suggest/common/terminalSuggestConfiguration.js';
-import { terminalTypeAheadConfiguration } from '../terminalContrib/typeAhead/common/terminalTypeAheadConfiguration.js';
-import { terminalZoomConfiguration } from '../terminalContrib/zoom/common/terminal.zoom.js';
+} from '@/vs/workbench/contrib/terminalContrib/suggest/common/terminalSuggestConfiguration.js';
+import { terminalTypeAheadConfiguration } from '@/vs/workbench/contrib/terminalContrib/typeAhead/common/terminalTypeAheadConfiguration.js';
+import { terminalZoomConfiguration } from '@/vs/workbench/contrib/terminalContrib/zoom/common/terminal.zoom.js';
 
 // HACK: Export some commands from `terminalContrib/` that are depended upon elsewhere. These are
 // soft layer breakers between `terminal/` and `terminalContrib/` but there are difficulties in

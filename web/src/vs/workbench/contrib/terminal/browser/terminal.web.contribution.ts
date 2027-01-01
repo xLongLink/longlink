@@ -7,9 +7,9 @@ import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 import { KeybindingsRegistry, KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { ITerminalProfileResolverService, TerminalCommandId } from '../common/terminal.js';
-import { TerminalContextKeys } from '../common/terminalContextKey.js';
-import { BrowserTerminalProfileResolverService } from './terminalProfileResolverService.js';
+import { ITerminalProfileResolverService, TerminalCommandId } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
+import { BrowserTerminalProfileResolverService } from '@/vs/workbench/contrib/terminal/browser/terminalProfileResolverService.js';
 
 registerSingleton(ITerminalProfileResolverService, BrowserTerminalProfileResolverService, InstantiationType.Delayed);
 

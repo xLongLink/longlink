@@ -8,9 +8,9 @@ import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Disposable, DisposableMap, IDisposable } from '@vswork/core/common/lifecycle.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IEditorContribution } from '../../../common/editorCommon.js';
-import { ICodeEditor } from '../../editorBrowser.js';
-import { EditorContributionInstantiation, IEditorContributionDescription } from '../../editorExtensions.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorContributionInstantiation, IEditorContributionDescription } from '@/vs/editor/browser/editorExtensions.js';
 
 export class CodeEditorContributions extends Disposable {
     private _editor: ICodeEditor | null = null;

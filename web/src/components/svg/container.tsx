@@ -1,6 +1,6 @@
 import { graphite } from '@xlonglink/core/brand';
 
-import { CardSketch } from './card';
+import { CardSketch } from '@/components/svg/card';
 
 export function ContainerSketch(props: { animate?: boolean; embedded?: boolean }) {
     return (

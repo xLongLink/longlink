@@ -25,9 +25,9 @@ import { TestInstantiationService } from '@vswork/platform/tests/instantiation/c
 import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { RangeHighlightDecorations } from '../../../../src/vs/workbench/browser/codeeditor.js';
-import { IEditorService } from '../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { TestEditorService, workbenchInstantiationService } from './workbenchTestServices.js';
+import { RangeHighlightDecorations } from '@/vs/workbench/browser/codeeditor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { TestEditorService, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('Editor - Range decorations', () => {
     let disposables: DisposableStore;

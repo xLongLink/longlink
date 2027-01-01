@@ -8,9 +8,9 @@ import { deepStrictEqual } from 'assert';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ITerminalInstanceService } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
-import { TerminalInstanceService } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalInstanceService.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
+import { ITerminalInstanceService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalInstanceService } from '@/vs/workbench/contrib/terminal/browser/terminalInstanceService.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('Workbench - TerminalInstanceService', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

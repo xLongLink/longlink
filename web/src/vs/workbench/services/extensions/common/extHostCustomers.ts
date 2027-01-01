@@ -8,10 +8,10 @@ import { IObservable } from '@vswork/core/common/observable.js';
 import { OperatingSystem } from '@vswork/core/common/platform.js';
 import { BrandedService, IConstructorSignature } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { ExtensionHostKind } from './extensionHostKind.js';
-import { IExtensionHostProxy } from './extensionHostProxy.js';
-import { IInternalExtensionService } from './extensions.js';
-import { IRPCProtocol, ProxyIdentifier } from './proxyIdentifier.js';
+import { ExtensionHostKind } from '@/vs/workbench/services/extensions/common/extensionHostKind.js';
+import { IExtensionHostProxy } from '@/vs/workbench/services/extensions/common/extensionHostProxy.js';
+import { IInternalExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IRPCProtocol, ProxyIdentifier } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
 
 export interface IExtHostContext extends IRPCProtocol {
     readonly remoteAuthority: string | null;

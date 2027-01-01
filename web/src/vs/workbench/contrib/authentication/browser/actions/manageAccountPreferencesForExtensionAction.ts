@@ -20,9 +20,9 @@ import {
 import {
     AuthenticationSessionAccount,
     IAuthenticationService
-} from '../../../../services/authentication/common/authentication.js';
-import { IAuthenticationQueryService } from '../../../../services/authentication/common/authenticationQuery.js';
-import { IExtensionService } from '../../../../services/extensions/common/extensions.js';
+} from '@/vs/workbench/services/authentication/common/authentication.js';
+import { IAuthenticationQueryService } from '@/vs/workbench/services/authentication/common/authenticationQuery.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 
 export class ManageAccountPreferencesForExtensionAction extends Action2 {
     constructor() {

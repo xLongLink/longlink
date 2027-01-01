@@ -10,34 +10,34 @@ import { MenuId } from '@vswork/platform/actions/common/actions.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { CoreEditingCommands } from '../../../browser/coreCommands.js';
-import { IActiveCodeEditor, ICodeEditor } from '../../../browser/editorBrowser.js';
+import { CoreEditingCommands } from '@/vs/editor/browser/coreCommands.js';
+import { IActiveCodeEditor, ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     IActionOptions,
     registerEditorAction,
     ServicesAccessor
-} from '../../../browser/editorExtensions.js';
+} from '@/vs/editor/browser/editorExtensions.js';
 import {
     ReplaceCommand,
     ReplaceCommandThatPreservesSelection,
     ReplaceCommandThatSelectsText
-} from '../../../common/commands/replaceCommand.js';
-import { TrimTrailingWhitespaceCommand } from '../../../common/commands/trimTrailingWhitespaceCommand.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { EditOperation, ISingleEditOperation } from '../../../common/core/editOperation.js';
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { Selection } from '../../../common/core/selection.js';
-import { EnterOperation } from '../../../common/cursor/cursorTypeEditOperations.js';
-import { TypeOperations } from '../../../common/cursor/cursorTypeOperations.js';
-import { ICommand } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { ILanguageConfigurationService } from '../../../common/languages/languageConfigurationRegistry.js';
-import { ITextModel } from '../../../common/model.js';
-import { CopyLinesCommand } from './copyLinesCommand.js';
-import { MoveLinesCommand } from './moveLinesCommand.js';
-import { SortLinesCommand } from './sortLinesCommand.js';
+} from '@/vs/editor/common/commands/replaceCommand.js';
+import { TrimTrailingWhitespaceCommand } from '@/vs/editor/common/commands/trimTrailingWhitespaceCommand.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { EditOperation, ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { EnterOperation } from '@/vs/editor/common/cursor/cursorTypeEditOperations.js';
+import { TypeOperations } from '@/vs/editor/common/cursor/cursorTypeOperations.js';
+import { ICommand } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { CopyLinesCommand } from '@/vs/editor/contrib/linesOperations/browser/copyLinesCommand.js';
+import { MoveLinesCommand } from '@/vs/editor/contrib/linesOperations/browser/moveLinesCommand.js';
+import { SortLinesCommand } from '@/vs/editor/contrib/linesOperations/browser/sortLinesCommand.js';
 
 // copy lines
 

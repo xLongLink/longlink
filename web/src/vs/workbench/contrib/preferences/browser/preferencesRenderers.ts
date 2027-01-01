@@ -48,29 +48,29 @@ import { IUserDataProfilesService } from '@vswork/platform/userDataProfile/commo
 import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
 import { IWorkspaceTrustManagementService } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { RangeHighlightDecorations } from '../../../browser/codeeditor.js';
+import { RangeHighlightDecorations } from '@/vs/workbench/browser/codeeditor.js';
 import {
     APPLICATION_SCOPES,
     APPLY_ALL_PROFILES_SETTING,
     IWorkbenchConfigurationService
-} from '../../../services/configuration/common/configuration.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
+} from '@/vs/workbench/services/configuration/common/configuration.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import {
     IPreferencesEditorModel,
     IPreferencesService,
     ISetting,
     ISettingsEditorModel,
     ISettingsGroup
-} from '../../../services/preferences/common/preferences.js';
+} from '@/vs/workbench/services/preferences/common/preferences.js';
 import {
     DefaultSettingsEditorModel,
     SettingsEditorModel,
     WorkspaceConfigurationEditorModel
-} from '../../../services/preferences/common/preferencesModels.js';
-import { IUserDataProfileService } from '../../../services/userDataProfile/common/userDataProfile.js';
-import { EXPERIMENTAL_INDICATOR_DESCRIPTION, PREVIEW_INDICATOR_DESCRIPTION } from '../common/preferences.js';
-import { settingsEditIcon } from './preferencesIcons.js';
-import { EditPreferenceWidget } from './preferencesWidgets.js';
+} from '@/vs/workbench/services/preferences/common/preferencesModels.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { EXPERIMENTAL_INDICATOR_DESCRIPTION, PREVIEW_INDICATOR_DESCRIPTION } from '@/vs/workbench/contrib/preferences/common/preferences.js';
+import { settingsEditIcon } from '@/vs/workbench/contrib/preferences/browser/preferencesIcons.js';
+import { EditPreferenceWidget } from '@/vs/workbench/contrib/preferences/browser/preferencesWidgets.js';
 
 export interface IPreferencesRenderer extends IDisposable {
     render(): void;

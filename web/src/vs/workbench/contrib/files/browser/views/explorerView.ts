@@ -52,17 +52,17 @@ import {
     WorkbenchState
 } from '@vswork/platform/workspace/common/workspace.js';
 
-import { ResourceLabels } from '../../../../browser/labels.js';
-import { IViewPaneOptions, ViewPane } from '../../../../browser/parts/views/viewPane.js';
-import { ResourceContextKey } from '../../../../common/contextkeys.js';
-import { EditorResourceAccessor, SideBySideEditor } from '../../../../common/editor.js';
-import { IViewDescriptorService } from '../../../../common/views.js';
-import { IEditorResolverService } from '../../../../services/editor/common/editorResolverService.js';
-import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '../../../../services/editor/common/editorService.js';
-import { IWorkbenchLayoutService } from '../../../../services/layout/browser/layoutService.js';
-import { IWorkbenchThemeService } from '../../../../services/themes/common/workbenchThemeService.js';
-import { IViewsService } from '../../../../services/views/common/viewsService.js';
-import { ExplorerItem, NewExplorerItem } from '../../common/explorerModel.js';
+import { ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import { IViewPaneOptions, ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { ResourceContextKey } from '@/vs/workbench/common/contextkeys.js';
+import { EditorResourceAccessor, SideBySideEditor } from '@/vs/workbench/common/editor.js';
+import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { IEditorResolverService } from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { IWorkbenchThemeService } from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { ExplorerItem, NewExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
 import {
     ExplorerCompressedFirstFocusContext,
     ExplorerCompressedFocusContext,
@@ -82,9 +82,9 @@ import {
     IFilesConfiguration,
     VIEW_ID,
     ViewHasSomeCollapsibleRootItemContext
-} from '../../common/files.js';
-import { FileCopiedContext, NEW_FILE_COMMAND_ID, NEW_FOLDER_COMMAND_ID } from '../fileActions.js';
-import { IExplorerService, IExplorerView } from '../files.js';
+} from '@/vs/workbench/contrib/files/common/files.js';
+import { FileCopiedContext, NEW_FILE_COMMAND_ID, NEW_FOLDER_COMMAND_ID } from '@/vs/workbench/contrib/files/browser/fileActions.js';
+import { IExplorerService, IExplorerView } from '@/vs/workbench/contrib/files/browser/files.js';
 import {
     ExplorerCompressionDelegate,
     ExplorerDataSource,
@@ -96,7 +96,7 @@ import {
     FilesRenderer,
     ICompressedNavigationController,
     isCompressedFolderName
-} from './explorerViewer.js';
+} from '@/vs/workbench/contrib/files/browser/views/explorerViewer.js';
 
 function hasExpandedRootChild(
     tree: WorkbenchCompressibleAsyncDataTree<ExplorerItem | ExplorerItem[], ExplorerItem, FuzzyScore>,

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/menuActivityBar.css';
+import '@/vs/workbench/browser/parts/activitybar/media/menuActivityBar.css';
 import { $, addDisposableListener, append, EventHelper, EventType, getWindow } from '@vswork/core/browser/dom.js';
 import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
 import { ActionsOrientation, IActionViewItem } from '@vswork/ui/base/actionbar/actionbar.js';
@@ -34,7 +34,7 @@ import { IKeybindingService } from '@vswork/platform/keybinding/common/keybindin
 import { INotificationService } from '@vswork/platform/notification/common/notification.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { IActivity, IBadge, NumberBadge } from '../../../services/activity/common/activity.js';
+import { IActivity, IBadge, NumberBadge } from '@/vs/workbench/services/activity/common/activity.js';
 
 /** The activity reported for the entries of a {@link MenuActivityBar}, by the command of the entry. */
 export interface IMenuActivityBarActivities {

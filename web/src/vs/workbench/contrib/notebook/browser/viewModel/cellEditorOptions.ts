@@ -9,8 +9,8 @@ import { deepClone } from '@vswork/core/common/objects.js';
 import { IEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 
-import { IBaseCellEditorOptions, INotebookEditorDelegate } from '../notebookBrowser.js';
-import { NotebookOptions } from '../notebookOptions.js';
+import { IBaseCellEditorOptions, INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookOptions } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
 
 export class BaseCellEditorOptions extends Disposable implements IBaseCellEditorOptions {
     private static fixedEditorOptions: IEditorOptions = {

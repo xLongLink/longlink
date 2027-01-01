@@ -7,7 +7,7 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { IObservable } from '@vswork/core/common/observable.js';
 
-import { AccountHandle, RequestErrorKind } from './types.js';
+import { AccountHandle, RequestErrorKind } from '@/vs/platform/github/common/types.js';
 
 export interface PullRequestRef extends AccountHandle {
     readonly owner: string;

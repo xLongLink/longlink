@@ -8,11 +8,11 @@ import { isObject } from '@vswork/core/common/types.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { IEnvironmentService } from '../../environment/common/environment.js';
-import { LoggerGroup } from '../../log/common/log.js';
-import { IProductService } from '../../product/common/productService.js';
-import { getRemoteName } from '../../remote/common/remoteHosts.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { LoggerGroup } from '@/vs/platform/log/common/log.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { getRemoteName } from '@/vs/platform/remote/common/remoteHosts.js';
 import {
     ICustomEndpointTelemetryService,
     ITelemetryData,
@@ -23,7 +23,7 @@ import {
     TELEMETRY_SETTING_ID,
     TelemetryConfiguration,
     TelemetryLevel
-} from './telemetry.js';
+} from '@/vs/platform/telemetry/common/telemetry.js';
 
 /**
  * A special class used to denoting a telemetry value which should not be clean.

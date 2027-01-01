@@ -21,25 +21,25 @@ import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetr
 import * as sinon from 'sinon';
 import type { TestController, TestItem, TestRun, TestRunProfile, TestRunRequest } from 'vscode';
 
-import { MainThreadTesting } from '../../../../../src/vs/workbench/api/browser/mainThreadTesting.js';
+import { MainThreadTesting } from '@/vs/workbench/api/browser/mainThreadTesting.js';
 import {
     MainContext,
     MainThreadCommandsShape,
     MainThreadTestingShape,
     TestRunUpdate
-} from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostCommands } from '../../../../../src/vs/workbench/api/common/extHostCommands.js';
-import { ExtHostDocumentsAndEditors } from '../../../../../src/vs/workbench/api/common/extHostDocumentsAndEditors.js';
-import { IExtHostTelemetry } from '../../../../../src/vs/workbench/api/common/extHostTelemetry.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostCommands } from '@/vs/workbench/api/common/extHostCommands.js';
+import { ExtHostDocumentsAndEditors } from '@/vs/workbench/api/common/extHostDocumentsAndEditors.js';
+import { IExtHostTelemetry } from '@/vs/workbench/api/common/extHostTelemetry.js';
 import {
     ExtHostTesting,
     TestRunCoordinator,
     TestRunDto,
     TestRunProfileImpl
-} from '../../../../../src/vs/workbench/api/common/extHostTesting.js';
-import { BatchedTestRunRpc } from '../../../../../src/vs/workbench/api/common/extHostTestingBatchedRpc.js';
-import { ExtHostTestItemCollection, TestItemImpl } from '../../../../../src/vs/workbench/api/common/extHostTestItem.js';
-import * as convert from '../../../../../src/vs/workbench/api/common/extHostTypeConverters.js';
+} from '@/vs/workbench/api/common/extHostTesting.js';
+import { BatchedTestRunRpc } from '@/vs/workbench/api/common/extHostTestingBatchedRpc.js';
+import { ExtHostTestItemCollection, TestItemImpl } from '@/vs/workbench/api/common/extHostTestItem.js';
+import * as convert from '@/vs/workbench/api/common/extHostTypeConverters.js';
 import {
     FileCoverage,
     Location,
@@ -50,9 +50,9 @@ import {
     TestRunProfileKind,
     TestRunRequest as TestRunRequestImpl,
     TestTag
-} from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
-import { TestId } from '../../../../../src/vs/workbench/contrib/testing/common/testId.js';
-import { LiveTestResult } from '../../../../../src/vs/workbench/contrib/testing/common/testResult.js';
+} from '@/vs/workbench/api/common/extHostTypes.js';
+import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
+import { LiveTestResult } from '@/vs/workbench/contrib/testing/common/testResult.js';
 import {
     ITestItem,
     ITestMessage,
@@ -64,10 +64,10 @@ import {
     TestRunProfileBitset,
     TestsDiff,
     TestsDiffOp
-} from '../../../../../src/vs/workbench/contrib/testing/common/testTypes.js';
-import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { SerializableObjectWithBuffers } from '../../../../../src/vs/workbench/services/extensions/common/proxyIdentifier.js';
-import { SingleProxyRPCProtocol, TestRPCProtocol } from '../common/testRPCProtocol.js';
+} from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import { nullExtensionDescription } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { SerializableObjectWithBuffers } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
+import { SingleProxyRPCProtocol, TestRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 type MockObject<T> = sinon.SinonStubbedInstance<T>;
 // class TestMirroredCollection extends MirroredTestCollection {

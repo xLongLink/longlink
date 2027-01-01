@@ -12,9 +12,9 @@ import {
     AstNodeKind,
     ListAstNode,
     TextAstNode
-} from '../../../../../../src/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/ast.js';
-import { concat23Trees } from '../../../../../../src/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/concat23Trees.js';
-import { toLength } from '../../../../../../src/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/length.js';
+} from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/ast.js';
+import { concat23Trees } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/concat23Trees.js';
+import { toLength } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/length.js';
 
 suite('Bracket Pair Colorizer - mergeItems', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

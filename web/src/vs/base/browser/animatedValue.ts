@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IReader, observableSignal } from '../common/observable.js';
-import { getActiveWindow } from './dom.js';
+import { IReader, observableSignal } from '@/vs/base/common/observable.js';
+import { getActiveWindow } from '@/vs/base/browser/dom.js';
 
 export interface IAnimatedValue {
     /**

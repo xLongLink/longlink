@@ -22,8 +22,8 @@ import { createDecorator } from '@vswork/platform/instantiation/common/instantia
 import { IKeybindingService, IUserFriendlyKeybinding } from '@vswork/platform/keybinding/common/keybinding.js';
 import { ResolvedKeybindingItem } from '@vswork/platform/keybinding/common/resolvedKeybindingItem.js';
 
-import { ITextFileService } from '../../textfile/common/textfiles.js';
-import { IUserDataProfileService } from '../../userDataProfile/common/userDataProfile.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 
 export const IKeybindingEditingService = createDecorator<IKeybindingEditingService>('keybindingEditingService');
 

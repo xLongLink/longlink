@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/sidebarpart.css';
-import './sidebarActions.js';
+import '@/vs/workbench/browser/parts/sidebar/media/sidebarpart.css';
+import '@/vs/workbench/browser/parts/sidebar/sidebarActions.js';
 import { ActionsOrientation } from '@vswork/ui/base/actionbar/actionbar.js';
 import { AnchorAlignment } from '@vswork/ui/base/contextview/contextview.js';
 import { LayoutPriority } from '@vswork/ui/base/grid/grid.js';
@@ -26,7 +26,7 @@ import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/s
 import { contrastBorder } from '@vswork/platform/theme/common/colorRegistry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ActiveViewletContext, SidebarFocusContext } from '../../../common/contextkeys.js';
+import { ActiveViewletContext, SidebarFocusContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     ACTIVITY_BAR_BADGE_BACKGROUND,
     ACTIVITY_BAR_BADGE_FOREGROUND,
@@ -40,22 +40,22 @@ import {
     SIDE_BAR_FOREGROUND,
     SIDE_BAR_TITLE_BORDER,
     SIDE_BAR_TITLE_FOREGROUND
-} from '../../../common/theme.js';
-import { IViewDescriptorService, ViewContainerLocation } from '../../../common/views.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
+} from '@/vs/workbench/common/theme.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     ActivityBarPosition,
     IWorkbenchLayoutService,
     LayoutSettings,
     Parts,
     Position as SideBarPosition
-} from '../../../services/layout/browser/layoutService.js';
-import { ToggleActivityBarVisibilityActionId } from '../../actions/layoutActions.js';
-import { Extensions } from '../../panecomposite.js';
-import { ActivityBarCompositeBar, ActivitybarPart } from '../activitybar/activitybarPart.js';
-import { IPaneCompositeBarOptions } from '../paneCompositeBar.js';
-import { AbstractPaneCompositePart, CompositeBarPosition } from '../paneCompositePart.js';
-import { VisibleViewContainersTracker } from '../visibleViewContainersTracker.js';
+} from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { ToggleActivityBarVisibilityActionId } from '@/vs/workbench/browser/actions/layoutActions.js';
+import { Extensions } from '@/vs/workbench/browser/panecomposite.js';
+import { ActivityBarCompositeBar, ActivitybarPart } from '@/vs/workbench/browser/parts/activitybar/activitybarPart.js';
+import { IPaneCompositeBarOptions } from '@/vs/workbench/browser/parts/paneCompositeBar.js';
+import { AbstractPaneCompositePart, CompositeBarPosition } from '@/vs/workbench/browser/parts/paneCompositePart.js';
+import { VisibleViewContainersTracker } from '@/vs/workbench/browser/parts/visibleViewContainersTracker.js';
 
 const PRIMARY_SIDE_BAR_SASH_CLASS = 'primary-sidebar-sash';
 

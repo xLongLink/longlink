@@ -6,10 +6,10 @@
 import { Event } from '@vswork/core/common/event.js';
 import type { IMarker } from '@xterm/headless';
 
-import { ITerminalOutputMatch, ITerminalOutputMatcher } from '../terminal.js';
-import { ReplayEntry } from '../terminalProcess.js';
-import type { IPromptInputModel, ISerializedPromptInputModel } from './commandDetection/promptInputModel.js';
-import { ICurrentPartialCommand } from './commandDetection/terminalCommand.js';
+import { ITerminalOutputMatch, ITerminalOutputMatcher } from '@/vs/platform/terminal/common/terminal.js';
+import { ReplayEntry } from '@/vs/platform/terminal/common/terminalProcess.js';
+import type { IPromptInputModel, ISerializedPromptInputModel } from '@/vs/platform/terminal/common/capabilities/commandDetection/promptInputModel.js';
+import { ICurrentPartialCommand } from '@/vs/platform/terminal/common/capabilities/commandDetection/terminalCommand.js';
 
 /**
  * Primarily driven by the shell integration feature, a terminal capability is the mechanism for

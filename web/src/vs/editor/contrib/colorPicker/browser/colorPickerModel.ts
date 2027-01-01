@@ -7,7 +7,7 @@ import { Color } from '@vswork/core/common/color.js';
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { IColorPresentation } from '../../../common/languages.js';
+import { IColorPresentation } from '@/vs/editor/common/languages.js';
 
 export class ColorPickerModel extends Disposable {
     readonly originalColor: Color;

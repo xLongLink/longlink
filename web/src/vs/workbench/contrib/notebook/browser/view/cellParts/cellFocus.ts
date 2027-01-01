@@ -6,9 +6,9 @@
 import * as DOM from '@vswork/core/browser/dom.js';
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
 
-import { INotebookEditor } from '../../notebookBrowser.js';
-import { CodeCellViewModel } from '../../viewModel/codeCellViewModel.js';
-import { CellContentPart } from '../cellPart.js';
+import { INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
+import { CellContentPart } from '@/vs/workbench/contrib/notebook/browser/view/cellPart.js';
 
 export class CellFocusPart extends CellContentPart {
     constructor(

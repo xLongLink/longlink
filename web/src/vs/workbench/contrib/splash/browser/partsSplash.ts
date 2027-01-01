@@ -25,14 +25,14 @@ import { ISizeService } from '@vswork/platform/theme/common/sizeService.js';
 import { getThemeTypeSelector, IPartsSplashPartBounds } from '@vswork/platform/theme/common/themeService.js';
 import { TitleBarSetting } from '@vswork/platform/window/common/window.js';
 
-import { DEFAULT_EDITOR_MIN_DIMENSIONS } from '../../../browser/parts/editor/editor.js';
-import * as themes from '../../../common/theme.js';
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IWorkbenchLayoutService, Parts, Position } from '../../../services/layout/browser/layoutService.js';
-import { ILifecycleService, LifecyclePhase } from '../../../services/lifecycle/common/lifecycle.js';
-import { IWorkbenchThemeService } from '../../../services/themes/common/workbenchThemeService.js';
-import { ISplashStorageService } from './splash.js';
+import { DEFAULT_EDITOR_MIN_DIMENSIONS } from '@/vs/workbench/browser/parts/editor/editor.js';
+import * as themes from '@/vs/workbench/common/theme.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IWorkbenchLayoutService, Parts, Position } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { ILifecycleService, LifecyclePhase } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IWorkbenchThemeService } from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
+import { ISplashStorageService } from '@/vs/workbench/contrib/splash/browser/splash.js';
 
 export class PartsSplash {
     static readonly ID = 'workbench.contrib.partsSplash';

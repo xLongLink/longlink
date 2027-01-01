@@ -7,7 +7,7 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { CancellationError } from '@vswork/core/common/errors.js';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 
-import { FetchFunction } from '../../../../../src/vs/platform/github/common/githubTransport.js';
+import { FetchFunction } from '@/vs/platform/github/common/githubTransport.js';
 
 export async function nodeFetch(
     input: Parameters<FetchFunction>[0],

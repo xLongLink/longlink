@@ -22,14 +22,14 @@ import {
     isOfflineError
 } from '@vswork/core/parts/request/common/request.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { IEnvironmentService } from '../../environment/common/environment.js';
-import { IExtensionManifest, TargetPlatform } from '../../extensions/common/extensions.js';
-import { isEngineValid } from '../../extensions/common/extensionValidator.js';
-import { resolveMarketplaceHeaders } from '../../externalServices/common/marketplace.js';
-import { IFileService } from '../../files/common/files.js';
-import { ILogService } from '../../log/common/log.js';
-import { IProductService } from '../../product/common/productService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IExtensionManifest, TargetPlatform } from '@/vs/platform/extensions/common/extensions.js';
+import { isEngineValid } from '@/vs/platform/extensions/common/extensionValidator.js';
+import { resolveMarketplaceHeaders } from '@/vs/platform/externalServices/common/marketplace.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
 import {
     asJson,
     asTextOrError,
@@ -37,10 +37,10 @@ import {
     isClientError,
     isServerError,
     isSuccess
-} from '../../request/common/request.js';
-import { IStorageService } from '../../storage/common/storage.js';
-import { ITelemetryService } from '../../telemetry/common/telemetry.js';
-import { TelemetryTrustedValue } from '../../telemetry/common/telemetryUtils.js';
+} from '@/vs/platform/request/common/request.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { TelemetryTrustedValue } from '@/vs/platform/telemetry/common/telemetryUtils.js';
 import {
     ExtensionGalleryManifestStatus,
     ExtensionGalleryResourceType,
@@ -48,7 +48,7 @@ import {
     getExtensionGalleryManifestResourceUri,
     IExtensionGalleryManifest,
     IExtensionGalleryManifestService
-} from './extensionGalleryManifest.js';
+} from '@/vs/platform/extensionManagement/common/extensionGalleryManifest.js';
 import {
     EXTENSION_IDENTIFIER_REGEX,
     ExtensionBlockingOrigin,
@@ -83,7 +83,7 @@ import {
     StatisticType,
     toTargetPlatform,
     WEB_EXTENSION_TAG
-} from './extensionManagement.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
 import {
     adoptToGalleryExtensionId,
     areSameExtensions,
@@ -91,7 +91,7 @@ import {
     getGalleryExtensionTelemetryData,
     isRecord,
     parseExtensionManifest
-} from './extensionManagementUtil.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagementUtil.js';
 
 const CURRENT_TARGET_PLATFORM = isWeb ? TargetPlatform.WEB : getTargetPlatform(platform, arch);
 const SEARCH_ACTIVITY_HEADER_NAME = 'X-Market-Search-Activity-Id';

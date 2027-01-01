@@ -7,10 +7,10 @@ import { coalesce } from '@vswork/core/common/arrays.js';
 import { AsyncIterableProducer } from '@vswork/core/common/async.js';
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 
-import { IActiveCodeEditor, ICodeEditor } from '../../../browser/editorBrowser.js';
-import { IModelDecoration } from '../../../common/model.js';
-import { HoverStartSource, IHoverComputer } from './hoverOperation.js';
-import { HoverAnchor, HoverAnchorType, IEditorHoverParticipant, IHoverPart } from './hoverTypes.js';
+import { IActiveCodeEditor, ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { IModelDecoration } from '@/vs/editor/common/model.js';
+import { HoverStartSource, IHoverComputer } from '@/vs/editor/contrib/hover/browser/hoverOperation.js';
+import { HoverAnchor, HoverAnchorType, IEditorHoverParticipant, IHoverPart } from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
 
 export interface ContentHoverComputerOptions {
     shouldFocus: boolean;

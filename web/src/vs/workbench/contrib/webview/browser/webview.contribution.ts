@@ -11,10 +11,10 @@ import { AccessibleViewRegistry } from '@vswork/platform/accessibility/browser/a
 import { MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
 import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
 
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { WebviewInput } from '../../webviewPanel/browser/webviewEditorInput.js';
-import { IWebview, IWebviewService } from './webview.js';
-import { WebviewFindAccessibilityHelp } from './webviewFindAccessibilityHelp.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { WebviewInput } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
+import { IWebview, IWebviewService } from '@/vs/workbench/contrib/webview/browser/webview.js';
+import { WebviewFindAccessibilityHelp } from '@/vs/workbench/contrib/webview/browser/webviewFindAccessibilityHelp.js';
 
 const PRIORITY = 100;
 

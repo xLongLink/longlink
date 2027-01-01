@@ -1,14 +1,13 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
+import { consent, consentRequests, selectSolution, solution } from '@web/tests/platform/routes/auth/consent';
+import { waitForRender, withMounted } from '@web/tests/render';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
 
 import { ApiErrorContext } from '@/lib/errors';
 import { AccountProvider } from '@/platform/account';
 import Page from '@/platform/routes/auth/mcp';
-
-import { waitForRender, withMounted } from '../../../render';
-import { consent, consentRequests, selectSolution, solution } from './consent';
 
 function decisionSession() {
     const decisions: { request: Request; respond: (response: Response) => void }[] = [];

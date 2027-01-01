@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { SmoothScrollingOperation, SmoothScrollingUpdate } from '../../../../src/vs/base/common/scrollable.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+import { SmoothScrollingOperation, SmoothScrollingUpdate } from '@/vs/base/common/scrollable.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 class TestSmoothScrollingOperation extends SmoothScrollingOperation {
     constructor(from: number, to: number, viewportSize: number, startTime: number, duration: number) {

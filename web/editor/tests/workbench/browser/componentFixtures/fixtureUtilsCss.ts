@@ -14,9 +14,9 @@ import {
     IThemingRegistry
 } from '@vswork/platform/theme/common/themeService.js';
 
-import { registerColors as registerTerminalAnsiColors } from '../../../../../src/vs/workbench/contrib/terminal/common/terminalColorRegistry.js';
-import { generateColorThemeCSS } from '../../../../../src/vs/workbench/services/themes/browser/colorThemeCss.js';
-import { ColorThemeData } from '../../../../../src/vs/workbench/services/themes/common/colorThemeData.js';
+import { registerColors as registerTerminalAnsiColors } from '@/vs/workbench/contrib/terminal/common/terminalColorRegistry.js';
+import { generateColorThemeCSS } from '@/vs/workbench/services/themes/browser/colorThemeCss.js';
+import { ColorThemeData } from '@/vs/workbench/services/themes/common/colorThemeData.js';
 
 // Register shared product tokens before generating and caching any fixture theme CSS.
 

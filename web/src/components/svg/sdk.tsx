@@ -1,7 +1,7 @@
 import { amber } from '@xlonglink/core/brand';
 import { Box } from 'lucide-react';
 
-import { Sketch } from './sketch';
+import { Sketch } from '@/components/svg/sketch';
 
 export function SdkSketch() {
     return (

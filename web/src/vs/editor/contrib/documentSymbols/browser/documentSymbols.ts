@@ -8,8 +8,8 @@ import { assertType } from '@vswork/core/common/types.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
 
-import { ITextModelService } from '../../../common/services/resolverService.js';
-import { IOutlineModelService } from './outlineModel.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { IOutlineModelService } from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
 
 CommandsRegistry.registerCommand('_executeDocumentSymbolProvider', async function (accessor, ...args) {
     const [resource] = args;

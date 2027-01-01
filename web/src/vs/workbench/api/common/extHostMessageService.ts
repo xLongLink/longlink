@@ -8,13 +8,13 @@ import { IExtensionDescription } from '@vswork/platform/extensions/common/extens
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
-import { checkProposedApiEnabled } from '../../services/extensions/common/extensions.js';
+import { checkProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     IMainContext,
     MainContext,
     MainThreadMessageOptions,
     MainThreadMessageServiceShape
-} from './extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 function isMessageItem(item: unknown): item is vscode.MessageItem {
     return !!item && typeof item === 'object' && 'title' in item && !!item.title;

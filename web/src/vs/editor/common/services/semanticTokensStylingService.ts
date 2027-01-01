@@ -8,10 +8,10 @@ import { InstantiationType, registerSingleton } from '@vswork/platform/instantia
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ILanguageService } from '../languages/language.js';
-import { DocumentTokensProvider } from './model.js';
-import { SemanticTokensProviderStyling } from './semanticTokensProviderStyling.js';
-import { ISemanticTokensStylingService } from './semanticTokensStyling.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { DocumentTokensProvider } from '@/vs/editor/common/services/model.js';
+import { SemanticTokensProviderStyling } from '@/vs/editor/common/services/semanticTokensProviderStyling.js';
+import { ISemanticTokensStylingService } from '@/vs/editor/common/services/semanticTokensStyling.js';
 
 export class SemanticTokensStylingService extends Disposable implements ISemanticTokensStylingService {
     public _serviceBrand: undefined;

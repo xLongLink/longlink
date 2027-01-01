@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { parse as parseJson, type ParseError } from './json.js';
+import { parse as parseJson, type ParseError } from '@/vs/base/common/json.js';
 
 // Also preserve single-quoted text in non-JSON input.
 export function stripComments(content: string): string {

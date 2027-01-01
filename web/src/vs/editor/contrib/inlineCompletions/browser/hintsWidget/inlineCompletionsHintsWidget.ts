@@ -47,19 +47,19 @@ import {
     ICodeEditor,
     IContentWidget,
     IContentWidgetPosition
-} from '../../../../browser/editorBrowser.js';
-import { getEditorMarkdownSanitizerConfig } from '../../../../browser/editorMarkdownSanitizer.js';
-import { EditorOption } from '../../../../common/config/editorOptions.js';
-import { Position } from '../../../../common/core/position.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { getEditorMarkdownSanitizerConfig } from '@/vs/editor/browser/editorMarkdownSanitizer.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
 import {
     InlineCompletionCommand,
     InlineCompletionTriggerKind,
     InlineCompletionWarning
-} from '../../../../common/languages.js';
-import { PositionAffinity } from '../../../../common/model.js';
-import { showNextInlineSuggestionActionId, showPreviousInlineSuggestionActionId } from '../controller/commandIds.js';
-import { InlineCompletionsModel } from '../model/inlineCompletionsModel.js';
-import './inlineCompletionsHintsWidget.css';
+} from '@/vs/editor/common/languages.js';
+import { PositionAffinity } from '@/vs/editor/common/model.js';
+import { showNextInlineSuggestionActionId, showPreviousInlineSuggestionActionId } from '@/vs/editor/contrib/inlineCompletions/browser/controller/commandIds.js';
+import { InlineCompletionsModel } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
+import '@/vs/editor/contrib/inlineCompletions/browser/hintsWidget/inlineCompletionsHintsWidget.css';
 
 export class InlineCompletionsHintsWidget extends Disposable {
     private readonly alwaysShowToolbar;

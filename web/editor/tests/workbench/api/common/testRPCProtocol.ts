@@ -5,18 +5,18 @@
 
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 
-import { IExtHostRpcService } from '../../../../../src/vs/workbench/api/common/extHostRpcService.js';
-import { ExtensionHostKind } from '../../../../../src/vs/workbench/services/extensions/common/extensionHostKind.js';
-import { IExtHostContext } from '../../../../../src/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
+import { ExtensionHostKind } from '@/vs/workbench/services/extensions/common/extensionHostKind.js';
+import { IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     Proxied,
     ProxyIdentifier,
     SerializableObjectWithBuffers
-} from '../../../../../src/vs/workbench/services/extensions/common/proxyIdentifier.js';
+} from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
 import {
     parseJsonAndRestoreBufferRefs,
     stringifyJsonWithBufferRefs
-} from '../../../../../src/vs/workbench/services/extensions/common/rpcProtocol.js';
+} from '@/vs/workbench/services/extensions/common/rpcProtocol.js';
 
 export function SingleProxyRPCProtocol(thing: unknown): IExtHostContext & IExtHostRpcService {
     function getProxy<T>(identifier: ProxyIdentifier<T>): Proxied<T>;

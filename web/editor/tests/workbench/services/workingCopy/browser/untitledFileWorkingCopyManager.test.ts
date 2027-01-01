@@ -15,18 +15,18 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import {
     FileWorkingCopyManager,
     IFileWorkingCopyManager
-} from '../../../../../../src/vs/workbench/services/workingCopy/common/fileWorkingCopyManager.js';
-import { NO_TYPE_ID, WorkingCopyCapabilities } from '../../../../../../src/vs/workbench/services/workingCopy/common/workingCopy.js';
+} from '@/vs/workbench/services/workingCopy/common/fileWorkingCopyManager.js';
+import { NO_TYPE_ID, WorkingCopyCapabilities } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
 import {
     TestInMemoryFileSystemProvider,
     TestServiceAccessor,
     workbenchInstantiationService
-} from '../../../browser/workbenchTestServices.js';
-import { TestStoredFileWorkingCopyModel, TestStoredFileWorkingCopyModelFactory } from './storedFileWorkingCopy.test.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { TestStoredFileWorkingCopyModel, TestStoredFileWorkingCopyModelFactory } from '@web/editor/tests/workbench/services/workingCopy/browser/storedFileWorkingCopy.test.js';
 import {
     TestUntitledFileWorkingCopyModel,
     TestUntitledFileWorkingCopyModelFactory
-} from './untitledFileWorkingCopy.test.js';
+} from '@web/editor/tests/workbench/services/workingCopy/browser/untitledFileWorkingCopy.test.js';
 
 suite('UntitledFileWorkingCopyManager', () => {
     const disposables = new DisposableStore();

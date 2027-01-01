@@ -5,8 +5,8 @@
 
 import { ProcessItem } from '@vswork/core/common/processes.js';
 
-import { IRemoteDiagnosticError, PerformanceInfo, SystemInfo } from '../../diagnostics/common/diagnostics.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
+import { IRemoteDiagnosticError, PerformanceInfo, SystemInfo } from '@/vs/platform/diagnostics/common/diagnostics.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 // Since data sent through the service is serialized to JSON, functions will be lost, so Color objects
 // should not be sent as their 'toString' method will be stripped. Instead convert to strings before sending.

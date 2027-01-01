@@ -33,12 +33,12 @@ import { observableConfigValue } from '@vswork/platform/observable/common/platfo
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { DEFAULT_LABELS_CONTAINER, IResourceLabel, ResourceLabels } from '../../../browser/labels.js';
-import { AccessibilityVerbositySettingId } from '../../accessibility/browser/accessibilityConfiguration.js';
-import { AccessibilityCommandId } from '../../accessibility/common/accessibilityCommands.js';
-import { createFileIconThemableTreeContainerScope } from '../../files/browser/views/explorerView.js';
-import { SCMStructuralDiffRenderer } from '../../scm/browser/scmStructuralDiffRenderer.js';
-import { ISCMViewService } from '../../scm/common/scm.js';
+import { DEFAULT_LABELS_CONTAINER, IResourceLabel, ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { AccessibilityCommandId } from '@/vs/workbench/contrib/accessibility/common/accessibilityCommands.js';
+import { createFileIconThemableTreeContainerScope } from '@/vs/workbench/contrib/files/browser/views/explorerView.js';
+import { SCMStructuralDiffRenderer } from '@/vs/workbench/contrib/scm/browser/scmStructuralDiffRenderer.js';
+import { ISCMViewService } from '@/vs/workbench/contrib/scm/common/scm.js';
 import {
     getSCMStructuralDiffAriaLabel,
     getSCMStructuralDiffLabel,
@@ -47,12 +47,12 @@ import {
     IStructuralDiffResourceAdapter,
     SCMStructuralDiffElement,
     StructuralDiffModel
-} from '../../scm/common/scmStructuralDiff.js';
+} from '@/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
 import {
     MultiDiffEditorFileListFocusedContext,
     MultiDiffEditorFileListViewMode,
     sortMultiDiffEditorFileListItems
-} from '../common/multiDiffEditor.js';
+} from '@/vs/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
 
 type FolderNode = IResourceNode<DocumentDiffItemViewModel, null>;
 type StructuralChange = SCMStructuralDiffElement<DocumentDiffItemViewModel>;

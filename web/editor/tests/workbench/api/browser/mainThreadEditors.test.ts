@@ -51,21 +51,21 @@ import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIden
 import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentityService.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { MainThreadBulkEdits } from '../../../../../src/vs/workbench/api/browser/mainThreadBulkEdits.js';
-import { MainThreadDocuments } from '../../../../../src/vs/workbench/api/browser/mainThreadDocuments.js';
-import { MainThreadTextEditor } from '../../../../../src/vs/workbench/api/browser/mainThreadEditor.js';
-import { IMainThreadEditorLocator, MainThreadTextEditors } from '../../../../../src/vs/workbench/api/browser/mainThreadEditors.js';
-import { IWorkspaceTextEditDto } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { BulkEditService } from '../../../../../src/vs/workbench/contrib/bulkEdit/browser/bulkEditService.js';
-import { IEditorGroupsService } from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../../../../src/vs/workbench/services/environment/common/environmentService.js';
-import { SerializableObjectWithBuffers } from '../../../../../src/vs/workbench/services/extensions/common/proxyIdentifier.js';
-import { IFilesConfigurationService } from '../../../../../src/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
-import { LabelService } from '../../../../../src/vs/workbench/services/label/common/labelService.js';
-import { ILifecycleService } from '../../../../../src/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { IPaneCompositePartService } from '../../../../../src/vs/workbench/services/panecomposite/browser/panecomposite.js';
-import { ITextFileService } from '../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
+import { MainThreadBulkEdits } from '@/vs/workbench/api/browser/mainThreadBulkEdits.js';
+import { MainThreadDocuments } from '@/vs/workbench/api/browser/mainThreadDocuments.js';
+import { MainThreadTextEditor } from '@/vs/workbench/api/browser/mainThreadEditor.js';
+import { IMainThreadEditorLocator, MainThreadTextEditors } from '@/vs/workbench/api/browser/mainThreadEditors.js';
+import { IWorkspaceTextEditDto } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { BulkEditService } from '@/vs/workbench/contrib/bulkEdit/browser/bulkEditService.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { SerializableObjectWithBuffers } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { LabelService } from '@/vs/workbench/services/label/common/labelService.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import {
     ICopyOperation,
     ICreateFileOperation,
@@ -73,21 +73,21 @@ import {
     IDeleteOperation,
     IMoveOperation,
     IWorkingCopyFileService
-} from '../../../../../src/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
-import { IWorkingCopyService } from '../../../../../src/vs/workbench/services/workingCopy/common/workingCopyService.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
 import {
     TestEditorGroupsService,
     TestEditorService,
     TestEnvironmentService,
     TestLifecycleService,
     TestWorkingCopyService
-} from '../../browser/workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 import {
     TestContextService,
     TestFileService,
     TestTextResourcePropertiesService
-} from '../../common/workbenchTestServices.js';
-import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
+} from '@web/editor/tests/workbench/common/workbenchTestServices.js';
+import { SingleProxyRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('MainThreadEditors', () => {
     let disposables: DisposableStore;

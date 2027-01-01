@@ -8,10 +8,10 @@ import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIden
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 import type { IBufferLine, Terminal } from '@xterm/xterm';
 
-import { ITerminalProcessManager } from '../../../terminal/common/terminal.js';
-import { ITerminalLinkDetector, ITerminalLinkResolver, ITerminalSimpleLink } from './links.js';
-import { getVisibleLineText, TerminalLinkLine } from './terminalLinkHelpers.js';
-import { getTerminalLinkType } from './terminalLocalLinkDetector.js';
+import { ITerminalProcessManager } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { ITerminalLinkDetector, ITerminalLinkResolver, ITerminalSimpleLink } from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';
+import { getVisibleLineText, TerminalLinkLine } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkHelpers.js';
+import { getTerminalLinkType } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLocalLinkDetector.js';
 
 const Constants = {
     /**

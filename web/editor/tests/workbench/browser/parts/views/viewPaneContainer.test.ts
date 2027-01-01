@@ -17,19 +17,19 @@ import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptor
 import { IConstructorSignature } from '@vswork/platform/instantiation/common/instantiation.js';
 import { spy } from 'sinon';
 
-import { IViewPaneOptions, ViewPane } from '../../../../../../src/vs/workbench/browser/parts/views/viewPane.js';
-import { ViewPaneContainer } from '../../../../../../src/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { IViewPaneOptions, ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
 import {
     IViewContainerModel,
     IViewDescriptorService,
     ViewContainer,
     ViewContainerLocation
-} from '../../../../../../src/vs/workbench/common/views.js';
-import { ActivityService } from '../../../../../../src/vs/workbench/services/activity/browser/activityService.js';
-import { IActivityService } from '../../../../../../src/vs/workbench/services/activity/common/activity.js';
-import { IExtensionService } from '../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { IWorkbenchLayoutService, Position } from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
-import { TestLayoutService, workbenchInstantiationService } from '../../workbenchTestServices.js';
+} from '@/vs/workbench/common/views.js';
+import { ActivityService } from '@/vs/workbench/services/activity/browser/activityService.js';
+import { IActivityService } from '@/vs/workbench/services/activity/common/activity.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IWorkbenchLayoutService, Position } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { TestLayoutService, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('ViewPaneContainer', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

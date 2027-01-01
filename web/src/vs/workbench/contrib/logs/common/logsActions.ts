@@ -20,15 +20,15 @@ import {
     IQuickPickSeparator
 } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IDefaultLogLevelsService } from '../../../services/log/common/defaultLogLevels.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IDefaultLogLevelsService } from '@/vs/workbench/services/log/common/defaultLogLevels.js';
 import {
     IOutputChannelDescriptor,
     IOutputService,
     isMultiSourceOutputChannelDescriptor,
     isSingleSourceOutputChannelDescriptor
-} from '../../../services/output/common/output.js';
+} from '@/vs/workbench/services/output/common/output.js';
 
 type LogLevelQuickPickItem = IQuickPickItem & { level: LogLevel };
 type LogChannelQuickPickItem = IQuickPickItem & { id: string; channel: IOutputChannelDescriptor };

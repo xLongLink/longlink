@@ -9,8 +9,8 @@ import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { LinkedList } from '@vswork/core/common/linkedList.js';
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 
-import { IEditorPane } from '../../../common/editor.js';
-import { IOutline, IOutlineCreator, IOutlineService, OutlineTarget } from './outline.js';
+import { IEditorPane } from '@/vs/workbench/common/editor.js';
+import { IOutline, IOutlineCreator, IOutlineService, OutlineTarget } from '@/vs/workbench/services/outline/browser/outline.js';
 
 class OutlineService implements IOutlineService {
     declare _serviceBrand: undefined;

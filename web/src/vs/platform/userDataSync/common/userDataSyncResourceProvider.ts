@@ -9,23 +9,23 @@ import { trim } from '@vswork/core/common/strings.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { IEnvironmentService } from '../../environment/common/environment.js';
-import { getServiceMachineId } from '../../externalServices/common/serviceMachineId.js';
-import { IFileService } from '../../files/common/files.js';
-import { IInstantiationService } from '../../instantiation/common/instantiation.js';
-import { IStorageService } from '../../storage/common/storage.js';
-import { IUriIdentityService } from '../../uriIdentity/common/uriIdentity.js';
-import { IUserDataProfile, IUserDataProfilesService } from '../../userDataProfile/common/userDataProfile.js';
-import { isSyncData } from './abstractSynchronizer.js';
-import { LocalExtensionsProvider, parseExtensions, stringify as stringifyExtensions } from './extensionsSync.js';
-import { LocalGlobalStateProvider, parseGlobalState, stringify as stringifyGlobalState } from './globalStateSync.js';
-import { getKeybindingsContentFromSyncContent } from './keybindingsSync.js';
-import { getMcpContentFromSyncContent } from './mcpSync.js';
-import { parsePrompts } from './promptsSync/promptsSync.js';
-import { parseSettingsSyncContent } from './settingsSync.js';
-import { getTasksContentFromSyncContent } from './tasksSync.js';
-import { parseUserDataProfilesManifest, stringifyLocalProfiles } from './userDataProfilesManifestSync.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { getServiceMachineId } from '@/vs/platform/externalServices/common/serviceMachineId.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUserDataProfile, IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { isSyncData } from '@/vs/platform/userDataSync/common/abstractSynchronizer.js';
+import { LocalExtensionsProvider, parseExtensions, stringify as stringifyExtensions } from '@/vs/platform/userDataSync/common/extensionsSync.js';
+import { LocalGlobalStateProvider, parseGlobalState, stringify as stringifyGlobalState } from '@/vs/platform/userDataSync/common/globalStateSync.js';
+import { getKeybindingsContentFromSyncContent } from '@/vs/platform/userDataSync/common/keybindingsSync.js';
+import { getMcpContentFromSyncContent } from '@/vs/platform/userDataSync/common/mcpSync.js';
+import { parsePrompts } from '@/vs/platform/userDataSync/common/promptsSync/promptsSync.js';
+import { parseSettingsSyncContent } from '@/vs/platform/userDataSync/common/settingsSync.js';
+import { getTasksContentFromSyncContent } from '@/vs/platform/userDataSync/common/tasksSync.js';
+import { parseUserDataProfilesManifest, stringifyLocalProfiles } from '@/vs/platform/userDataSync/common/userDataProfilesManifestSync.js';
 import {
     CONFIG_SYNC_KEYBINDINGS_PER_PLATFORM,
     getSyncErrorForLog,
@@ -42,8 +42,8 @@ import {
     USER_DATA_SYNC_SCHEME,
     UserDataSyncError,
     UserDataSyncErrorCode
-} from './userDataSync.js';
-import { IUserDataSyncMachine, parseMachinesData } from './userDataSyncMachines.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
+import { IUserDataSyncMachine, parseMachinesData } from '@/vs/platform/userDataSync/common/userDataSyncMachines.js';
 
 interface ISyncResourceUriInfo {
     readonly remote: boolean;

@@ -1,5 +1,5 @@
-import type { WorkspaceWindow } from './session';
-import { open } from './workbench';
+import type { WorkspaceWindow } from '@/session';
+import { open } from '@/workbench';
 
 declare const VSWORK_DEV: boolean;
 

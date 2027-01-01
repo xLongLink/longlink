@@ -1,6 +1,6 @@
 import { resolve, sep } from 'node:path';
 
-import platform from '../../../src/platform/index.html';
+import platform from '@/platform/index.html';
 
 export function serve(port: number) {
     const root = resolve(import.meta.dir, '../../dist');

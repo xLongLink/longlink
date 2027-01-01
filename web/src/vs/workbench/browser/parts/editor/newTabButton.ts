@@ -10,9 +10,9 @@ import { ContextKeyExpr, ContextKeyExpression } from '@vswork/platform/contextke
 import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { EditorTabsVisibleContext } from '../../../common/contextkeys.js';
-import { isEditorCommandsContext } from '../../../common/editor.js';
-import { IEditorGroup, IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
+import { EditorTabsVisibleContext } from '@/vs/workbench/common/contextkeys.js';
+import { isEditorCommandsContext } from '@/vs/workbench/common/editor.js';
+import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 
 export const NEW_TAB_BUTTON_SETTING = 'workbench.editor.newTabButton';
 

@@ -42,29 +42,29 @@ import {
 } from '@vswork/platform/terminal/common/xterm/shellIntegrationAddon.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IEditorConfiguration } from '../../../../browser/parts/editor/textEditor.js';
-import { EditorModel } from '../../../../common/editor/editorModel.js';
-import { PANEL_BACKGROUND } from '../../../../common/theme.js';
-import { IViewDescriptorService, ViewContainerLocation } from '../../../../common/views.js';
-import { IWorkbenchEnvironmentService } from '../../../../services/environment/common/environmentService.js';
-import { DetachedProcessInfo } from '../../../terminal/browser/detachedTerminal.js';
-import { IDetachedTerminalInstance, ITerminalService } from '../../../terminal/browser/terminal.js';
-import { getTerminalSideBarBackground } from '../../../terminal/browser/terminalInstance.js';
-import { getXtermScaledDimensions } from '../../../terminal/browser/xterm/xtermTerminal.js';
-import { TERMINAL_BACKGROUND_COLOR } from '../../../terminal/common/terminalColorRegistry.js';
-import { Testing } from '../../common/constants.js';
-import { MutableObservableValue } from '../../common/observableValue.js';
+import { IEditorConfiguration } from '@/vs/workbench/browser/parts/editor/textEditor.js';
+import { EditorModel } from '@/vs/workbench/common/editor/editorModel.js';
+import { PANEL_BACKGROUND } from '@/vs/workbench/common/theme.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { DetachedProcessInfo } from '@/vs/workbench/contrib/terminal/browser/detachedTerminal.js';
+import { IDetachedTerminalInstance, ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { getTerminalSideBarBackground } from '@/vs/workbench/contrib/terminal/browser/terminalInstance.js';
+import { getXtermScaledDimensions } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal.js';
+import { TERMINAL_BACKGROUND_COLOR } from '@/vs/workbench/contrib/terminal/common/terminalColorRegistry.js';
+import { Testing } from '@/vs/workbench/contrib/testing/common/constants.js';
+import { MutableObservableValue } from '@/vs/workbench/contrib/testing/common/observableValue.js';
 import {
     ITaskRawOutput,
     ITestResult,
     ITestRunTaskResults,
     LiveTestResult,
     TestResultItemChangeReason
-} from '../../common/testResult.js';
-import { getMarkId, ITestMessage, TestMessageType } from '../../common/testTypes.js';
-import { CALL_STACK_WIDGET_HEADER_HEIGHT } from '../callStackWidget.js';
-import { colorizeTestMessageInEditor } from '../testMessageColorizer.js';
-import { InspectSubject, MessageSubject, TaskSubject, TestOutputSubject } from './testResultsSubject.js';
+} from '@/vs/workbench/contrib/testing/common/testResult.js';
+import { getMarkId, ITestMessage, TestMessageType } from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import { CALL_STACK_WIDGET_HEADER_HEIGHT } from '@/vs/workbench/contrib/testing/browser/callStackWidget.js';
+import { colorizeTestMessageInEditor } from '@/vs/workbench/contrib/testing/browser/testMessageColorizer.js';
+import { InspectSubject, MessageSubject, TaskSubject, TestOutputSubject } from '@/vs/workbench/contrib/testing/browser/testResultsView/testResultsSubject.js';
 
 class SimpleDiffEditorModel extends EditorModel {
     public readonly original: ITextModel;

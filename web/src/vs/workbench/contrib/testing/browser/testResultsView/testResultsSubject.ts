@@ -7,9 +7,9 @@ import { MarshalledId } from '@vswork/core/common/marshallingIds.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { Range } from '@vswork/editor/common/core/range.js';
 
-import { TestId } from '../../common/testId.js';
-import { buildTestUri, TestUriType } from '../../common/testingUri.js';
-import { ITestResult } from '../../common/testResult.js';
+import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
+import { buildTestUri, TestUriType } from '@/vs/workbench/contrib/testing/common/testingUri.js';
+import { ITestResult } from '@/vs/workbench/contrib/testing/common/testResult.js';
 import {
     InternalTestItem,
     IRichLocation,
@@ -20,7 +20,7 @@ import {
     ITestTaskState,
     TestMessageType,
     TestResultItem
-} from '../../common/testTypes.js';
+} from '@/vs/workbench/contrib/testing/common/testTypes.js';
 
 export const getMessageArgs = (test: TestResultItem, message: ITestMessage): ITestMessageMenuArgs => ({
     $mid: MarshalledId.TestMessageMenuArgs,

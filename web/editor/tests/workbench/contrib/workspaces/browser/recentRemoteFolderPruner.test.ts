@@ -16,8 +16,8 @@ import {
 import { testWorkspace } from '@vswork/platform/tests/workspace/common/testWorkspace.js';
 import { IWorkspacesService } from '@vswork/platform/workspaces/common/workspaces.js';
 
-import { pruneRecentRemoteFolderIfMissing } from '../../../../../../src/vs/workbench/contrib/workspaces/browser/recentRemoteFolderPruner.js';
-import { TestContextService, TestFileService } from '../../../common/workbenchTestServices.js';
+import { pruneRecentRemoteFolderIfMissing } from '@/vs/workbench/contrib/workspaces/browser/recentRemoteFolderPruner.js';
+import { TestContextService, TestFileService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 class StubFileService extends TestFileService {
     statError: Error | undefined;

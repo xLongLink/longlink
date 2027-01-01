@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { SyncDescriptor } from './descriptors.js';
-import { BrandedService, ServiceIdentifier } from './instantiation.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { BrandedService, ServiceIdentifier } from '@/vs/platform/instantiation/common/instantiation.js';
 
 const _registry: [ServiceIdentifier<unknown>, SyncDescriptor<unknown>][] = [];
 

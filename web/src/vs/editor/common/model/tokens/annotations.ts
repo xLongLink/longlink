@@ -5,8 +5,8 @@
 
 import { binarySearch2 } from '@vswork/core/common/arrays.js';
 
-import { StringEdit } from '../../core/edits/stringEdit.js';
-import { OffsetRange } from '../../core/ranges/offsetRange.js';
+import { StringEdit } from '@/vs/editor/common/core/edits/stringEdit.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
 
 export interface IAnnotation<T> {
     range: OffsetRange;

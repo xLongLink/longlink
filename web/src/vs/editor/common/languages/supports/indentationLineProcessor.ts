@@ -5,15 +5,15 @@
 
 import * as strings from '@vswork/core/common/strings.js';
 
-import { Position } from '../../core/position.js';
-import { Range } from '../../core/range.js';
-import { StandardTokenType } from '../../encodedTokenAttributes.js';
-import { ITextModel } from '../../model.js';
-import { IViewLineTokens, LineTokens } from '../../tokens/lineTokens.js';
-import { IVirtualModel } from '../autoIndent.js';
-import { ILanguageConfigurationService } from '../languageConfigurationRegistry.js';
-import { createScopedLineTokens, ScopedLineTokens } from '../supports.js';
-import { IndentRulesSupport } from './indentRules.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IViewLineTokens, LineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
+import { IVirtualModel } from '@/vs/editor/common/languages/autoIndent.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { createScopedLineTokens, ScopedLineTokens } from '@/vs/editor/common/languages/supports.js';
+import { IndentRulesSupport } from '@/vs/editor/common/languages/supports/indentRules.js';
 
 /**
  * This class is a wrapper class around {@link IndentRulesSupport}.

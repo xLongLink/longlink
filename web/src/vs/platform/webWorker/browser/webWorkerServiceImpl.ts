@@ -12,8 +12,8 @@ import { COI } from '@vswork/core/common/network.js';
 import { IWebWorker, IWebWorkerClient, Message, WebWorkerClient } from '@vswork/core/common/worker/webWorker.js';
 import { getNLSLanguage, getNLSMessages } from '@vswork/core/nls.js';
 
-import { WebWorkerDescriptor } from './webWorkerDescriptor.js';
-import { IWebWorkerService } from './webWorkerService.js';
+import { WebWorkerDescriptor } from '@/vs/platform/webWorker/browser/webWorkerDescriptor.js';
+import { IWebWorkerService } from '@/vs/platform/webWorker/browser/webWorkerService.js';
 
 export class WebWorkerService implements IWebWorkerService {
     private static _workerIdPool: number = 0;

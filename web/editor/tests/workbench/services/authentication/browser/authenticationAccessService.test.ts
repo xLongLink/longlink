@@ -13,9 +13,9 @@ import { TestInstantiationService } from '@vswork/platform/tests/instantiation/c
 import {
     AuthenticationAccessService,
     IAuthenticationAccessService
-} from '../../../../../../src/vs/workbench/services/authentication/browser/authenticationAccessService.js';
-import { AllowedExtension } from '../../../../../../src/vs/workbench/services/authentication/common/authentication.js';
-import { TestProductService, TestStorageService } from '../../../common/workbenchTestServices.js';
+} from '@/vs/workbench/services/authentication/browser/authenticationAccessService.js';
+import { AllowedExtension } from '@/vs/workbench/services/authentication/common/authentication.js';
+import { TestProductService, TestStorageService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('AuthenticationAccessService', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

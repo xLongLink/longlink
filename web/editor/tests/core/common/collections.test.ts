@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import * as collections from '../../../../src/vs/base/common/collections.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+import * as collections from '@/vs/base/common/collections.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('Collections', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

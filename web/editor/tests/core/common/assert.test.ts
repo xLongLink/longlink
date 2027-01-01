@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { assert as commonAssert, ok } from '../../../../src/vs/base/common/assert.js';
-import { CancellationError, ReadonlyError } from '../../../../src/vs/base/common/errors.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+import { assert as commonAssert, ok } from '@/vs/base/common/assert.js';
+import { CancellationError, ReadonlyError } from '@/vs/base/common/errors.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('Assert', () => {
     test('ok', () => {

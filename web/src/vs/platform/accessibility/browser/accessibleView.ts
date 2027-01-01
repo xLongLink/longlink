@@ -7,10 +7,10 @@ import { IAction } from '@vswork/core/common/actions.js';
 import { Event } from '@vswork/core/common/event.js';
 import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { IKeyboardEvent } from '../../keybinding/common/keybinding.js';
-import { IPickerQuickAccessItem } from '../../quickinput/browser/pickerQuickAccess.js';
-import { IQuickPickItem } from '../../quickinput/common/quickInput.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeyboardEvent } from '@/vs/platform/keybinding/common/keybinding.js';
+import { IPickerQuickAccessItem } from '@/vs/platform/quickinput/browser/pickerQuickAccess.js';
+import { IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
 
 export const IAccessibleViewService = createDecorator<IAccessibleViewService>('accessibleViewService');
 

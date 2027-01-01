@@ -8,11 +8,11 @@ import { BugIndicatingError, onUnexpectedError } from '@vswork/core/common/error
 import { setTimeout0 } from '@vswork/core/common/platform.js';
 import { StopWatch } from '@vswork/core/common/stopwatch.js';
 
-import { countEOL } from '../core/misc/eolCounter.js';
-import { Position } from '../core/position.js';
-import { LineRange } from '../core/ranges/lineRange.js';
-import { OffsetRange } from '../core/ranges/offsetRange.js';
-import { StandardTokenType } from '../encodedTokenAttributes.js';
+import { countEOL } from '@/vs/editor/common/core/misc/eolCounter.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
 import {
     EncodedTokenizationResult,
     IBackgroundTokenizationStore,
@@ -20,13 +20,13 @@ import {
     ILanguageIdCodec,
     IState,
     ITokenizationSupport
-} from '../languages.js';
-import { nullTokenizeEncoded } from '../languages/nullTokenize.js';
-import { ITextModel } from '../model.js';
-import { ContiguousMultilineTokensBuilder } from '../tokens/contiguousMultilineTokensBuilder.js';
-import { LineTokens } from '../tokens/lineTokens.js';
-import { FixedArray } from './fixedArray.js';
-import { IModelContentChange } from './mirrorTextModel.js';
+} from '@/vs/editor/common/languages.js';
+import { nullTokenizeEncoded } from '@/vs/editor/common/languages/nullTokenize.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ContiguousMultilineTokensBuilder } from '@/vs/editor/common/tokens/contiguousMultilineTokensBuilder.js';
+import { LineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
+import { FixedArray } from '@/vs/editor/common/model/fixedArray.js';
+import { IModelContentChange } from '@/vs/editor/common/model/mirrorTextModel.js';
 
 const Constants = { CHEAP_TOKENIZATION_LENGTH_LIMIT: 2048 } as const;
 

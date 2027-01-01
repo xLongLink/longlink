@@ -55,26 +55,26 @@ import {
     UndoRedoElementType
 } from '@vswork/platform/undoRedo/common/undoRedo.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../../../common/contributions.js';
-import { IEditorService } from '../../../../../services/editor/common/editorService.js';
-import { NotebookCellTextModel } from '../../../common/model/notebookCellTextModel.js';
-import { NotebookTextModel } from '../../../common/model/notebookTextModel.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     KEYBINDING_CONTEXT_NOTEBOOK_FIND_WIDGET_FOCUSED,
     NOTEBOOK_CELL_EDITOR_FOCUSED,
     NOTEBOOK_IS_ACTIVE_EDITOR
-} from '../../../common/notebookContextKeys.js';
-import { INotebookActionContext, NotebookAction } from '../../controller/coreActions.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { INotebookActionContext, NotebookAction } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
 import {
     CellFindMatchWithIndex,
     getNotebookEditorFromEditorPane,
     ICellViewModel,
     INotebookEditor,
     INotebookEditorContribution
-} from '../../notebookBrowser.js';
-import { registerNotebookContribution } from '../../notebookEditorExtensions.js';
-import { CellEditorOptions } from '../../view/cellParts/cellEditorOptions.js';
-import { NotebookFindContrib } from '../find/notebookFindWidget.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { registerNotebookContribution } from '@/vs/workbench/contrib/notebook/browser/notebookEditorExtensions.js';
+import { CellEditorOptions } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellEditorOptions.js';
+import { NotebookFindContrib } from '@/vs/workbench/contrib/notebook/browser/contrib/find/notebookFindWidget.js';
 
 const NOTEBOOK_ADD_FIND_MATCH_TO_SELECTION_ID = 'notebook.addFindMatchToSelection';
 const NOTEBOOK_SELECT_ALL_FIND_MATCHES_ID = 'notebook.selectAllFindMatches';

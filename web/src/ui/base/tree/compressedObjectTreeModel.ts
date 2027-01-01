@@ -6,14 +6,14 @@
 import { equals } from '@vswork/core/common/arrays.js';
 import { Event } from '@vswork/core/common/event.js';
 import { Iterable } from '@vswork/core/common/iterator.js';
-import { IIdentityProvider, NotSelectableGroupIdType } from '../list/list.js';
-import { getVisibleState, IIndexTreeModelSpliceOptions, isFilterResult } from './indexTreeModel.js';
+import { IIdentityProvider, NotSelectableGroupIdType } from '@/ui/base/list/list.js';
+import { getVisibleState, IIndexTreeModelSpliceOptions, isFilterResult } from '@/ui/base/tree/indexTreeModel.js';
 import {
     IObjectTreeModel,
     IObjectTreeModelOptions,
     IObjectTreeModelSetChildrenOptions,
     ObjectTreeModel
-} from './objectTreeModel.js';
+} from '@/ui/base/tree/objectTreeModel.js';
 import {
     ICollapseStateChangeEvent,
     IObjectTreeElement,
@@ -25,7 +25,7 @@ import {
     TreeFilterResult,
     TreeVisibility,
     WeakMapper
-} from './tree.js';
+} from '@/ui/base/tree/tree.js';
 
 // Exported only for test reasons, do not use directly
 export interface ICompressedTreeElement<T> extends IObjectTreeElement<T> {

@@ -22,11 +22,11 @@ import { IContextKeyService } from '@vswork/platform/contextkey/common/contextke
 import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { INotebookCellActionContext } from '../../controller/coreActions.js';
-import { ICellViewModel, INotebookEditorDelegate } from '../../notebookBrowser.js';
-import { CellOverlayPart } from '../cellPart.js';
-import { CodiconActionViewItem } from './cellActionView.js';
-import { registerCellToolbarStickyScroll } from './cellToolbarStickyScroll.js';
+import { INotebookCellActionContext } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
+import { ICellViewModel, INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CellOverlayPart } from '@/vs/workbench/contrib/notebook/browser/view/cellPart.js';
+import { CodiconActionViewItem } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellActionView.js';
+import { registerCellToolbarStickyScroll } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellToolbarStickyScroll.js';
 
 export class BetweenCellToolbar extends CellOverlayPart {
     private _betweenCellToolbar: ToolBar | undefined;

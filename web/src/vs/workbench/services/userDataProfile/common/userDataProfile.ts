@@ -22,7 +22,7 @@ import {
     ProfileResourceTypeFlags
 } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
 
-import { ITreeItem, ITreeItemLabel } from '../../../common/views.js';
+import { ITreeItem, ITreeItemLabel } from '@/vs/workbench/common/views.js';
 
 export interface DidChangeUserDataProfileEvent {
     readonly previous: IUserDataProfile;

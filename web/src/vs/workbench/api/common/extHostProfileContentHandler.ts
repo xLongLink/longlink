@@ -11,14 +11,14 @@ import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
 import type * as vscode from 'vscode';
 
-import { checkProposedApiEnabled } from '../../services/extensions/common/extensions.js';
-import { ISaveProfileResult } from '../../services/userDataProfile/common/userDataProfile.js';
+import { checkProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { ISaveProfileResult } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 import {
     ExtHostProfileContentHandlersShape,
     IMainContext,
     MainContext,
     MainThreadProfileContentHandlersShape
-} from './extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 export class ExtHostProfileContentHandlers implements ExtHostProfileContentHandlersShape {
     private readonly proxy: MainThreadProfileContentHandlersShape;

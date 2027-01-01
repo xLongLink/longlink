@@ -8,11 +8,11 @@ import { Range } from '@vswork/editor/common/core/range.js';
 import { Selection } from '@vswork/editor/common/core/selection.js';
 import { IResourceUndoRedoElement, UndoRedoElementType } from '@vswork/platform/undoRedo/common/undoRedo.js';
 
-import { ITextCellEditingDelegate } from '../../common/model/cellEdit.js';
-import { NotebookCellTextModel } from '../../common/model/notebookCellTextModel.js';
-import { CellKind, IOutputDto, NotebookCellMetadata, SelectionStateType } from '../../common/notebookCommon.js';
-import { CellFocusMode } from '../notebookBrowser.js';
-import { BaseCellViewModel } from './baseCellViewModel.js';
+import { ITextCellEditingDelegate } from '@/vs/workbench/contrib/notebook/common/model/cellEdit.js';
+import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { CellKind, IOutputDto, NotebookCellMetadata, SelectionStateType } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { CellFocusMode } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { BaseCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/baseCellViewModel.js';
 
 export interface IViewCellEditingDelegate extends ITextCellEditingDelegate {
     createCellViewModel?(cell: NotebookCellTextModel): BaseCellViewModel;

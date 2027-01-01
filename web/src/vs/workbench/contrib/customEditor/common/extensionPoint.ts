@@ -18,9 +18,9 @@ import {
     IRenderedData,
     IRowData,
     ITableData
-} from '../../../services/extensionManagement/common/extensionFeatures.js';
-import { ExtensionsRegistry } from '../../../services/extensions/common/extensionsRegistry.js';
-import { CustomEditorPriority } from './customEditor.js';
+} from '@/vs/workbench/services/extensionManagement/common/extensionFeatures.js';
+import { ExtensionsRegistry } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
+import { CustomEditorPriority } from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
 
 const Fields = Object.freeze({
     viewType: 'viewType',

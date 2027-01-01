@@ -9,7 +9,7 @@ import { LinkedList } from '@vswork/core/common/linkedList.js';
 import { ResourceMap } from '@vswork/core/common/map.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IMainThreadTestCollection } from './testService.js';
+import { IMainThreadTestCollection } from '@/vs/workbench/contrib/testing/common/testService.js';
 import {
     AbstractIncrementalTestCollection,
     IncrementalChangeCollector,
@@ -18,7 +18,7 @@ import {
     ITestUriCanonicalizer,
     TestDiffOpType,
     TestsDiff
-} from './testTypes.js';
+} from '@/vs/workbench/contrib/testing/common/testTypes.js';
 
 export class MainThreadTestCollection
     extends AbstractIncrementalTestCollection<IncrementalTestCollectionItem>

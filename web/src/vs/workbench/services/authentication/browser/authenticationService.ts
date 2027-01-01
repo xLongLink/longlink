@@ -30,9 +30,9 @@ import { ILogService } from '@vswork/platform/log/common/log.js';
 import { IProductService } from '@vswork/platform/product/common/productService.js';
 import { ISecretStorageService } from '@vswork/platform/secrets/common/secrets.js';
 
-import { IBrowserWorkbenchEnvironmentService } from '../../environment/browser/environmentService.js';
-import { ActivationKind, IExtensionService } from '../../extensions/common/extensions.js';
-import { ExtensionsRegistry } from '../../extensions/common/extensionsRegistry.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { ActivationKind, IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { ExtensionsRegistry } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
 import {
     AuthenticationProviderInformation,
     AuthenticationSession,
@@ -45,8 +45,8 @@ import {
     IAuthenticationService,
     IAuthenticationWwwAuthenticateRequest,
     isAuthenticationWwwAuthenticateRequest
-} from '../common/authentication.js';
-import { IAuthenticationAccessService } from './authenticationAccessService.js';
+} from '@/vs/workbench/services/authentication/common/authentication.js';
+import { IAuthenticationAccessService } from '@/vs/workbench/services/authentication/browser/authenticationAccessService.js';
 
 export function getAuthenticationProviderActivationEvent(id: string): string {
     return `onAuthenticationRequest:${id}`;

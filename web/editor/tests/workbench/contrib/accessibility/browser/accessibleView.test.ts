@@ -36,8 +36,8 @@ import {
 } from '@vswork/platform/userInteraction/browser/userInteractionService.js';
 import { spy } from 'sinon';
 
-import { AccessibleView } from '../../../../../../src/vs/workbench/contrib/accessibility/browser/accessibleView.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
+import { AccessibleView } from '@/vs/workbench/contrib/accessibility/browser/accessibleView.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('AccessibleView', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

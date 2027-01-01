@@ -17,11 +17,11 @@ import {
 } from '@vswork/core/common/lifecycle.js';
 import { ChannelServer, IChannel, IPCServer, IServerChannel } from '@vswork/core/parts/ipc/common/ipc.js';
 
-import { parse, SchemaError } from '../client/schema.js';
-import { withGitHubCredentialDeadline } from '../githubCredentialService.js';
-import { ApiRequestProviders, IGitHubRequestProviderScope, IGitHubService } from '../githubService.js';
-import { GitHubAuthorizationContext, GitHubRequestError } from '../githubTypes.js';
-import { RemoteGitHubCredentialProvider } from './credentialProvider.js';
+import { parse, SchemaError } from '@/vs/platform/github/common/client/schema.js';
+import { withGitHubCredentialDeadline } from '@/vs/platform/github/common/githubCredentialService.js';
+import { ApiRequestProviders, IGitHubRequestProviderScope, IGitHubService } from '@/vs/platform/github/common/githubService.js';
+import { GitHubAuthorizationContext, GitHubRequestError } from '@/vs/platform/github/common/githubTypes.js';
+import { RemoteGitHubCredentialProvider } from '@/vs/platform/github/common/remote/credentialProvider.js';
 import {
     AcquireClientRequest,
     ApiRequestMessage,
@@ -33,8 +33,8 @@ import {
     parseAuthorization,
     parseBodyText,
     parseRequestEnvelope
-} from './ipc.js';
-import { serializeGitHubError } from './serialization.js';
+} from '@/vs/platform/github/common/remote/ipc.js';
+import { serializeGitHubError } from '@/vs/platform/github/common/remote/serialization.js';
 
 /** Registers a separate lease owner for each physical connection, even when connection contexts repeat. */
 export function registerGitHubChannel(server: IPCServer<string>, service: IGitHubService): IDisposable {

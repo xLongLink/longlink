@@ -21,41 +21,41 @@ import {
 } from '@vswork/platform/quickinput/common/quickAccess.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { ViewPaneContainer } from '../../../browser/parts/views/viewPaneContainer.js';
+import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
 import {
     Extensions as ViewExtensions,
     IViewContainersRegistry,
     IViewDescriptor,
     IViewsRegistry,
     ViewContainerLocation
-} from '../../../common/views.js';
-import { VIEW_ID, VIEWLET_ID, ViewMode } from '../../../services/search/common/search.js';
-import * as Constants from '../common/constants.js';
-import { getWorkspaceSymbols, IWorkspaceSymbol, searchConfigurationNode, WorkspaceSymbolProviderRegistry } from '../common/search.js';
+} from '@/vs/workbench/common/views.js';
+import { VIEW_ID, VIEWLET_ID, ViewMode } from '@/vs/workbench/services/search/common/search.js';
+import * as Constants from '@/vs/workbench/contrib/search/common/constants.js';
+import { getWorkspaceSymbols, IWorkspaceSymbol, searchConfigurationNode, WorkspaceSymbolProviderRegistry } from '@/vs/workbench/contrib/search/common/search.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { Range } from '@vswork/editor/common/core/range.js';
 import { SymbolKind } from '@vswork/editor/common/languages.js';
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../../services/environment/browser/environmentService.js';
-import { searchViewIcon } from './searchIcons.js';
-import { SearchViewModelWorkbenchService } from './searchTreeModel/searchModel.js';
-import { ISearchViewModelWorkbenchService } from './searchTreeModel/searchViewModelWorkbenchService.js';
-import { SearchView } from './searchView.js';
-import { registerContributions as searchWidgetContributions } from './searchWidget.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { searchViewIcon } from '@/vs/workbench/contrib/search/browser/searchIcons.js';
+import { SearchViewModelWorkbenchService } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchModel.js';
+import { ISearchViewModelWorkbenchService } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchViewModelWorkbenchService.js';
+import { SearchView } from '@/vs/workbench/contrib/search/browser/searchView.js';
+import { registerContributions as searchWidgetContributions } from '@/vs/workbench/contrib/search/browser/searchWidget.js';
 
-import './searchActionsCopy.js';
-import './searchActionsFind.js';
-import './searchActionsNav.js';
-import './searchActionsRemoveReplace.js';
-import './searchActionsTopBar.js';
-import './searchActionsTextQuickAccess.js';
-import './searchQuickAccess.contribution.js';
-import './search.common.contribution.js';
+import '@/vs/workbench/contrib/search/browser/searchActionsCopy.js';
+import '@/vs/workbench/contrib/search/browser/searchActionsFind.js';
+import '@/vs/workbench/contrib/search/browser/searchActionsNav.js';
+import '@/vs/workbench/contrib/search/browser/searchActionsRemoveReplace.js';
+import '@/vs/workbench/contrib/search/browser/searchActionsTopBar.js';
+import '@/vs/workbench/contrib/search/browser/searchActionsTextQuickAccess.js';
+import '@/vs/workbench/contrib/search/browser/searchQuickAccess.contribution.js';
+import '@/vs/workbench/contrib/search/browser/search.common.contribution.js';
 import { AccessibleViewRegistry } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
 
-import { Extensions, IConfigurationMigrationRegistry } from '../../../common/configuration.js';
-import { TEXT_SEARCH_QUICK_ACCESS_PREFIX, TextSearchQuickAccess } from './quickTextSearch/textSearchQuickAccess.js';
-import { SearchAccessibilityHelp } from './searchAccessibilityHelp.js';
+import { Extensions, IConfigurationMigrationRegistry } from '@/vs/workbench/common/configuration.js';
+import { TEXT_SEARCH_QUICK_ACCESS_PREFIX, TextSearchQuickAccess } from '@/vs/workbench/contrib/search/browser/quickTextSearch/textSearchQuickAccess.js';
+import { SearchAccessibilityHelp } from '@/vs/workbench/contrib/search/browser/searchAccessibilityHelp.js';
 
 registerSingleton(ISearchViewModelWorkbenchService, SearchViewModelWorkbenchService, InstantiationType.Delayed);
 

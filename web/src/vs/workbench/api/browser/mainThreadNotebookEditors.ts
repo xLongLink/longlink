@@ -13,13 +13,13 @@ import {
     getNotebookEditorFromEditorPane,
     INotebookEditor,
     INotebookEditorOptions
-} from '../../contrib/notebook/browser/notebookBrowser.js';
-import { INotebookEditorService } from '../../contrib/notebook/browser/services/notebookEditorService.js';
-import { ICellRange } from '../../contrib/notebook/common/notebookRange.js';
-import { columnToEditorGroup, editorGroupToColumn } from '../../services/editor/common/editorGroupColumn.js';
-import { IEditorGroupsService } from '../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../services/editor/common/editorService.js';
-import { IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { columnToEditorGroup, editorGroupToColumn } from '@/vs/workbench/services/editor/common/editorGroupColumn.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     ExtHostContext,
     ExtHostNotebookEditorsShape,
@@ -27,7 +27,7 @@ import {
     INotebookEditorViewColumnInfo,
     MainThreadNotebookEditorsShape,
     NotebookEditorRevealType
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 class MainThreadNotebook {
     constructor(

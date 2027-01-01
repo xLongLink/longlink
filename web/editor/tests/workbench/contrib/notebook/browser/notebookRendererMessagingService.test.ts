@@ -9,8 +9,8 @@ import { timeout } from '@vswork/core/common/async.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { stub } from 'sinon';
 
-import { NotebookRendererMessagingService } from '../../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookRendererMessagingServiceImpl.js';
-import { NullExtensionService } from '../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+import { NotebookRendererMessagingService } from '@/vs/workbench/contrib/notebook/browser/services/notebookRendererMessagingServiceImpl.js';
+import { NullExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 
 suite('NotebookRendererMessaging', () => {
     let extService: NullExtensionService;

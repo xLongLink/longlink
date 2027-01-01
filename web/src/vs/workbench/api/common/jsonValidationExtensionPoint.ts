@@ -19,8 +19,8 @@ import {
     IRenderedData,
     IRowData,
     ITableData
-} from '../../services/extensionManagement/common/extensionFeatures.js';
-import { ExtensionsRegistry } from '../../services/extensions/common/extensionsRegistry.js';
+} from '@/vs/workbench/services/extensionManagement/common/extensionFeatures.js';
+import { ExtensionsRegistry } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
 
 interface IJSONValidationExtensionPoint {
     fileMatch: string | string[];

@@ -8,13 +8,13 @@ import assert from 'assert';
 import { mainWindow } from '@vswork/core/browser/window.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { EditorViewDecorationResolver } from '../../../../../../src/vs/editor/browser/viewParts/editorViewGpu/editorViewDecorations.js';
+import { EditorViewDecorationResolver } from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewDecorations.js';
 import {
     editorViewFontSmoothing,
     inlineDecorationMouseCursors
-} from '../../../../../../src/vs/editor/browser/viewParts/editorViewGpu/editorViewGpu.js';
-import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
-import { InlineDecoration, InlineDecorationType } from '../../../../../../src/vs/editor/common/viewModel/inlineDecorations.js';
+} from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewGpu.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { InlineDecoration, InlineDecorationType } from '@/vs/editor/common/viewModel/inlineDecorations.js';
 
 suite('editorViewFontSmoothing', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

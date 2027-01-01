@@ -14,8 +14,8 @@ import { IListService } from '@vswork/platform/list/browser/listService.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { CellKind, NotebookSetting } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { createNotebookCellList, setupInstantiationService, withTestNotebook } from './testNotebookEditor.js';
+import { CellKind, NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { createNotebookCellList, setupInstantiationService, withTestNotebook } from '@web/editor/tests/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('NotebookCellList', () => {
     let testDisposables: DisposableStore;

@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { pauseCSSAnimationsWhenHidden, synchronizeCSSAnimations } from '../../../../src/vs/base/browser/animationSync.js';
-import { mainWindow } from '../../../../src/vs/base/browser/window.js';
-import { toDisposable } from '../../../../src/vs/base/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../common/utils.js';
+import { pauseCSSAnimationsWhenHidden, synchronizeCSSAnimations } from '@/vs/base/browser/animationSync.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 async function waitForAnimationFrames(count: number): Promise<void> {
     for (let i = 0; i < count; i++) {

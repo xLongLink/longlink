@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/imagePreviewEditor.css';
+import '@/vs/workbench/contrib/mediaPreview/browser/media/imagePreviewEditor.css';
 import { $, append, Dimension } from '@vswork/core/browser/dom.js';
 import { Button } from '@vswork/ui/base/button/button.js';
 import { RunOnceScheduler } from '@vswork/core/common/async.js';
@@ -22,14 +22,14 @@ import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.j
 import { defaultButtonStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { EditorPane } from '../../../browser/parts/editor/editorPane.js';
-import { IEditorMemento, IEditorOpenContext } from '../../../common/editor.js';
-import { IEditorGroup, IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { isGitLfsPointer } from '../common/mediaPreview.js';
-import { ImagePreviewEditorInput } from './imagePreviewEditorInput.js';
-import { IImageViewerEditorPane, IImageViewerViewState, ImageViewer } from './imageViewer.js';
-import { reopenInTextEditor } from './mediaPreviewErrors.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
+import { IEditorMemento, IEditorOpenContext } from '@/vs/workbench/common/editor.js';
+import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { isGitLfsPointer } from '@/vs/workbench/contrib/mediaPreview/common/mediaPreview.js';
+import { ImagePreviewEditorInput } from '@/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditorInput.js';
+import { IImageViewerEditorPane, IImageViewerViewState, ImageViewer } from '@/vs/workbench/contrib/mediaPreview/browser/imageViewer.js';
+import { reopenInTextEditor } from '@/vs/workbench/contrib/mediaPreview/browser/mediaPreviewErrors.js';
 
 function isImageViewerViewState(value: unknown): value is IImageViewerViewState {
     const candidate = value as IImageViewerViewState | undefined;

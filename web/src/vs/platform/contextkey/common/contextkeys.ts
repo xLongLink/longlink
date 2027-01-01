@@ -6,7 +6,7 @@
 import { isChromeOS, isIOS, isLinux, isMacintosh, isMobile, isWeb, isWindows } from '@vswork/core/common/platform.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { RawContextKey } from './contextkey.js';
+import { RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
 
 export const IsMacContext = new RawContextKey<boolean>(
     'isMac',

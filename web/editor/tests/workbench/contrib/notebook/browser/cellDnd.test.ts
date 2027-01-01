@@ -7,10 +7,10 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { performCellDropEdits } from '../../../../../../src/vs/workbench/contrib/notebook/browser/view/cellParts/cellDnd.js';
-import { CellKind } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { ICellRange } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookRange.js';
-import { withTestNotebook } from './testNotebookEditor.js';
+import { performCellDropEdits } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellDnd.js';
+import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { withTestNotebook } from '@web/editor/tests/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 interface IBeginningState {
     startOrder: string[];

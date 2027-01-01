@@ -49,14 +49,14 @@ import {
     TERMINAL_COMMAND_DECORATION_DEFAULT_BACKGROUND_COLOR,
     TERMINAL_COMMAND_DECORATION_ERROR_BACKGROUND_COLOR,
     TERMINAL_COMMAND_DECORATION_SUCCESS_BACKGROUND_COLOR
-} from '../../common/terminalColorRegistry.js';
-import { terminalDecorationMark } from '../terminalIcons.js';
+} from '@/vs/workbench/contrib/terminal/common/terminalColorRegistry.js';
+import { terminalDecorationMark } from '@/vs/workbench/contrib/terminal/browser/terminalIcons.js';
 import {
     DecorationSelector,
     getTerminalCommandDecorationState,
     getTerminalDecorationHoverContent,
     updateLayout
-} from './decorationStyles.js';
+} from '@/vs/workbench/contrib/terminal/browser/xterm/decorationStyles.js';
 
 interface IDisposableDecoration {
     decoration: IDecoration;

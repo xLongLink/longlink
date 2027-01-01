@@ -38,16 +38,16 @@ import {
     editorHoverBorder
 } from '@vswork/platform/theme/common/colorRegistry.js';
 
-import { ObservableCodeEditor } from '../../../../../../browser/observableCodeEditor.js';
-import { EditorOption } from '../../../../../../common/config/editorOptions.js';
+import { ObservableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import {
     hideInlineCompletionId,
     inlineSuggestCommitAlternativeActionId,
     inlineSuggestCommitId,
     toggleShowCollapsedId
-} from '../../../controller/commandIds.js';
-import { FirstFnArg } from '../utils/utils.js';
-import { InlineSuggestionGutterMenuData } from './gutterIndicatorView.js';
+} from '@/vs/editor/contrib/inlineCompletions/browser/controller/commandIds.js';
+import { FirstFnArg } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
+import { InlineSuggestionGutterMenuData } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/components/gutterIndicatorView.js';
 
 export class GutterIndicatorMenuContent {
     private readonly _inlineEditsShowCollapsed: IObservable<boolean>;

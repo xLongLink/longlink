@@ -12,16 +12,16 @@ import * as nls from '@vswork/core/nls.js';
 import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorAction, EditorAction2, EditorCommand, ServicesAccessor } from '../../../browser/editorExtensions.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorAction, EditorAction2, EditorCommand, ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
 import {
     CodeActionAutoApply,
     CodeActionCommandArgs,
     CodeActionFilter,
     CodeActionKind,
     CodeActionTriggerSource
-} from '../common/types.js';
+} from '@/vs/editor/contrib/codeAction/common/types.js';
 import {
     autoFixCommandId,
     codeActionCommandId,
@@ -30,9 +30,9 @@ import {
     quickFixCommandId,
     refactorCommandId,
     sourceActionCommandId
-} from './codeAction.js';
-import { CodeActionController } from './codeActionController.js';
-import { SUPPORTED_CODE_ACTIONS } from './codeActionModel.js';
+} from '@/vs/editor/contrib/codeAction/browser/codeAction.js';
+import { CodeActionController } from '@/vs/editor/contrib/codeAction/browser/codeActionController.js';
+import { SUPPORTED_CODE_ACTIONS } from '@/vs/editor/contrib/codeAction/browser/codeActionModel.js';
 
 function contextKeyForSupportedActions(kind: HierarchicalKind) {
     return ContextKeyExpr.regex(

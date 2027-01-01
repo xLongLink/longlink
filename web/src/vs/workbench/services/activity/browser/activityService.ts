@@ -8,9 +8,9 @@ import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifec
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { ACCOUNTS_ACTIVITY_ID } from '../../../common/activity.js';
-import { IViewDescriptorService, ViewContainer } from '../../../common/views.js';
-import { IActivity, IActivityService, IViewTitleBadge } from '../common/activity.js';
+import { ACCOUNTS_ACTIVITY_ID } from '@/vs/workbench/common/activity.js';
+import { IViewDescriptorService, ViewContainer } from '@/vs/workbench/common/views.js';
+import { IActivity, IActivityService, IViewTitleBadge } from '@/vs/workbench/services/activity/common/activity.js';
 
 class ViewContainerActivityByView extends Disposable {
     private activity: IActivity | undefined = undefined;

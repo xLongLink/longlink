@@ -36,27 +36,27 @@ import {
     ProgressLocation
 } from '@vswork/platform/progress/common/progress.js';
 
-import { IRevertOptions, ISaveOptions, SaveReason } from '../../../common/editor.js';
-import { IEditorService } from '../../editor/common/editorService.js';
-import { IElevatedFileService } from '../../files/common/elevatedFileService.js';
-import { IFilesConfigurationService } from '../../filesConfiguration/common/filesConfigurationService.js';
+import { IRevertOptions, ISaveOptions, SaveReason } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IElevatedFileService } from '@/vs/workbench/services/files/common/elevatedFileService.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
 import {
     IFileWorkingCopy,
     IFileWorkingCopyModel,
     IFileWorkingCopyModelFactory,
     SnapshotContext
-} from './fileWorkingCopy.js';
-import { IResourceWorkingCopy, ResourceWorkingCopy } from './resourceWorkingCopy.js';
+} from '@/vs/workbench/services/workingCopy/common/fileWorkingCopy.js';
+import { IResourceWorkingCopy, ResourceWorkingCopy } from '@/vs/workbench/services/workingCopy/common/resourceWorkingCopy.js';
 import {
     IWorkingCopyBackup,
     IWorkingCopyBackupMeta,
     IWorkingCopySaveEvent,
     WorkingCopyCapabilities
-} from './workingCopy.js';
-import { IResolvedWorkingCopyBackup, IWorkingCopyBackupService } from './workingCopyBackup.js';
-import { IWorkingCopyEditorService } from './workingCopyEditorService.js';
-import { IWorkingCopyFileService } from './workingCopyFileService.js';
-import { IWorkingCopyService } from './workingCopyService.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
+import { IResolvedWorkingCopyBackup, IWorkingCopyBackupService } from '@/vs/workbench/services/workingCopy/common/workingCopyBackup.js';
+import { IWorkingCopyEditorService } from '@/vs/workbench/services/workingCopy/common/workingCopyEditorService.js';
+import { IWorkingCopyFileService } from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
 
 /**
  * Stored file specific working copy model factory.

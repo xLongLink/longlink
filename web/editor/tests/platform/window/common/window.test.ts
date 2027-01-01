@@ -16,8 +16,8 @@ import {
     isValidCopilotCliSessionId,
     parseExternalAgentsWindowNewSessionLinkUri,
     WindowControlsStyle
-} from '../../../../../src/vs/platform/window/common/window.js';
-import { TestConfigurationService } from '../../configuration/common/testConfigurationService.js';
+} from '@/vs/platform/window/common/window.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 suite('window', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

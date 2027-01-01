@@ -24,20 +24,20 @@ import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+} from '@/vs/workbench/common/contributions.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     ILanguageDetectionService,
     LanguageDetectionHintConfig,
     LanguageDetectionLanguageEventSource
-} from '../../../services/languageDetection/common/languageDetectionWorkerService.js';
+} from '@/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
 import {
     IStatusbarEntry,
     IStatusbarEntryAccessor,
     IStatusbarService,
     StatusbarAlignment
-} from '../../../services/statusbar/browser/statusbar.js';
-import { NOTEBOOK_EDITOR_EDITABLE } from '../../notebook/common/notebookContextKeys.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { NOTEBOOK_EDITOR_EDITABLE } from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
 
 const detectLanguageCommandId = 'editor.detectLanguage';
 

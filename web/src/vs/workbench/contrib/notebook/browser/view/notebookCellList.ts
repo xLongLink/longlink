@@ -33,10 +33,10 @@ import {
     NOTEBOOK_EDITOR_CURSOR_BOUNDARY,
     NOTEBOOK_EDITOR_CURSOR_LINE_BOUNDARY,
     SelectionStateType
-} from '../../common/notebookCommon.js';
-import { NOTEBOOK_CELL_LIST_FOCUSED } from '../../common/notebookContextKeys.js';
-import { INotebookExecutionStateService } from '../../common/notebookExecutionStateService.js';
-import { cellRangesEqual, cellRangesToIndexes, ICellRange, reduceCellRanges } from '../../common/notebookRange.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { NOTEBOOK_CELL_LIST_FOCUSED } from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { cellRangesEqual, cellRangesToIndexes, ICellRange, reduceCellRanges } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
 import {
     CellEditState,
     CellRevealRangeType,
@@ -47,15 +47,15 @@ import {
     ICellViewModel,
     INotebookCellOverlayChangeAccessor,
     INotebookViewZoneChangeAccessor
-} from '../notebookBrowser.js';
-import { NotebookOptions } from '../notebookOptions.js';
-import { MarkupCellViewModel } from '../viewModel/markupCellViewModel.js';
-import { CellViewModel, NotebookViewModel } from '../viewModel/notebookViewModelImpl.js';
-import { NotebookCellOverlays } from '../viewParts/notebookCellOverlays.js';
-import { NotebookViewZones } from '../viewParts/notebookViewZones.js';
-import { NotebookCellAnchor } from './notebookCellAnchor.js';
-import { NotebookCellListView } from './notebookCellListView.js';
-import { BaseCellRenderTemplate, INotebookCellList } from './notebookRenderingCommon.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookOptions } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
+import { MarkupCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
+import { CellViewModel, NotebookViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+import { NotebookCellOverlays } from '@/vs/workbench/contrib/notebook/browser/viewParts/notebookCellOverlays.js';
+import { NotebookViewZones } from '@/vs/workbench/contrib/notebook/browser/viewParts/notebookViewZones.js';
+import { NotebookCellAnchor } from '@/vs/workbench/contrib/notebook/browser/view/notebookCellAnchor.js';
+import { NotebookCellListView } from '@/vs/workbench/contrib/notebook/browser/view/notebookCellListView.js';
+import { BaseCellRenderTemplate, INotebookCellList } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
 
 const enum CellRevealPosition {
     Top,

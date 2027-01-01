@@ -32,20 +32,20 @@ import { editorBackground } from '@vswork/platform/theme/common/colorRegistry.js
 import { IUpdateService, StateType } from '@vswork/platform/update/common/update.js';
 import { getMenuBarVisibility, hasNativeMenu, hasNativeTitlebar } from '@vswork/platform/window/common/window.js';
 
-import { Extensions, PaneCompositeDescriptor } from '../../../../../../src/vs/workbench/browser/panecomposite.js';
-import { ActivityBarCompositeBar, ActivitybarPart } from '../../../../../../src/vs/workbench/browser/parts/activitybar/activitybarPart.js';
-import { GlobalCompositeBar } from '../../../../../../src/vs/workbench/browser/parts/globalCompositeBar.js';
+import { Extensions, PaneCompositeDescriptor } from '@/vs/workbench/browser/panecomposite.js';
+import { ActivityBarCompositeBar, ActivitybarPart } from '@/vs/workbench/browser/parts/activitybar/activitybarPart.js';
+import { GlobalCompositeBar } from '@/vs/workbench/browser/parts/globalCompositeBar.js';
 import {
     getPinnedViewContainers,
     IPaneCompositeBarOptions,
     onDidChangePinnedViewContainers,
     PaneCompositeBar,
     setWindowPinnedViewContainers
-} from '../../../../../../src/vs/workbench/browser/parts/paneCompositeBar.js';
-import { IPaneCompositePart } from '../../../../../../src/vs/workbench/browser/parts/paneCompositePart.js';
-import { CustomMenubarControl } from '../../../../../../src/vs/workbench/browser/parts/titlebar/menubarControl.js';
-import { ViewPaneContainer } from '../../../../../../src/vs/workbench/browser/parts/views/viewPaneContainer.js';
-import { IPaneComposite } from '../../../../../../src/vs/workbench/common/panecomposite.js';
+} from '@/vs/workbench/browser/parts/paneCompositeBar.js';
+import { IPaneCompositePart } from '@/vs/workbench/browser/parts/paneCompositePart.js';
+import { CustomMenubarControl } from '@/vs/workbench/browser/parts/titlebar/menubarControl.js';
+import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { IPaneComposite } from '@/vs/workbench/common/panecomposite.js';
 import {
     ACTIVITY_BAR_BACKGROUND,
     ACTIVITY_BAR_BORDER,
@@ -53,15 +53,15 @@ import {
     EDITOR_GROUP_HEADER_TABS_BACKGROUND,
     MODERN_ACTIVITY_BAR_BACKGROUND,
     MODERN_ACTIVITY_BAR_INACTIVE_BACKGROUND
-} from '../../../../../../src/vs/workbench/common/theme.js';
+} from '@/vs/workbench/common/theme.js';
 import {
     IViewContainerModel,
     IViewDescriptorService,
     ViewContainer,
     ViewContainerLocation
-} from '../../../../../../src/vs/workbench/common/views.js';
-import { IActivityService } from '../../../../../../src/vs/workbench/services/activity/common/activity.js';
-import { IExtensionService } from '../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+} from '@/vs/workbench/common/views.js';
+import { IActivityService } from '@/vs/workbench/services/activity/common/activity.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     COMPACT_FLOATING_PANEL_OUTER_MARGIN,
     isCompactMenuInTitlebar,
@@ -71,14 +71,14 @@ import {
     ModernUIEditorTabStyle,
     Parts,
     Position
-} from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
-import { TestExtensionService, TestStorageService } from '../../../common/workbenchTestServices.js';
+} from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { TestExtensionService, TestStorageService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 import {
     TestHostService,
     TestLayoutService,
     TestMenuService,
     workbenchInstantiationService
-} from '../../workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 function stubMenubarServices(instantiationService: TestInstantiationService): void {
     // The custom menu bar expects the main menu to have at least one (possibly empty) group.

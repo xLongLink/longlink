@@ -6,8 +6,8 @@
 import { sum } from '@vswork/core/common/arrays.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { ITextModel } from '../../../../common/model.js';
-import { IModelContentChangedEvent } from '../../../../common/textModelEvents.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IModelContentChangedEvent } from '@/vs/editor/common/textModelEvents.js';
 
 interface TypingSession {
     startTime: number;

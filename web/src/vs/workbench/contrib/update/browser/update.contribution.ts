@@ -15,9 +15,9 @@ import product from '@vswork/platform/product/common/product.js';
 import { IProductService } from '@vswork/platform/product/common/productService.js';
 import { IUpdateService, StateType } from '@vswork/platform/update/common/update.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { CONTEXT_UPDATE_STATE, SwitchProductQualityContribution, UpdateContribution } from './update.js';
-import { UpdateTitleBarContribution } from './updateTitleBarEntry.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { CONTEXT_UPDATE_STATE, SwitchProductQualityContribution, UpdateContribution } from '@/vs/workbench/contrib/update/browser/update.js';
+import { UpdateTitleBarContribution } from '@/vs/workbench/contrib/update/browser/updateTitleBarEntry.js';
 
 registerWorkbenchContribution2(UpdateContribution.ID, UpdateContribution, WorkbenchPhase.AfterRestored);
 registerWorkbenchContribution2(

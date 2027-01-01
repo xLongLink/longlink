@@ -7,9 +7,9 @@ import { fail, ok } from 'assert';
 
 import { isNumber } from '@vswork/core/common/types.js';
 
-import type { ITextureAtlasPageGlyph } from '../../../../../../src/vs/editor/browser/gpu/atlas/atlas.js';
-import { TextureAtlas } from '../../../../../../src/vs/editor/browser/gpu/atlas/textureAtlas.js';
-import { ensureNonNullable } from '../../../../../../src/vs/editor/browser/gpu/gpuUtils.js';
+import type { ITextureAtlasPageGlyph } from '@/vs/editor/browser/gpu/atlas/atlas.js';
+import { TextureAtlas } from '@/vs/editor/browser/gpu/atlas/textureAtlas.js';
+import { ensureNonNullable } from '@/vs/editor/browser/gpu/gpuUtils.js';
 
 export function assertIsValidGlyph(
     glyph: Readonly<ITextureAtlasPageGlyph> | undefined,

@@ -7,11 +7,11 @@ import { MarkdownString } from '@vswork/core/common/htmlContent.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import * as nls from '@vswork/core/nls.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorContributionInstantiation, registerEditorContribution } from '../../../browser/editorExtensions.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { IEditorContribution } from '../../../common/editorCommon.js';
-import { MessageController } from '../../message/browser/messageController.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorContributionInstantiation, registerEditorContribution } from '@/vs/editor/browser/editorExtensions.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { MessageController } from '@/vs/editor/contrib/message/browser/messageController.js';
 
 export class ReadOnlyMessageController extends Disposable implements IEditorContribution {
     public static readonly ID = 'editor.contrib.readOnlyMessageController';

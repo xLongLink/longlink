@@ -19,17 +19,17 @@ import { ILogService } from '@vswork/platform/log/common/log.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import type { ISearchOptions } from '@xterm/addon-search';
 
-import { createTextInputActions } from '../../../../browser/actions/textInputActions.js';
-import { SimpleFindWidget } from '../../../codeEditor/browser/find/simpleFindWidget.js';
+import { createTextInputActions } from '@/vs/workbench/browser/actions/textInputActions.js';
+import { SimpleFindWidget } from '@/vs/workbench/contrib/codeEditor/browser/find/simpleFindWidget.js';
 import {
     IDetachedTerminalInstance,
     ITerminalInstance,
     IXtermTerminal,
     XtermTerminalConstants
-} from '../../../terminal/browser/terminal.js';
-import { TerminalContextKeys } from '../../../terminal/common/terminalContextKey.js';
-import { TerminalClipboardContribution } from '../../clipboard/browser/terminal.clipboard.contribution.js';
-import { TerminalFindCommandId } from '../common/terminal.find.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
+import { TerminalClipboardContribution } from '@/vs/workbench/contrib/terminalContrib/clipboard/browser/terminal.clipboard.contribution.js';
+import { TerminalFindCommandId } from '@/vs/workbench/contrib/terminalContrib/find/common/terminal.find.js';
 
 const TERMINAL_FIND_WIDGET_INITIAL_WIDTH = 419;
 

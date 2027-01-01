@@ -19,22 +19,22 @@ import {
     GitHubCredential,
     GitHubCredentialInvalidation,
     IGitHubCredentials
-} from '../../../../../src/vs/platform/github/common/githubCredentialService.js';
-import { IGitHubCapabilities } from '../../../../../src/vs/platform/github/common/githubHostCapabilitiesService.js';
-import { GitHubRepositoryRef } from '../../../../../src/vs/platform/github/common/githubQueryService.js';
-import { GitHubEntityPollingPolicy, GitHubQueryService } from '../../../../../src/vs/platform/github/common/githubQueryServiceImpl.js';
-import { GitHubTransport } from '../../../../../src/vs/platform/github/common/githubTransport.js';
-import { GitHubHostCapabilities } from '../../../../../src/vs/platform/github/common/githubTypes.js';
-import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
-import { FakeScheduler } from './fakeScheduler.js';
-import { nodeFetch } from './nodeFetch.js';
+} from '@/vs/platform/github/common/githubCredentialService.js';
+import { IGitHubCapabilities } from '@/vs/platform/github/common/githubHostCapabilitiesService.js';
+import { GitHubRepositoryRef } from '@/vs/platform/github/common/githubQueryService.js';
+import { GitHubEntityPollingPolicy, GitHubQueryService } from '@/vs/platform/github/common/githubQueryServiceImpl.js';
+import { GitHubTransport } from '@/vs/platform/github/common/githubTransport.js';
+import { GitHubHostCapabilities } from '@/vs/platform/github/common/githubTypes.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { FakeScheduler } from '@web/editor/tests/platform/github/node/fakeScheduler.js';
+import { nodeFetch } from '@web/editor/tests/platform/github/node/nodeFetch.js';
 import {
     gitHubGraphQLResponse,
     gitHubGraphQLStep,
     gitHubJsonResponse,
     gitHubRestStep,
     ProgrammableGitHubServer
-} from './programmableGitHubServer.js';
+} from '@web/editor/tests/platform/github/node/programmableGitHubServer.js';
 
 const policy: GitHubEntityPollingPolicy = {
     dormantGrace: 20,

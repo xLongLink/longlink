@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IEditorConfiguration } from './config/editorConfiguration.js';
+import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
 import {
     ConfigurationChangedEvent,
     EditorAutoClosingEditStrategy,
@@ -11,20 +11,20 @@ import {
     EditorAutoIndentStrategy,
     EditorAutoSurroundStrategy,
     EditorOption
-} from './config/editorOptions.js';
-import { CursorColumns } from './core/cursorColumns.js';
-import { normalizeIndentation } from './core/misc/indentation.js';
-import { Position } from './core/position.js';
-import { Range } from './core/range.js';
-import { ISelection, Selection } from './core/selection.js';
-import { ICommand } from './editorCommon.js';
-import { InputMode } from './inputMode.js';
-import { AutoClosingPairs } from './languages/languageConfiguration.js';
-import { ILanguageConfigurationService } from './languages/languageConfigurationRegistry.js';
-import { createScopedLineTokens } from './languages/supports.js';
-import { IElectricAction } from './languages/supports/electricCharacter.js';
-import { PositionAffinity, TextModelResolvedOptions } from './model.js';
-import { LineTokens } from './tokens/lineTokens.js';
+} from '@/vs/editor/common/config/editorOptions.js';
+import { CursorColumns } from '@/vs/editor/common/core/cursorColumns.js';
+import { normalizeIndentation } from '@/vs/editor/common/core/misc/indentation.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ISelection, Selection } from '@/vs/editor/common/core/selection.js';
+import { ICommand } from '@/vs/editor/common/editorCommon.js';
+import { InputMode } from '@/vs/editor/common/inputMode.js';
+import { AutoClosingPairs } from '@/vs/editor/common/languages/languageConfiguration.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { createScopedLineTokens } from '@/vs/editor/common/languages/supports.js';
+import { IElectricAction } from '@/vs/editor/common/languages/supports/electricCharacter.js';
+import { PositionAffinity, TextModelResolvedOptions } from '@/vs/editor/common/model.js';
+import { LineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
 
 export interface IColumnSelectData {
     isReal: boolean;

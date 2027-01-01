@@ -19,14 +19,14 @@ import {
     Extensions,
     IConfigurationNode,
     IConfigurationRegistry
-} from '../../../../../src/vs/platform/configuration/common/configurationRegistry.js';
-import { DefaultConfiguration, PolicyConfiguration } from '../../../../../src/vs/platform/configuration/common/configurations.js';
-import { IFileService } from '../../../../../src/vs/platform/files/common/files.js';
-import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
-import { FilePolicyService } from '../../../../../src/vs/platform/policy/common/filePolicyService.js';
-import { AbstractPolicyService, IPolicyService, PolicyDefinition } from '../../../../../src/vs/platform/policy/common/policy.js';
-import { Registry } from '../../../../../src/vs/platform/registry/common/platform.js';
-import { createInMemoryFileService } from '../../files/common/inMemoryFileService.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { DefaultConfiguration, PolicyConfiguration } from '@/vs/platform/configuration/common/configurations.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { FilePolicyService } from '@/vs/platform/policy/common/filePolicyService.js';
+import { AbstractPolicyService, IPolicyService, PolicyDefinition } from '@/vs/platform/policy/common/policy.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { createInMemoryFileService } from '@web/editor/tests/platform/files/common/inMemoryFileService.js';
 
 class TestPolicyService extends AbstractPolicyService {
     updateCount = 0;

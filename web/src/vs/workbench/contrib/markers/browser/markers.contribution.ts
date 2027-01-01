@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './markersFileDecorations.js';
+import '@/vs/workbench/contrib/markers/browser/markersFileDecorations.js';
 import { Codicon } from '@vswork/core/common/codicons.js';
 import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import { Disposable, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
@@ -23,16 +23,16 @@ import { IMarkerService, MarkerStatistics } from '@vswork/platform/markers/commo
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 
-import { viewFilterSubmenu } from '../../../browser/parts/views/viewFilter.js';
-import { ViewAction } from '../../../browser/parts/views/viewPane.js';
-import { ViewPaneContainer } from '../../../browser/parts/views/viewPaneContainer.js';
-import { problemsConfigurationNodeBase } from '../../../common/configuration.js';
-import { FocusedViewContext, getVisbileViewContextKey } from '../../../common/contextkeys.js';
+import { viewFilterSubmenu } from '@/vs/workbench/browser/parts/views/viewFilter.js';
+import { ViewAction } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { problemsConfigurationNodeBase } from '@/vs/workbench/common/configuration.js';
+import { FocusedViewContext, getVisbileViewContextKey } from '@/vs/workbench/common/contextkeys.js';
 import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
+} from '@/vs/workbench/common/contributions.js';
 import {
     Extensions as ViewContainerExtensions,
     IViewContainersRegistry,
@@ -40,21 +40,21 @@ import {
     ViewContainer,
     ViewContainerLocation,
     WindowEnablement
-} from '../../../common/views.js';
-import { IActivityService, NumberBadge } from '../../../services/activity/common/activity.js';
+} from '@/vs/workbench/common/views.js';
+import { IActivityService, NumberBadge } from '@/vs/workbench/services/activity/common/activity.js';
 import {
     IStatusbarEntry,
     IStatusbarEntryAccessor,
     IStatusbarService,
     StatusbarAlignment
-} from '../../../services/statusbar/browser/statusbar.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { Markers, MarkersContextKeys, MarkersViewMode } from '../common/markers.js';
-import { IMarkersView } from './markers.js';
-import { ProblemsAccessibilityHelp } from './markersAccessibilityHelp.js';
-import { Marker, RelatedInformation, ResourceMarkers } from './markersModel.js';
-import { MarkersView } from './markersView.js';
-import Messages from './messages.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { Markers, MarkersContextKeys, MarkersViewMode } from '@/vs/workbench/contrib/markers/common/markers.js';
+import { IMarkersView } from '@/vs/workbench/contrib/markers/browser/markers.js';
+import { ProblemsAccessibilityHelp } from '@/vs/workbench/contrib/markers/browser/markersAccessibilityHelp.js';
+import { Marker, RelatedInformation, ResourceMarkers } from '@/vs/workbench/contrib/markers/browser/markersModel.js';
+import { MarkersView } from '@/vs/workbench/contrib/markers/browser/markersView.js';
+import Messages from '@/vs/workbench/contrib/markers/browser/messages.js';
 
 KeybindingsRegistry.registerCommandAndKeybindingRule({
     id: Markers.MARKER_OPEN_ACTION_ID,

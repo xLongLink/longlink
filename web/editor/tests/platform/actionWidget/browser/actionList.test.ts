@@ -29,17 +29,17 @@ import {
     ActionListWidget,
     IActionListItem,
     IActionListOptions
-} from '../../../../../src/vs/platform/actionWidget/browser/actionList.js';
-import { IContextViewService } from '../../../../../src/vs/platform/contextview/browser/contextView.js';
-import { IHoverService } from '../../../../../src/vs/platform/hover/browser/hover.js';
-import { IKeybindingService, IKeyboardEvent } from '../../../../../src/vs/platform/keybinding/common/keybinding.js';
-import { ResolutionResult, ResultKind } from '../../../../../src/vs/platform/keybinding/common/keybindingResolver.js';
-import { ILayoutService } from '../../../../../src/vs/platform/layout/browser/layoutService.js';
-import { IOpenerService } from '../../../../../src/vs/platform/opener/common/opener.js';
-import { NullHoverService } from '../../hover/browser/nullHoverService.js';
-import { TestInstantiationService } from '../../instantiation/common/instantiationServiceMock.js';
-import { MockKeybindingService } from '../../keybinding/common/mockKeybindingService.js';
-import { NullOpenerService } from '../../opener/common/nullOpenerService.js';
+} from '@/vs/platform/actionWidget/browser/actionList.js';
+import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IKeybindingService, IKeyboardEvent } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ResolutionResult, ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { NullHoverService } from '@web/editor/tests/platform/hover/browser/nullHoverService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { MockKeybindingService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
+import { NullOpenerService } from '@web/editor/tests/platform/opener/common/nullOpenerService.js';
 
 interface ITestActionItem {
     readonly id: string;

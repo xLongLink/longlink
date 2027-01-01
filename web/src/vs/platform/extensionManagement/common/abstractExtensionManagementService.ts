@@ -20,12 +20,12 @@ import {
     IExtensionManifest,
     isApplicationScopedExtension,
     TargetPlatform
-} from '../../extensions/common/extensions.js';
-import { ILogService } from '../../log/common/log.js';
-import { IProductService } from '../../product/common/productService.js';
-import { ITelemetryService } from '../../telemetry/common/telemetry.js';
-import { IUriIdentityService } from '../../uriIdentity/common/uriIdentity.js';
-import { IUserDataProfilesService } from '../../userDataProfile/common/userDataProfile.js';
+} from '@/vs/platform/extensions/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 import {
     DidUninstallExtensionEvent,
     DidUpdateExtensionMetadata,
@@ -57,7 +57,7 @@ import {
     UninstallExtensionEvent,
     UninstallExtensionInfo,
     UninstallOptions
-} from './extensionManagement.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
 import {
     areSameExtensions,
     asExtensionError,
@@ -67,7 +67,7 @@ import {
     getGalleryExtensionTelemetryData,
     getLocalExtensionTelemetryData,
     isMalicious
-} from './extensionManagementUtil.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagementUtil.js';
 
 export type InstallableExtension = {
     readonly manifest: IExtensionManifest;

@@ -10,18 +10,18 @@ import { localize } from '@vswork/core/nls.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IProgress, IProgressStep } from '@vswork/platform/progress/common/progress.js';
 
-import { NotebookFileWorkingCopyModel } from '../../contrib/notebook/common/notebookEditorModel.js';
-import { extHostCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+import { NotebookFileWorkingCopyModel } from '@/vs/workbench/contrib/notebook/common/notebookEditorModel.js';
+import { extHostCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     IStoredFileWorkingCopy,
     IStoredFileWorkingCopyModel
-} from '../../services/workingCopy/common/storedFileWorkingCopy.js';
+} from '@/vs/workbench/services/workingCopy/common/storedFileWorkingCopy.js';
 import {
     IStoredFileWorkingCopySaveParticipant,
     IStoredFileWorkingCopySaveParticipantContext,
     IWorkingCopyFileService
-} from '../../services/workingCopy/common/workingCopyFileService.js';
-import { ExtHostContext, ExtHostNotebookDocumentSaveParticipantShape } from '../common/extHost.protocol.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
+import { ExtHostContext, ExtHostNotebookDocumentSaveParticipantShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 class ExtHostNotebookDocumentSaveParticipant implements IStoredFileWorkingCopySaveParticipant {
     private readonly _proxy: ExtHostNotebookDocumentSaveParticipantShape;

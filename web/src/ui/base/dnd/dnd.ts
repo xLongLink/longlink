@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { $ } from '@vswork/core/browser/dom.js';
-import './dnd.css';
+import '@/ui/base/dnd/dnd.css';
 
 export function applyDragImage(
     event: DragEvent,

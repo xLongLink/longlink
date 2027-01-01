@@ -34,14 +34,14 @@ import { ILabelService } from '@vswork/platform/label/common/label.js';
 import { defaultCheckboxStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { IResourceLabel, ResourceLabels } from '../../../../browser/labels.js';
+import { IResourceLabel, ResourceLabels } from '@/vs/workbench/browser/labels.js';
 import {
     BulkCategory,
     BulkFileOperation,
     BulkFileOperations,
     BulkFileOperationType,
     BulkTextEdit
-} from './bulkEditPreview.js';
+} from '@/vs/workbench/contrib/bulkEdit/browser/preview/bulkEditPreview.js';
 
 // --- VIEW MODEL
 

@@ -62,14 +62,14 @@ import {
     IWorkspaceTrustRequestService
 } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import {
     IExtensionManifestPropertiesService,
     isSupportedOnSessionsWindowOnlyWhenManaged
-} from '../../extensions/common/extensionManifestPropertiesService.js';
-import { webWorkerExtHostConfig, WebWorkerExtHostConfigValue } from '../../extensions/common/extensions.js';
-import { IHostService } from '../../host/browser/host.js';
-import { ILifecycleService, LifecyclePhase } from '../../lifecycle/common/lifecycle.js';
+} from '@/vs/workbench/services/extensions/common/extensionManifestPropertiesService.js';
+import { webWorkerExtHostConfig, WebWorkerExtHostConfigValue } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { ILifecycleService, LifecyclePhase } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
 import {
     EnablementState,
     ExtensionInstallLocation,
@@ -77,7 +77,7 @@ import {
     IExtensionManagementServerService,
     IWorkbenchExtensionEnablementService,
     IWorkbenchExtensionManagementService
-} from '../common/extensionManagement.js';
+} from '@/vs/workbench/services/extensionManagement/common/extensionManagement.js';
 
 const SOURCE = 'IWorkbenchExtensionEnablementService';
 

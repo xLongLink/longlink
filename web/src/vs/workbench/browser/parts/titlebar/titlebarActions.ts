@@ -17,16 +17,16 @@ import { ServicesAccessor } from '@vswork/platform/instantiation/common/instanti
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { CustomTitleBarVisibility, TitleBarSetting, TitlebarStyle } from '@vswork/platform/window/common/window.js';
 
-import { ACCOUNTS_ACTIVITY_ID } from '../../../common/activity.js';
+import { ACCOUNTS_ACTIVITY_ID } from '@/vs/workbench/common/activity.js';
 import {
     IsCompactTitleBarContext,
     IsMainWindowFullscreenContext,
     IsSessionsWindowContext,
     TitleBarStyleContext,
     TitleBarVisibleContext
-} from '../../../common/contextkeys.js';
-import { NotificationsPosition, NotificationsSettings } from '../../../common/notifications.js';
-import { LayoutSettings } from '../../../services/layout/browser/layoutService.js';
+} from '@/vs/workbench/common/contextkeys.js';
+import { NotificationsPosition, NotificationsSettings } from '@/vs/workbench/common/notifications.js';
+import { LayoutSettings } from '@/vs/workbench/services/layout/browser/layoutService.js';
 
 /**
  * Menu group for actions contributed to {@link MenuId.TitleBar} that should render

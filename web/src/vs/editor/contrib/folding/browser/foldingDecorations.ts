@@ -10,15 +10,15 @@ import { editorSelectionBackground, registerColor, transparent } from '@vswork/p
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 import { themeColorFromId } from '@vswork/platform/theme/common/themeService.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     IModelDecorationOptions,
     IModelDecorationsChangeAccessor,
     MinimapPosition,
     TrackedRangeStickiness
-} from '../../../common/model.js';
-import { ModelDecorationOptions } from '../../../common/model/textModel.js';
-import { IDecorationProvider } from './foldingModel.js';
+} from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
+import { IDecorationProvider } from '@/vs/editor/contrib/folding/browser/foldingModel.js';
 
 const foldBackground = registerColor(
     'editor.foldBackground',

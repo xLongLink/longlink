@@ -9,7 +9,7 @@ import { Event } from '@vswork/core/common/event.js';
 import { IChannel, IServerChannel } from '@vswork/core/parts/ipc/common/ipc.js';
 import { IHeaders, IRequestContext, IRequestOptions } from '@vswork/core/parts/request/common/request.js';
 
-import { AuthInfo, Credentials, IRequestCompleteEvent, IRequestService } from './request.js';
+import { AuthInfo, Credentials, IRequestCompleteEvent, IRequestService } from '@/vs/platform/request/common/request.js';
 
 type RequestResponse = [{ headers: IHeaders; statusCode?: number }, VSBuffer, IRequestContext['timings']?];
 

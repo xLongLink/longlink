@@ -8,12 +8,12 @@ import { Color } from '@vswork/core/common/color.js';
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { IEnvironmentService } from '../../environment/common/environment.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import * as platform from '../../registry/common/platform.js';
-import { ColorIdentifier } from './colorRegistry.js';
-import { IconContribution, IconDefinition } from './iconRegistry.js';
-import { ColorScheme, ThemeTypeSelector } from './theme.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import * as platform from '@/vs/platform/registry/common/platform.js';
+import { ColorIdentifier } from '@/vs/platform/theme/common/colorRegistry.js';
+import { IconContribution, IconDefinition } from '@/vs/platform/theme/common/iconRegistry.js';
+import { ColorScheme, ThemeTypeSelector } from '@/vs/platform/theme/common/theme.js';
 
 export const IThemeService = createDecorator<IThemeService>('themeService');
 

@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { emptyMatches, IMatch } from '../../../../src/vs/base/common/filters.js';
+import { emptyMatches, IMatch } from '@/vs/base/common/filters.js';
 import {
     escapeIcons,
     getCodiconAriaLabel,
@@ -14,8 +14,8 @@ import {
     matchesFuzzyIconAware,
     parseLabelWithIcons,
     stripIcons
-} from '../../../../src/vs/base/common/iconLabels.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+} from '@/vs/base/common/iconLabels.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 interface IIconFilter {
     // Returns null if word doesn't match.

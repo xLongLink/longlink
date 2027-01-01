@@ -10,8 +10,8 @@ import { URI } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 
-import { EditorInputCapabilities, IUntypedEditorInput } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
+import { EditorInputCapabilities, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 
 const WorkspaceTrustEditorIcon = registerIcon(
     'workspace-trust-editor-label-icon',

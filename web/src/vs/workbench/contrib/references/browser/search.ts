@@ -13,9 +13,9 @@ import {
 } from '@vswork/editor/contrib/gotoSymbol/browser/goToSymbol.js';
 import { ReferencesModel } from '@vswork/editor/contrib/gotoSymbol/browser/referencesModel.js';
 
-import { CallHierarchyDirection, CallHierarchyModel } from '../../callHierarchy/common/callHierarchy.js';
-import { TypeHierarchyDirection, TypeHierarchyModel } from '../../typeHierarchy/common/typeHierarchy.js';
-import { textMatches } from '../common/results.js';
+import { CallHierarchyDirection, CallHierarchyModel } from '@/vs/workbench/contrib/callHierarchy/common/callHierarchy.js';
+import { TypeHierarchyDirection, TypeHierarchyModel } from '@/vs/workbench/contrib/typeHierarchy/common/typeHierarchy.js';
+import { textMatches } from '@/vs/workbench/contrib/references/common/results.js';
 
 export type SearchKind = 'references' | 'implementations' | CallHierarchyDirection | TypeHierarchyDirection;
 export interface Query {

@@ -10,7 +10,7 @@ import {
     typeAndModifierIdPattern
 } from '@vswork/platform/theme/common/tokenClassificationRegistry.js';
 
-import { ExtensionMessageCollector, ExtensionsRegistry } from '../../extensions/common/extensionsRegistry.js';
+import { ExtensionMessageCollector, ExtensionsRegistry } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
 
 interface ITokenTypeExtensionPoint {
     id: string;

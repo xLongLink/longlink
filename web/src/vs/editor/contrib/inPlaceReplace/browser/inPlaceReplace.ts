@@ -9,24 +9,24 @@ import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import * as nls from '@vswork/core/nls.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     EditorContributionInstantiation,
     registerEditorAction,
     registerEditorContribution,
     ServicesAccessor
-} from '../../../browser/editorExtensions.js';
-import { Range } from '../../../common/core/range.js';
-import { Selection } from '../../../common/core/selection.js';
-import { IEditorContribution, IEditorDecorationsCollection } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { IInplaceReplaceSupportResult } from '../../../common/languages.js';
-import { ModelDecorationOptions } from '../../../common/model/textModel.js';
-import { IEditorWorkerService } from '../../../common/services/editorWorker.js';
-import { CodeEditorStateFlag, EditorState } from '../../editorState/browser/editorState.js';
-import { InPlaceReplaceCommand } from './inPlaceReplaceCommand.js';
-import './inPlaceReplace.css';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { IEditorContribution, IEditorDecorationsCollection } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { IInplaceReplaceSupportResult } from '@/vs/editor/common/languages.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { CodeEditorStateFlag, EditorState } from '@/vs/editor/contrib/editorState/browser/editorState.js';
+import { InPlaceReplaceCommand } from '@/vs/editor/contrib/inPlaceReplace/browser/inPlaceReplaceCommand.js';
+import '@/vs/editor/contrib/inPlaceReplace/browser/inPlaceReplace.css';
 
 class InPlaceReplaceController implements IEditorContribution {
     public static readonly ID = 'editor.contrib.inPlaceReplaceController';

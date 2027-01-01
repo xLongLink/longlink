@@ -20,9 +20,9 @@ import { createDecorator } from '@vswork/platform/instantiation/common/instantia
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
-import { TestCommandId } from '../../contrib/testing/common/constants.js';
-import { TestId, TestPosition } from '../../contrib/testing/common/testId.js';
-import { InvalidTestItemError } from '../../contrib/testing/common/testItemCollection.js';
+import { TestCommandId } from '@/vs/workbench/contrib/testing/common/constants.js';
+import { TestId, TestPosition } from '@/vs/workbench/contrib/testing/common/testId.js';
+import { InvalidTestItemError } from '@/vs/workbench/contrib/testing/common/testItemCollection.js';
 import {
     AbstractIncrementalTestCollection,
     CoverageDetails,
@@ -43,22 +43,22 @@ import {
     TestResultState,
     TestsDiff,
     TestsDiffOp
-} from '../../contrib/testing/common/testTypes.js';
-import { checkProposedApiEnabled } from '../../services/extensions/common/extensions.js';
+} from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import { checkProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     ExtHostTestingShape,
     ILocationDto,
     MainContext,
     MainThreadTestingShape,
     TestRunUpdate
-} from './extHost.protocol.js';
-import { IExtHostCommands, isMarshalledArgument } from './extHostCommands.js';
-import { IExtHostDocumentsAndEditors } from './extHostDocumentsAndEditors.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
-import { BatchedTestRunRpc } from './extHostTestingBatchedRpc.js';
-import { ExtHostTestItemCollection, TestItemImpl, TestItemRootImpl, toItemFromContext } from './extHostTestItem.js';
-import * as Convert from './extHostTypeConverters.js';
-import { FileCoverage, TestRunProfileBase, TestRunRequest } from './extHostTypes.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostCommands, isMarshalledArgument } from '@/vs/workbench/api/common/extHostCommands.js';
+import { IExtHostDocumentsAndEditors } from '@/vs/workbench/api/common/extHostDocumentsAndEditors.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
+import { BatchedTestRunRpc } from '@/vs/workbench/api/common/extHostTestingBatchedRpc.js';
+import { ExtHostTestItemCollection, TestItemImpl, TestItemRootImpl, toItemFromContext } from '@/vs/workbench/api/common/extHostTestItem.js';
+import * as Convert from '@/vs/workbench/api/common/extHostTypeConverters.js';
+import { FileCoverage, TestRunProfileBase, TestRunRequest } from '@/vs/workbench/api/common/extHostTypes.js';
 
 interface ControllerInfo {
     controller: vscode.TestController;

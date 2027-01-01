@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable, DisposableStore, IDisposable, toDisposable } from '../common/lifecycle.js';
-import { autorun, IObservable } from '../common/observable.js';
-import { isFirefox } from './browser.js';
-import { getWindows, sharedMutationObserver } from './dom.js';
-import { mainWindow } from './window.js';
+import { Disposable, DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { autorun, IObservable } from '@/vs/base/common/observable.js';
+import { isFirefox } from '@/vs/base/browser/browser.js';
+import { getWindows, sharedMutationObserver } from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
 
 const globalStylesheets = new Map<
     HTMLStyleElement /* main stylesheet */,

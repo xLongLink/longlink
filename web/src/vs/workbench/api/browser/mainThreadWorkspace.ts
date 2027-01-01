@@ -34,18 +34,18 @@ import {
     WorkspaceTrustRequestOptions
 } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { EditorResourceAccessor, SaveReason, SideBySideEditor } from '../../common/editor.js';
-import { IEditorService, ISaveEditorsResult } from '../../services/editor/common/editorService.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { checkGlobFileExists } from '../../services/extensions/common/workspaceContains.js';
+import { EditorResourceAccessor, SaveReason, SideBySideEditor } from '@/vs/workbench/common/editor.js';
+import { IEditorService, ISaveEditorsResult } from '@/vs/workbench/services/editor/common/editorService.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { checkGlobFileExists } from '@/vs/workbench/services/extensions/common/workspaceContains.js';
 import {
     IFileQueryBuilderOptions,
     ITextQueryBuilderOptions,
     QueryBuilder
-} from '../../services/search/common/queryBuilder.js';
-import { IFileMatch, IPatternInfo, ISearchProgressItem, ISearchService } from '../../services/search/common/search.js';
-import { ITextFileService } from '../../services/textfile/common/textfiles.js';
-import { IWorkspaceEditingService } from '../../services/workspaces/common/workspaceEditing.js';
+} from '@/vs/workbench/services/search/common/queryBuilder.js';
+import { IFileMatch, IPatternInfo, ISearchProgressItem, ISearchService } from '@/vs/workbench/services/search/common/search.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { IWorkspaceEditingService } from '@/vs/workbench/services/workspaces/common/workspaceEditing.js';
 import {
     ExtHostContext,
     ExtHostWorkspaceShape,
@@ -54,7 +54,7 @@ import {
     MainContext,
     MainThreadWorkspaceShape,
     ResourceTrustRequestOptionsDto
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadWorkspace)
 export class MainThreadWorkspace extends Disposable implements MainThreadWorkspaceShape {

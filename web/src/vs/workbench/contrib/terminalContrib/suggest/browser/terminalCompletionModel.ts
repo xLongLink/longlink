@@ -7,8 +7,8 @@ import { isWindows } from '@vswork/core/common/platform.js';
 import { count } from '@vswork/core/common/strings.js';
 import { isString } from '@vswork/core/common/types.js';
 
-import { type LineContext, SimpleCompletionModel } from '../../../../services/suggest/browser/simpleCompletionModel.js';
-import { type TerminalCompletionItem, TerminalCompletionItemKind } from './terminalCompletionItem.js';
+import { type LineContext, SimpleCompletionModel } from '@/vs/workbench/services/suggest/browser/simpleCompletionModel.js';
+import { type TerminalCompletionItem, TerminalCompletionItemKind } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionItem.js';
 
 export class TerminalCompletionModel extends SimpleCompletionModel<TerminalCompletionItem> {
     constructor(items: TerminalCompletionItem[], lineContext: LineContext) {

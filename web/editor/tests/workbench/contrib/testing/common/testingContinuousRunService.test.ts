@@ -13,15 +13,15 @@ import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/
 import {
     ITestingContinuousRunService,
     TestingContinuousRunService
-} from '../../../../../../src/vs/workbench/contrib/testing/common/testingContinuousRunService.js';
-import { ITestProfileService } from '../../../../../../src/vs/workbench/contrib/testing/common/testProfileService.js';
-import { ITestService } from '../../../../../../src/vs/workbench/contrib/testing/common/testService.js';
+} from '@/vs/workbench/contrib/testing/common/testingContinuousRunService.js';
+import { ITestProfileService } from '@/vs/workbench/contrib/testing/common/testProfileService.js';
+import { ITestService } from '@/vs/workbench/contrib/testing/common/testService.js';
 import {
     ITestRunProfile,
     ResolvedTestRunRequest,
     TestRunProfileBitset
-} from '../../../../../../src/vs/workbench/contrib/testing/common/testTypes.js';
-import { mock, TestStorageService } from '../../../common/workbenchTestServices.js';
+} from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import { mock, TestStorageService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('TestingContinuousRunService', () => {
     const ds = ensureNoDisposablesAreLeakedInTestSuite();

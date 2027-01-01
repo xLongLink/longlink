@@ -15,8 +15,8 @@ import { IAccessibleViewImplementation } from '@vswork/platform/accessibility/br
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 
-import { AccessibilityVerbositySettingId } from '../../accessibility/browser/accessibilityConfiguration.js';
-import { MarkersContextKeys } from '../common/markers.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { MarkersContextKeys } from '@/vs/workbench/contrib/markers/common/markers.js';
 
 export class ProblemsAccessibilityHelp implements IAccessibleViewImplementation {
     readonly type = AccessibleViewType.Help;

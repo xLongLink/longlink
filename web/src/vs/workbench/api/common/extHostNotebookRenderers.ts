@@ -12,9 +12,9 @@ import {
     IMainContext,
     MainContext,
     MainThreadNotebookRenderersShape
-} from './extHost.protocol.js';
-import { ExtHostNotebookController } from './extHostNotebook.js';
-import { ExtHostNotebookEditor } from './extHostNotebookEditor.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostNotebookController } from '@/vs/workbench/api/common/extHostNotebook.js';
+import { ExtHostNotebookEditor } from '@/vs/workbench/api/common/extHostNotebookEditor.js';
 
 export class ExtHostNotebookRenderers implements ExtHostNotebookRenderersShape {
     private readonly _rendererMessageEmitters = new Map<

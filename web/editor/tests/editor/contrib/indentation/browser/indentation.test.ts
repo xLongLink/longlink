@@ -10,31 +10,31 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
-import { Selection } from '../../../../../../src/vs/editor/common/core/selection.js';
-import { TypeOperations } from '../../../../../../src/vs/editor/common/cursor/cursorTypeOperations.js';
-import { MetadataConsts, StandardTokenType } from '../../../../../../src/vs/editor/common/encodedTokenAttributes.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { TypeOperations } from '@/vs/editor/common/cursor/cursorTypeOperations.js';
+import { MetadataConsts, StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
 import {
     EncodedTokenizationResult,
     IState,
     ITokenizationSupport,
     TokenizationRegistry
-} from '../../../../../../src/vs/editor/common/languages.js';
-import { ILanguageService } from '../../../../../../src/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '../../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { NullState } from '../../../../../../src/vs/editor/common/languages/nullTokenize.js';
-import { LanguageService } from '../../../../../../src/vs/editor/common/services/languageService.js';
+} from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { NullState } from '@/vs/editor/common/languages/nullTokenize.js';
+import { LanguageService } from '@/vs/editor/common/services/languageService.js';
 import {
     AutoIndentOnPaste,
     IndentationToSpacesCommand,
     IndentationToTabsCommand
-} from '../../../../../../src/vs/editor/contrib/indentation/browser/indentation.js';
-import { withTestCodeEditor } from '../../../browser/testCodeEditor.js';
-import { testCommand } from '../../../browser/testCommand.js';
+} from '@/vs/editor/contrib/indentation/browser/indentation.js';
+import { withTestCodeEditor } from '@web/editor/tests/editor/browser/testCodeEditor.js';
+import { testCommand } from '@web/editor/tests/editor/browser/testCommand.js';
 import {
     javascriptAutoClosingPairsRules,
     latexAutoClosingPairsRules
-} from '../../../common/modes/supports/autoClosingPairsRules.js';
+} from '@web/editor/tests/editor/common/modes/supports/autoClosingPairsRules.js';
 import {
     cppBracketRules,
     goBracketRules,
@@ -45,7 +45,7 @@ import {
     rubyBracketRules,
     typescriptBracketRules,
     vbBracketRules
-} from '../../../common/modes/supports/bracketRules.js';
+} from '@web/editor/tests/editor/common/modes/supports/bracketRules.js';
 import {
     goIndentationRules,
     htmlIndentationRules,
@@ -55,16 +55,16 @@ import {
     phpIndentationRules,
     rubyIndentationRules,
     vbIndentationRules
-} from '../../../common/modes/supports/indentationRules.js';
+} from '@web/editor/tests/editor/common/modes/supports/indentationRules.js';
 import {
     cppOnEnterRules,
     htmlOnEnterRules,
     javascriptOnEnterRules,
     phpOnEnterRules,
     vbOnEnterRules
-} from '../../../common/modes/supports/onEnterRules.js';
-import { TestLanguageConfigurationService } from '../../../common/modes/testLanguageConfigurationService.js';
-import { createTextModel } from '../../../common/testTextModel.js';
+} from '@web/editor/tests/editor/common/modes/supports/onEnterRules.js';
+import { TestLanguageConfigurationService } from '@web/editor/tests/editor/common/modes/testLanguageConfigurationService.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
 
 export enum Language {
     TypeScript = 'ts-test',

@@ -19,8 +19,8 @@ import {
     IPortsTableCell,
     IPortsTableCellTemplateData,
     PortsTableCellRenderer
-} from '../../../../../../src/vs/workbench/contrib/remote/browser/portsTable.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
+} from '@/vs/workbench/contrib/remote/browser/portsTable.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 interface ITestPort {
     readonly port: number;

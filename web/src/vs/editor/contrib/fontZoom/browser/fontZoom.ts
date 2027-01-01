@@ -5,9 +5,9 @@
 
 import * as nls from '@vswork/core/nls.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorAction, registerEditorAction, ServicesAccessor } from '../../../browser/editorExtensions.js';
-import { EditorZoom } from '../../../common/config/editorZoom.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorAction, registerEditorAction, ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { EditorZoom } from '@/vs/editor/common/config/editorZoom.js';
 
 class EditorFontZoomIn extends EditorAction {
     constructor() {

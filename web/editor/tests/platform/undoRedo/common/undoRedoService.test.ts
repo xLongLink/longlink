@@ -10,11 +10,11 @@ import { URI } from '@vswork/core/common/uri.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IDialogService, IPrompt } from '../../../../../src/vs/platform/dialogs/common/dialogs.js';
-import { IUndoRedoElement, UndoRedoElementType, UndoRedoGroup } from '../../../../../src/vs/platform/undoRedo/common/undoRedo.js';
-import { UndoRedoService } from '../../../../../src/vs/platform/undoRedo/common/undoRedoService.js';
-import { TestDialogService } from '../../dialogs/common/testDialogService.js';
-import { TestNotificationService } from '../../notification/common/testNotificationService.js';
+import { IDialogService, IPrompt } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IUndoRedoElement, UndoRedoElementType, UndoRedoGroup } from '@/vs/platform/undoRedo/common/undoRedo.js';
+import { UndoRedoService } from '@/vs/platform/undoRedo/common/undoRedoService.js';
+import { TestDialogService } from '@web/editor/tests/platform/dialogs/common/testDialogService.js';
+import { TestNotificationService } from '@web/editor/tests/platform/notification/common/testNotificationService.js';
 
 suite('UndoRedoService', () => {
     function createUndoRedoService(dialogService: IDialogService = new TestDialogService()): UndoRedoService {

@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IObserver, ISettableObservable, ITransaction } from '../base.js';
-import { EqualityComparer } from '../commonFacade/deps.js';
-import { DebugLocation } from '../debugLocation.js';
-import { DebugNameData } from '../debugName.js';
-import { getLogger } from '../logging/logging.js';
-import { TransactionImpl } from '../transaction.js';
-import { BaseObservable } from './baseObservable.js';
+import { IObserver, ISettableObservable, ITransaction } from '@/vs/base/common/observableInternal/base.js';
+import { EqualityComparer } from '@/vs/base/common/observableInternal/commonFacade/deps.js';
+import { DebugLocation } from '@/vs/base/common/observableInternal/debugLocation.js';
+import { DebugNameData } from '@/vs/base/common/observableInternal/debugName.js';
+import { getLogger } from '@/vs/base/common/observableInternal/logging/logging.js';
+import { TransactionImpl } from '@/vs/base/common/observableInternal/transaction.js';
+import { BaseObservable } from '@/vs/base/common/observableInternal/observables/baseObservable.js';
 
 /**
  * Holds off updating observers until the value is actually read.

@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/imageCarousel.css';
-import '../common/imageCarouselConfiguration.js';
+import '@/vs/workbench/contrib/imageCarousel/browser/media/imageCarousel.css';
+import '@/vs/workbench/contrib/imageCarousel/common/imageCarouselConfiguration.js';
 import { KeyCode } from '@vswork/core/common/keyCodes.js';
 import { ResourceSet } from '@vswork/core/common/map.js';
 import { getMediaMime } from '@vswork/core/common/mime.js';
@@ -22,16 +22,16 @@ import { INotificationService } from '@vswork/platform/notification/common/notif
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { EditorPaneDescriptor, IEditorPaneRegistry } from '../../../browser/editor.js';
-import { ResourceContextKey } from '../../../common/contextkeys.js';
-import { EditorExtensions, IEditorFactoryRegistry, IEditorSerializer } from '../../../common/editor.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IExplorerService } from '../../files/browser/files.js';
-import { ExplorerFolderContext } from '../../files/common/files.js';
-import { OPEN_IMAGE_CAROUSEL_COMMAND_ID, toImageCarouselCollectionArgs } from './imageCarouselCommand.js';
-import { ImageCarouselEditor, ImageCarouselMarkingUpContext } from './imageCarouselEditor.js';
-import { ImageCarouselEditorInput } from './imageCarouselEditorInput.js';
-import { ICarouselImage, IImageCarouselCollection } from './imageCarouselTypes.js';
+import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
+import { ResourceContextKey } from '@/vs/workbench/common/contextkeys.js';
+import { EditorExtensions, IEditorFactoryRegistry, IEditorSerializer } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
+import { ExplorerFolderContext } from '@/vs/workbench/contrib/files/common/files.js';
+import { OPEN_IMAGE_CAROUSEL_COMMAND_ID, toImageCarouselCollectionArgs } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselCommand.js';
+import { ImageCarouselEditor, ImageCarouselMarkingUpContext } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditor.js';
+import { ImageCarouselEditorInput } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditorInput.js';
+import { ICarouselImage, IImageCarouselCollection } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselTypes.js';
 
 // --- Editor Pane Registration ---
 

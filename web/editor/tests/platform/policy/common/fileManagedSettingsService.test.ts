@@ -14,9 +14,9 @@ import { IChannel } from '@vswork/core/parts/ipc/common/ipc.js';
 import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { FileService } from '../../../../../src/vs/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '../../../../../src/vs/platform/files/common/inMemoryFilesystemProvider.js';
-import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
+import { FileService } from '@/vs/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
 import {
     COPILOT_ALLOW_MANAGED_HOOKS_ONLY_KEY,
     COPILOT_ALLOW_MANAGED_MCP_SERVERS_ONLY_KEY,
@@ -31,9 +31,9 @@ import {
     normalizeManagedSettings,
     pickManagedSettings,
     RawManagedSettingsData
-} from '../../../../../src/vs/platform/policy/common/copilotManagedSettings.js';
-import { FileManagedSettingsChannelClient } from '../../../../../src/vs/platform/policy/common/fileManagedSettingsIpc.js';
-import { FileManagedSettingsService } from '../../../../../src/vs/platform/policy/common/fileManagedSettingsService.js';
+} from '@/vs/platform/policy/common/copilotManagedSettings.js';
+import { FileManagedSettingsChannelClient } from '@/vs/platform/policy/common/fileManagedSettingsIpc.js';
+import { FileManagedSettingsService } from '@/vs/platform/policy/common/fileManagedSettingsService.js';
 
 suite('normalizeManagedSettings', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

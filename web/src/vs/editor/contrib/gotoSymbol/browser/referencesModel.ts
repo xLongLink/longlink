@@ -15,10 +15,10 @@ import { Constants } from '@vswork/core/common/uint.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { Position } from '../../../common/core/position.js';
-import { IRange, Range } from '../../../common/core/range.js';
-import { Location, LocationLink } from '../../../common/languages.js';
-import { ITextEditorModel, ITextModelService } from '../../../common/services/resolverService.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { Location, LocationLink } from '@/vs/editor/common/languages.js';
+import { ITextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
 
 export class OneReference {
     readonly id: string = defaultGenerator.nextId();

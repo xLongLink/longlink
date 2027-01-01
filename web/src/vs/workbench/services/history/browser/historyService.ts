@@ -37,7 +37,7 @@ import {
 } from '@vswork/platform/workspace/common/workspace.js';
 import { IWorkspacesService } from '@vswork/platform/workspaces/common/workspaces.js';
 
-import { EditorServiceImpl } from '../../../browser/parts/editor/editor.js';
+import { EditorServiceImpl } from '@/vs/workbench/browser/parts/editor/editor.js';
 import {
     EditorCloseContext,
     EditorPaneSelectionChangeReason,
@@ -60,16 +60,16 @@ import {
     isSideBySideEditorInput,
     IUntypedEditorInput,
     SideBySideEditor
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { ExcludeResourceGlobMatcher } from '../../../common/resources.js';
-import { IEditorGroup, IEditorGroupsService } from '../../editor/common/editorGroupsService.js';
-import { IEditorService } from '../../editor/common/editorService.js';
-import { IWorkbenchLayoutService } from '../../layout/browser/layoutService.js';
-import { ILifecycleService, LifecyclePhase } from '../../lifecycle/common/lifecycle.js';
-import { IPathService } from '../../path/common/pathService.js';
-import { getExcludes, ISearchConfiguration, SEARCH_EXCLUDE_CONFIG } from '../../search/common/search.js';
-import { GoFilter, GoScope, IHistoryService, MOUSE_BACK_FORWARD_NAVIGATION_SETTING } from '../common/history.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { ExcludeResourceGlobMatcher } from '@/vs/workbench/common/resources.js';
+import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { ILifecycleService, LifecyclePhase } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { getExcludes, ISearchConfiguration, SEARCH_EXCLUDE_CONFIG } from '@/vs/workbench/services/search/common/search.js';
+import { GoFilter, GoScope, IHistoryService, MOUSE_BACK_FORWARD_NAVIGATION_SETTING } from '@/vs/workbench/services/history/common/history.js';
 
 interface ISerializedEditorHistoryEntry {
     readonly editor: Omit<IResourceEditorInput, 'resource'> & { resource: string };

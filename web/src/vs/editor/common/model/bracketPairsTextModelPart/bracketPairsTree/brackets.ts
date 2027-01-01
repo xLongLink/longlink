@@ -4,12 +4,12 @@
  *--------------------------------------------------------------------------------------------*/
 import { escapeRegExpCharacters } from '@vswork/core/common/strings.js';
 
-import { ResolvedLanguageConfiguration } from '../../../languages/languageConfigurationRegistry.js';
-import { BracketKind } from '../../../languages/supports/languageBracketsConfiguration.js';
-import { BracketAstNode } from './ast.js';
-import { toLength } from './length.js';
-import { DenseKeyProvider, identityKeyProvider, SmallImmutableSet } from './smallImmutableSet.js';
-import { OpeningBracketId, Token, TokenKind } from './tokenizer.js';
+import { ResolvedLanguageConfiguration } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { BracketKind } from '@/vs/editor/common/languages/supports/languageBracketsConfiguration.js';
+import { BracketAstNode } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/ast.js';
+import { toLength } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/length.js';
+import { DenseKeyProvider, identityKeyProvider, SmallImmutableSet } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/smallImmutableSet.js';
+import { OpeningBracketId, Token, TokenKind } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/tokenizer.js';
 
 export class BracketTokens {
     static createFromLanguage(

@@ -16,8 +16,8 @@ import { WebWorkerDescriptor } from '@vswork/platform/webWorker/browser/webWorke
 import { IWebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerService.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { LOG_MODE_ID, OUTPUT_MODE_ID } from '../../../services/output/common/output.js';
-import { OutputLinkComputer } from '../common/outputLinkComputer.js';
+import { LOG_MODE_ID, OUTPUT_MODE_ID } from '@/vs/workbench/services/output/common/output.js';
+import { OutputLinkComputer } from '@/vs/workbench/contrib/output/common/outputLinkComputer.js';
 
 export class OutputLinkProvider extends Disposable {
     private static readonly DISPOSE_WORKER_TIME = 3 * 60 * 1000; // dispose worker after 3 minutes of inactivity

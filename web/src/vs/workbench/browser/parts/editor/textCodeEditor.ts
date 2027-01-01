@@ -18,9 +18,9 @@ import { IEditorViewState, ScrollType } from '@vswork/editor/common/editorCommon
 import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
 import { ITextEditorOptions } from '@vswork/platform/editor/common/editor.js';
 
-import { ITextEditorPane } from '../../../common/editor.js';
-import { applyTextEditorOptions } from '../../../common/editor/editorOptions.js';
-import { AbstractTextEditor } from './textEditor.js';
+import { ITextEditorPane } from '@/vs/workbench/common/editor.js';
+import { applyTextEditorOptions } from '@/vs/workbench/common/editor/editorOptions.js';
+import { AbstractTextEditor } from '@/vs/workbench/browser/parts/editor/textEditor.js';
 
 /**
  * A text editor using the code editor widget.

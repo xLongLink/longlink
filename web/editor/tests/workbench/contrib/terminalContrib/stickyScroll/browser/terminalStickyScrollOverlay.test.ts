@@ -24,15 +24,15 @@ import { TestXtermLogger } from '@vswork/platform/tests/terminal/common/terminal
 import type { Terminal } from '@xterm/xterm';
 import { SinonFakeTimersConfig, useFakeTimers } from 'sinon';
 
-import { IViewDescriptorService, ViewContainerLocation } from '../../../../../../../src/vs/workbench/common/views.js';
-import { ITerminalInstance, IXtermTerminal } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
-import { ITerminalContributionContext } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
-import { XtermAddonImporter } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
-import { TerminalStickyScrollContribution } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/stickyScroll/browser/terminalStickyScrollContribution.js';
-import { workbenchInstantiationService } from '../../../../browser/workbenchTestServices.js';
-import '../../../../../../../src/vs/workbench/contrib/terminal/browser/media/terminal.css';
-import '../../../../../../../src/vs/workbench/contrib/terminal/browser/media/xterm.css';
-import '../../../../../../../src/vs/workbench/contrib/modernUI/browser/media/padding.css';
+import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { ITerminalInstance, IXtermTerminal } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { ITerminalContributionContext } from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
+import { XtermAddonImporter } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
+import { TerminalStickyScrollContribution } from '@/vs/workbench/contrib/terminalContrib/stickyScroll/browser/terminalStickyScrollContribution.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import '@/vs/workbench/contrib/terminal/browser/media/terminal.css';
+import '@/vs/workbench/contrib/terminal/browser/media/xterm.css';
+import '@/vs/workbench/contrib/modernUI/browser/media/padding.css';
 
 suite('TerminalStickyScrollOverlay', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

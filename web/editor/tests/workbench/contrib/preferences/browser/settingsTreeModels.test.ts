@@ -47,9 +47,9 @@ import { TestInstantiationService } from '@vswork/platform/tests/instantiation/c
 import { IUserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
 import { stub } from 'sinon';
 
-import { SettingMatches } from '../../../../../../src/vs/workbench/contrib/preferences/browser/preferencesSearch.js';
-import { SettingsTarget } from '../../../../../../src/vs/workbench/contrib/preferences/browser/preferencesWidgets.js';
-import { getIndicatorsLabelAriaLabel } from '../../../../../../src/vs/workbench/contrib/preferences/browser/settingsEditorSettingIndicators.js';
+import { SettingMatches } from '@/vs/workbench/contrib/preferences/browser/preferencesSearch.js';
+import { SettingsTarget } from '@/vs/workbench/contrib/preferences/browser/preferencesWidgets.js';
+import { getIndicatorsLabelAriaLabel } from '@/vs/workbench/contrib/preferences/browser/settingsEditorSettingIndicators.js';
 import {
     IParsedQuery,
     ISettingsEditorViewState,
@@ -60,23 +60,23 @@ import {
     settingKeyToDisplayFormat,
     SettingsTreeModel,
     SettingsTreeSettingElement
-} from '../../../../../../src/vs/workbench/contrib/preferences/browser/settingsTreeModels.js';
+} from '@/vs/workbench/contrib/preferences/browser/settingsTreeModels.js';
 import {
     AGENTS_WINDOW_SETTING_TAG,
     POLICY_SETTING_TAG
-} from '../../../../../../src/vs/workbench/contrib/preferences/common/preferences.js';
-import { IWorkbenchConfigurationService } from '../../../../../../src/vs/workbench/services/configuration/common/configuration.js';
+} from '@/vs/workbench/contrib/preferences/common/preferences.js';
+import { IWorkbenchConfigurationService } from '@/vs/workbench/services/configuration/common/configuration.js';
 import {
     IManagedSettingsPresentationService,
     ManagedSettingsPresentationService
-} from '../../../../../../src/vs/workbench/services/configuration/common/managedSettingsPresentation.js';
-import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
-import { LayoutSettings, ModernUIDensity } from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
-import { ISetting, SettingMatchType } from '../../../../../../src/vs/workbench/services/preferences/common/preferences.js';
-import { IUserDataProfileService } from '../../../../../../src/vs/workbench/services/userDataProfile/common/userDataProfile.js';
-import { TestProductService, TestUserDataProfileService } from '../../../common/workbenchTestServices.js';
-import { networkSettings } from './networkSettings.js';
-import { sandboxSettings } from './sandboxSettings.js';
+} from '@/vs/workbench/services/configuration/common/managedSettingsPresentation.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { LayoutSettings, ModernUIDensity } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { ISetting, SettingMatchType } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { TestProductService, TestUserDataProfileService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
+import { networkSettings } from '@web/editor/tests/workbench/contrib/preferences/browser/networkSettings.js';
+import { sandboxSettings } from '@web/editor/tests/workbench/contrib/preferences/browser/sandboxSettings.js';
 
 suite('SettingsTree managed default descriptions', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

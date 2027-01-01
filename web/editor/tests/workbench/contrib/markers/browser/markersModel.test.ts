@@ -15,7 +15,7 @@ import {
     MarkersModel,
     RelatedInformation,
     ResourceMarkers
-} from '../../../../../../src/vs/workbench/contrib/markers/browser/markersModel.js';
+} from '@/vs/workbench/contrib/markers/browser/markersModel.js';
 
 class TestMarkersModel extends MarkersModel {
     constructor(markers: IMarker[]) {

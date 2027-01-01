@@ -18,11 +18,11 @@ import * as languages from '@vswork/editor/common/languages.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IMarkdownRendererExtraOptions } from '@vswork/platform/markdown/browser/markdownRenderer.js';
 
-import { ICellRange } from '../../notebook/common/notebookRange.js';
-import { ICommentThreadWidget } from '../common/commentThreadWidget.js';
-import { CommentNode } from './commentNode.js';
-import { ICommentService } from './commentService.js';
-import { LayoutableEditor } from './simpleCommentEditor.js';
+import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { ICommentThreadWidget } from '@/vs/workbench/contrib/comments/common/commentThreadWidget.js';
+import { CommentNode } from '@/vs/workbench/contrib/comments/browser/commentNode.js';
+import { ICommentService } from '@/vs/workbench/contrib/comments/browser/commentService.js';
+import { LayoutableEditor } from '@/vs/workbench/contrib/comments/browser/simpleCommentEditor.js';
 
 export class CommentThreadBody<T extends IRange | ICellRange = IRange> extends Disposable {
     private _commentsElement!: HTMLElement;

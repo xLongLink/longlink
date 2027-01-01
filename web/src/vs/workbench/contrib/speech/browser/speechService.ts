@@ -14,9 +14,9 @@ import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensio
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { ExtensionsRegistry } from '../../../services/extensions/common/extensionsRegistry.js';
-import { IHostService } from '../../../services/host/browser/host.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { ExtensionsRegistry } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import {
     HasSpeechProvider,
     ISpeechProvider,
@@ -32,7 +32,7 @@ import {
     SpeechToTextStatus,
     TextToSpeechInProgress,
     TextToSpeechStatus
-} from '../common/speechService.js';
+} from '@/vs/workbench/contrib/speech/common/speechService.js';
 
 export interface ISpeechProviderDescriptor {
     readonly name: string;

@@ -7,8 +7,8 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ZoneWidget } from '../../../../../../src/vs/editor/contrib/zoneWidget/browser/zoneWidget.js';
-import { withTestCodeEditor } from '../../../browser/testCodeEditor.js';
+import { ZoneWidget } from '@/vs/editor/contrib/zoneWidget/browser/zoneWidget.js';
+import { withTestCodeEditor } from '@web/editor/tests/editor/browser/testCodeEditor.js';
 
 class TestZoneWidget extends ZoneWidget {
     protected _fillContainer(_container: HTMLElement): void {}

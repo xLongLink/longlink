@@ -17,9 +17,9 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { runWithFakedTimers } from '@vswork/core/tests/common/virtualScheduling/index.js';
 import { isIMenuItem, MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
 
-import { AuxiliaryBarMaximizedContext, AuxiliaryBarMaximizeHiddenContext } from '../../../../../src/vs/workbench/common/contextkeys.js';
-import { createTestAuxiliaryBarPart, testAuxiliaryBarGlobalActionsMenu } from './auxiliaryBarTestUtils.js';
-import '../../../../../src/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarActions.js';
+import { AuxiliaryBarMaximizedContext, AuxiliaryBarMaximizeHiddenContext } from '@/vs/workbench/common/contextkeys.js';
+import { createTestAuxiliaryBarPart, testAuxiliaryBarGlobalActionsMenu } from '@web/editor/tests/workbench/browser/parts/auxiliaryBarTestUtils.js';
+import '@/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarActions.js';
 import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { generateUuid } from '@vswork/core/common/uuid.js';
 import { localize2 } from '@vswork/core/nls.js';
@@ -30,7 +30,7 @@ import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptor
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { AuxiliaryBarPart } from '../../../../../src/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarPart.js';
+import { AuxiliaryBarPart } from '@/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarPart.js';
 import {
     Extensions as ViewExtensions,
     IView,
@@ -40,14 +40,14 @@ import {
     IViewPaneContainer,
     IViewsRegistry,
     ViewContainerLocation
-} from '../../../../../src/vs/workbench/common/views.js';
-import { ViewDescriptorService } from '../../../../../src/vs/workbench/services/views/browser/viewDescriptorService.js';
-import { workbenchInstantiationService } from '../workbenchTestServices.js';
+} from '@/vs/workbench/common/views.js';
+import { ViewDescriptorService } from '@/vs/workbench/services/views/browser/viewDescriptorService.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
-import '../../../../../src/vs/workbench/browser/media/part.css';
-import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/padding.css';
-import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/fontRamp.css';
-import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/tabs.css';
+import '@/vs/workbench/browser/media/part.css';
+import '@/vs/workbench/contrib/modernUI/browser/media/padding.css';
+import '@/vs/workbench/contrib/modernUI/browser/media/fontRamp.css';
+import '@/vs/workbench/contrib/modernUI/browser/media/tabs.css';
 
 suite('Auxiliary Bar - Responsive title actions', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

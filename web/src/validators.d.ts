@@ -1,4 +1,4 @@
-import type { DiffResult, FileChange, Reply, Workspace, WorkspaceChat } from './protocol';
+import type { DiffResult, FileChange, Reply, Workspace, WorkspaceChat } from '@/protocol';
 
 export const editorVersion: number;
 export function isDiff(value: unknown): value is DiffResult;

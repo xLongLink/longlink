@@ -14,12 +14,12 @@ import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { IDialogsModel, IDialogViewItem, showAboutDialog } from '../../../common/dialogs.js';
-import { DialogService } from '../../../services/dialogs/common/dialogService.js';
-import { IRemoteAgentService } from '../../../services/remote/common/remoteAgentService.js';
-import { createBrowserAboutDialogDetails } from './dialog.js';
-import { BrowserDialogHandler } from './dialogHandler.js';
+} from '@/vs/workbench/common/contributions.js';
+import { IDialogsModel, IDialogViewItem, showAboutDialog } from '@/vs/workbench/common/dialogs.js';
+import { DialogService } from '@/vs/workbench/services/dialogs/common/dialogService.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
+import { createBrowserAboutDialogDetails } from '@/vs/workbench/browser/parts/dialogs/dialog.js';
+import { BrowserDialogHandler } from '@/vs/workbench/browser/parts/dialogs/dialogHandler.js';
 
 export class DialogHandlerContribution extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.dialogHandler';

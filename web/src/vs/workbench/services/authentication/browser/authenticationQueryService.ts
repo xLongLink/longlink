@@ -14,7 +14,7 @@ import {
     IAuthenticationExtensionsService,
     IAuthenticationService,
     INTERNAL_AUTH_PROVIDER_PREFIX
-} from '../common/authentication.js';
+} from '@/vs/workbench/services/authentication/common/authentication.js';
 import {
     IAccountExtensionQuery,
     IAccountExtensionsQuery,
@@ -26,9 +26,9 @@ import {
     IExtensionQuery,
     IProviderExtensionQuery,
     IProviderQuery
-} from '../common/authenticationQuery.js';
-import { IAuthenticationAccessService } from './authenticationAccessService.js';
-import { IAuthenticationUsageService } from './authenticationUsageService.js';
+} from '@/vs/workbench/services/authentication/common/authenticationQuery.js';
+import { IAuthenticationAccessService } from '@/vs/workbench/services/authentication/browser/authenticationAccessService.js';
+import { IAuthenticationUsageService } from '@/vs/workbench/services/authentication/browser/authenticationUsageService.js';
 
 /**
  * Base implementation for query interfaces

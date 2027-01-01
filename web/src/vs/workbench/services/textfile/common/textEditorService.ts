@@ -28,18 +28,18 @@ import {
     IUntitledTextResourceEditorInput,
     IUntypedEditorInput,
     IUntypedFileEditorInput
-} from '../../../common/editor.js';
-import { DiffEditorInput } from '../../../common/editor/diffEditorInput.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { SideBySideEditorInput } from '../../../common/editor/sideBySideEditorInput.js';
-import { TextResourceEditorInput } from '../../../common/editor/textResourceEditorInput.js';
-import { IEditorResolverService, RegisteredEditorPriority } from '../../editor/common/editorResolverService.js';
-import { UntitledTextEditorInput } from '../../untitled/common/untitledTextEditorInput.js';
-import { IUntitledTextEditorModel } from '../../untitled/common/untitledTextEditorModel.js';
+} from '@/vs/workbench/common/editor.js';
+import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { TextResourceEditorInput } from '@/vs/workbench/common/editor/textResourceEditorInput.js';
+import { IEditorResolverService, RegisteredEditorPriority } from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { UntitledTextEditorInput } from '@/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
+import { IUntitledTextEditorModel } from '@/vs/workbench/services/untitled/common/untitledTextEditorModel.js';
 import {
     INewUntitledTextEditorOptions,
     IUntitledTextEditorService
-} from '../../untitled/common/untitledTextEditorService.js';
+} from '@/vs/workbench/services/untitled/common/untitledTextEditorService.js';
 
 export const ITextEditorService = createDecorator<ITextEditorService>('textEditorService');
 

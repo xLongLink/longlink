@@ -5,7 +5,7 @@
 
 import { Range } from '@vswork/editor/common/core/range.js';
 
-import { ITextSearchMatch, ITextSearchPreviewOptions, ITextSearchResult } from './search.js';
+import { ITextSearchMatch, ITextSearchPreviewOptions, ITextSearchResult } from '@/vs/workbench/services/search/common/search.js';
 
 export const getFileResults = (
     bytes: Uint8Array,

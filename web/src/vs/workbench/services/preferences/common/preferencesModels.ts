@@ -29,8 +29,8 @@ import {
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { EditorModel } from '../../../common/editor/editorModel.js';
-import { FOLDER_SCOPES, WORKSPACE_SCOPES } from '../../configuration/common/configuration.js';
+import { EditorModel } from '@/vs/workbench/common/editor/editorModel.js';
+import { FOLDER_SCOPES, WORKSPACE_SCOPES } from '@/vs/workbench/services/configuration/common/configuration.js';
 import {
     IFilterResult,
     IGroupFilter,
@@ -42,8 +42,8 @@ import {
     ISettingsEditorModel,
     ISettingsGroup,
     SettingMatchType
-} from './preferences.js';
-import { createValidator } from './preferencesValidation.js';
+} from '@/vs/workbench/services/preferences/common/preferences.js';
+import { createValidator } from '@/vs/workbench/services/preferences/common/preferencesValidation.js';
 
 export const nullRange: IRange = { startLineNumber: -1, startColumn: -1, endLineNumber: -1, endColumn: -1 };
 function isNullRange(range: IRange): boolean {

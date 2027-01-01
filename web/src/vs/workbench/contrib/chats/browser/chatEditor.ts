@@ -1,4 +1,4 @@
-import './chat.css';
+import '@/vs/workbench/contrib/chats/browser/chat.css';
 import { $, append } from '@vswork/core/browser/dom.js';
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { Codicon } from '@vswork/core/common/codicons.js';
@@ -9,11 +9,11 @@ import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
 import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { EditorPane } from '../../../browser/parts/editor/editorPane.js';
-import { IEditorOpenContext } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IEditorGroup } from '../../../services/editor/common/editorGroupsService.js';
-import { Chat, Chats, IChats, title } from './chats.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
+import { IEditorOpenContext } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { Chat, Chats, IChats, title } from '@/vs/workbench/contrib/chats/browser/chats.js';
 
 export class ChatInput extends EditorInput {
     static readonly ID = 'vswork.chatInput';

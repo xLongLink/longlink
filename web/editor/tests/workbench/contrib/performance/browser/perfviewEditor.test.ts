@@ -14,12 +14,12 @@ import { ITextModel } from '@vswork/editor/common/model.js';
 import { IModelService } from '@vswork/editor/common/services/model.js';
 import { IProductService } from '@vswork/platform/product/common/productService.js';
 
-import { PerfModelContentProvider } from '../../../../../../src/vs/workbench/contrib/performance/browser/perfviewEditor.js';
-import { ITerminalService } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
-import { IExtensionService } from '../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { ILifecycleService } from '../../../../../../src/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { IRemoteAgentService } from '../../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
-import { ITimerService } from '../../../../../../src/vs/workbench/services/timer/browser/timerService.js';
+import { PerfModelContentProvider } from '@/vs/workbench/contrib/performance/browser/perfviewEditor.js';
+import { ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
+import { ITimerService } from '@/vs/workbench/services/timer/browser/timerService.js';
 
 suite('PerfModelContentProvider', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

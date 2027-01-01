@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/stickyScroll.css';
+import '@/vs/workbench/contrib/terminalContrib/stickyScroll/browser/media/stickyScroll.css';
 import { localize, localize2 } from '@vswork/core/nls.js';
 import { MenuId } from '@vswork/platform/actions/common/actions.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
 
-import { registerTerminalAction } from '../../../terminal/browser/terminalActions.js';
-import { registerTerminalContribution } from '../../../terminal/browser/terminalExtensions.js';
-import { TerminalStickyScrollSettingId } from '../common/terminalStickyScrollConfiguration.js';
-import { TerminalStickyScrollContribution } from './terminalStickyScrollContribution.js';
+import { registerTerminalAction } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
+import { registerTerminalContribution } from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
+import { TerminalStickyScrollSettingId } from '@/vs/workbench/contrib/terminalContrib/stickyScroll/common/terminalStickyScrollConfiguration.js';
+import { TerminalStickyScrollContribution } from '@/vs/workbench/contrib/terminalContrib/stickyScroll/browser/terminalStickyScrollContribution.js';
 
 // #region Terminal Contributions
 
@@ -46,6 +46,6 @@ registerTerminalAction({
 
 // #region Colors
 
-import './terminalStickyScrollColorRegistry.js';
+import '@/vs/workbench/contrib/terminalContrib/stickyScroll/browser/terminalStickyScrollColorRegistry.js';
 
 // #endregion

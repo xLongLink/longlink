@@ -20,16 +20,16 @@ import { MenuId } from '@vswork/platform/actions/common/actions.js';
 import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { CellKind } from '../../common/notebookCommon.js';
-import { FoldingController } from '../controller/foldingController.js';
-import { NotebookOutlineEntryArgs } from '../controller/sectionActions.js';
-import { CellFoldingState, INotebookEditor } from '../notebookBrowser.js';
-import { NotebookOptionsChangeEvent } from '../notebookOptions.js';
-import { INotebookCellList } from '../view/notebookRenderingCommon.js';
-import { MarkupCellViewModel } from '../viewModel/markupCellViewModel.js';
-import { NotebookCellOutlineDataSource } from '../viewModel/notebookOutlineDataSource.js';
-import { INotebookCellOutlineDataSourceFactory } from '../viewModel/notebookOutlineDataSourceFactory.js';
-import { OutlineEntry } from '../viewModel/OutlineEntry.js';
+import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { FoldingController } from '@/vs/workbench/contrib/notebook/browser/controller/foldingController.js';
+import { NotebookOutlineEntryArgs } from '@/vs/workbench/contrib/notebook/browser/controller/sectionActions.js';
+import { CellFoldingState, INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookOptionsChangeEvent } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
+import { INotebookCellList } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
+import { MarkupCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
+import { NotebookCellOutlineDataSource } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineDataSource.js';
+import { INotebookCellOutlineDataSourceFactory } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineDataSourceFactory.js';
+import { OutlineEntry } from '@/vs/workbench/contrib/notebook/browser/viewModel/OutlineEntry.js';
 
 export class NotebookStickyLine extends Disposable {
     constructor(

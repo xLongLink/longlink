@@ -38,11 +38,11 @@ import { INotificationService } from '@vswork/platform/notification/common/notif
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 
-import { FallbackKeyboardMapper } from '../common/fallbackKeyboardMapper.js';
-import { IRawMixedKeyboardMapping, KeymapInfo } from '../common/keymapInfo.js';
-import { MacLinuxKeyboardMapper } from '../common/macLinuxKeyboardMapper.js';
-import { WindowsKeyboardMapper } from '../common/windowsKeyboardMapper.js';
-import { INavigatorWithKeyboard } from './navigatorKeyboard.js';
+import { FallbackKeyboardMapper } from '@/vs/workbench/services/keybinding/common/fallbackKeyboardMapper.js';
+import { IRawMixedKeyboardMapping, KeymapInfo } from '@/vs/workbench/services/keybinding/common/keymapInfo.js';
+import { MacLinuxKeyboardMapper } from '@/vs/workbench/services/keybinding/common/macLinuxKeyboardMapper.js';
+import { WindowsKeyboardMapper } from '@/vs/workbench/services/keybinding/common/windowsKeyboardMapper.js';
+import { INavigatorWithKeyboard } from '@/vs/workbench/services/keybinding/browser/navigatorKeyboard.js';
 
 export class BrowserKeyboardMapperFactoryBase extends Disposable {
     // keyboard mapper
@@ -492,7 +492,7 @@ export class BrowserKeyboardMapperFactory extends BrowserKeyboardMapperFactoryBa
                 `vs/workbench/services/keybinding/browser/keyboardLayouts/layout.contribution.${platform}.js` satisfies AppResourcePath
             ).path
         )
-            .then((m: typeof import('./keyboardLayouts/_.contribution.js')) => {
+            .then((m: typeof import('@/vs/workbench/services/keybinding/browser/keyboardLayouts/_.contribution.js')) => {
                 const keymapInfos = m.KeyboardLayoutContribution.INSTANCE.layoutInfos;
                 this._keymapInfos.push(
                     ...keymapInfos.map(

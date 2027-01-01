@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/editortabscontrol.css';
+import '@/vs/workbench/browser/parts/editor/media/editortabscontrol.css';
 import { isFirefox } from '@vswork/core/browser/browser.js';
 import { DataTransfers } from '@vswork/core/browser/dnd.js';
 import { $, Dimension, getWindow, isKeyboardEvent, isMouseEvent, setVisibility } from '@vswork/core/browser/dom.js';
@@ -54,7 +54,7 @@ import {
     EditorTitleContextEditorIdContext,
     ResourceContextKey,
     SideBySideEditorActiveContext
-} from '../../../common/contextkeys.js';
+} from '@/vs/workbench/common/contextkeys.js';
 import {
     EditorInputCapabilities,
     EditorResourceAccessor,
@@ -65,20 +65,20 @@ import {
     IToolbarActions,
     SideBySideEditor,
     Verbosity
-} from '../../../common/editor.js';
-import { IReadonlyEditorGroupModel } from '../../../common/editor/editorGroupModel.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { SideBySideEditorInput } from '../../../common/editor/sideBySideEditorInput.js';
-import { IEditorGroup, MergeGroupMode } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorResolverService } from '../../../services/editor/common/editorResolverService.js';
-import { IHostService } from '../../../services/host/browser/host.js';
+} from '@/vs/workbench/common/editor.js';
+import { IReadonlyEditorGroupModel } from '@/vs/workbench/common/editor/editorGroupModel.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { IEditorGroup, MergeGroupMode } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorResolverService } from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import {
     DraggedEditorGroupIdentifier,
     DraggedEditorIdentifier,
     fillEditorsDragData,
     getNewWindowBoundsAtDragEnd,
     isWindowDraggedOver
-} from '../../dnd.js';
+} from '@/vs/workbench/browser/dnd.js';
 import {
     CONNECTED_EDITOR_TABS_SELECTOR,
     IEditorGroupMenuIds,
@@ -86,18 +86,18 @@ import {
     IEditorGroupView,
     IEditorPartsView,
     IInternalEditorOpenOptions
-} from './editor.js';
-import { EditorAddTabControl } from './editorAddTabControl.js';
-import { EDITOR_CORE_NAVIGATION_COMMANDS } from './editorCommands.js';
-import { EditorPane } from './editorPane.js';
-import { getEditorTabContextMenuAdapter } from './editorTabContextMenu.js';
-import { IEditorTitleControlDimensions } from './editorTitleControl.js';
+} from '@/vs/workbench/browser/parts/editor/editor.js';
+import { EditorAddTabControl } from '@/vs/workbench/browser/parts/editor/editorAddTabControl.js';
+import { EDITOR_CORE_NAVIGATION_COMMANDS } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
+import { getEditorTabContextMenuAdapter } from '@/vs/workbench/browser/parts/editor/editorTabContextMenu.js';
+import { IEditorTitleControlDimensions } from '@/vs/workbench/browser/parts/editor/editorTitleControl.js';
 import {
     EditorTransferTarget,
     getGroupTransferVeto,
     IEditorTransferVeto,
     transferToNewWindow
-} from './editorTransferVeto.js';
+} from '@/vs/workbench/browser/parts/editor/editorTransferVeto.js';
 
 export class EditorCommandsContextActionRunner extends ActionRunner {
     constructor(private context: IEditorCommandsContext) {

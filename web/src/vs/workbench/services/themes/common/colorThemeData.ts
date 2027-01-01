@@ -38,9 +38,9 @@ import {
     TokenStyleValue
 } from '@vswork/platform/theme/common/tokenClassificationRegistry.js';
 
-import { createMatchers, Matcher, MatcherWithPriority } from './textMateScopeMatcher.js';
-import { convertSettings } from './themeCompatibility.js';
-import { ThemeConfiguration } from './themeConfiguration.js';
+import { createMatchers, Matcher, MatcherWithPriority } from '@/vs/workbench/services/themes/common/textMateScopeMatcher.js';
+import { convertSettings } from '@/vs/workbench/services/themes/common/themeCompatibility.js';
+import { ThemeConfiguration } from '@/vs/workbench/services/themes/common/themeConfiguration.js';
 import {
     ExtensionData,
     IColorCustomizations,
@@ -59,7 +59,7 @@ import {
     THEME_SCOPE_OPEN_PAREN,
     THEME_SCOPE_WILDCARD,
     themeScopeRegex
-} from './workbenchThemeService.js';
+} from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
 
 const colorRegistry = Registry.as<IColorRegistry>(ColorRegistryExtensions.ColorContribution);
 

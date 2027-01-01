@@ -7,10 +7,10 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { Color, RGBA } from '@vswork/core/common/color.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { DocumentColorProvider, IColor, IColorInformation, IColorPresentation } from '../../../common/languages.js';
-import { ITextModel } from '../../../common/model.js';
-import { IEditorWorkerService } from '../../../common/services/editorWorker.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
+import { DocumentColorProvider, IColor, IColorInformation, IColorPresentation } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
 
 export class DefaultDocumentColorProvider implements DocumentColorProvider {
     constructor(

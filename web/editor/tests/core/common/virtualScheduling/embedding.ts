@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { setTimeout0, setTimeout0IsFaster } from '../../../../../src/vs/base/common/platform.js';
-import { TimeApi } from './timeApi.js';
-import { VirtualEvent } from './virtualClock.js';
+import { setTimeout0, setTimeout0IsFaster } from '@/vs/base/common/platform.js';
+import { TimeApi } from '@web/editor/tests/core/common/virtualScheduling/timeApi.js';
+import { VirtualEvent } from '@web/editor/tests/core/common/virtualScheduling/virtualClock.js';
 
 /**
  * # The processor/host embedding

@@ -15,7 +15,7 @@ import {
     TerminalCapability
 } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
 
-import { ITerminalInstance } from './terminal.js';
+import { ITerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 
 export function createInstanceCapabilityEventMultiplexer<T extends TerminalCapability, K>(
     currentInstances: ITerminalInstance[],

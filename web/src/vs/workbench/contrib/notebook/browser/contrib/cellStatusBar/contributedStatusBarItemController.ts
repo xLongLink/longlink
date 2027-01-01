@@ -8,16 +8,16 @@ import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { INotebookCellStatusBarService } from '../../../common/notebookCellStatusBarService.js';
-import { INotebookCellStatusBarItemList } from '../../../common/notebookCommon.js';
+import { INotebookCellStatusBarService } from '@/vs/workbench/contrib/notebook/common/notebookCellStatusBarService.js';
+import { INotebookCellStatusBarItemList } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     ICellViewModel,
     INotebookEditor,
     INotebookEditorContribution,
     INotebookViewModel
-} from '../../notebookBrowser.js';
-import { registerNotebookContribution } from '../../notebookEditorExtensions.js';
-import { NotebookVisibleCellObserver } from './notebookVisibleCellObserver.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { registerNotebookContribution } from '@/vs/workbench/contrib/notebook/browser/notebookEditorExtensions.js';
+import { NotebookVisibleCellObserver } from '@/vs/workbench/contrib/notebook/browser/contrib/cellStatusBar/notebookVisibleCellObserver.js';
 
 export class ContributedStatusBarItemController extends Disposable implements INotebookEditorContribution {
     static id: string = 'workbench.notebook.statusBar.contributed';

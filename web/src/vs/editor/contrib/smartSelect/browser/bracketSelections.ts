@@ -5,10 +5,10 @@
 
 import { LinkedList } from '@vswork/core/common/linkedList.js';
 
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { SelectionRange, SelectionRangeProvider } from '../../../common/languages.js';
-import { ITextModel } from '../../../common/model.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { SelectionRange, SelectionRangeProvider } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 export class BracketSelectionRangeProvider implements SelectionRangeProvider {
     async provideSelectionRanges(model: ITextModel, positions: Position[]): Promise<SelectionRange[][]> {

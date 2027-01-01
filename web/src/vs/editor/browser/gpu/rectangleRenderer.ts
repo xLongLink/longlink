@@ -9,19 +9,19 @@ import { Event } from '@vswork/core/common/event.js';
 import { IReference, MutableDisposable } from '@vswork/core/common/lifecycle.js';
 import type { IObservable } from '@vswork/core/common/observable.js';
 
-import { EditorOption } from '../../common/config/editorOptions.js';
-import { ViewEventHandler } from '../../common/viewEventHandler.js';
-import type { ViewScrollChangedEvent } from '../../common/viewEvents.js';
-import type { ViewportData } from '../../common/viewLayout/viewLinesViewportData.js';
-import type { ViewContext } from '../../common/viewModel/viewContext.js';
-import { GPULifecycle } from './gpuDisposable.js';
-import { observeDevicePixelDimensions, quadVertices } from './gpuUtils.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { ViewEventHandler } from '@/vs/editor/common/viewEventHandler.js';
+import type { ViewScrollChangedEvent } from '@/vs/editor/common/viewEvents.js';
+import type { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
+import type { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { GPULifecycle } from '@/vs/editor/browser/gpu/gpuDisposable.js';
+import { observeDevicePixelDimensions, quadVertices } from '@/vs/editor/browser/gpu/gpuUtils.js';
 import {
     createObjectCollectionBuffer,
     type IObjectCollectionBuffer,
     type IObjectCollectionBufferEntry
-} from './objectCollectionBuffer.js';
-import { RectangleRendererBindingId, rectangleRendererWgsl } from './rectangleRenderer.wgsl.js';
+} from '@/vs/editor/browser/gpu/objectCollectionBuffer.js';
+import { RectangleRendererBindingId, rectangleRendererWgsl } from '@/vs/editor/browser/gpu/rectangleRenderer.wgsl.js';
 
 export type RectangleRendererEntrySpec = [
     { name: 'x' },

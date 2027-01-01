@@ -12,18 +12,18 @@ import { Event } from '@vswork/core/common/event.js';
 import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { GitHubRequestMetadata } from '../../../../../src/vs/platform/github/common/githubRequestMetadata.js';
+import { GitHubRequestMetadata } from '@/vs/platform/github/common/githubRequestMetadata.js';
 import {
     GitHubRequestError,
     GitHubRestTextRequest,
     GitHubTransport
-} from '../../../../../src/vs/platform/github/common/githubTransport.js';
-import { GitHubGraphQLError } from '../../../../../src/vs/platform/github/common/githubTypes.js';
-import { AccountHandle } from '../../../../../src/vs/platform/github/common/types.js';
-import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
-import { requestUrl } from '../common/fetchRequest.js';
-import { FakeScheduler } from './fakeScheduler.js';
-import { nodeFetch } from './nodeFetch.js';
+} from '@/vs/platform/github/common/githubTransport.js';
+import { GitHubGraphQLError } from '@/vs/platform/github/common/githubTypes.js';
+import { AccountHandle } from '@/vs/platform/github/common/types.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { requestUrl } from '@web/editor/tests/platform/github/common/fetchRequest.js';
+import { FakeScheduler } from '@web/editor/tests/platform/github/node/fakeScheduler.js';
+import { nodeFetch } from '@web/editor/tests/platform/github/node/nodeFetch.js';
 import {
     gitHubGraphQLResponse,
     gitHubGraphQLStep,
@@ -34,7 +34,7 @@ import {
     gitHubRedirectResponse,
     gitHubRestStep,
     ProgrammableGitHubServer
-} from './programmableGitHubServer.js';
+} from '@web/editor/tests/platform/github/node/programmableGitHubServer.js';
 
 const accountA: AccountHandle = { host: 'github.example.test', accountId: '1' };
 const accountB: AccountHandle = { host: 'github.example.test', accountId: '2' };

@@ -7,7 +7,7 @@ import {
     PullRequestFragment,
     PullRequestPriority,
     PullRequestSubscriptionOptions
-} from './githubPullRequestService.js';
+} from '@/vs/platform/github/common/githubPullRequestService.js';
 
 export interface EffectivePullRequestFragmentInterest {
     readonly priority: PullRequestPriority;

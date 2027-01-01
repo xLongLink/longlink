@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '../../lifecycle.js';
-import { IObservable } from '../base.js';
-import { DisposableStore, IDisposable, toDisposable } from '../commonFacade/deps.js';
-import { observableValue } from '../observables/observableValue.js';
-import { autorun } from '../reactions/autorun.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { IObservable } from '@/vs/base/common/observableInternal/base.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/observableInternal/commonFacade/deps.js';
+import { observableValue } from '@/vs/base/common/observableInternal/observables/observableValue.js';
+import { autorun } from '@/vs/base/common/observableInternal/reactions/autorun.js';
 
 /** Measures the total time an observable had the value "true". */
 export class TotalTrueTimeObservable extends Disposable {

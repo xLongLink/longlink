@@ -24,9 +24,8 @@ import { TestingSketch } from '@/components/svg/testing';
 import { ViewsSketch } from '@/components/svg/views';
 import { Page } from '@/components/ui/page';
 import { guides } from '@/lib/documentation';
+import { Reader } from '@/platform/layouts/reader';
 import { documentationNavigation, viewsUrl } from '@/platform/publications';
-
-import { Reader } from './reader';
 
 const sketches = {
     '/docs': DocsSketch,

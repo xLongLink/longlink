@@ -14,9 +14,9 @@ import type { URI } from '@vswork/core/common/uri.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import type { IBufferRange, ILink, ILinkDecorations, IViewportRange, Terminal } from '@xterm/xterm';
 
-import { TerminalLinkType } from './links.js';
-import { convertBufferRangeToViewport } from './terminalLinkHelpers.js';
-import type { IParsedLink } from './terminalLinkParsing.js';
+import { TerminalLinkType } from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';
+import { convertBufferRangeToViewport } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkHelpers.js';
+import type { IParsedLink } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkParsing.js';
 
 export class TerminalLink extends Disposable implements ILink {
     decorations: ILinkDecorations;

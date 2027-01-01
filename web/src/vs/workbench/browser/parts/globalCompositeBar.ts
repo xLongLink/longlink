@@ -5,7 +5,7 @@
 
 import { asPromise } from '@vswork/core/common/async.js';
 import { handleAsync, onUnexpectedError, toError } from '@vswork/core/common/errors.js';
-import './media/globalCompositeBar.css';
+import '@/vs/workbench/browser/parts/media/globalCompositeBar.css';
 import {
     $,
     addDisposableListener,
@@ -51,30 +51,30 @@ import { ISecretStorageService } from '@vswork/platform/secrets/common/secrets.j
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 import { IColorTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ACCOUNTS_ACTIVITY_ID, ACCOUNTS_SHARED_SIGN_IN_GROUP } from '../../common/activity.js';
-import { ACTIVITY_BAR_BADGE_BACKGROUND, ACTIVITY_BAR_BADGE_FOREGROUND } from '../../common/theme.js';
-import { IActivityService } from '../../services/activity/common/activity.js';
+import { ACCOUNTS_ACTIVITY_ID, ACCOUNTS_SHARED_SIGN_IN_GROUP } from '@/vs/workbench/common/activity.js';
+import { ACTIVITY_BAR_BADGE_BACKGROUND, ACTIVITY_BAR_BADGE_FOREGROUND } from '@/vs/workbench/common/theme.js';
+import { IActivityService } from '@/vs/workbench/services/activity/common/activity.js';
 import {
     AuthenticationSessionInfo,
     getCurrentAuthenticationSessionInfo
-} from '../../services/authentication/browser/authenticationService.js';
+} from '@/vs/workbench/services/authentication/browser/authenticationService.js';
 import {
     ACCOUNTS_AVATAR_SETTING,
     AuthenticationSessionAccount,
     IAuthenticationService,
     INTERNAL_AUTH_PROVIDER_PREFIX
-} from '../../services/authentication/common/authentication.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../services/environment/browser/environmentService.js';
-import { ILifecycleService, LifecyclePhase } from '../../services/lifecycle/common/lifecycle.js';
-import { IUserDataProfileService } from '../../services/userDataProfile/common/userDataProfile.js';
-import { WORKBENCH_MENU_MOTION_CLASS, workbenchMenuCloseAnimation } from '../actions/menuMotion.js';
+} from '@/vs/workbench/services/authentication/common/authentication.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { ILifecycleService, LifecyclePhase } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { WORKBENCH_MENU_MOTION_CLASS, workbenchMenuCloseAnimation } from '@/vs/workbench/browser/actions/menuMotion.js';
 import {
     CompositeBarAction,
     CompositeBarActionViewItem,
     IActivityHoverOptions,
     ICompositeBarActionViewItemOptions,
     ICompositeBarColors
-} from './compositeBarActions.js';
+} from '@/vs/workbench/browser/parts/compositeBarActions.js';
 
 export class GlobalCompositeBar extends Disposable {
     static readonly ACCOUNTS_ICON = registerIcon(

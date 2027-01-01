@@ -7,9 +7,9 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { RequestQueue } from './requestQueue.js';
-import { IRequestScheduler, schedulerDelay } from './scheduler.js';
-import { RequestAccount } from './types.js';
+import { RequestQueue } from '@/vs/platform/github/common/requestQueue.js';
+import { IRequestScheduler, schedulerDelay } from '@/vs/platform/github/common/scheduler.js';
+import { RequestAccount } from '@/vs/platform/github/common/types.js';
 
 /** Normalized quota observations; all timestamps use absolute epoch milliseconds. */
 export interface RateLimitState {

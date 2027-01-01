@@ -11,8 +11,8 @@ import {
     IPartialViewLinesViewportData,
     IViewWhitespaceViewportData,
     IWhitespaceChangeAccessor
-} from '../viewModel.js';
-import { CustomLineHeightData, ICustomLineHeight, LineHeightsManager } from './lineHeights.js';
+} from '@/vs/editor/common/viewModel.js';
+import { CustomLineHeightData, ICustomLineHeight, LineHeightsManager } from '@/vs/editor/common/viewLayout/lineHeights.js';
 
 interface IPendingChange {
     id: string;

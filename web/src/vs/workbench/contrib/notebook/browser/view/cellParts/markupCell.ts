@@ -35,12 +35,12 @@ import {
     EXPAND_CELL_INPUT_COMMAND_ID,
     IActiveNotebookEditorDelegate,
     ICellViewModel
-} from '../../notebookBrowser.js';
-import { collapsedIcon, expandedIcon } from '../../notebookIcons.js';
-import { MarkupCellViewModel } from '../../viewModel/markupCellViewModel.js';
-import { collapsedCellTTPolicy, MarkdownCellRenderTemplate } from '../notebookRenderingCommon.js';
-import { CellEditorOptions, cellEditorViewBackgrounds } from './cellEditorOptions.js';
-import { CellEditorOverflowWidgets } from './cellEditorOverflowWidgets.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { collapsedIcon, expandedIcon } from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
+import { MarkupCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
+import { collapsedCellTTPolicy, MarkdownCellRenderTemplate } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
+import { CellEditorOptions, cellEditorViewBackgrounds } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellEditorOptions.js';
+import { CellEditorOverflowWidgets } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellEditorOverflowWidgets.js';
 
 export class MarkupCell extends Disposable {
     private editor: CodeEditorWidget | null = null;

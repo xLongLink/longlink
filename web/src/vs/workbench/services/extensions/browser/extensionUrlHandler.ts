@@ -28,8 +28,8 @@ import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { ActivationKind, IExtensionService } from '../common/extensions.js';
+} from '@/vs/workbench/common/contributions.js';
+import { ActivationKind, IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 
 const FIVE_MINUTES = 5 * 60 * 1000;
 const THIRTY_SECONDS = 30 * 1000;

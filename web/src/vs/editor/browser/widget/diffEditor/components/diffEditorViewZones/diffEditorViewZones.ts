@@ -14,25 +14,25 @@ import { assertReturnsDefined } from '@vswork/core/common/types.js';
 import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
 import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
 
-import { EditorOption } from '../../../../../common/config/editorOptions.js';
-import { Position } from '../../../../../common/core/position.js';
-import { Range } from '../../../../../common/core/range.js';
-import { LineRange } from '../../../../../common/core/ranges/lineRange.js';
-import { DetailedLineRangeMapping } from '../../../../../common/diff/rangeMapping.js';
-import { ScrollType } from '../../../../../common/editorCommon.js';
-import { ILineBreaksComputerContext } from '../../../../../common/modelLineProjectionData.js';
-import { BackgroundTokenizationState } from '../../../../../common/tokenizationTextModelPart.js';
-import { InlineDecoration, InlineDecorationType } from '../../../../../common/viewModel/inlineDecorations.js';
-import { applyFontInfo } from '../../../../config/domFontInfo.js';
-import { CodeEditorWidget } from '../../../codeEditor/codeEditorWidget.js';
-import { DiffEditorOptions } from '../../diffEditorOptions.js';
-import { DiffEditorViewModel, DiffMapping } from '../../diffEditorViewModel.js';
-import { DiffEditorWidget } from '../../diffEditorWidget.js';
-import { diffDeleteDecoration, diffRemoveIcon } from '../../registrations.contribution.js';
-import { animatedObservable, IObservableViewZone, joinCombine } from '../../utils.js';
-import { DiffEditorEditors } from '../diffEditorEditors.js';
-import { InlineDiffDeletedCodeMargin } from './inlineDiffDeletedCodeMargin.js';
-import { LineSource, renderLines, RenderOptions } from './renderLines.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { DetailedLineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { ILineBreaksComputerContext } from '@/vs/editor/common/modelLineProjectionData.js';
+import { BackgroundTokenizationState } from '@/vs/editor/common/tokenizationTextModelPart.js';
+import { InlineDecoration, InlineDecorationType } from '@/vs/editor/common/viewModel/inlineDecorations.js';
+import { applyFontInfo } from '@/vs/editor/browser/config/domFontInfo.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { DiffEditorOptions } from '@/vs/editor/browser/widget/diffEditor/diffEditorOptions.js';
+import { DiffEditorViewModel, DiffMapping } from '@/vs/editor/browser/widget/diffEditor/diffEditorViewModel.js';
+import { DiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
+import { diffDeleteDecoration, diffRemoveIcon } from '@/vs/editor/browser/widget/diffEditor/registrations.contribution.js';
+import { animatedObservable, IObservableViewZone, joinCombine } from '@/vs/editor/browser/widget/diffEditor/utils.js';
+import { DiffEditorEditors } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorEditors.js';
+import { InlineDiffDeletedCodeMargin } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/inlineDiffDeletedCodeMargin.js';
+import { LineSource, renderLines, RenderOptions } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
 
 /**
  * Ensures both editors have the same height by aligning unchanged lines.

@@ -28,8 +28,8 @@ import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { ViewPaneContainer } from '../../browser/parts/views/viewPaneContainer.js';
-import { MarshalledCommentThread } from '../../common/comments.js';
+import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { MarshalledCommentThread } from '@/vs/workbench/common/comments.js';
 import {
     Extensions as ViewExtensions,
     IViewContainersRegistry,
@@ -37,19 +37,19 @@ import {
     IViewsRegistry,
     ViewContainer,
     ViewContainerLocation
-} from '../../common/views.js';
-import { revealCommentThread } from '../../contrib/comments/browser/commentsController.js';
-import { ICommentController, ICommentService } from '../../contrib/comments/browser/commentService.js';
+} from '@/vs/workbench/common/views.js';
+import { revealCommentThread } from '@/vs/workbench/contrib/comments/browser/commentsController.js';
+import { ICommentController, ICommentService } from '@/vs/workbench/contrib/comments/browser/commentService.js';
 import {
     COMMENTS_VIEW_ID,
     COMMENTS_VIEW_STORAGE_ID,
     COMMENTS_VIEW_TITLE
-} from '../../contrib/comments/browser/commentsTreeViewer.js';
-import { CommentsPanel } from '../../contrib/comments/browser/commentsView.js';
-import { ICellRange } from '../../contrib/notebook/common/notebookRange.js';
-import { IEditorService } from '../../services/editor/common/editorService.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { IViewsService } from '../../services/views/common/viewsService.js';
+} from '@/vs/workbench/contrib/comments/browser/commentsTreeViewer.js';
+import { CommentsPanel } from '@/vs/workbench/contrib/comments/browser/commentsView.js';
+import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import {
     CommentProviderFeatures,
     CommentThreadChanges,
@@ -57,7 +57,7 @@ import {
     ExtHostContext,
     MainContext,
     MainThreadCommentsShape
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 export class MainThreadCommentThread<T> implements languages.CommentThread<T> {
     private _input?: languages.CommentInput;

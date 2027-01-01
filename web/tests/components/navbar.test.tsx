@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import userEvent from '@testing-library/user-event';
+import { withMounted } from '@web/tests/render';
 import { act } from 'react';
 import { Route, Routes, useNavigate } from 'react-router';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
@@ -7,8 +8,6 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import NotFound from '@/components/layouts/not-found';
 import { Navbar } from '@/components/ui/navbar';
 import Page from '@/platform/layouts/page';
-
-import { withMounted } from '../render';
 
 const initialWidth = window.innerWidth;
 

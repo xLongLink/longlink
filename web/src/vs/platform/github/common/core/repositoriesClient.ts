@@ -5,12 +5,12 @@
 
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 
-import { mergeArrayPages } from '../client/pagination.js';
-import { ApiPaginationOptions, ApiRequestOptions } from '../client/request.js';
-import { numberSegment, pathSegment, repositoryPath, withQuery } from '../client/routing.js';
-import { parse } from '../client/schema.js';
-import { PageOptions, RepositoryRef } from '../client/types.js';
-import { Connection, CursorOptions, RepositoryIdentity } from './core.js';
+import { mergeArrayPages } from '@/vs/platform/github/common/client/pagination.js';
+import { ApiPaginationOptions, ApiRequestOptions } from '@/vs/platform/github/common/client/request.js';
+import { numberSegment, pathSegment, repositoryPath, withQuery } from '@/vs/platform/github/common/client/routing.js';
+import { parse } from '@/vs/platform/github/common/client/schema.js';
+import { PageOptions, RepositoryRef } from '@/vs/platform/github/common/client/types.js';
+import { Connection, CursorOptions, RepositoryIdentity } from '@/vs/platform/github/common/core/core.js';
 import {
     CoreClient,
     cursorVariables,
@@ -19,7 +19,7 @@ import {
     parseConnection,
     parseRepositoryIdentity,
     repositoryIdentitySchema
-} from './coreClient.js';
+} from '@/vs/platform/github/common/core/coreClient.js';
 import {
     Branch,
     BranchProtection,
@@ -36,7 +36,7 @@ import {
     RepositoryRuleset,
     RepositoryRulesetNode,
     RepositoryViewerInfo
-} from './repositories.js';
+} from '@/vs/platform/github/common/core/repositories.js';
 
 export class RepositoriesClient implements IRepositoriesClient {
     constructor(private readonly _client: CoreClient) {}

@@ -10,10 +10,10 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { BackoffGate } from '../../../../../src/vs/platform/github/common/backoff.js';
-import { GitHubRateLimitCoordinator } from '../../../../../src/vs/platform/github/common/githubRateLimitCoordinator.js';
-import { GitHubTransport } from '../../../../../src/vs/platform/github/common/githubTransport.js';
-import { schedulerDelay, systemRequestScheduler } from '../../../../../src/vs/platform/github/common/scheduler.js';
+import { BackoffGate } from '@/vs/platform/github/common/backoff.js';
+import { GitHubRateLimitCoordinator } from '@/vs/platform/github/common/githubRateLimitCoordinator.js';
+import { GitHubTransport } from '@/vs/platform/github/common/githubTransport.js';
+import { schedulerDelay, systemRequestScheduler } from '@/vs/platform/github/common/scheduler.js';
 
 suite('GitHub system scheduler', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

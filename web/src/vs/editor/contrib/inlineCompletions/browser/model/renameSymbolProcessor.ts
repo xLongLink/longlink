@@ -13,26 +13,26 @@ import type { URI } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
 import { CommandsRegistry, ICommandService } from '@vswork/platform/commands/common/commands.js';
 
-import type { ICodeEditor } from '../../../../browser/editorBrowser.js';
-import { ServicesAccessor } from '../../../../browser/editorExtensions.js';
-import { IBulkEditService, ResourceTextEdit } from '../../../../browser/services/bulkEditService.js';
-import { ICodeEditorService } from '../../../../browser/services/codeEditorService.js';
-import { IRenameSymbolTrackerService } from '../../../../browser/services/renameSymbolTrackerService.js';
-import { TextReplacement } from '../../../../common/core/edits/textEdit.js';
-import { Position } from '../../../../common/core/position.js';
-import { type IRange, Range } from '../../../../common/core/range.js';
-import { StandardTokenType } from '../../../../common/encodedTokenAttributes.js';
-import { Command, type Rejection, type WorkspaceEdit } from '../../../../common/languages.js';
-import { ILanguageConfigurationService } from '../../../../common/languages/languageConfigurationRegistry.js';
-import { ITextModel } from '../../../../common/model.js';
-import { ILanguageFeaturesService } from '../../../../common/services/languageFeatures.js';
-import { EditSources, TextModelEditSource } from '../../../../common/textModelEditSource.js';
-import { hasProvider, rawRename } from '../../../rename/browser/rename.js';
-import { renameSymbolCommandId } from '../controller/commandIds.js';
-import { InlineSuggestAlternativeAction } from './InlineSuggestAlternativeAction.js';
-import { InlineSuggestionItem } from './inlineSuggestionItem.js';
-import { IInlineSuggestDataActionEdit, InlineCompletionContextWithoutUuid } from './provideInlineCompletions.js';
-import { TextModelValueReference } from './textModelValueReference.js';
+import type { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { IBulkEditService, ResourceTextEdit } from '@/vs/editor/browser/services/bulkEditService.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { IRenameSymbolTrackerService } from '@/vs/editor/browser/services/renameSymbolTrackerService.js';
+import { TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { type IRange, Range } from '@/vs/editor/common/core/range.js';
+import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { Command, type Rejection, type WorkspaceEdit } from '@/vs/editor/common/languages.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { EditSources, TextModelEditSource } from '@/vs/editor/common/textModelEditSource.js';
+import { hasProvider, rawRename } from '@/vs/editor/contrib/rename/browser/rename.js';
+import { renameSymbolCommandId } from '@/vs/editor/contrib/inlineCompletions/browser/controller/commandIds.js';
+import { InlineSuggestAlternativeAction } from '@/vs/editor/contrib/inlineCompletions/browser/model/InlineSuggestAlternativeAction.js';
+import { InlineSuggestionItem } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineSuggestionItem.js';
+import { IInlineSuggestDataActionEdit, InlineCompletionContextWithoutUuid } from '@/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
+import { TextModelValueReference } from '@/vs/editor/contrib/inlineCompletions/browser/model/textModelValueReference.js';
 
 enum RenameKind {
     no = 'no',

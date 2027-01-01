@@ -1,7 +1,7 @@
 import { amber } from '@xlonglink/core/brand';
 import { KeyRound } from 'lucide-react';
 
-import { Sketch } from './sketch';
+import { Sketch } from '@/components/svg/sketch';
 
 export function EnvironmentsSketch() {
     return (

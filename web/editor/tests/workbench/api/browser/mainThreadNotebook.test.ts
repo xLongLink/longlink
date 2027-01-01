@@ -8,13 +8,13 @@ import assert from 'assert';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { MainThreadNotebooks } from '../../../../../src/vs/workbench/api/browser/mainThreadNotebook.js';
-import { ExtHostNotebookShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { INotebookCellStatusBarService } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookCellStatusBarService.js';
-import { INotebookCellStatusBarItemProvider } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { INotebookService } from '../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
-import { mock } from '../../common/workbenchTestServices.js';
-import { AnyCallRPCProtocol } from '../common/testRPCProtocol.js';
+import { MainThreadNotebooks } from '@/vs/workbench/api/browser/mainThreadNotebook.js';
+import { ExtHostNotebookShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { INotebookCellStatusBarService } from '@/vs/workbench/contrib/notebook/common/notebookCellStatusBarService.js';
+import { INotebookCellStatusBarItemProvider } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { mock } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
+import { AnyCallRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('MainThreadNotebooks', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

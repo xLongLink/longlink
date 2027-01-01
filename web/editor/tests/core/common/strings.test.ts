@@ -4,9 +4,9 @@ import assert from 'assert';
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { asPromise } from '../../../../src/vs/base/common/async.js';
-import * as strings from '../../../../src/vs/base/common/strings.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import * as strings from '@/vs/base/common/strings.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('Strings', () => {
     test('equalsIgnoreCase', () => {

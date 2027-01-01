@@ -8,7 +8,7 @@ import { URI } from '@vswork/core/common/uri.js';
 import { ConfigurationTarget, IConfigurationValue } from '@vswork/platform/configuration/common/configuration.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IPosition } from '../core/position.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
 
 export const ITextResourceConfigurationService = createDecorator<ITextResourceConfigurationService>(
     'textResourceConfigurationService'

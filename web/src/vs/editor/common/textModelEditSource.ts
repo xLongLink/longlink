@@ -7,11 +7,11 @@ import { sumBy } from '@vswork/core/common/arrays.js';
 import { prefixedUuid } from '@vswork/core/common/uuid.js';
 import { normalizeModelRouterTelemetryId } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { LineEdit } from './core/edits/lineEdit.js';
-import { BaseStringEdit } from './core/edits/stringEdit.js';
-import { StringText } from './core/text/abstractText.js';
-import { TextLength } from './core/text/textLength.js';
-import { ProviderId, VersionedExtensionId } from './languages.js';
+import { LineEdit } from '@/vs/editor/common/core/edits/lineEdit.js';
+import { BaseStringEdit } from '@/vs/editor/common/core/edits/stringEdit.js';
+import { StringText } from '@/vs/editor/common/core/text/abstractText.js';
+import { TextLength } from '@/vs/editor/common/core/text/textLength.js';
+import { ProviderId, VersionedExtensionId } from '@/vs/editor/common/languages.js';
 
 const privateSymbol = Symbol('TextModelEditSource');
 

@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { parse, SchemaError } from '../../../../../src/vs/platform/github/common/client/schema.js';
+import { parse, SchemaError } from '@/vs/platform/github/common/client/schema.js';
 
 function ownValue(object: object, key: PropertyKey): unknown {
     return Object.getOwnPropertyDescriptor(object, key)?.value;

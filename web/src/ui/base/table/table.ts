@@ -11,7 +11,7 @@ import {
     IListMouseEvent,
     IListRenderer,
     IListTouchEvent
-} from '../list/list.js';
+} from '@/ui/base/list/list.js';
 
 export interface ITableColumn<TRow, TCell> {
     readonly label: string;

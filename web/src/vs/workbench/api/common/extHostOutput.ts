@@ -24,12 +24,12 @@ import {
 } from '@vswork/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
-import { OutputChannelUpdateMode } from '../../services/output/common/output.js';
-import { ExtHostOutputServiceShape, MainContext, MainThreadOutputServiceShape } from './extHost.protocol.js';
-import { IExtHostConsumerFileSystem } from './extHostFileSystemConsumer.js';
-import { IExtHostFileSystemInfo } from './extHostFileSystemInfo.js';
-import { IExtHostInitDataService } from './extHostInitDataService.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
+import { OutputChannelUpdateMode } from '@/vs/workbench/services/output/common/output.js';
+import { ExtHostOutputServiceShape, MainContext, MainThreadOutputServiceShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostConsumerFileSystem } from '@/vs/workbench/api/common/extHostFileSystemConsumer.js';
+import { IExtHostFileSystemInfo } from '@/vs/workbench/api/common/extHostFileSystemInfo.js';
+import { IExtHostInitDataService } from '@/vs/workbench/api/common/extHostInitDataService.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
 
 class ExtHostOutputChannel extends AbstractMessageLogger implements vscode.LogOutputChannel {
     private offset: number = 0;

@@ -8,10 +8,10 @@ import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IEditorSerializer } from '../../../common/editor.js';
-import { WebviewContentOptions, WebviewExtensionDescription, WebviewOptions } from '../../webview/browser/webview.js';
-import { WebviewIconPath, WebviewInput } from './webviewEditorInput.js';
-import { IWebviewWorkbenchService } from './webviewWorkbenchService.js';
+import { IEditorSerializer } from '@/vs/workbench/common/editor.js';
+import { WebviewContentOptions, WebviewExtensionDescription, WebviewOptions } from '@/vs/workbench/contrib/webview/browser/webview.js';
+import { WebviewIconPath, WebviewInput } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
+import { IWebviewWorkbenchService } from '@/vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.js';
 
 export type SerializedWebviewOptions = WebviewOptions & WebviewContentOptions;
 

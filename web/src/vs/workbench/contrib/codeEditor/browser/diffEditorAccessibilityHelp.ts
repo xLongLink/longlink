@@ -20,9 +20,9 @@ import { ContextKeyEqualsExpr, IContextKeyService } from '@vswork/platform/conte
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { AccessibilityVerbositySettingId } from '../../accessibility/browser/accessibilityConfiguration.js';
-import { getCommentCommandInfo } from '../../accessibility/browser/editorAccessibilityHelp.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { getCommentCommandInfo } from '@/vs/workbench/contrib/accessibility/browser/editorAccessibilityHelp.js';
 
 export class DiffEditorAccessibilityHelp implements IAccessibleViewImplementation {
     readonly priority = 105;

@@ -6,7 +6,7 @@
 import { Event } from '@vswork/core/common/event.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { AuthenticationSessionAccount } from './authentication.js';
+import { AuthenticationSessionAccount } from '@/vs/workbench/services/authentication/common/authentication.js';
 
 /**
  * Statistics about authentication usage

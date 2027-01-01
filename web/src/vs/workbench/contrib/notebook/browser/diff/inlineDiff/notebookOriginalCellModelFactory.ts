@@ -10,7 +10,7 @@ import { ITextModel } from '@vswork/editor/common/model.js';
 import { IModelService } from '@vswork/editor/common/services/model.js';
 import { createDecorator, IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { CellKind } from '../../../common/notebookCommon.js';
+import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 
 export const INotebookOriginalCellModelFactory = createDecorator<INotebookOriginalCellModelFactory>(
     'INotebookOriginalCellModelFactory'

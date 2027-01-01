@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/viewTitleBadge.css';
+import '@/vs/workbench/browser/parts/views/media/viewTitleBadge.css';
 import { $, append } from '@vswork/core/browser/dom.js';
 import type { IManagedHover } from '@vswork/ui/base/hover/hover.js';
 import { getDefaultHoverDelegate } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
@@ -13,7 +13,7 @@ import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
 
-import { IActivityService, IViewTitleBadge } from '../../../services/activity/common/activity.js';
+import { IActivityService, IViewTitleBadge } from '@/vs/workbench/services/activity/common/activity.js';
 
 /**
  * Renders the {@link IViewTitleBadge} of a view, as {@link IActivityService.showViewTitleBadge} shows it, after its title.

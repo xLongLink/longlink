@@ -12,13 +12,13 @@ import { NKeyMap } from '@vswork/core/common/map.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { MetadataConsts } from '../../../common/encodedTokenAttributes.js';
-import type { DecorationStyleCache } from '../css/decorationStyleCache.js';
-import { GlyphRasterizer } from '../raster/glyphRasterizer.js';
-import type { IGlyphRasterizer } from '../raster/raster.js';
-import { IdleTaskQueue, type ITaskQueue } from '../taskQueue.js';
-import type { GlyphMap, IReadableTextureAtlasPage, ITextureAtlasPageGlyph } from './atlas.js';
-import { AllocatorType, TextureAtlasPage } from './textureAtlasPage.js';
+import { MetadataConsts } from '@/vs/editor/common/encodedTokenAttributes.js';
+import type { DecorationStyleCache } from '@/vs/editor/browser/gpu/css/decorationStyleCache.js';
+import { GlyphRasterizer } from '@/vs/editor/browser/gpu/raster/glyphRasterizer.js';
+import type { IGlyphRasterizer } from '@/vs/editor/browser/gpu/raster/raster.js';
+import { IdleTaskQueue, type ITaskQueue } from '@/vs/editor/browser/gpu/taskQueue.js';
+import type { GlyphMap, IReadableTextureAtlasPage, ITextureAtlasPageGlyph } from '@/vs/editor/browser/gpu/atlas/atlas.js';
+import { AllocatorType, TextureAtlasPage } from '@/vs/editor/browser/gpu/atlas/textureAtlasPage.js';
 
 export interface ITextureAtlasOptions {
     allocatorType?: AllocatorType;

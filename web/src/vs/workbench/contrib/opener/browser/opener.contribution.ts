@@ -13,9 +13,9 @@ import { FileOperationResult, IFileService, toFileOperationResult } from '@vswor
 import { extractSelection, IOpener, IOpenerService, OpenOptions } from '@vswork/platform/opener/common/opener.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { REVEAL_IN_EXPLORER_COMMAND_ID } from '../../files/browser/fileConstants.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { REVEAL_IN_EXPLORER_COMMAND_ID } from '@/vs/workbench/contrib/files/browser/fileConstants.js';
 
 export class WorkbenchOpenerContribution extends Disposable implements IOpener {
     public static readonly ID = 'workbench.contrib.opener';

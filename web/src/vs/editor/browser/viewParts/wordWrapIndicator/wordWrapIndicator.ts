@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './wordWrapIndicator.css';
-import { IEditorConfiguration } from '../../../common/config/editorConfiguration.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import * as viewEvents from '../../../common/viewEvents.js';
-import { ViewContext } from '../../../common/viewModel/viewContext.js';
-import { DynamicViewOverlay } from '../../view/dynamicViewOverlay.js';
-import { RenderingContext } from '../../view/renderingContext.js';
+import '@/vs/editor/browser/viewParts/wordWrapIndicator/wordWrapIndicator.css';
+import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { DynamicViewOverlay } from '@/vs/editor/browser/view/dynamicViewOverlay.js';
+import { RenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
 
 /**
  * U+21A9 - LEFTWARDS ARROW WITH HOOK.

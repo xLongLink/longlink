@@ -7,20 +7,20 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { isWeb } from '@vswork/core/common/platform.js';
 
-import { IEnvironmentService } from '../../environment/common/environment.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
 import {
     IApplicationStorageValueChangeEvent,
     IStorageService,
     StorageScope,
     StorageTarget
-} from '../../storage/common/storage.js';
+} from '@/vs/platform/storage/common/storage.js';
 import {
     ALL_SYNC_RESOURCES,
     getEnablementKey,
     IUserDataSyncEnablementService,
     IUserDataSyncStoreManagementService,
     SyncResource
-} from './userDataSync.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 const enablementKey = 'sync.enable';
 

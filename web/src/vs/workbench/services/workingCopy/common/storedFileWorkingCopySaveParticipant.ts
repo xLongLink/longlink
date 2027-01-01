@@ -19,11 +19,11 @@ import {
     ProgressLocation
 } from '@vswork/platform/progress/common/progress.js';
 
-import { IStoredFileWorkingCopy, IStoredFileWorkingCopyModel } from './storedFileWorkingCopy.js';
+import { IStoredFileWorkingCopy, IStoredFileWorkingCopyModel } from '@/vs/workbench/services/workingCopy/common/storedFileWorkingCopy.js';
 import {
     IStoredFileWorkingCopySaveParticipant,
     IStoredFileWorkingCopySaveParticipantContext
-} from './workingCopyFileService.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
 
 export class StoredFileWorkingCopySaveParticipant extends Disposable {
     private readonly saveParticipants = new LinkedList<IStoredFileWorkingCopySaveParticipant>();

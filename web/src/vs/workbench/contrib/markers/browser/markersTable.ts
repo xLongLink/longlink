@@ -32,12 +32,12 @@ import { unsupportedSchemas } from '@vswork/platform/markers/common/markerServic
 import { Link } from '@vswork/platform/opener/browser/link.js';
 import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 
-import { FilterOptions } from './markersFilterOptions.js';
-import { compareMarkersByUri, Marker, MarkerTableItem, ResourceMarkers } from './markersModel.js';
-import { MarkersViewModel } from './markersTreeViewer.js';
-import { IProblemsWidget } from './markersView.js';
-import { QuickFixAction, QuickFixActionViewItem } from './markersViewActions.js';
-import Messages from './messages.js';
+import { FilterOptions } from '@/vs/workbench/contrib/markers/browser/markersFilterOptions.js';
+import { compareMarkersByUri, Marker, MarkerTableItem, ResourceMarkers } from '@/vs/workbench/contrib/markers/browser/markersModel.js';
+import { MarkersViewModel } from '@/vs/workbench/contrib/markers/browser/markersTreeViewer.js';
+import { IProblemsWidget } from '@/vs/workbench/contrib/markers/browser/markersView.js';
+import { QuickFixAction, QuickFixActionViewItem } from '@/vs/workbench/contrib/markers/browser/markersViewActions.js';
+import Messages from '@/vs/workbench/contrib/markers/browser/messages.js';
 
 const $ = DOM.$;
 

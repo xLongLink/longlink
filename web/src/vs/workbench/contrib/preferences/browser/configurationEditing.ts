@@ -11,10 +11,10 @@ import { RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js'
 import { Extensions, IJSONContributionRegistry } from '@vswork/platform/jsonschemas/common/jsonContributionRegistry.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { IUserDataProfileService } from '../../../services/userDataProfile/common/userDataProfile.js';
-import { completionSpan } from '../common/configurationCompletion.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { completionSpan } from '@/vs/workbench/contrib/preferences/common/configurationCompletion.js';
 
 const variables = [
     'workspaceFolder', 'workspaceFolderBasename', 'fileWorkspaceFolderBasename', 'relativeFile', 'relativeFileDirname',

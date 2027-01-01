@@ -11,9 +11,9 @@ import { localize } from '@vswork/core/nls.js';
 import { ConfirmResult } from '@vswork/platform/dialogs/common/dialogs.js';
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 
-import { EditorInputCapabilities, IUntypedEditorInput } from '../../../common/editor.js';
-import { EditorInput, IEditorCloseHandler } from '../../../common/editor/editorInput.js';
-import { IImageCarouselCollection } from './imageCarouselTypes.js';
+import { EditorInputCapabilities, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
+import { EditorInput, IEditorCloseHandler } from '@/vs/workbench/common/editor/editorInput.js';
+import { IImageCarouselCollection } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselTypes.js';
 
 const imageCarouselEditorIcon = registerIcon(
     'image-carousel-editor-label-icon',

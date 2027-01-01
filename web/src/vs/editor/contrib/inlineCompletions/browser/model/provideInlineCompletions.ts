@@ -14,12 +14,12 @@ import { URI } from '@vswork/core/common/uri.js';
 import { prefixedUuid } from '@vswork/core/common/uuid.js';
 import { ICommandService } from '@vswork/platform/commands/common/commands.js';
 
-import { ISingleEditOperation } from '../../../../common/core/editOperation.js';
-import { StringReplacement } from '../../../../common/core/edits/stringEdit.js';
-import { TextReplacement } from '../../../../common/core/edits/textEdit.js';
-import { Position } from '../../../../common/core/position.js';
-import { Range } from '../../../../common/core/range.js';
-import { OffsetRange } from '../../../../common/core/ranges/offsetRange.js';
+import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { StringReplacement } from '@/vs/editor/common/core/edits/stringEdit.js';
+import { TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
 import {
     IInlineCompletionHint,
     InlineCompletion,
@@ -33,17 +33,17 @@ import {
     LifetimeSummary,
     PartialAcceptInfo,
     ProviderId
-} from '../../../../common/languages.js';
-import { ILanguageConfigurationService } from '../../../../common/languages/languageConfigurationRegistry.js';
-import { ITextModel } from '../../../../common/model.js';
-import { fixBracketsInLine } from '../../../../common/model/bracketPairsTextModelPart/fixBrackets.js';
-import { EditDeltaInfo } from '../../../../common/textModelEditSource.js';
-import { ErrorResult, getReadonlyEmptyArray } from '../utils.js';
-import { InlineCompletionViewData, InlineCompletionViewKind } from '../view/inlineEdits/inlineEditsViewInterface.js';
-import { InlineSuggestionEditKind } from './editKind.js';
-import { DirectedGraph } from './graph.js';
-import { inlineCompletionIsVisible } from './inlineCompletionIsVisible.js';
-import { InlineSuggestAlternativeAction } from './InlineSuggestAlternativeAction.js';
+} from '@/vs/editor/common/languages.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { fixBracketsInLine } from '@/vs/editor/common/model/bracketPairsTextModelPart/fixBrackets.js';
+import { EditDeltaInfo } from '@/vs/editor/common/textModelEditSource.js';
+import { ErrorResult, getReadonlyEmptyArray } from '@/vs/editor/contrib/inlineCompletions/browser/utils.js';
+import { InlineCompletionViewData, InlineCompletionViewKind } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+import { InlineSuggestionEditKind } from '@/vs/editor/contrib/inlineCompletions/browser/model/editKind.js';
+import { DirectedGraph } from '@/vs/editor/contrib/inlineCompletions/browser/model/graph.js';
+import { inlineCompletionIsVisible } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionIsVisible.js';
+import { InlineSuggestAlternativeAction } from '@/vs/editor/contrib/inlineCompletions/browser/model/InlineSuggestAlternativeAction.js';
 
 export type InlineCompletionContextWithoutUuid = Omit<InlineCompletionContext, 'requestUuid'>;
 

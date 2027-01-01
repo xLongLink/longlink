@@ -5,8 +5,8 @@
 
 import { URI } from '@vswork/core/common/uri.js';
 
-import { isURLSafeForTrust, normalizeURLForTrust, normalizeURLPattern, serializeURLPattern } from './trustedDomains.js';
-import { testUrlMatchesGlob } from './urlGlob.js';
+import { isURLSafeForTrust, normalizeURLForTrust, normalizeURLPattern, serializeURLPattern } from '@/vs/platform/url/common/trustedDomains.js';
+import { testUrlMatchesGlob } from '@/vs/platform/url/common/urlGlob.js';
 
 /**
  * Approval settings for a URL pattern

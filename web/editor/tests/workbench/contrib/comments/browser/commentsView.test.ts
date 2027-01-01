@@ -36,16 +36,16 @@ import {
     IViewPaneContainer,
     ViewContainer,
     ViewContainerLocation
-} from '../../../../../../src/vs/workbench/common/views.js';
+} from '@/vs/workbench/common/views.js';
 import {
     CommentService,
     ICommentController,
     ICommentInfo,
     ICommentService,
     INotebookCommentInfo
-} from '../../../../../../src/vs/workbench/contrib/comments/browser/commentService.js';
-import { CommentsPanel } from '../../../../../../src/vs/workbench/contrib/comments/browser/commentsView.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
+} from '@/vs/workbench/contrib/comments/browser/commentService.js';
+import { CommentsPanel } from '@/vs/workbench/contrib/comments/browser/commentsView.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 class TestCommentThread implements CommentThread<IRange> {
     isDocumentCommentThread(): this is CommentThread<IRange> {

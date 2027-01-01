@@ -23,7 +23,7 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { NotebookTextModel } from '../../../common/model/notebookTextModel.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     CellUri,
     IOrderedMimeType,
@@ -31,16 +31,16 @@ import {
     NotebookCellOutputsSplice,
     BUILTIN_OUTPUT_RENDERER,
     RENDERER_NOT_AVAILABLE
-} from '../../../common/notebookCommon.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     NOTEBOOK_CELL_HAS_HIDDEN_OUTPUTS,
     NOTEBOOK_CELL_IS_FIRST_OUTPUT,
     NOTEBOOK_CELL_OUTPUT_MIMETYPE
-} from '../../../common/notebookContextKeys.js';
-import { INotebookExecutionStateService } from '../../../common/notebookExecutionStateService.js';
-import { INotebookKernel } from '../../../common/notebookKernelService.js';
-import { INotebookService } from '../../../common/notebookService.js';
-import { COPY_OUTPUT_COMMAND_ID } from '../../controller/cellOutputActions.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookKernel } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { COPY_OUTPUT_COMMAND_ID } from '@/vs/workbench/contrib/notebook/browser/controller/cellOutputActions.js';
 import {
     ICellOutputViewModel,
     ICellViewModel,
@@ -48,12 +48,12 @@ import {
     INotebookEditorDelegate,
     renderMissingOutput,
     RenderOutputType
-} from '../../notebookBrowser.js';
-import { mimetypeIcon } from '../../notebookIcons.js';
-import { TEXT_BASED_MIMETYPES } from '../../viewModel/cellOutputTextHelper.js';
-import { CodeCellViewModel } from '../../viewModel/codeCellViewModel.js';
-import { CellContentPart } from '../cellPart.js';
-import { CodeCellRenderTemplate } from '../notebookRenderingCommon.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { mimetypeIcon } from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
+import { TEXT_BASED_MIMETYPES } from '@/vs/workbench/contrib/notebook/browser/viewModel/cellOutputTextHelper.js';
+import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
+import { CellContentPart } from '@/vs/workbench/contrib/notebook/browser/view/cellPart.js';
+import { CodeCellRenderTemplate } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
 
 interface IMimeTypeRenderer extends IQuickPickItem {
     index: number;

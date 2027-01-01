@@ -23,7 +23,7 @@ import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { isIterable } from '@vswork/core/common/types.js';
 import { localize } from '@vswork/core/nls.js';
 import { IDragAndDropData } from '@vswork/core/browser/dnd.js';
-import { IContextViewProvider } from '../contextview/contextview.js';
+import { IContextViewProvider } from '@/ui/base/contextview/contextview.js';
 import {
     IIdentityProvider,
     IKeyboardNavigationLabelProvider,
@@ -33,9 +33,9 @@ import {
     IListTouchEvent,
     IListVirtualDelegate,
     NotSelectableGroupIdType
-} from '../list/list.js';
-import { ListViewTargetSector } from '../list/listView.js';
-import { IListStyles } from '../list/listWidget.js';
+} from '@/ui/base/list/list.js';
+import { ListViewTargetSector } from '@/ui/base/list/listView.js';
+import { IListStyles } from '@/ui/base/list/listWidget.js';
 import {
     AbstractTree,
     AbstractTreePart,
@@ -51,9 +51,9 @@ import {
     LabelFuzzyScore,
     TreeFindMatchType,
     TreeFindMode
-} from './abstractTree.js';
-import { ICompressedTreeElement, ICompressedTreeNode } from './compressedObjectTreeModel.js';
-import { getVisibleState, isFilterResult } from './indexTreeModel.js';
+} from '@/ui/base/tree/abstractTree.js';
+import { ICompressedTreeElement, ICompressedTreeNode } from '@/ui/base/tree/compressedObjectTreeModel.js';
+import { getVisibleState, isFilterResult } from '@/ui/base/tree/indexTreeModel.js';
 import {
     CompressibleObjectTree,
     ICompressibleKeyboardNavigationLabelProvider,
@@ -62,7 +62,7 @@ import {
     IObjectTreeOptions,
     IObjectTreeSetChildrenOptions,
     ObjectTree
-} from './objectTree.js';
+} from '@/ui/base/tree/objectTree.js';
 import {
     IAsyncDataSource,
     ICollapseStateChangeEvent,
@@ -82,7 +82,7 @@ import {
     TreeFilterResult,
     TreeVisibility,
     WeakMapper
-} from './tree.js';
+} from '@/ui/base/tree/tree.js';
 
 export interface IAsyncDataTreeNode<TInput, T> {
     element: TInput | T;

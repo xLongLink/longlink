@@ -9,7 +9,7 @@ import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { INotebookCellStatusBarItemList, INotebookCellStatusBarItemProvider } from './notebookCommon.js';
+import { INotebookCellStatusBarItemList, INotebookCellStatusBarItemProvider } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 
 export const INotebookCellStatusBarService =
     createDecorator<INotebookCellStatusBarService>('notebookCellStatusBarService');

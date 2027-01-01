@@ -9,23 +9,23 @@ import { Color } from '@vswork/core/common/color.js';
 import type { Event } from '@vswork/core/common/event.js';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { IEditorConfiguration } from '../../../common/config/editorConfiguration.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
+import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import {
     editorCursorForeground,
     editorMultiCursorPrimaryForeground,
     editorMultiCursorSecondaryForeground,
     editorOverviewRulerBackground,
     editorOverviewRulerBorder
-} from '../../../common/core/editorColorRegistry.js';
-import { Position } from '../../../common/core/position.js';
-import { EditorTheme } from '../../../common/editorTheme.js';
-import { TokenizationRegistry } from '../../../common/languages.js';
-import * as viewEvents from '../../../common/viewEvents.js';
-import { OverviewRulerDecorationsGroup } from '../../../common/viewModel.js';
-import { ViewContext } from '../../../common/viewModel/viewContext.js';
-import { RenderingContext, RestrictedRenderingContext } from '../../view/renderingContext.js';
-import { ViewPart } from '../../view/viewPart.js';
+} from '@/vs/editor/common/core/editorColorRegistry.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { EditorTheme } from '@/vs/editor/common/editorTheme.js';
+import { TokenizationRegistry } from '@/vs/editor/common/languages.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { OverviewRulerDecorationsGroup } from '@/vs/editor/common/viewModel.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { RenderingContext, RestrictedRenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
+import { ViewPart } from '@/vs/editor/browser/view/viewPart.js';
 
 /** One overview ruler frame for an {@link IOverviewRulerPainter}. Lengths are canvas pixels. */
 export interface IOverviewRulerPainterFrame {

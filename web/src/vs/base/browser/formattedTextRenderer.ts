@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DisposableStore } from '../common/lifecycle.js';
-import * as DOM from './dom.js';
-import { IKeyboardEvent } from './keyboardEvent.js';
-import { IMouseEvent } from './mouseEvent.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { IMouseEvent } from '@/vs/base/browser/mouseEvent.js';
 
 export interface IContentActionHandler {
     readonly callback: (content: string, event: IMouseEvent | IKeyboardEvent) => void;

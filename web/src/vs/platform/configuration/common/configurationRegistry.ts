@@ -21,10 +21,10 @@ import * as nls from '@vswork/core/nls.js';
 import {
     Extensions as JSONExtensions,
     IJSONContributionRegistry
-} from '../../jsonschemas/common/jsonContributionRegistry.js';
-import product from '../../product/common/product.js';
-import { Registry } from '../../registry/common/platform.js';
-import { getLanguageTagSettingPlainKey } from './configuration.js';
+} from '@/vs/platform/jsonschemas/common/jsonContributionRegistry.js';
+import product from '@/vs/platform/product/common/product.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { getLanguageTagSettingPlainKey } from '@/vs/platform/configuration/common/configuration.js';
 
 export enum EditPresentationTypes {
     Multiline = 'multilineText',

@@ -6,7 +6,7 @@
 import { URI } from '@vswork/core/common/uri.js';
 import type { ITextEditorOptions } from '@vswork/platform/editor/common/editor.js';
 
-import type { IRange } from './core/range.js';
+import type { IRange } from '@/vs/editor/common/core/range.js';
 
 export const multiDiffEditorVariants = ['cards', 'noCards', 'noCardsNonCompact'] as const;
 export type MultiDiffEditorVariant = (typeof multiDiffEditorVariants)[number];

@@ -6,15 +6,15 @@
 import { CharCode } from '@vswork/core/common/charCode.js';
 import * as strings from '@vswork/core/common/strings.js';
 
-import { Position } from '../core/position.js';
-import { Range } from '../core/range.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
 import {
     getMapForWordSeparators,
     WordCharacterClass,
     WordCharacterClassifier
-} from '../core/wordCharacterClassifier.js';
-import { EndOfLinePreference, FindMatch, SearchData } from '../model.js';
-import { TextModel } from './textModel.js';
+} from '@/vs/editor/common/core/wordCharacterClassifier.js';
+import { EndOfLinePreference, FindMatch, SearchData } from '@/vs/editor/common/model.js';
+import { TextModel } from '@/vs/editor/common/model/textModel.js';
 
 const LIMIT_FIND_COUNT = 999;
 

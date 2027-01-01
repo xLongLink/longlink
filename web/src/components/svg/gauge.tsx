@@ -1,4 +1,4 @@
-import { CardSketch } from './card';
+import { CardSketch } from '@/components/svg/card';
 
 export function GaugeSketch(props: { animate?: boolean }) {
     return (

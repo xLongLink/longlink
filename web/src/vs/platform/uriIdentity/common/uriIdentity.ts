@@ -6,7 +6,7 @@
 import { IExtUri } from '@vswork/core/common/resources.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export const IUriIdentityService = createDecorator<IUriIdentityService>('IUriIdentityService');
 

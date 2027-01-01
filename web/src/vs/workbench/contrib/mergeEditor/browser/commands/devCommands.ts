@@ -18,10 +18,10 @@ import { ServicesAccessor } from '@vswork/platform/instantiation/common/instanti
 import { INotificationService } from '@vswork/platform/notification/common/notification.js';
 import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { IResourceMergeEditorInput } from '../../../../common/editor.js';
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
-import { ctxIsMergeEditor, MergeEditorContents } from '../../common/mergeEditor.js';
-import { MergeEditor } from '../view/mergeEditor.js';
+import { IResourceMergeEditorInput } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { ctxIsMergeEditor, MergeEditorContents } from '@/vs/workbench/contrib/mergeEditor/common/mergeEditor.js';
+import { MergeEditor } from '@/vs/workbench/contrib/mergeEditor/browser/view/mergeEditor.js';
 
 const MERGE_EDITOR_CATEGORY: ILocalizedString = localize2('mergeEditor', 'Merge Editor (Dev)');
 

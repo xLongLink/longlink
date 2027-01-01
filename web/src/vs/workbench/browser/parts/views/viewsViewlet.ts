@@ -14,11 +14,11 @@ import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.j
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IAddedViewDescriptorRef, IView, IViewDescriptor, IViewDescriptorService } from '../../../common/views.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { IWorkbenchLayoutService } from '../../../services/layout/browser/layoutService.js';
-import { IViewPaneOptions, ViewPane } from './viewPane.js';
-import { ViewPaneContainer } from './viewPaneContainer.js';
+import { IAddedViewDescriptorRef, IView, IViewDescriptor, IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { IViewPaneOptions, ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
 
 export interface IViewletViewOptions extends IViewPaneOptions {
     readonly fromExtensionId?: ExtensionIdentifier;

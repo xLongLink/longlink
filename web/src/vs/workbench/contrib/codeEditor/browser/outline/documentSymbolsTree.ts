@@ -50,9 +50,9 @@ import { withSelection } from '@vswork/platform/opener/common/opener.js';
 import { listErrorForeground, listWarningForeground } from '@vswork/platform/theme/common/colorRegistry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { fillEditorsDragData } from '../../../../browser/dnd.js';
-import { IOutlineComparator, OutlineConfigKeys, OutlineTarget } from '../../../../services/outline/browser/outline.js';
-import './documentSymbolsTree.css';
+import { fillEditorsDragData } from '@/vs/workbench/browser/dnd.js';
+import { IOutlineComparator, OutlineConfigKeys, OutlineTarget } from '@/vs/workbench/services/outline/browser/outline.js';
+import '@/vs/workbench/contrib/codeEditor/browser/outline/documentSymbolsTree.css';
 
 export type DocumentSymbolItem = OutlineGroup | OutlineElement;
 

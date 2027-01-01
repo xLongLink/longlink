@@ -9,7 +9,7 @@ import { isObject, isString, type SingleOrMany } from '@vswork/core/common/types
 import { isUriComponents, URI } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { IExtensionTerminalProfile, ITerminalProfile, TerminalIcon } from './terminal.js';
+import { IExtensionTerminalProfile, ITerminalProfile, TerminalIcon } from '@/vs/platform/terminal/common/terminal.js';
 
 export function createProfileSchemaEnums(
     detectedProfiles: ITerminalProfile[],

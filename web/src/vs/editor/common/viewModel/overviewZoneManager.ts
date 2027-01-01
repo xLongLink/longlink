@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { createDictionary } from '../dictionary.js';
+import { createDictionary } from '@/vs/editor/common/dictionary.js';
 
 const enum Constants {
     MINIMUM_HEIGHT = 4

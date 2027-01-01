@@ -12,7 +12,7 @@ import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensio
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import type * as vscode from 'vscode';
 
-import { MainThreadExtensionServiceShape } from './extHost.protocol.js';
+import { MainThreadExtensionServiceShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 export const IExtHostExtensionLocks = createDecorator<IExtHostExtensionLocks>('IExtHostExtensionLocks');
 

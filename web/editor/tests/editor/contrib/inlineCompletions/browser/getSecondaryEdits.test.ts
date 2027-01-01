@@ -8,11 +8,11 @@ import { asPromise } from '@vswork/core/common/async.js';
 import { isDefined } from '@vswork/core/common/types.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { TextEdit, TextReplacement } from '../../../../../../src/vs/editor/common/core/edits/textEdit.js';
-import { Position } from '../../../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
-import { getSecondaryEdits } from '../../../../../../src/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
-import { createTextModel } from '../../../common/testTextModel.js';
+import { TextEdit, TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { getSecondaryEdits } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
 
 suite('getSecondaryEdits', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

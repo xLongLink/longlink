@@ -17,9 +17,9 @@ import { IModelService } from '@vswork/editor/common/services/model.js';
 import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { ILanguageStatusService } from '../../services/languageStatus/common/languageStatusService.js';
-import { ITextMateTokenizationService } from '../../services/textMate/browser/textMateTokenizationFeature.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { ILanguageStatusService } from '@/vs/workbench/services/languageStatus/common/languageStatusService.js';
+import { ITextMateTokenizationService } from '@/vs/workbench/services/textMate/browser/textMateTokenizationFeature.js';
 import {
     ExtHostContext,
     ExtHostLanguagesShape,
@@ -28,7 +28,7 @@ import {
     ISyntaxHighlightingTokenDto,
     MainContext,
     MainThreadLanguagesShape
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadLanguages)
 export class MainThreadLanguages extends Disposable implements MainThreadLanguagesShape {

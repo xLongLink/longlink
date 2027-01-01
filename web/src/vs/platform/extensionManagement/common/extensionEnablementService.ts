@@ -13,7 +13,7 @@ import {
     IStorageService,
     StorageScope,
     StorageTarget
-} from '../../storage/common/storage.js';
+} from '@/vs/platform/storage/common/storage.js';
 import {
     DISABLED_EXTENSIONS_STORAGE_PATH,
     IExtensionIdentifier,
@@ -21,8 +21,8 @@ import {
     IGlobalExtensionEnablementService,
     InstallOperation,
     isIExtensionIdentifier
-} from './extensionManagement.js';
-import { areSameExtensions, emptyExtensionMap } from './extensionManagementUtil.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
+import { areSameExtensions, emptyExtensionMap } from '@/vs/platform/extensionManagement/common/extensionManagementUtil.js';
 
 export class GlobalExtensionEnablementService extends Disposable implements IGlobalExtensionEnablementService {
     declare readonly _serviceBrand: undefined;

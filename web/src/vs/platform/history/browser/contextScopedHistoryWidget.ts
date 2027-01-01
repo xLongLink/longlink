@@ -14,8 +14,8 @@ import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import { DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { ContextKeyExpr, IContextKey, IContextKeyService, RawContextKey } from '../../contextkey/common/contextkey.js';
-import { KeybindingsRegistry, KeybindingWeight } from '../../keybinding/common/keybindingsRegistry.js';
+import { ContextKeyExpr, IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { KeybindingsRegistry, KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 
 export const historyNavigationVisible = new RawContextKey<boolean>(
     'suggestWidgetVisible',

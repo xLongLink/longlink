@@ -19,11 +19,11 @@ import { IConfigurationService } from '@vswork/platform/configuration/common/con
 import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { FocusedViewContext, SidebarFocusContext } from '../../../common/contextkeys.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { AccessibilityVerbositySettingId } from '../../accessibility/browser/accessibilityConfiguration.js';
-import { HISTORY_VIEW_PANE_ID, ISCMViewService, REPOSITORIES_VIEW_PANE_ID, VIEW_PANE_ID } from '../common/scm.js';
-import { hasSCMStructuralDiffProvider } from '../common/scmStructuralDiff.js';
+import { FocusedViewContext, SidebarFocusContext } from '@/vs/workbench/common/contextkeys.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { HISTORY_VIEW_PANE_ID, ISCMViewService, REPOSITORIES_VIEW_PANE_ID, VIEW_PANE_ID } from '@/vs/workbench/contrib/scm/common/scm.js';
+import { hasSCMStructuralDiffProvider } from '@/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
 
 export class SCMAccessibilityHelp implements IAccessibleViewImplementation {
     readonly name = 'scm';

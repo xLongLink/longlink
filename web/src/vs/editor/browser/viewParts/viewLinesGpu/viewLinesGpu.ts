@@ -10,25 +10,25 @@ import { autorun, runOnChange } from '@vswork/core/common/observable.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { CursorColumns } from '../../../common/core/cursorColumns.js';
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import type * as viewEvents from '../../../common/viewEvents.js';
-import type { ViewportData } from '../../../common/viewLayout/viewLinesViewportData.js';
-import type { ViewLineRenderingData } from '../../../common/viewModel.js';
-import type { ViewContext } from '../../../common/viewModel/viewContext.js';
-import type { IViewLineHitTestProvider } from '../../controller/mouseHandler.js';
-import { TextureAtlas } from '../../gpu/atlas/textureAtlas.js';
-import { TextureAtlasPage } from '../../gpu/atlas/textureAtlasPage.js';
-import { createContentSegmenter, type IContentSegmenter } from '../../gpu/contentSegmenter.js';
-import { BindingId, type IGpuRenderStrategy } from '../../gpu/gpu.js';
-import { GPULifecycle } from '../../gpu/gpuDisposable.js';
-import { quadVertices } from '../../gpu/gpuUtils.js';
-import { GlyphRasterizer } from '../../gpu/raster/glyphRasterizer.js';
-import { FullFileRenderStrategy } from '../../gpu/renderStrategy/fullFileRenderStrategy.js';
-import { ViewportRenderStrategy } from '../../gpu/renderStrategy/viewportRenderStrategy.js';
-import { ViewGpuContext } from '../../gpu/viewGpuContext.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { CursorColumns } from '@/vs/editor/common/core/cursorColumns.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import type * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import type { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
+import type { ViewLineRenderingData } from '@/vs/editor/common/viewModel.js';
+import type { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import type { IViewLineHitTestProvider } from '@/vs/editor/browser/controller/mouseHandler.js';
+import { TextureAtlas } from '@/vs/editor/browser/gpu/atlas/textureAtlas.js';
+import { TextureAtlasPage } from '@/vs/editor/browser/gpu/atlas/textureAtlasPage.js';
+import { createContentSegmenter, type IContentSegmenter } from '@/vs/editor/browser/gpu/contentSegmenter.js';
+import { BindingId, type IGpuRenderStrategy } from '@/vs/editor/browser/gpu/gpu.js';
+import { GPULifecycle } from '@/vs/editor/browser/gpu/gpuDisposable.js';
+import { quadVertices } from '@/vs/editor/browser/gpu/gpuUtils.js';
+import { GlyphRasterizer } from '@/vs/editor/browser/gpu/raster/glyphRasterizer.js';
+import { FullFileRenderStrategy } from '@/vs/editor/browser/gpu/renderStrategy/fullFileRenderStrategy.js';
+import { ViewportRenderStrategy } from '@/vs/editor/browser/gpu/renderStrategy/viewportRenderStrategy.js';
+import { ViewGpuContext } from '@/vs/editor/browser/gpu/viewGpuContext.js';
 import {
     FloatHorizontalRange,
     HorizontalPosition,
@@ -38,9 +38,9 @@ import {
     RenderingContext,
     RestrictedRenderingContext,
     VisibleRanges
-} from '../../view/renderingContext.js';
-import { ViewPart } from '../../view/viewPart.js';
-import { ViewLineOptions } from '../viewLines/viewLineOptions.js';
+} from '@/vs/editor/browser/view/renderingContext.js';
+import { ViewPart } from '@/vs/editor/browser/view/viewPart.js';
+import { ViewLineOptions } from '@/vs/editor/browser/viewParts/viewLines/viewLineOptions.js';
 
 const enum GlyphStorageBufferInfo {
     FloatsPerEntry = 2 + 2 + 2,

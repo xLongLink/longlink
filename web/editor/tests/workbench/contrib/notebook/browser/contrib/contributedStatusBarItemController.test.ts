@@ -11,13 +11,13 @@ import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ContributedStatusBarItemController } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/contrib/cellStatusBar/contributedStatusBarItemController.js';
-import { INotebookCellStatusBarService } from '../../../../../../../src/vs/workbench/contrib/notebook/common/notebookCellStatusBarService.js';
+import { ContributedStatusBarItemController } from '@/vs/workbench/contrib/notebook/browser/contrib/cellStatusBar/contributedStatusBarItemController.js';
+import { INotebookCellStatusBarService } from '@/vs/workbench/contrib/notebook/common/notebookCellStatusBarService.js';
 import {
     CellKind,
     INotebookCellStatusBarItemProvider
-} from '../../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { withTestNotebook } from '../testNotebookEditor.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { withTestNotebook } from '@web/editor/tests/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('Notebook Statusbar', () => {
     const testDisposables = ensureNoDisposablesAreLeakedInTestSuite();

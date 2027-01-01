@@ -1,11 +1,10 @@
 import { QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
+import { mockFetch } from '@web/tests/http';
 import { act } from 'react';
 import { vi } from 'vitest';
 
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-
-import { mockFetch } from '../../../http';
 
 export const base = '/api/v1/organizations/00000000-0000-4000-8000-000000000002';
 export const usage = schemas.zOrganizationUsage.parse({

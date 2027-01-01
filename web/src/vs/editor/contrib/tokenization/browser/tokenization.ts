@@ -6,8 +6,8 @@
 import { StopWatch } from '@vswork/core/common/stopwatch.js';
 import * as nls from '@vswork/core/nls.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorAction, registerEditorAction, ServicesAccessor } from '../../../browser/editorExtensions.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorAction, registerEditorAction, ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
 
 class ForceRetokenizeAction extends EditorAction {
     constructor() {

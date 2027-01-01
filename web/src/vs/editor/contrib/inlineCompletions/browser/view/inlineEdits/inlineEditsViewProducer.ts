@@ -7,16 +7,16 @@ import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { derived, IObservable } from '@vswork/core/common/observable.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { ICodeEditor } from '../../../../../browser/editorBrowser.js';
-import { ObservableCodeEditor, observableCodeEditor } from '../../../../../browser/observableCodeEditor.js';
-import { TextEdit, TextReplacement } from '../../../../../common/core/edits/textEdit.js';
-import { Range } from '../../../../../common/core/range.js';
-import { InlineCompletionsModel } from '../../model/inlineCompletionsModel.js';
-import { InlineSuggestionGutterMenuData, SimpleInlineSuggestModel } from './components/gutterIndicatorView.js';
-import { ModelPerInlineEdit } from './inlineEditsModel.js';
-import { InlineEditsView } from './inlineEditsView.js';
-import { InlineEditTabAction } from './inlineEditsViewInterface.js';
-import { InlineEditWithChanges } from './inlineEditWithChanges.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ObservableCodeEditor, observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { TextEdit, TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { InlineCompletionsModel } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
+import { InlineSuggestionGutterMenuData, SimpleInlineSuggestModel } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/components/gutterIndicatorView.js';
+import { ModelPerInlineEdit } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsModel.js';
+import { InlineEditsView } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsView.js';
+import { InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+import { InlineEditWithChanges } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditWithChanges.js';
 
 export class InlineEditsViewAndDiffProducer extends Disposable {
     // TODO: This class is no longer a diff producer. Rename it or get rid of it

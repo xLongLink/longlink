@@ -10,10 +10,10 @@ import { URI } from '@vswork/core/common/uri.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 
-import type { MainThreadDocumentsShape, MainThreadTextEditorsShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostDocumentData } from '../../../../../src/vs/workbench/api/common/extHostDocumentData.js';
-import { ExtHostTextEditor } from '../../../../../src/vs/workbench/api/common/extHostTextEditor.js';
-import { CodeActionKind, MarkdownString, Range, ThemeIcon } from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
+import type { MainThreadDocumentsShape, MainThreadTextEditorsShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostDocumentData } from '@/vs/workbench/api/common/extHostDocumentData.js';
+import { ExtHostTextEditor } from '@/vs/workbench/api/common/extHostTextEditor.js';
+import { CodeActionKind, MarkdownString, Range, ThemeIcon } from '@/vs/workbench/api/common/extHostTypes.js';
 
 test('extension Markdown escapes plain text without escaping explicit markup', () => {
     const md = new MarkdownString('**bold**');

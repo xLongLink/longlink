@@ -8,16 +8,16 @@ import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from 
 import { URI } from '@vswork/core/common/uri.js';
 import { IWebWorkerClient, IWebWorkerServer } from '@vswork/core/common/worker/webWorker.js';
 
-import { IPosition, Position } from '../../core/position.js';
-import { IRange, Range } from '../../core/range.js';
-import { ensureValidWordDefinition, getWordAtText, IWordAtPosition } from '../../core/wordHelper.js';
-import { createDictionary } from '../../dictionary.js';
-import { IDocumentColorComputerTarget } from '../../languages/defaultDocumentColorsComputer.js';
-import { ILinkComputerTarget } from '../../languages/linkComputer.js';
-import { IModelChangedEvent, MirrorTextModel as BaseMirrorModel } from '../../model/mirrorTextModel.js';
-import { IMirrorModel, IWordRange } from '../editorWebWorker.js';
-import { IModelService } from '../model.js';
-import { IRawModelData, IWorkerTextModelSyncChannelServer } from './textModelSync.protocol.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { ensureValidWordDefinition, getWordAtText, IWordAtPosition } from '@/vs/editor/common/core/wordHelper.js';
+import { createDictionary } from '@/vs/editor/common/dictionary.js';
+import { IDocumentColorComputerTarget } from '@/vs/editor/common/languages/defaultDocumentColorsComputer.js';
+import { ILinkComputerTarget } from '@/vs/editor/common/languages/linkComputer.js';
+import { IModelChangedEvent, MirrorTextModel as BaseMirrorModel } from '@/vs/editor/common/model/mirrorTextModel.js';
+import { IMirrorModel, IWordRange } from '@/vs/editor/common/services/editorWebWorker.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { IRawModelData, IWorkerTextModelSyncChannelServer } from '@/vs/editor/common/services/textModelSync/textModelSync.protocol.js';
 
 /**
  * Stop syncing a model to the worker if it was not needed for 1 min.

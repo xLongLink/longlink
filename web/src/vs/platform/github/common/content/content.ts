@@ -5,8 +5,8 @@
 
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 
-import { ApiQueryOptions, ApiRequestOptions } from '../client/request.js';
-import { RepositoryRef } from '../client/types.js';
+import { ApiQueryOptions, ApiRequestOptions } from '@/vs/platform/github/common/client/request.js';
+import { RepositoryRef } from '@/vs/platform/github/common/client/types.js';
 
 /** Metadata for a repository file, directory, symlink, or submodule. */
 export interface ContentEntry {

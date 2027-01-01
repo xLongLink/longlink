@@ -20,11 +20,11 @@ import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { IHostService } from '../../../services/host/browser/host.js';
-import { SHOW_SYNC_LOG_COMMAND_ID } from '../../../services/userDataSync/common/userDataSync.js';
-import { UserDataSyncWorkbenchContribution } from './userDataSync.js';
-import { UserDataSyncTrigger } from './userDataSyncTrigger.js';
+} from '@/vs/workbench/common/contributions.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { SHOW_SYNC_LOG_COMMAND_ID } from '@/vs/workbench/services/userDataSync/common/userDataSync.js';
+import { UserDataSyncWorkbenchContribution } from '@/vs/workbench/contrib/userDataSync/browser/userDataSync.js';
+import { UserDataSyncTrigger } from '@/vs/workbench/contrib/userDataSync/browser/userDataSyncTrigger.js';
 
 class UserDataSyncReportIssueContribution extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.userDataSyncReportIssue';

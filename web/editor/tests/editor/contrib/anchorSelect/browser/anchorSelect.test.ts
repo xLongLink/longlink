@@ -8,11 +8,11 @@ import assert from 'assert';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ViewEventHandler } from '../../../../../../src/vs/editor/common/viewEventHandler.js';
-import { VerticalRevealType, ViewRevealRangeRequestEvent } from '../../../../../../src/vs/editor/common/viewEvents.js';
-import { SelectionAnchorController } from '../../../../../../src/vs/editor/contrib/anchorSelect/browser/anchorSelect.js';
-import { createCodeEditorServices, instantiateTestCodeEditor } from '../../../browser/testCodeEditor.js';
-import { instantiateTextModel } from '../../../common/testTextModel.js';
+import { ViewEventHandler } from '@/vs/editor/common/viewEventHandler.js';
+import { VerticalRevealType, ViewRevealRangeRequestEvent } from '@/vs/editor/common/viewEvents.js';
+import { SelectionAnchorController } from '@/vs/editor/contrib/anchorSelect/browser/anchorSelect.js';
+import { createCodeEditorServices, instantiateTestCodeEditor } from '@web/editor/tests/editor/browser/testCodeEditor.js';
+import { instantiateTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
 
 suite('SelectionAnchorController', () => {
     let disposables: DisposableStore;

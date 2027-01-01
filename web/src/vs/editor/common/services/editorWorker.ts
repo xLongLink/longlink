@@ -4,17 +4,17 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { URI } from '@vswork/core/common/uri.js';
-import type { DiffRequest, DiffResult } from '../../../../protocol.js';
+import type { DiffRequest, DiffResult } from '@/protocol.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { StringEdit } from '../core/edits/stringEdit.js';
-import { IRange } from '../core/range.js';
-import { DiffFallbackReason, IDocumentDiff, IDocumentDiffProviderOptions } from '../diff/documentDiffProvider.js';
-import { IChange } from '../diff/legacyLinesDiffComputer.js';
-import { LinesDiffValidity } from '../diff/verifyLinesDiff.js';
-import { IColorInformation, IInplaceReplaceSupportResult, TextEdit } from '../languages.js';
-import { FindSectionHeaderOptions, SectionHeader } from './findSectionHeaders.js';
-import { UnicodeHighlighterOptions } from './unicodeTextModelHighlighter.js';
+import { StringEdit } from '@/vs/editor/common/core/edits/stringEdit.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { DiffFallbackReason, IDocumentDiff, IDocumentDiffProviderOptions } from '@/vs/editor/common/diff/documentDiffProvider.js';
+import { IChange } from '@/vs/editor/common/diff/legacyLinesDiffComputer.js';
+import { LinesDiffValidity } from '@/vs/editor/common/diff/verifyLinesDiff.js';
+import { IColorInformation, IInplaceReplaceSupportResult, TextEdit } from '@/vs/editor/common/languages.js';
+import { FindSectionHeaderOptions, SectionHeader } from '@/vs/editor/common/services/findSectionHeaders.js';
+import { UnicodeHighlighterOptions } from '@/vs/editor/common/services/unicodeTextModelHighlighter.js';
 
 export const IEditorWorkerService = createDecorator<IEditorWorkerService>('editorWorkerService');
 

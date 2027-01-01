@@ -1,5 +1,5 @@
-import type { ChatRequest, Credentials, DiffRequest, FileChange, Operation, Reply, Workspace } from './protocol';
-import { isChange, isChat, isDiff, isReply } from './validators.js';
+import type { ChatRequest, Credentials, DiffRequest, FileChange, Operation, Reply, Workspace } from '@/protocol';
+import { isChange, isChat, isDiff, isReply } from '@/validators.js';
 
 export function workspaceChats(origin: string, token: string, mode: Workspace['chats']) {
     if (!mode) return;

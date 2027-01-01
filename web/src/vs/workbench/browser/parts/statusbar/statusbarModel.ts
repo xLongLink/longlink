@@ -12,7 +12,7 @@ import {
     isStatusbarEntryLocation,
     IStatusbarEntryPriority,
     StatusbarAlignment
-} from '../../../services/statusbar/browser/statusbar.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
 
 export interface IStatusbarViewModelEntry {
     readonly id: string;

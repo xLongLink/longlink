@@ -12,8 +12,8 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { IStorageService, StorageScope } from '@vswork/platform/storage/common/storage.js';
 import { isURLDomainTrusted } from '@vswork/platform/url/common/trustedDomains.js';
 
-import { ITrustedDomainService } from '../common/trustedDomainService.js';
-import { readStaticTrustedDomains, TRUSTED_DOMAINS_STORAGE_KEY } from './trustedDomains.js';
+import { ITrustedDomainService } from '@/vs/workbench/contrib/url/common/trustedDomainService.js';
+import { readStaticTrustedDomains, TRUSTED_DOMAINS_STORAGE_KEY } from '@/vs/workbench/contrib/url/browser/trustedDomains.js';
 
 export { ITrustedDomainService };
 

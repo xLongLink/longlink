@@ -7,9 +7,9 @@ import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Event } from '@vswork/core/common/event.js';
 import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IAuxiliaryWindow } from '../../auxiliaryWindow/browser/auxiliaryWindowService.js';
-import { IContentPart, IEditorGroupsService } from '../common/editorGroupsService.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IAuxiliaryWindow } from '@/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+import { IContentPart, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 
 /**
  * Ties the lifetime of editor parts created with `IEditorGroupsService.createEditorPart`

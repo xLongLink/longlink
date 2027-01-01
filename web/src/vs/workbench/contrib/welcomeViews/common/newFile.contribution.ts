@@ -29,8 +29,8 @@ import {
     IQuickPickSeparator
 } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { IsSessionsWindowContext } from '../../../common/contextkeys.js';
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
+import { IsSessionsWindowContext } from '@/vs/workbench/common/contextkeys.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 
 const builtInSource = localize('Built-In', 'Built-In');
 const category: ILocalizedString = localize2('Create', 'Create');

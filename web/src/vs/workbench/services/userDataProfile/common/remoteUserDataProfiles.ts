@@ -18,9 +18,9 @@ import {
 } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
 import { UserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfileIpc.js';
 
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
-import { IRemoteAgentService } from '../../remote/common/remoteAgentService.js';
-import { IUserDataProfileService } from './userDataProfile.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 
 const associatedRemoteProfilesKey = 'associatedRemoteProfiles';
 

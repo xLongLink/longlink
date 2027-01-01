@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type { ManagedSettingsData } from './policy.js';
+import type { ManagedSettingsData } from '@/vs/base/common/policy.js';
 
 export interface IQuotaSnapshotData {
     readonly overage_count: number;

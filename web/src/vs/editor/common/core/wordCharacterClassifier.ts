@@ -8,7 +8,7 @@ import { safeIntl } from '@vswork/core/common/date.js';
 import { Lazy } from '@vswork/core/common/lazy.js';
 import { LRUCache } from '@vswork/core/common/map.js';
 
-import { CharacterClassifier } from './characterClassifier.js';
+import { CharacterClassifier } from '@/vs/editor/common/core/characterClassifier.js';
 
 export const enum WordCharacterClass {
     Regular = 0,

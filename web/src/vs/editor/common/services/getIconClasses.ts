@@ -9,9 +9,9 @@ import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { URI, URI as uri } from '@vswork/core/common/uri.js';
 import { FileKind } from '@vswork/platform/files/common/files.js';
 
-import { ILanguageService } from '../languages/language.js';
-import { PLAINTEXT_LANGUAGE_ID } from '../languages/modesRegistry.js';
-import { IModelService } from './model.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
 
 const fileIconDirectoryRegex = /(?:\/|^)(?:([^/]+)\/)?([^/]+)$/;
 

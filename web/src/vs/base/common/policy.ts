@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { localize } from '../../nls.js';
-import { IPolicyData } from './defaultAccount.js';
+import { localize } from '@/vs/nls.js';
+import { IPolicyData } from '@/vs/base/common/defaultAccount.js';
 
 /**
  * System-wide policy file path for Linux systems.

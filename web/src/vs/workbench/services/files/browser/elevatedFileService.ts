@@ -8,7 +8,7 @@ import { URI } from '@vswork/core/common/uri.js';
 import { IFileStatWithMetadata, IWriteFileOptions } from '@vswork/platform/files/common/files.js';
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 
-import { IElevatedFileService } from '../common/elevatedFileService.js';
+import { IElevatedFileService } from '@/vs/workbench/services/files/common/elevatedFileService.js';
 
 export class BrowserElevatedFileService implements IElevatedFileService {
     readonly _serviceBrand: undefined;

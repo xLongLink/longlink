@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { GitHubGraphQLError, GitHubRequestError, GitHubResponseMetadata } from '../githubTypes.js';
-import { RequestErrorKind } from '../types.js';
-import { parse, SchemaError } from './schema.js';
-import { JsonObject } from './types.js';
+import { GitHubGraphQLError, GitHubRequestError, GitHubResponseMetadata } from '@/vs/platform/github/common/githubTypes.js';
+import { RequestErrorKind } from '@/vs/platform/github/common/types.js';
+import { parse, SchemaError } from '@/vs/platform/github/common/client/schema.js';
+import { JsonObject } from '@/vs/platform/github/common/client/types.js';
 
 export interface GraphQLRequest {
     readonly query: string;

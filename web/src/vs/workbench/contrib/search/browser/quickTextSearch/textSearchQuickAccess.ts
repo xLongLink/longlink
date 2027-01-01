@@ -44,24 +44,24 @@ import {
 } from '@vswork/platform/quickinput/common/quickInput.js';
 import { IWorkspaceContextService, IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
 
-import { PickerEditorState } from '../../../../browser/quickaccess.js';
-import { IWorkbenchEditorConfiguration } from '../../../../common/editor.js';
-import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '../../../../services/editor/common/editorService.js';
-import { ITextQueryBuilderOptions, QueryBuilder } from '../../../../services/search/common/queryBuilder.js';
-import { IPatternInfo, ISearchComplete, ITextQuery, VIEW_ID } from '../../../../services/search/common/search.js';
-import { IViewsService } from '../../../../services/views/common/viewsService.js';
-import { getOutOfWorkspaceEditorResources, IWorkbenchSearchConfiguration } from '../../common/search.js';
-import { searchComparer } from '../searchCompare.js';
-import { searchActivityBarIcon, searchDetailsIcon, searchOpenInFileIcon } from '../searchIcons.js';
-import { SearchModelImpl } from '../searchTreeModel/searchModel.js';
+import { PickerEditorState } from '@/vs/workbench/browser/quickaccess.js';
+import { IWorkbenchEditorConfiguration } from '@/vs/workbench/common/editor.js';
+import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { ITextQueryBuilderOptions, QueryBuilder } from '@/vs/workbench/services/search/common/queryBuilder.js';
+import { IPatternInfo, ISearchComplete, ITextQuery, VIEW_ID } from '@/vs/workbench/services/search/common/search.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { getOutOfWorkspaceEditorResources, IWorkbenchSearchConfiguration } from '@/vs/workbench/contrib/search/common/search.js';
+import { searchComparer } from '@/vs/workbench/contrib/search/browser/searchCompare.js';
+import { searchActivityBarIcon, searchDetailsIcon, searchOpenInFileIcon } from '@/vs/workbench/contrib/search/browser/searchIcons.js';
+import { SearchModelImpl } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchModel.js';
 import {
     ISearchResult,
     ISearchTreeFileMatch,
     ISearchTreeMatch,
     RenderableMatch,
     SearchModelLocation
-} from '../searchTreeModel/searchTreeCommon.js';
-import { getEditorSelectionFromMatch, SearchView } from '../searchView.js';
+} from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+import { getEditorSelectionFromMatch, SearchView } from '@/vs/workbench/contrib/search/browser/searchView.js';
 
 export const TEXT_SEARCH_QUICK_ACCESS_PREFIX = '%';
 

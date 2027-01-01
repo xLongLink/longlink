@@ -15,8 +15,8 @@ import {
     getNotificationExpandIcon,
     hideIcon,
     hideUpIcon
-} from '../../../../src/vs/workbench/browser/parts/notifications/notificationsActions.js';
-import { NotificationsPosition, NotificationsSettings } from '../../../../src/vs/workbench/common/notifications.js';
+} from '@/vs/workbench/browser/parts/notifications/notificationsActions.js';
+import { NotificationsPosition, NotificationsSettings } from '@/vs/workbench/common/notifications.js';
 
 suite('Notifications Position', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -9,14 +9,14 @@ import { IME } from '@vswork/core/common/ime.js';
 import { Disposable, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
 import { AccessibilitySupport } from '@vswork/platform/accessibility/common/accessibility.js';
 
-import { EditorOption, IComputedEditorOptions } from '../../../../common/config/editorOptions.js';
-import { Selection } from '../../../../common/core/selection.js';
-import { PositionOffsetTransformer } from '../../../../common/core/text/positionToOffset.js';
-import { EndOfLineSequence } from '../../../../common/model.js';
-import { ViewContext } from '../../../../common/viewModel/viewContext.js';
-import { ViewController } from '../../../view/viewController.js';
-import { ISimpleScreenReaderContentState, SimplePagedScreenReaderStrategy } from '../screenReaderUtils.js';
-import { IScreenReaderContent } from './screenReaderUtils.js';
+import { EditorOption, IComputedEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { PositionOffsetTransformer } from '@/vs/editor/common/core/text/positionToOffset.js';
+import { EndOfLineSequence } from '@/vs/editor/common/model.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { ViewController } from '@/vs/editor/browser/view/viewController.js';
+import { ISimpleScreenReaderContentState, SimplePagedScreenReaderStrategy } from '@/vs/editor/browser/controller/editContext/screenReaderUtils.js';
+import { IScreenReaderContent } from '@/vs/editor/browser/controller/editContext/native/screenReaderUtils.js';
 
 export class SimpleScreenReaderContent extends Disposable implements IScreenReaderContent {
     private readonly _selectionChangeListener = this._register(new MutableDisposable());

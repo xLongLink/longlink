@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { handleANSIOutput } from './ansi';
-import { LinkOptions } from './linkify';
-import { OutputElementOptions, OutputWithAppend } from './rendererTypes';
+import { handleANSIOutput } from '@/vs/workbench/contrib/notebook/browser/renderer/ansi';
+import { LinkOptions } from '@/vs/workbench/contrib/notebook/browser/renderer/linkify';
+import { OutputElementOptions, OutputWithAppend } from '@/vs/workbench/contrib/notebook/browser/renderer/rendererTypes';
 export const scrollableClass = 'scrollable';
 
 const softScrollableLineLimit = 5000;

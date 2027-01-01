@@ -94,23 +94,23 @@ import {
     isResourceEditorInput,
     IUntypedEditorInput,
     pathsToEditors
-} from '../common/editor.js';
-import { DiffEditorInput } from '../common/editor/diffEditorInput.js';
-import { WINDOW_ACTIVE_BORDER, WINDOW_INACTIVE_BORDER } from '../common/theme.js';
-import { IViewDescriptorService, ViewContainerLocation } from '../common/views.js';
-import { IAuxiliaryWindowService } from '../services/auxiliaryWindow/browser/auxiliaryWindowService.js';
-import { IBannerService } from '../services/banner/browser/bannerService.js';
+} from '@/vs/workbench/common/editor.js';
+import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
+import { WINDOW_ACTIVE_BORDER, WINDOW_INACTIVE_BORDER } from '@/vs/workbench/common/theme.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { IAuxiliaryWindowService } from '@/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+import { IBannerService } from '@/vs/workbench/services/banner/browser/bannerService.js';
 import {
     EditorGroupLayout,
     GroupActivationReason,
     GroupOrientation,
     GroupsOrder,
     IEditorGroupsService
-} from '../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../services/editor/common/editorService.js';
-import { IBrowserWorkbenchEnvironmentService } from '../services/environment/browser/environmentService.js';
-import { IExtensionService } from '../services/extensions/common/extensions.js';
-import { IHostService } from '../services/host/browser/host.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import {
     ActivityBarPosition,
     EditorActionsLocation,
@@ -134,15 +134,15 @@ import {
     shouldShowCustomTitleBar,
     SINGLE_WINDOW_PARTS,
     ZenModeSettings
-} from '../services/layout/browser/layoutService.js';
-import { ILifecycleService, StartupKind } from '../services/lifecycle/common/lifecycle.js';
-import { IPaneCompositePartService } from '../services/panecomposite/browser/panecomposite.js';
-import { IStatusbarService } from '../services/statusbar/browser/statusbar.js';
-import { ITitleService } from '../services/title/browser/titleService.js';
-import { Part, relayoutWorkbenchParts, updateSashEndpoints } from './part.js';
-import { AuxiliaryBarPart } from './parts/auxiliarybar/auxiliaryBarPart.js';
-import { PanelPart } from './parts/panel/panelPart.js';
-import { SidebarPart } from './parts/sidebar/sidebarPart.js';
+} from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { ILifecycleService, StartupKind } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { IStatusbarService } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { ITitleService } from '@/vs/workbench/services/title/browser/titleService.js';
+import { Part, relayoutWorkbenchParts, updateSashEndpoints } from '@/vs/workbench/browser/part.js';
+import { AuxiliaryBarPart } from '@/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarPart.js';
+import { PanelPart } from '@/vs/workbench/browser/parts/panel/panelPart.js';
+import { SidebarPart } from '@/vs/workbench/browser/parts/sidebar/sidebarPart.js';
 
 //#region Layout Implementation
 

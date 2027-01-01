@@ -12,7 +12,7 @@ import {
     parseReplaceString,
     ReplacePattern,
     ReplacePiece
-} from '../../../../../../src/vs/editor/contrib/find/browser/replacePattern.js';
+} from '@/vs/editor/contrib/find/browser/replacePattern.js';
 
 suite('Replace Pattern test', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

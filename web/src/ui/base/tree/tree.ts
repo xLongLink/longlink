@@ -13,8 +13,8 @@ import {
     IListRenderer,
     ListDragOverEffectPosition,
     ListDragOverEffectType
-} from '../list/list.js';
-import { ListViewTargetSector } from '../list/listView.js';
+} from '@/ui/base/list/list.js';
+import { ListViewTargetSector } from '@/ui/base/list/listView.js';
 
 export const enum TreeVisibility {
     /**

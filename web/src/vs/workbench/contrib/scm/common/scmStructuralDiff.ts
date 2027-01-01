@@ -44,7 +44,7 @@ import { ILogService } from '@vswork/platform/log/common/log.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { ISCMProvider, ISCMResource, ISCMResourceGroup } from './scm.js';
+import { ISCMProvider, ISCMResource, ISCMResourceGroup } from '@/vs/workbench/contrib/scm/common/scm.js';
 
 export const SCM_STRUCTURAL_DIFF_ID_PREFIX = 'scmStructuralDiff:';
 

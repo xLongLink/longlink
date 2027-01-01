@@ -16,16 +16,16 @@ import { URI, UriDto } from '@vswork/core/common/uri.js';
 import { generateUuid } from '@vswork/core/common/uuid.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { IEnvironmentService } from '../../environment/common/environment.js';
-import { FileOperationResult, IFileService, toFileOperationResult } from '../../files/common/files.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { ILogService } from '../../log/common/log.js';
-import { IUriIdentityService } from '../../uriIdentity/common/uriIdentity.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { FileOperationResult, IFileService, toFileOperationResult } from '@/vs/platform/files/common/files.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 import {
     IAnyWorkspaceIdentifier,
     isSingleFolderWorkspaceIdentifier,
     isWorkspaceIdentifier
-} from '../../workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 
 export const AGENTS_WINDOW_PROFILE_ID = 'agents';
 

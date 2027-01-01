@@ -9,14 +9,14 @@ import * as nls from '@vswork/core/nls.js';
 import { AccessibilitySupport } from '@vswork/platform/accessibility/common/accessibility.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorAction, ServicesAccessor } from '../../../browser/editorExtensions.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { Range } from '../../../common/core/range.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { HoverVerbosityAction } from '../../../common/languages.js';
-import { GotoDefinitionAtPositionEditorContribution } from '../../gotoSymbol/browser/link/goToDefinitionAtPosition.js';
-import { ContentHoverController } from './contentHoverController.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorAction, ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { HoverVerbosityAction } from '@/vs/editor/common/languages.js';
+import { GotoDefinitionAtPositionEditorContribution } from '@/vs/editor/contrib/gotoSymbol/browser/link/goToDefinitionAtPosition.js';
+import { ContentHoverController } from '@/vs/editor/contrib/hover/browser/contentHoverController.js';
 import {
     DECREASE_HOVER_VERBOSITY_ACTION_ID,
     DECREASE_HOVER_VERBOSITY_ACTION_LABEL,
@@ -33,9 +33,9 @@ import {
     SCROLL_UP_HOVER_ACTION_ID,
     SHOW_DEFINITION_PREVIEW_HOVER_ACTION_ID,
     SHOW_OR_FOCUS_HOVER_ACTION_ID
-} from './hoverActionIds.js';
-import { HoverStartMode, HoverStartSource } from './hoverOperation.js';
-import './hover.css';
+} from '@/vs/editor/contrib/hover/browser/hoverActionIds.js';
+import { HoverStartMode, HoverStartSource } from '@/vs/editor/contrib/hover/browser/hoverOperation.js';
+import '@/vs/editor/contrib/hover/browser/hover.css';
 
 enum HoverFocusBehavior {
     NoAutoFocus = 'noAutoFocus',

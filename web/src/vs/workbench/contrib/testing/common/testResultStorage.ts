@@ -22,9 +22,9 @@ import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/s
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { StoredValue } from './storedValue.js';
-import { HydratedTestResult, ITestResult } from './testResult.js';
-import { ISerializedTestResults } from './testTypes.js';
+import { StoredValue } from '@/vs/workbench/contrib/testing/common/storedValue.js';
+import { HydratedTestResult, ITestResult } from '@/vs/workbench/contrib/testing/common/testResult.js';
+import { ISerializedTestResults } from '@/vs/workbench/contrib/testing/common/testTypes.js';
 
 export const RETAIN_MAX_RESULTS = 128;
 const RETAIN_MIN_RESULTS = 16;

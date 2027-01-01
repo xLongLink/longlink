@@ -18,17 +18,17 @@ import { setTimeout0 } from '@vswork/core/common/platform.js';
 import { StopWatch } from '@vswork/core/common/stopwatch.js';
 import { isDefined } from '@vswork/core/common/types.js';
 
-import { Position } from '../../../core/position.js';
-import { Range } from '../../../core/range.js';
-import { LineRange } from '../../../core/ranges/lineRange.js';
-import { LanguageId } from '../../../encodedTokenAttributes.js';
-import { ILanguageIdCodec, QueryCapture } from '../../../languages.js';
-import { ITreeSitterThemeService } from '../../../services/treeSitter/treeSitterThemeService.js';
-import { IModelContentChangedEvent, IModelTokensChangedEvent } from '../../../textModelEvents.js';
-import { LineTokens } from '../../../tokens/lineTokens.js';
-import { findLikelyRelevantLines } from '../../textModelTokens.js';
-import { TokenQuality, TokenStore, TokenUpdate } from './tokenStore.js';
-import { RangeChange, RangeWithOffsets, TreeSitterTree } from './treeSitterTree.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { LanguageId } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { ILanguageIdCodec, QueryCapture } from '@/vs/editor/common/languages.js';
+import { ITreeSitterThemeService } from '@/vs/editor/common/services/treeSitter/treeSitterThemeService.js';
+import { IModelContentChangedEvent, IModelTokensChangedEvent } from '@/vs/editor/common/textModelEvents.js';
+import { LineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
+import { findLikelyRelevantLines } from '@/vs/editor/common/model/textModelTokens.js';
+import { TokenQuality, TokenStore, TokenUpdate } from '@/vs/editor/common/model/tokens/treeSitter/tokenStore.js';
+import { RangeChange, RangeWithOffsets, TreeSitterTree } from '@/vs/editor/common/model/tokens/treeSitter/treeSitterTree.js';
 
 export class TreeSitterTokenizationImpl extends Disposable {
     private readonly _tokenStore: TokenStore;

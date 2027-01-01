@@ -18,8 +18,8 @@ import {
 } from '@vswork/platform/theme/common/colorRegistry.js';
 import { registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
 
-import { MenuPreventer } from './menuPreventer.js';
-import { SelectionClipboardContributionID } from './selectionClipboard.js';
+import { MenuPreventer } from '@/vs/workbench/contrib/codeEditor/browser/menuPreventer.js';
+import { SelectionClipboardContributionID } from '@/vs/workbench/contrib/codeEditor/browser/selectionClipboard.js';
 
 export function getSimpleEditorOptions(configurationService: IConfigurationService): IEditorOptions {
     return {

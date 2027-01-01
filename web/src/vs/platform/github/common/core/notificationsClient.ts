@@ -5,13 +5,13 @@
 
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 
-import { mergeArrayPages } from '../client/pagination.js';
-import { ApiRequestOptions } from '../client/request.js';
-import { pathSegment, repositoryPath, withQuery } from '../client/routing.js';
-import { parse } from '../client/schema.js';
-import { RepositoryRef } from '../client/types.js';
-import { CoreClient, parseRepositoryIdentity } from './coreClient.js';
-import { INotificationsClient, ListNotificationsOptions, NotificationThread } from './notifications.js';
+import { mergeArrayPages } from '@/vs/platform/github/common/client/pagination.js';
+import { ApiRequestOptions } from '@/vs/platform/github/common/client/request.js';
+import { pathSegment, repositoryPath, withQuery } from '@/vs/platform/github/common/client/routing.js';
+import { parse } from '@/vs/platform/github/common/client/schema.js';
+import { RepositoryRef } from '@/vs/platform/github/common/client/types.js';
+import { CoreClient, parseRepositoryIdentity } from '@/vs/platform/github/common/core/coreClient.js';
+import { INotificationsClient, ListNotificationsOptions, NotificationThread } from '@/vs/platform/github/common/core/notifications.js';
 
 export class NotificationsClient implements INotificationsClient {
     constructor(private readonly _client: CoreClient) {}

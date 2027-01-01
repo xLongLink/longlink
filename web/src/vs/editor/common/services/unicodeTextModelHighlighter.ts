@@ -6,10 +6,10 @@
 import { assertNever } from '@vswork/core/common/assert.js';
 import * as strings from '@vswork/core/common/strings.js';
 
-import { IRange, Range } from '../core/range.js';
-import { DEFAULT_WORD_REGEXP, getWordAtText } from '../core/wordHelper.js';
-import { Searcher } from '../model/textModelSearch.js';
-import { IUnicodeHighlightsResult } from './editorWorker.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { DEFAULT_WORD_REGEXP, getWordAtText } from '@/vs/editor/common/core/wordHelper.js';
+import { Searcher } from '@/vs/editor/common/model/textModelSearch.js';
+import { IUnicodeHighlightsResult } from '@/vs/editor/common/services/editorWorker.js';
 
 export class UnicodeTextModelHighlighter {
     public static computeUnicodeHighlights(

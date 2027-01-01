@@ -25,10 +25,10 @@ import { ContiguousMultilineTokensBuilder } from '@vswork/editor/common/tokens/c
 import { LineTokens } from '@vswork/editor/common/tokens/lineTokens.js';
 import type { diffStateStacksRefEq, StackDiff, StateStack } from 'vscode-textmate';
 
-import { ICreateGrammarResult } from '../../../common/TMGrammarFactory.js';
-import { TextMateTokenizationSupport } from '../../tokenizationSupport/textMateTokenizationSupport.js';
-import { TokenizationSupportWithLineLimit } from '../../tokenizationSupport/tokenizationSupportWithLineLimit.js';
-import { StateDeltas } from './textMateTokenizationWorker.worker.js';
+import { ICreateGrammarResult } from '@/vs/workbench/services/textMate/common/TMGrammarFactory.js';
+import { TextMateTokenizationSupport } from '@/vs/workbench/services/textMate/browser/tokenizationSupport/textMateTokenizationSupport.js';
+import { TokenizationSupportWithLineLimit } from '@/vs/workbench/services/textMate/browser/tokenizationSupport/tokenizationSupportWithLineLimit.js';
+import { StateDeltas } from '@/vs/workbench/services/textMate/browser/backgroundTokenization/worker/textMateTokenizationWorker.worker.js';
 
 export interface TextMateModelTokenizerHost {
     getOrCreateGrammar(languageId: string, encodedLanguageId: LanguageId): Promise<ICreateGrammarResult | null>;

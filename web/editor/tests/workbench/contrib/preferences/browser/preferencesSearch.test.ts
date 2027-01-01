@@ -14,13 +14,13 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 import * as sinon from 'sinon';
 
-import { PreferencesSearchService } from '../../../../../../src/vs/workbench/contrib/preferences/browser/preferencesSearch.js';
+import { PreferencesSearchService } from '@/vs/workbench/contrib/preferences/browser/preferencesSearch.js';
 import {
     ISetting,
     ISettingsEditorModel,
     ISettingsGroup
-} from '../../../../../../src/vs/workbench/services/preferences/common/preferences.js';
-import { nullRange } from '../../../../../../src/vs/workbench/services/preferences/common/preferencesModels.js';
+} from '@/vs/workbench/services/preferences/common/preferences.js';
+import { nullRange } from '@/vs/workbench/services/preferences/common/preferencesModels.js';
 
 suite('PreferencesSearchService', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

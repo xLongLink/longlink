@@ -9,17 +9,17 @@ import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { ShiftCommand } from '../../../../../src/vs/editor/common/commands/shiftCommand.js';
-import { EditorAutoIndentStrategy } from '../../../../../src/vs/editor/common/config/editorOptions.js';
-import { ISingleEditOperation } from '../../../../../src/vs/editor/common/core/editOperation.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
-import { ILanguageService } from '../../../../../src/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { javascriptOnEnterRules } from '../../common/modes/supports/onEnterRules.js';
-import { TestLanguageConfigurationService } from '../../common/modes/testLanguageConfigurationService.js';
-import { withEditorModel } from '../../common/testTextModel.js';
-import { getEditOperation, testCommand } from '../testCommand.js';
+import { ShiftCommand } from '@/vs/editor/common/commands/shiftCommand.js';
+import { EditorAutoIndentStrategy } from '@/vs/editor/common/config/editorOptions.js';
+import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { javascriptOnEnterRules } from '@web/editor/tests/editor/common/modes/supports/onEnterRules.js';
+import { TestLanguageConfigurationService } from '@web/editor/tests/editor/common/modes/testLanguageConfigurationService.js';
+import { withEditorModel } from '@web/editor/tests/editor/common/testTextModel.js';
+import { getEditOperation, testCommand } from '@web/editor/tests/editor/browser/testCommand.js';
 
 /**
  * Create single edit operation

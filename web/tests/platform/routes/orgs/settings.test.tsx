@@ -1,12 +1,11 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import userEvent from '@testing-library/user-event';
+import { membership } from '@web/tests/platform/render';
+import { base, members, withOrganizationSettings } from '@web/tests/platform/routes/orgs/settings-fixture';
+import { referencedElement, waitForRender } from '@web/tests/render';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
-
-import { referencedElement, waitForRender } from '../../../render';
-import { membership } from '../../render';
-import { base, members, withOrganizationSettings } from './settings-fixture';
 
 it('keeps the active organization and page when creation is cancelled from the switcher', async () => {
     // Arrange

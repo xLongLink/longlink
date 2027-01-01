@@ -1,6 +1,8 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost","settings":{"navigation":{"disableChildPageNavigation":true}}}
 import userEvent from '@testing-library/user-event';
+import { mockFetch } from '@web/tests/http';
+import { waitForRender, withMounted } from '@web/tests/render';
 import { act } from 'react';
 import { Route, Routes } from 'react-router';
 import { expect, it } from 'vitest';
@@ -10,9 +12,6 @@ import { AccountProvider } from '@/platform/account';
 import { AccountLayout } from '@/platform/root';
 import Page from '@/platform/routes/auth/login';
 import Register from '@/platform/routes/auth/register';
-
-import { mockFetch } from '../../../http';
-import { waitForRender, withMounted } from '../../../render';
 
 function registrationTransport() {
     const registrations: unknown[] = [];

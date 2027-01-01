@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ICommandAction } from '../../../../../src/vs/platform/action/common/action.js';
-import { IMenuItem, isIMenuItem, ISubmenuItem, MenuId, MenuRegistry } from '../../../../../src/vs/platform/actions/common/actions.js';
-import { CommandsRegistry, ICommand } from '../../../../../src/vs/platform/commands/common/commands.js';
+import { ICommandAction } from '@/vs/platform/action/common/action.js';
+import { IMenuItem, isIMenuItem, ISubmenuItem, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { CommandsRegistry, ICommand } from '@/vs/platform/commands/common/commands.js';
 import {
     IKeybindingItem,
     IKeybindingRule,
     KeybindingsRegistry
-} from '../../../../../src/vs/platform/keybinding/common/keybindingsRegistry.js';
+} from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 
 export interface IRegistrySnapshot {
     readonly commands: ReadonlyMap<string, ReadonlyMap<ICommand, number>>;

@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/interactive.css';
+import '@/vs/workbench/contrib/replNotebook/browser/media/interactive.css';
 import * as DOM from '@vswork/core/browser/dom.js';
 import * as domStylesheets from '@vswork/core/browser/domStylesheets.js';
 import { ToolBar } from '@vswork/ui/base/toolbar/toolbar.js';
@@ -33,7 +33,7 @@ import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { EditorPane } from '../../../browser/parts/editor/editorPane.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
 import {
     EditorPaneSelectionChangeReason,
     IEditorMemento,
@@ -41,43 +41,43 @@ import {
     IEditorPaneScrollPosition,
     IEditorPaneSelectionChangeEvent,
     IEditorPaneWithScrolling
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 import {
     GroupsOrder,
     IEditorGroup,
     IEditorGroupsService
-} from '../../../services/editor/common/editorGroupsService.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { SelectionClipboardContributionID } from '../../codeEditor/browser/selectionClipboard.js';
-import { getSimpleEditorOptions } from '../../codeEditor/browser/simpleEditorOptions.js';
-import { INTERACTIVE_INPUT_CURSOR_BOUNDARY, ReplEditorSettings } from '../../interactive/browser/interactiveCommon.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { SelectionClipboardContributionID } from '@/vs/workbench/contrib/codeEditor/browser/selectionClipboard.js';
+import { getSimpleEditorOptions } from '@/vs/workbench/contrib/codeEditor/browser/simpleEditorOptions.js';
+import { INTERACTIVE_INPUT_CURSOR_BOUNDARY, ReplEditorSettings } from '@/vs/workbench/contrib/interactive/browser/interactiveCommon.js';
 import {
     ExecutionStateCellStatusBarContrib,
     TimerCellStatusBarContrib
-} from '../../notebook/browser/contrib/cellStatusBar/executionStatusBarItemController.js';
-import { NotebookFindContrib } from '../../notebook/browser/contrib/find/notebookFindWidget.js';
+} from '@/vs/workbench/contrib/notebook/browser/contrib/cellStatusBar/executionStatusBarItemController.js';
+import { NotebookFindContrib } from '@/vs/workbench/contrib/notebook/browser/contrib/find/notebookFindWidget.js';
 import {
     ICellViewModel,
     INotebookEditorOptions,
     INotebookEditorViewState,
     INotebookViewCellsUpdateEvent
-} from '../../notebook/browser/notebookBrowser.js';
-import { NotebookEditorExtensionsRegistry } from '../../notebook/browser/notebookEditorExtensions.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookEditorExtensionsRegistry } from '@/vs/workbench/contrib/notebook/browser/notebookEditorExtensions.js';
 import {
     getDefaultNotebookCreationOptions,
     NotebookEditorWidget
-} from '../../notebook/browser/notebookEditorWidget.js';
-import { NotebookOptions } from '../../notebook/browser/notebookOptions.js';
-import { IBorrowValue, INotebookEditorService } from '../../notebook/browser/services/notebookEditorService.js';
-import { REPL_EDITOR_ID } from '../../notebook/common/notebookCommon.js';
-import { NOTEBOOK_KERNEL } from '../../notebook/common/notebookContextKeys.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { NotebookOptions } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
+import { IBorrowValue, INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { REPL_EDITOR_ID } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { NOTEBOOK_KERNEL } from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
 import {
     INotebookExecutionStateService,
     NotebookExecutionType
-} from '../../notebook/common/notebookExecutionStateService.js';
-import { INotebookKernelService } from '../../notebook/common/notebookKernelService.js';
-import './interactiveEditor.css';
+} from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookKernelService } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import '@/vs/workbench/contrib/replNotebook/browser/interactiveEditor.css';
 import { deepClone } from '@vswork/core/common/objects.js';
 import { localize } from '@vswork/core/nls.js';
 import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
@@ -87,9 +87,9 @@ import { GlyphHoverController } from '@vswork/editor/contrib/hover/browser/glyph
 import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
 import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
 
-import { ReplInputHintContentWidget } from '../../interactive/browser/replInputHintContentWidget.js';
-import { NotebookViewModel } from '../../notebook/browser/viewModel/notebookViewModelImpl.js';
-import { ReplEditorInput } from './replEditorInput.js';
+import { ReplInputHintContentWidget } from '@/vs/workbench/contrib/interactive/browser/replInputHintContentWidget.js';
+import { NotebookViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+import { ReplEditorInput } from '@/vs/workbench/contrib/replNotebook/browser/replEditorInput.js';
 
 const INTERACTIVE_EDITOR_VIEW_STATE_PREFERENCE_KEY = 'InteractiveEditorViewState';
 

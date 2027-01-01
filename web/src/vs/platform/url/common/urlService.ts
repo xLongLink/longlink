@@ -7,8 +7,8 @@ import { first } from '@vswork/core/common/async.js';
 import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { URI, UriComponents } from '@vswork/core/common/uri.js';
 
-import { IProductService } from '../../product/common/productService.js';
-import { IOpenURLOptions, IURLHandler, IURLService } from './url.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IOpenURLOptions, IURLHandler, IURLService } from '@/vs/platform/url/common/url.js';
 
 export abstract class AbstractURLService extends Disposable implements IURLService {
     declare readonly _serviceBrand: undefined;

@@ -9,7 +9,7 @@ import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
 import type * as vscode from 'vscode';
 
-import { ExtHostStorage } from './extHostStorage.js';
+import { ExtHostStorage } from '@/vs/workbench/api/common/extHostStorage.js';
 
 export class ExtensionMemento implements vscode.Memento {
     protected readonly _id: string;

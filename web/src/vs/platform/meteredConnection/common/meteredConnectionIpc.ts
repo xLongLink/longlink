@@ -8,7 +8,7 @@ import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { IChannel } from '@vswork/core/parts/ipc/common/ipc.js';
 
-import { IMeteredConnectionService } from './meteredConnection.js';
+import { IMeteredConnectionService } from '@/vs/platform/meteredConnection/common/meteredConnection.js';
 
 export const METERED_CONNECTION_CHANNEL = 'meteredConnection';
 

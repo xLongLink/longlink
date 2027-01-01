@@ -31,24 +31,24 @@ import { ColorScheme } from '@vswork/platform/theme/common/theme.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IUserInteractionService } from '@vswork/platform/userInteraction/browser/userInteractionService.js';
 
-import { ObservableCodeEditor } from '../../../../../../browser/observableCodeEditor.js';
+import { ObservableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
 import {
     LineSource,
     renderLines,
     RenderOptions
-} from '../../../../../../browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
-import { EditorOption } from '../../../../../../common/config/editorOptions.js';
-import { Point } from '../../../../../../common/core/2d/point.js';
-import { Rect } from '../../../../../../common/core/2d/rect.js';
-import { StringReplacement } from '../../../../../../common/core/edits/stringEdit.js';
-import { TextReplacement } from '../../../../../../common/core/edits/textEdit.js';
-import { OffsetRange } from '../../../../../../common/core/ranges/offsetRange.js';
-import { ILanguageService } from '../../../../../../common/languages/language.js';
-import { LineTokens, TokenArray } from '../../../../../../common/tokens/lineTokens.js';
-import { inlineSuggestCommitAlternativeActionId } from '../../../controller/commandIds.js';
-import { InlineSuggestAlternativeAction } from '../../../model/InlineSuggestAlternativeAction.js';
-import { InlineCompletionEditorType } from '../../../model/provideInlineCompletions.js';
-import { IInlineEditsView, InlineEditClickEvent, InlineEditTabAction } from '../inlineEditsViewInterface.js';
+} from '@/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Point } from '@/vs/editor/common/core/2d/point.js';
+import { Rect } from '@/vs/editor/common/core/2d/rect.js';
+import { StringReplacement } from '@/vs/editor/common/core/edits/stringEdit.js';
+import { TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { LineTokens, TokenArray } from '@/vs/editor/common/tokens/lineTokens.js';
+import { inlineSuggestCommitAlternativeActionId } from '@/vs/editor/contrib/inlineCompletions/browser/controller/commandIds.js';
+import { InlineSuggestAlternativeAction } from '@/vs/editor/contrib/inlineCompletions/browser/model/InlineSuggestAlternativeAction.js';
+import { InlineCompletionEditorType } from '@/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
+import { IInlineEditsView, InlineEditClickEvent, InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
 import {
     getEditorBackgroundColor,
     getModifiedBorderColor,
@@ -60,8 +60,8 @@ import {
     modifiedChangedTextOverlayColor,
     observeColor,
     originalChangedTextOverlayColor
-} from '../theme.js';
-import { getEditorValidOverlayRect, mapOutFalsy, rectToProps } from '../utils/utils.js';
+} from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
+import { getEditorValidOverlayRect, mapOutFalsy, rectToProps } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
 
 export class WordReplacementsViewData implements IEquatable<WordReplacementsViewData> {
     constructor(

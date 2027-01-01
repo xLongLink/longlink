@@ -9,7 +9,7 @@ import { test } from 'node:test';
 import os from 'os';
 import path from 'path';
 
-import { getProductionDependencies } from '../../build/core/dependencies.ts';
+import { getProductionDependencies } from '@web/editor/build/core/dependencies.ts';
 
 test('flattens nested and linked packages and rejects conflicting sources', (t) => {
     const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'vscode-package-')));

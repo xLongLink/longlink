@@ -41,33 +41,33 @@ import type * as vscode from 'vscode';
 import {
     ExtensionDescriptionRegistry,
     IActivationEventsReader
-} from '../../services/extensions/common/extensionDescriptionRegistry.js';
+} from '@/vs/workbench/services/extensions/common/extensionDescriptionRegistry.js';
 import {
     extensionHostTerminationBudgetMs,
     IExtensionDescriptionDelta,
     IExtensionHostInitData
-} from '../../services/extensions/common/extensionHostProtocol.js';
-import { IResolveAuthorityResult } from '../../services/extensions/common/extensionHostProxy.js';
+} from '@/vs/workbench/services/extensions/common/extensionHostProtocol.js';
+import { IResolveAuthorityResult } from '@/vs/workbench/services/extensions/common/extensionHostProxy.js';
 import {
     ActivationKind,
     checkProposedApiEnabled,
     ExtensionActivationReason,
     isProposedApiEnabled,
     MissingExtensionDependency
-} from '../../services/extensions/common/extensions.js';
-import { Dto } from '../../services/extensions/common/proxyIdentifier.js';
+} from '@/vs/workbench/services/extensions/common/extensions.js';
+import { Dto } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
 import {
     checkActivateWorkspaceContainsExtension,
     IExtensionActivationHost
-} from '../../services/extensions/common/workspaceContains.js';
+} from '@/vs/workbench/services/extensions/common/workspaceContains.js';
 import {
     ExtHostExtensionServiceShape,
     MainContext,
     MainThreadExtensionServiceShape,
     MainThreadTelemetryShape,
     MainThreadWorkspaceShape
-} from './extHost.protocol.js';
-import { ExtHostConfiguration, IExtHostConfiguration } from './extHostConfiguration.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostConfiguration, IExtHostConfiguration } from '@/vs/workbench/api/common/extHostConfiguration.js';
 import {
     ActivatedExtension,
     EmptyExtension,
@@ -78,27 +78,27 @@ import {
     HostExtension,
     IExtensionAPI,
     IExtensionModule
-} from './extHostExtensionActivator.js';
-import { IExtHostExtensionLocks } from './extHostExtensionLock.js';
-import { IExtHostInitDataService } from './extHostInitDataService.js';
-import { IExtHostLocalizationService } from './extHostLocalizationService.js';
-import { IExtHostManagedSockets } from './extHostManagedSockets.js';
-import { ExtensionGlobalMemento, ExtensionMemento } from './extHostMemento.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
-import { ExtensionSecrets } from './extHostSecrets.js';
-import { ExtHostSecretState, IExtHostSecretState } from './extHostSecretState.js';
-import { ExtHostStorage, IExtHostStorage } from './extHostStorage.js';
-import { IExtensionStoragePaths } from './extHostStoragePaths.js';
-import { IExtHostTerminalService } from './extHostTerminalService.js';
-import { IExtHostTunnelService } from './extHostTunnelService.js';
+} from '@/vs/workbench/api/common/extHostExtensionActivator.js';
+import { IExtHostExtensionLocks } from '@/vs/workbench/api/common/extHostExtensionLock.js';
+import { IExtHostInitDataService } from '@/vs/workbench/api/common/extHostInitDataService.js';
+import { IExtHostLocalizationService } from '@/vs/workbench/api/common/extHostLocalizationService.js';
+import { IExtHostManagedSockets } from '@/vs/workbench/api/common/extHostManagedSockets.js';
+import { ExtensionGlobalMemento, ExtensionMemento } from '@/vs/workbench/api/common/extHostMemento.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
+import { ExtensionSecrets } from '@/vs/workbench/api/common/extHostSecrets.js';
+import { ExtHostSecretState, IExtHostSecretState } from '@/vs/workbench/api/common/extHostSecretState.js';
+import { ExtHostStorage, IExtHostStorage } from '@/vs/workbench/api/common/extHostStorage.js';
+import { IExtensionStoragePaths } from '@/vs/workbench/api/common/extHostStoragePaths.js';
+import { IExtHostTerminalService } from '@/vs/workbench/api/common/extHostTerminalService.js';
+import { IExtHostTunnelService } from '@/vs/workbench/api/common/extHostTunnelService.js';
 import {
     ExtensionKind,
     ExtensionMode,
     ExtensionRuntime,
     ManagedResolvedAuthority as ExtHostManagedResolvedAuthority,
     RemoteAuthorityResolverError
-} from './extHostTypes.js';
-import { ExtHostWorkspace, IExtHostWorkspace } from './extHostWorkspace.js';
+} from '@/vs/workbench/api/common/extHostTypes.js';
+import { ExtHostWorkspace, IExtHostWorkspace } from '@/vs/workbench/api/common/extHostWorkspace.js';
 
 interface ITestRunner {
     /** Old test runner API, as exported from `vscode/lib/testrunner` */

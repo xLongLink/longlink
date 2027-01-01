@@ -12,9 +12,9 @@ import { ILoggerService, LogLevel } from '@vswork/platform/log/common/log.js';
 import { IProductService } from '@vswork/platform/product/common/productService.js';
 import { supportsTelemetry, TelemetryLogGroup } from '@vswork/platform/telemetry/common/telemetryUtils.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IOutputService } from '../../../services/output/common/output.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IOutputService } from '@/vs/workbench/services/output/common/output.js';
 
 class ShowTelemetry extends Action2 {
     constructor() {

@@ -10,7 +10,7 @@ import { localize } from '@vswork/core/nls.js';
 import { IPosition, Position } from '@vswork/editor/common/core/position.js';
 import { IRange, Range } from '@vswork/editor/common/core/range.js';
 
-import { TestId } from './testId.js';
+import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
 
 export const enum TestResultState {
     Unset = 0,

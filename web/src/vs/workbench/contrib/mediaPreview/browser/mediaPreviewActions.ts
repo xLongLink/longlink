@@ -13,16 +13,16 @@ import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { REOPEN_ACTIVE_EDITOR_WITH_COMMAND_ID } from '../../../browser/parts/editor/editorCommands.js';
-import { ActiveEditorContext, ResourceContextKey } from '../../../common/contextkeys.js';
-import { DEFAULT_EDITOR_ASSOCIATION } from '../../../common/editor.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { TEXT_FILE_EDITOR_ID } from '../../files/common/files.js';
-import { IMAGE_PREVIEW_EDITOR_ID } from '../common/mediaPreview.js';
-import { ActiveImagePreviewContext, getActiveInnerEditorPane } from './activeMediaPreview.js';
-import { ImagePreviewEditor } from './imagePreviewEditor.js';
-import { ImageViewer, ImageViewerContextMenuId, ImageViewerScale, isImageViewerEditorPane } from './imageViewer.js';
-import { getImageZoomLabel, SELECT_IMAGE_ZOOM_LEVEL_COMMAND_ID } from './mediaPreviewStatusBar.js';
+import { REOPEN_ACTIVE_EDITOR_WITH_COMMAND_ID } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
+import { ActiveEditorContext, ResourceContextKey } from '@/vs/workbench/common/contextkeys.js';
+import { DEFAULT_EDITOR_ASSOCIATION } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { TEXT_FILE_EDITOR_ID } from '@/vs/workbench/contrib/files/common/files.js';
+import { IMAGE_PREVIEW_EDITOR_ID } from '@/vs/workbench/contrib/mediaPreview/common/mediaPreview.js';
+import { ActiveImagePreviewContext, getActiveInnerEditorPane } from '@/vs/workbench/contrib/mediaPreview/browser/activeMediaPreview.js';
+import { ImagePreviewEditor } from '@/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditor.js';
+import { ImageViewer, ImageViewerContextMenuId, ImageViewerScale, isImageViewerEditorPane } from '@/vs/workbench/contrib/mediaPreview/browser/imageViewer.js';
+import { getImageZoomLabel, SELECT_IMAGE_ZOOM_LEVEL_COMMAND_ID } from '@/vs/workbench/contrib/mediaPreview/browser/mediaPreviewStatusBar.js';
 
 const imagePreviewCategory = localize2('imagePreview', 'Image Preview');
 

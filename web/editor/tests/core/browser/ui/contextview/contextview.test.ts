@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import sinon from 'sinon';
 
-import { $, getDomNodePagePosition, getWindow, isHTMLElement } from '../../../../../../src/vs/base/browser/dom.js';
+import { $, getDomNodePagePosition, getWindow, isHTMLElement } from '@/vs/base/browser/dom.js';
 import {
     alignViewToDevicePixels,
     CONTEXT_VIEW_CLOSE_ANIMATION_DURATION_VARIABLE,
@@ -20,13 +20,13 @@ import {
     IContextViewRenderContext,
     IDelegate,
     isContextViewFocused
-} from '../../../../../../src/ui/base/contextview/contextview.js';
-import { mainWindow } from '../../../../../../src/vs/base/browser/window.js';
-import { DeferredPromise, timeout } from '../../../../../../src/vs/base/common/async.js';
-import { errorHandler, setUnexpectedErrorHandler } from '../../../../../../src/vs/base/common/errors.js';
-import { DisposableStore, IDisposable, toDisposable } from '../../../../../../src/vs/base/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
-import { registerTestIframe, whenTestIframeLaidOut } from '../../testWindow.js';
+} from '@/ui/base/contextview/contextview.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { errorHandler, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { registerTestIframe, whenTestIframeLaidOut } from '@web/editor/tests/core/browser/testWindow.js';
 
 /**
  * Replaces `navigator.windowControlsOverlay` on the given window so the real

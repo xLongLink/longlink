@@ -12,8 +12,8 @@ import { toDisposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import '@vswork/ui/base/inputbox/inputBox.css';
 import '@vswork/editor/contrib/placeholderText/browser/placeholderText.css';
-import '../../../../../../src/vs/workbench/browser/media/style.css';
-import '../../../../../../src/vs/workbench/contrib/comments/browser/media/review.css';
+import '@/vs/workbench/browser/media/style.css';
+import '@/vs/workbench/contrib/comments/browser/media/review.css';
 
 suite('Floating comment reply styles', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

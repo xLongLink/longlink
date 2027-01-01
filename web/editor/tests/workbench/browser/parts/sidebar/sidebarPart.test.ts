@@ -10,10 +10,10 @@ import { Event } from '@vswork/core/common/event.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { SidebarPart } from '../../../../../../src/vs/workbench/browser/parts/sidebar/sidebarPart.js';
-import { IViewDescriptorService, ViewContainerLocation } from '../../../../../../src/vs/workbench/common/views.js';
-import { IWorkbenchLayoutService, Position } from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
-import { TestLayoutService, workbenchInstantiationService } from '../../workbenchTestServices.js';
+import { SidebarPart } from '@/vs/workbench/browser/parts/sidebar/sidebarPart.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { IWorkbenchLayoutService, Position } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { TestLayoutService, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 class TestSidebarLayoutService extends TestLayoutService {
     sideBarPosition = Position.LEFT;

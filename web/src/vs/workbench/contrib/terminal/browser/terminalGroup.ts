@@ -16,18 +16,18 @@ import {
     TerminalLocation
 } from '@vswork/platform/terminal/common/terminal.js';
 
-import { IViewDescriptorService, ViewContainerLocation } from '../../../common/views.js';
-import { isHorizontal, IWorkbenchLayoutService, Position } from '../../../services/layout/browser/layoutService.js';
-import { IPaneCompositePartService } from '../../../services/panecomposite/browser/panecomposite.js';
-import { TERMINAL_VIEW_ID } from '../common/terminal.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { isHorizontal, IWorkbenchLayoutService, Position } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { TERMINAL_VIEW_ID } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import {
     Direction,
     ITerminalConfigurationService,
     ITerminalGroup,
     ITerminalInstance,
     ITerminalInstanceService
-} from './terminal.js';
-import { TerminalStatus } from './terminalStatusList.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalStatus } from '@/vs/workbench/contrib/terminal/browser/terminalStatusList.js';
 
 const Constants = {
     /**

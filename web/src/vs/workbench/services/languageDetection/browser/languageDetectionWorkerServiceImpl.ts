@@ -9,8 +9,8 @@ import { ILanguageService } from '@vswork/editor/common/languages/language.js';
 import { IModelService } from '@vswork/editor/common/services/model.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../environment/browser/environmentService.js';
-import { ILanguageDetectionService } from '../common/languageDetectionWorkerService.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { ILanguageDetectionService } from '@/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
 
 export class LanguageDetectionService extends Disposable implements ILanguageDetectionService {
     declare readonly _serviceBrand: undefined;

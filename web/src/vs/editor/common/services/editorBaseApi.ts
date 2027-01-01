@@ -8,11 +8,11 @@ import { Emitter } from '@vswork/core/common/event.js';
 import { KeyChord, KeyMod as ConstKeyMod } from '@vswork/core/common/keyCodes.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { Position } from '../core/position.js';
-import { Range } from '../core/range.js';
-import { Selection } from '../core/selection.js';
-import { Token } from '../languages.js';
-import * as standaloneEnums from '../standalone/standaloneEnums.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { Token } from '@/vs/editor/common/languages.js';
+import * as standaloneEnums from '@/vs/editor/common/standalone/standaloneEnums.js';
 
 export class KeyMod {
     public static readonly CtrlCmd: number = ConstKeyMod.CtrlCmd;

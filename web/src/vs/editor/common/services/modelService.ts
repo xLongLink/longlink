@@ -17,13 +17,13 @@ import {
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IUndoRedoService, ResourceEditStackSnapshot } from '@vswork/platform/undoRedo/common/undoRedo.js';
 
-import { clampedInt } from '../config/editorOptions.js';
-import { EditOperation, ISingleEditOperation } from '../core/editOperation.js';
-import { EDITOR_MODEL_DEFAULTS } from '../core/misc/textModelDefaults.js';
-import { Range } from '../core/range.js';
-import { createDictionary } from '../dictionary.js';
-import { ILanguageSelection } from '../languages/language.js';
-import { PLAINTEXT_LANGUAGE_ID } from '../languages/modesRegistry.js';
+import { clampedInt } from '@/vs/editor/common/config/editorOptions.js';
+import { EditOperation, ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { EDITOR_MODEL_DEFAULTS } from '@/vs/editor/common/core/misc/textModelDefaults.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { createDictionary } from '@/vs/editor/common/dictionary.js';
+import { ILanguageSelection } from '@/vs/editor/common/languages/language.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
 import {
     DefaultEndOfLine,
     EndOfLinePreference,
@@ -32,13 +32,13 @@ import {
     ITextBufferFactory,
     ITextModel,
     ITextModelCreationOptions
-} from '../model.js';
-import { isEditStackElement } from '../model/editStack.js';
-import { createTextBuffer, TextModel } from '../model/textModel.js';
-import { EditSources, TextModelEditSource } from '../textModelEditSource.js';
-import { IModelLanguageChangedEvent } from '../textModelEvents.js';
-import { IModelService } from './model.js';
-import { ITextResourcePropertiesService } from './textResourceConfiguration.js';
+} from '@/vs/editor/common/model.js';
+import { isEditStackElement } from '@/vs/editor/common/model/editStack.js';
+import { createTextBuffer, TextModel } from '@/vs/editor/common/model/textModel.js';
+import { EditSources, TextModelEditSource } from '@/vs/editor/common/textModelEditSource.js';
+import { IModelLanguageChangedEvent } from '@/vs/editor/common/textModelEvents.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ITextResourcePropertiesService } from '@/vs/editor/common/services/textResourceConfiguration.js';
 
 function MODEL_ID(resource: URI): string {
     return resource.toString();

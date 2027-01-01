@@ -5,11 +5,11 @@
 
 import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
 
-import { DEFAULT_EDITOR_ASSOCIATION } from '../../../common/editor.js';
+import { DEFAULT_EDITOR_ASSOCIATION } from '@/vs/workbench/common/editor.js';
 import {
     EditorMatches,
     isUnconfiguredUniversalOptionalEditorMatch
-} from '../../../services/editor/common/editorResolverService.js';
+} from '@/vs/workbench/services/editor/common/editorResolverService.js';
 
 const BUILTIN_MARKDOWN_EDITOR_IDS = new Set([
     DEFAULT_EDITOR_ASSOCIATION.id,

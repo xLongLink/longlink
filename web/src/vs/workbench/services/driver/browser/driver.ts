@@ -17,9 +17,9 @@ import { ILogService } from '@vswork/platform/log/common/log.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import type { Terminal as XtermTerminal } from '@xterm/xterm';
 
-import { Extensions as WorkbenchExtensions, IWorkbenchContributionsRegistry } from '../../../common/contributions.js';
-import { ILifecycleService, LifecyclePhase } from '../../lifecycle/common/lifecycle.js';
-import { IElement, ILocaleInfo, ILocalizedStrings, IWindowDriver } from '../common/driver.js';
+import { Extensions as WorkbenchExtensions, IWorkbenchContributionsRegistry } from '@/vs/workbench/common/contributions.js';
+import { ILifecycleService, LifecyclePhase } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IElement, ILocaleInfo, ILocalizedStrings, IWindowDriver } from '@/vs/workbench/services/driver/common/driver.js';
 
 export class BrowserWindowDriver implements IWindowDriver {
     constructor(

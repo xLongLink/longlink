@@ -17,11 +17,11 @@ import {
 import { IKeyMods, IQuickPick, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
 import { themeColorFromId } from '@vswork/platform/theme/common/themeService.js';
 
-import { getCodeEditor, isDiffEditor } from '../../../browser/editorBrowser.js';
-import { overviewRulerRangeHighlight } from '../../../common/core/editorColorRegistry.js';
-import { IRange } from '../../../common/core/range.js';
-import { IDiffEditor, IEditor, ScrollType } from '../../../common/editorCommon.js';
-import { IModelDeltaDecoration, ITextModel, OverviewRulerLane } from '../../../common/model.js';
+import { getCodeEditor, isDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { overviewRulerRangeHighlight } from '@/vs/editor/common/core/editorColorRegistry.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { IDiffEditor, IEditor, ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { IModelDeltaDecoration, ITextModel, OverviewRulerLane } from '@/vs/editor/common/model.js';
 
 interface IEditorLineDecoration {
     readonly rangeHighlightId: string;

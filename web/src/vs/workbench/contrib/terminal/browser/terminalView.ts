@@ -57,10 +57,10 @@ import { isDark } from '@vswork/platform/theme/common/theme.js';
 import { IThemeService, Themable } from '@vswork/platform/theme/common/themeService.js';
 import { hasNativeContextMenu } from '@vswork/platform/window/common/window.js';
 
-import { IViewPaneOptions, ViewPane } from '../../../browser/parts/views/viewPane.js';
-import { IViewDescriptorService } from '../../../common/views.js';
-import { ITerminalProfileResolverService, ITerminalProfileService, TerminalCommandId } from '../common/terminal.js';
-import { TerminalContextKeys } from '../common/terminalContextKey.js';
+import { IViewPaneOptions, ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { ITerminalProfileResolverService, ITerminalProfileService, TerminalCommandId } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
 import {
     ICreateTerminalOptions,
     ITerminalConfigurationService,
@@ -69,14 +69,14 @@ import {
     ITerminalService,
     TerminalConnectionState,
     TerminalDataTransfers
-} from './terminal.js';
-import { ITerminalAppearanceCustomization, switchTerminalShowTabsTitle } from './terminalActions.js';
-import { InstanceContext, TerminalContextActionRunner, withTerminalAppearanceActions } from './terminalContextMenu.js';
-import { getColorClass, getUriClasses } from './terminalIcon.js';
-import { getTerminalActionBarArgs } from './terminalMenus.js';
-import { getColorForSeverity } from './terminalStatusList.js';
-import { TerminalTabbedView } from './terminalTabbedView.js';
-import { getInstanceHoverInfo } from './terminalTooltip.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { ITerminalAppearanceCustomization, switchTerminalShowTabsTitle } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
+import { InstanceContext, TerminalContextActionRunner, withTerminalAppearanceActions } from '@/vs/workbench/contrib/terminal/browser/terminalContextMenu.js';
+import { getColorClass, getUriClasses } from '@/vs/workbench/contrib/terminal/browser/terminalIcon.js';
+import { getTerminalActionBarArgs } from '@/vs/workbench/contrib/terminal/browser/terminalMenus.js';
+import { getColorForSeverity } from '@/vs/workbench/contrib/terminal/browser/terminalStatusList.js';
+import { TerminalTabbedView } from '@/vs/workbench/contrib/terminal/browser/terminalTabbedView.js';
+import { getInstanceHoverInfo } from '@/vs/workbench/contrib/terminal/browser/terminalTooltip.js';
 
 export class TerminalViewPane extends ViewPane {
     private _parentDomElement: HTMLElement | undefined;

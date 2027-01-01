@@ -6,10 +6,10 @@
 import { Event } from '@vswork/core/common/event.js';
 import { ExtensionIdentifier, ExtensionIdentifierMap } from '@vswork/platform/extensions/common/extensions.js';
 
-import { MainContext, MainThreadExtensionServiceShape } from './extHost.protocol.js';
-import { ExtensionLock, IExtHostExtensionLocks } from './extHostExtensionLock.js';
-import { IHostUtils } from './extHostExtensionService.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
+import { MainContext, MainThreadExtensionServiceShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtensionLock, IExtHostExtensionLocks } from '@/vs/workbench/api/common/extHostExtensionLock.js';
+import { IHostUtils } from '@/vs/workbench/api/common/extHostExtensionService.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
 
 /**
  * The locks of the extensions in this extension host. It is separate from its interface because

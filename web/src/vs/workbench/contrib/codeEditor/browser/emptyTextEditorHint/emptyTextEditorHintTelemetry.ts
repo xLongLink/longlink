@@ -6,7 +6,7 @@
 import { URI } from '@vswork/core/common/uri.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { IUntitledDocumentTelemetryService } from '../../../../services/untitled/common/untitledDocumentTelemetry.js';
+import { IUntitledDocumentTelemetryService } from '@/vs/workbench/services/untitled/common/untitledDocumentTelemetry.js';
 
 /**
  * `classic`: the single line hint. `classicMarkdownEditor`: the single line hint that also offers to open the file in the

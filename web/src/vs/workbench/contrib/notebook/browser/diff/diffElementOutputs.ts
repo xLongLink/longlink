@@ -12,14 +12,14 @@ import { ThemeIcon } from '@vswork/core/common/themables.js';
 import * as nls from '@vswork/core/nls.js';
 import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { NotebookTextModel } from '../../common/model/notebookTextModel.js';
-import { NotebookCellOutputsSplice } from '../../common/notebookCommon.js';
-import { INotebookService } from '../../common/notebookService.js';
-import { ICellOutputViewModel, IInsetRenderOutput, renderMissingOutput, RenderOutputType } from '../notebookBrowser.js';
-import { mimetypeIcon } from '../notebookIcons.js';
-import { DiffElementCellViewModelBase, SideBySideDiffElementViewModel } from './diffElementViewModel.js';
-import { DiffNestedCellViewModel } from './diffNestedCellViewModel.js';
-import { DiffSide, INotebookTextDiffEditor } from './notebookDiffEditorBrowser.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { NotebookCellOutputsSplice } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { ICellOutputViewModel, IInsetRenderOutput, renderMissingOutput, RenderOutputType } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { mimetypeIcon } from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
+import { DiffElementCellViewModelBase, SideBySideDiffElementViewModel } from '@/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
+import { DiffNestedCellViewModel } from '@/vs/workbench/contrib/notebook/browser/diff/diffNestedCellViewModel.js';
+import { DiffSide, INotebookTextDiffEditor } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
 
 interface IMimeTypeRenderer extends IQuickPickItem {
     index: number;

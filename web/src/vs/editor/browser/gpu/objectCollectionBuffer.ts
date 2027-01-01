@@ -7,7 +7,7 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable, dispose, type IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { LinkedList } from '@vswork/core/common/linkedList.js';
 
-import { BufferDirtyTracker, type IBufferDirtyTrackerReader } from './bufferDirtyTracker.js';
+import { BufferDirtyTracker, type IBufferDirtyTrackerReader } from '@/vs/editor/browser/gpu/bufferDirtyTracker.js';
 
 export interface ObjectCollectionBufferPropertySpec {
     name: string;

@@ -11,10 +11,10 @@ import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
 import {
     CodeCellLayoutInfo,
     IActiveNotebookEditorDelegate
-} from '../../../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { CodeCellLayout } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/view/cellParts/codeCell.js';
-import { CodeCellRenderTemplate } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
-import { CodeCellViewModel } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CodeCellLayout } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/codeCell.js';
+import { CodeCellRenderTemplate } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
+import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
 
 suite('CellPart', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

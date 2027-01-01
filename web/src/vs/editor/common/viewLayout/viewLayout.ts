@@ -13,9 +13,9 @@ import {
     ScrollEvent
 } from '@vswork/core/common/scrollable.js';
 
-import { IEditorConfiguration } from '../config/editorConfiguration.js';
-import { ConfigurationChangedEvent, EditorOption } from '../config/editorOptions.js';
-import { ScrollType } from '../editorCommon.js';
+import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
+import { ConfigurationChangedEvent, EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { ScrollType } from '@/vs/editor/common/editorCommon.js';
 import {
     IEditorWhitespace,
     ILineHeightChangeAccessor,
@@ -24,10 +24,10 @@ import {
     IViewWhitespaceViewportData,
     IWhitespaceChangeAccessor,
     Viewport
-} from '../viewModel.js';
-import { ContentSizeChangedEvent } from '../viewModelEventDispatcher.js';
-import { CustomLineHeightData, ICustomLineHeight } from './lineHeights.js';
-import { LinesLayout } from './linesLayout.js';
+} from '@/vs/editor/common/viewModel.js';
+import { ContentSizeChangedEvent } from '@/vs/editor/common/viewModelEventDispatcher.js';
+import { CustomLineHeightData, ICustomLineHeight } from '@/vs/editor/common/viewLayout/lineHeights.js';
+import { LinesLayout } from '@/vs/editor/common/viewLayout/linesLayout.js';
 
 const SMOOTH_SCROLLING_TIME = 125;
 

@@ -24,16 +24,16 @@ import { registerAction2 } from '@vswork/platform/actions/common/actions.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { NotebookSetting } from '../../../common/notebookCommon.js';
+import { NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     ICellExecutionStateChangedEvent,
     INotebookExecutionStateService,
     NotebookExecutionType
-} from '../../../common/notebookExecutionStateService.js';
-import { INotebookKernelService, VariablesResult } from '../../../common/notebookKernelService.js';
-import { INotebookActionContext, NotebookAction } from '../../controller/coreActions.js';
-import { ICellViewModel, INotebookEditor, INotebookEditorContribution } from '../../notebookBrowser.js';
-import { registerNotebookContribution } from '../../notebookEditorExtensions.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookKernelService, VariablesResult } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookActionContext, NotebookAction } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
+import { ICellViewModel, INotebookEditor, INotebookEditorContribution } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { registerNotebookContribution } from '@/vs/workbench/contrib/notebook/browser/notebookEditorExtensions.js';
 
 class InlineSegment {
     constructor(

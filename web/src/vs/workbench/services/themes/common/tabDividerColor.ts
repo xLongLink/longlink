@@ -5,8 +5,8 @@
 
 import { Color } from '@vswork/core/common/color.js';
 
-import { TAB_BORDER, TAB_DIVIDER } from '../../../common/theme.js';
-import { ColorThemeData } from './colorThemeData.js';
+import { TAB_BORDER, TAB_DIVIDER } from '@/vs/workbench/common/theme.js';
+import { ColorThemeData } from '@/vs/workbench/services/themes/common/colorThemeData.js';
 
 /**
  * `tab.divider` defaults to `tab.border`, but a theme that defines `tab.divider` masks that fallback.

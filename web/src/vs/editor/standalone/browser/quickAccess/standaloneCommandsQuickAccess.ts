@@ -16,12 +16,12 @@ import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInpu
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { EditorAction, registerEditorAction } from '../../../browser/editorExtensions.js';
-import { ICodeEditorService } from '../../../browser/services/codeEditorService.js';
-import { IEditor } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { QuickCommandNLS } from '../../../common/standaloneStrings.js';
-import { AbstractEditorCommandsQuickAccessProvider } from '../../../contrib/quickAccess/browser/commandsQuickAccess.js';
+import { EditorAction, registerEditorAction } from '@/vs/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { IEditor } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { QuickCommandNLS } from '@/vs/editor/common/standaloneStrings.js';
+import { AbstractEditorCommandsQuickAccessProvider } from '@/vs/editor/contrib/quickAccess/browser/commandsQuickAccess.js';
 
 export class StandaloneCommandsQuickAccessProvider extends AbstractEditorCommandsQuickAccessProvider {
     protected get activeTextEditorControl(): IEditor | undefined {

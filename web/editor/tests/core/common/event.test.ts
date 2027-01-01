@@ -6,10 +6,10 @@ import assert from 'assert';
 
 import { stub } from 'sinon';
 
-import { tail } from '../../../../src/vs/base/common/arrays.js';
-import { timeout } from '../../../../src/vs/base/common/async.js';
-import { CancellationToken } from '../../../../src/vs/base/common/cancellation.js';
-import { errorHandler, onUnexpectedError, setUnexpectedErrorHandler } from '../../../../src/vs/base/common/errors.js';
+import { tail } from '@/vs/base/common/arrays.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { errorHandler, onUnexpectedError, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
 import {
     AsyncEmitter,
     createEventDeliveryQueue,
@@ -26,18 +26,18 @@ import {
     PauseableEmitter,
     Relay,
     setGlobalLeakWarningThreshold
-} from '../../../../src/vs/base/common/event.js';
+} from '@/vs/base/common/event.js';
 import {
     DisposableStore,
     DisposableTracker,
     IDisposable,
     isDisposable,
     setDisposableTracker
-} from '../../../../src/vs/base/common/lifecycle.js';
-import { observableValue, transaction } from '../../../../src/vs/base/common/observable.js';
-import { MicrotaskDelay } from '../../../../src/vs/base/common/symbols.js';
-import { runWithFakedTimers } from './timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+} from '@/vs/base/common/lifecycle.js';
+import { observableValue, transaction } from '@/vs/base/common/observable.js';
+import { MicrotaskDelay } from '@/vs/base/common/symbols.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 class EventCounter {
     count = 0;

@@ -7,12 +7,12 @@ import { groupAdjacentBy } from '@vswork/core/common/arrays.js';
 import { assertFn, checkAdjacentItems } from '@vswork/core/common/assert.js';
 import { BugIndicatingError } from '@vswork/core/common/errors.js';
 
-import { TextEdit, TextReplacement } from '../core/edits/textEdit.js';
-import { Position } from '../core/position.js';
-import { Range } from '../core/range.js';
-import { LineRange } from '../core/ranges/lineRange.js';
-import { AbstractText } from '../core/text/abstractText.js';
-import { IChange } from './legacyLinesDiffComputer.js';
+import { TextEdit, TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { AbstractText } from '@/vs/editor/common/core/text/abstractText.js';
+import { IChange } from '@/vs/editor/common/diff/legacyLinesDiffComputer.js';
 
 /**
  * Maps a line range in the original text model to a line range in the modified text model.

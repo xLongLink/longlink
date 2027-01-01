@@ -22,12 +22,12 @@ import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.j
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IPaneComposite } from '../common/panecomposite.js';
-import { IView } from '../common/views.js';
-import { IExtensionService } from '../services/extensions/common/extensions.js';
-import { Composite, CompositeDescriptor, CompositeRegistry } from './composite.js';
-import { VIEWPANE_FILTER_ACTION } from './parts/views/viewPane.js';
-import { ViewPaneContainer, ViewsSubMenu } from './parts/views/viewPaneContainer.js';
+import { IPaneComposite } from '@/vs/workbench/common/panecomposite.js';
+import { IView } from '@/vs/workbench/common/views.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { Composite, CompositeDescriptor, CompositeRegistry } from '@/vs/workbench/browser/composite.js';
+import { VIEWPANE_FILTER_ACTION } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { ViewPaneContainer, ViewsSubMenu } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
 
 export abstract class PaneComposite<MementoType extends object = object>
     extends Composite<MementoType>

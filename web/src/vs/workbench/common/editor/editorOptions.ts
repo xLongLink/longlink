@@ -11,7 +11,7 @@ import {
     TextEditorSelectionSource
 } from '@vswork/platform/editor/common/editor.js';
 
-import { isTextEditorViewState } from '../editor.js';
+import { isTextEditorViewState } from '@/vs/workbench/common/editor.js';
 
 export function applyTextEditorOptions(options: ITextEditorOptions, editor: IEditor, scrollType: ScrollType): boolean {
     let applied = false;

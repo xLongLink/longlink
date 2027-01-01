@@ -6,13 +6,13 @@
 import { numberComparator } from '@vswork/core/common/arrays.js';
 import { BugIndicatingError } from '@vswork/core/common/errors.js';
 
-import { StringEdit, StringReplacement } from '../../../../../src/vs/editor/common/core/edits/stringEdit.js';
-import { TextEdit, TextReplacement } from '../../../../../src/vs/editor/common/core/edits/textEdit.js';
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { OffsetRange } from '../../../../../src/vs/editor/common/core/ranges/offsetRange.js';
-import { AbstractText } from '../../../../../src/vs/editor/common/core/text/abstractText.js';
-import { PositionOffsetTransformer } from '../../../../../src/vs/editor/common/core/text/positionToOffset.js';
+import { StringEdit, StringReplacement } from '@/vs/editor/common/core/edits/stringEdit.js';
+import { TextEdit, TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { AbstractText } from '@/vs/editor/common/core/text/abstractText.js';
+import { PositionOffsetTransformer } from '@/vs/editor/common/core/text/positionToOffset.js';
 
 export abstract class Random {
     public static readonly alphabetSmallLowercase = 'abcdefgh';

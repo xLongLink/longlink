@@ -1,9 +1,8 @@
 import { Avatar, Badge, Icon, Stack, Text, Timestamp } from '@xlonglink/core/ui';
 
 import { zPageOperationResponse } from '@/lib/generated/platform-api-v1/zod.gen';
-
-import { Listing, type ListingColumns } from './listing';
-import { MetadataStatus } from './metadata';
+import { Listing, type ListingColumns } from '@/platform/routes/admin/listing';
+import { MetadataStatus } from '@/platform/routes/admin/metadata';
 
 const kinds = {
     'solution.deploy': 'Solution deployment',

@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IObservable } from '../base.js';
-import { Event, IDisposable } from '../commonFacade/deps.js';
-import { DebugLocation } from '../debugLocation.js';
-import { DebugNameData, DebugOwner } from '../debugName.js';
-import { transaction } from '../transaction.js';
-import { BaseObservable } from './baseObservable.js';
+import { IObservable } from '@/vs/base/common/observableInternal/base.js';
+import { Event, IDisposable } from '@/vs/base/common/observableInternal/commonFacade/deps.js';
+import { DebugLocation } from '@/vs/base/common/observableInternal/debugLocation.js';
+import { DebugNameData, DebugOwner } from '@/vs/base/common/observableInternal/debugName.js';
+import { transaction } from '@/vs/base/common/observableInternal/transaction.js';
+import { BaseObservable } from '@/vs/base/common/observableInternal/observables/baseObservable.js';
 
 export function observableSignalFromEvent(
     owner: DebugOwner | string,

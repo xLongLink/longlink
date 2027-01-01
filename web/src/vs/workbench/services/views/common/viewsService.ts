@@ -7,14 +7,14 @@ import { Event } from '@vswork/core/common/event.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IProgressIndicator } from '@vswork/platform/progress/common/progress.js';
 
-import { IPaneComposite } from '../../../common/panecomposite.js';
+import { IPaneComposite } from '@/vs/workbench/common/panecomposite.js';
 import {
     IView,
     IViewDescriptor,
     IViewPaneContainer,
     ViewContainer,
     ViewContainerLocation
-} from '../../../common/views.js';
+} from '@/vs/workbench/common/views.js';
 
 export const IViewsService = createDecorator<IViewsService>('viewsService');
 export interface IViewsService {

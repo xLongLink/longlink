@@ -10,12 +10,12 @@ import { isEqual } from '@vswork/core/common/resources.js';
 import { IUserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
 import { IUserDataAutoSyncService } from '@vswork/platform/userDataSync/common/userDataSync.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IHostService } from '../../../services/host/browser/host.js';
-import { KeybindingsEditorInput } from '../../../services/preferences/browser/keybindingsEditorInput.js';
-import { SettingsEditor2Input } from '../../../services/preferences/common/preferencesEditorInput.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { KeybindingsEditorInput } from '@/vs/workbench/services/preferences/browser/keybindingsEditorInput.js';
+import { SettingsEditor2Input } from '@/vs/workbench/services/preferences/common/preferencesEditorInput.js';
 
 export class UserDataSyncTrigger extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.userDataSyncTrigger';

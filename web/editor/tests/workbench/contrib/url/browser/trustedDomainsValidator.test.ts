@@ -24,8 +24,8 @@ import {
     IWorkspaceTrustRequestService
 } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { OpenerValidatorContributions } from '../../../../../../src/vs/workbench/contrib/url/browser/trustedDomainsValidator.js';
-import { MockTrustedDomainService } from './mockTrustedDomainService.js';
+import { OpenerValidatorContributions } from '@/vs/workbench/contrib/url/browser/trustedDomainsValidator.js';
+import { MockTrustedDomainService } from '@web/editor/tests/workbench/contrib/url/browser/mockTrustedDomainService.js';
 
 suite('OpenerValidatorContributions', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

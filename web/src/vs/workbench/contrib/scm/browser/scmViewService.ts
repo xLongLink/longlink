@@ -38,10 +38,10 @@ import {
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { EditorResourceAccessor } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
+import { EditorResourceAccessor } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     ISCMMenus,
     ISCMProvider,
@@ -52,9 +52,9 @@ import {
     ISCMService,
     ISCMViewService,
     ISCMViewVisibleRepositoryChangeEvent
-} from '../common/scm.js';
-import { SCMMenus } from './menus.js';
-import { getSCMRepositoryIcon } from './util.js';
+} from '@/vs/workbench/contrib/scm/common/scm.js';
+import { SCMMenus } from '@/vs/workbench/contrib/scm/browser/menus.js';
+import { getSCMRepositoryIcon } from '@/vs/workbench/contrib/scm/browser/util.js';
 
 /**
  * Compares two repository root paths segment by segment so that a

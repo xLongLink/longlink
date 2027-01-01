@@ -8,7 +8,7 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { Event } from '@vswork/core/common/event.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IRevertOptions, ISaveOptions, SaveReason, SaveSource } from '../../../common/editor.js';
+import { IRevertOptions, ISaveOptions, SaveReason, SaveSource } from '@/vs/workbench/common/editor.js';
 
 export const enum WorkingCopyCapabilities {
     /**

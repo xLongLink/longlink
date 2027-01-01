@@ -12,7 +12,7 @@ import { InstantiationType, registerSingleton } from '@vswork/platform/instantia
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
 
-import { IPathService } from '../../path/common/pathService.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
 
 export class WorkbenchModelService extends ModelService {
     constructor(

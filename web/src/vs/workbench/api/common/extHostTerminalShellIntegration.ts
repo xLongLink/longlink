@@ -15,10 +15,10 @@ import {
     type ExtHostTerminalShellIntegrationShape,
     MainContext,
     type MainThreadTerminalShellIntegrationShape
-} from './extHost.protocol.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
-import { IExtHostTerminalService } from './extHostTerminalService.js';
-import { TerminalShellExecutionCommandLineConfidence } from './extHostTypes.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
+import { IExtHostTerminalService } from '@/vs/workbench/api/common/extHostTerminalService.js';
+import { TerminalShellExecutionCommandLineConfidence } from '@/vs/workbench/api/common/extHostTypes.js';
 
 export interface IExtHostTerminalShellIntegration extends ExtHostTerminalShellIntegrationShape {
     readonly _serviceBrand: undefined;

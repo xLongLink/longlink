@@ -8,7 +8,7 @@ import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { pauseCSSAnimationsWhenHidden } from '@vswork/core/browser/animationSync.js';
 import { h } from '@vswork/core/browser/dom.js';
-import './pixelSpinner.css';
+import '@/ui/base/pixelSpinner/pixelSpinner.css';
 
 /**
  * Names the pixel spinner where an icon is given rather than rendered, such as for the tab of an editor: an icon label

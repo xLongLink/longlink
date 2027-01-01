@@ -12,15 +12,15 @@ import { Categories } from '@vswork/platform/action/common/actionCommonCategorie
 import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 
-import { SideBySideEditor } from '../../../browser/parts/editor/sideBySideEditor.js';
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { IEditorPane, IEditorPaneScrollPosition, isEditorPaneWithScrolling } from '../../../common/editor.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+import { SideBySideEditor } from '@/vs/workbench/browser/parts/editor/sideBySideEditor.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IEditorPane, IEditorPaneScrollPosition, isEditorPaneWithScrolling } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     IStatusbarEntryAccessor,
     IStatusbarService,
     StatusbarAlignment
-} from '../../../services/statusbar/browser/statusbar.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
 
 export class SyncScroll extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.syncScrolling';

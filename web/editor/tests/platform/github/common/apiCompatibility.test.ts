@@ -8,14 +8,14 @@ import assert from 'assert';
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { SchemaError } from '../../../../../src/vs/platform/github/common/client/schema.js';
-import { ActionsClient } from '../../../../../src/vs/platform/github/common/core/actionsClient.js';
-import { CoreClient } from '../../../../../src/vs/platform/github/common/core/coreClient.js';
-import { PullRequestsClient } from '../../../../../src/vs/platform/github/common/core/pullRequestsClient.js';
-import { ReviewsClient } from '../../../../../src/vs/platform/github/common/core/reviewsClient.js';
-import { SearchClient } from '../../../../../src/vs/platform/github/common/core/searchClient.js';
-import { GistsClient } from '../../../../../src/vs/platform/github/common/gists/gistsClient.js';
-import { createTestPullRequestResponse, FixtureApiRequestProvider } from './githubClientTestUtils.js';
+import { SchemaError } from '@/vs/platform/github/common/client/schema.js';
+import { ActionsClient } from '@/vs/platform/github/common/core/actionsClient.js';
+import { CoreClient } from '@/vs/platform/github/common/core/coreClient.js';
+import { PullRequestsClient } from '@/vs/platform/github/common/core/pullRequestsClient.js';
+import { ReviewsClient } from '@/vs/platform/github/common/core/reviewsClient.js';
+import { SearchClient } from '@/vs/platform/github/common/core/searchClient.js';
+import { GistsClient } from '@/vs/platform/github/common/gists/gistsClient.js';
+import { createTestPullRequestResponse, FixtureApiRequestProvider } from '@web/editor/tests/platform/github/common/githubClientTestUtils.js';
 
 suite('GitHub API compatibility', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

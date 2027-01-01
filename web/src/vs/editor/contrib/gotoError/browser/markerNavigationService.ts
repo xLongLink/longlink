@@ -15,9 +15,9 @@ import { InstantiationType, registerSingleton } from '@vswork/platform/instantia
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IMarker, IMarkerService, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
 
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { ITextModel } from '../../../common/model.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 export class MarkerCoordinate {
     constructor(

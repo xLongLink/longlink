@@ -4,9 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { removeProperty, setProperty } from '../../../../src/vs/base/common/jsonEdit.js';
-import { Edit, FormattingOptions } from '../../../../src/vs/base/common/jsonFormatter.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+import { removeProperty, setProperty } from '@/vs/base/common/jsonEdit.js';
+import { Edit, FormattingOptions } from '@/vs/base/common/jsonFormatter.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('JSON - edits', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

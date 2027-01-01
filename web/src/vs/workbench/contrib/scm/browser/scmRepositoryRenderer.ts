@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/scm.css';
+import '@/vs/workbench/contrib/scm/browser/media/scm.css';
 import { $, append } from '@vswork/core/browser/dom.js';
 import { IActionViewItemProvider } from '@vswork/ui/base/actionbar/actionbar.js';
 import { CountBadge } from '@vswork/ui/base/countBadge/countBadge.js';
@@ -30,8 +30,8 @@ import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.j
 import { defaultCountBadgeStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { ISCMProvider, ISCMRepository, ISCMViewService } from '../common/scm.js';
-import { connectPrimaryMenu, getRepositoryResourceCount, isSCMRepository, StatusBarAction } from './util.js';
+import { ISCMProvider, ISCMRepository, ISCMViewService } from '@/vs/workbench/contrib/scm/common/scm.js';
+import { connectPrimaryMenu, getRepositoryResourceCount, isSCMRepository, StatusBarAction } from '@/vs/workbench/contrib/scm/browser/util.js';
 
 export class RepositoryActionRunner extends ActionRunner {
     constructor(private readonly getSelectedRepositories: () => ISCMRepository[]) {

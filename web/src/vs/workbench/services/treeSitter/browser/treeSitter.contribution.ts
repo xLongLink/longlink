@@ -13,9 +13,9 @@ import { ITreeSitterThemeService } from '@vswork/editor/common/services/treeSitt
 import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 
-import { ITextFileService } from '../../textfile/common/textfiles.js';
-import { TreeSitterLibraryService } from './treeSitterLibraryService.js';
-import { TreeSitterThemeService } from './treeSitterThemeService.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { TreeSitterLibraryService } from '@/vs/workbench/services/treeSitter/browser/treeSitterLibraryService.js';
+import { TreeSitterThemeService } from '@/vs/workbench/services/treeSitter/browser/treeSitterThemeService.js';
 
 registerSingleton(ITreeSitterLibraryService, TreeSitterLibraryService, InstantiationType.Eager);
 registerSingleton(ITreeSitterThemeService, TreeSitterThemeService, InstantiationType.Eager);

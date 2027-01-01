@@ -29,18 +29,18 @@ import {
     PanelVisibleContext,
     SecondarySideBarVisibleContext,
     SideBarVisibleContext
-} from '../../../../../../src/vs/workbench/common/contextkeys.js';
+} from '@/vs/workbench/common/contextkeys.js';
 import {
     NamedLayoutsContribution,
     NamedLayoutsMenu,
     validateLayoutName
-} from '../../../../../../src/vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution.js';
+} from '@/vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution.js';
 import {
     DEFAULT_NAMED_LAYOUT_ID,
     INamedLayout,
     INamedLayoutsService
-} from '../../../../../../src/vs/workbench/contrib/namedLayouts/browser/namedLayouts.js';
-import { LayoutSettings } from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
+} from '@/vs/workbench/contrib/namedLayouts/browser/namedLayouts.js';
+import { LayoutSettings } from '@/vs/workbench/services/layout/browser/layoutService.js';
 
 suite('NamedLayoutsContribution', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

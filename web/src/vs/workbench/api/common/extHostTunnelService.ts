@@ -23,17 +23,17 @@ import {
 } from '@vswork/platform/tunnel/common/tunnel.js';
 import * as vscode from 'vscode';
 
-import { CandidatePort } from '../../services/remote/common/tunnelModel.js';
+import { CandidatePort } from '@/vs/workbench/services/remote/common/tunnelModel.js';
 import {
     ExtHostTunnelServiceShape,
     MainContext,
     MainThreadTunnelServiceShape,
     PortAttributesSelector,
     TunnelDto
-} from './extHost.protocol.js';
-import { IExtHostInitDataService } from './extHostInitDataService.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
-import * as types from './extHostTypes.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostInitDataService } from '@/vs/workbench/api/common/extHostInitDataService.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
+import * as types from '@/vs/workbench/api/common/extHostTypes.js';
 
 class ExtensionTunnel extends DisposableTunnel implements vscode.Tunnel {}
 

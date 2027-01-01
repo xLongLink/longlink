@@ -33,7 +33,7 @@ import {
 import { isUserDataProfile, IUserDataProfile } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
 import { IAnyWorkspaceIdentifier } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IUserDataProfileService } from '../../userDataProfile/common/userDataProfile.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 
 export class BrowserStorageService extends AbstractStorageService {
     private static BROWSER_DEFAULT_FLUSH_INTERVAL = 5 * 1000; // every 5s because async operations are not permitted on shutdown

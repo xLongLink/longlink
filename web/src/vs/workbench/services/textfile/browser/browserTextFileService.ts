@@ -14,19 +14,19 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { IDecorationsService } from '../../decorations/common/decorations.js';
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
-import { IElevatedFileService } from '../../files/common/elevatedFileService.js';
-import { IFilesConfigurationService } from '../../filesConfiguration/common/filesConfigurationService.js';
-import { ILifecycleService } from '../../lifecycle/common/lifecycle.js';
-import { IPathService } from '../../path/common/pathService.js';
+import { IDecorationsService } from '@/vs/workbench/services/decorations/common/decorations.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IElevatedFileService } from '@/vs/workbench/services/files/common/elevatedFileService.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
 import {
     IUntitledTextEditorModelManager,
     IUntitledTextEditorService
-} from '../../untitled/common/untitledTextEditorService.js';
-import { IWorkingCopyFileService } from '../../workingCopy/common/workingCopyFileService.js';
-import { ITextFileService, TextFileEditorModelState } from '../common/textfiles.js';
-import { AbstractTextFileService } from './textFileService.js';
+} from '@/vs/workbench/services/untitled/common/untitledTextEditorService.js';
+import { IWorkingCopyFileService } from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
+import { ITextFileService, TextFileEditorModelState } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { AbstractTextFileService } from '@/vs/workbench/services/textfile/browser/textFileService.js';
 
 export class BrowserTextFileService extends AbstractTextFileService {
     constructor(

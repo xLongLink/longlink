@@ -6,14 +6,14 @@
 import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { createNotebookDictionary } from '../../common/notebookCommon.js';
+import { createNotebookDictionary } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     INotebookCellOverlay,
     INotebookCellOverlayChangeAccessor,
     INotebookViewCellsUpdateEvent
-} from '../notebookBrowser.js';
-import { NotebookCellListView } from '../view/notebookCellListView.js';
-import { CellViewModel } from '../viewModel/notebookViewModelImpl.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookCellListView } from '@/vs/workbench/contrib/notebook/browser/view/notebookCellListView.js';
+import { CellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
 
 interface INotebookCellOverlayWidget {
     overlayId: string;

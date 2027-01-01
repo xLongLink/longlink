@@ -5,7 +5,7 @@
 
 import { URI } from '@vswork/core/common/uri.js';
 
-import { GitHubRequestError } from './githubTypes.js';
+import { GitHubRequestError } from '@/vs/platform/github/common/githubTypes.js';
 
 /** GitHub endpoints derived from an optional Enterprise base URI, with no trailing slashes. */
 export interface IGitHubEndpoints {

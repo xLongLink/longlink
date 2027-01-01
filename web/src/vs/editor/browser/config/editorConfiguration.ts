@@ -14,7 +14,7 @@ import * as platform from '@vswork/core/common/platform.js';
 import { AccessibilitySupport, IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
 import { MenuId } from '@vswork/platform/actions/common/actions.js';
 
-import { IEditorConfiguration, IEditorViewBackgrounds } from '../../common/config/editorConfiguration.js';
+import { IEditorConfiguration, IEditorViewBackgrounds } from '@/vs/editor/common/config/editorConfiguration.js';
 import {
     ComputeOptionsMemory,
     ConfigurationChangedEvent,
@@ -25,17 +25,17 @@ import {
     IComputedEditorOptions,
     IEditorOptions,
     IEnvironmentalOptions
-} from '../../common/config/editorOptions.js';
-import { EditorZoom } from '../../common/config/editorZoom.js';
-import { BareFontInfo, FontInfo, IValidatedEditorOptions } from '../../common/config/fontInfo.js';
-import { createBareFontInfoFromValidatedSettings } from '../../common/config/fontInfoFromSettings.js';
-import { IDimension } from '../../common/core/2d/dimension.js';
-import { InputMode } from '../../common/inputMode.js';
-import { supportsEditContext } from '../controller/editContext/native/editContextFactory.js';
-import { ElementSizeObserver } from './elementSizeObserver.js';
-import { FontMeasurements } from './fontMeasurements.js';
-import { migrateOptions } from './migrateOptions.js';
-import { TabFocus } from './tabFocus.js';
+} from '@/vs/editor/common/config/editorOptions.js';
+import { EditorZoom } from '@/vs/editor/common/config/editorZoom.js';
+import { BareFontInfo, FontInfo, IValidatedEditorOptions } from '@/vs/editor/common/config/fontInfo.js';
+import { createBareFontInfoFromValidatedSettings } from '@/vs/editor/common/config/fontInfoFromSettings.js';
+import { IDimension } from '@/vs/editor/common/core/2d/dimension.js';
+import { InputMode } from '@/vs/editor/common/inputMode.js';
+import { supportsEditContext } from '@/vs/editor/browser/controller/editContext/native/editContextFactory.js';
+import { ElementSizeObserver } from '@/vs/editor/browser/config/elementSizeObserver.js';
+import { FontMeasurements } from '@/vs/editor/browser/config/fontMeasurements.js';
+import { migrateOptions } from '@/vs/editor/browser/config/migrateOptions.js';
+import { TabFocus } from '@/vs/editor/browser/config/tabFocus.js';
 
 export interface IEditorConstructionOptions extends IEditorOptions {
     /**

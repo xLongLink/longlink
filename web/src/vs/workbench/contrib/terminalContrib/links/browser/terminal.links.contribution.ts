@@ -13,15 +13,15 @@ import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindings
 import {
     accessibleViewCurrentProviderId,
     accessibleViewIsShown
-} from '../../../accessibility/browser/accessibilityConfiguration.js';
-import { registerActiveInstanceAction } from '../../../terminal/browser/terminalActions.js';
-import { registerTerminalContribution } from '../../../terminal/browser/terminalExtensions.js';
-import { TerminalContextKeys } from '../../../terminal/common/terminalContextKey.js';
-import { terminalStrings } from '../../../terminal/common/terminalStrings.js';
-import { TerminalLinksCommandId } from '../common/terminal.links.js';
-import { ITerminalLinkProviderService } from './links.js';
-import { TerminalLinkContribution } from './terminalLinkContribution.js';
-import { TerminalLinkProviderService } from './terminalLinkProviderService.js';
+} from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { registerActiveInstanceAction } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
+import { registerTerminalContribution } from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
+import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
+import { terminalStrings } from '@/vs/workbench/contrib/terminal/common/terminalStrings.js';
+import { TerminalLinksCommandId } from '@/vs/workbench/contrib/terminalContrib/links/common/terminal.links.js';
+import { ITerminalLinkProviderService } from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';
+import { TerminalLinkContribution } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkContribution.js';
+import { TerminalLinkProviderService } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkProviderService.js';
 
 // #region Services
 

@@ -26,12 +26,12 @@ import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js
 import { KeybindingsRegistry, KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
 
-import { ICodeEditor } from '../../../../browser/editorBrowser.js';
-import { EditorAction, ServicesAccessor } from '../../../../browser/editorExtensions.js';
-import { EditorContextKeys } from '../../../../common/editorContextKeys.js';
-import { InlineCompletionsProvider } from '../../../../common/languages.js';
-import { ILanguageFeaturesService } from '../../../../common/services/languageFeatures.js';
-import { Context as SuggestContext } from '../../../suggest/browser/suggest.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorAction, ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { InlineCompletionsProvider } from '@/vs/editor/common/languages.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { Context as SuggestContext } from '@/vs/editor/contrib/suggest/browser/suggest.js';
 import {
     hideInlineCompletionId,
     inlineSuggestCommitAlternativeActionId,
@@ -40,9 +40,9 @@ import {
     showNextInlineSuggestionActionId,
     showPreviousInlineSuggestionActionId,
     toggleShowCollapsedId
-} from './commandIds.js';
-import { InlineCompletionContextKeys } from './inlineCompletionContextKeys.js';
-import { InlineCompletionsController } from './inlineCompletionsController.js';
+} from '@/vs/editor/contrib/inlineCompletions/browser/controller/commandIds.js';
+import { InlineCompletionContextKeys } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionContextKeys.js';
+import { InlineCompletionsController } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
 
 export class ShowNextInlineSuggestionAction extends EditorAction {
     public static ID = showNextInlineSuggestionActionId;

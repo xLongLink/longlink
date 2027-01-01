@@ -36,8 +36,8 @@ import {
     IAuthenticationExtensionsService,
     IAuthenticationGetSessionsOptions,
     IAuthenticationService
-} from '../../../../../../src/vs/workbench/services/authentication/common/authentication.js';
-import { WorkbenchGitHubService } from '../../../../../../src/vs/workbench/services/github/browser/githubService.js';
+} from '@/vs/workbench/services/authentication/common/authentication.js';
+import { WorkbenchGitHubService } from '@/vs/workbench/services/github/browser/githubService.js';
 
 suite('Workbench GitHub service', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

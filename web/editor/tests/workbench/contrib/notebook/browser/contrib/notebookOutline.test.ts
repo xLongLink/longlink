@@ -18,27 +18,27 @@ import { MarkerService } from '@vswork/platform/markers/common/markerService.js'
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 import { IFileIconTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { IEditorPaneSelectionChangeEvent } from '../../../../../../../src/vs/workbench/common/editor.js';
+import { IEditorPaneSelectionChangeEvent } from '@/vs/workbench/common/editor.js';
 import {
     NotebookCellOutline,
     NotebookOutlineCreator
-} from '../../../../../../../src/vs/workbench/contrib/notebook/browser/contrib/outline/notebookOutline.js';
+} from '@/vs/workbench/contrib/notebook/browser/contrib/outline/notebookOutline.js';
 import {
     IActiveNotebookEditor,
     INotebookEditorPane
-} from '../../../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 import {
     INotebookOutlineEntryFactory,
     NotebookOutlineEntryFactory
-} from '../../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineEntryFactory.js';
+} from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineEntryFactory.js';
 import {
     CellKind,
     IOutputDto,
     NotebookCellMetadata
-} from '../../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { IEditorService } from '../../../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { OutlineTarget } from '../../../../../../../src/vs/workbench/services/outline/browser/outline.js';
-import { setupInstantiationService, withTestNotebook } from '../testNotebookEditor.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { OutlineTarget } from '@/vs/workbench/services/outline/browser/outline.js';
+import { setupInstantiationService, withTestNotebook } from '@web/editor/tests/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('Notebook Outline', function () {
     let disposables: DisposableStore;

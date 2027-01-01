@@ -5,7 +5,7 @@
 
 import { FastDomNode } from '@vswork/core/browser/fastDomNode.js';
 
-import { BareFontInfo } from '../../common/config/fontInfo.js';
+import { BareFontInfo } from '@/vs/editor/common/config/fontInfo.js';
 
 export function applyFontInfo(domNode: FastDomNode<HTMLElement> | HTMLElement, fontInfo: BareFontInfo): void {
     if (domNode instanceof FastDomNode) {

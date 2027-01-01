@@ -18,7 +18,7 @@ import { IModelService } from '@vswork/editor/common/services/model.js';
 import { FileKind } from '@vswork/platform/files/common/files.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { SimpleCompletionItem } from './simpleCompletionItem.js';
+import { SimpleCompletionItem } from '@/vs/workbench/services/suggest/browser/simpleCompletionItem.js';
 
 export function getAriaId(index: number): string {
     return `simple-suggest-aria-id-${index}`;

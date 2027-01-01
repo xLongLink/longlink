@@ -10,11 +10,11 @@ import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
 import { OperatingSystem } from '@vswork/core/common/platform.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { ILogService } from '../../log/common/log.js';
-import { IAddressProvider } from '../../remote/common/remoteAgentConnection.js';
-import { TunnelPrivacy } from '../../remote/common/remoteAuthorityResolver.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IAddressProvider } from '@/vs/platform/remote/common/remoteAgentConnection.js';
+import { TunnelPrivacy } from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
 
 export const ITunnelService = createDecorator<ITunnelService>('tunnelService');
 export const ISharedTunnelsService = createDecorator<ISharedTunnelsService>('sharedTunnelsService');

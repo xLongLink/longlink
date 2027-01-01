@@ -23,13 +23,13 @@ import { IMenu, MenuItemAction } from '@vswork/platform/actions/common/actions.j
 import { ICommandService } from '@vswork/platform/commands/common/commands.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { SCMArtifactGroupTreeElement, SCMArtifactTreeElement } from '../common/artifact.js';
+import { SCMArtifactGroupTreeElement, SCMArtifactTreeElement } from '@/vs/workbench/contrib/scm/common/artifact.js';
 import {
     ISCMHistoryItem,
     SCMHistoryItemChangeViewModelTreeElement,
     SCMHistoryItemLoadMoreTreeElement,
     SCMHistoryItemViewModelTreeElement
-} from '../common/history.js';
+} from '@/vs/workbench/contrib/scm/common/history.js';
 import {
     ISCMActionButton,
     ISCMInput,
@@ -39,7 +39,7 @@ import {
     ISCMResource,
     ISCMResourceGroup,
     ISCMViewService
-} from '../common/scm.js';
+} from '@/vs/workbench/contrib/scm/common/scm.js';
 
 export function isSCMViewService(element: unknown): element is ISCMViewService {
     return (

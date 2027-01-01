@@ -20,14 +20,14 @@ import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { escape } from '@vswork/core/common/strings.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IContextMenuService } from '../../../contextview/browser/contextView.js';
-import { defaultCheckboxStyles } from '../../../theme/browser/defaultStyles.js';
-import { asCssVariable } from '../../../theme/common/colorUtils.js';
-import { isDark } from '../../../theme/common/theme.js';
-import { IThemeService } from '../../../theme/common/themeService.js';
-import { IQuickTreeCheckboxEvent, IQuickTreeItem, IQuickTreeItemButtonEvent } from '../../common/quickInput.js';
-import { quickInputButtonsToActionArrays } from '../quickInputUtils.js';
-import { IQuickTreeFilterData } from './quickInputTree.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { defaultCheckboxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { asCssVariable } from '@/vs/platform/theme/common/colorUtils.js';
+import { isDark } from '@/vs/platform/theme/common/theme.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IQuickTreeCheckboxEvent, IQuickTreeItem, IQuickTreeItemButtonEvent } from '@/vs/platform/quickinput/common/quickInput.js';
+import { quickInputButtonsToActionArrays } from '@/vs/platform/quickinput/browser/quickInputUtils.js';
+import { IQuickTreeFilterData } from '@/vs/platform/quickinput/browser/tree/quickInputTree.js';
 
 const $ = dom.$;
 

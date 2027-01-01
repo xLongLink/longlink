@@ -12,9 +12,9 @@ import { IResolvedTextEditorModel } from '@vswork/editor/common/services/resolve
 import { GeneralShellType, TerminalShellType } from '@vswork/platform/terminal/common/terminal.js';
 import type { ITerminalAddon, Terminal } from '@xterm/xterm';
 
-import { LspTerminalModelContentProvider } from './lspTerminalModelContentProvider.js';
-import { ITerminalCompletion, mapLspKindToTerminalKind, TerminalCompletionItemKind } from './terminalCompletionItem.js';
-import { ITerminalCompletionProvider, type TerminalCompletionList } from './terminalCompletionService.js';
+import { LspTerminalModelContentProvider } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/lspTerminalModelContentProvider.js';
+import { ITerminalCompletion, mapLspKindToTerminalKind, TerminalCompletionItemKind } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionItem.js';
+import { ITerminalCompletionProvider, type TerminalCompletionList } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.js';
 
 export class LspCompletionProviderAddon extends Disposable implements ITerminalAddon, ITerminalCompletionProvider {
     readonly id = 'lsp';

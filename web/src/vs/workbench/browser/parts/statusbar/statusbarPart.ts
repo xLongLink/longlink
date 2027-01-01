@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/statusbarpart.css';
+import '@/vs/workbench/browser/parts/statusbar/media/statusbarpart.css';
 import {
     $,
     addDisposableListener,
@@ -48,7 +48,7 @@ import { isHighContrast } from '@vswork/platform/theme/common/theme.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
 
-import { StatusBarFocused } from '../../../common/contextkeys.js';
+import { StatusBarFocused } from '@/vs/workbench/common/contextkeys.js';
 import {
     getModernUIShellBackground,
     STATUS_BAR_BACKGROUND,
@@ -62,14 +62,14 @@ import {
     STATUS_BAR_NO_FOLDER_BACKGROUND,
     STATUS_BAR_NO_FOLDER_BORDER,
     STATUS_BAR_NO_FOLDER_FOREGROUND
-} from '../../../common/theme.js';
-import { IHostService } from '../../../services/host/browser/host.js';
+} from '@/vs/workbench/common/theme.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import {
     ActivityBarPosition,
     IWorkbenchLayoutService,
     LayoutSettings,
     Parts
-} from '../../../services/layout/browser/layoutService.js';
+} from '@/vs/workbench/services/layout/browser/layoutService.js';
 import {
     isStatusbarEntryLocation,
     isStatusbarEntryPriority,
@@ -80,16 +80,16 @@ import {
     IStatusbarService,
     IStatusbarStyleOverride,
     StatusbarAlignment
-} from '../../../services/statusbar/browser/statusbar.js';
-import { ToggleStatusbarVisibilityAction } from '../../actions/layoutActions.js';
-import { MultiWindowParts, Part } from '../../part.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { ToggleStatusbarVisibilityAction } from '@/vs/workbench/browser/actions/layoutActions.js';
+import { MultiWindowParts, Part } from '@/vs/workbench/browser/part.js';
 import {
     HideStatusbarEntryAction,
     ManageExtensionAction,
     ToggleStatusbarEntryVisibilityAction
-} from './statusbarActions.js';
-import { StatusbarEntryItem } from './statusbarItem.js';
-import { IStatusbarViewModelEntry, StatusbarViewModel } from './statusbarModel.js';
+} from '@/vs/workbench/browser/parts/statusbar/statusbarActions.js';
+import { StatusbarEntryItem } from '@/vs/workbench/browser/parts/statusbar/statusbarItem.js';
+import { IStatusbarViewModelEntry, StatusbarViewModel } from '@/vs/workbench/browser/parts/statusbar/statusbarModel.js';
 
 export interface IStatusbarEntryContainer extends IDisposable {
     /**

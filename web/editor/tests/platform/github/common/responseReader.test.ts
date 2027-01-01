@@ -14,9 +14,9 @@ import {
     cancelResponseBody,
     parseResponseJson,
     readBoundedResponse
-} from '../../../../../src/vs/platform/github/common/responseReader.js';
-import { RequestError } from '../../../../../src/vs/platform/github/common/types.js';
-import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
+} from '@/vs/platform/github/common/responseReader.js';
+import { RequestError } from '@/vs/platform/github/common/types.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
 
 suite('Response readers', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

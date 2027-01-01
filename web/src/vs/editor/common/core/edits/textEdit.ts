@@ -9,12 +9,12 @@ import { IEquatable } from '@vswork/core/common/equals.js';
 import { BugIndicatingError } from '@vswork/core/common/errors.js';
 import { commonPrefixLength, commonSuffixLength } from '@vswork/core/common/strings.js';
 
-import { ISingleEditOperation } from '../editOperation.js';
-import { Position } from '../position.js';
-import { Range } from '../range.js';
-import { AbstractText, StringText } from '../text/abstractText.js';
-import { TextLength } from '../text/textLength.js';
-import { BaseStringEdit, StringReplacement } from './stringEdit.js';
+import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { AbstractText, StringText } from '@/vs/editor/common/core/text/abstractText.js';
+import { TextLength } from '@/vs/editor/common/core/text/textLength.js';
+import { BaseStringEdit, StringReplacement } from '@/vs/editor/common/core/edits/stringEdit.js';
 
 export class TextEdit {
     public static fromStringEdit(edit: BaseStringEdit, initialState: AbstractText): TextEdit {

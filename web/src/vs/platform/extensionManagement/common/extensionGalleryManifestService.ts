@@ -7,15 +7,15 @@ import { Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IProductService } from '../../product/common/productService.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
 import {
     ExtensionGalleryManifestStatus,
     ExtensionGalleryResourceType,
     Flag,
     IExtensionGalleryManifest,
     IExtensionGalleryManifestService
-} from './extensionGalleryManifest.js';
-import { FilterType, SortBy } from './extensionManagement.js';
+} from '@/vs/platform/extensionManagement/common/extensionGalleryManifest.js';
+import { FilterType, SortBy } from '@/vs/platform/extensionManagement/common/extensionManagement.js';
 
 type ExtensionGalleryConfig = {
     readonly serviceUrl: string;

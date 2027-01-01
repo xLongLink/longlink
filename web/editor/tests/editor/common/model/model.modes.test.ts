@@ -8,13 +8,13 @@ import assert from 'assert';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { EditOperation } from '../../../../../src/vs/editor/common/core/editOperation.js';
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import * as languages from '../../../../../src/vs/editor/common/languages.js';
-import { NullState } from '../../../../../src/vs/editor/common/languages/nullTokenize.js';
-import { TextModel } from '../../../../../src/vs/editor/common/model/textModel.js';
-import { createTextModel } from '../testTextModel.js';
+import { EditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { NullState } from '@/vs/editor/common/languages/nullTokenize.js';
+import { TextModel } from '@/vs/editor/common/model/textModel.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
 
 // --------- utils
 

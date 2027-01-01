@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/keybindings.css';
+import '@/vs/workbench/contrib/preferences/browser/media/keybindings.css';
 import * as dom from '@vswork/core/browser/dom.js';
 import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
 import { IKeyboardEvent, StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
@@ -30,7 +30,7 @@ import {
     editorWidgetForeground
 } from '@vswork/platform/theme/common/colorRegistry.js';
 
-import { SearchOptions, SearchWidget } from './preferencesWidgets.js';
+import { SearchOptions, SearchWidget } from '@/vs/workbench/contrib/preferences/browser/preferencesWidgets.js';
 
 export interface KeybindingsSearchOptions extends SearchOptions {
     recordEnter?: boolean;

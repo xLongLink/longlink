@@ -9,14 +9,14 @@ import { autorun } from '@vswork/core/common/observable.js';
 import { hasKey } from '@vswork/core/common/types.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { AutoOpenTesting, getTestingConfiguration, TestingConfigKeys } from '../common/configuration.js';
-import { Testing } from '../common/constants.js';
-import { ITestCoverageService } from '../common/testCoverageService.js';
-import { isFailedState } from '../common/testingStates.js';
-import { LiveTestResult, TestResultItemChangeReason } from '../common/testResult.js';
-import { ITestResultService } from '../common/testResultService.js';
-import { ExplorerTestCoverageBars } from './testCoverageBars.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { AutoOpenTesting, getTestingConfiguration, TestingConfigKeys } from '@/vs/workbench/contrib/testing/common/configuration.js';
+import { Testing } from '@/vs/workbench/contrib/testing/common/constants.js';
+import { ITestCoverageService } from '@/vs/workbench/contrib/testing/common/testCoverageService.js';
+import { isFailedState } from '@/vs/workbench/contrib/testing/common/testingStates.js';
+import { LiveTestResult, TestResultItemChangeReason } from '@/vs/workbench/contrib/testing/common/testResult.js';
+import { ITestResultService } from '@/vs/workbench/contrib/testing/common/testResultService.js';
+import { ExplorerTestCoverageBars } from '@/vs/workbench/contrib/testing/browser/testCoverageBars.js';
 
 /** Workbench contribution that triggers updates in the TestingProgressUi service */
 export class TestingProgressTrigger extends Disposable {

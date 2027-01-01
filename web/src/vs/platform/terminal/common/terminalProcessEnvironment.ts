@@ -9,11 +9,11 @@ import { sanitizeProcessEnvironment } from '@vswork/core/common/processes.js';
 import { isString } from '@vswork/core/common/types.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import type { IConfigurationResolverService } from '../../configuration/common/configurationResolver.js';
-import { ILogService } from '../../log/common/log.js';
-import { IWorkspaceFolder } from '../../workspace/common/workspace.js';
-import { IShellLaunchConfig, ITerminalEnvironment } from './terminal.js';
-import { sanitizeCwd } from './terminalEnvironment.js';
+import type { IConfigurationResolverService } from '@/vs/platform/configuration/common/configurationResolver.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IWorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
+import { IShellLaunchConfig, ITerminalEnvironment } from '@/vs/platform/terminal/common/terminal.js';
+import { sanitizeCwd } from '@/vs/platform/terminal/common/terminalEnvironment.js';
 
 export function mergeEnvironments(parent: IProcessEnvironment, other: ITerminalEnvironment | undefined): void {
     if (!other) {

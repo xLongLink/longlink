@@ -15,8 +15,8 @@ import { IMarker, IMarkerService, MarkerSeverity, MarkerTag } from '@vswork/plat
 import { minimapError, minimapInfo, minimapWarning } from '@vswork/platform/theme/common/colorRegistry.js';
 import { themeColorFromId } from '@vswork/platform/theme/common/themeService.js';
 
-import { overviewRulerError, overviewRulerInfo, overviewRulerWarning } from '../core/editorColorRegistry.js';
-import { Range } from '../core/range.js';
+import { overviewRulerError, overviewRulerInfo, overviewRulerWarning } from '@/vs/editor/common/core/editorColorRegistry.js';
+import { Range } from '@/vs/editor/common/core/range.js';
 import {
     IModelDecoration,
     IModelDecorationMinimapOptions,
@@ -26,10 +26,10 @@ import {
     MinimapPosition,
     OverviewRulerLane,
     TrackedRangeStickiness
-} from '../model.js';
-import { ClassName } from '../model/intervalTree.js';
-import { IMarkerDecorationsService, IMarkerLimit } from './markerDecorations.js';
-import { IModelService } from './model.js';
+} from '@/vs/editor/common/model.js';
+import { ClassName } from '@/vs/editor/common/model/intervalTree.js';
+import { IMarkerDecorationsService, IMarkerLimit } from '@/vs/editor/common/services/markerDecorations.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
 
 export class MarkerDecorationsService extends Disposable implements IMarkerDecorationsService {
     declare readonly _serviceBrand: undefined;

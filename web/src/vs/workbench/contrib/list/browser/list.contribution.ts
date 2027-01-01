@@ -10,8 +10,8 @@ import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { ListResizeColumnAction } from './listResizeColumnAction.js';
+} from '@/vs/workbench/common/contributions.js';
+import { ListResizeColumnAction } from '@/vs/workbench/contrib/list/browser/listResizeColumnAction.js';
 
 export class ListContext implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.listContext';

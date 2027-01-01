@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Range } from '../../../core/range.js';
-import { TextLength } from '../../../core/text/textLength.js';
-import { IModelContentChange } from '../../mirrorTextModel.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { TextLength } from '@/vs/editor/common/core/text/textLength.js';
+import { IModelContentChange } from '@/vs/editor/common/model/mirrorTextModel.js';
 import {
     Length,
     lengthAdd,
@@ -15,7 +15,7 @@ import {
     lengthToObj,
     positionToLength,
     toLength
-} from './length.js';
+} from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/length.js';
 
 export class TextEditInfo {
     public static fromModelContentChanges(changes: IModelContentChange[]): TextEditInfo[] {

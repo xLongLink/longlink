@@ -50,11 +50,11 @@ import { IRemoteAgentEnvironment } from '@vswork/platform/remote/common/remoteAg
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { SaveReason } from '../../../common/editor.js';
-import { IEditorService } from '../../editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
-import { IPathService } from '../../path/common/pathService.js';
-import { IRemoteAgentService } from '../../remote/common/remoteAgentService.js';
+import { SaveReason } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 
 export const OpenLocalFileCommand = {
     ID: 'workbench.action.files.openLocalFile',

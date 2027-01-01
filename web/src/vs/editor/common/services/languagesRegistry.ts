@@ -10,15 +10,15 @@ import { URI } from '@vswork/core/common/uri.js';
 import { Extensions, IConfigurationRegistry } from '@vswork/platform/configuration/common/configurationRegistry.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { LanguageId } from '../encodedTokenAttributes.js';
-import { ILanguageIdCodec } from '../languages.js';
-import { ILanguageExtensionPoint, ILanguageIcon, ILanguageNameIdPair } from '../languages/language.js';
-import { ModesRegistry, PLAINTEXT_LANGUAGE_ID } from '../languages/modesRegistry.js';
+import { LanguageId } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { ILanguageIdCodec } from '@/vs/editor/common/languages.js';
+import { ILanguageExtensionPoint, ILanguageIcon, ILanguageNameIdPair } from '@/vs/editor/common/languages/language.js';
+import { ModesRegistry, PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
 import {
     clearPlatformLanguageAssociations,
     getLanguageIds,
     registerPlatformLanguageAssociation
-} from './languagesAssociations.js';
+} from '@/vs/editor/common/services/languagesAssociations.js';
 
 const NULL_LANGUAGE_ID = 'vs.editor.nullLanguage';
 

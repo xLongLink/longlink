@@ -7,10 +7,10 @@ import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { observableValue } from '@vswork/core/common/observable.js';
 
-import { NotebookTextModel } from '../../common/model/notebookTextModel.js';
-import { ICellOutput, IOrderedMimeType, RENDERER_NOT_AVAILABLE } from '../../common/notebookCommon.js';
-import { INotebookService } from '../../common/notebookService.js';
-import { ICellOutputViewModel, IGenericCellViewModel } from '../notebookBrowser.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { ICellOutput, IOrderedMimeType, RENDERER_NOT_AVAILABLE } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { ICellOutputViewModel, IGenericCellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 
 let handle = 0;
 export class CellOutputViewModel extends Disposable implements ICellOutputViewModel {

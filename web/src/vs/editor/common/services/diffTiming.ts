@@ -6,8 +6,8 @@
 import type { IDiffComputer as IExternalDiffComputer } from '@vscode/diff';
 import { StopWatch } from '@vswork/core/common/stopwatch.js';
 
-import { IPackageDiffComputer } from '../diff/externalLinesDiffComputer.js';
-import { IChange } from '../diff/legacyLinesDiffComputer.js';
+import { IPackageDiffComputer } from '@/vs/editor/common/diff/externalLinesDiffComputer.js';
+import { IChange } from '@/vs/editor/common/diff/legacyLinesDiffComputer.js';
 
 /*
  * `$computeDirtyDiff` and `$computeMoreMinimalEdits` still default to the old algorithms.

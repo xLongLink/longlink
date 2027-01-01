@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { setHtml, ttPolicy } from './htmlHelper';
+import { setHtml, ttPolicy } from '@/vs/workbench/contrib/notebook/browser/renderer/htmlHelper';
 
 const CONTROL_CODES = '\\u0000-\\u0020\\u007f-\\u009f';
 const WEB_LINK_REGEX = new RegExp(

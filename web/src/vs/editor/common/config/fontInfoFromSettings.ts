@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { EditorOption, EditorOptions } from './editorOptions.js';
-import { BareFontInfo, IValidatedEditorOptions } from './fontInfo.js';
+import { EditorOption, EditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { BareFontInfo, IValidatedEditorOptions } from '@/vs/editor/common/config/fontInfo.js';
 
 export function createBareFontInfoFromValidatedSettings(
     options: IValidatedEditorOptions,

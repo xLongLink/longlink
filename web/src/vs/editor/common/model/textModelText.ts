@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Range } from '../core/range.js';
-import { AbstractText } from '../core/text/abstractText.js';
-import { TextLength } from '../core/text/textLength.js';
-import { ITextModel } from '../model.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { AbstractText } from '@/vs/editor/common/core/text/abstractText.js';
+import { TextLength } from '@/vs/editor/common/core/text/textLength.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 export class TextModelText extends AbstractText {
     constructor(private readonly _textModel: ITextModel) {

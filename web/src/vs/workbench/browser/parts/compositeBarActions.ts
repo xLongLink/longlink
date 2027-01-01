@@ -5,7 +5,7 @@
 
 import { asPromise } from '@vswork/core/common/async.js';
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/paneCompositePart.css';
+import '@/vs/workbench/browser/parts/media/paneCompositePart.css';
 import { DelayedDragHandler } from '@vswork/core/browser/dnd.js';
 import {
     $,
@@ -40,10 +40,10 @@ import { IKeybindingService } from '@vswork/platform/keybinding/common/keybindin
 import { badgeBackground, badgeForeground, contrastBorder } from '@vswork/platform/theme/common/colorRegistry.js';
 import { IColorTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ViewContainerLocation } from '../../common/views.js';
-import { IActivity, IBadge, IconBadge, NumberBadge, ProgressBadge } from '../../services/activity/common/activity.js';
-import { IPaneCompositePartService } from '../../services/panecomposite/browser/panecomposite.js';
-import { Before2D, CompositeDragAndDropObserver, ICompositeDragAndDrop, toggleDropEffect } from '../dnd.js';
+import { ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { IActivity, IBadge, IconBadge, NumberBadge, ProgressBadge } from '@/vs/workbench/services/activity/common/activity.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { Before2D, CompositeDragAndDropObserver, ICompositeDragAndDrop, toggleDropEffect } from '@/vs/workbench/browser/dnd.js';
 
 export interface ICompositeBar {
     /**

@@ -24,8 +24,8 @@ import { TestInstantiationService } from '@vswork/platform/tests/instantiation/c
 import { MockScopableContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 import { createSandbox } from 'sinon';
 
-import { CloseAllEditorGroupsAction } from '../../../../../../src/vs/workbench/browser/parts/editor/editorActions.js';
-import { ActiveEditorContext } from '../../../../../../src/vs/workbench/common/contextkeys.js';
+import { CloseAllEditorGroupsAction } from '@/vs/workbench/browser/parts/editor/editorActions.js';
+import { ActiveEditorContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     CloseDirection,
     EditorExtensions,
@@ -35,13 +35,13 @@ import {
     IEditorFactoryRegistry,
     IEditorPartOptions,
     SideBySideEditor
-} from '../../../../../../src/vs/workbench/common/editor.js';
+} from '@/vs/workbench/common/editor.js';
 import {
     IGroupEditorMoveEvent,
     IGroupEditorOpenEvent,
     IGroupModelChangeEvent
-} from '../../../../../../src/vs/workbench/common/editor/editorGroupModel.js';
-import { SideBySideEditorInput } from '../../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
+} from '@/vs/workbench/common/editor/editorGroupModel.js';
+import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
 import {
     GroupActivationReason,
     GroupDirection,
@@ -54,8 +54,8 @@ import {
     IEditorGroupsService,
     isEditorGroup,
     MergeGroupMode
-} from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IWorkbenchLayoutService, Parts, Position } from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IWorkbenchLayoutService, Parts, Position } from '@/vs/workbench/services/layout/browser/layoutService.js';
 import {
     createEditorParts,
     ITestInstantiationService,
@@ -68,7 +68,7 @@ import {
     TestServiceAccessor,
     workbenchInstantiationService,
     workbenchTeardown
-} from '../../../browser/workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('EditorGroupsService', () => {
     const TEST_EDITOR_ID = 'MyFileEditorForEditorGroupService';

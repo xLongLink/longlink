@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { WellDefinedPrefixTree } from '../../../../src/vs/base/common/prefixTree.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+import { WellDefinedPrefixTree } from '@/vs/base/common/prefixTree.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('WellDefinedPrefixTree', () => {
     let tree: WellDefinedPrefixTree<number>;

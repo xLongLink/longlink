@@ -13,9 +13,9 @@ import { IExtensionDescription } from '@vswork/platform/extensions/common/extens
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import type * as vscode from 'vscode';
 
-import { checkProposedApiEnabled } from '../../services/extensions/common/extensions.js';
-import { ExtHostDataChannelsShape, MainContext, MainThreadDataChannelsShape } from './extHost.protocol.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
+import { checkProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { ExtHostDataChannelsShape, MainContext, MainThreadDataChannelsShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
 
 export interface IExtHostDataChannels extends ExtHostDataChannelsShape {
     readonly _serviceBrand: undefined;

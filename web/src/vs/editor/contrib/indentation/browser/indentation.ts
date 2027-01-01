@@ -9,7 +9,7 @@ import * as strings from '@vswork/core/common/strings.js';
 import * as nls from '@vswork/core/nls.js';
 import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     EditorContributionInstantiation,
@@ -17,30 +17,30 @@ import {
     registerEditorAction,
     registerEditorContribution,
     ServicesAccessor
-} from '../../../browser/editorExtensions.js';
-import { ShiftCommand } from '../../../common/commands/shiftCommand.js';
-import { EditorAutoIndentStrategy, EditorOption } from '../../../common/config/editorOptions.js';
-import { ISingleEditOperation } from '../../../common/core/editOperation.js';
-import { Position } from '../../../common/core/position.js';
-import { IRange, Range } from '../../../common/core/range.js';
-import { Selection } from '../../../common/core/selection.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { ShiftCommand } from '@/vs/editor/common/commands/shiftCommand.js';
+import { EditorAutoIndentStrategy, EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
 import {
     ICommand,
     ICursorStateComputerData,
     IEditOperationBuilder,
     IEditorContribution
-} from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { StandardTokenType } from '../../../common/encodedTokenAttributes.js';
-import { TextEdit } from '../../../common/languages.js';
-import { getGoodIndentForLine, getIndentMetadata } from '../../../common/languages/autoIndent.js';
-import { ILanguageConfigurationService } from '../../../common/languages/languageConfigurationRegistry.js';
-import { IndentConsts } from '../../../common/languages/supports/indentRules.js';
-import { EndOfLineSequence, ITextModel } from '../../../common/model.js';
-import { IModelService } from '../../../common/services/model.js';
-import { getStandardTokenTypeAtPosition } from '../../../common/tokens/lineTokens.js';
-import { getReindentEditOperations } from '../common/indentation.js';
-import * as indentUtils from '../common/indentUtils.js';
+} from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { TextEdit } from '@/vs/editor/common/languages.js';
+import { getGoodIndentForLine, getIndentMetadata } from '@/vs/editor/common/languages/autoIndent.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { IndentConsts } from '@/vs/editor/common/languages/supports/indentRules.js';
+import { EndOfLineSequence, ITextModel } from '@/vs/editor/common/model.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { getStandardTokenTypeAtPosition } from '@/vs/editor/common/tokens/lineTokens.js';
+import { getReindentEditOperations } from '@/vs/editor/contrib/indentation/common/indentation.js';
+import * as indentUtils from '@/vs/editor/contrib/indentation/common/indentUtils.js';
 
 export class IndentationToSpacesAction extends EditorAction {
     public static readonly ID = 'editor.action.indentationToSpaces';

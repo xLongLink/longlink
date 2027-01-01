@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/editorplaceholder.css';
+import '@/vs/workbench/browser/parts/editor/media/editorplaceholder.css';
 import { $, clearNode, Dimension, EventHelper, size } from '@vswork/core/browser/dom.js';
 import { ButtonBar } from '@vswork/ui/base/button/button.js';
 import { SimpleIconLabel } from '@vswork/ui/base/iconLabel/simpleIconLabel.js';
@@ -36,12 +36,12 @@ import {
     toWorkspaceIdentifier
 } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IEditorOpenContext, isEditorOpenError } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IEditorGroup } from '../../../services/editor/common/editorGroupsService.js';
-import { showWindowLogActionId } from '../../../services/log/common/logConstants.js';
-import { computeEditorAriaLabel, EditorPaneDescriptor } from '../../editor.js';
-import { EditorPane } from './editorPane.js';
+import { IEditorOpenContext, isEditorOpenError } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { showWindowLogActionId } from '@/vs/workbench/services/log/common/logConstants.js';
+import { computeEditorAriaLabel, EditorPaneDescriptor } from '@/vs/workbench/browser/editor.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
 
 export interface IEditorPlaceholderContents {
     icon: string;

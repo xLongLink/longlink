@@ -7,8 +7,8 @@ import * as textmate from 'vscode-textmate';
 
 import { URI } from '@vswork/core/common/uri.js';
 
-import { builtinLanguages } from '../../../../../../src/vs/workbench/services/language/common/builtinLanguages.js';
-import { TMGrammarFactory } from '../../../../../../src/vs/workbench/services/textMate/common/TMGrammarFactory.js';
+import { builtinLanguages } from '@/vs/workbench/services/language/common/builtinLanguages.js';
+import { TMGrammarFactory } from '@/vs/workbench/services/textMate/common/TMGrammarFactory.js';
 
 test('built-in grammars load and tokenize nested and multiline language constructs', async () => {
     await onig.loadWASM(await Bun.file(require.resolve('vscode-oniguruma/release/onig.wasm')).arrayBuffer());

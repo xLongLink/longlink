@@ -25,7 +25,7 @@ import {
     ProgressLocation
 } from '@vswork/platform/progress/common/progress.js';
 
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     ExtHostContext,
     ExtHostProgressShape,
@@ -33,7 +33,7 @@ import {
     IProgressStepDto,
     MainContext,
     MainThreadProgressShape
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadProgress)
 export class MainThreadProgress implements MainThreadProgressShape {

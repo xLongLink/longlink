@@ -6,15 +6,15 @@
 import { IKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
 import { IMouseWheelEvent } from '@vswork/core/browser/mouseEvent.js';
 
-import { ICoordinatesConverter } from '../../common/coordinatesConverter.js';
-import { Position } from '../../common/core/position.js';
+import { ICoordinatesConverter } from '@/vs/editor/common/coordinatesConverter.js';
+import { Position } from '@/vs/editor/common/core/position.js';
 import {
     IEditorMouseEvent,
     IMouseTarget,
     IMouseTargetViewZoneData,
     IPartialEditorMouseEvent,
     MouseTargetType
-} from '../editorBrowser.js';
+} from '@/vs/editor/browser/editorBrowser.js';
 
 export interface EventCallback<T> {
     (event: T): void;

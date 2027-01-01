@@ -14,13 +14,13 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { IMenu, IMenuService } from '@vswork/platform/actions/common/actions.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { CellOutputContainer } from '../../../../../../src/vs/workbench/contrib/notebook/browser/view/cellParts/cellOutput.js';
-import { CodeCellRenderTemplate } from '../../../../../../src/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
-import { getAllOutputsText } from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/cellOutputTextHelper.js';
-import { CodeCellViewModel } from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
-import { CellKind, INotebookRendererInfo, IOutputDto } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { INotebookService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
-import { setupInstantiationService, withTestNotebook } from './testNotebookEditor.js';
+import { CellOutputContainer } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellOutput.js';
+import { CodeCellRenderTemplate } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
+import { getAllOutputsText } from '@/vs/workbench/contrib/notebook/browser/viewModel/cellOutputTextHelper.js';
+import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
+import { CellKind, INotebookRendererInfo, IOutputDto } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { setupInstantiationService, withTestNotebook } from '@web/editor/tests/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('CellOutput', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

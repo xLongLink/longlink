@@ -13,18 +13,18 @@ import { ThemeIcon } from '@vswork/core/common/themables.js';
 import type { SingleOrMany } from '@vswork/core/common/types.js';
 import { URI, UriComponents } from '@vswork/core/common/uri.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { ILogService } from '../../log/common/log.js';
-import { Registry } from '../../registry/common/platform.js';
-import { IWorkspaceFolder } from '../../workspace/common/workspace.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IWorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
 import {
     IPtyHostProcessReplayEvent,
     ISerializedCommandDetectionCapability,
     ITerminalCapabilityStore,
     type ITerminalCommand
-} from './capabilities/capabilities.js';
-import { ISerializableEnvironmentVariableCollections } from './environmentVariable.js';
-import { IGetTerminalLayoutInfoArgs, IProcessDetails, ISetTerminalLayoutInfoArgs } from './terminalProcess.js';
+} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { ISerializableEnvironmentVariableCollections } from '@/vs/platform/terminal/common/environmentVariable.js';
+import { IGetTerminalLayoutInfoArgs, IProcessDetails, ISetTerminalLayoutInfoArgs } from '@/vs/platform/terminal/common/terminalProcess.js';
 
 export const enum TerminalSettingPrefix {
     AutomationProfile = 'terminal.integrated.automationProfile.',

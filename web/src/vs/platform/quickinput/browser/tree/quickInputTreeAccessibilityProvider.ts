@@ -10,7 +10,7 @@ import { Event, IValueWithChangeEvent } from '@vswork/core/common/event.js';
 import { getCodiconAriaLabel } from '@vswork/core/common/iconLabels.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { IQuickTreeCheckboxEvent, IQuickTreeItem } from '../../common/quickInput.js';
+import { IQuickTreeCheckboxEvent, IQuickTreeItem } from '@/vs/platform/quickinput/common/quickInput.js';
 /**
  * Accessibility provider for QuickTree.
  */

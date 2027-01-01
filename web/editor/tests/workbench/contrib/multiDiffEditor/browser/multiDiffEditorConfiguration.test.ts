@@ -31,7 +31,7 @@ import {
     setMultiDiffEditorFileListPosition,
     setMultiDiffEditorFileListViewMode,
     toggleMultiDiffEditorFileList
-} from '../../../../../../src/vs/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
+} from '@/vs/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
 
 // Capture registration before configuration-registry tests clear the shared registry.
 const configurationProperties = Registry.as<IConfigurationRegistry>(

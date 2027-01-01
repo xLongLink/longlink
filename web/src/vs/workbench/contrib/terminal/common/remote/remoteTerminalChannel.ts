@@ -48,15 +48,15 @@ import {
 } from '@vswork/platform/terminal/common/terminalProcess.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { EditorResourceAccessor, SideBySideEditor } from '../../../../common/editor.js';
-import { IWorkbenchConfigurationService } from '../../../../services/configuration/common/configuration.js';
-import { IConfigurationResolverService } from '../../../../services/configurationResolver/common/configurationResolver.js';
-import { ConfigurationResolverExpression } from '../../../../services/configurationResolver/common/configurationResolverExpression.js';
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../../../services/environment/common/environmentService.js';
-import { IEnvironmentVariableService } from '../environmentVariable.js';
-import { ICompleteTerminalConfiguration } from '../terminal.js';
-import { RemoteTerminalChannelEvent, RemoteTerminalChannelRequest } from './terminal.js';
+import { EditorResourceAccessor, SideBySideEditor } from '@/vs/workbench/common/editor.js';
+import { IWorkbenchConfigurationService } from '@/vs/workbench/services/configuration/common/configuration.js';
+import { IConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';
+import { ConfigurationResolverExpression } from '@/vs/workbench/services/configurationResolver/common/configurationResolverExpression.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IEnvironmentVariableService } from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';
+import { ICompleteTerminalConfiguration } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { RemoteTerminalChannelEvent, RemoteTerminalChannelRequest } from '@/vs/workbench/contrib/terminal/common/remote/terminal.js';
 
 export { REMOTE_TERMINAL_CHANNEL_NAME } from '@vswork/platform/terminal/common/remoteTerminal.js';
 

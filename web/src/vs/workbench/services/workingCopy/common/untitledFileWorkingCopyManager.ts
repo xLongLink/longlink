@@ -12,7 +12,7 @@ import { IFileService } from '@vswork/platform/files/common/files.js';
 import { ILabelService } from '@vswork/platform/label/common/label.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { BaseFileWorkingCopyManager, IBaseFileWorkingCopyManager } from './abstractFileWorkingCopyManager.js';
+import { BaseFileWorkingCopyManager, IBaseFileWorkingCopyManager } from '@/vs/workbench/services/workingCopy/common/abstractFileWorkingCopyManager.js';
 import {
     IUntitledFileWorkingCopy,
     IUntitledFileWorkingCopyInitialContents,
@@ -20,9 +20,9 @@ import {
     IUntitledFileWorkingCopyModelFactory,
     IUntitledFileWorkingCopySaveDelegate,
     UntitledFileWorkingCopy
-} from './untitledFileWorkingCopy.js';
-import { IWorkingCopyBackupService } from './workingCopyBackup.js';
-import { IWorkingCopyService } from './workingCopyService.js';
+} from '@/vs/workbench/services/workingCopy/common/untitledFileWorkingCopy.js';
+import { IWorkingCopyBackupService } from '@/vs/workbench/services/workingCopy/common/workingCopyBackup.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
 
 export interface IUntitledFileWorkingCopySaveEvent {
     /**

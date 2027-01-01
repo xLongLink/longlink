@@ -6,9 +6,9 @@
 import { IStackArgument } from '@vswork/core/common/console.js';
 import { safeStringify } from '@vswork/core/common/objects.js';
 
-import { MainContext, MainThreadConsoleShape } from './extHost.protocol.js';
-import { IExtHostInitDataService } from './extHostInitDataService.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
+import { MainContext, MainThreadConsoleShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostInitDataService } from '@/vs/workbench/api/common/extHostInitDataService.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
 
 export abstract class AbstractExtHostConsoleForwarder {
     private readonly _mainThreadConsole: MainThreadConsoleShape;

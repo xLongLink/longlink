@@ -7,13 +7,13 @@ import { CharCode } from '@vswork/core/common/charCode.js';
 import * as strings from '@vswork/core/common/strings.js';
 import * as nls from '@vswork/core/nls.js';
 
-import { OffsetRange } from '../core/ranges/offsetRange.js';
-import { StringBuilder } from '../core/stringBuilder.js';
-import { TextDirection } from '../model.js';
-import { IViewLineTokens } from '../tokens/lineTokens.js';
-import { InlineDecorationType } from '../viewModel/inlineDecorations.js';
-import { LineDecoration, LineDecorationsNormalizer } from './lineDecorations.js';
-import { LinePart, LinePartMetadata } from './linePart.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { StringBuilder } from '@/vs/editor/common/core/stringBuilder.js';
+import { TextDirection } from '@/vs/editor/common/model.js';
+import { IViewLineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
+import { InlineDecorationType } from '@/vs/editor/common/viewModel/inlineDecorations.js';
+import { LineDecoration, LineDecorationsNormalizer } from '@/vs/editor/common/viewLayout/lineDecorations.js';
+import { LinePart, LinePartMetadata } from '@/vs/editor/common/viewLayout/linePart.js';
 
 export const enum RenderWhitespace {
     None = 0,

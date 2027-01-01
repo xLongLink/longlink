@@ -9,12 +9,12 @@ import { localize } from '@vswork/core/nls.js';
 import { chartsGreen, chartsRed, chartsYellow } from '@vswork/platform/theme/common/colorRegistry.js';
 import { asCssVariableName } from '@vswork/platform/theme/common/colorUtils.js';
 
-import { ITestingCoverageBarThresholds, TestingDisplayedCoveragePercent } from '../common/configuration.js';
-import { getTotalCoveragePercent } from '../common/testCoverage.js';
-import { TestId } from '../common/testId.js';
-import { LiveTestResult } from '../common/testResult.js';
-import { ICoverageCount } from '../common/testTypes.js';
-import { CoverageBarSource } from './testCoverageBars.js';
+import { ITestingCoverageBarThresholds, TestingDisplayedCoveragePercent } from '@/vs/workbench/contrib/testing/common/configuration.js';
+import { getTotalCoveragePercent } from '@/vs/workbench/contrib/testing/common/testCoverage.js';
+import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
+import { LiveTestResult } from '@/vs/workbench/contrib/testing/common/testResult.js';
+import { ICoverageCount } from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import { CoverageBarSource } from '@/vs/workbench/contrib/testing/browser/testCoverageBars.js';
 
 export const percent = (cc: ICoverageCount) => clamp(cc.total === 0 ? 1 : cc.covered / cc.total, 0, 1);
 

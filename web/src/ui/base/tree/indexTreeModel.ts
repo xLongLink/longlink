@@ -10,7 +10,7 @@ import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Emitter, Event, EventBufferer } from '@vswork/core/common/event.js';
 import { Iterable } from '@vswork/core/common/iterator.js';
 import { MicrotaskDelay } from '@vswork/core/common/symbols.js';
-import { IIdentityProvider } from '../list/list.js';
+import { IIdentityProvider } from '@/ui/base/list/list.js';
 import {
     ICollapseStateChangeEvent,
     ITreeElement,
@@ -22,7 +22,7 @@ import {
     ITreeNode,
     TreeError,
     TreeVisibility
-} from './tree.js';
+} from '@/ui/base/tree/tree.js';
 
 // Exported for tests
 export interface IIndexTreeNode<T, TFilterData = void> extends ITreeNode<T, TFilterData> {

@@ -6,7 +6,7 @@
 import { RunOnceScheduler } from '@vswork/core/common/async.js';
 import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { AccessibilitySignal, IAccessibilitySignalService } from './accessibilitySignalService.js';
+import { AccessibilitySignal, IAccessibilitySignalService } from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
 
 const PROGRESS_SIGNAL_LOOP_DELAY = 5000;
 

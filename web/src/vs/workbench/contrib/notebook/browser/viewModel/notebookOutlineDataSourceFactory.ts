@@ -6,8 +6,8 @@
 import { type IReference, ReferenceCollection } from '@vswork/core/common/lifecycle.js';
 import { createDecorator, IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import type { INotebookEditor } from '../notebookBrowser.js';
-import { NotebookCellOutlineDataSource } from './notebookOutlineDataSource.js';
+import type { INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookCellOutlineDataSource } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineDataSource.js';
 
 class NotebookCellOutlineDataSourceReferenceCollection extends ReferenceCollection<NotebookCellOutlineDataSource> {
     constructor(

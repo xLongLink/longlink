@@ -5,8 +5,8 @@
 
 import * as nls from '@vswork/core/nls.js';
 
-import { registerColor } from '../colorUtils.js';
-import { chartsBlue, chartsGreen, chartsOrange, chartsPurple, chartsRed, chartsYellow } from './chartsColors.js';
+import { registerColor } from '@/vs/platform/theme/common/colorUtils.js';
+import { chartsBlue, chartsGreen, chartsOrange, chartsPurple, chartsRed, chartsYellow } from '@/vs/platform/theme/common/colors/chartsColors.js';
 
 export const confettiColor1 = registerColor(
     'confetti.color1',

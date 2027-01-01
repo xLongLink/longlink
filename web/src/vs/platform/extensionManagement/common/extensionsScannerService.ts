@@ -23,7 +23,7 @@ import Severity from '@vswork/core/common/severity.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { IEnvironmentService } from '../../environment/common/environment.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
 import {
     ExtensionIdentifier,
     ExtensionIdentifierMap,
@@ -36,15 +36,15 @@ import {
     parseEnabledApiProposalNames,
     TargetPlatform,
     UNDEFINED_PUBLISHER
-} from '../../extensions/common/extensions.js';
-import { validateExtensionManifest } from '../../extensions/common/extensionValidator.js';
-import { FileOperationResult, IFileService, toFileOperationResult } from '../../files/common/files.js';
-import { createDecorator, IInstantiationService } from '../../instantiation/common/instantiation.js';
-import { ILogService } from '../../log/common/log.js';
-import { IProductService } from '../../product/common/productService.js';
-import { IUriIdentityService } from '../../uriIdentity/common/uriIdentity.js';
-import { IUserDataProfile, IUserDataProfilesService } from '../../userDataProfile/common/userDataProfile.js';
-import { IProductVersion, Metadata } from './extensionManagement.js';
+} from '@/vs/platform/extensions/common/extensions.js';
+import { validateExtensionManifest } from '@/vs/platform/extensions/common/extensionValidator.js';
+import { FileOperationResult, IFileService, toFileOperationResult } from '@/vs/platform/files/common/files.js';
+import { createDecorator, IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUserDataProfile, IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { IProductVersion, Metadata } from '@/vs/platform/extensionManagement/common/extensionManagement.js';
 import {
     areSameExtensions,
     asExtensionError,
@@ -53,15 +53,15 @@ import {
     getExtensionId,
     getGalleryExtensionId,
     isRecord
-} from './extensionManagementUtil.js';
-import { localizeManifest } from './extensionNls.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagementUtil.js';
+import { localizeManifest } from '@/vs/platform/extensionManagement/common/extensionNls.js';
 import {
     ExtensionsProfileScanningError,
     ExtensionsProfileScanningErrorCode,
     IExtensionsProfileScannerService,
     IProfileExtensionsScanOptions,
     IScannedProfileExtension
-} from './extensionsProfileScannerService.js';
+} from '@/vs/platform/extensionManagement/common/extensionsProfileScannerService.js';
 
 export type ManifestMetadata = Partial<{ targetPlatform: TargetPlatform; installedTimestamp: number; size: number }>;
 

@@ -32,14 +32,14 @@ import {
     FocusRightGroup,
     MoveGroupLeftAction,
     MoveGroupRightAction
-} from '../../../../../../src/vs/workbench/browser/parts/editor/editorActions.js';
-import { ChordRepeatContext } from '../../../../../../src/vs/workbench/common/contextkeys.js';
+} from '@/vs/workbench/browser/parts/editor/editorActions.js';
+import { ChordRepeatContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     endKeybindingRepeatOnInput,
     WorkbenchKeybindingService
-} from '../../../../../../src/vs/workbench/services/keybinding/browser/keybindingService.js';
-import { FallbackKeyboardMapper } from '../../../../../../src/vs/workbench/services/keybinding/common/fallbackKeyboardMapper.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
+} from '@/vs/workbench/services/keybinding/browser/keybindingService.js';
+import { FallbackKeyboardMapper } from '@/vs/workbench/services/keybinding/common/fallbackKeyboardMapper.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('Keybinding repeat', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

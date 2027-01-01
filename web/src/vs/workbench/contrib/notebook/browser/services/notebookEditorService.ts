@@ -10,8 +10,8 @@ import { URI } from '@vswork/core/common/uri.js';
 import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
 import { createDecorator, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { INotebookEditor, INotebookEditorCreationOptions } from '../notebookBrowser.js';
-import { NotebookEditorWidget } from '../notebookEditorWidget.js';
+import { INotebookEditor, INotebookEditorCreationOptions } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
 
 export const INotebookEditorService = createDecorator<INotebookEditorService>('INotebookEditorWidgetService');
 

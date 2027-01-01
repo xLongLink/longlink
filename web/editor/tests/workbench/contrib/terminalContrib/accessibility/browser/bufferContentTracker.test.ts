@@ -25,15 +25,15 @@ import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeS
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import type { Terminal } from '@xterm/xterm';
 
-import { ITerminalConfigurationService } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
-import { TerminalConfigurationService } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/terminalConfigurationService.js';
-import { writeP } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/terminalTestHelpers.js';
-import { XtermTerminal } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal.js';
-import { ITerminalConfiguration } from '../../../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
-import { BufferContentTracker } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/accessibility/browser/bufferContentTracker.js';
-import { ILifecycleService } from '../../../../../../../src/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { TestLayoutService, TestLifecycleService } from '../../../../browser/workbenchTestServices.js';
-import { TestLoggerService } from '../../../../common/workbenchTestServices.js';
+import { ITerminalConfigurationService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalConfigurationService } from '@/vs/workbench/contrib/terminal/browser/terminalConfigurationService.js';
+import { writeP } from '@/vs/workbench/contrib/terminal/browser/terminalTestHelpers.js';
+import { XtermTerminal } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal.js';
+import { ITerminalConfiguration } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { BufferContentTracker } from '@/vs/workbench/contrib/terminalContrib/accessibility/browser/bufferContentTracker.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { TestLayoutService, TestLifecycleService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { TestLoggerService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 const defaultTerminalConfig: Partial<ITerminalConfiguration> = {
     fontFamily: 'monospace',

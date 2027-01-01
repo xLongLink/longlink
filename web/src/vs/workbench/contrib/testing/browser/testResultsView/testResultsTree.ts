@@ -39,23 +39,23 @@ import { IProgressService } from '@vswork/platform/progress/common/progress.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { widgetClose } from '@vswork/platform/theme/common/iconRegistry.js';
 
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
-import { TestCommandId, Testing } from '../../common/constants.js';
-import { ITestCoverageService } from '../../common/testCoverageService.js';
-import { ITestExplorerFilterState } from '../../common/testExplorerFilterState.js';
-import { TestId } from '../../common/testId.js';
-import { TestingContextKeys } from '../../common/testingContextKeys.js';
-import { cmpPriority, isFailedState } from '../../common/testingStates.js';
-import { buildTestUri, TestUriType } from '../../common/testingUri.js';
-import { ITestProfileService } from '../../common/testProfileService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { TestCommandId, Testing } from '@/vs/workbench/contrib/testing/common/constants.js';
+import { ITestCoverageService } from '@/vs/workbench/contrib/testing/common/testCoverageService.js';
+import { ITestExplorerFilterState } from '@/vs/workbench/contrib/testing/common/testExplorerFilterState.js';
+import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
+import { TestingContextKeys } from '@/vs/workbench/contrib/testing/common/testingContextKeys.js';
+import { cmpPriority, isFailedState } from '@/vs/workbench/contrib/testing/common/testingStates.js';
+import { buildTestUri, TestUriType } from '@/vs/workbench/contrib/testing/common/testingUri.js';
+import { ITestProfileService } from '@/vs/workbench/contrib/testing/common/testProfileService.js';
 import {
     ITestResult,
     ITestRunTaskResults,
     LiveTestResult,
     maxCountPriority,
     TestResultItemChangeReason
-} from '../../common/testResult.js';
-import { ITestResultService } from '../../common/testResultService.js';
+} from '@/vs/workbench/contrib/testing/common/testResult.js';
+import { ITestResultService } from '@/vs/workbench/contrib/testing/common/testResultService.js';
 import {
     InternalTestItem,
     IRichLocation,
@@ -66,10 +66,10 @@ import {
     TestResultState,
     testResultStateToContextValues,
     TestRunProfileBitset
-} from '../../common/testTypes.js';
-import { getTestItemContextOverlay } from '../explorerProjections/testItemContextOverlay.js';
-import * as icons from '../icons.js';
-import { renderTestMessageAsText } from '../testMessageColorizer.js';
+} from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import { getTestItemContextOverlay } from '@/vs/workbench/contrib/testing/browser/explorerProjections/testItemContextOverlay.js';
+import * as icons from '@/vs/workbench/contrib/testing/browser/icons.js';
+import { renderTestMessageAsText } from '@/vs/workbench/contrib/testing/browser/testMessageColorizer.js';
 import {
     getMessageArgs,
     InspectSubject,
@@ -77,7 +77,7 @@ import {
     MessageSubject,
     TaskSubject,
     TestOutputSubject
-} from './testResultsSubject.js';
+} from '@/vs/workbench/contrib/testing/browser/testResultsView/testResultsSubject.js';
 
 interface ITreeElement {
     type: string;
