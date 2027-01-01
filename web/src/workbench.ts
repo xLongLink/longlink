@@ -17,12 +17,12 @@ async function loadEngine(): Promise<Engine> {
         style.onerror = () => reject(new Error('Could not load the workbench stylesheet.'));
         document.head.append(style);
     });
-    const [mod] = await Promise.all([
-        import(out + 'nls.messages.js').then(
-            (): Promise<unknown> => import(out + 'vs/workbench/workbench.web.main.internal.js')
-        ),
-        styles
-    ]);
+    async function loadWorkbench(): Promise<unknown> {
+        // Only production replaces inline messages with localization table indices.
+        if (!import.meta.hot) await import(out + 'nls.messages.js');
+        return import(out + 'vs/workbench/workbench.web.main.internal.js');
+    }
+    const [mod] = await Promise.all([loadWorkbench(), styles]);
     if (
         !mod ||
         typeof mod !== 'object' ||
