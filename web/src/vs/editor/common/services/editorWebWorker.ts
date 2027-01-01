@@ -46,7 +46,6 @@ import {
     IStringDiffChange,
     noPackageDiffComputer
 } from '@/vs/editor/common/services/diffTiming.js';
-import { createMonacoBaseAPI } from '@/vs/editor/common/services/editorBaseApi.js';
 import {
     DiffAlgorithmName,
     IDiffComputationResult,
@@ -64,17 +63,6 @@ export interface IMirrorModel extends IMirrorTextModel {
     readonly uri: URI;
     readonly version: number;
     getValue(): string;
-}
-
-export interface IWorkerContext<H = NonNullable<unknown>> {
-    /**
-     * A proxy to the main thread host object.
-     */
-    host: H;
-    /**
-     * Get all available mirror models in this worker.
-     */
-    getMirrorModels(): IMirrorModel[];
 }
 
 /**
@@ -103,8 +91,6 @@ export class EditorWorker implements IDisposable, IWorkerTextModelSyncChannelSer
     private _packageDiffComputer: Promise<IPackageDiffComputer | undefined> | undefined;
     private _loadedPackageDiffComputer: IPackageDiffComputer | undefined;
     private _packageDiffComputerFailed = false;
-
-    constructor(private readonly _foreignModule: unknown = null) {}
 
     dispose(): void {}
 
@@ -772,34 +758,6 @@ export class EditorWorker implements IDisposable, IWorkerTextModelSyncChannelSer
             return result;
         });
     }
-
-    // ---- BEGIN foreign module support --------------------------------------------------------------------------
-
-    // foreign method request
-    public $fmr(method: string, args: unknown[]): Promise<unknown> {
-        return asPromise(() => {
-            const target = this._foreignModule;
-            const handler: unknown =
-                target && (typeof target === 'object' || typeof target === 'function')
-                    ? Reflect.get(target, method)
-                    : undefined;
-            if (typeof handler !== 'function') {
-                throw new Error('Missing requestHandler or method: ' + method);
-            }
-            const result: unknown = Reflect.apply(handler, target, args);
-            return result;
-        });
-    }
-
-    // ---- END foreign module support --------------------------------------------------------------------------
-}
-
-// This is only available in a Web Worker
-declare function importScripts(...urls: string[]): void;
-
-if (typeof importScripts === 'function') {
-    // Running in a web worker
-    globalThis.monaco = createMonacoBaseAPI();
 }
 
 function resolveLinesDiffComputer(algorithm: DiffAlgorithmName): ILinesDiffComputer | Promise<ILinesDiffComputer> {

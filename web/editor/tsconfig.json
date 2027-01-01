@@ -15,7 +15,6 @@
     "../src/client.ts",
     "../src/discovery.ts",
     "../src/vs/workbench/workbench.web.main.internal.ts",
-    "../src/vs/editor/monaco.d.ts",
     "../src/vs/base/**/*.d.ts",
     "../src/vs/workbench/**/*.d.ts",
     "tests/*.ts",

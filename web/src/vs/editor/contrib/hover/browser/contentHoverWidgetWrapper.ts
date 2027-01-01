@@ -17,7 +17,7 @@ import { ICodeEditor, IEditorMouseEvent, MouseTargetType } from '@/vs/editor/bro
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { Range } from '@/vs/editor/common/core/range.js';
 import { TokenizationRegistry } from '@/vs/editor/common/languages.js';
-import { HoverVerbosityAction } from '@/vs/editor/common/standalone/standaloneEnums.js';
+import { HoverVerbosityAction } from '@/vs/editor/common/languages.js';
 import { ContentHoverComputer, ContentHoverComputerOptions } from '@/vs/editor/contrib/hover/browser/contentHoverComputer.js';
 import { RenderedContentHover } from '@/vs/editor/contrib/hover/browser/contentHoverRendered.js';
 import { ContentHoverResult } from '@/vs/editor/contrib/hover/browser/contentHoverTypes.js';

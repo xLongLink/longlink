@@ -282,7 +282,9 @@ export class GuidesTextModelPart extends TextModelPart implements IGuidesTextMod
                     ? // We don't need to query the brackets again if the cursor is in the viewport
                       bracketPairs
                     : this.textModel.bracketPairs.getBracketPairsInRange(Range.fromPositions(activePosition)).toArray()
-            ).filter((bp) => Range.strictContainsPosition(bp.range, activePosition));
+            ).filter(({ range }) =>
+                range.getStartPosition().isBefore(activePosition) && Position.isBefore(activePosition, range.getEndPosition())
+            );
 
             activeBracketPairRange = bracketsContainingActivePosition.findLast(
                 (i) => includeSingleLinePairs || i.range.startLineNumber !== i.range.endLineNumber

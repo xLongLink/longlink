@@ -7,4 +7,4 @@ import { bootstrapWebWorker } from '@/vs/base/common/worker/webWorkerBootstrap.j
 
 import { EditorWorker } from '@/vs/editor/common/services/editorWebWorker.js';
 
-bootstrapWebWorker(() => new EditorWorker(null));
+bootstrapWebWorker(() => new EditorWorker());
