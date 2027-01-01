@@ -86,7 +86,6 @@ import '@/vs/workbench/services/extensionManagement/common/extensionFeaturesMana
 import '@/vs/workbench/services/notification/common/notificationService.js';
 import '@/vs/workbench/services/userDataProfile/browser/userDataProfileImportExportService.js';
 import '@/vs/workbench/services/userDataProfile/browser/userDataProfileManagement.js';
-import '@/vs/workbench/services/userDataProfile/common/remoteUserDataProfiles.js';
 import '@/vs/workbench/services/terminal/common/embedderTerminalService.js';
 import '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
 import '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
@@ -262,9 +261,6 @@ import '@/vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution.js
 
 // Commands
 import '@/vs/workbench/contrib/commands/common/commands.contribution.js';
-
-// Comments
-import '@/vs/workbench/contrib/comments/browser/comments.contribution.js';
 
 // URL Support
 import '@/vs/workbench/contrib/url/browser/url.contribution.js';

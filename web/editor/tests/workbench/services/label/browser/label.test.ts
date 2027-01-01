@@ -29,7 +29,6 @@ import {
     TestEnvironmentService,
     TestLifecycleService,
     TestPathService,
-    TestRemoteAgentService
 } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 import { TestContextService, TestStorageService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
@@ -49,7 +48,6 @@ suite('URI Label', () => {
             TestEnvironmentService,
             new TestContextService(),
             new TestPathService(URI.file('/foobar')),
-            new TestRemoteAgentService(),
             storageService,
             new TestLifecycleService(),
             uriIdentityService
@@ -219,7 +217,6 @@ suite('URI Label', () => {
                 TestEnvironmentService,
                 new TestContextService(),
                 new TestPathService(),
-                new TestRemoteAgentService(),
                 store.add(new TestStorageService()),
                 store.add(new TestLifecycleService()),
                 { _serviceBrand: undefined, extUri: resources.extUriIgnorePathCase, asCanonicalUri: (uri) => uri }
@@ -256,7 +253,6 @@ suite('URI Label', () => {
                 TestEnvironmentService,
                 new TestContextService(),
                 new TestPathService(),
-                new TestRemoteAgentService(),
                 store.add(new TestStorageService()),
                 store.add(new TestLifecycleService()),
                 { _serviceBrand: undefined, extUri: resources.extUriIgnorePathCase, asCanonicalUri: (uri) => uri }
@@ -299,7 +295,6 @@ suite('URI Label', () => {
                 TestEnvironmentService,
                 new TestContextService(),
                 new TestPathService(),
-                new TestRemoteAgentService(),
                 store.add(new TestStorageService()),
                 store.add(new TestLifecycleService()),
                 {
@@ -759,7 +754,6 @@ suite('multi-root workspace', () => {
                     ])
                 ),
                 new TestPathService(),
-                new TestRemoteAgentService(),
                 disposables.add(new TestStorageService()),
                 disposables.add(new TestLifecycleService()),
                 uriIdentityService
@@ -878,7 +872,6 @@ suite('multi-root workspace', () => {
                     ])
                 ),
                 new TestPathService(undefined, rootFolder.scheme),
-                new TestRemoteAgentService(),
                 disposables.add(new TestStorageService()),
                 disposables.add(new TestLifecycleService()),
                 uriIdentityService
@@ -910,7 +903,6 @@ suite('workspace at FSP root', () => {
                 ])
             ),
             new TestPathService(),
-            new TestRemoteAgentService(),
             new TestStorageService(),
             new TestLifecycleService(),
             uriIdentityService
@@ -992,7 +984,6 @@ suite('workspace label decorator', () => {
                 TestEnvironmentService,
                 new TestContextService(),
                 new TestPathService(),
-                new TestRemoteAgentService(),
                 disposables.add(new TestStorageService()),
                 disposables.add(new TestLifecycleService()),
                 uriIdentityService
@@ -1096,7 +1087,6 @@ suite('workspace label decorator', () => {
                 TestEnvironmentService,
                 new AgentsModeContextService(),
                 new TestPathService(),
-                new TestRemoteAgentService(),
                 disposables.add(new TestStorageService()),
                 disposables.add(new TestLifecycleService()),
                 uriIdentityService
@@ -1156,7 +1146,6 @@ suite('workspace label decorator', () => {
                 TestEnvironmentService,
                 new AgentsModeContextService(),
                 new TestPathService(),
-                new TestRemoteAgentService(),
                 disposables.add(new TestStorageService()),
                 disposables.add(new TestLifecycleService()),
                 uriIdentityService

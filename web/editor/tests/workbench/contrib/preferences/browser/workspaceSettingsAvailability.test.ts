@@ -35,8 +35,7 @@ import { CONTEXT_HAS_WORKSPACE_SETTINGS } from '@/vs/workbench/contrib/preferenc
 import { IJSONEditingService } from '@/vs/workbench/services/configuration/common/jsonEditing.js';
 import { PreferencesService } from '@/vs/workbench/services/preferences/browser/preferencesService.js';
 import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
-import { TestRemoteAgentService, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 import { TestJSONEditingService } from '@web/editor/tests/workbench/services/configuration/common/testServices.js';
 
 suite('WorkspaceSettingsAvailabilityContribution', () => {
@@ -76,7 +75,6 @@ suite('WorkspaceSettingsAvailabilityContribution', () => {
         testInstantiationService.stub(IContextKeyService, contextKeyService);
         testInstantiationService.stub(INotificationService, new RecordingNotificationService());
         testInstantiationService.stub(IJSONEditingService, TestJSONEditingService);
-        testInstantiationService.stub(IRemoteAgentService, TestRemoteAgentService);
         testInstantiationService.stub(ICommandService, TestCommandService);
         testInstantiationService.stub(IURLService, { registerHandler: () => ({ dispose: () => {} }) });
         const collection = new ServiceCollection();

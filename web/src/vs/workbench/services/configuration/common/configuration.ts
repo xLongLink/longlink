@@ -115,12 +115,6 @@ export interface IWorkbenchConfigurationService extends IConfigurationService {
     readonly onDidChangeRestrictedSettings: Event<RestrictedSettings>;
 
     /**
-     * A promise that resolves when the remote configuration is loaded in a remote window.
-     * The promise is resolved immediately if the window is not remote.
-     */
-    whenRemoteConfigurationLoaded(): Promise<void>;
-
-    /**
      * Initialize configuration service for the given workspace
      * @param arg workspace Identifier
      */

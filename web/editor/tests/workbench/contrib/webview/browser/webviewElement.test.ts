@@ -17,7 +17,6 @@ import { errorHandler, setUnexpectedErrorHandler } from '@/vs/base/common/errors
 import { Event, setGlobalLeakWarningThreshold } from '@/vs/base/common/event.js';
 import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
 import { Schemas } from '@/vs/base/common/network.js';
-import { OperatingSystem } from '@/vs/base/common/platform.js';
 import { newWriteableStream, WriteableStream } from '@/vs/base/common/stream.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
@@ -37,7 +36,6 @@ import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryF
 import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
 import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
 import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IRemoteAgentEnvironment } from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
 import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 import { MockContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
@@ -57,10 +55,6 @@ import {
     webviewRootResourceAuthority
 } from '@/vs/workbench/contrib/webview/common/webview.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import {
-    IRemoteAgentConnection,
-    IRemoteAgentService
-} from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { TestFileService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('WebviewElement', () => {
@@ -130,10 +124,6 @@ suite('WebviewElement', () => {
         instantiationService.stub(INotificationService, { error: errorNotification });
         instantiationService.stub(IWorkbenchEnvironmentService, {});
         instantiationService.stub(ILogService, store.add(new NullLogService()));
-        instantiationService.stub(IRemoteAgentService, {
-            getConnection: () => null,
-            getEnvironment: () => Promise.resolve(null)
-        });
         instantiationService.stub(IAccessibilityService, {
             onDidChangeReducedMotion: Event.None,
             onDidChangeScreenReaderOptimized: Event.None,
@@ -643,23 +633,10 @@ suite('WebviewElement', () => {
 
     suite('remote resource loading', () => {
         async function loadRemoteResource(
-            connectionAuthority: string | null,
-            os: OperatingSystem | null,
             root: URI,
             resource: URI
         ) {
             const { webview, instantiationService, port } = await createWebview();
-            const remoteAgentService = instantiationService.get(IRemoteAgentService);
-            sinon
-                .stub(remoteAgentService, 'getConnection')
-                .returns(
-                    connectionAuthority === null
-                        ? null
-                        : upcastPartial<IRemoteAgentConnection>({ remoteAuthority: connectionAuthority })
-                );
-            const getEnvironment = sinon
-                .stub(remoteAgentService, 'getEnvironment')
-                .resolves(os === null ? null : upcastPartial<IRemoteAgentEnvironment>({ os }));
             const fileService = store.add(new TestFileService());
             instantiationService.stub(IFileService, fileService);
             instantiationService.stub(IUriIdentityService, store.add(new UriIdentityService(fileService)));
@@ -694,94 +671,15 @@ suite('WebviewElement', () => {
             }
             return {
                 status: result.status,
-                environmentRequests: getEnvironment.callCount,
                 readResources: readFileStream.getCalls().map((call) => call.args[0].toString())
             };
         }
 
-        for (const { authority, os } of [
-            { authority: 'wsl+Ubuntu', os: OperatingSystem.Linux },
-            { authority: 'wsl+Ubuntu-24.04', os: OperatingSystem.Linux },
-            { authority: 'wsl+Ubuntu-26.04', os: OperatingSystem.Linux },
-            { authority: 'wsl+FedoraLinux-44', os: OperatingSystem.Linux },
-            { authority: 'wsl+ubuntu', os: OperatingSystem.Linux },
-            { authority: 'ssh-remote+WindowsHost', os: OperatingSystem.Windows },
-            { authority: 'ssh-remote+MacHost', os: OperatingSystem.Macintosh }
-        ]) {
-            test(`loads resources from ${authority} after the browser normalizes the hostname`, async () => {
-                const root = URI.from({
-                    scheme: Schemas.vscodeRemote,
-                    authority,
-                    path: os === OperatingSystem.Windows ? '/c:/Project' : '/home/user/Project'
-                });
-                const resource = URI.joinPath(root, 'media', 'Index.js');
-
-                assert.deepStrictEqual(await loadRemoteResource(authority, os, root, resource), {
-                    status: 200,
-                    environmentRequests: 1,
-                    readResources: [
-                        URI.from({
-                            scheme: Schemas.vscodeRemote,
-                            authority: authority.toLowerCase(),
-                            path: '/vscode-resource',
-                            query: JSON.stringify({ requestResourcePath: resource.path })
-                        }).toString()
-                    ]
-                });
-            });
-        }
-
         const root = URI.from({ scheme: Schemas.vscodeRemote, authority: 'wsl+ubuntu', path: '/home/user/Project' });
         const resource = URI.joinPath(root, 'media', 'Index.js');
-        for (const testCase of [
-            {
-                name: 'a different connection authority',
-                authority: 'wsl+debian',
-                os: OperatingSystem.Linux,
-                root,
-                resource,
-                environmentRequests: 0
-            },
-            {
-                name: 'no remote connection',
-                authority: null,
-                os: OperatingSystem.Linux,
-                root,
-                resource,
-                environmentRequests: 0
-            },
-            {
-                name: 'an unknown remote OS',
-                authority: root.authority,
-                os: null,
-                root,
-                resource,
-                environmentRequests: 1
-            },
-            {
-                name: 'a different root authority',
-                authority: root.authority,
-                os: OperatingSystem.Linux,
-                root: root.with({ authority: 'wsl+debian' }),
-                resource,
-                environmentRequests: 1
-            },
-            {
-                name: 'a path outside the allowed root',
-                authority: root.authority,
-                os: OperatingSystem.Linux,
-                root,
-                resource: resource.with({ path: '/home/user/Other/Index.js' }),
-                environmentRequests: 1
-            }
-        ]) {
-            test(`denies resources with ${testCase.name}`, async () => {
-                assert.deepStrictEqual(
-                    await loadRemoteResource(testCase.authority, testCase.os, testCase.root, testCase.resource),
-                    { status: 401, environmentRequests: testCase.environmentRequests, readResources: [] }
-                );
-            });
-        }
+        test('denies unsupported remote resources before reading files', async () => {
+            assert.deepStrictEqual(await loadRemoteResource(root, resource), { status: 401, readResources: [] });
+        });
     });
 
     async function createResourceWebview(platform = 'electron') {

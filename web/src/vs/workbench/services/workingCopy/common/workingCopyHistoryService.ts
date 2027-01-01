@@ -4,10 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { distinct } from '@/vs/base/common/arrays.js';
-import { DeferredPromise, Limiter, RunOnceScheduler } from '@/vs/base/common/async.js';
+import { Limiter, RunOnceScheduler } from '@/vs/base/common/async.js';
 import { VSBuffer } from '@/vs/base/common/buffer.js';
 import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { Emitter, Event } from '@/vs/base/common/event.js';
 import { indexOfPath, randomPath } from '@/vs/base/common/extpath.js';
 import { hash } from '@/vs/base/common/hash.js';
@@ -32,7 +31,6 @@ import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/c
 import { SaveSource, SaveSourceRegistry } from '@/vs/workbench/common/editor.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { ILifecycleService, WillShutdownEvent } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import {
     IWorkingCopyHistoryEntry,
     IWorkingCopyHistoryEntryDescriptor,
@@ -642,7 +640,6 @@ export abstract class WorkingCopyHistoryService extends Disposable implements IW
     private readonly _onDidRemoveEntries = this._register(new Emitter<void>());
     readonly onDidRemoveEntries = this._onDidRemoveEntries.event;
 
-    private readonly localHistoryHome = new DeferredPromise<URI>();
 
     protected readonly models = new ResourceMap<WorkingCopyHistoryModel>((resource) =>
         this.uriIdentityService.extUri.getComparisonKey(resource)
@@ -650,8 +647,6 @@ export abstract class WorkingCopyHistoryService extends Disposable implements IW
 
     constructor(
         @IFileService protected readonly fileService: IFileService,
-        @IRemoteAgentService
-        protected readonly remoteAgentService: IRemoteAgentService,
         @IWorkbenchEnvironmentService
         protected readonly environmentService: IWorkbenchEnvironmentService,
         @IUriIdentityService
@@ -663,30 +658,7 @@ export abstract class WorkingCopyHistoryService extends Disposable implements IW
     ) {
         super();
 
-        this.resolveLocalHistoryHome()?.catch(onUnexpectedError);
     }
-
-    private async resolveLocalHistoryHome(): Promise<void> {
-        let historyHome: URI | undefined = undefined;
-
-        // Prefer history to be stored in the remote if we are connected to a remote
-        try {
-            const remoteEnv = await this.remoteAgentService.getEnvironment();
-            if (remoteEnv) {
-                historyHome = remoteEnv.localHistoryHome;
-            }
-        } catch (error) {
-            this.logService.trace(String(error)); // ignore and fallback to local
-        }
-
-        // But fallback to local if there is no remote
-        if (!historyHome) {
-            historyHome = this.environmentService.localHistoryHome;
-        }
-
-        void this.localHistoryHome.complete(historyHome);
-    }
-
     async moveEntries(source: URI, target: URI): Promise<URI[]> {
         const limiter = new Limiter<URI>(MAX_PARALLEL_HISTORY_IO_OPS);
         const promises: Promise<URI>[] = [];
@@ -792,7 +764,7 @@ export abstract class WorkingCopyHistoryService extends Disposable implements IW
     }
 
     async removeAll(token: CancellationToken): Promise<void> {
-        const historyHome = await this.localHistoryHome.p;
+        const historyHome = this.environmentService.localHistoryHome;
         if (token.isCancellationRequested) {
             return;
         }
@@ -818,7 +790,7 @@ export abstract class WorkingCopyHistoryService extends Disposable implements IW
     }
 
     async getAll(token: CancellationToken): Promise<readonly URI[]> {
-        const historyHome = await this.localHistoryHome.p;
+        const historyHome = this.environmentService.localHistoryHome;
         if (token.isCancellationRequested) {
             return [];
         }
@@ -877,7 +849,7 @@ export abstract class WorkingCopyHistoryService extends Disposable implements IW
     }
 
     private async getModel(resource: URI): Promise<WorkingCopyHistoryModel> {
-        const historyHome = await this.localHistoryHome.p;
+        const historyHome = this.environmentService.localHistoryHome;
 
         let model = this.models.get(resource);
         if (!model) {
@@ -918,7 +890,6 @@ export class NativeWorkingCopyHistoryService extends WorkingCopyHistoryService {
 
     constructor(
         @IFileService fileService: IFileService,
-        @IRemoteAgentService remoteAgentService: IRemoteAgentService,
         @IWorkbenchEnvironmentService
         environmentService: IWorkbenchEnvironmentService,
         @IUriIdentityService uriIdentityService: IUriIdentityService,
@@ -929,7 +900,6 @@ export class NativeWorkingCopyHistoryService extends WorkingCopyHistoryService {
     ) {
         super(
             fileService,
-            remoteAgentService,
             environmentService,
             uriIdentityService,
             labelService,

@@ -185,70 +185,6 @@ export interface MainThreadCommandsShape extends IDisposable {
     $getCommands(): Promise<string[]>;
 }
 
-export interface CommentProviderFeatures {
-    reactionGroup?: languages.CommentReaction[];
-    reactionHandler?: boolean;
-    options?: languages.CommentOptions;
-}
-
-export interface CommentChanges {
-    readonly uniqueIdInThread: number;
-    readonly body: string | IMarkdownString;
-    readonly userName: string;
-    readonly userIconPath?: UriComponents;
-    readonly contextValue?: string;
-    readonly commentReactions?: languages.CommentReaction[];
-    readonly label?: string;
-    readonly mode?: languages.CommentMode;
-    readonly state?: languages.CommentState;
-    readonly timestamp?: string;
-}
-
-export type CommentThreadChanges<T = IRange> = Partial<{
-    range: T | undefined;
-    label: string;
-    contextValue: string | null;
-    comments: CommentChanges[];
-    collapseState: languages.CommentThreadCollapsibleState;
-    canReply: boolean | languages.CommentAuthorInformation;
-    state: languages.CommentThreadState;
-    applicability: languages.CommentThreadApplicability;
-    isTemplate: boolean;
-}>;
-
-export interface MainThreadCommentsShape extends IDisposable {
-    $registerCommentController(handle: number, id: string, label: string, extensionId: string): void;
-    $unregisterCommentController(handle: number): void;
-    $updateCommentControllerFeatures(handle: number, features: CommentProviderFeatures): void;
-    $createCommentThread(
-        handle: number,
-        commentThreadHandle: number,
-        threadId: string,
-        resource: UriComponents,
-        range: IRange | ICellRange | undefined,
-        comments: languages.Comment[],
-        extensionId: ExtensionIdentifier,
-        isTemplate: boolean,
-        editorId?: string
-    ): languages.CommentThread<IRange | ICellRange> | undefined;
-    $updateCommentThread(
-        handle: number,
-        commentThreadHandle: number,
-        threadId: string,
-        resource: UriComponents,
-        changes: CommentThreadChanges
-    ): void;
-    $deleteCommentThread(handle: number, commentThreadHandle: number): void;
-    $updateCommentingRanges(handle: number, resourceHints?: languages.CommentingRangeResourceHint): void;
-    $revealCommentThread(
-        handle: number,
-        commentThreadHandle: number,
-        commentUniqueIdInThread: number,
-        options: languages.CommentThreadRevealOptions
-    ): Promise<void>;
-    $hideCommentThread(handle: number, commentThreadHandle: number): void | Promise<void>;
-}
-
 export interface AuthenticationForceNewSessionOptions {
     detail?: string;
     sessionToRecreate?: AuthenticationSession;
@@ -3531,38 +3467,6 @@ export interface ExtHostProgressShape {
     $acceptProgressCanceled(handle: number): void;
 }
 
-export interface ExtHostCommentsShape {
-    $createCommentThreadTemplate(
-        commentControllerHandle: number,
-        uriComponents: UriComponents,
-        range: IRange | undefined,
-        editorId?: string
-    ): Promise<void>;
-    $updateCommentThreadTemplate(commentControllerHandle: number, threadHandle: number, range: IRange): Promise<void>;
-    $updateCommentThread(
-        commentControllerHandle: number,
-        threadHandle: number,
-        changes: CommentThreadChanges
-    ): Promise<void>;
-    $deleteCommentThread(commentControllerHandle: number, commentThreadHandle: number): void;
-    $provideCommentingRanges(
-        commentControllerHandle: number,
-        uriComponents: UriComponents,
-        token: CancellationToken
-    ): Promise<{ ranges: IRange[]; fileComments: boolean } | undefined>;
-    $toggleReaction(
-        commentControllerHandle: number,
-        threadHandle: number,
-        uri: UriComponents,
-        comment: languages.Comment,
-        reaction: languages.CommentReaction
-    ): Promise<void>;
-    $setActiveComment(
-        controllerHandle: number,
-        commentInfo: { commentThreadHandle: number; uniqueIdInThread?: number } | undefined
-    ): Promise<void>;
-}
-
 export interface INotebookSelectionChangeEvent {
     selections: ICellRange[];
 }
@@ -3930,7 +3834,6 @@ export const MainContext = {
     MainThreadGitExtension: createProxyIdentifier<MainThreadGitExtensionShape>('MainThreadGitExtension'),
     MainThreadClipboard: createProxyIdentifier<MainThreadClipboardShape>('MainThreadClipboard'),
     MainThreadCommands: createProxyIdentifier<MainThreadCommandsShape>('MainThreadCommands'),
-    MainThreadComments: createProxyIdentifier<MainThreadCommentsShape>('MainThreadComments'),
     MainThreadConfiguration: createProxyIdentifier<MainThreadConfigurationShape>('MainThreadConfiguration'),
     MainThreadConsole: createProxyIdentifier<MainThreadConsoleShape>('MainThreadConsole'),
     MainThreadDecorations: createProxyIdentifier<MainThreadDecorationsShape>('MainThreadDecorations'),
@@ -4044,7 +3947,6 @@ export const ExtHostContext = {
     ExtHostEditorInsets: createProxyIdentifier<ExtHostEditorInsetsShape>('ExtHostEditorInsets'),
     ExtHostEditorTabs: createProxyIdentifier<IExtHostEditorTabsShape>('ExtHostEditorTabs'),
     ExtHostProgress: createProxyIdentifier<ExtHostProgressShape>('ExtHostProgress'),
-    ExtHostComments: createProxyIdentifier<ExtHostCommentsShape>('ExtHostComments'),
     ExtHostSecretState: createProxyIdentifier<ExtHostSecretStateShape>('ExtHostSecretState'),
     ExtHostStorage: createProxyIdentifier<ExtHostStorageShape>('ExtHostStorage'),
     ExtHostUrls: createProxyIdentifier<ExtHostUrlsShape>('ExtHostUrls'),

@@ -65,7 +65,6 @@ import {
     KeybindingsEditingService
 } from '@/vs/workbench/services/keybinding/common/keybindingEditing.js';
 import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import { TextModelResolverService } from '@/vs/workbench/services/textmodelResolver/common/textModelResolverService.js';
 import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
@@ -158,7 +157,6 @@ suite('ConfigurationEditing', () => {
         );
         userDataProfileService = disposables.add(new UserDataProfileService(userDataProfilesService.defaultProfile));
         instantiationService.stub(IUserDataProfileService, userDataProfileService);
-        const remoteAgentService = instantiationService.get(IRemoteAgentService);
         disposables.add(
             fileService.registerProvider(
                 Schemas.vscodeUserData,
@@ -182,7 +180,6 @@ suite('ConfigurationEditing', () => {
                 userDataProfileService,
                 userDataProfilesService,
                 fileService,
-                remoteAgentService,
                 uriIdentityService,
                 new NullLogService(),
                 disposables.add(new FilePolicyService(environmentService.policyFile, fileService, logService))
@@ -206,7 +203,7 @@ suite('ConfigurationEditing', () => {
             <ITextModelService>disposables.add(instantiationService.createInstance(TextModelResolverService))
         );
         instantiationService.stub(ICommandService, CommandService);
-        testObject = instantiationService.createInstance(ConfigurationEditing, null);
+        testObject = instantiationService.createInstance(ConfigurationEditing);
     });
 
     test('errors cases - invalid key', async () => {
@@ -311,7 +308,7 @@ suite('ConfigurationEditing', () => {
             })
         );
         const prompt = sinon.spy(instantiationService.get(INotificationService), 'prompt');
-        const configurationEditing = instantiationService.createInstance(ConfigurationEditing, null);
+        const configurationEditing = instantiationService.createInstance(ConfigurationEditing);
 
         await configurationEditing.writeConfiguration(
             EditableConfigurationTarget.LAYOUT,

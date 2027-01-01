@@ -12,13 +12,11 @@ import { Schemas } from '@/vs/base/common/network.js';
 import { getCaseInsensitive } from '@/vs/base/common/objects.js';
 import { type IProcessEnvironment, isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
 import { URI } from '@/vs/base/common/uri.js';
-import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     type IConfigurationChangeEvent,
     IConfigurationService
 } from '@/vs/platform/configuration/common/configuration.js';
-import { IRemoteAgentEnvironment } from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
 import {
     EnvironmentVariableMutatorType,
     type IEnvironmentVariableCollection
@@ -39,7 +37,6 @@ import { ITerminalInstanceService, ITerminalService } from '@/vs/workbench/contr
 import { TerminalProcessManager } from '@/vs/workbench/contrib/terminal/browser/terminalProcessManager.js';
 import { IEnvironmentVariableService } from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 function listenerCount(emitter: Emitter<unknown>): number {
@@ -408,60 +405,6 @@ suite('Workbench - TerminalProcessManager', () => {
 
         strictEqual(manager.environmentVariableInfo, undefined);
     });
-
-    for (const os of [OperatingSystem.Windows, OperatingSystem.Linux, OperatingSystem.Macintosh]) {
-        test(`uses remote OS ${os} and case-insensitive authority for process options and updates`, async () => {
-            instantiationService.stub(IRemoteAgentService, {
-                getEnvironment: () =>
-                    asPromise(() => upcastPartial<IRemoteAgentEnvironment>({ os, userHome: URI.file('/home/test') }))
-            });
-            setCollection('remote.extension', {
-                remoteAuthority: 'wsl+ubuntu',
-                map: new Map([
-                    ['PATH', { variable: 'PATH', value: '/tools:', type: EnvironmentVariableMutatorType.Prepend }]
-                ])
-            });
-            setCollection('local.extension', {
-                remoteAuthority: null,
-                map: new Map(
-                    ['Path', 'path'].map((variable) => [
-                        variable,
-                        { variable, value: 'value', type: EnvironmentVariableMutatorType.Replace }
-                    ])
-                )
-            });
-            const remoteManager = store.add(
-                instantiationService.createInstance(
-                    TerminalProcessManager,
-                    3,
-                    URI.from({ scheme: Schemas.vscodeRemote, authority: 'wsl+Ubuntu', path: '/workspace' }),
-                    undefined,
-                    undefined
-                )
-            );
-            await remoteManager.createProcess({}, 80, 24, false);
-            const variables = serializedVariables(terminalInstanceService.createProcessRequests.at(-1)!.options);
-            const beforeUpdate = remoteManager.environmentVariableInfo?.requiresAction;
-
-            const changed = Event.toPromise(environmentVariableService.onDidChangeCollections);
-            setCollection('remote.extension', {
-                remoteAuthority: 'WSL+UBUNTU',
-                map: new Map([
-                    ['PATH', { variable: 'PATH', value: '/updated:', type: EnvironmentVariableMutatorType.Prepend }]
-                ])
-            });
-            await changed;
-
-            deepStrictEqual(
-                { variables, beforeUpdate, afterUpdate: remoteManager.environmentVariableInfo?.requiresAction },
-                {
-                    variables: os === OperatingSystem.Windows ? ['PATH'] : ['PATH', 'Path', 'path'],
-                    beforeUpdate: false,
-                    afterUpdate: true
-                }
-            );
-        });
-    }
 
     test('does not accumulate environment variable collection listeners when relaunching', async () => {
         const changeCollectionsEmitter = (

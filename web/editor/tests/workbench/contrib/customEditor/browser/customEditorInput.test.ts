@@ -5,13 +5,10 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { OperatingSystem } from '@/vs/base/common/platform.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { mock } from '@web/editor/tests/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { IRemoteAgentEnvironment } from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
 
 import {
     CustomEditorInput,
@@ -21,26 +18,13 @@ import { ICustomEditorService } from '@/vs/workbench/contrib/customEditor/common
 import { IOverlayWebview } from '@/vs/workbench/contrib/webview/browser/webview.js';
 import { IWebviewWorkbenchService } from '@/vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.js';
 import { LabelService } from '@/vs/workbench/services/label/common/labelService.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
-import { TestRemoteAgentService, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('CustomEditorInput', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();
 
     test('custom editor fallback names respect resource formatter separators', async () => {
         const instantiationService = workbenchInstantiationService(undefined, disposables);
-        instantiationService.stub(
-            IRemoteAgentService,
-            new (class extends TestRemoteAgentService {
-                override getEnvironment(): Promise<IRemoteAgentEnvironment> {
-                    return asPromise(() => {
-                        return new (class extends mock<IRemoteAgentEnvironment>() {
-                            override readonly os = OperatingSystem.Linux;
-                        })();
-                    });
-                }
-            })()
-        );
         const labelService = disposables.add(instantiationService.createInstance(LabelService));
         instantiationService.stub(ILabelService, labelService);
         instantiationService.stub(ICustomEditorService, new (class extends mock<ICustomEditorService>() {})());

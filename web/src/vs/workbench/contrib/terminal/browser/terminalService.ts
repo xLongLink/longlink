@@ -86,7 +86,6 @@ import {
     ShutdownReason,
     WillShutdownEvent
 } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { embedderProcess, workspaceTerminal } from '@/vs/workbench/services/terminal/common/embedderTerminalService.js';
 import { ITimerService } from '@/vs/workbench/services/timer/browser/timerService.js';
 import {
@@ -311,7 +310,6 @@ export class TerminalService extends Disposable implements ITerminalService {
         @ITerminalLogService private readonly _logService: ITerminalLogService,
         @IDialogService private _dialogService: IDialogService,
         @IInstantiationService private _instantiationService: IInstantiationService,
-        @IRemoteAgentService private _remoteAgentService: IRemoteAgentService,
         @IConfigurationService
         private readonly _configurationService: IConfigurationService,
         @IWorkbenchEnvironmentService
@@ -376,7 +374,7 @@ export class TerminalService extends Disposable implements ITerminalService {
         this._terminalShellTypeContextKey = TerminalContextKeys.shellType.bindTo(this._contextKeyService);
         this._processSupportContextKey = TerminalContextKeys.processSupported.bindTo(this._contextKeyService);
         this._processSupportContextKey.set(
-            !isWeb || !!workspaceTerminal(this._environmentService) || this._remoteAgentService.getConnection() !== null
+            !isWeb || !!workspaceTerminal(this._environmentService)
         );
         this._terminalHasBeenCreated = TerminalContextKeys.terminalHasBeenCreated.bindTo(this._contextKeyService);
         this._terminalCountContextKey = TerminalContextKeys.count.bindTo(this._contextKeyService);
@@ -457,8 +455,6 @@ export class TerminalService extends Disposable implements ITerminalService {
         // it's done. This should happen even when there is no extension host.
         this._connectionState = TerminalConnectionState.Connecting;
 
-        const isPersistentRemote = !!this._environmentService.remoteAuthority && enableTerminalReconnection;
-
         if (this._primaryBackend) {
             this._register(
                 this._primaryBackend.onDidRequestDetach(async (e) => {
@@ -489,14 +485,7 @@ export class TerminalService extends Disposable implements ITerminalService {
         }
 
         mark('code/terminal/willReconnect');
-        let reconnectedPromise: Promise<unknown>;
-        if (isPersistentRemote) {
-            reconnectedPromise = this._reconnectToRemoteTerminals();
-        } else if (enableTerminalReconnection) {
-            reconnectedPromise = this._reconnectToLocalTerminals();
-        } else {
-            reconnectedPromise = Promise.resolve();
-        }
+        const reconnectedPromise = enableTerminalReconnection ? this._reconnectToLocalTerminals() : Promise.resolve();
         reconnectedPromise
             .then(async () => {
                 this._setConnected();
@@ -656,29 +645,6 @@ export class TerminalService extends Disposable implements ITerminalService {
         this._connectionState = TerminalConnectionState.Connected;
         this._onDidChangeConnectionState.fire();
         this._logService.trace('Pty host ready');
-    }
-
-    private async _reconnectToRemoteTerminals(): Promise<void> {
-        const remoteAuthority = this._environmentService.remoteAuthority;
-        if (!remoteAuthority) {
-            return;
-        }
-        const backend = await this._terminalInstanceService.getBackend(remoteAuthority);
-        if (!backend) {
-            return;
-        }
-        mark('code/terminal/willGetTerminalLayoutInfo');
-        const layoutInfo = await backend.getTerminalLayoutInfo();
-        mark('code/terminal/didGetTerminalLayoutInfo');
-        backend.reduceConnectionGraceTime()?.catch(onUnexpectedError);
-        mark('code/terminal/willRecreateTerminalGroups');
-        await this._recreateTerminalGroups(layoutInfo);
-        mark('code/terminal/didRecreateTerminalGroups');
-        // now that terminals have been restored,
-        // attach listeners to update remote when terminals are changed
-        this._attachProcessLayoutListeners();
-
-        this._logService.trace('Reconnected to remote terminals');
     }
 
     private async _reconnectToLocalTerminals(): Promise<void> {
@@ -1275,14 +1241,9 @@ export class TerminalService extends Disposable implements ITerminalService {
 
     async createTerminal(options?: ICreateTerminalOptions): Promise<ITerminalInstance> {
         const factory = workspaceTerminal(this._environmentService);
-        // Await the initialization of available profiles as long as this is not a pty terminal or a
-        // local terminal in a remote workspace as profile won't be used in those cases and these
-        // terminals need to be launched before remote connections are established.
-        const isLocalInRemoteTerminal =
-            this._remoteAgentService.getConnection() && URI.isUri(options?.cwd) && options?.cwd.scheme === Schemas.file;
         if (!factory && this._terminalProfileService.availableProfiles.length === 0) {
             const isPtyTerminal = options?.config && hasKey(options.config, { customPtyImplementation: true });
-            if (!isPtyTerminal && !isLocalInRemoteTerminal) {
+            if (!isPtyTerminal) {
                 if (this._connectionState === TerminalConnectionState.Connecting) {
                     mark(`code/terminal/willGetProfiles`);
                 }
@@ -1294,14 +1255,6 @@ export class TerminalService extends Disposable implements ITerminalService {
         }
 
         let config = options?.config;
-        if (!config && isLocalInRemoteTerminal) {
-            const backend = await this._terminalInstanceService.getBackend(undefined);
-            const executable = await backend?.getDefaultSystemShell();
-            if (executable) {
-                config = { executable };
-            }
-        }
-
         if (!config && !factory) {
             config = this._terminalProfileService.getDefaultProfile();
         }
@@ -1686,17 +1639,6 @@ export class TerminalService extends Disposable implements ITerminalService {
                     nls.localize(
                         'localTerminalVirtualWorkspace',
                         'This shell is open to a {0}local{1} folder, NOT to the virtual folder',
-                        '\x1b[3m',
-                        '\x1b[23m'
-                    ),
-                    { excludeLeadingNewLine: true, loudFormatting: true }
-                );
-                shellLaunchConfig.type = 'Local';
-            } else if (this._remoteAgentService.getConnection()) {
-                shellLaunchConfig.initialText = formatMessageForTerminal(
-                    nls.localize(
-                        'localTerminalRemote',
-                        'This shell is running on your {0}local{1} machine, NOT on the connected remote machine',
                         '\x1b[3m',
                         '\x1b[23m'
                     ),

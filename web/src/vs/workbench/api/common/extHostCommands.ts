@@ -26,7 +26,6 @@ import { ILogService } from '@/vs/platform/log/common/log.js';
 import { TelemetryTrustedValue } from '@/vs/platform/telemetry/common/telemetryUtils.js';
 import type * as vscode from 'vscode';
 
-import type { MarshalledCommentThread } from '@/vs/workbench/common/comments.js';
 import { SerializableObjectWithBuffers } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
 import {
     ExtHostCommandsShape,
@@ -48,12 +47,6 @@ export function isMarshalledArgument<K extends keyof CommandArguments>(
     return typeof arg === 'object' && arg !== null && '$mid' in arg && arg.$mid === id;
 }
 interface CommandArguments {
-    [MarshalledId.CommentController]: { handle: number };
-    [MarshalledId.CommentThread]: MarshalledCommentThread;
-    [MarshalledId.CommentThreadReply]: { thread: MarshalledCommentThread; text: string };
-    [MarshalledId.CommentThreadInstance]: { thread: MarshalledCommentThread };
-    [MarshalledId.CommentNode]: { thread: MarshalledCommentThread; commentUniqueId: number };
-    [MarshalledId.CommentThreadNode]: { thread: MarshalledCommentThread; commentUniqueId: number; text: string };
     [MarshalledId.ScmProvider]: { handle: number };
     [MarshalledId.ScmResourceGroup]: { sourceControlHandle: number; groupHandle: number };
     [MarshalledId.ScmResource]: { sourceControlHandle: number; groupHandle: number; handle: number };

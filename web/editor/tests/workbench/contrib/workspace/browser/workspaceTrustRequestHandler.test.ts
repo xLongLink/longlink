@@ -38,7 +38,6 @@ import {
 import { IBannerService } from '@/vs/workbench/services/banner/browser/bannerService.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { IStatusbarService } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
 import { TestContextService, TestWorkspaceTrustManagementService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
@@ -357,7 +356,6 @@ suite('WorkspaceTrustRequestHandler', () => {
                 new (class extends mock<IProductService>() {
                     override readonly nameShort = 'Code';
                 })(),
-                new (class extends mock<IRemoteAgentService>() {})(),
                 new (class extends mock<IWorkbenchEnvironmentService>() {
                     override readonly workspaceStorageHome = URI.file('/storage');
                 })(),

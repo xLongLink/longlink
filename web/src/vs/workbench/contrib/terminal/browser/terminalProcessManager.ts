@@ -7,7 +7,7 @@ import { getActiveWindow, runWhenWindowIdle } from '@/vs/base/browser/dom.js';
 import { mainWindow } from '@/vs/base/browser/window.js';
 import { asPromise, type MaybePromise } from '@/vs/base/common/async.js';
 import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { BugIndicatingError, getErrorMessage, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { BugIndicatingError, onUnexpectedError } from '@/vs/base/common/errors.js';
 import { Emitter, Event } from '@/vs/base/common/event.js';
 import { Disposable, dispose, IDisposable, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 import { Schemas } from '@/vs/base/common/network.js';
@@ -64,7 +64,6 @@ import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environmen
 import { IHistoryService } from '@/vs/workbench/services/history/common/history.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { IEnvironmentVariableInfo, IEnvironmentVariableService } from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';
 import {
     IBeforeProcessDataEvent,
@@ -199,8 +198,6 @@ export class TerminalProcessManager extends Disposable implements ITerminalProce
         @IWorkbenchEnvironmentService
         private readonly _workbenchEnvironmentService: IWorkbenchEnvironmentService,
         @IProductService private readonly _productService: IProductService,
-        @IRemoteAgentService
-        private readonly _remoteAgentService: IRemoteAgentService,
         @IPathService private readonly _pathService: IPathService,
         @IEnvironmentVariableService
         private readonly _environmentVariableService: IEnvironmentVariableService,
@@ -337,9 +334,12 @@ export class TerminalProcessManager extends Disposable implements ITerminalProce
             this._processType = ProcessType.PsuedoTerminal;
             newProcess = shellLaunchConfig.customPtyImplementation(this._instanceId, cols, rows);
         } else {
-            const backend = await this._terminalInstanceService.getBackend(this.remoteAuthority);
+            if (this.remoteAuthority) {
+                throw new Error('Remote terminal backends are unsupported');
+            }
+            const backend = await this._terminalInstanceService.getBackend(undefined);
             if (!backend) {
-                throw new Error(`No terminal backend registered for remote authority '${this.remoteAuthority}'`);
+                throw new Error('No terminal backend registered');
             }
             this.backend = backend;
 
@@ -357,125 +357,40 @@ export class TerminalProcessManager extends Disposable implements ITerminalProce
                 this._configurationResolverService
             );
 
-            // resolvedUserHome is needed here as remote resolvers can launch local terminals before
-            // they're connected to the remote.
             this.userHome = this._pathService.resolvedUserHome?.fsPath;
             this.os = OS;
-            if (this.remoteAuthority) {
-                const userHomeUri = await this._pathService.userHome();
-                this.userHome = userHomeUri.path;
-                const remoteEnv = await this._remoteAgentService.getEnvironment();
-                if (!remoteEnv) {
-                    throw new Error(`Failed to get remote environment for remote authority "${this.remoteAuthority}"`);
-                }
-                this.userHome = remoteEnv.userHome.path;
-                this.os = remoteEnv.os;
-
-                const shouldPersist =
-                    !shellLaunchConfig.isFeatureTerminal &&
-                    this._terminalConfigurationService.config.enablePersistentSessions &&
-                    !shellLaunchConfig.isTransient;
-                if (shellLaunchConfig.attachPersistentProcess) {
-                    const result = await backend.attachToProcess(shellLaunchConfig.attachPersistentProcess.id);
-                    if (result) {
-                        newProcess = result;
-                        isLiveAttachment = !result.isRevived && shellLaunchConfig.attachPersistentProcess.pid > 0;
-                        if (this._extEnvironmentVariableCollection) {
-                            this._onEnvironmentVariableCollectionChange();
-                        }
-                    } else {
-                        // Warn and just create a new terminal if attach failed for some reason
-                        this._logService.warn(
-                            `Attach to process failed for terminal`,
-                            shellLaunchConfig.attachPersistentProcess
-                        );
-                        shellLaunchConfig.attachPersistentProcess = undefined;
+            if (shellLaunchConfig.attachPersistentProcess) {
+                const { id, pid, findRevivedId } = shellLaunchConfig.attachPersistentProcess;
+                const result = findRevivedId
+                    ? await backend.attachToRevivedProcess(id, pid)
+                    : await backend.attachToProcess(id);
+                if (result) {
+                    newProcess = result;
+                    isLiveAttachment = !(result.isRevived ?? findRevivedId) && pid > 0;
+                    if (this._extEnvironmentVariableCollection) {
+                        this._onEnvironmentVariableCollectionChange();
                     }
-                }
-                if (!newProcess) {
-                    // This is a copy of what the merged environment collection is on the remote side.
-                    // Do not resolve it until attachment has failed: an attached process retains its
-                    // actual historical collection as the diff baseline until it is relaunched.
-                    const env = await this._resolveEnvironment(backend, variableResolver, shellLaunchConfig);
-                    await this._terminalProfileResolverService.resolveShellLaunchConfig(shellLaunchConfig, {
-                        remoteAuthority: this.remoteAuthority,
-                        os: this.os
-                    });
-                    const options: ITerminalProcessOptions = {
-                        shellIntegration: {
-                            enabled: this._configurationService.getValue(TerminalSettingId.ShellIntegrationEnabled),
-                            suggestEnabled: this._configurationService.getValue(
-                                TerminalContribSettingId.SuggestEnabled
-                            ),
-                            nonce: this.shellIntegrationNonce
-                        },
-                        windowsUseConptyDll: this._terminalConfigurationService.config.windowsUseConptyDll ?? false,
-                        environmentVariableCollections:
-                            shouldUseEnvironmentVariableCollection(shellLaunchConfig) &&
-                            this._extEnvironmentVariableCollection?.collections
-                                ? serializeEnvironmentVariableCollections(
-                                      this._extEnvironmentVariableCollection.collections
-                                  )
-                                : undefined,
-                        workspaceFolder: this._cwdWorkspaceFolder,
-                        isScreenReaderOptimized: this._accessibilityService.isScreenReaderOptimized()
-                    };
-                    try {
-                        newProcess = await backend.createProcess(
-                            shellLaunchConfig,
-                            '', // TODO: Fix cwd
-                            cols,
-                            rows,
-                            this._terminalConfigurationService.config.unicodeVersion,
-                            env, // TODO:
-                            options,
-                            shouldPersist
-                        );
-                    } catch (e) {
-                        if (getErrorMessage(e) === 'Could not fetch remote environment') {
-                            this._logService.trace(`Could not fetch remote environment, silently failing`);
-                            return undefined;
-                        }
-                        throw e;
-                    }
-                }
-                if (!this._isDisposed) {
-                    this._setupPtyHostListeners(backend);
-                }
-            } else {
-                if (shellLaunchConfig.attachPersistentProcess) {
-                    const { id, pid, findRevivedId } = shellLaunchConfig.attachPersistentProcess;
-                    const result = findRevivedId
-                        ? await backend.attachToRevivedProcess(id, pid)
-                        : await backend.attachToProcess(id);
-                    if (result) {
-                        newProcess = result;
-                        isLiveAttachment = !(result.isRevived ?? findRevivedId) && pid > 0;
-                        if (this._extEnvironmentVariableCollection) {
-                            this._onEnvironmentVariableCollectionChange();
-                        }
-                    } else {
-                        // Warn and just create a new terminal if attach failed for some reason
-                        this._logService.warn(
-                            `Attach to process failed for terminal`,
-                            shellLaunchConfig.attachPersistentProcess
-                        );
-                        shellLaunchConfig.attachPersistentProcess = undefined;
-                    }
-                }
-                if (!newProcess) {
-                    newProcess = await this._launchLocalProcess(
-                        backend,
-                        shellLaunchConfig,
-                        cols,
-                        rows,
-                        this.userHome,
-                        variableResolver
+                } else {
+                    // Warn and just create a new terminal if attach failed for some reason
+                    this._logService.warn(
+                        `Attach to process failed for terminal`,
+                        shellLaunchConfig.attachPersistentProcess
                     );
+                    shellLaunchConfig.attachPersistentProcess = undefined;
                 }
-                if (!this._isDisposed) {
-                    this._setupPtyHostListeners(backend);
-                }
+            }
+            if (!newProcess) {
+                newProcess = await this._launchLocalProcess(
+                    backend,
+                    shellLaunchConfig,
+                    cols,
+                    rows,
+                    this.userHome,
+                    variableResolver
+                );
+            }
+            if (!this._isDisposed) {
+                this._setupPtyHostListeners(backend);
             }
         }
 
@@ -662,18 +577,12 @@ export class TerminalProcessManager extends Disposable implements ITerminalProce
         if (!this._isDisposed && shouldUseEnvironmentVariableCollection(shellLaunchConfig)) {
             this._extEnvironmentVariableCollection = this._environmentVariableService.getMergedCollection(
                 this.remoteAuthority,
-                this.os ?? (await this.getBackendOS())
+                this.os ?? OS
             );
 
             this._environmentVariableCollectionListener.value = this._environmentVariableService.onDidChangeCollections(
                 () => this._onEnvironmentVariableCollectionChange()
             );
-            // For remote terminals, this is a copy of the mergedEnvironmentCollection created on
-            // the remote side. Since the environment collection is synced between the remote and
-            // local sides immediately this is a fairly safe way of enabling the env var diffing and
-            // info widget. While technically these could differ due to the slight change of a race
-            // condition, the chance is minimal plus the impact on the user is also not that great
-            // if it happens - it's not worth adding plumbing to sync back the resolved collection.
             await this._extEnvironmentVariableCollection.applyToProcessEnvironment(
                 env,
                 { workspaceFolder },
@@ -822,18 +731,6 @@ export class TerminalProcessManager extends Disposable implements ITerminalProce
                 this.ptyProcessReady = undefined!;
             })
         );
-    }
-
-    async getBackendOS(): Promise<OperatingSystem> {
-        let os = OS;
-        if (this.remoteAuthority) {
-            const remoteEnv = await this._remoteAgentService.getEnvironment();
-            if (!remoteEnv) {
-                throw new Error(`Failed to get remote environment for remote authority "${this.remoteAuthority}"`);
-            }
-            os = remoteEnv.os;
-        }
-        return os;
     }
 
     setDimensions(

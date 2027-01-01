@@ -3,12 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { Emitter } from '@/vs/base/common/event.js';
 import { match } from '@/vs/base/common/glob.js';
 import { getPathLabel, tildify } from '@/vs/base/common/labels.js';
 import { Disposable, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
 import { posix, sep, win32 } from '@/vs/base/common/path.js';
 import { OperatingSystem, OS } from '@/vs/base/common/platform.js';
 import { basename, basenameOrAuthority, dirname, joinPath } from '@/vs/base/common/resources.js';
@@ -52,7 +50,6 @@ import { isProposedApiEnabled } from '@/vs/workbench/services/extensions/common/
 import { ExtensionsRegistry } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
 import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
 import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { ResourceLabelTemplate } from '@/vs/workbench/services/label/common/resourceLabelTemplate.js';
 
 const resourceLabelFormattersExtPoint = ExtensionsRegistry.registerExtensionPoint<ResourceLabelFormatter[]>({
@@ -228,17 +225,14 @@ export class LabelService extends Disposable implements ILabelService {
 
     private readonly storedFormattersMemento: Memento<IStoredFormatters>;
     private readonly storedFormatters: IStoredFormatters;
-    private os: OperatingSystem;
-    private userHome: URI | undefined;
+    private readonly userHome: URI;
 
     constructor(
         @IWorkbenchEnvironmentService
         private readonly environmentService: IWorkbenchEnvironmentService,
         @IWorkspaceContextService
         private readonly contextService: IWorkspaceContextService,
-        @IPathService private readonly pathService: IPathService,
-        @IRemoteAgentService
-        private readonly remoteAgentService: IRemoteAgentService,
+        @IPathService pathService: IPathService,
         @IStorageService storageService: IStorageService,
         @ILifecycleService lifecycleService: ILifecycleService,
         @IUriIdentityService
@@ -246,31 +240,11 @@ export class LabelService extends Disposable implements ILabelService {
     ) {
         super();
 
-        // Find some meaningful defaults until the remote environment
-        // is resolved, by taking the current OS we are running in
-        // and by taking the local `userHome` if we run on a local
-        // file scheme.
-        this.os = OS;
-        this.userHome =
-            pathService.defaultUriScheme === Schemas.file
-                ? this.pathService.userHome({ preferLocal: true })
-                : undefined;
+        this.userHome = pathService.userHome({ preferLocal: true });
 
         const memento = (this.storedFormattersMemento = new Memento('cachedResourceLabelFormatters2', storageService));
         this.storedFormatters = memento.getMemento(StorageScope.PROFILE, StorageTarget.MACHINE);
         this.formatters = this.storedFormatters?.formatters?.slice() || [];
-
-        // Remote environment is potentially long running
-        this.resolveRemoteEnvironment()?.catch(onUnexpectedError);
-    }
-
-    private async resolveRemoteEnvironment(): Promise<void> {
-        // OS
-        const env = await this.remoteAgentService.getEnvironment();
-        this.os = env?.os ?? OS;
-
-        // User home
-        this.userHome = await this.pathService.userHome();
     }
 
     getUriHome(resource: URI): URI | undefined {
@@ -433,7 +407,7 @@ export class LabelService extends Disposable implements ILabelService {
     ): string {
         if (!formatting) {
             return getPathLabel(resource, {
-                os: this.os,
+                os: OS,
                 tildify: this.userHome ? { userHome: this.userHome } : undefined,
                 relative: options.relative
                     ? {
@@ -502,7 +476,7 @@ export class LabelService extends Disposable implements ILabelService {
         } else if (formatting?.separator === posix.sep) {
             pathLib = posix;
         } else {
-            pathLib = this.os === OperatingSystem.Windows ? win32 : posix;
+            pathLib = OS === OperatingSystem.Windows ? win32 : posix;
         }
 
         return pathLib.basename(label);
@@ -788,7 +762,7 @@ export class LabelService extends Disposable implements ILabelService {
 
         if (formatting.tildify && !forceNoTildify) {
             if (this.userHome) {
-                label = tildify(label, this.userHome.fsPath, this.os);
+                label = tildify(label, this.userHome.fsPath, OS);
             }
         }
 
@@ -801,7 +775,7 @@ export class LabelService extends Disposable implements ILabelService {
 
     private adjustPathSeparators(label: string, separator: '/' | '\\' | ''): string {
         return label.replace(
-            this.os === OperatingSystem.Windows ? winPathSeparatorRegexp : posixPathSeparatorRegexp,
+            OS === OperatingSystem.Windows ? winPathSeparatorRegexp : posixPathSeparatorRegexp,
             separator
         );
     }

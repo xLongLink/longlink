@@ -214,8 +214,6 @@ export class CodeCellViewModel extends BaseCellViewModel implements ICellViewMod
                 : 0,
             chatHeight: 0,
             statusBarHeight: 0,
-            commentOffset: 0,
-            commentHeight: 0,
             outputContainerOffset: 0,
             outputTotalHeight: 0,
             outputShowMoreContainerHeight: 0,
@@ -270,7 +268,6 @@ export class CodeCellViewModel extends BaseCellViewModel implements ICellViewMod
                 ? notebookLayoutConfiguration.collapsedIndicatorHeight
                 : this._outputsTop!.getTotalSum()
         );
-        const commentHeight = state.commentHeight ? this._commentHeight : this._layoutInfo.commentHeight;
 
         const originalLayout = this.layoutInfo;
         if (!this.isInputCollapsed) {
@@ -354,8 +351,6 @@ export class CodeCellViewModel extends BaseCellViewModel implements ICellViewMod
                 outputTotalHeight,
                 outputShowMoreContainerHeight,
                 outputShowMoreContainerOffset,
-                commentOffset: outputContainerOffset + outputTotalHeight,
-                commentHeight,
                 totalHeight,
                 codeIndicatorHeight,
                 outputIndicatorHeight,
@@ -379,7 +374,6 @@ export class CodeCellViewModel extends BaseCellViewModel implements ICellViewMod
                 notebookLayoutConfiguration.cellBottomMargin + //CELL_BOTTOM_MARGIN
                 bottomToolbarDimensions.bottomToolbarGap + //BOTTOM_CELL_TOOLBAR_GAP
                 chatHeight +
-                commentHeight +
                 outputTotalHeight +
                 outputShowMoreContainerHeight;
             const outputShowMoreContainerOffset =
@@ -406,8 +400,6 @@ export class CodeCellViewModel extends BaseCellViewModel implements ICellViewMod
                 outputTotalHeight,
                 outputShowMoreContainerHeight,
                 outputShowMoreContainerOffset,
-                commentOffset: outputContainerOffset + outputTotalHeight,
-                commentHeight,
                 totalHeight,
                 codeIndicatorHeight,
                 outputIndicatorHeight,
@@ -499,7 +491,6 @@ export class CodeCellViewModel extends BaseCellViewModel implements ICellViewMod
             chatHeight +
             editorHeight +
             this.viewContext.notebookOptions.computeEditorStatusbarHeight(this.internalMetadata, this.uri) +
-            this._commentHeight +
             outputsTotalHeight +
             outputShowMoreContainerHeight +
             bottomToolbarGap +

@@ -31,7 +31,6 @@ import {
 } from '@/vs/workbench/common/contributions.js';
 import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { getMultiSelectedResources, IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
 import {
     ITerminalGroupService,
@@ -48,7 +47,6 @@ function registerOpenTerminalCommand(id: string, explorerKind: 'integrated' | 'e
             const configurationService = accessor.get(IConfigurationService);
             const fileService = accessor.get(IFileService);
             const integratedTerminalService = accessor.get(IIntegratedTerminalService);
-            const remoteAgentService = accessor.get(IRemoteAgentService);
             const terminalGroupService = accessor.get(ITerminalGroupService);
             let externalTerminalService: IExternalTerminalService | undefined = undefined;
             try {
@@ -68,7 +66,7 @@ function registerOpenTerminalCommand(id: string, explorerKind: 'integrated' | 'e
                 // Always use integrated terminal when using a remote
                 const config = configurationService.getValue<IExternalTerminalConfiguration>();
 
-                const useIntegratedTerminal = remoteAgentService.getConnection() || explorerKind === 'integrated';
+                const useIntegratedTerminal = explorerKind === 'integrated';
                 const targets = distinct(stats.filter((data) => data.success));
                 if (useIntegratedTerminal) {
                     // TODO: Use uri for cwd in createterminal

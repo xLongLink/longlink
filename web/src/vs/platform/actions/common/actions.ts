@@ -205,16 +205,6 @@ export class MenuId {
     static readonly ViewContainerTitleContext = new MenuId('ViewContainerTitleContext');
     static readonly ViewTitle = new MenuId('ViewTitle');
     static readonly ViewTitleContext = new MenuId('ViewTitleContext');
-    static readonly CommentEditorActions = new MenuId('CommentEditorActions');
-    static readonly CommentThreadTitle = new MenuId('CommentThreadTitle');
-    static readonly CommentThreadActions = new MenuId('CommentThreadActions');
-    static readonly CommentThreadAdditionalActions = new MenuId('CommentThreadAdditionalActions');
-    static readonly CommentThreadTitleContext = new MenuId('CommentThreadTitleContext');
-    static readonly CommentThreadCommentContext = new MenuId('CommentThreadCommentContext');
-    static readonly CommentTitle = new MenuId('CommentTitle');
-    static readonly CommentActions = new MenuId('CommentActions');
-    static readonly CommentsViewThreadActions = new MenuId('CommentsViewThreadActions');
-    static readonly CommentGlyphContext = new MenuId('CommentGlyphContext');
     static readonly InteractiveToolbar = new MenuId('InteractiveToolbar');
     static readonly InteractiveCellTitle = new MenuId('InteractiveCellTitle');
     static readonly InteractiveCellDelete = new MenuId('InteractiveCellDelete');

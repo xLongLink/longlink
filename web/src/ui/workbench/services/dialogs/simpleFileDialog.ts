@@ -15,7 +15,7 @@ import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@/v
 import { Schemas } from '@/vs/base/common/network.js';
 import * as objects from '@/vs/base/common/objects.js';
 import { win32 } from '@/vs/base/common/path.js';
-import { isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
+import { isWindows } from '@/vs/base/common/platform.js';
 import * as resources from '@/vs/base/common/resources.js';
 import { equalsIgnoreCase, format, startsWithIgnoreCase } from '@/vs/base/common/strings.js';
 import { ThemeIcon } from '@/vs/base/common/themables.js';
@@ -46,7 +46,6 @@ import {
     IQuickPickItem,
     ItemActivation
 } from '@/vs/platform/quickinput/common/quickInput.js';
-import { IRemoteAgentEnvironment } from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
 import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
@@ -54,7 +53,6 @@ import { SaveReason } from '@/vs/workbench/common/editor.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 
 export const OpenLocalFileCommand = {
     ID: 'workbench.action.files.openLocalFile',
@@ -147,7 +145,6 @@ export class SimpleFileDialog extends Disposable implements ISimpleFileDialog {
     private trueHome!: URI;
     private isWindows: boolean = false;
     private badPath: string | undefined;
-    private remoteAgentEnvironment: IRemoteAgentEnvironment | null | undefined;
     private separator: string = '/';
 
     /**
@@ -175,8 +172,6 @@ export class SimpleFileDialog extends Disposable implements ISimpleFileDialog {
         @ILanguageService private readonly languageService: ILanguageService,
         @IWorkbenchEnvironmentService
         protected readonly environmentService: IWorkbenchEnvironmentService,
-        @IRemoteAgentService
-        private readonly remoteAgentService: IRemoteAgentService,
         @IPathService protected readonly pathService: IPathService,
         @IKeybindingService private readonly keybindingService: IKeybindingService,
         @IContextKeyService contextKeyService: IContextKeyService,
@@ -378,13 +373,6 @@ export class SimpleFileDialog extends Disposable implements ISimpleFileDialog {
             'files.simpleDialog.selectInitialPath'
         );
         return setting === 'on' || (setting !== 'off' && this.accessibilityService.isScreenReaderOptimized());
-    }
-
-    private async getRemoteAgentEnvironment(): Promise<IRemoteAgentEnvironment | null> {
-        if (this.remoteAgentEnvironment === undefined) {
-            this.remoteAgentEnvironment = await this.remoteAgentService.getEnvironment();
-        }
-        return this.remoteAgentEnvironment;
     }
 
     protected getUserHome(trueHome = false): Promise<URI> {
@@ -1387,7 +1375,7 @@ export class SimpleFileDialog extends Disposable implements ISimpleFileDialog {
         }
 
         this.separator = this.labelService.getSeparator(this.scheme, this.remoteAuthority);
-        this.isWindows = await this.checkIsWindowsOS();
+        this.isWindows = isWindows;
     }
 
     private pathFromUri(uri: URI, endWithSeparator: boolean = false): string {
@@ -1419,15 +1407,6 @@ export class SimpleFileDialog extends Disposable implements ISimpleFileDialog {
         } else {
             return this.pathFromUri(resources.joinPath(uri, additional));
         }
-    }
-
-    private async checkIsWindowsOS(): Promise<boolean> {
-        let isWindowsOS = isWindows;
-        const env = await this.getRemoteAgentEnvironment();
-        if (env) {
-            isWindowsOS = env.os === OperatingSystem.Windows;
-        }
-        return isWindowsOS;
     }
 
     private endsWithSlash(s: string) {

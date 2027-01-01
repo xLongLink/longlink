@@ -19,12 +19,8 @@ import {
 import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
 import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 
-import { CommentAccessibilityHelpNLS } from '@/vs/workbench/contrib/comments/browser/commentsAccessibility.js';
-import { CommentContextKeys } from '@/vs/workbench/contrib/comments/common/commentContextKeys.js';
 import { NEW_UNTITLED_FILE_COMMAND_ID } from '@/vs/workbench/contrib/files/browser/fileConstants.js';
 import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 import { AccessibilityHelpAction } from '@/vs/workbench/contrib/accessibility/browser/accessibleViewActions.js';
@@ -64,8 +60,6 @@ class EditorAccessibilityHelpProvider extends Disposable implements IAccessibleV
     verbositySettingKey = AccessibilityVerbositySettingId.Editor;
     constructor(
         private readonly _editor: ICodeEditor,
-        @IKeybindingService private readonly _keybindingService: IKeybindingService,
-        @IContextKeyService private readonly _contextKeyService: IContextKeyService,
         @IAccessibilityService
         private readonly accessibilityService: IAccessibilityService,
         @IConfigurationService
@@ -118,15 +112,6 @@ class EditorAccessibilityHelpProvider extends Disposable implements IAccessibleV
         content.push(AccessibilityHelpNLS.announceCursorPosition);
         content.push(AccessibilityHelpNLS.focusNotifications);
 
-        const commentCommandInfo = getCommentCommandInfo(
-            this._keybindingService,
-            this._contextKeyService,
-            this._editor
-        );
-        if (commentCommandInfo) {
-            content.push(commentCommandInfo);
-        }
-
         content.push(AccessibilityHelpNLS.suggestActions);
         content.push(AccessibilityHelpNLS.acceptSuggestAction);
         content.push(AccessibilityHelpNLS.toggleSuggestionFocus);
@@ -169,23 +154,4 @@ export function getEditorGroupKeyRepeatInfo(): string {
         'editor.groupKeyRepeat',
         "For a second after the default shortcut Ctrl+K Ctrl+arrow (Cmd+K Cmd+arrow on macOS) focuses an editor group, or Ctrl+K arrow (Cmd+K arrow on macOS) moves one, Ctrl+arrow (Cmd+arrow on macOS) or an arrow alone, respectively, does so again in that arrow's direction, and each repeat restarts the second; a remapped shortcut does not start this."
     );
-}
-
-export function getCommentCommandInfo(
-    keybindingService: IKeybindingService,
-    contextKeyService: IContextKeyService,
-    editor: ICodeEditor
-): string | undefined {
-    const editorContext = contextKeyService.getContext(editor.getDomNode());
-    if (editorContext.getValue<boolean>(CommentContextKeys.activeEditorHasCommentingRange.key)) {
-        return [
-            CommentAccessibilityHelpNLS.intro,
-            CommentAccessibilityHelpNLS.addComment,
-            CommentAccessibilityHelpNLS.nextCommentThread,
-            CommentAccessibilityHelpNLS.previousCommentThread,
-            CommentAccessibilityHelpNLS.nextRange,
-            CommentAccessibilityHelpNLS.previousRange
-        ].join('\n');
-    }
-    return undefined;
 }

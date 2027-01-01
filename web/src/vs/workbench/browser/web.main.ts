@@ -103,7 +103,6 @@ import { ILifecycleService, WillShutdownEvent } from '@/vs/workbench/services/li
 import { windowLogGroup, windowLogId } from '@/vs/workbench/services/log/common/logConstants.js';
 import { DelayedLogChannel } from '@/vs/workbench/services/output/common/delayedLogChannel.js';
 import { AccountPolicyService, IAccountPolicyGateService } from '@/vs/workbench/services/policies/common/accountPolicyService.js';
-import { IRemoteAgentService, nullRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { BrowserRequestService } from '@/vs/workbench/services/request/browser/requestService.js';
 import { BrowserSecretStorageService } from '@/vs/workbench/services/secrets/browser/secretStorageService.js';
 import { BrowserStorageService } from '@/vs/workbench/services/storage/browser/storageService.js';
@@ -437,9 +436,6 @@ export class BrowserMain extends Disposable {
         const userDataProfileService = new UserDataProfileService(userDataProfilesService.defaultProfile);
         serviceCollection.set(IUserDataProfileService, userDataProfileService);
 
-        const remoteAgentService = nullRemoteAgentService;
-        serviceCollection.set(IRemoteAgentService, remoteAgentService);
-
         // Default Account
         const defaultAccountService = this._register(new DefaultAccountService());
         serviceCollection.set(IDefaultAccountService, defaultAccountService);
@@ -461,13 +457,11 @@ export class BrowserMain extends Disposable {
             userDataProfileService,
             userDataProfilesService,
             fileService,
-            remoteAgentService,
             uriIdentityService,
             policyService,
             logService,
             loggerService,
-            remoteAuthorityResolverService,
-            productService
+            remoteAuthorityResolverService
         );
 
         return { serviceCollection, configurationService, logService };
@@ -480,13 +474,11 @@ export class BrowserMain extends Disposable {
         userDataProfileService: IUserDataProfileService,
         userDataProfilesService: BrowserUserDataProfilesService,
         fileService: FileService,
-        remoteAgentService: IRemoteAgentService,
         uriIdentityService: IUriIdentityService,
         policyService: IPolicyService,
         logService: ILogService,
         loggerService: ILoggerService,
-        remoteAuthorityResolverService: IRemoteAuthorityResolverService,
-        productService: IProductService
+        remoteAuthorityResolverService: IRemoteAuthorityResolverService
     ): Promise<IWorkbenchConfigurationService> {
         const { configurationService, storageService } = await this.createWorkspaceConfigAndStorageServices(
             serviceCollection,
@@ -495,7 +487,6 @@ export class BrowserMain extends Disposable {
             userDataProfileService,
             userDataProfilesService,
             fileService,
-            remoteAgentService,
             uriIdentityService,
             policyService,
             logService,
@@ -512,7 +503,7 @@ export class BrowserMain extends Disposable {
         // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
         // Request Service
-        const requestService = new BrowserRequestService(remoteAgentService, configurationService, loggerService);
+        const requestService = new BrowserRequestService(configurationService, loggerService);
         serviceCollection.set(IRequestService, requestService);
 
         // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -562,7 +553,6 @@ export class BrowserMain extends Disposable {
         userDataProfileService: IUserDataProfileService,
         userDataProfilesService: BrowserUserDataProfilesService,
         fileService: FileService,
-        remoteAgentService: IRemoteAgentService,
         uriIdentityService: IUriIdentityService,
         policyService: IPolicyService,
         logService: ILogService,
@@ -575,7 +565,6 @@ export class BrowserMain extends Disposable {
                 userDataProfileService,
                 userDataProfilesService,
                 fileService,
-                remoteAgentService,
                 uriIdentityService,
                 policyService,
                 logService
@@ -760,7 +749,6 @@ export class BrowserMain extends Disposable {
         userDataProfileService: IUserDataProfileService,
         userDataProfilesService: IUserDataProfilesService,
         fileService: FileService,
-        remoteAgentService: IRemoteAgentService,
         uriIdentityService: IUriIdentityService,
         policyService: IPolicyService,
         logService: ILogService
@@ -793,7 +781,6 @@ export class BrowserMain extends Disposable {
             userDataProfileService,
             userDataProfilesService,
             fileService,
-            remoteAgentService,
             uriIdentityService,
             logService,
             policyService

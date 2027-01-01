@@ -13,7 +13,7 @@ import {
     IDisposable,
     MutableDisposable
 } from '@/vs/base/common/lifecycle.js';
-import { OperatingSystem, OS } from '@/vs/base/common/platform.js';
+import { OS } from '@/vs/base/common/platform.js';
 import { hasKey } from '@/vs/base/common/types.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
@@ -69,7 +69,6 @@ import {
 import { ITerminalCompletionService } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import {
     ExtHostContext,
     ExtHostTerminalIdentifier,
@@ -111,7 +110,6 @@ export class MainThreadTerminalService extends Disposable implements MainThreadT
      */
     private readonly _linkProvider = this._register(new MutableDisposable());
 
-    private _os: OperatingSystem = OS;
 
     constructor(
         private readonly _extHostContext: IExtHostContext,
@@ -127,7 +125,6 @@ export class MainThreadTerminalService extends Disposable implements MainThreadT
         @ILogService private readonly _logService: ILogService,
         @ITerminalProfileResolverService
         private readonly _terminalProfileResolverService: ITerminalProfileResolverService,
-        @IRemoteAgentService remoteAgentService: IRemoteAgentService,
         @ITerminalGroupService
         private readonly _terminalGroupService: ITerminalGroupService,
         @ITerminalEditorService
@@ -222,15 +219,7 @@ export class MainThreadTerminalService extends Disposable implements MainThreadT
             );
             this._proxy.$initEnvironmentVariableCollections(serializedCollections);
         }
-        remoteAgentService
-            .getEnvironment()
-            .then((env) => {
-                return asPromise(() => {
-                    this._os = env?.os || OS;
-                    this._updateDefaultProfile()?.catch(onUnexpectedError);
-                });
-            })
-            .catch(onUnexpectedError);
+        this._updateDefaultProfile()?.catch(onUnexpectedError);
         this._register(this._terminalProfileService.onDidChangeAvailableProfiles(() => this._updateDefaultProfile()));
     }
 
@@ -238,11 +227,11 @@ export class MainThreadTerminalService extends Disposable implements MainThreadT
         const remoteAuthority = this._environmentService.remoteAuthority;
         const defaultProfile = this._terminalProfileResolverService.getDefaultProfile({
             remoteAuthority,
-            os: this._os
+            os: OS
         });
         const defaultAutomationProfile = this._terminalProfileResolverService.getDefaultProfile({
             remoteAuthority,
-            os: this._os,
+            os: OS,
             allowAutomationShell: true
         });
         this._proxy.$acceptDefaultProfile(...(await Promise.all([defaultProfile, defaultAutomationProfile])));

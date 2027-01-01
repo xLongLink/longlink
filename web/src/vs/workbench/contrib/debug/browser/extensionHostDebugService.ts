@@ -6,13 +6,11 @@
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { Event } from '@/vs/base/common/event.js';
 import { URI, UriComponents } from '@/vs/base/common/uri.js';
-import { IChannel } from '@/vs/base/parts/ipc/common/ipc.js';
 import {
     IExtensionHostDebugService,
     IOpenExtensionWindowResult
 } from '@/vs/platform/debug/common/extensionHostDebug.js';
 import {
-    ExtensionHostDebugBroadcastChannel,
     ExtensionHostDebugChannelClient
 } from '@/vs/platform/debug/common/extensionHostDebugIpc.js';
 import { IFileService } from '@/vs/platform/files/common/files.js';
@@ -31,7 +29,6 @@ import {
 import { IWorkspace, IWorkspaceProvider } from '@/vs/workbench/browser/web.api.js';
 import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 
 class BrowserExtensionHostDebugService extends ExtensionHostDebugChannelClient implements IExtensionHostDebugService {
     private static readonly LAST_EXTENSION_DEVELOPMENT_WORKSPACE_KEY = 'debug.lastExtensionDevelopmentWorkspace';
@@ -42,7 +39,6 @@ class BrowserExtensionHostDebugService extends ExtensionHostDebugChannelClient i
     private readonly fileService: IFileService;
 
     constructor(
-        @IRemoteAgentService remoteAgentService: IRemoteAgentService,
         @IBrowserWorkbenchEnvironmentService
         environmentService: IBrowserWorkbenchEnvironmentService,
         @ILogService logService: ILogService,
@@ -51,16 +47,7 @@ class BrowserExtensionHostDebugService extends ExtensionHostDebugChannelClient i
         @IStorageService storageService: IStorageService,
         @IFileService fileService: IFileService
     ) {
-        const connection = remoteAgentService.getConnection();
-        let channel: IChannel;
-        if (connection) {
-            channel = connection.getChannel(ExtensionHostDebugBroadcastChannel.ChannelName);
-        } else {
-            // Extension host debugging not supported in serverless.
-            channel = { call: async () => Promise.resolve(undefined!), listen: () => Event.None };
-        }
-
-        super(channel);
+        super({ call: async () => undefined!, listen: () => Event.None });
 
         this.storageService = storageService;
         this.fileService = fileService;

@@ -57,7 +57,6 @@ import {
     INotebookEditorCreationOptions
 } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { CellContentPart, CellPartsCollection } from '@/ui/features/notebook/view/cellPart.js';
-import { CellComments } from '@/ui/features/notebook/view/cellParts/cellComments.js';
 import { CellContextKeyPart } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellContextKeys.js';
 import { CellDragAndDropController } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellDnd.js';
 import { CellExecutionPart } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellExecution.js';
@@ -239,7 +238,6 @@ suite('Notebook cell editor overflow widgets', () => {
             })()
         );
         services.stubInstance(CellChatPart, emptyPart);
-        services.stubInstance(CellComments, emptyPart);
         services.stubInstance(CellContextKeyPart, emptyPart);
         services.stubInstance(CellExecutionPart, emptyPart);
         services.stubInstance(CellProgressBar, emptyPart);

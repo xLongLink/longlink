@@ -20,7 +20,6 @@ import '@/ui/base/quickinput/media/quickInput.css';
 import '@/ui/workbench/parts/notifications/media/notificationsCenter.css';
 import '@/ui/workbench/parts/notifications/media/notificationsToasts.css';
 import '@/ui/workbench/parts/notifications/media/notificationsList.css';
-import '@/ui/features/comments/media/review.css';
 import '@/ui/features/modernUI/media/roundedCorners.css';
 import '@/ui/features/modernUI/media/frostedGlass.css';
 
@@ -99,11 +98,6 @@ export function createFrostedGlassOverlays(
     const pickerFooter = append(picker, 'action-widget-action-bar');
     const hover = append(root, 'monaco-hover workbench-hover');
     const editor = append(root, 'monaco-editor');
-    const commentCard = append(editor, 'comment-thread-floating-widget');
-    commentCard.style.position = 'absolute';
-    const commentWidget = append(commentCard, 'review-widget');
-    const commentHeader = append(commentWidget, 'head');
-    const commentBody = append(append(commentWidget, 'comment-thread-body-scrollable'), 'body');
     const resizableHover = append(editor, 'monaco-resizable-hover');
     resizableHover.style.position = 'absolute';
     const resizableHoverContent = append(resizableHover, 'monaco-hover');
@@ -135,10 +129,6 @@ export function createFrostedGlassOverlays(
         hover,
         resizableHover,
         resizableHoverContent,
-        commentCard,
-        commentWidget,
-        commentHeader,
-        commentBody,
         dialog,
         dialogShadow,
         center,
@@ -149,7 +139,6 @@ export function createFrostedGlassOverlays(
             { name: 'action widget', surface: picker },
             { name: 'hover', surface: hover },
             { name: 'resizable hover', surface: resizableHover },
-            { name: 'comment card', surface: commentCard },
             { name: 'notification center', surface: center },
             { name: 'notification toast', surface: toast }
         ],
@@ -160,7 +149,6 @@ export function createFrostedGlassOverlays(
             picker,
             hover,
             resizableHover,
-            commentCard,
             dialogShadow,
             center,
             toast
@@ -174,10 +162,6 @@ export function createFrostedGlassOverlays(
             hover,
             resizableHover,
             resizableHoverContent,
-            commentCard,
-            commentWidget,
-            commentHeader,
-            commentBody,
             dialog,
             centerBackground,
             toast,

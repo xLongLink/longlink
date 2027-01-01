@@ -9,19 +9,16 @@ import { InstantiationType, registerSingleton } from '@/vs/platform/instantiatio
 import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { AbstractPathService, IPathService } from '@/vs/workbench/services/path/common/pathService.js';
 
 export class BrowserPathService extends AbstractPathService {
     constructor(
-        @IRemoteAgentService remoteAgentService: IRemoteAgentService,
         @IWorkbenchEnvironmentService
         environmentService: IWorkbenchEnvironmentService,
         @IWorkspaceContextService contextService: IWorkspaceContextService
     ) {
         super(
             guessLocalUserHome(environmentService, contextService),
-            remoteAgentService,
             environmentService,
             contextService
         );

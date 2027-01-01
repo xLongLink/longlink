@@ -363,28 +363,6 @@
 	border-right-style: dotted;
 }
 
-/** Notebook Cell Comments */
-
-.cell-comment-container.review-widget {
-	border-left: 1px solid var(--vscode-peekView-border);
-	border-right: 1px solid var(--vscode-peekView-border);
-	/* Restore text-wrap to default value to avoid inheriting nowrap from monaco-list. */
-	text-wrap: initial;
-}
-
-.cell-comment-container.review-widget > .head {
-	border-top: 1px solid var(--vscode-peekView-border);
-}
-
-.cell-comment-container.review-widget > .body {
-	border-bottom: 1px solid var(--vscode-peekView-border);
-}
-
-.cell-comment-container.review-widget {
-	background-color: var(--vscode-peekViewResult-background);
-}
-
-
 /** Notebook editor background */
 .notebookOverlay .cell-drag-image .cell-editor-container > div {
 	background: var(--vscode-editor-background) !important;

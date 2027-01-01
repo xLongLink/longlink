@@ -358,7 +358,6 @@ export interface ITerminalProcessManager extends IDisposable, ITerminalProcessIn
 
     refreshProperty<T extends ProcessPropertyType>(type: T): Promise<IProcessPropertyMap[T]>;
     updateProperty<T extends ProcessPropertyType>(property: T, value: IProcessPropertyMap[T]): Promise<void>;
-    getBackendOS(): Promise<OperatingSystem>;
     freePortKillProcess(port: string): Promise<void>;
 }
 

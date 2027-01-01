@@ -31,7 +31,6 @@ import {
 } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import { TerminalService } from '@/vs/workbench/contrib/terminal/browser/terminalService.js';
 import { TERMINAL_CONFIG_SECTION } from '@/vs/workbench/contrib/terminal/common/terminal.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('Workbench - TerminalService', () => {
@@ -56,7 +55,6 @@ suite('Workbench - TerminalService', () => {
         instantiationService.stub(IDialogService, dialogService);
         instantiationService.stub(ITerminalInstanceService, 'getBackend', undefined);
         instantiationService.stub(ITerminalInstanceService, 'getRegisteredBackends', []);
-        instantiationService.stub(IRemoteAgentService, 'getConnection', null);
 
         terminalService = store.add(instantiationService.createInstance(TerminalService));
         instantiationService.stub(ITerminalService, terminalService);

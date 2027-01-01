@@ -12,7 +12,7 @@ import { Event } from '@/vs/base/common/event.js';
 import { hash } from '@/vs/base/common/hash.js';
 import { toDisposable } from '@/vs/base/common/lifecycle.js';
 import { Schemas } from '@/vs/base/common/network.js';
-import { isLinux, isMacintosh } from '@/vs/base/common/platform.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
 import { PolicyCategory } from '@/vs/base/common/policy.js';
 import { basename, dirname, joinPath } from '@/vs/base/common/resources.js';
 import { URI } from '@/vs/base/common/uri.js';
@@ -40,7 +40,6 @@ import { NullLogService } from '@/vs/platform/log/common/log.js';
 import { FilePolicyService } from '@/vs/platform/policy/common/filePolicyService.js';
 import { NullPolicyService } from '@/vs/platform/policy/common/policy.js';
 import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { IRemoteAgentEnvironment } from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
 import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
 import { FileUserDataProvider } from '@/vs/platform/userData/common/fileUserDataProvider.js';
@@ -77,13 +76,11 @@ import {
     IKeybindingEditingService,
     KeybindingsEditingService
 } from '@/vs/workbench/services/keybinding/common/keybindingEditing.js';
-import { IRemoteAgentService, nullRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import { TextModelResolverService } from '@/vs/workbench/services/textmodelResolver/common/textModelResolverService.js';
 import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 import { UserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfileService.js';
 import {
-    RemoteFileSystemProvider,
     TestEnvironmentService,
     TestTextFileService,
     workbenchInstantiationService
@@ -181,7 +178,6 @@ suite('WorkspaceContextService - Folder', () => {
                 userDataProfileService,
                 userDataProfilesService,
                 fileService,
-                    nullRemoteAgentService,
                 uriIdentityService,
                 new NullLogService(),
                 new NullPolicyService()
@@ -252,7 +248,6 @@ suite('WorkspaceContextService - Folder', () => {
                     userDataProfileService,
                     userDataProfilesService,
                     fileService,
-                    nullRemoteAgentService,
                     uriIdentityService,
                     new NullLogService(),
                     new NullPolicyService()
@@ -305,7 +300,6 @@ suite('WorkspaceContextService - Folder', () => {
                     userDataProfileService,
                     userDataProfilesService,
                     fileService,
-                    nullRemoteAgentService,
                     uriIdentityService,
                     new NullLogService(),
                     new NullPolicyService()
@@ -368,7 +362,6 @@ suite('WorkspaceContextService - Folder', () => {
                     userDataProfileService,
                     userDataProfilesService,
                     fileService,
-                    nullRemoteAgentService,
                     uriIdentityService,
                     new NullLogService(),
                     new NullPolicyService()
@@ -943,7 +936,6 @@ suite('WorkspaceContextService - Workspace', () => {
 
         const instantiationService = workbenchInstantiationService(undefined, disposables);
         const environmentService = TestEnvironmentService;
-        const remoteAgentService = instantiationService.get(IRemoteAgentService);
         const uriIdentityService = disposables.add(new UriIdentityService(fileService));
         const userDataProfilesService = instantiationService.stub(
             IUserDataProfilesService,
@@ -973,7 +965,6 @@ suite('WorkspaceContextService - Workspace', () => {
                 disposables.add(new UserDataProfileService(userDataProfilesService.defaultProfile)),
                 userDataProfilesService,
                 fileService,
-                remoteAgentService,
                 uriIdentityService,
                 new NullLogService(),
                 new NullPolicyService()
@@ -1029,7 +1020,6 @@ suite('WorkspaceContextService - Workspace Editing', () => {
 
         const instantiationService = workbenchInstantiationService(undefined, disposables);
         const environmentService = TestEnvironmentService;
-        const remoteAgentService = instantiationService.get(IRemoteAgentService);
         const uriIdentityService = disposables.add(new UriIdentityService(fileService));
         const userDataProfilesService = instantiationService.stub(
             IUserDataProfilesService,
@@ -1059,7 +1049,6 @@ suite('WorkspaceContextService - Workspace Editing', () => {
                 disposables.add(new UserDataProfileService(userDataProfilesService.defaultProfile)),
                 userDataProfilesService,
                 fileService,
-                remoteAgentService,
                 uriIdentityService,
                 new NullLogService(),
                 new NullPolicyService()
@@ -1379,7 +1368,6 @@ suite('WorkspaceService - Initialization', () => {
 
         const instantiationService = workbenchInstantiationService(undefined, disposables);
         environmentService = TestEnvironmentService;
-        const remoteAgentService = instantiationService.get(IRemoteAgentService);
         const uriIdentityService = disposables.add(new UriIdentityService(fileService));
         const userDataProfilesService = instantiationService.stub(
             IUserDataProfilesService,
@@ -1413,7 +1401,6 @@ suite('WorkspaceService - Initialization', () => {
                 userDataProfileService,
                 userDataProfilesService,
                 fileService,
-                remoteAgentService,
                 uriIdentityService,
                 new NullLogService(),
                 new NullPolicyService()
@@ -1820,7 +1807,6 @@ suite('WorkspaceConfigurationService - Folder', () => {
         instantiationService = workbenchInstantiationService(undefined, disposables);
         environmentService = TestEnvironmentService;
         environmentService.policyFile = joinPath(folder, 'policies.json');
-        const remoteAgentService = instantiationService.get(IRemoteAgentService);
         const uriIdentityService = disposables.add(new UriIdentityService(fileService));
         const userDataProfilesService = instantiationService.stub(
             IUserDataProfilesService,
@@ -1854,7 +1840,6 @@ suite('WorkspaceConfigurationService - Folder', () => {
                 userDataProfileService,
                 userDataProfilesService,
                 fileService,
-                remoteAgentService,
                 uriIdentityService,
                 new NullLogService(),
                 disposables.add(new FilePolicyService(environmentService.policyFile, fileService, logService))
@@ -3455,7 +3440,6 @@ suite('WorkspaceConfigurationService - Profiles', () => {
         instantiationService = workbenchInstantiationService(undefined, disposables);
         environmentService = TestEnvironmentService;
         environmentService.policyFile = joinPath(folder, 'policies.json');
-        const remoteAgentService = instantiationService.get(IRemoteAgentService);
         const uriIdentityService = disposables.add(new UriIdentityService(fileService));
         const userDataProfilesService = instantiationService.stub(
             IUserDataProfilesService,
@@ -3498,7 +3482,6 @@ suite('WorkspaceConfigurationService - Profiles', () => {
                 userDataProfileService,
                 userDataProfilesService,
                 fileService,
-                remoteAgentService,
                 uriIdentityService,
                 new NullLogService(),
                 disposables.add(new FilePolicyService(environmentService.policyFile, fileService, logService))
@@ -4128,7 +4111,6 @@ suite('WorkspaceConfigurationService-Multiroot', () => {
 
         const instantiationService = workbenchInstantiationService(undefined, disposables);
         environmentService = TestEnvironmentService;
-        const remoteAgentService = instantiationService.get(IRemoteAgentService);
         const uriIdentityService = disposables.add(new UriIdentityService(fileService));
         const userDataProfilesService = instantiationService.stub(
             IUserDataProfilesService,
@@ -4162,7 +4144,6 @@ suite('WorkspaceConfigurationService-Multiroot', () => {
                 userDataProfileService,
                 userDataProfilesService,
                 fileService,
-                remoteAgentService,
                 uriIdentityService,
                 new NullLogService(),
                 new NullPolicyService()
@@ -5397,493 +5378,3 @@ suite('WorkspaceConfigurationService-Multiroot', () => {
             assert.strictEqual(actual.workspaceFolderValue, undefined);
         }));
 });
-
-suite('WorkspaceConfigurationService - Remote Folder', () => {
-    let testObject: WorkspaceService;
-    let folder: URI;
-    let machineSettingsResource: URI;
-    let remoteSettingsResource: URI;
-    let fileSystemProvider: InMemoryFileSystemProvider;
-    let resolveRemoteEnvironment: () => void;
-    let instantiationService: TestInstantiationService;
-    let fileService: IFileService;
-    let environmentService: BrowserWorkbenchEnvironmentService;
-    let userDataProfileService: IUserDataProfileService;
-    const remoteAuthority = 'configuraiton-tests';
-    const configurationRegistry = Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Configuration);
-    const disposables = ensureNoDisposablesAreLeakedInTestSuite();
-
-    suiteSetup(() => {
-        configurationRegistry.registerConfiguration({
-            id: '_test',
-            type: 'object',
-            properties: {
-                'configurationService.remote.applicationSetting': {
-                    type: 'string',
-                    default: 'isSet',
-                    scope: ConfigurationScope.APPLICATION
-                },
-                'configurationService.remote.machineSetting': {
-                    type: 'string',
-                    default: 'isSet',
-                    scope: ConfigurationScope.MACHINE
-                },
-                'configurationService.remote.applicationMachineSetting': {
-                    type: 'string',
-                    default: 'isSet',
-                    scope: ConfigurationScope.APPLICATION_MACHINE
-                },
-                'configurationService.remote.machineOverridableSetting': {
-                    type: 'string',
-                    default: 'isSet',
-                    scope: ConfigurationScope.MACHINE_OVERRIDABLE
-                },
-                'configurationService.remote.testSetting': {
-                    type: 'string',
-                    default: 'isSet',
-                    scope: ConfigurationScope.RESOURCE
-                }
-            }
-        });
-    });
-
-    setup(async () => {
-        const logService = new NullLogService();
-        fileService = disposables.add(new FileService(logService));
-        fileSystemProvider = disposables.add(new InMemoryFileSystemProvider());
-        disposables.add(fileService.registerProvider(ROOT.scheme, fileSystemProvider));
-
-        const appSettingsHome = joinPath(ROOT, 'user');
-        folder = joinPath(ROOT, 'a');
-        await fileService.createFolder(folder);
-        await fileService.createFolder(appSettingsHome);
-        machineSettingsResource = joinPath(ROOT, 'machine-settings.json');
-        remoteSettingsResource = machineSettingsResource.with({
-            scheme: Schemas.vscodeRemote,
-            authority: remoteAuthority
-        });
-
-        instantiationService = workbenchInstantiationService(undefined, disposables);
-        environmentService = TestEnvironmentService;
-        const remoteEnvironmentPromise = new Promise<Partial<IRemoteAgentEnvironment>>((c) => {
-            resolveRemoteEnvironment = () => c({ settingsPath: remoteSettingsResource });
-        });
-        const remoteAgentService = instantiationService.stub(IRemoteAgentService, <Partial<IRemoteAgentService>>{
-            getEnvironment: () => remoteEnvironmentPromise
-        });
-        const configurationCache: IConfigurationCache = {
-            read: () => Promise.resolve(''),
-            write: () => Promise.resolve(),
-            remove: () => Promise.resolve(),
-            needsCaching: () => false
-        };
-        const uriIdentityService = disposables.add(new UriIdentityService(fileService));
-        const userDataProfilesService = instantiationService.stub(
-            IUserDataProfilesService,
-            disposables.add(
-                new UserDataProfilesService(environmentService, fileService, uriIdentityService, logService)
-            )
-        );
-        disposables.add(
-            fileService.registerProvider(
-                Schemas.vscodeUserData,
-                disposables.add(
-                    new FileUserDataProvider(
-                        ROOT.scheme,
-                        fileSystemProvider,
-                        Schemas.vscodeUserData,
-                        userDataProfilesService,
-                        uriIdentityService,
-                        new NullLogService()
-                    )
-                )
-            )
-        );
-        userDataProfileService = instantiationService.stub(
-            IUserDataProfileService,
-            disposables.add(new UserDataProfileService(userDataProfilesService.defaultProfile))
-        );
-        testObject = disposables.add(
-            new WorkspaceService(
-                { configurationCache, remoteAuthority },
-                environmentService,
-                userDataProfileService,
-                userDataProfilesService,
-                fileService,
-                remoteAgentService,
-                uriIdentityService,
-                new NullLogService(),
-                new NullPolicyService()
-            )
-        );
-        instantiationService.stub(IWorkspaceContextService, testObject);
-        instantiationService.stub(IConfigurationService, testObject);
-        instantiationService.stub(IEnvironmentService, environmentService);
-        instantiationService.stub(IFileService, fileService);
-    });
-
-    async function initialize(): Promise<void> {
-        await testObject.initialize(convertToWorkspacePayload(folder));
-        instantiationService.stub(
-            ITextFileService,
-            disposables.add(instantiationService.createInstance(TestTextFileService))
-        );
-        instantiationService.stub(
-            ITextModelService,
-            <ITextModelService>disposables.add(instantiationService.createInstance(TextModelResolverService))
-        );
-        instantiationService.stub(IJSONEditingService, instantiationService.createInstance(JSONEditingService));
-        testObject.acquireInstantiationService(instantiationService);
-    }
-
-    function registerRemoteFileSystemProvider(): void {
-        disposables.add(
-            instantiationService
-                .get(IFileService)
-                .registerProvider(
-                    Schemas.vscodeRemote,
-                    new RemoteFileSystemProvider(fileSystemProvider, remoteAuthority)
-                )
-        );
-    }
-
-    function registerRemoteFileSystemProviderOnActivation(): void {
-        const disposable = disposables.add(
-            instantiationService.get(IFileService).onWillActivateFileSystemProvider((e) => {
-                if (e.scheme === Schemas.vscodeRemote) {
-                    disposable.dispose();
-                    e.join(Promise.resolve().then(() => registerRemoteFileSystemProvider()));
-                }
-            })
-        );
-    }
-
-    test('remote machine settings override globals', () =>
-        runWithFakedTimers<void>({ useFakeTimers: true }, async () => {
-            await fileService.writeFile(
-                machineSettingsResource,
-                VSBuffer.fromString('{ "configurationService.remote.machineSetting": "remoteValue" }')
-            );
-            registerRemoteFileSystemProvider();
-            resolveRemoteEnvironment();
-            await initialize();
-            assert.strictEqual(testObject.getValue('configurationService.remote.machineSetting'), 'remoteValue');
-        }));
-
-    test('remote machine settings override globals after remote provider is registered on activation', () =>
-        runWithFakedTimers<void>({ useFakeTimers: true }, async () => {
-            await fileService.writeFile(
-                machineSettingsResource,
-                VSBuffer.fromString('{ "configurationService.remote.machineSetting": "remoteValue" }')
-            );
-            resolveRemoteEnvironment();
-            registerRemoteFileSystemProviderOnActivation();
-            await initialize();
-            assert.strictEqual(testObject.getValue('configurationService.remote.machineSetting'), 'remoteValue');
-        }));
-
-    test('remote machine settings override globals after remote environment is resolved', () =>
-        runWithFakedTimers<void>({ useFakeTimers: true }, async () => {
-            await fileService.writeFile(
-                machineSettingsResource,
-                VSBuffer.fromString('{ "configurationService.remote.machineSetting": "remoteValue" }')
-            );
-            registerRemoteFileSystemProvider();
-            await initialize();
-            const promise = new Promise<void>((c, e) => {
-                disposables.add(
-                    testObject.onDidChangeConfiguration((event) => {
-                        try {
-                            assert.strictEqual(event.source, ConfigurationTarget.USER);
-                            assert.deepStrictEqual(
-                                [...event.affectedKeys],
-                                ['configurationService.remote.machineSetting']
-                            );
-                            assert.strictEqual(
-                                testObject.getValue('configurationService.remote.machineSetting'),
-                                'remoteValue'
-                            );
-                            c();
-                        } catch (error) {
-                            e(error as Error);
-                        }
-                    })
-                );
-            });
-            resolveRemoteEnvironment();
-            return promise;
-        }));
-
-    test('remote settings override globals after remote provider is registered on activation and remote environment is resolved', () =>
-        runWithFakedTimers<void>({ useFakeTimers: true }, async () => {
-            await fileService.writeFile(
-                machineSettingsResource,
-                VSBuffer.fromString('{ "configurationService.remote.machineSetting": "remoteValue" }')
-            );
-            registerRemoteFileSystemProviderOnActivation();
-            await initialize();
-            const promise = new Promise<void>((c, e) => {
-                disposables.add(
-                    testObject.onDidChangeConfiguration((event) => {
-                        try {
-                            assert.strictEqual(event.source, ConfigurationTarget.USER);
-                            assert.deepStrictEqual(
-                                [...event.affectedKeys],
-                                ['configurationService.remote.machineSetting']
-                            );
-                            assert.strictEqual(
-                                testObject.getValue('configurationService.remote.machineSetting'),
-                                'remoteValue'
-                            );
-                            c();
-                        } catch (error) {
-                            e(error as Error);
-                        }
-                    })
-                );
-            });
-            resolveRemoteEnvironment();
-            return promise;
-        }));
-
-    test('machine settings in local user settings does not override defaults', () =>
-        runWithFakedTimers<void>({ useFakeTimers: true }, async () => {
-            await fileService.writeFile(
-                userDataProfileService.currentProfile.settingsResource,
-                VSBuffer.fromString('{ "configurationService.remote.machineSetting": "globalValue" }')
-            );
-            registerRemoteFileSystemProvider();
-            resolveRemoteEnvironment();
-            await initialize();
-            assert.strictEqual(testObject.getValue('configurationService.remote.machineSetting'), 'isSet');
-        }));
-
-    test('remote application machine settings override globals', () =>
-        runWithFakedTimers<void>({ useFakeTimers: true }, async () => {
-            await fileService.writeFile(
-                machineSettingsResource,
-                VSBuffer.fromString('{ "configurationService.remote.applicationMachineSetting": "remoteValue" }')
-            );
-            registerRemoteFileSystemProvider();
-            resolveRemoteEnvironment();
-            await initialize();
-            assert.strictEqual(
-                testObject.getValue('configurationService.remote.applicationMachineSetting'),
-                'remoteValue'
-            );
-        }));
-
-    test('remote application machine settings override globals after remote provider is registered on activation', () =>
-        runWithFakedTimers<void>({ useFakeTimers: true }, async () => {
-            await fileService.writeFile(
-                machineSettingsResource,
-                VSBuffer.fromString('{ "configurationService.remote.applicationMachineSetting": "remoteValue" }')
-            );
-            resolveRemoteEnvironment();
-            registerRemoteFileSystemProviderOnActivation();
-            await initialize();
-            assert.strictEqual(
-                testObject.getValue('configurationService.remote.applicationMachineSetting'),
-                'remoteValue'
-            );
-        }));
-
-    test('remote application machine settings override globals after remote environment is resolved', () =>
-        runWithFakedTimers<void>({ useFakeTimers: true }, async () => {
-            await fileService.writeFile(
-                machineSettingsResource,
-                VSBuffer.fromString('{ "configurationService.remote.applicationMachineSetting": "remoteValue" }')
-            );
-            registerRemoteFileSystemProvider();
-            await initialize();
-            const promise = new Promise<void>((c, e) => {
-                disposables.add(
-                    testObject.onDidChangeConfiguration((event) => {
-                        try {
-                            assert.strictEqual(event.source, ConfigurationTarget.USER);
-                            assert.deepStrictEqual(
-                                [...event.affectedKeys],
-                                ['configurationService.remote.applicationMachineSetting']
-                            );
-                            assert.strictEqual(
-                                testObject.getValue('configurationService.remote.applicationMachineSetting'),
-                                'remoteValue'
-                            );
-                            c();
-                        } catch (error) {
-                            e(error as Error);
-                        }
-                    })
-                );
-            });
-            resolveRemoteEnvironment();
-            return promise;
-        }));
-
-    test('remote application machine settings override globals after remote provider is registered on activation and remote environment is resolved', () =>
-        runWithFakedTimers<void>({ useFakeTimers: true }, async () => {
-            await fileService.writeFile(
-                machineSettingsResource,
-                VSBuffer.fromString('{ "configurationService.remote.applicationMachineSetting": "remoteValue" }')
-            );
-            registerRemoteFileSystemProviderOnActivation();
-            await initialize();
-            const promise = new Promise<void>((c, e) => {
-                disposables.add(
-                    testObject.onDidChangeConfiguration((event) => {
-                        try {
-                            assert.strictEqual(event.source, ConfigurationTarget.USER);
-                            assert.deepStrictEqual(
-                                [...event.affectedKeys],
-                                ['configurationService.remote.applicationMachineSetting']
-                            );
-                            assert.strictEqual(
-                                testObject.getValue('configurationService.remote.applicationMachineSetting'),
-                                'remoteValue'
-                            );
-                            c();
-                        } catch (error) {
-                            e(error as Error);
-                        }
-                    })
-                );
-            });
-            resolveRemoteEnvironment();
-            return promise;
-        }));
-
-    test('application machine settings in local user settings does not override defaults', () =>
-        runWithFakedTimers<void>({ useFakeTimers: true }, async () => {
-            await fileService.writeFile(
-                userDataProfileService.currentProfile.settingsResource,
-                VSBuffer.fromString('{ "configurationService.remote.applicationMachineSetting": "globalValue" }')
-            );
-            registerRemoteFileSystemProvider();
-            resolveRemoteEnvironment();
-            await initialize();
-            assert.strictEqual(testObject.getValue('configurationService.remote.applicationMachineSetting'), 'isSet');
-        }));
-
-    test('machine overridable settings in local user settings does not override defaults', () =>
-        runWithFakedTimers<void>({ useFakeTimers: true }, async () => {
-            await fileService.writeFile(
-                userDataProfileService.currentProfile.settingsResource,
-                VSBuffer.fromString('{ "configurationService.remote.machineOverridableSetting": "globalValue" }')
-            );
-            registerRemoteFileSystemProvider();
-            resolveRemoteEnvironment();
-            await initialize();
-            assert.strictEqual(testObject.getValue('configurationService.remote.machineOverridableSetting'), 'isSet');
-        }));
-
-    test('non machine setting is written in local settings', () =>
-        runWithFakedTimers<void>({ useFakeTimers: true }, async () => {
-            registerRemoteFileSystemProvider();
-            resolveRemoteEnvironment();
-            await initialize();
-            await testObject.updateValue('configurationService.remote.applicationSetting', 'applicationValue');
-            await testObject.reloadConfiguration();
-            assert.strictEqual(
-                testObject.inspect('configurationService.remote.applicationSetting').userLocalValue,
-                'applicationValue'
-            );
-        }));
-
-    test('machine setting is written in remote settings', () =>
-        runWithFakedTimers<void>({ useFakeTimers: true }, async () => {
-            registerRemoteFileSystemProvider();
-            resolveRemoteEnvironment();
-            await initialize();
-            await testObject.updateValue('configurationService.remote.machineSetting', 'machineValue');
-            await testObject.reloadConfiguration();
-            assert.strictEqual(
-                testObject.inspect('configurationService.remote.machineSetting').userRemoteValue,
-                'machineValue'
-            );
-        }));
-
-    test('application machine setting is written in remote settings', () =>
-        runWithFakedTimers<void>({ useFakeTimers: true }, async () => {
-            registerRemoteFileSystemProvider();
-            resolveRemoteEnvironment();
-            await initialize();
-            await testObject.updateValue('configurationService.remote.applicationMachineSetting', 'machineValue');
-            await testObject.reloadConfiguration();
-            const actual = testObject.inspect('configurationService.remote.applicationMachineSetting');
-            assert.strictEqual(actual.userRemoteValue, 'machineValue');
-        }));
-
-    test('machine overridable setting is written in remote settings', () =>
-        runWithFakedTimers<void>({ useFakeTimers: true }, async () => {
-            registerRemoteFileSystemProvider();
-            resolveRemoteEnvironment();
-            await initialize();
-            await testObject.updateValue('configurationService.remote.machineOverridableSetting', 'machineValue');
-            await testObject.reloadConfiguration();
-            assert.strictEqual(
-                testObject.inspect('configurationService.remote.machineOverridableSetting').userRemoteValue,
-                'machineValue'
-            );
-        }));
-
-    test('machine settings in local user settings does not override defaults after defalts are registered ', () =>
-        runWithFakedTimers<void>({ useFakeTimers: true }, async () => {
-            await fileService.writeFile(
-                userDataProfileService.currentProfile.settingsResource,
-                VSBuffer.fromString('{ "configurationService.remote.newMachineSetting": "userValue" }')
-            );
-            registerRemoteFileSystemProvider();
-            resolveRemoteEnvironment();
-            await initialize();
-            configurationRegistry.registerConfiguration({
-                id: '_test',
-                type: 'object',
-                properties: {
-                    'configurationService.remote.newMachineSetting': {
-                        type: 'string',
-                        default: 'isSet',
-                        scope: ConfigurationScope.MACHINE
-                    }
-                }
-            });
-            assert.strictEqual(testObject.getValue('configurationService.remote.newMachineSetting'), 'isSet');
-        }));
-
-    test('machine overridable settings in local user settings does not override defaults after defaults are registered ', () =>
-        runWithFakedTimers<void>({ useFakeTimers: true }, async () => {
-            await fileService.writeFile(
-                userDataProfileService.currentProfile.settingsResource,
-                VSBuffer.fromString('{ "configurationService.remote.newMachineOverridableSetting": "userValue" }')
-            );
-            registerRemoteFileSystemProvider();
-            resolveRemoteEnvironment();
-            await initialize();
-            configurationRegistry.registerConfiguration({
-                id: '_test',
-                type: 'object',
-                properties: {
-                    'configurationService.remote.newMachineOverridableSetting': {
-                        type: 'string',
-                        default: 'isSet',
-                        scope: ConfigurationScope.MACHINE_OVERRIDABLE
-                    }
-                }
-            });
-            assert.strictEqual(
-                testObject.getValue('configurationService.remote.newMachineOverridableSetting'),
-                'isSet'
-            );
-        }));
-});
-
-function getWorkspaceId(configPath: URI): string {
-    let workspaceConfigPath = configPath.toString();
-    if (!isLinux) {
-        workspaceConfigPath = workspaceConfigPath.toLowerCase(); // sanitize for platform file system
-    }
-    return hash(workspaceConfigPath).toString(16);
-}
-
-function getWorkspaceIdentifier(configPath: URI): IWorkspaceIdentifier {
-    return { configPath, id: getWorkspaceId(configPath) };
-}
