@@ -155,7 +155,6 @@ export const tocData: ITOCEntry<string> = {
                     settings: ['explorer.*', 'outline.*']
                 },
                 { id: 'features/search', label: localize('search', 'Search'), settings: ['search.*'] },
-                { id: 'features/testing', label: localize('testing', 'Testing'), settings: ['testing.*'] },
                 { id: 'features/scm', label: localize('scm', 'Source Control'), settings: ['scm.*'] },
                 { id: 'features/terminal', label: localize('terminal', 'Terminal'), settings: ['terminal.*'] },
                 { id: 'features/task', label: localize('task', 'Task'), settings: ['task.*'] },

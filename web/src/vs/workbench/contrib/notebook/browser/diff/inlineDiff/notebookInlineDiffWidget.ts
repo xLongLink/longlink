@@ -96,8 +96,6 @@ export class NotebookInlineDiffWidget extends Disposable {
             'editor.contrib.review',
             'editor.contrib.floatingClickMenu',
             'editor.contrib.dirtydiff',
-            'editor.contrib.testingOutputPeek',
-            'editor.contrib.testingDecorations',
             'store.contrib.stickyScrollController',
             'editor.contrib.findController',
             'editor.contrib.emptyTextEditorHint'

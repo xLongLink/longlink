@@ -342,39 +342,6 @@ const apiMenus: IAPIMenu[] = [
         description: localize('issue.reporter', 'The contributed issue reporter menu')
     },
     {
-        key: 'testing/item/context',
-        id: MenuId.TestItem,
-        description: localize('testing.item.context', 'The contributed test item menu')
-    },
-    {
-        key: 'testing/item/gutter',
-        id: MenuId.TestItemGutter,
-        description: localize('testing.item.gutter.title', 'The menu for a gutter decoration for a test item')
-    },
-    {
-        key: 'testing/profiles/context',
-        id: MenuId.TestProfilesContext,
-        description: localize('testing.profiles.context.title', 'The menu for configuring testing profiles.')
-    },
-    {
-        key: 'testing/item/result',
-        id: MenuId.TestPeekElement,
-        description: localize('testing.item.result.title', 'The menu for an item in the Test Results view or peek.')
-    },
-    {
-        key: 'testing/message/context',
-        id: MenuId.TestMessageContext,
-        description: localize(
-            'testing.message.context.title',
-            'A prominent button overlaying editor content where the message is displayed'
-        )
-    },
-    {
-        key: 'testing/message/content',
-        id: MenuId.TestMessageContent,
-        description: localize('testing.message.content.title', 'Context menu for the message in the results tree')
-    },
-    {
         key: 'extension/context',
         id: MenuId.ExtensionContext,
         description: localize('menus.extensionContext', 'The extension context menu')

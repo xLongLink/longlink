@@ -71,7 +71,6 @@ import '@/vs/workbench/api/browser/mainThreadTask.js';
 import '@/vs/workbench/api/browser/mainThreadLabelService.js';
 import '@/vs/workbench/api/browser/mainThreadAuthentication.js';
 import '@/vs/workbench/api/browser/mainThreadTimeline.js';
-import '@/vs/workbench/api/browser/mainThreadTesting.js';
 import '@/vs/workbench/api/browser/mainThreadSecretState.js';
 import '@/vs/workbench/api/browser/mainThreadShare.js';
 import '@/vs/workbench/api/browser/mainThreadProfileContentHandlers.js';

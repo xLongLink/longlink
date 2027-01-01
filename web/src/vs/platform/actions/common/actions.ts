@@ -101,7 +101,6 @@ export class MenuId {
 
     static readonly CommandPalette = new MenuId('CommandPalette');
     static readonly NotebookVariablesContext = new MenuId('NotebookVariablesContext');
-    static readonly TestCallStackToolbar = new MenuId('TestCallStackToolbar');
     static readonly EditorContext = new MenuId('EditorContext');
     static readonly SimpleEditorContext = new MenuId('SimpleEditorContext');
     static readonly EditorContent = new MenuId('EditorContent');
@@ -188,15 +187,6 @@ export class MenuId {
     static readonly StatusBarWindowIndicatorMenu = new MenuId('StatusBarWindowIndicatorMenu');
     static readonly StatusBarRemoteIndicatorMenu = new MenuId('StatusBarRemoteIndicatorMenu');
     static readonly StickyScrollContext = new MenuId('StickyScrollContext');
-    static readonly TestItem = new MenuId('TestItem');
-    static readonly TestItemGutter = new MenuId('TestItemGutter');
-    static readonly TestProfilesContext = new MenuId('TestProfilesContext');
-    static readonly TestMessageContext = new MenuId('TestMessageContext');
-    static readonly TestMessageContent = new MenuId('TestMessageContent');
-    static readonly TestPeekElement = new MenuId('TestPeekElement');
-    static readonly TestPeekTitle = new MenuId('TestPeekTitle');
-    static readonly TestCallStack = new MenuId('TestCallStack');
-    static readonly TestCoverageFilterItem = new MenuId('TestCoverageFilterItem');
     static readonly TouchBarContext = new MenuId('TouchBarContext');
     static readonly TitleBar = new MenuId('TitleBar');
     static readonly TitleBarAdjacentCenter = new MenuId('TitleBarAdjacentCenter');
