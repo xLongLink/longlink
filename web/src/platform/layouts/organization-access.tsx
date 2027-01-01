@@ -1,55 +1,45 @@
 import { useIsFetching, useQuery } from '@tanstack/react-query';
 import { DashboardLoading } from '@xlonglink/core/layouts';
 import { Spinner } from '@xlonglink/core/ui';
-import { Outlet, useLocation, useParams } from 'react-router';
+import { Outlet, useParams } from 'react-router';
 import type { z } from 'zod';
 
 import { ApiBoundary } from '@/components/api';
 import NotFoundLayout from '@/components/layouts/not-found';
 import { PageError } from '@/components/ui/utils';
 import { ApiError } from '@/lib/api';
-import { zOrganizationTagResponse, zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
+import { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import { apiQueryOptions } from '@/lib/react-query';
 
-export type OrganizationContext = z.output<typeof zUserOrganizationMembership> & {
-    tags: z.output<typeof zOrganizationTagResponse>[] | undefined;
-    activeTag: z.output<typeof zOrganizationTagResponse> | undefined;
-};
+export type OrganizationContext = z.output<typeof zUserOrganizationMembership>;
 
 export default function OrganizationAccess() {
-    const { organization = '', solution } = useParams();
-    const resource = solution ? 'solution' : 'organization';
+    const { organization = '' } = useParams();
     return (
-        <main data-editor-settings={solution ? undefined : ''} className="flex min-w-0 grow flex-col">
+        <main data-editor-settings="" className="flex min-w-0 grow flex-col">
             <ApiBoundary
                 key={organization}
-                fallback={<DashboardLoading label={`Loading ${resource}`} />}
+                fallback={<DashboardLoading label="Loading organization" />}
                 fallbackRender={({ error }) =>
                     error instanceof ApiError && error.status === 404 ? (
                         <NotFoundLayout />
                     ) : (
                         <PageError
-                            description={`We couldn't load this ${resource}.`}
-                            title={`Unable to load ${resource}`}
+                            description="We couldn't load this organization."
+                            title="Unable to load organization"
                         />
                     )
                 }
             >
-                <Membership base={`/api/v1/organizations/${encodeURIComponent(organization)}`} solution={!!solution} />
+                <Membership base={`/api/v1/organizations/${encodeURIComponent(organization)}`} />
             </ApiBoundary>
         </main>
     );
 }
 
-function Membership({ base, solution }: { base: string; solution: boolean }) {
+function Membership({ base }: { base: string }) {
     const { data: membership } = useQuery({
         ...apiQueryOptions(base, zUserOrganizationMembership),
-        staleTime: 1000,
-        throwOnError: (_error, query) => query.state.data === undefined
-    });
-    const { data: tags } = useQuery({
-        ...apiQueryOptions(`${base}/tags`, zOrganizationTagResponse.array()),
-        enabled: !!membership && !solution,
         staleTime: 1000,
         throwOnError: (_error, query) => query.state.data === undefined
     });
@@ -57,16 +47,11 @@ function Membership({ base, solution }: { base: string; solution: boolean }) {
         predicate: ({ queryKey: [scope, path] }) =>
             scope === 'api' && typeof path === 'string' && (path === base || path.startsWith(`${base}/`))
     });
-    const location = useLocation();
-    if (!membership) return <DashboardLoading label={solution ? 'Loading solution' : 'Loading organization'} />;
-    const requested = new URLSearchParams(location.search).get('tag');
-    const activeTag = tags?.find((tag) => tag.id === requested) ?? tags?.[0];
+    if (!membership) return <DashboardLoading label="Loading organization" />;
     return (
         <>
             {fetching > 0 && <Spinner label="Refreshing organization" />}
-            <ApiBoundary fallback={<DashboardLoading label={solution ? 'Loading solution' : 'Loading organization'} />}>
-                <Outlet key={membership.role} context={{ ...membership, tags, activeTag }} />
-            </ApiBoundary>
+            <Outlet key={membership.role} context={membership} />
         </>
     );
 }

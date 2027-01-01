@@ -115,7 +115,7 @@ it('keeps API failures in Sonner’s live region while a real dialog opens and c
         .mockResolvedValue(Response.json({ detail: 'Membership change rejected' }, { status: 403 }));
 
     await withMounted(
-        <ApiProvider platformSession>
+        <ApiProvider>
             <MembershipDialog />
         </ApiProvider>,
         async (output) => {

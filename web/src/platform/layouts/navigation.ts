@@ -19,6 +19,7 @@ export function navigation(
     const groups: NavigationGroup[] = [
         {
             label: 'Editors',
+            icon: 'vm',
             entries: [
                 { label: 'Connected editors', icon: 'vm', href: editorsPath(id), current: home && hash !== '#connect' },
                 {
@@ -32,17 +33,17 @@ export function navigation(
     ];
     if (!user) return groups;
     if (id) {
-        const base = `/editor/orgs/${encodeURIComponent(id)}`;
-        const settings = path === `${base}/settings`;
-        const panel = settings ? settingsPanel(hash) : 'browse';
+        const base = `/editor/orgs/${encodeURIComponent(id)}/settings`;
+        const panel = path === base ? settingsPanel(hash) : undefined;
         for (const group of organizationGroups) {
             groups.push({
                 label: group.label,
+                icon: group.icon,
                 entries: group.entries.map(([value, label, icon]) => ({
                     label,
                     icon,
-                    href: value === 'browse' ? base : `${base}/settings${settings ? search : ''}#${value}`,
-                    current: (settings || path === base || path.startsWith(`${base}/solutions/`)) && value === panel
+                    href: `${base}${panel ? search : ''}#${value}`,
+                    current: value === panel
                 }))
             });
         }
@@ -50,6 +51,7 @@ export function navigation(
     const personal = path === '/editor/user/settings';
     groups.push({
         label: 'Personal settings',
+        icon: 'settings-gear',
         entries: [
             {
                 label: 'Account',
@@ -74,6 +76,7 @@ export function navigation(
     if (user.administrator)
         groups.push({
             label: 'Administration',
+            icon: 'shield',
             entries: adminPages.map(({ path: page, label, icon }) => ({
                 label,
                 icon,

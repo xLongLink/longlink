@@ -129,7 +129,7 @@ it('reports a failed post-revocation refresh without trapping the list busy and 
     // Arrange
     using session = failedRefresh();
     await withMounted(
-        <ApiProvider platformSession={false}>
+        <ApiProvider>
             <ApiBoundary>
                 <InvitationsSection base={base} role="owner" />
             </ApiBoundary>

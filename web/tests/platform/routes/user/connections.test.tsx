@@ -75,7 +75,7 @@ it('loads access alongside discovery, updates grants and disconnects after remov
     using session = connectionSession();
     const { reads, discovery, token } = session;
     await withMounted(
-        <ApiProvider platformSession>
+        <ApiProvider>
             <Suspense fallback={null}>
                 <Connections />
             </Suspense>
@@ -133,7 +133,7 @@ it('lets another app save and finish while guarding the first app against duplic
     });
 
     await withMounted(
-        <ApiProvider platformSession>
+        <ApiProvider>
             <Suspense fallback={null}>
                 <Connections />
             </Suspense>

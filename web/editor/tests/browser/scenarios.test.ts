@@ -72,133 +72,6 @@ async function connect(port: number, secret: string) {
     return project;
 }
 
-test('the activity bar creates a solution and links the returned ID to the originating workspace', async () => {
-    // Arrange
-    const organization = { id: '00000000-0000-4000-8000-000000000002', name: 'Acme', status: 'running' };
-    const base = `**/api/v1/organizations/${organization.id}`;
-    const id = '00000000-0000-4000-8000-000000000003';
-    const image = 'ghcr.io/longlink/dashboard:latest';
-    const created = { name: 'Dashboard', status: 'creating', deployment_pending: true, desired_revision_id: null };
-    let deployed = false;
-    await page.route('**/api/v1/me/organizations', (route) => route.fulfill({ json: [{ organization, role: 'owner' }] }));
-    await page.route(`${base}/image?*`, (route) => route.fulfill({ json: { image } }));
-    await page.route(`${base}/solutions`, (route) => {
-        if (route.request().method() === 'POST') {
-            deployed = true;
-            return route.fulfill({
-                status: 204,
-                headers: { 'X-Solution-Id': id, 'Access-Control-Expose-Headers': 'X-Solution-Id' }
-            });
-        }
-        return route.fulfill({ json: [{ ...created, id: organization.id },
-            ...(deployed ? [{ ...created, id, status: 'running', deployment_pending: false }] : [])] });
-    });
-    await page.route(`**/api/v1/solutions/${id}/proxy/solution.json`, route => route.fulfill({ json: {
-        views: [{ id: 'overview', title: 'Overview', page: 'views/overview.html' }]
-    } }));
-    await page.route(`**/api/v1/solutions/${id}/proxy/views/overview.html`, route => route.fulfill({ body: '<h1>Deployed</h1>' }));
-    await page.reload();
-    await page.locator('select[aria-label="Switch organization"] option:checked').filter({ hasText: 'Acme' }).waitFor({ state: 'attached' });
-    const project = await connect(port, token);
-
-    // Act
-    const add = project.getByRole('button', { name: 'Add solution' });
-    await add.click();
-    await project.getByText('Create solution', { exact: true }).click();
-    const dialog = page.getByRole('dialog');
-    await dialog.getByLabel('Image', { exact: true }).fill(image);
-    await dialog.getByRole('button', { name: 'Inspect' }).click();
-    const name = dialog.getByLabel('Name', { exact: true });
-    await name.waitFor();
-    expect(await name.inputValue()).toBe('project');
-    await name.fill(created.name);
-    const request = page.waitForRequest((req) => req.method() === 'POST' && req.url().endsWith('/solutions'));
-    await dialog.getByRole('button', { name: 'Create', exact: true }).click();
-
-    // Assert
-    expect((await request).postDataJSON()).toEqual({ image, name: created.name, description: null, envs: {} });
-    await dialog.waitFor({ state: 'hidden' });
-    await project.frameLocator('iframe[title="Overview"]').getByRole('heading', { name: 'Deployed' }).waitFor();
-    await project.getByRole('button', { name: 'Switch Project' }).click();
-    const shortcut = page.getByRole('link', { name: created.name });
-    await shortcut.waitFor();
-    expect(await shortcut.getAttribute('href')).toBe(`/editor/orgs/${organization.id}/solutions/${id}`);
-    await page.reload();
-    await page.locator('select[aria-label="Switch organization"] option:checked').filter({ hasText: 'Acme' }).waitFor({ state: 'attached' });
-    const different = await connect(other, `${token}-second`);
-    await different.getByRole('button', { name: 'Switch Project' }).click();
-    expect(await shortcut.count()).toBe(0);
-});
-
-test('an existing solution contributes a sidebar and isolated HTML tabs', async () => {
-    // Arrange
-    const organization = { id: '00000000-0000-4000-8000-000000000002', name: 'Acme', status: 'running' };
-    const id = '00000000-0000-4000-8000-000000000005';
-    await page.route('**/api/v1/me/organizations', route => route.fulfill({ json: [{ organization, role: 'owner' }] }));
-    await page.route(`**/api/v1/organizations/${organization.id}/solutions`, route => route.fulfill({
-        json: [{ id, name: 'Sales', status: 'running', deployment_pending: false, desired_revision_id: null }]
-    }));
-    const base = `**/api/v1/solutions/${id}/proxy`;
-    await page.route(`${base}/solution.json`, route => route.fulfill({ json: { views: [
-        { id: 'orders', title: 'Orders', page: 'views/orders.html' },
-        { id: 'stocks', title: 'Stocks', page: 'api/views/stocks' }
-    ] } }));
-    await page.route(`${base}/views/orders.html`, route => route.fulfill({
-        body: '<h1>Open orders</h1><script>document.body.textContent="unsafe"</script>'
-    }));
-    let saved = false;
-    await page.route(`${base}/api/views/stocks`, route => route.fulfill({ body: saved ? '<h1>In stock</h1>' :
-        '<h1>Inventory</h1><form method="post" action="/api/stocks"><input name="item" required><button>Save</button></form>' }));
-    await page.route(`${base}/api/stocks`, route => {
-        saved = route.request().method() === 'POST' && route.request().postDataJSON().item === 'Book';
-        return route.fulfill({ status: 204 });
-    });
-    await page.reload();
-    await page.locator('select[aria-label="Switch organization"] option:checked').filter({ hasText: 'Acme' }).waitFor({ state: 'attached' });
-    const project = await connect(port, token);
-
-    // Act
-    await project.getByRole('button', { name: 'Add solution' }).click();
-    await project.getByText('Sales', { exact: true }).first().click();
-    await project.frameLocator('iframe[title="Orders"]').getByRole('heading', { name: 'Open orders' }).waitFor();
-    await project.getByRole('button', { name: 'Stocks' }).click();
-
-    // Assert
-    const stocks = project.frameLocator('iframe[title="Stocks"]');
-    await stocks.getByRole('heading', { name: 'Inventory' }).waitFor();
-    expect(await project.locator('iframe[title="Stocks"]').getAttribute('sandbox')).not.toContain('allow-same-origin');
-    await stocks.getByRole('textbox').fill('Book');
-    await stocks.getByRole('button', { name: 'Save' }).click();
-    await stocks.getByRole('heading', { name: 'In stock' }).waitFor();
-    await project.getByRole('button', { name: 'Orders' }).click();
-    expect(await project.locator('.tabs-container .tab').filter({ hasText: 'Orders' }).count()).toBe(1);
-});
-
-test('a public solution opens in the workbench without connecting to an IDE', async () => {
-    // Arrange
-    const organization = { id: '00000000-0000-4000-8000-000000000002', name: 'Acme' };
-    const id = '00000000-0000-4000-8000-000000000005';
-    const base = `**/api/v1/public/solutions/${id}`;
-    await page.route(base, route => route.fulfill({ json: {
-        id, organization, name: 'Sales', public: true, status: 'running', description: null, deployed_version: null
-    } }));
-    await page.route(`${base}/proxy/solution.json`, route => route.fulfill({ json: {
-        views: [{ id: 'orders', title: 'Orders', page: 'views/orders.html' }]
-    } }));
-    await page.route(`${base}/proxy/views/orders.html`, route => route.fulfill({ body: '<h1>Public orders</h1>' }));
-
-    // Act
-    await page.goto(`http://127.0.0.1:${server.port}/${organization.id}/${id}`);
-    const workbench = page.frameLocator('iframe[title="Sales"]');
-
-    // Assert
-    await workbench.frameLocator('iframe[title="Orders"]').getByRole('heading', { name: 'Public orders' }).waitFor();
-    await workbench.getByRole('button', { name: 'Orders' }).waitFor();
-    expect(await workbench.getByRole('tab', { name: /^Explorer/ }).count()).toBe(0);
-    expect(await workbench.getByRole('button', { name: 'Previous Conflict' }).count()).toBe(0);
-    expect(await workbench.getByRole('button', { name: 'Add solution' }).count()).toBe(0);
-});
-
 test('recent servers survive invalid entries and forgetting a server persists across reloads', async () => {
     // Arrange
     await page.evaluate(() => {
@@ -216,31 +89,29 @@ test('recent servers survive invalid entries and forgetting a server persists ac
     expect(await page.getByText('work.example').count()).toBe(0);
 });
 
-test('organization members can browse solutions and return from image inspection', async () => {
+test('the activity bar collapses to icons and keeps account actions accessible', async () => {
     // Arrange
-    const organization = { id: '00000000-0000-4000-8000-000000000002', name: 'Acme', status: 'running' };
-    const membership = { organization, role: 'owner' };
-    const base = `**/api/v1/organizations/${organization.id}`;
-    const id = '00000000-0000-4000-8000-000000000003';
-    const solution = { id, name: 'Orders', status: 'running', deployment_pending: false, desired_revision_id: null };
-    await page.route('**/api/v1/me/organizations', route => route.fulfill({ json: [membership] }));
-    await page.route(base, route => route.fulfill({ json: membership }));
-    await page.route(`${base}/tags`, route => route.fulfill({ json: [{ id, name: 'All', kind: 'all', icon: 'app-window' }] }));
-    await page.route(`${base}/solutions`, route => route.fulfill({ json: [solution] }));
-    await page.route(`${base}/image?*`, route => route.fulfill({ json: { image: 'sample' } }));
+    const bar = page.getByRole('navigation', { name: 'Activity bar' });
+    const editors = bar.getByRole('button', { name: 'Editors', exact: true });
+    const options = page.getByRole('navigation', { name: 'Editor options' });
+    await options.getByRole('link', { name: 'New connection' }).waitFor();
 
     // Act
-    await page.goto(new URL(`/editor/orgs/${organization.id}`, server.url).href);
-    await page.getByRole('button', { name: 'New Solution' }).click();
-    await page.getByRole('button', { name: 'Use sample image' }).click();
-    await page.getByRole('button', { name: 'Inspect' }).click();
-    await page.getByRole('button', { name: 'Back', exact: true }).click();
+    await editors.click();
+    await options.waitFor({ state: 'hidden' });
+    const account = bar.getByRole('button', { name: 'Account', exact: true });
+    await account.press('Enter');
+    await page.getByRole('button', { name: 'Sign out' }).waitFor();
+    await page.keyboard.press('Escape');
 
     // Assert
-    expect(await page.getByLabel('Image', { exact: true }).evaluate(input => input === document.activeElement)).toBe(true);
-    await page.keyboard.press('Escape');
-    await page.getByRole('dialog').waitFor({ state: 'hidden' });
-    expect(await page.getByRole('link', { name: 'Orders' }).getAttribute('href')).toBe(`/editor/orgs/${organization.id}/solutions/${id}`);
+    await page.getByRole('button', { name: 'Sign out' }).waitFor({ state: 'hidden' });
+    expect(await account.evaluate(button => button === document.activeElement)).toBe(true);
+    await page.setViewportSize({ width: 390, height: 720 });
+    await editors.click();
+    await options.getByRole('link', { name: 'New connection' }).click();
+    await page.getByLabel('API address').waitFor();
+    expect(await editors.getAttribute('aria-expanded')).toBe('false');
 });
 
 test('workbench account navigation opens settings and returns to the live project', async () => {

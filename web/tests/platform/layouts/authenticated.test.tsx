@@ -130,7 +130,7 @@ it('mounts protected content only after the identity request succeeds', async ()
     try {
         // Act
         await withMounted(
-            <ApiProvider platformSession>
+            <ApiProvider>
                 <AccountProvider>
                     <Routes>
                         <Route element={<Layout />}>
@@ -172,7 +172,7 @@ it.each([401, 503])(
         using session = identityRefresh();
 
         await withMounted(
-            <ApiProvider platformSession>
+            <ApiProvider>
                 <AccountProvider>
                     <Routes>
                         <Route element={<Layout />}>

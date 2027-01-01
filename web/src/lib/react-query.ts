@@ -22,11 +22,7 @@ export function apiQueryOptions<Schema extends StandardSchemaV1>(path: string, s
 }
 
 /** Creates an isolated query cache for one browser or prerendered document. */
-export function createQueryRuntime(
-    notify: (message: string) => void,
-    platformSession: boolean,
-    resetNotifications: () => void
-) {
+export function createQueryRuntime(notify: (message: string) => void, resetNotifications: () => void) {
     const notifyError = createErrorReporter(notify);
     const failedQueries = new WeakMap<object, string>();
 
@@ -42,7 +38,7 @@ export function createQueryRuntime(
         if (isCanceledRequest(error)) return;
 
         // Only the identity read establishes anonymous state; writes still report their failure.
-        if (platformSession && isCurrentUserQuery(query) && error instanceof ApiError && error.status === 401) {
+        if (isCurrentUserQuery(query) && error instanceof ApiError && error.status === 401) {
             void clearPreviousSession(client, notifyError, query);
             return;
         }
@@ -52,15 +48,13 @@ export function createQueryRuntime(
 
     function reportError(cause: unknown, shouldNotify = true) {
         if (isCanceledRequest(cause)) return;
-        if (platformSession && isPlatformUnauthorized(cause)) void refreshIdentity(client, notifyError);
+        if (isPlatformUnauthorized(cause)) void refreshIdentity(client, notifyError);
         notifyError(cause, shouldNotify);
     }
 
-    if (platformSession) {
-        watchIdentity(queryCache, resetNotifications, () => {
-            void clearPreviousSession(client, notifyError);
-        });
-    }
+    watchIdentity(queryCache, resetNotifications, () => {
+        void clearPreviousSession(client, notifyError);
+    });
 
     return { client, reportError };
 }
@@ -140,24 +134,12 @@ function isCurrentUserQuery({ queryKey }: { queryKey: readonly unknown[] }) {
     return queryKey[0] === currentUserKey[0] && queryKey[1] === currentUserKey[1];
 }
 
-/** Identifies anonymous Solution reads. */
-export function isPublicSolutionQuery({ queryKey }: { queryKey: readonly unknown[] }, solutionId?: string): boolean {
-    const path = queryKey[1];
-    if (queryKey[0] !== 'api' || typeof path !== 'string') return false;
-    const match = /^\/api\/v1\/public\/solutions(?:\/(?<id>[^/?]*)|\?|$)/u.exec(path);
-    if (!match) return false;
-    const id = match.groups?.id;
-    return !solutionId || !id || id.toLowerCase() === solutionId.toLowerCase();
-}
-
 /** Cancels and removes session-bound API data from the previous identity. */
 export async function clearSessionQueries(client: QueryClient, preserveCurrentUser = false): Promise<void> {
     const identity = client.getQueryData(currentUserKey);
 
     const isSessionQuery = (query: { queryKey: readonly unknown[] }) =>
-        query.queryKey[0] === 'api' &&
-        !isPublicSolutionQuery(query) &&
-        (!preserveCurrentUser || !isCurrentUserQuery(query));
+        query.queryKey[0] === 'api' && (!preserveCurrentUser || !isCurrentUserQuery(query));
 
     // Stop requests from the previous identity before removing their cached results.
     await client.cancelQueries({ predicate: isSessionQuery });

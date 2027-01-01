@@ -2,26 +2,115 @@
 
 .editor-shell {
     display: grid;
-    grid-template-columns: clamp(208px, 20vw, 300px) minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px;
     height: 100dvh;
+    padding: 4px;
+    background: light-dark(#ddd, #484848);
 
     x-editor-sidebar {
-        display: flex;
-        flex-direction: column;
-        min-height: 0;
-        border-right: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: 44px clamp(196px, 19vw, 300px);
+        grid-template-rows: auto minmax(0, 1fr);
+        overflow: hidden;
+        border-radius: 8px;
         background: var(--card);
-        :is(button, a, select):focus-visible {
+        > label {
+            grid-column: 1/-1;
+            height: 64px;
+            padding: 0 16px;
+        }
+        &:has(#editor-options[hidden]) {
+            grid-template-columns: 44px;
+            > label {
+                padding: 6px;
+                height: 44px;
+                > span:not(.editor-avatar),
+                > i {
+                    display: none;
+                }
+            }
+        }
+        :is(button, a):focus-visible,
+        label:focus-within {
             outline: 1px solid var(--ring);
             outline-offset: -1px;
         }
     }
-    .editor-toggle {
-        display: none;
+    .editor-avatar {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 6px;
+        background: var(--muted);
+        font-weight: 600;
+        overflow: hidden;
+        img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+    .editor-activities {
+        background: light-dark(#e8e8e8, #333);
+        > button,
+        > div > :is(button, a) {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            flex: none;
+            cursor: pointer;
+            .codicon {
+                font-size: 24px;
+            }
+        }
+        > button:not(:hover, :focus-visible, [aria-expanded='true']) {
+            opacity: 0.62;
+        }
+        .editor-avatar {
+            width: 24px;
+            height: 24px;
+            font-size: 11px;
+            border-radius: 50%;
+        }
+    }
+    #editor-account {
+        inset: auto auto 48px 8px;
+        margin: 0;
+        width: min(252px, 94vw);
+        max-height: calc(100dvh - 56px);
+    }
+    #editor-options {
+        overflow: auto;
+        a[aria-current] {
+            background: light-dark(#e4e6f1, #37373d);
+        }
+        &:focus-within a[aria-current] {
+            background: light-dark(#0060c0, #094771);
+            color: white;
+        }
+    }
+    :is(#editor-options, #editor-account) :is(a, button) {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0 12px;
+        width: 100%;
+        height: 24px;
+        cursor: pointer;
+        &:hover {
+            background: var(--row-hover);
+        }
     }
     .editor-content {
         overflow: auto;
         background: var(--background);
+        border-radius: 8px;
         container-type: inline-size;
         > x-workspaces {
             display: contents;
@@ -49,20 +138,12 @@
         }
     }
     @media (max-width: 680px) {
-        grid-template-columns: 40px minmax(0, 1fr);
-        .editor-toggle {
-            display: grid;
-            place-items: center;
-            width: 40px;
-            height: 40px;
-        }
-        .editor-toggle[aria-expanded='false'] + aside {
-            display: none;
-        }
-        x-editor-sidebar:has(.editor-toggle[aria-expanded='true']) {
+        grid-template-columns: 44px minmax(0, 1fr);
+        x-editor-sidebar:has(#editor-options:not([hidden])) {
             position: absolute;
-            inset: 0 auto 0 0;
+            inset: 4px auto 4px 4px;
             width: min(280px, 85vw);
+            grid-template-columns: 44px minmax(0, 1fr);
             z-index: 1;
             box-shadow: 4px 0 16px #0004;
         }

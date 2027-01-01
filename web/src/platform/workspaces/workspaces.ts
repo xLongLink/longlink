@@ -12,23 +12,20 @@ import type { ConnectionFormModel } from './connection-form';
 import './launcher';
 import type { LauncherModel } from './launcher';
 import { recentServers, saveServers } from './recent-servers';
-import { installed, type Membership, workspaceSolutions } from './solutions';
 import { Workspace } from './workspace';
 
 export interface WorkspaceHost {
     home: boolean;
     connecting: boolean;
     address?: string;
-    membership?: Membership;
+    organization: string;
     organizations: { id: string; name: string }[];
     groups: NavigationGroup[];
     account: Session['account'];
     user: string;
-    create(workspace: string, created: (id: string) => void): void;
     showForm(origin?: string): void;
     dismiss(): void;
     navigate(href: string): void;
-    solutions(): Promise<{ id: string; name: string }[]>;
 }
 
 class Workspaces extends LitElement {
@@ -64,13 +61,9 @@ class Workspaces extends LitElement {
         super.disconnectedCallback();
     }
 
-    private get organization() {
-        return this.host.membership?.organization.id ?? '';
-    }
-
     private visible(editor: Workspace) {
         const owner = this.host.organizations.find((org) => org.id === editor.organization);
-        return (owner?.id ?? '') === this.organization;
+        return (owner?.id ?? '') === this.host.organization;
     }
 
     private select(editor?: Workspace) {
@@ -101,7 +94,6 @@ class Workspaces extends LitElement {
     }
 
     private open(project: Project) {
-        const { account, user, membership } = this.host;
         const close = (message = '') => {
             if (this.editors.get(project.origin) !== editor) return;
             editor.dispose();
@@ -110,14 +102,9 @@ class Workspaces extends LitElement {
             this.error = message;
             this.requestUpdate();
         };
-        const create = (created: (id: string) => void) => {
-            if (this.current === editor && this.host.user === user && this.organization === editor.organization) {
-                this.host.create(project.workspace.name, created);
-            }
-        };
         const session: Session = {
             project,
-            account,
+            account: this.host.account,
             projects: () => this.select(),
             connected: (online) => {
                 editor.online = online;
@@ -125,10 +112,9 @@ class Workspaces extends LitElement {
             },
             close: () => {
                 if (confirm(`Close ${project.workspace.name}? Unsaved edits will be lost.`)) close();
-            },
-            solutions: user && membership ? workspaceSolutions(user, membership, project, create) : undefined
+            }
         };
-        const editor = new Workspace(this.organization, session, () => this.requestUpdate(), close);
+        const editor = new Workspace(this.host.organization, session, () => this.requestUpdate(), close);
         return editor;
     }
 
@@ -150,25 +136,16 @@ class Workspaces extends LitElement {
     }
 
     private launcher() {
-        const { user, address, connecting, dismiss, navigate, solutions } = this.host;
-        const scope = `${user}:${this.organization}`;
+        const { user, organization, address, connecting, dismiss } = this.host;
         if (connecting) {
             const form: ConnectionFormModel = { address, connect: this.connect.bind(this), cancel: dismiss };
-            return keyed(scope, html`<x-connection-form .model=${form}></x-connection-form>`);
+            return keyed(`${user}:${organization}`, html`<x-connection-form .model=${form}></x-connection-form>`);
         }
         const editors = [...this.editors.values()]
             .filter((editor) => this.visible(editor))
-            .map(({ project, online }) => ({
-                name: project.workspace.name,
-                origin: project.origin,
-                online,
-                ids: installed(user, this.organization, project)
-            }));
+            .map(({ project, online }) => ({ name: project.workspace.name, origin: project.origin, online }));
         const model: LauncherModel = {
             editors,
-            navigate,
-            solutions,
-            organization: this.organization,
             error: this.error,
             recent: this.recent.filter((origin) => !this.editors.has(origin)),
             select: (origin: string) => this.select(this.editors.get(origin)),
@@ -182,7 +159,7 @@ class Workspaces extends LitElement {
                 this.requestUpdate();
             }
         };
-        return keyed(scope, html`<x-workspace-launcher .model=${model}></x-workspace-launcher>`);
+        return html`<x-workspace-launcher .model=${model}></x-workspace-launcher>`;
     }
 
     render() {

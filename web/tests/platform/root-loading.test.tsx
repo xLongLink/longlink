@@ -6,10 +6,10 @@ import { expect, it, vi } from 'vitest';
 import Authenticated from '@/platform/layouts/authenticated';
 import OrganizationAccess from '@/platform/layouts/organization-access';
 import PlatformRoot from '@/platform/root';
-import Organization from '@/platform/routes/orgs/organization';
+import Settings from '@/platform/routes/orgs/settings';
 
 import { mockFetch } from '../http';
-import { withMounted } from '../render';
+import { waitForRender, withMounted } from '../render';
 import { membership, user } from './render';
 
 const base = `/api/v1/organizations/${membership.organization.id}`;
@@ -37,8 +37,6 @@ function loadingRequests() {
     };
 }
 
-type Requests = ReturnType<typeof loadingRequests>;
-
 function expectInitialLoading(output: HTMLElement) {
     expect(output.querySelector('[role="status"][aria-label="Loading account"] svg')).not.toBeNull();
     expect(output.querySelector('nav')).toBeNull();
@@ -47,57 +45,7 @@ function expectInitialLoading(output: HTMLElement) {
     expect(output.querySelector('[aria-label="LongLink home"]')).toBeNull();
 }
 
-async function loadAccount(output: HTMLElement, { respond }: Requests) {
-    expectInitialLoading(output);
-    for (const [path, data] of [
-        ['/api/v1/me', user],
-        [base, membership],
-        [
-            `${base}/tags`,
-            [{ id: '00000000-0000-4000-8000-000000000003', name: 'Company', kind: 'all', icon: 'app-window' }]
-        ]
-    ] as const) {
-        // Act
-        await respond(path, data);
-
-        // Assert
-        await act(async () => {
-            await vi.waitFor(() => {
-                expect(output.querySelector('main [aria-label="Loading organization"] svg')).not.toBeNull();
-                expect(output.querySelector('ul[aria-label="Solutions"]')).toBeNull();
-            });
-        });
-        expect(output.querySelector('[aria-label="LongLink home"]')).toBeNull();
-    }
-}
-
-async function loadApps(output: HTMLElement, { respond }: Requests) {
-    // Act
-    await respond(`${base}/solutions`, [
-        {
-            id: '00000000-0000-4000-8000-000000000004',
-            name: 'Orders',
-            status: 'running',
-            deployment_pending: false,
-            desired_revision_id: null,
-            deployed_version: null
-        }
-    ]);
-
-    // Assert
-    await act(async () => {
-        await vi.waitFor(() =>
-            expect(output.querySelector('ul[aria-label="Solutions"] a')?.textContent).toContain('Orders')
-        );
-    });
-    expect(output.querySelector('ul[aria-label="Solutions"] a')?.getAttribute('href')).toBe(
-        `/editor/orgs/${membership.organization.id}/solutions/00000000-0000-4000-8000-000000000004`
-    );
-    expect(output.querySelector('main div[role="status"]')).toBeNull();
-    expect(output.querySelectorAll('main')).toHaveLength(1);
-}
-
-it('keeps the loader visible as account, membership, navigation and solutions become available', async () => {
+it('keeps settings private until account and organization membership load', async () => {
     // Arrange
     using requests = loadingRequests();
     // Act
@@ -106,15 +54,22 @@ it('keeps the loader visible as account, membership, navigation and solutions be
             <Route element={<PlatformRoot />}>
                 <Route element={<Authenticated />}>
                     <Route element={<OrganizationAccess />}>
-                        <Route path="/orgs/:organization" element={<Organization />} />
+                        <Route path="/editor/orgs/:organization/settings" element={<Settings />} />
                     </Route>
                 </Route>
             </Route>
         </Routes>,
         async (output) => {
-            await loadAccount(output, requests);
-            await loadApps(output, requests);
+            expectInitialLoading(output);
+            await requests.respond('/api/v1/me', user);
+            await waitForRender(() =>
+                expect(output.querySelector('main [aria-label="Loading organization"]')).not.toBeNull()
+            );
+            expect(output.textContent).not.toContain(membership.organization.name);
+            await requests.respond(base, membership);
+            await waitForRender(() => expect(output.textContent).toContain(membership.organization.name));
+            expect(output.querySelector('[aria-label="Loading organization"]')).toBeNull();
         },
-        { path: `/orgs/${membership.organization.id}` }
+        { path: `/editor/orgs/${membership.organization.id}/settings` }
     );
 });

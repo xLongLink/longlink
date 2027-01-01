@@ -91,7 +91,7 @@ it('keeps the email through the registration handoff, retries a rejected request
     using transport = registrationTransport();
     const { registrations } = transport;
     await withMounted(
-        <ApiProvider platformSession>
+        <ApiProvider>
             <AccountProvider>
                 <ApiBoundary>
                     <Routes>

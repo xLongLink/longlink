@@ -11,11 +11,11 @@ bun create xLongLink/sample .
 bun run dev
 ```
 
-Run `bun run --cwd web dev` in the LongLink repository and open the Editor URL printed by the sample.
+Use the Solution URL printed by the sample to access its local HTTP server.
 
 ## Customize the sample
 
-Start in `main.ts` for routes and `solution.json` for sidebar entries.
+Start in `main.ts` for routes and `solution.json` for view definitions.
 
 - Define [API routes](https://www.longlink.dev/docs/sdk/routes/) in `src/routes/`.
 - Edit [database models](https://www.longlink.dev/docs/sdk/database/) in `src/models/`.

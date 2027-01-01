@@ -1,12 +1,6 @@
 export const adminPages = [
     { path: 'users', label: 'Users', icon: 'person', load: async () => await import('./routes/admin/users') },
     {
-        path: 'solutions',
-        label: 'Solutions',
-        icon: 'extensions',
-        load: async () => await import('./routes/admin/solutions')
-    },
-    {
         path: 'organizations',
         label: 'Organizations',
         icon: 'organization',

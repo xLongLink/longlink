@@ -31,31 +31,27 @@ function expectProtectedShell(output: HTMLElement) {
     expect(output.querySelector('nav, a, button')).toBeNull();
     expect(output.querySelector('[role="status"][aria-label="Loading page"] svg')).not.toBeNull();
     expect(output.textContent).not.toContain('private-id');
-    expect(output.textContent).not.toContain('private-solution');
 }
 
-it.each([
-    '/orgs/private-id',
-    '/orgs/private-id/settings',
-    '/orgs/private-id/solutions/private-solution/view',
-    '/user/organizations',
-    '/admin/users'
-])('renders a protected hydration shell without account, query, or appearance providers at %s', (path) => {
-    // Arrange
-    const output = document.createElement('section');
+it.each(['/editor/', '/editor/orgs/private-id/settings', '/editor/user/organizations', '/editor/admin/users'])(
+    'renders a protected hydration shell without account, query, or appearance providers at %s',
+    (path) => {
+        // Arrange
+        const output = document.createElement('section');
 
-    // Act
-    output.innerHTML = renderToStaticMarkup(
-        <MemoryRouter initialEntries={[path]}>
-            <HydrateFallback />
-        </MemoryRouter>
-    );
+        // Act
+        output.innerHTML = renderToStaticMarkup(
+            <MemoryRouter initialEntries={[path]}>
+                <HydrateFallback />
+            </MemoryRouter>
+        );
 
-    // Assert
-    expectProtectedShell(output);
-});
+        // Assert
+        expectProtectedShell(output);
+    }
+);
 
-it.each(['/', '/login', '/auth/register', '/docs', '/solutions', '/company/public-solution'])(
+it.each(['/', '/login', '/auth/register', '/docs', '/pricing'])(
     'does not impose a protected application shell on public hydration at %s',
     (path) => {
         // Arrange

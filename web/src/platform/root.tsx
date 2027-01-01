@@ -45,7 +45,7 @@ export default function PlatformRoot() {
             <Outlet />
         </AppearanceProvider>
     ) : (
-        <ApiProvider platformSession>
+        <ApiProvider>
             <AccountProvider>
                 <ApiBoundary fallback={<HydrateFallback />}>
                     <Outlet />

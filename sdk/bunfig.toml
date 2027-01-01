@@ -57,9 +57,3 @@ all = "error"
 "import/group-exports" = "off"
 "import/exports-last" = "off"
 "import/consistent-type-specifier-style" = "off"
-
-[[lint.overrides]]
-files = ["template/src/views/**/*.jsx"]
-
-[lint.overrides.rules]
-"max-lines-per-function" = "off"

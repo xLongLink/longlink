@@ -18,11 +18,7 @@ function EditorRedirect() {
     return <Navigate replace to={{ pathname: `/editor${pathname}`, search, hash }} />;
 }
 
-const organizationPages = [
-    { path: 'orgs/:organization', lazy: page(async () => await import('./routes/orgs/organization')) },
-    { path: 'orgs/:organization/settings', lazy: page(async () => await import('./routes/orgs/settings')) },
-    { path: 'orgs/:organization/solutions/:solution/*', lazy: page(async () => await import('./routes/orgs/solution')) }
-];
+const organizationSettings = 'orgs/:organization/settings';
 const accountPages = [
     { path: 'user/organizations', lazy: page(async () => await import('./routes/user/organizations')) },
     { path: 'user/settings', lazy: page(async () => await import('./routes/user/settings')) }
@@ -42,46 +38,8 @@ export default [
                 lazy: page(async () => await import('./layouts/page')),
                 children: [
                     { index: true, handle: 'sitemap', lazy: page(async () => await import('./routes/index')) },
-                    {
-                        path: 'solutions',
-                        handle: 'sitemap',
-                        lazy: page(async () => await import('./routes/solutions'))
-                    },
-                    { path: 'pricing', handle: 'sitemap', lazy: page(async () => await import('./routes/pricing')) },
-                    {
-                        path: 'explore',
-                        handle: 'sitemap',
-                        lazy: page(async () => await import('./routes/explore-solutions')),
-                        id: 'explore'
-                    }
+                    { path: 'pricing', handle: 'sitemap', lazy: page(async () => await import('./routes/pricing')) }
                 ]
-            },
-            {
-                path: 'ch/*',
-                handle: 'not-found',
-                lazy: page(async () => await import('../components/layouts/not-found'))
-            },
-            {
-                path: 'explore/companies/*',
-                handle: 'not-found',
-                lazy: page(async () => await import('../components/layouts/not-found'))
-            },
-            {
-                path: 'explore/solutions/*',
-                handle: 'not-found',
-                lazy: page(async () => await import('../components/layouts/not-found')),
-                id: 'retired-solutions'
-            },
-            {
-                path: 'branding/*',
-                handle: 'not-found',
-                lazy: page(async () => await import('../components/layouts/not-found')),
-                id: 'retired-branding'
-            },
-            {
-                id: 'public-solution',
-                path: ':organization/:solution/*',
-                lazy: page(async () => await import('./routes/public-solution'))
             },
             {
                 id: 'documentation',
@@ -138,7 +96,8 @@ export default [
                 handle: 'not-found',
                 lazy: page(async () => await import('./routes/not-found'))
             },
-            ...[...accountPages, ...organizationPages].map(({ path }) => ({ path, Component: EditorRedirect })),
+            { path: organizationSettings, Component: EditorRedirect },
+            ...accountPages.map(({ path }) => ({ path, Component: EditorRedirect })),
             ...adminPages.map(({ path }) => ({ path: `admin/${path}`, Component: EditorRedirect })),
             {
                 lazy: page(async () => await import('./layouts/editor')),
@@ -158,7 +117,12 @@ export default [
                             },
                             {
                                 lazy: page(async () => await import('./layouts/organization-access')),
-                                children: organizationPages.map((route) => ({ ...route, path: `editor/${route.path}` }))
+                                children: [
+                                    {
+                                        path: `editor/${organizationSettings}`,
+                                        lazy: page(async () => await import('./routes/orgs/settings'))
+                                    }
+                                ]
                             }
                         ]
                     }

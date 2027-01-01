@@ -3,7 +3,7 @@
 ## Development
 
 - DO use Bun 1.5 or later and commit `bun.lock`.
-- DO run `bun run dev` and open the Editor URL with the LongLink web development server running.
+- DO run `bun run dev` and use the printed Solution URL for local HTTP requests.
 - DO run `bun run typecheck` and `bun test` before submitting changes.
 - DO test routes with `app.handle` and an isolated database as in `tests/projects.test.ts`.
 
@@ -25,7 +25,7 @@
 
 ## Views
 
-- DO declare sidebar views in `solution.json`.
+- DO declare views in `solution.json`.
 - DO use `views/name.html` for static pages in `src/views/` or `api/views/name` for server-rendered HTML.
 - DO escape dynamic text with `Bun.escapeHTML`.
 - DO use native forms with `method="post"` and a solution-relative `/api/` action.

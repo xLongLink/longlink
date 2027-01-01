@@ -56,7 +56,7 @@ it('reports direct API failures without a legacy toast provider and clears prior
     await using root = mountRoot();
     // Act
     await root.render(
-        <ApiProvider platformSession>
+        <ApiProvider>
             <ChangeOrder />
         </ApiProvider>
     );
@@ -118,7 +118,7 @@ async function switchAccount(
     await root.render(
         <>
             <Toaster id="other-owner" />
-            <ApiProvider platformSession>
+            <ApiProvider>
                 <p>Next account</p>
             </ApiProvider>
         </>
@@ -158,7 +158,7 @@ it('dismisses only its own notifications and prevents late direct failures from 
     await root.render(
         <>
             <Toaster id="other-owner" />
-            <ApiProvider platformSession>
+            <ApiProvider>
                 <DirectRequest />
             </ApiProvider>
         </>
