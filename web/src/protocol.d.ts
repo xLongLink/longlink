@@ -5,6 +5,26 @@
  * and run json-schema-to-typescript to regenerate this file.
  */
 
+export type DiffRequest =
+  | {
+      notebook: true;
+      /**
+       * @maxItems 100000
+       */
+      original: string[];
+      /**
+       * @maxItems 100000
+       */
+      modified: string[];
+    }
+  | {
+      original: string;
+      modified: string;
+      ignoreTrimWhitespace: boolean;
+      computeMoves: boolean;
+      extendToSubwords?: boolean;
+      maxComputationTimeMs: number;
+    };
 /**
  * After credentials on /v1/terminal. Server frames are raw terminal output.
  */
@@ -144,14 +164,6 @@ export interface WorkspaceProtocol {
   request: Operation;
   reply: Reply;
 }
-export interface DiffRequest {
-  original: string;
-  modified: string;
-  ignoreTrimWhitespace: boolean;
-  computeMoves: boolean;
-  extendToSubwords?: boolean;
-  maxComputationTimeMs: number;
-}
 export interface DiffResult {
   quitEarly: boolean;
   changes: [number, number, number, number][];
@@ -191,7 +203,7 @@ export interface Workspace {
   terminal?: boolean;
   editor?: number;
   chats?: "storage" | "opencode";
-  gridcraft?: boolean;
+  importFormats?: string[];
   status: "running" | "idle";
 }
 export interface Credentials {

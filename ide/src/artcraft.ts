@@ -1,4 +1,4 @@
-import { lstatSync } from 'node:fs';
+import { lstatSync, realpathSync } from 'node:fs';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
@@ -33,17 +33,32 @@ export function filmMedia(folder: string, bytes: Buffer): Reply {
     return { clips: [...names].filter(name => lstatSync(join(folder, name), { throwIfNoEntry: false })?.isFile()) };
 }
 
-export async function importSpreadsheet(path: string, bytes: Buffer, limit: number) {
-    const engine = Bun.env.VSWORK_GRIDCRAFT;
-    const format = extname(path).toLowerCase();
-    if (!engine || !['.csv', '.tsv', '.xls', '.xlsb', '.xlsm', '.ods', '.slk'].includes(format)) {
-        return { error: 'Unsupported spreadsheet import.' };
+const converters = new Map<string, { engine: string; output: string }>();
+for (const [engine, output, formats] of [
+    [Bun.env.VSWORK_GRIDCRAFT, 'xlsx', ['csv', 'tsv', 'xls', 'xlsb', 'xlsm', 'ods', 'slk']],
+    [Bun.env.VSWORK_WORDCRAFT, 'docx', ['doc']],
+    [Bun.env.VSWORK_DECKCRAFT, 'pptx', ['deckcraft']],
+    [Bun.env.VSWORK_CADCRAFT, 'dxf', ['dwg']]
+] as const) {
+    if (!engine) continue;
+    const converter = { engine: realpathSync(engine), output };
+    for (const format of formats) converters.set(format, converter);
+}
+
+export const importFormats = [...converters.keys()];
+
+export async function importDocument(path: string, bytes: Buffer, limit: number) {
+    const format = extname(path).slice(1).toLowerCase();
+    const converter = converters.get(format);
+    if (!converter) {
+        return { error: 'Unsupported document import.' };
     }
-    const cwd = await mkdtemp(join(tmpdir(), 'vswork-gridcraft-'));
+    const cwd = await mkdtemp(join(tmpdir(), 'vswork-artcraft-'));
     try {
-        const input = `source${format}`;
+        const input = `source.${format}`;
+        const target = `document.${converter.output}`;
         await writeFile(join(cwd, input), bytes);
-        const child = Bun.spawn([engine, 'convert', input, 'document.xlsx'], {
+        const child = Bun.spawn([converter.engine, 'convert', input, target], {
             cwd,
             env: { HOME: cwd },
             stdin: 'ignore',
@@ -52,11 +67,12 @@ export async function importSpreadsheet(path: string, bytes: Buffer, limit: numb
             timeout: 10000,
             killSignal: 'SIGKILL'
         });
-        const output = Bun.file(join(cwd, 'document.xlsx'));
-        if ((await child.exited) !== 0 || !output.size || output.size > limit) {
-            return { error: 'GridCraft could not import this spreadsheet within the workspace limits.' };
+        const output = join(cwd, target);
+        const stat = (await child.exited) === 0 && lstatSync(output, { throwIfNoEntry: false });
+        if (!stat || !stat.isFile() || !stat.size || stat.size > limit) {
+            return { error: 'ArtCraft could not import this document within the workspace limits.' };
         }
-        return { data: await output.bytes() };
+        return { data: await Bun.file(output).bytes() };
     } finally {
         await rm(cwd, { recursive: true, force: true });
     }

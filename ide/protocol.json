@@ -6,16 +6,27 @@
   "required": ["workspace", "credentials", "request", "reply", "change", "terminal"],
   "properties": {
     "diff": {
-      "title": "DiffRequest", "type": "object", "additionalProperties": false,
-      "required": ["original", "modified", "ignoreTrimWhitespace", "computeMoves", "maxComputationTimeMs"],
-      "properties": {
-        "original": { "type": "string" },
-        "modified": { "type": "string" },
-        "ignoreTrimWhitespace": { "type": "boolean" },
-        "computeMoves": { "type": "boolean" },
-        "extendToSubwords": { "type": "boolean" },
-        "maxComputationTimeMs": { "type": "number", "minimum": 0 }
-      }
+      "title": "DiffRequest",
+      "oneOf": [{
+        "type": "object", "additionalProperties": false,
+        "required": ["notebook", "original", "modified"],
+        "properties": {
+          "notebook": { "const": true },
+          "original": { "type": "array", "maxItems": 100000, "items": { "type": "string" } },
+          "modified": { "type": "array", "maxItems": 100000, "items": { "type": "string" } }
+        }
+      }, {
+        "type": "object", "additionalProperties": false,
+        "required": ["original", "modified", "ignoreTrimWhitespace", "computeMoves", "maxComputationTimeMs"],
+        "properties": {
+          "original": { "type": "string" },
+          "modified": { "type": "string" },
+          "ignoreTrimWhitespace": { "type": "boolean" },
+          "computeMoves": { "type": "boolean" },
+          "extendToSubwords": { "type": "boolean" },
+          "maxComputationTimeMs": { "type": "number", "minimum": 0 }
+        }
+      }]
     },
     "diffResult": {
       "title": "DiffResult", "type": "object", "additionalProperties": false,
@@ -81,9 +92,9 @@
       "required": ["name", "status"],
       "properties": {
         "name": { "type": "string", "pattern": "^[^\\\\/\\u0000]+$" }, "terminal": { "type": "boolean" },
-        "editor": { "type": "integer", "minimum": 1, "default": 16 },
+        "editor": { "type": "integer", "minimum": 1, "default": 17 },
         "chats": { "enum": ["storage", "opencode"] },
-        "gridcraft": { "type": "boolean" },
+        "importFormats": { "type": "array", "items": { "type": "string" } },
         "status": { "enum": ["running", "idle"] }
       }
     },

@@ -1,13 +1,14 @@
-import { realpathSync } from 'node:fs';
 import { basename } from 'node:path';
 
 import Ajv from 'ajv';
 import type { ServerWebSocket } from 'bun';
 
 import protocol from '../protocol.json';
+import { importFormats } from './artcraft';
 import { workspaceRoot } from './cli';
 import { createChats, openCodeMode } from './chats';
 import { compare } from './diff';
+import { recovery } from './recovery';
 import { createProcesses } from './processes';
 import { Languages } from './languages';
 import type { Credentials, DiffRequest, Operation, TerminalInput, Workspace } from './protocol';
@@ -28,8 +29,6 @@ if (agent && !terminals) throw new Error('OpenCode requires terminal access on L
 if (agent && !Bun.which('opencode')) throw new Error('Install OpenCode before enabling --opencode.');
 let chats: ReturnType<typeof createChats> | undefined;
 let requests = 0;
-const gridcraft = Bun.env.VSWORK_GRIDCRAFT;
-if (gridcraft) Bun.env.VSWORK_GRIDCRAFT = realpathSync(gridcraft);
 const name = basename(root);
 const clients = new Set<Client>();
 const workspace = createWorkspace(root, (change) => {
@@ -118,11 +117,12 @@ const server = Bun.serve<Client['data']>({
         if (req.headers.get('authorization') !== `Bearer ${token}`) {
             return new Response(null, { status: 401, headers });
         }
-        if (path === '/v1/chats' || path === '/v1/file' || path === '/v1/search' || path === '/v1/diff') {
+        if (path === '/v1/chats' || path === '/v1/file' || path === '/v1/search' || path === '/v1/diff' || path === '/v1/recovery') {
             clearTimeout(shutdown);
             requests++;
             try {
                 if (path === '/v1/file') return await workspace.file(req, searchParams, headers);
+                if (path === '/v1/recovery') return await recovery(root, req, searchParams, headers, operation);
                 if (path === '/v1/diff') {
                     if (req.method !== 'POST') return new Response(null, { status: 405, headers });
                     const input: unknown = await req.json().catch(() => null);
@@ -155,7 +155,7 @@ const server = Bun.serve<Client['data']>({
                 editor: protocol.properties.workspace.properties.editor.default,
                 status: clients.size ? 'running' : 'idle',
                 ...(terminals && { terminal: true }),
-                ...(gridcraft && { gridcraft: true })
+                ...(importFormats.length && { importFormats })
             };
             return Response.json(info, { headers });
         }

@@ -3,7 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { encodeBase64 } from '@vswork/core/common/buffer.js';
+import { canceled, onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { FileAccess, Schemas } from '@vswork/core/common/network.js';
 import { isEqual } from '@vswork/core/common/resources.js';
@@ -11,11 +12,14 @@ import { URI } from '@vswork/core/common/uri.js';
 import { IWebWorkerClient, Proxied } from '@vswork/core/common/worker/webWorker.js';
 import { ITextModel } from '@vswork/editor/common/model.js';
 import { TextModel } from '@vswork/editor/common/model/textModel.js';
+import { IEditorWorkerService } from '@vswork/editor/common/services/editorWorker.js';
 import { IModelService } from '@vswork/editor/common/services/model.js';
 import { WebWorkerDescriptor } from '@vswork/platform/webWorker/browser/webWorkerDescriptor.js';
 import { IWebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerService.js';
 
+import { SnapshotContext } from '../../../../services/workingCopy/common/fileWorkingCopy.js';
 import { NotebookCellTextModel } from '../../common/model/notebookCellTextModel.js';
+import type { NotebookTextModel } from '../../common/model/notebookTextModel.js';
 import {
     CellUri,
     createNotebookDictionary,
@@ -28,13 +32,26 @@ import { INotebookService } from '../../common/notebookService.js';
 import { NotebookWorker } from '../../common/services/notebookWebWorker.js';
 import { INotebookEditorWorkerService } from '../../common/services/notebookWorkerService.js';
 
+function snapshot(model: NotebookTextModel) {
+    const data = model.createSnapshot({ context: SnapshotContext.Save, outputSizeLimit: 0 });
+    return {
+        version: model.versionId,
+        metadata: JSON.stringify(data.metadata),
+        cells: data.cells.map(cell => JSON.stringify([
+            cell.cellKind, cell.language, cell.mime, cell.source, cell.metadata, cell.internalMetadata?.internalId,
+            cell.outputs.map(output => [output.metadata, output.outputs.map(item => [item.mime, encodeBase64(item.data)])])
+        ]))
+    };
+}
+
 export class NotebookEditorWorkerServiceImpl extends Disposable implements INotebookEditorWorkerService {
     declare readonly _serviceBrand: undefined;
 
     private readonly _workerManager: WorkerManager;
 
     constructor(
-        @INotebookService notebookService: INotebookService,
+        @INotebookService private readonly notebookService: INotebookService,
+        @IEditorWorkerService private readonly editorWorker: IEditorWorkerService,
         @IModelService modelService: IModelService,
         @IWebWorkerService webWorkerService: IWebWorkerService
     ) {
@@ -42,11 +59,33 @@ export class NotebookEditorWorkerServiceImpl extends Disposable implements INote
 
         this._workerManager = this._register(new WorkerManager(notebookService, modelService, webWorkerService));
     }
-    canComputeDiff(_original: URI, _modified: URI): boolean {
-        throw new Error('Method not implemented.');
+    canComputeDiff(original: URI, modified: URI): boolean {
+        return !!this.notebookService.getNotebookTextModel(original) && !!this.notebookService.getNotebookTextModel(modified);
     }
 
-    computeDiff(original: URI, modified: URI): Promise<INotebookDiffResult> {
+    async computeDiff(original: URI, modified: URI): Promise<INotebookDiffResult> {
+        const workspace = (uri: URI) => uri.scheme === 'vswork' || uri.scheme === 'vswork-git';
+        if (workspace(original) && workspace(modified)) {
+            const left = this.notebookService.getNotebookTextModel(original);
+            const right = this.notebookService.getNotebookTextModel(modified);
+            if (!left || !right || !this.editorWorker.workspaceDiff) throw canceled();
+            const a = snapshot(left);
+            const b = snapshot(right);
+            const result = await this.editorWorker.workspaceDiff({ notebook: true, original: a.cells, modified: b.cells });
+            if (!result || left.versionId !== a.version || right.versionId !== b.version ||
+                left !== this.notebookService.getNotebookTextModel(original) ||
+                right !== this.notebookService.getNotebookTextModel(modified)) throw canceled();
+            return {
+                metadataChanged: a.metadata !== b.metadata,
+                cellsDiff: {
+                    quitEarly: result.quitEarly,
+                    changes: result.changes.map(([x, y, u, v]) => {
+                        if (x > y || u > v || y > a.cells.length || v > b.cells.length) throw new Error('Invalid cell range.');
+                        return { originalStart: x, originalLength: y - x, modifiedStart: u, modifiedLength: v - u };
+                    })
+                }
+            };
+        }
         return this._workerManager.withWorker().then((client) => {
             return client.computeDiff(original, modified);
         });

@@ -43,6 +43,25 @@ export async function loadEngine(): Promise<Engine> {
     return mod as Engine;
 }
 
+async function recoveryClient(key: string): Promise<string> {
+    const saved = sessionStorage.getItem(key) ?? localStorage.getItem(key);
+    const id = saved ?? crypto.randomUUID();
+    const acquired = Promise.withResolvers<boolean>();
+    void navigator.locks
+        .request(`recovery:${id}`, { ifAvailable: true }, async (lock) => {
+            acquired.resolve(!!lock);
+            if (lock) await new Promise((resolve) => window.addEventListener('pagehide', resolve, { once: true }));
+        })
+        .catch(acquired.reject);
+    if (!(await acquired.promise)) {
+        sessionStorage.setItem(key, crypto.randomUUID());
+        return recoveryClient(key);
+    }
+    if (!saved) localStorage.setItem(key, id);
+    sessionStorage.setItem(key, id);
+    return id;
+}
+
 export async function open(session: Session) {
     const engine = await loadEngine();
     const { project } = session;
@@ -50,15 +69,30 @@ export async function open(session: Session) {
     if (!remote) return;
     const { origin, secret, workspace } = project;
     const { folderUri, credentials, files, connection, reconnect, current } = remote;
+    const key = `vswork.recovery:${origin}/${workspace.name}/${session.account.user?.id ?? ''}`;
+    const client = await recoveryClient(key);
+    const recoveryRoot = engine.URI.from({
+        scheme: 'vswork-recovery',
+        authority: folderUri.authority,
+        path: '/backups'
+    });
+    const recovery = workspaceFiles(engine, recoveryRoot, () => connection().recovery(client));
     const terminals = workspace.terminal ? workspaceTerminals(engine, origin, credentials, current) : undefined;
     start(engine, folderUri, session, {
         // Avoid launching an extra default shell while the saved panel is being restored.
-        configurationDefaults: terminals?.restoring
-            ? { ...configurationDefaults, 'terminal.integrated.hideOnStartup': 'whenEmpty' }
-            : configurationDefaults,
+        configurationDefaults: {
+            ...configurationDefaults,
+            'files.autoSave': 'off',
+            ...(terminals?.restoring && { 'terminal.integrated.hideOnStartup': 'whenEmpty' })
+        },
         workspaceFileSystem: files.provider,
+        workspaceRecovery: { root: recoveryRoot, provider: recovery.provider },
         workspaceConfiguration: files.configuration,
-        workspaceDiff: (input: DiffRequest) => connection().diff(input),
+        async workspaceDiff(input: DiffRequest) {
+            const socket = connection();
+            const result = await socket.diff(input);
+            return current() === socket ? result : undefined;
+        },
         workspaceChats: workspaceChats(origin, secret, workspace.chats),
         workspaceGit: workspace.terminal ? workspaceGit(connection, files.relative) : undefined,
         filmMedia: files.filmMedia,
@@ -66,7 +100,13 @@ export async function open(session: Session) {
         workspaceSymbols: files.symbols,
         workspacePackages: files.packages,
         workspaceLanguages: connection,
-        importSpreadsheet: workspace.gridcraft ? files.importSpreadsheet : undefined,
+        importDocument(resource: Resource, spreadsheet: boolean) {
+            const format = resource.path.slice(resource.path.lastIndexOf('.') + 1).toLowerCase();
+            if (workspace.importFormats?.includes(format)) return files.importDocument(resource);
+            if (spreadsheet)
+                throw new Error('Configure VSWORK_GRIDCRAFT on the workspace server to import spreadsheets.');
+            return undefined;
+        },
         workspaceTerminal: terminals?.create,
         workspaceProcesses: terminals?.manager,
         commands: [

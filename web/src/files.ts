@@ -38,7 +38,7 @@ type Transport = Pick<Connection, 'send'>;
 export function workspaceFiles(
     engine: Pick<Engine, 'files' | 'Emitter' | 'Event'>,
     root: Resource,
-    session: () => Pick<Connection, 'send' | 'file' | 'filmMedia'>
+    session: () => Pick<Connection, 'send' | 'file'> & Partial<Pick<Connection, 'filmMedia'>>
 ) {
     const { files } = engine;
     const changes = new engine.Emitter<Change[]>();
@@ -66,7 +66,7 @@ export function workspaceFiles(
 
     async function request(message: Operation | FileRequest) {
         try {
-            if (message.op === 'bytes' || message.op === 'put' || message.op === 'importSpreadsheet') {
+            if (message.op === 'bytes' || message.op === 'put' || message.op === 'importDocument') {
                 return await session().file(message);
             }
             return await session().send(message);
@@ -131,14 +131,16 @@ export function workspaceFiles(
 
     async function filmMedia(uri: Resource, backup?: Uint8Array) {
         const path = relative(uri);
-        return session().filmMedia(path, revisions.get(path), backup);
+        const connection = session();
+        if (!connection.filmMedia) throw new Error('Media unavailable.');
+        return connection.filmMedia(path, revisions.get(path), backup);
     }
 
-    async function importSpreadsheet(uri: Resource) {
+    async function importDocument(uri: Resource) {
         const path = relative(uri);
-        const reply = await request({ op: 'importSpreadsheet', path });
+        const reply = await request({ op: 'importDocument', path });
         if (!('data' in reply) || !reply.data) {
-            throw new Error('Missing converted spreadsheet.');
+            throw new Error('Missing converted document.');
         }
         return reply.data;
     }
@@ -260,16 +262,5 @@ export function workspaceFiles(
             if (pending.length) changes.fire(pending);
         };
     }
-    return {
-        provider,
-        relative,
-        find,
-        symbols,
-        packages,
-        configuration,
-        filmMedia,
-        importSpreadsheet,
-        onChange,
-        refresh
-    };
+    return { provider, relative, find, symbols, packages, configuration, filmMedia, importDocument, onChange, refresh };
 }
