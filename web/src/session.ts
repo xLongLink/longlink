@@ -3,10 +3,20 @@ import type { Solution, SolutionHost } from './solutions/catalog';
 
 export type Project = { origin: string; secret: string; workspace: Workspace };
 
+export interface NavigationGroup {
+    label: string;
+    entries: { label: string; href: string; icon: string; current?: boolean }[];
+}
+
 export interface Session {
     project: Project;
     account: EventTarget & {
         user?: { id: string; name: string; email: string; avatar: string };
+        navigation?: {
+            groups: NavigationGroup[];
+            organizations: { href: string; name: string }[];
+            open(href: string): void;
+        };
         signOut(): Promise<void>;
     };
     projects: () => void;

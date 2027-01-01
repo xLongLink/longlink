@@ -60,7 +60,9 @@ async function inspectImage() {
 
     const input = dialog?.querySelector<HTMLInputElement>('input[placeholder="ghcr.io/longlink/dashboard:latest"]');
 
-    const inspect = [...(dialog?.querySelectorAll('button') ?? [])].find((button) => button.textContent === 'Inspect');
+    const inspect = [...(dialog?.querySelectorAll('button') ?? [])].find(
+        (button) => button.textContent?.trim() === 'Inspect'
+    );
 
     if (!input || !inspect) throw new Error('Expected image inspection controls');
 
@@ -101,7 +103,9 @@ function controls({ dialog }: Inspection) {
     const description = dialog?.querySelector<HTMLInputElement>('input[name="description"]');
     const secret = dialog?.querySelector<HTMLInputElement>('input[name="envs.API_KEY"]');
     const create = dialog?.querySelector<HTMLButtonElement>('button[type="submit"]');
-    const back = [...(dialog?.querySelectorAll('button') ?? [])].find((button) => button.textContent === 'Back');
+    const back = [...(dialog?.querySelectorAll('button') ?? [])].find(
+        (button) => button.textContent?.trim() === 'Back'
+    );
 
     if (!name || !description || !secret || !create || !back) throw new Error('Expected configuration controls');
     expect(secret.type).toBe('password');

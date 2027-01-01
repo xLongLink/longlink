@@ -11,7 +11,7 @@ import type { OrganizationContext } from '@/platform/layouts/organization-access
 import SolutionSettings from '@/platform/routes/orgs/solution-settings';
 
 import { mockFetch } from '../../../http';
-import { referencedElement, waitForRender, withMounted } from '../../../render';
+import { waitForRender, withMounted } from '../../../render';
 import { membership } from '../../render';
 import { base, withOrganizationSettings } from './settings-fixture';
 import { solution } from './solution-fixture';
@@ -52,7 +52,7 @@ it('shows existing solutions without creation or row actions to readers', async 
             `/editor/orgs/${membership.organization.id}/solutions/${solution.id}`
         );
         expect(row.textContent).toContain('1.2.0');
-        expect(row.querySelector('button[aria-haspopup="menu"]')).toBeNull();
+        expect(row.querySelector('select, button')).toBeNull();
         expect(output.textContent).not.toContain('New Solution');
         expect(output.textContent).not.toContain('Permissions');
     });
@@ -148,16 +148,11 @@ type User = ReturnType<typeof userEvent.setup>;
 
 async function openTags(output: HTMLElement, events: User) {
     await waitForRender(() => expect(output.querySelector('tbody tr')?.textContent).toContain(solution.name));
-    const trigger = output.querySelector<HTMLButtonElement>('tbody tr button[aria-haspopup="menu"]');
+    const trigger = output.querySelector<HTMLSelectElement>('tbody tr select');
     if (!trigger) throw new Error('Missing Solution actions');
 
     // Act
-    await act(async () => events.click(trigger));
-    const tags = [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')].find(
-        (item) => item.textContent?.trim() === 'Tags'
-    );
-    if (!tags) throw new Error('Missing Tags action');
-    await act(async () => events.click(tags));
+    await act(async () => events.selectOptions(trigger, 'Tags'));
 }
 
 async function removeTags(events: User) {
@@ -239,22 +234,15 @@ it.each([
     // Arrange
     await withSolutions(role, async (output) => {
         const row = output.querySelector('tbody tr');
-        const trigger = row?.querySelector<HTMLButtonElement>('button[aria-haspopup="menu"]');
+        const trigger = row?.querySelector<HTMLSelectElement>('select');
 
         if (!trigger) throw new Error('Expected actions for the existing solution');
 
         // Act
-        await act(async () => trigger.click());
-
-        const menu = referencedElement(trigger.getAttribute('aria-controls'));
-
-        if (!menu) throw new Error('Expected the open solution menu');
+        const enabled = [...trigger.options].filter((option) => !option.disabled);
 
         // Assert
         expect(output.textContent).toContain('New Solution');
-        expect(trigger.getAttribute('aria-expanded')).toBe('true');
-        expect(Array.from(menu.querySelectorAll('[role="menuitem"]'), (item) => item.textContent?.trim())).toEqual(
-            actions
-        );
+        expect(enabled.map((option) => option.textContent?.trim())).toEqual(actions);
     });
 });
