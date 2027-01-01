@@ -59,28 +59,6 @@ footer {
     font-size: 0.9rem;
 }
 
-.home {
-    display: grid;
-    align-content: center;
-    justify-items: start;
-}
-.home h1 {
-    font-size: clamp(3rem, 8vw, 6rem);
-    margin: 0;
-    letter-spacing: -0.06em;
-}
-.home p {
-    max-width: 34rem;
-    font-size: 1.2rem;
-    margin-bottom: 2rem;
-}
-.open {
-    background: light-dark(#202124, #f7f7f7);
-    color: light-dark(white, #151515);
-    padding: 0.65rem 1.3rem;
-    border-radius: 6px;
-    text-decoration: none;
-}
 @media (max-width: 760px) {
     article {
         max-width: 100%;

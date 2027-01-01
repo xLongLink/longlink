@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { setFullscreen } from '@/vs/base/browser/browser.js';
-import { detectFullscreen, domContentLoaded, getCookieValue, getWindow } from '@/vs/base/browser/dom.js';
+import { addDisposableListener, detectFullscreen, domContentLoaded, EventType, getCookieValue, getWindow } from '@/vs/base/browser/dom.js';
 import { IndexedDB } from '@/vs/base/browser/indexedDB.js';
 import { mainWindow } from '@/vs/base/browser/window.js';
 import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
@@ -19,7 +19,9 @@ import { mark } from '@/vs/base/common/performance.js';
 import { dirname, joinPath } from '@/vs/base/common/resources.js';
 import { URI, UriComponents } from '@/vs/base/common/uri.js';
 import { localize, localize2 } from '@/vs/nls.js';
+import { getCodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
 import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
 import { ICommandService } from '@/vs/platform/commands/common/commands.js';
@@ -81,6 +83,7 @@ import { isFolderToOpen, isWorkspaceToOpen } from '@/vs/platform/window/common/w
 import { ICanonicalUriService } from '@/vs/platform/workspace/common/canonicalUri.js';
 import {
     IAnyWorkspaceIdentifier,
+    isSingleFolderWorkspaceIdentifier,
     isTemporaryWorkspace,
     isWorkspaceIdentifier,
     IWorkspaceContextService,
@@ -188,7 +191,19 @@ export class BrowserMain extends Disposable {
             accessor.get(IEditorWorkerService).workspaceDiff = this.configuration.workspaceDiff;
             if (this.configuration.onReady) {
                 const workingCopies = accessor.get(IWorkingCopyService);
-                this.configuration.onReady(() => workingCopies.hasDirty);
+                const editors = accessor.get(IEditorService);
+                this.configuration.onReady({
+                    hasDirty: () => workingCopies.hasDirty,
+                    readDraft: () => {
+                        const model = getCodeEditor(editors.activeTextEditorControl)?.getModel();
+                        return model?.uri.scheme === Schemas.untitled || model?.uri.scheme === Schemas.tmp
+                            ? model.getValue()
+                            : undefined;
+                    },
+                    openDraft: async (contents) => {
+                        await editors.openEditor({ resource: undefined, contents, options: { pinned: true } });
+                    }
+                });
             }
             const commandService = accessor.get(ICommandService);
             const lifecycleService = accessor.get(ILifecycleService);
@@ -405,6 +420,17 @@ export class BrowserMain extends Disposable {
             logsPath
         );
 
+        const temporary = this._register(new InMemoryFileSystemProvider());
+        this._register(fileService.registerProvider(Schemas.tmp, temporary));
+        if (isSingleFolderWorkspaceIdentifier(workspace) && workspace.uri.scheme === Schemas.tmp) {
+            const folder = workspace.uri;
+            await fileService.createFolder(folder);
+            this._register(
+                addDisposableListener(mainWindow, EventType.BEFORE_UNLOAD, (event: BeforeUnloadEvent) => {
+                    if (temporary.hasChildren(folder)) event.preventDefault();
+                })
+            );
+        }
         if (this.configuration.workspaceFileSystem) {
             this._register(fileService.registerProvider('vswork', this.configuration.workspaceFileSystem));
         }
@@ -778,9 +804,6 @@ export class BrowserMain extends Disposable {
             userDataProvider = new InMemoryFileSystemProvider();
         }
         fileService.registerProvider(Schemas.vscodeUserData, userDataProvider);
-
-        // In-memory
-        fileService.registerProvider(Schemas.tmp, new InMemoryFileSystemProvider());
     }
 
     private registerDeveloperActions(provider: IndexedDBFileSystemProvider): void {

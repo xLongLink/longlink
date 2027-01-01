@@ -12,8 +12,9 @@ if (VSWORK_DEV) {
     workspace.startWorkspace = async (session) => {
         await open({
             ...session,
-            onReady: (check) => {
-                dirty = check;
+            onReady: (editor) => {
+                dirty = editor.hasDirty;
+                session.onReady?.(editor);
             }
         });
     };

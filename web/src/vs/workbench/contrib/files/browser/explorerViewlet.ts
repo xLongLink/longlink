@@ -80,15 +80,19 @@ export class ExplorerViewletViewsContribution extends Disposable implements IWor
     ) {
         super();
 
-        progressService
-            .withProgress({ location: ProgressLocation.Explorer }, () => workspaceContextService.getCompleteWorkspace())
-            .finally(() => {
-                this.registerViews();
-
-                this._register(workspaceContextService.onDidChangeWorkbenchState(() => this.registerViews()));
-                this._register(workspaceContextService.onDidChangeWorkspaceFolders(() => this.registerViews()));
-            })
-            .catch(onUnexpectedError);
+        const initialize = () => {
+            this.registerViews();
+            this._register(workspaceContextService.onDidChangeWorkbenchState(() => this.registerViews()));
+            this._register(workspaceContextService.onDidChangeWorkspaceFolders(() => this.registerViews()));
+        };
+        if (workspaceContextService.getWorkbenchState() === WorkbenchState.FOLDER) {
+            initialize();
+        } else {
+            progressService
+                .withProgress({ location: ProgressLocation.Explorer }, () => workspaceContextService.getCompleteWorkspace())
+                .finally(initialize)
+                .catch(onUnexpectedError);
+        }
     }
 
     private registerViews(): void {

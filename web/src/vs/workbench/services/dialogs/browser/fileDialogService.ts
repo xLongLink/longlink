@@ -31,12 +31,18 @@ import { InstantiationType, registerSingleton } from '@/vs/platform/instantiatio
 import { AbstractFileDialogService } from '@/vs/workbench/services/dialogs/browser/abstractFileDialogService.js';
 
 export class FileDialogService extends AbstractFileDialogService implements IFileDialogService {
+    private get needsProject() {
+        const options = this.environmentService.options;
+        return options?.platformAccount && !options.workspaceFileSystem;
+    }
+
     @memoize
     private get fileSystemProvider(): HTMLFileSystemProvider {
         return this.fileService.getProvider(Schemas.file) as HTMLFileSystemProvider;
     }
 
     async pickFileFolderAndOpen(options: IPickAndOpenOptions): Promise<void> {
+        if (this.needsProject) return this.commandService.executeCommand<void>('vswork.projects');
         const schema = this.getFileSystemSchema(options);
 
         if (!options.defaultUri) {
@@ -61,6 +67,7 @@ export class FileDialogService extends AbstractFileDialogService implements IFil
     }
 
     async pickFileAndOpen(options: IPickAndOpenOptions): Promise<void> {
+        if (this.needsProject) return this.commandService.executeCommand<void>('vswork.projects');
         const schema = this.getFileSystemSchema(options);
 
         if (!options.defaultUri) {
@@ -95,6 +102,7 @@ export class FileDialogService extends AbstractFileDialogService implements IFil
     }
 
     async pickFolderAndOpen(options: IPickAndOpenOptions): Promise<void> {
+        if (this.needsProject) return this.commandService.executeCommand<void>('vswork.projects');
         const schema = this.getFileSystemSchema(options);
 
         if (!options.defaultUri) {
@@ -111,6 +119,7 @@ export class FileDialogService extends AbstractFileDialogService implements IFil
     }
 
     async pickWorkspaceAndOpen(options: IPickAndOpenOptions): Promise<void> {
+        if (this.needsProject) return this.commandService.executeCommand<void>('vswork.projects');
         options.availableFileSystems = this.getWorkspaceAvailableFileSystems(options);
         const schema = this.getFileSystemSchema(options);
 
@@ -128,6 +137,7 @@ export class FileDialogService extends AbstractFileDialogService implements IFil
     }
 
     async pickFileToSave(defaultUri: URI, availableFileSystems?: string[]): Promise<URI | undefined> {
+        if (this.needsProject) return this.commandService.executeCommand<undefined>('vswork.projects');
         const schema = this.getFileSystemSchema({ defaultUri, availableFileSystems });
 
         const options = this.getPickFileToSaveDialogOptions(defaultUri, availableFileSystems);
@@ -179,6 +189,7 @@ export class FileDialogService extends AbstractFileDialogService implements IFil
     }
 
     async showSaveDialog(options: ISaveDialogOptions): Promise<URI | undefined> {
+        if (this.needsProject) return this.commandService.executeCommand<undefined>('vswork.projects');
         const schema = this.getFileSystemSchema(options);
 
         if (this.shouldUseSimplified(schema)) {
@@ -211,6 +222,7 @@ export class FileDialogService extends AbstractFileDialogService implements IFil
     }
 
     async showOpenDialog(options: IOpenDialogOptions): Promise<URI[] | undefined> {
+        if (this.needsProject) return this.commandService.executeCommand<undefined>('vswork.projects');
         const schema = this.getFileSystemSchema(options);
 
         if (this.shouldUseSimplified(schema)) {

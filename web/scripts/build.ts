@@ -34,27 +34,23 @@ await Bun.write(
 <link rel="icon" href="/favicon.svg"><script>${appearanceBootstrap}</script>${styles}
 <script type="module" src="/assets/${path.basename(entry.path)}"></script></head><body><div id="root"></div></body></html>`
 );
-const settings = [
+const routes = [
     '/orgs/{organization}/settings',
     '/user/organizations',
     '/user/settings',
-    ...adminPages.map((page) => `/admin/${page.path}`)
-];
-const routes = [
+    ...adminPages.map((page) => `/admin/${page.path}`),
     '/login',
     '/mcp/authorize',
     '/auth/register',
     '/auth/verify-email',
     '/auth/forgot-password',
     '/auth/reset-password',
-    ...settings,
-    '/editor',
-    ...settings.map((path) => '/editor' + path)
+    '/editor'
 ];
 await Bun.write(`${directory}/spa.json`, JSON.stringify(routes));
-const urls = [];
+const urls = [`<url><loc>${siteUrl}/</loc></url>`];
 for (const [url, body] of await pages()) {
-    await Bun.write(`${directory}${url ? url + '/index.html' : '/__root.html'}`, body);
+    await Bun.write(`${directory}${url}/index.html`, body);
     urls.push(`<url><loc>${siteUrl}${url}/</loc></url>`);
 }
 await Bun.write(`${directory}/404.html`, missing);

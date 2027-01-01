@@ -128,33 +128,13 @@ app.include_router(mcp.router)
 app.router.routes.append(Route("/api/v1/mcp", endpoint=gateway.endpoint, methods=["GET", "POST", "DELETE"]))
 static_dir = Path(__file__).resolve().parent / "src" / ".static" / "web"
 if static_dir.exists():
-    # Serve the prerendered home document before registering the generic SPA fallback.
-    @app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
-    def frontend_root() -> FileResponse:
-        """Return the prerendered LongLink home page.
 
-        Returns:
-            The prerendered home document.
-
-        """
-        return FileResponse(static_dir / "__root.html")
-
+    @app.api_route("/index.html", methods=["GET", "HEAD"], include_in_schema=False)
     def redirect_editor(request: Request) -> RedirectResponse:
         """Normalize the editor URL.
 
         Returns:
             A permanent redirect preserving the selected organization.
-
-        """
-        query = f"?{request.url.query}" if request.url.query else ""
-        return RedirectResponse(f"/editor/{query}", status_code=308)
-
-    @app.api_route("/index.html", methods=["GET", "HEAD"], include_in_schema=False)
-    def redirect_frontend_index(request: Request) -> RedirectResponse:
-        """Redirect the generic frontend fallback document to the prerendered home page.
-
-        Returns:
-            A permanent home-page redirect preserving the query string.
 
         """
         query = f"?{request.url.query}" if request.url.query else ""
@@ -164,6 +144,7 @@ if static_dir.exists():
     spa_paths_adapter = TypeAdapter(list[str])
     spa_paths = spa_paths_adapter.validate_json((static_dir / "spa.json").read_bytes())
 
+    @app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
     def frontend_spa() -> FileResponse:
         """Return the client-rendered application for a known route.
 
@@ -174,8 +155,7 @@ if static_dir.exists():
         return FileResponse(static_dir / "index.html")
 
     for spa_path in spa_paths:
-        endpoint = redirect_editor if spa_path == "/editor" else frontend_spa
-        app.add_api_route(spa_path, endpoint, methods=["GET", "HEAD"], include_in_schema=False)
+        app.add_api_route(spa_path, frontend_spa, methods=["GET", "HEAD"], include_in_schema=False)
         app.add_api_route(f"{spa_path}/", frontend_spa, methods=["GET", "HEAD"], include_in_schema=False)
 
     # Serve the dedicated error URL with the same status as unknown frontend paths.

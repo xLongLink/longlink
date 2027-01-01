@@ -8,9 +8,9 @@ export function serve(port: number) {
         hostname: '127.0.0.1',
         port,
         routes: {
-            '/editor/': platform,
-            '/editor/user/*': platform,
-            '/editor/orgs/*': platform
+            '/': platform,
+            '/user/*': platform,
+            '/orgs/*': platform
         },
         async fetch(request) {
             let path: string;

@@ -6,6 +6,7 @@ export class Workspace {
     readonly organization: string;
     online = false;
     ready = false;
+    openDraft?: (contents: string) => Promise<void>;
     private timer?: number;
     private generation = 0;
 
@@ -29,7 +30,13 @@ export class Workspace {
             const target = frame.contentWindow as WorkspaceWindow | null;
             if (!target?.startWorkspace) return fail('Could not load the workspace.');
             try {
-                await target.startWorkspace(session);
+                await target.startWorkspace({
+                    ...session,
+                    onReady: ({ openDraft }) => {
+                        this.openDraft = openDraft;
+                        update();
+                    }
+                });
                 if (generation !== this.generation) return;
                 window.clearTimeout(this.timer);
                 this.ready = true;

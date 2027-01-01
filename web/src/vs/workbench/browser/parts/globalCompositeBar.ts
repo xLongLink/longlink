@@ -733,6 +733,11 @@ export class AccountsActivityActionViewItem extends CompositeBarActionViewItem {
                 ],
                 menus
             );
+        } else if (account) {
+            menus = Separator.join(
+                [toAction({ id: 'platform.login', label: localize('platformSignIn', 'Sign in'), run: () => account.signIn() })],
+                menus
+            );
         }
         return Separator.join(menus, getActionBarActions(settings.getActions({ renderShortTitle: true })).secondary);
     }

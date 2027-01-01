@@ -5,20 +5,20 @@ import platform from '@/platform/index.html';
 
 const editor = await develop();
 const documents = await pages();
+function redirectEditor(request: Request) {
+    const url = new URL(request.url);
+    url.pathname = '/';
+    return Response.redirect(url, 308);
+}
 const server = Bun.serve({
     hostname: '127.0.0.1',
     port: 5173,
     development: true,
     routes: {
-        '/editor': (request) => {
-            const url = new URL(request.url);
-            url.pathname = '/editor/';
-            return Response.redirect(url);
-        },
+        '/': platform,
+        '/index.html': redirectEditor,
+        '/editor': platform,
         '/editor/': platform,
-        '/editor/admin/*': platform,
-        '/editor/orgs/*': platform,
-        '/editor/user/*': platform,
         '/editor/*': editor,
         '/login': platform,
         '/mcp/authorize': platform,

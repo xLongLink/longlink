@@ -44,7 +44,7 @@ async function organizations({ organizations, signal, refresh }: Page) {
     const invitations = await read(path, schema.zUserOrganizationInvitation.array(), signal);
     return html`<h1>Organizations</h1>
         <button @click=${() => document.querySelector('dialog')?.showModal()}>Create organization</button>
-        ${organizations.map((org) => html`<a href=${`/editor/orgs/${org.id}/settings`}>${org.name}</a>`)}
+        ${organizations.map((org) => html`<a href=${`/orgs/${org.id}/settings`}>${org.name}</a>`)}
         <h2>Invitations</h2>
         ${
             invitations.length
@@ -126,12 +126,11 @@ async function connections({ signal, refresh }: Page) {
 
 export async function settings(page: Page) {
     const path = location.pathname.replace(/\/$/, '');
-    if (path === '/editor/user/settings')
-        return location.hash === '#connections' ? await connections(page) : account(page);
-    if (path === '/editor/user/organizations') return await organizations(page);
-    const org = path.match(/^\/editor\/orgs\/([0-9a-f-]{36})\/settings$/i);
+    if (path === '/user/settings') return location.hash === '#connections' ? await connections(page) : account(page);
+    if (path === '/user/organizations') return await organizations(page);
+    const org = path.match(/^\/orgs\/([0-9a-f-]{36})\/settings$/i);
     if (org) return await organization(org[1], page);
-    const admin = adminPages.find((item) => path === `/editor/admin/${item.path}`);
+    const admin = adminPages.find((item) => path === `/admin/${item.path}`);
     if (admin && page.user.administrator) return await administration(admin, page);
     return html`<h1>Page not found</h1>`;
 }

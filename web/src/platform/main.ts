@@ -21,10 +21,11 @@ import '@/platform/editor.css';
 
 const root = document.getElementById('root')!;
 const account: Session['account'] = Object.assign(new EventTarget(), {
+    signIn: () => void signIn(),
     signOut: async () => {
         await api('/api/v1/auth/logout', 'POST');
         setUser(null);
-        history.replaceState(null, '', '/editor/');
+        history.replaceState(null, '', '/');
         void route();
     }
 });
@@ -33,6 +34,50 @@ let user: User | null = null;
 let organizations: SidebarModel['organizations'] = [];
 let request: AbortController;
 let accountLoaded = false;
+
+async function signIn() {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'settings';
+    dialog.setAttribute('aria-label', 'Sign in');
+    const controller = new AbortController();
+    const { signal } = controller;
+    dialog.onclose = () => {
+        controller.abort();
+        dialog.remove();
+    };
+    document.body.append(dialog);
+    dialog.showModal();
+    const complete = async () => {
+        if (!dialog.open) return;
+        dialog.close();
+        if (location.pathname === '/') {
+            history.replaceState(null, '', location.pathname + location.search + '#untitled');
+        }
+        await route(true);
+    };
+    try {
+        const { auth } = await import('@/platform/routes/auth');
+        const content = await auth('/login', signal, false, complete);
+        if (signal.aborted) return;
+        render(html`${content}<button @click=${() => dialog.close()}>Cancel</button>`, dialog);
+        window.addEventListener(
+            'focus',
+            async () => {
+                try {
+                    await read('/api/v1/me', zCurrentUser, signal);
+                    await complete();
+                } catch {}
+            },
+            { signal }
+        );
+    } catch {
+        render(
+            html`<p role="alert">Could not open sign in.</p>
+                <button @click=${() => dialog.close()}>Close</button>`,
+            dialog
+        );
+    }
+}
 
 function setUser(value: User | null) {
     if (!value) clearAppearanceCache();
@@ -58,15 +103,15 @@ function navigate(href: string, state?: string, replace = false) {
 }
 
 function shell(error = false) {
-    const home = location.pathname.replace(/\/$/, '') === '/editor';
+    const home = location.pathname === '/';
     const requested =
-        location.pathname.match(/^\/editor\/orgs\/([^/]+)/)?.[1] ??
-        new URLSearchParams(location.search).get('organization');
+        location.pathname.match(/^\/orgs\/([^/]+)/)?.[1] ?? new URLSearchParams(location.search).get('organization');
     const id = (requested === null ? organizations[0] : organizations.find((org) => org.id === requested))?.id ?? '';
     const groups = navigation(id, user, location);
     const address = typeof history.state === 'string' ? history.state : undefined;
     const host: WorkspaceHost = {
         home,
+        untitled: location.hash === '#untitled',
         account,
         groups,
         organizations,
@@ -85,6 +130,7 @@ function shell(error = false) {
         groups,
         navigate,
         route: `${user?.id ?? ''}:${location.href}`,
+        signIn: account.signIn,
         signOut: account.signOut,
         create: () => root.querySelector('dialog')!.showModal()
     };
@@ -144,23 +190,27 @@ async function loadAccount(signal: AbortSignal) {
     }
 }
 
+function isEditor(path: string) {
+    return path === '/' || /^\/(admin|orgs|user)\//.test(path);
+}
+
 async function route(refresh = false) {
     request?.abort();
     request = new AbortController();
     const { signal } = request;
-    const path = location.pathname.replace(/\/$/, '');
-    if (/^\/(admin|orgs|user)\//.test(path))
-        return navigate(`/editor${path}${location.search}${location.hash}`, undefined, true);
-    if (path === '/editor/user/settings' && location.hash === '#organizations')
-        return navigate('/editor/user/organizations' + location.search, undefined, true);
-    const editor = path === '/editor' || path.startsWith('/editor/');
-    const home = path === '/editor';
+    const path = location.pathname.replace(/\/$/, '') || '/';
+    if (path === '/editor') return navigate(`/${location.search}${location.hash}`, undefined, true);
+    if (path === '/user/settings' && location.hash === '#organizations')
+        return navigate('/user/organizations' + location.search, undefined, true);
+    const editor = isEditor(path);
+    const home = path === '/';
     let target = root;
-    if (editor) {
+    if (editor && (!home || accountLoaded)) {
         shell();
         if (!home) target = root.querySelector('main.settings')!;
     }
-    if (!home) render(html`<p role="status">Loading…</p>`, target);
+    if (!home || (editor && !accountLoaded && !root.childElementCount))
+        render(html`<p role="status">Loading…</p>`, target);
     try {
         if (home && accountLoaded && !refresh) return;
         if (editor || path === '/login' || path === '/mcp/authorize') {
@@ -224,7 +274,7 @@ root.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)
         return;
     const link = event.target instanceof Element && event.target.closest('a');
-    if (!link || link.target || link.origin !== location.origin || !link.pathname.startsWith('/editor/')) return;
+    if (!link || link.target || link.origin !== location.origin || !isEditor(link.pathname)) return;
     event.preventDefault();
     navigate(link.href);
 });

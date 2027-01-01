@@ -33,7 +33,7 @@ install_ide() {
     echo "Installed $bin/longlink-ide"
     echo 'Run this in a trusted project directory:'
     echo '  ~/.local/bin/longlink-ide .'
-    echo 'Open https://longlink.dev/editor and paste the session token into Connect to Server.'
+    echo 'Open https://longlink.dev/ and paste the session token into Connect to Server.'
     if ! command -v rg >/dev/null 2>&1; then
         echo 'Install ripgrep (rg) to enable workspace search.'
     fi

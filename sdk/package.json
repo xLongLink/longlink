@@ -2,7 +2,6 @@
     "name": "longlink",
     "version": "0.0.2",
     "description": "Bun SDK for building LongLink Solutions.",
-    "homepage": "https://github.com/xLongLink/longlink/tree/main/docs/sdk",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/xLongLink/longlink.git",

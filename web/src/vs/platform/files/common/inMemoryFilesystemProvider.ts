@@ -116,6 +116,11 @@ export class InMemoryFileSystemProvider
         return asPromise(() => this._lookup(resource, false));
     }
 
+    hasChildren(resource: URI): boolean {
+        const entry = this._lookup(resource, true);
+        return entry instanceof Directory && entry.entries.size > 0;
+    }
+
     readdir(resource: URI): Promise<[string, FileType][]> {
         return asPromise(() => {
             const entry = this._lookupAsDirectory(resource, false);

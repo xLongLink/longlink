@@ -399,10 +399,10 @@ async def test_oauth_callback_rejects_token_shaped_http_error_without_profile_fe
 @pytest.mark.parametrize(
     ("return_to", "destination"),
     [
-        ("/editor/", "/editor/"),
+        ("/", "/"),
         ("/mcp/authorize?state=client-state", "/mcp/authorize?state=client-state"),
-        ("https://attacker.example", "/editor/"),
-        ("//attacker.example/mcp/authorize", "/editor/"),
+        ("https://attacker.example", "/"),
+        ("//attacker.example/mcp/authorize", "/"),
     ],
 )
 @pytest.mark.usefixtures("oauth_responses")
@@ -489,7 +489,7 @@ async def test_oauth_first_login_commits_regular_account_and_repeat_login_reuses
 
     # Assert
     assert response.status_code == HTTPStatus.FOUND
-    assert response.headers["location"] == f"{env.PUBLIC_URL}/editor/"
+    assert response.headers["location"] == f"{env.PUBLIC_URL}/"
     assert client.cookies.get("longlink_oauth") is None
     assert client.cookies.get("longlink_auth") is not None
     assert profile_response.status_code == HTTPStatus.OK
@@ -523,7 +523,7 @@ async def test_oauth_first_login_commits_regular_account_and_repeat_login_reuses
 
         # Assert
         assert repeat_response.status_code == HTTPStatus.FOUND
-        assert repeat_response.headers["location"] == f"{env.PUBLIC_URL}/editor/"
+        assert repeat_response.headers["location"] == f"{env.PUBLIC_URL}/"
         assert repeat_client.cookies.get("longlink_oauth") is None
         assert repeat_client.cookies.get("longlink_auth") is not None
         assert repeat_profile.status_code == HTTPStatus.OK
@@ -614,7 +614,7 @@ async def test_oauth_callback_prefers_linked_subject_over_another_accounts_email
 
     # Assert
     assert response.status_code == HTTPStatus.FOUND
-    assert response.headers["location"] == f"{env.PUBLIC_URL}/editor/"
+    assert response.headers["location"] == f"{env.PUBLIC_URL}/"
     assert client.cookies.get("longlink_oauth") is None
     assert client.cookies.get("longlink_auth") is not None
     assert profile_response.status_code == HTTPStatus.OK
@@ -1384,7 +1384,7 @@ async def test_oauth_rejects_previous_administrator_identity(
         assert administrator is not None
         setattr(administrator, f"{provider}_id", "12345")
         await session.commit()
-    credential = token.create_oauth_state_token(provider, "expected-state", "pkce-verifier", "/editor/")
+    credential = token.create_oauth_state_token(provider, "expected-state", "pkce-verifier", "/")
     client.cookies.set("longlink_oauth", credential, domain="testserver.local", path="/api/v1/auth/oauth")
 
     # Act
