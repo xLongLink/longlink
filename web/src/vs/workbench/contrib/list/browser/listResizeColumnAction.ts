@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Table } from '@vswork/ui/base/table/tableWidget.js';
-import { localize } from '@vswork/core/nls.js';
-import { Action2 } from '@vswork/platform/actions/common/actions.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IListService, WorkbenchListFocusContextKey } from '@vswork/platform/list/browser/listService.js';
+import { Table } from '@/ui/base/table/tableWidget.js';
+import { localize } from '@/vs/nls.js';
+import { Action2 } from '@/vs/platform/actions/common/actions.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IListService, WorkbenchListFocusContextKey } from '@/vs/platform/list/browser/listService.js';
 
 import { TableColumnResizeQuickPick } from '@/vs/workbench/contrib/list/browser/tableColumnResizeQuickPick.js';
 

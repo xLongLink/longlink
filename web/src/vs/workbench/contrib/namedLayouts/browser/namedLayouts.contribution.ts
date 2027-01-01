@@ -3,38 +3,38 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { status } from '@vswork/ui/base/aria/aria.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { escapeIcons, stripIcons } from '@vswork/core/common/iconLabels.js';
-import { unmnemonicLabel } from '@vswork/core/common/labels.js';
-import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isMacintosh } from '@vswork/core/common/platform.js';
-import Severity from '@vswork/core/common/severity.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { Categories } from '@vswork/platform/action/common/actionCommonCategories.js';
-import { Action2, MenuId, MenuRegistry, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { status } from '@/ui/base/aria/aria.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { escapeIcons, stripIcons } from '@/vs/base/common/iconLabels.js';
+import { unmnemonicLabel } from '@/vs/base/common/labels.js';
+import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
+import Severity from '@/vs/base/common/severity.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
+import { Action2, MenuId, MenuRegistry, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
 import {
     ContextKeyExpr,
     ContextKeyExpression,
     IContextKeyService
-} from '@vswork/platform/contextkey/common/contextkey.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IStorageService, StorageScope } from '@vswork/platform/storage/common/storage.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
-import { hasNativeContextMenu, MenuSettings } from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IQuickInputService, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IStorageService, StorageScope } from '@/vs/platform/storage/common/storage.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
+import { hasNativeContextMenu, MenuSettings } from '@/vs/platform/window/common/window.js';
 
 import { ToggleSidebarVisibilityAction } from '@/vs/workbench/browser/actions/layoutActions.js';
 import { LayoutDensityMenu } from '@/vs/workbench/browser/actions/layoutDensityActions.js';

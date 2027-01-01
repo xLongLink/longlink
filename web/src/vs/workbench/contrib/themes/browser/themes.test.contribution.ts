@@ -4,26 +4,26 @@
  *--------------------------------------------------------------------------------------------*/
 
 import type * as Parser from '@vscode/tree-sitter-wasm';
-import { Color } from '@vswork/core/common/color.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { waitForState } from '@vswork/core/common/observable.js';
-import { basename } from '@vswork/core/common/resources.js';
-import { splitLines } from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { TokenMetadata } from '@vswork/editor/common/encodedTokenAttributes.js';
-import { TokenizationRegistry } from '@vswork/editor/common/languages.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { TokenizationTextModelPart } from '@vswork/editor/common/model/tokens/tokenizationTextModelPart.js';
-import { TreeSitterSyntaxTokenBackend } from '@vswork/editor/common/model/tokens/treeSitter/treeSitterSyntaxTokenBackend.js';
-import { TreeSitterTokenizationImpl } from '@vswork/editor/common/model/tokens/treeSitter/treeSitterTokenizationImpl.js';
-import { TreeSitterTree } from '@vswork/editor/common/model/tokens/treeSitter/treeSitterTree.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+import { Color } from '@/vs/base/common/color.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { waitForState } from '@/vs/base/common/observable.js';
+import { basename } from '@/vs/base/common/resources.js';
+import { splitLines } from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { TokenMetadata } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { TokenizationRegistry } from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { TokenizationTextModelPart } from '@/vs/editor/common/model/tokens/tokenizationTextModelPart.js';
+import { TreeSitterSyntaxTokenBackend } from '@/vs/editor/common/model/tokens/treeSitter/treeSitterSyntaxTokenBackend.js';
+import { TreeSitterTokenizationImpl } from '@/vs/editor/common/model/tokens/treeSitter/treeSitterTokenizationImpl.js';
+import { TreeSitterTree } from '@/vs/editor/common/model/tokens/treeSitter/treeSitterTree.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 import type { IGrammar, StateStack } from 'vscode-textmate';
 
 import { EditorResourceAccessor } from '@/vs/workbench/common/editor.js';

@@ -3,28 +3,28 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { debounce } from '@vswork/core/common/decorators.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { deepClone } from '@vswork/core/common/objects.js';
-import * as path from '@vswork/core/common/path.js';
-import { IProcessEnvironment, OperatingSystem, OS } from '@vswork/core/common/platform.js';
-import { env } from '@vswork/core/common/process.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isString, type SingleOrMany } from '@vswork/core/common/types.js';
-import { isUriComponents, URI } from '@vswork/core/common/uri.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { debounce } from '@/vs/base/common/decorators.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { deepClone } from '@/vs/base/common/objects.js';
+import * as path from '@/vs/base/common/path.js';
+import { IProcessEnvironment, OperatingSystem, OS } from '@/vs/base/common/platform.js';
+import { env } from '@/vs/base/common/process.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isString, type SingleOrMany } from '@/vs/base/common/types.js';
+import { isUriComponents, URI } from '@/vs/base/common/uri.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     IShellLaunchConfig,
     ITerminalLogService,
     ITerminalProfile,
     TerminalIcon,
     TerminalSettingId
-} from '@vswork/platform/terminal/common/terminal.js';
-import { getIconRegistry, IIconRegistry } from '@vswork/platform/theme/common/iconRegistry.js';
-import { IWorkspaceContextService, IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/terminal/common/terminal.js';
+import { getIconRegistry, IIconRegistry } from '@/vs/platform/theme/common/iconRegistry.js';
+import { IWorkspaceContextService, IWorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';
 import { IHistoryService } from '@/vs/workbench/services/history/common/history.js';

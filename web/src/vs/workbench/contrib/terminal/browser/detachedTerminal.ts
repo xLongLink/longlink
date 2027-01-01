@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { Delayer } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { OperatingSystem } from '@vswork/core/common/platform.js';
-import { MicrotaskDelay } from '@vswork/core/common/symbols.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ITerminalCapabilityStore } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import { TerminalCapabilityStore } from '@vswork/platform/terminal/common/capabilities/terminalCapabilityStore.js';
-import { IMergedEnvironmentVariableCollection } from '@vswork/platform/terminal/common/environmentVariable.js';
-import { ITerminalBackend } from '@vswork/platform/terminal/common/terminal.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { Delayer } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { OperatingSystem } from '@/vs/base/common/platform.js';
+import { MicrotaskDelay } from '@/vs/base/common/symbols.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ITerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+import { IMergedEnvironmentVariableCollection } from '@/vs/platform/terminal/common/environmentVariable.js';
+import { ITerminalBackend } from '@/vs/platform/terminal/common/terminal.js';
 
 import { IEnvironmentVariableInfo } from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';
 import { ITerminalProcessInfo, ProcessState } from '@/vs/workbench/contrib/terminal/common/terminal.js';

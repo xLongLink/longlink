@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { IObservable } from '@vswork/core/common/observable.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { IObservable } from '@/vs/base/common/observable.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export const IUserAttentionService = createDecorator<IUserAttentionService>('userAttentionService');
 

@@ -3,26 +3,26 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Schemas } from '@vswork/core/common/network.js';
-import * as path from '@vswork/core/common/path.js';
-import { isWindows, OperatingSystem } from '@vswork/core/common/platform.js';
-import { isNumber, isString } from '@vswork/core/common/types.js';
-import { URI, uriToFsPath } from '@vswork/core/common/uri.js';
-import type { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { getRemoteName } from '@vswork/platform/remote/common/remoteHosts.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import * as path from '@/vs/base/common/path.js';
+import { isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
+import { isNumber, isString } from '@/vs/base/common/types.js';
+import { URI, uriToFsPath } from '@/vs/base/common/uri.js';
+import type { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { getRemoteName } from '@/vs/platform/remote/common/remoteHosts.js';
 import {
     ITerminalBackend,
     ShellIntegrationTimeoutOverride,
     TerminalSettingId,
     TerminalShellType,
     WindowsShellType
-} from '@vswork/platform/terminal/common/terminal.js';
-import { escapeNonWindowsPath } from '@vswork/platform/terminal/common/terminalEnvironment.js';
-import { IWorkspaceContextService, IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/terminal/common/terminal.js';
+import { escapeNonWindowsPath } from '@/vs/platform/terminal/common/terminalEnvironment.js';
+import { IWorkspaceContextService, IWorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IHistoryService } from '@/vs/workbench/services/history/common/history.js';
 
-export * from '@vswork/platform/terminal/common/terminalProcessEnvironment.js';
+export * from '@/vs/platform/terminal/common/terminalProcessEnvironment.js';
 
 /**
  * Formats and escapes a path for the target shell, translating Windows drive paths for WSL when needed.

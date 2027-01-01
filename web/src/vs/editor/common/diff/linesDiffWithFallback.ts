@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 
 import type { DiffAlgorithmName } from '@/vs/editor/common/services/editorWorker.js';
 import { DiffFallbackReason } from '@/vs/editor/common/diff/documentDiffProvider.js';

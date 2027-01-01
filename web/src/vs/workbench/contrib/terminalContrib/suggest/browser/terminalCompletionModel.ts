@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isWindows } from '@vswork/core/common/platform.js';
-import { count } from '@vswork/core/common/strings.js';
-import { isString } from '@vswork/core/common/types.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import { count } from '@/vs/base/common/strings.js';
+import { isString } from '@/vs/base/common/types.js';
 
 import { type LineContext, SimpleCompletionModel } from '@/vs/workbench/services/suggest/browser/simpleCompletionModel.js';
 import { type TerminalCompletionItem, TerminalCompletionItemKind } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionItem.js';

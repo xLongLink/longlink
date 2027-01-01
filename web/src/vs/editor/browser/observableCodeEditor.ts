@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { arrayEqualsC, equalsIfDefinedC } from '@vswork/core/common/equals.js';
-import { Disposable, DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { arrayEqualsC, equalsIfDefinedC } from '@/vs/base/common/equals.js';
+import { Disposable, DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     autorunOpts,
@@ -23,7 +23,7 @@ import {
     observableValue,
     observableValueOpts,
     TransactionImpl
-} from '@vswork/core/common/observable.js';
+} from '@/vs/base/common/observable.js';
 
 import { EditorOption, FindComputedEditorOptionValueById } from '@/vs/editor/common/config/editorOptions.js';
 import { Point } from '@/vs/editor/common/core/2d/point.js';

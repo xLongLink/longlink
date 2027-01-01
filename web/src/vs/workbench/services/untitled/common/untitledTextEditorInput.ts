@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DisposableStore, dispose, IReference } from '@vswork/core/common/lifecycle.js';
-import { isEqual, toLocalResource } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { ITextEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
+import { DisposableStore, dispose, IReference } from '@/vs/base/common/lifecycle.js';
+import { isEqual, toLocalResource } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { ITextEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
 
 import {
     DEFAULT_EDITOR_ASSOCIATION,

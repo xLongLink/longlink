@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $ } from '@vswork/core/browser/dom.js';
-import { CodeWindow } from '@vswork/core/browser/window.js';
-import { decodeBase64, encodeBase64, VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
-import { RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { $ } from '@/vs/base/browser/dom.js';
+import { CodeWindow } from '@/vs/base/browser/window.js';
+import { decodeBase64, encodeBase64, VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
+import { RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { IImageCarouselMarkUp } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselTypes.js';
 import { IAnnotationEditorState } from '@/vs/workbench/contrib/screenshotTool/browser/screenshotAnnotation.js';

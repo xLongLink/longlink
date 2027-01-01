@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IJSONSchemaMap } from '@vswork/core/common/jsonSchema.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { IConfigurationService, isConfigured } from '@vswork/platform/configuration/common/configuration.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IJSONSchemaMap } from '@/vs/base/common/jsonSchema.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IConfigurationService, isConfigured } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ConfigurationScope,
     Extensions as ConfigurationExtensions,
     IConfigurationNode,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { ByteSize, getLargeFileConfirmationLimit } from '@vswork/platform/files/common/files.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { ByteSize, getLargeFileConfirmationLimit } from '@/vs/platform/files/common/files.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { workbenchConfigurationNodeBase } from '@/vs/workbench/common/configuration.js';
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';

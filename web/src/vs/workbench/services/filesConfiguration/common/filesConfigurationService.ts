@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { GlobalIdleValue } from '@vswork/core/common/async.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { IMarkdownString, markdownStringEqual } from '@vswork/core/common/htmlContent.js';
-import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { LRUCache, ResourceMap } from '@vswork/core/common/map.js';
-import { equals } from '@vswork/core/common/objects.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
+import { GlobalIdleValue } from '@/vs/base/common/async.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { IMarkdownString, markdownStringEqual } from '@/vs/base/common/htmlContent.js';
+import { Disposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { LRUCache, ResourceMap } from '@/vs/base/common/map.js';
+import { equals } from '@/vs/base/common/objects.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
 import {
     AutoSaveConfiguration,
     FILES_READONLY_EXCLUDE_CONFIG,
@@ -28,12 +28,12 @@ import {
     IFilesConfigurationNode,
     IFileService,
     IFileStatWithMetadata
-} from '@vswork/platform/files/common/files.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IMarkerService, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/files/common/files.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IMarkerService, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { EditorResourceAccessor, SaveReason, SideBySideEditor } from '@/vs/workbench/common/editor.js';
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';

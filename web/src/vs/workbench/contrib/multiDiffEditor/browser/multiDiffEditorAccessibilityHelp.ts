@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { localize } from '@vswork/core/nls.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
+import { localize } from '@/vs/nls.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
 import {
     AccessibleContentProvider,
     AccessibleViewProviderId,
     AccessibleViewType
-} from '@vswork/platform/accessibility/browser/accessibleView.js';
+} from '@/vs/platform/accessibility/browser/accessibleView.js';
 import {
     AccessibleViewRegistry,
     IAccessibleViewImplementation
-} from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';

@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IUserDataSyncEnablementService, SyncResource } from '@vswork/platform/userDataSync/common/userDataSync.js';
-import { UserDataSyncEnablementService as BaseUserDataSyncEnablementService } from '@vswork/platform/userDataSync/common/userDataSyncEnablementService.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IUserDataSyncEnablementService, SyncResource } from '@/vs/platform/userDataSync/common/userDataSync.js';
+import { UserDataSyncEnablementService as BaseUserDataSyncEnablementService } from '@/vs/platform/userDataSync/common/userDataSyncEnablementService.js';
 
 import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
 

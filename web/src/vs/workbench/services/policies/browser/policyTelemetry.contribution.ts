@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { PolicyName } from '@vswork/core/common/policy.js';
-import { IPolicyService, PolicyValue, PolicyValueSource } from '@vswork/platform/policy/common/policy.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { PolicyName } from '@/vs/base/common/policy.js';
+import { IPolicyService, PolicyValue, PolicyValueSource } from '@/vs/platform/policy/common/policy.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import {
     IWorkbenchContribution,

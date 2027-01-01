@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
 import { Range } from '@/vs/editor/common/core/range.js';

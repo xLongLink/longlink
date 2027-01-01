@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { toAction } from '@vswork/core/common/actions.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { toAction } from '@/vs/base/common/actions.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     INotification,
     IPromptChoice,
     IPromptChoiceWithMenu,
     NotificationPriority,
     Severity
-} from '@vswork/platform/notification/common/notification.js';
+} from '@/vs/platform/notification/common/notification.js';
 import {
     extensionNotificationTelemetry,
     ExtensionNotificationTelemetryId,
@@ -23,8 +23,8 @@ import {
     NotificationActionTelemetryId,
     NotificationTelemetryId,
     withNotificationActionTelemetry
-} from '@vswork/platform/notification/common/notificationTelemetry.js';
-import { InMemoryStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+} from '@/vs/platform/notification/common/notificationTelemetry.js';
+import { InMemoryStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import { ChoiceAction } from '@/vs/workbench/common/notifications.js';
 import {

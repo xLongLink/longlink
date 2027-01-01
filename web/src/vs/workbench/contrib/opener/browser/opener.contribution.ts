@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { normalizePath } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { FileOperationResult, IFileService, toFileOperationResult } from '@vswork/platform/files/common/files.js';
-import { extractSelection, IOpener, IOpenerService, OpenOptions } from '@vswork/platform/opener/common/opener.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { normalizePath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { FileOperationResult, IFileService, toFileOperationResult } from '@/vs/platform/files/common/files.js';
+import { extractSelection, IOpener, IOpenerService, OpenOptions } from '@/vs/platform/opener/common/opener.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';

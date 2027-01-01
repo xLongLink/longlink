@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { isEqual, isEqualOrParent } from '@vswork/core/common/extpath.js';
-import { isLinux, isMacintosh, isWindows } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@vswork/core/tests/common/utils.js';
+import { isEqual, isEqualOrParent } from '@/vs/base/common/extpath.js';
+import { isLinux, isMacintosh, isWindows } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@web/editor/tests/core/common/utils.js';
 
 import { FileChangesEvent, FileChangeType, IFileChange, isParent } from '@/vs/platform/files/common/files.js';
 

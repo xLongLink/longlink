@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { timeout } from '@vswork/core/common/async.js';
-import { MarshalledId } from '@vswork/core/common/marshallingIds.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
 import {

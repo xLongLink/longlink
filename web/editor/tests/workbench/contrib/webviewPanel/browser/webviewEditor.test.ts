@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { $, append, Dimension } from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Event } from '@vswork/core/common/event.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { $, append, Dimension } from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Event } from '@/vs/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { IOverlayWebview } from '@/vs/workbench/contrib/webview/browser/webview.js';
 import { WebviewEditor } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditor.js';

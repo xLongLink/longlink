@@ -5,25 +5,25 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { DeferredPromise } from '@vswork/core/common/async.js';
-import { DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@vswork/core/tests/common/utils.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { Selection } from '@vswork/editor/common/core/selection.js';
-import { ICodeEditorViewState, IDiffEditorViewState } from '@vswork/editor/common/editorCommon.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { DeferredPromise } from '@/vs/base/common/async.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@web/editor/tests/core/common/utils.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { ICodeEditorViewState, IDiffEditorViewState } from '@/vs/editor/common/editorCommon.js';
 import {
     EditorResolution,
     IResourceEditorInput,
     ITextEditorOptions,
     TextEditorSelectionRevealType
-} from '@vswork/platform/editor/common/editor.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+} from '@/vs/platform/editor/common/editor.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 import { whenEditorClosed } from '@/vs/workbench/browser/editor.js';
 import {

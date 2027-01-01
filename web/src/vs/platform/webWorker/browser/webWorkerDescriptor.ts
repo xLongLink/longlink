@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI } from '@vswork/core/common/uri.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 export class WebWorkerDescriptor {
     public readonly esmModuleLocation: URI | (() => URI) | undefined;

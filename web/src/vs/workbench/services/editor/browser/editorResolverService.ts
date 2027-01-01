@@ -3,39 +3,39 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { distinct, insert } from '@vswork/core/common/arrays.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, PauseableEmitter } from '@vswork/core/common/event.js';
-import * as glob from '@vswork/core/common/glob.js';
-import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { extname } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { EditorActivation, EditorResolution } from '@vswork/platform/editor/common/editor.js';
+import { distinct, insert } from '@/vs/base/common/arrays.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, PauseableEmitter } from '@/vs/base/common/event.js';
+import * as glob from '@/vs/base/common/glob.js';
+import { Disposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { extname } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { EditorActivation, EditorResolution } from '@/vs/platform/editor/common/editor.js';
 import {
     ByteSize,
     FileOperationResult,
     IFileService,
     toFileOperationResult
-} from '@vswork/platform/files/common/files.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+} from '@/vs/platform/files/common/files.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import {
     INotificationService,
     NotificationPriority,
     Severity
-} from '@vswork/platform/notification/common/notification.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/platform/notification/common/notification.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import {
     DEFAULT_EDITOR_ASSOCIATION,

@@ -5,28 +5,28 @@
 
 import assert from 'assert';
 
-import { DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/virtualScheduling/index.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { legacyExtensionLinkParsing } from '@vswork/platform/notification/common/notificationLegacy.js';
-import { NotificationText } from '@vswork/platform/notification/common/notificationMessage.js';
+import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/virtualScheduling/index.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { legacyExtensionLinkParsing } from '@/vs/platform/notification/common/notificationLegacy.js';
+import { NotificationText } from '@/vs/platform/notification/common/notificationMessage.js';
 import {
     extensionNotificationTelemetry,
     NotificationTelemetryId
-} from '@vswork/platform/notification/common/notificationTelemetry.js';
+} from '@/vs/platform/notification/common/notificationTelemetry.js';
 import {
     IProgress,
     IProgressIndicator,
     IProgressRunner,
     IProgressStep,
     ProgressLocation
-} from '@vswork/platform/progress/common/progress.js';
-import { InMemoryStorageService } from '@vswork/platform/storage/common/storage.js';
+} from '@/vs/platform/progress/common/progress.js';
+import { InMemoryStorageService } from '@/vs/platform/storage/common/storage.js';
 
 import { NotificationActionRunner } from '@/vs/workbench/browser/parts/notifications/notificationsCommands.js';
 import { logNotificationShown } from '@/vs/workbench/common/notificationTelemetry.js';

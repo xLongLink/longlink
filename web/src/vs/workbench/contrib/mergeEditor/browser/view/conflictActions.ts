@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, h, isInShadowDOM, reset } from '@vswork/core/browser/dom.js';
-import { createStyleSheet } from '@vswork/core/browser/domStylesheets.js';
-import { renderLabelWithIcons } from '@vswork/ui/base/iconLabel/iconLabels.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { hash } from '@vswork/core/common/hash.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { autorun, derived, IObservable, transaction } from '@vswork/core/common/observable.js';
-import { localize } from '@vswork/core/nls.js';
-import { ICodeEditor, IViewZoneChangeAccessor } from '@vswork/editor/browser/editorBrowser.js';
-import { EditorOption } from '@vswork/editor/common/config/editorOptions.js';
-import { EDITOR_FONT_DEFAULTS } from '@vswork/editor/common/config/fontInfo.js';
+import { $, h, isInShadowDOM, reset } from '@/vs/base/browser/dom.js';
+import { createStyleSheet } from '@/vs/base/browser/domStylesheets.js';
+import { renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { hash } from '@/vs/base/common/hash.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { autorun, derived, IObservable, transaction } from '@/vs/base/common/observable.js';
+import { localize } from '@/vs/nls.js';
+import { ICodeEditor, IViewZoneChangeAccessor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { EDITOR_FONT_DEFAULTS } from '@/vs/editor/common/config/fontInfo.js';
 
 import { ModifiedBaseRange, ModifiedBaseRangeState, ModifiedBaseRangeStateKind } from '@/vs/workbench/contrib/mergeEditor/browser/model/modifiedBaseRange.js';
 import { FixedZoneWidget } from '@/vs/workbench/contrib/mergeEditor/browser/view/fixedZoneWidget.js';

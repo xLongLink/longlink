@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableResourceMap, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IFilesConfiguration } from '@vswork/platform/files/common/files.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { createDecorator, IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableResourceMap, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IFilesConfiguration } from '@/vs/platform/files/common/files.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { createDecorator, IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { UntitledTextEditorOrigin } from '@/vs/workbench/common/editor.js';
 import { IUntitledTextEditorModel, UntitledTextEditorModel } from '@/vs/workbench/services/untitled/common/untitledTextEditorModel.js';

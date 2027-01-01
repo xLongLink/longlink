@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI } from '@vswork/core/common/uri.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
 
 import { ILanguageDetectionService } from '@/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
 import { BaseTextEditorModel } from '@/vs/workbench/common/editor/textEditorModel.js';

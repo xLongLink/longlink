@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { KeyMod } from '@vswork/core/common/keyCodes.js';
-import { localize } from '@vswork/core/nls.js';
-import { EditorContextKeys } from '@vswork/editor/common/editorContextKeys.js';
-import { MenuId, MenuRegistry, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { KeybindingsRegistry, KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { HelpQuickAccessProvider } from '@vswork/platform/quickinput/browser/helpQuickAccess.js';
-import { Extensions, IQuickAccessRegistry } from '@vswork/platform/quickinput/common/quickAccess.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+import { KeyMod } from '@/vs/base/common/keyCodes.js';
+import { localize } from '@/vs/nls.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { MenuId, MenuRegistry, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { KeybindingsRegistry, KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { HelpQuickAccessProvider } from '@/vs/platform/quickinput/browser/helpQuickAccess.js';
+import { Extensions, IQuickAccessRegistry } from '@/vs/platform/quickinput/common/quickAccess.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { getQuickNavigateHandler, inQuickPickContext } from '@/vs/workbench/browser/quickaccess.js';
 import {

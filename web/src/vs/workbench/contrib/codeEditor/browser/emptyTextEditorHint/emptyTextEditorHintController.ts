@@ -3,33 +3,33 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, addDisposableListener, getActiveWindow } from '@vswork/core/browser/dom.js';
-import { IContentActionHandler, renderFormattedText } from '@vswork/core/browser/formattedTextRenderer.js';
-import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { status } from '@vswork/ui/base/aria/aria.js';
-import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@vswork/core/common/actions.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { localize } from '@vswork/core/nls.js';
+import { $, addDisposableListener, getActiveWindow } from '@/vs/base/browser/dom.js';
+import { IContentActionHandler, renderFormattedText } from '@/vs/base/browser/formattedTextRenderer.js';
+import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { status } from '@/ui/base/aria/aria.js';
+import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@/vs/base/common/actions.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { localize } from '@/vs/nls.js';
 import {
     ContentWidgetPositionPreference,
     ICodeEditor,
     IContentWidget,
     IContentWidgetPosition
-} from '@vswork/editor/browser/editorBrowser.js';
-import { ConfigurationChangedEvent, EditorOption } from '@vswork/editor/common/config/editorOptions.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { PLAINTEXT_LANGUAGE_ID } from '@vswork/editor/common/languages/modesRegistry.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { ConfigurationChangedEvent, EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import { ChangeLanguageAction } from '@/vs/workbench/browser/parts/editor/editorStatus.js';
 import { IEditorResolverService } from '@/vs/workbench/services/editor/common/editorResolverService.js';

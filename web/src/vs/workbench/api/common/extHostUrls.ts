@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { ExtensionIdentifierSet, IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { ExtensionIdentifierSet, IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import type * as vscode from 'vscode';
 
 import { ExtHostUrlsShape, MainContext, MainThreadUrlsShape } from '@/vs/workbench/api/common/extHost.protocol.js';

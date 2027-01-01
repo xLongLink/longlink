@@ -3,27 +3,27 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getActiveElement } from '@vswork/core/browser/dom.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { isMacintosh } from '@vswork/core/common/platform.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import * as nls from '@vswork/core/nls.js';
+import { getActiveElement } from '@/vs/base/browser/dom.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import * as nls from '@/vs/nls.js';
 import {
     ToggleCaseSensitiveKeybinding,
     TogglePreserveCaseKeybinding,
     ToggleRegexKeybinding,
     ToggleWholeWordKeybinding
-} from '@vswork/editor/contrib/find/browser/findModel.js';
-import { CONTEXT_ACCESSIBILITY_MODE_ENABLED } from '@vswork/platform/accessibility/common/accessibility.js';
-import { Action2, MenuId, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { ICommandHandler } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpr, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { WorkbenchCompressibleAsyncDataTree } from '@vswork/platform/list/browser/listService.js';
+} from '@/vs/editor/contrib/find/browser/findModel.js';
+import { CONTEXT_ACCESSIBILITY_MODE_ENABLED } from '@/vs/platform/accessibility/common/accessibility.js';
+import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { ICommandHandler } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { WorkbenchCompressibleAsyncDataTree } from '@/vs/platform/list/browser/listService.js';
 
 import { IsSessionsWindowContext } from '@/vs/workbench/common/contextkeys.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';

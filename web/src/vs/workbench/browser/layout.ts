@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isFullscreen, isWCOEnabled, onDidChangeFullscreen } from '@vswork/core/browser/browser.js';
+import { isFullscreen, isWCOEnabled, onDidChangeFullscreen } from '@/vs/base/browser/browser.js';
 import {
     addDisposableListener,
     computeScreenAwareSize,
@@ -21,8 +21,8 @@ import {
     isAncestorUsingFlowTo,
     isHTMLElement,
     size
-} from '@vswork/core/browser/dom.js';
-import { alert } from '@vswork/ui/base/aria/aria.js';
+} from '@/vs/base/browser/dom.js';
+import { alert } from '@/ui/base/aria/aria.js';
 import {
     Direction,
     ISerializableView,
@@ -33,12 +33,12 @@ import {
     Orientation,
     SerializableGrid,
     Sizing
-} from '@vswork/ui/base/grid/grid.js';
-import { CodeWindow, mainWindow } from '@vswork/core/browser/window.js';
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { DeferredPromise, Promises } from '@vswork/core/common/async.js';
-import { onUnexpectedError, toError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
+} from '@/ui/base/grid/grid.js';
+import { CodeWindow, mainWindow } from '@/vs/base/browser/window.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { DeferredPromise, Promises } from '@/vs/base/common/async.js';
+import { onUnexpectedError, toError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
 import {
     Disposable,
     DisposableMap,
@@ -46,29 +46,29 @@ import {
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { mark } from '@vswork/core/common/performance.js';
-import { isIOS, isLinux, isMacintosh, isWeb, isWindows } from '@vswork/core/common/platform.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { isCodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { LineNumbersType } from '@vswork/editor/common/config/editorOptions.js';
+} from '@/vs/base/common/lifecycle.js';
+import { mark } from '@/vs/base/common/performance.js';
+import { isIOS, isLinux, isMacintosh, isWeb, isWindows } from '@/vs/base/common/platform.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { isCodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { LineNumbersType } from '@/vs/editor/common/config/editorOptions.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService,
     isConfigured
-} from '@vswork/platform/configuration/common/configuration.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { INotificationService, NotificationsFilter } from '@vswork/platform/notification/common/notification.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { panelsSpacing } from '@vswork/platform/theme/common/sizeRegistry.js';
-import { ISizeService } from '@vswork/platform/theme/common/sizeService.js';
-import { isHighContrast } from '@vswork/platform/theme/common/theme.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/configuration/common/configuration.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { INotificationService, NotificationsFilter } from '@/vs/platform/notification/common/notification.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { panelsSpacing } from '@/vs/platform/theme/common/sizeRegistry.js';
+import { ISizeService } from '@/vs/platform/theme/common/sizeService.js';
+import { isHighContrast } from '@/vs/platform/theme/common/theme.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 import {
     CustomTitleBarVisibility,
     DEFAULT_EMPTY_WINDOW_SIZE,
@@ -81,12 +81,12 @@ import {
     MenuSettings,
     TitleBarSetting,
     useWindowControlsOverlay
-} from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/window/common/window.js';
 import {
     isTemporaryWorkspace,
     IWorkspaceContextService,
     WorkbenchState
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 
 import {
     EditorInputCapabilities,

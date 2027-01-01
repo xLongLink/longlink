@@ -1,14 +1,14 @@
 /* SPDX-License-Identifier: MIT */
 
 import type * as lsp from 'vscode-languageserver-types';
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
 import {
     emmet, TextDocument
-} from '@vswork/core/common/webLanguages.js';
-import { IPosition } from '@vswork/editor/common/core/position.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { CompletionItem, CompletionItemKind, DocumentSymbol } from '@vswork/editor/common/languages.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
+} from '@/vs/base/common/webLanguages.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { CompletionItem, CompletionItemKind, DocumentSymbol } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 export const markup = ['html', 'handlebars'];
 export const stylesheets = ['css', 'scss', 'less'];

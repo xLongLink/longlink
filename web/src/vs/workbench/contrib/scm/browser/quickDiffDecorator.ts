@@ -3,35 +3,35 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as nls from '@vswork/core/nls.js';
+import * as nls from '@/vs/nls.js';
 
 import '@/vs/workbench/contrib/scm/browser/media/dirtydiffDecorator.css';
-import * as domStylesheetsJs from '@vswork/core/browser/domStylesheets.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableMap, DisposableStore, IReference } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { autorun, IObservable, observableFromEvent } from '@vswork/core/common/observable.js';
-import { ICodeEditor, isCodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { IEditorDecorationsCollection } from '@vswork/editor/common/editorCommon.js';
+import * as domStylesheetsJs from '@/vs/base/browser/domStylesheets.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableMap, DisposableStore, IReference } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { autorun, IObservable, observableFromEvent } from '@/vs/base/common/observable.js';
+import { ICodeEditor, isCodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { IEditorDecorationsCollection } from '@/vs/editor/common/editorCommon.js';
 import {
     IModelDecorationOptions,
     IModelDeltaDecoration,
     MinimapPosition,
     OverviewRulerLane
-} from '@vswork/editor/common/model.js';
-import { ModelDecorationOptions } from '@vswork/editor/common/model/textModel.js';
-import { Action2, MenuId, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+} from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
+import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ContextKeyFalseExpr,
     ContextKeyTrueExpr,
     IContextKey,
     IContextKeyService,
     RawContextKey
-} from '@vswork/platform/contextkey/common/contextkey.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { themeColorFromId } from '@vswork/platform/theme/common/themeService.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { themeColorFromId } from '@/vs/platform/theme/common/themeService.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';

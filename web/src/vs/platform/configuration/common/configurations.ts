@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { getErrorMessage } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import * as json from '@vswork/core/common/json.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { deepClone, equals } from '@vswork/core/common/objects.js';
-import { PolicyName } from '@vswork/core/common/policy.js';
-import { isEmptyObject, isString } from '@vswork/core/common/types.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { getErrorMessage } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import * as json from '@/vs/base/common/json.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { deepClone, equals } from '@/vs/base/common/objects.js';
+import { PolicyName } from '@/vs/base/common/policy.js';
+import { isEmptyObject, isString } from '@/vs/base/common/types.js';
 
 import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
 import { IPolicyService, PolicyDefinition, PolicyValue } from '@/vs/platform/policy/common/policy.js';

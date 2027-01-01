@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getWindow } from '@vswork/core/browser/dom.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { IActiveCodeEditor, IViewZone } from '@vswork/editor/browser/editorBrowser.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
+import { getWindow } from '@/vs/base/browser/dom.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { IActiveCodeEditor, IViewZone } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
 
 import { IWebviewElement, IWebviewService } from '@/vs/workbench/contrib/webview/browser/webview.js';
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';

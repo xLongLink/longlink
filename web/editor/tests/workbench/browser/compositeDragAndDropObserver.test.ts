@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { timeout } from '@vswork/core/common/async.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { CompositeDragAndDropObserver } from '@/vs/workbench/browser/dnd.js';
 

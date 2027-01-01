@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { scopesMatch } from '@vswork/core/common/oauth.js';
-import { localize } from '@vswork/core/nls.js';
-import { deriveGitHubEndpoints, normalizeReadApiBaseUri } from '@vswork/platform/github/common/githubEndpoints.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { scopesMatch } from '@/vs/base/common/oauth.js';
+import { localize } from '@/vs/nls.js';
+import { deriveGitHubEndpoints, normalizeReadApiBaseUri } from '@/vs/platform/github/common/githubEndpoints.js';
 import {
     GitHubAuthorizationContext,
     GitHubClientOptions,
     GitHubCredentialChange,
     GitHubRequestError
-} from '@vswork/platform/github/common/githubTypes.js';
-import { IGitHubCredentialBroker } from '@vswork/platform/github/common/remote/ipc.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
+} from '@/vs/platform/github/common/githubTypes.js';
+import { IGitHubCredentialBroker } from '@/vs/platform/github/common/remote/ipc.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
 
 import {
     AuthenticationSession,

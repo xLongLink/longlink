@@ -3,33 +3,33 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Action, IAction, Separator, toAction } from '@vswork/core/common/actions.js';
-import * as arrays from '@vswork/core/common/arrays.js';
-import { CancelablePromise, createCancelablePromise, RunOnceScheduler } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { getErrorMessage, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { isMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { Disposable, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap, ResourceSet } from '@vswork/core/common/map.js';
-import { equals } from '@vswork/core/common/objects.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isString } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { localize } from '@vswork/core/nls.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { InMemoryFileSystemProvider } from '@vswork/platform/files/common/inMemoryFilesystemProvider.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+import { Action, IAction, Separator, toAction } from '@/vs/base/common/actions.js';
+import * as arrays from '@/vs/base/common/arrays.js';
+import { CancelablePromise, createCancelablePromise, RunOnceScheduler } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { getErrorMessage, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { isMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap, ResourceSet } from '@/vs/base/common/map.js';
+import { equals } from '@/vs/base/common/objects.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isString } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { localize } from '@/vs/nls.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 import {
     DidChangeProfilesEvent,
     isUserDataProfile,
@@ -39,8 +39,8 @@ import {
     ProfileResourceTypeFlags,
     toUserDataProfile,
     UseDefaultProfileFlags
-} from '@vswork/platform/userDataProfile/common/userDataProfile.js';
-import { IWorkspaceContextService, WORKSPACE_SUFFIX } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { IWorkspaceContextService, WORKSPACE_SUFFIX } from '@/vs/platform/workspace/common/workspace.js';
 
 import { API_OPEN_EDITOR_COMMAND_ID } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
 import { CONFIG_NEW_WINDOW_PROFILE } from '@/vs/workbench/common/configuration.js';

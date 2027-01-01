@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ResourceTextEdit } from '@vswork/editor/browser/services/bulkEditService.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { ValidAnnotatedEditOperation } from '@vswork/editor/common/model.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ResourceTextEdit } from '@/vs/editor/browser/services/bulkEditService.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ValidAnnotatedEditOperation } from '@/vs/editor/common/model.js';
 
 import { ResourceNotebookCellEdit } from '@/vs/workbench/contrib/bulkEdit/browser/bulkCellEdits.js';
 import {

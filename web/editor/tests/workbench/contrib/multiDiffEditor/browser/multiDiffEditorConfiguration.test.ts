@@ -5,20 +5,20 @@
 
 import * as assert from 'assert';
 
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { autorun, constObservable, observableValue } from '@vswork/core/common/observable.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import '@vswork/editor/common/config/editorConfigurationSchema.js';
-import { IConfigurationChangeEvent } from '@vswork/platform/configuration/common/configuration.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { autorun, constObservable, observableValue } from '@/vs/base/common/observable.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import '@/vs/editor/common/config/editorConfigurationSchema.js';
+import { IConfigurationChangeEvent } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ConfigurationScope,
     Extensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { InMemoryStorageService } from '@vswork/platform/storage/common/storage.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { InMemoryStorageService } from '@/vs/platform/storage/common/storage.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 import {
     defaultMultiDiffEditorExperimentalVariant,

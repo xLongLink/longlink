@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ConfigurationTarget, IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 import { CustomEditorLabelService } from '@/vs/workbench/services/editor/common/customEditorLabelService.js';
 import {

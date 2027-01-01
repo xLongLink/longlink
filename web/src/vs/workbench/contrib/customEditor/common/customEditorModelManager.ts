@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { createSingleCallFunction } from '@vswork/core/common/functional.js';
-import { IReference } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { createSingleCallFunction } from '@/vs/base/common/functional.js';
+import { IReference } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { ICustomEditorModel, ICustomEditorModelManager } from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
 

@@ -12,21 +12,21 @@
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 import '@/vs/workbench/workbench.web.main.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
 import {
     createFileSystemProviderError,
     FileChangeType,
     FileSystemProviderCapabilities,
     FileSystemProviderErrorCode,
     FileType
-} from '@vswork/platform/files/common/files.js';
-import { LogLevel } from '@vswork/platform/log/common/log.js';
+} from '@/vs/platform/files/common/files.js';
+import { LogLevel } from '@/vs/platform/log/common/log.js';
 import {
     RemoteAuthorityResolverError,
     RemoteAuthorityResolverErrorCode
-} from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
+} from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
 
 import { Menu } from '@/vs/workbench/browser/web.api.js';
 import { commands, create, env, logger, window, workspace } from '@/vs/workbench/browser/web.factory.js';

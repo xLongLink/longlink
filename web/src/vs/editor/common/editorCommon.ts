@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeColor } from '@vswork/core/common/themables.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { ICommandMetadata } from '@vswork/platform/commands/common/commands.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeColor } from '@/vs/base/common/themables.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { ICommandMetadata } from '@/vs/platform/commands/common/commands.js';
 
 import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
 import { IDimension } from '@/vs/editor/common/core/2d/dimension.js';

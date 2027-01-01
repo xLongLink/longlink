@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { Button } from '@vswork/ui/base/button/button.js';
-import { IListRenderer, IListVirtualDelegate } from '@vswork/ui/base/list/list.js';
-import { IListAccessibilityProvider } from '@vswork/ui/base/list/listWidget.js';
-import { assertNever } from '@vswork/core/common/assert.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { getErrorMessage, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { Button } from '@/ui/base/button/button.js';
+import { IListRenderer, IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
+import { assertNever } from '@/vs/base/common/assert.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { getErrorMessage, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     autorunWithStore,
@@ -21,42 +21,42 @@ import {
     ISettableObservable,
     observableValue,
     transaction
-} from '@vswork/core/common/observable.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { Constants } from '@vswork/core/common/uint.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
+} from '@/vs/base/common/observable.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { Constants } from '@/vs/base/common/uint.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorContributionCtor,
     EditorContributionInstantiation,
     IEditorContributionDescription
-} from '@vswork/editor/browser/editorExtensions.js';
-import { CodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { EmbeddedCodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
-import { IEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { IWordAtPosition } from '@vswork/editor/common/core/wordHelper.js';
-import { IEditorContribution, IEditorDecorationsCollection } from '@vswork/editor/common/editorCommon.js';
-import { Location } from '@vswork/editor/common/languages.js';
-import { IModelDecorationOptions, TrackedRangeStickiness } from '@vswork/editor/common/model.js';
-import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { EmbeddedCodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
+import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IWordAtPosition } from '@/vs/editor/common/core/wordHelper.js';
+import { IEditorContribution, IEditorDecorationsCollection } from '@/vs/editor/common/editorCommon.js';
+import { Location } from '@/vs/editor/common/languages.js';
+import { IModelDecorationOptions, TrackedRangeStickiness } from '@/vs/editor/common/model.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
 import {
     ClickLinkGesture,
     ClickLinkMouseEvent
-} from '@vswork/editor/contrib/gotoSymbol/browser/link/clickLinkGesture.js';
-import { createActionViewItem } from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { MenuWorkbenchToolBar } from '@vswork/platform/actions/browser/toolbar.js';
-import { Action2, MenuId, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { TextEditorSelectionRevealType } from '@vswork/platform/editor/common/editor.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { WorkbenchList } from '@vswork/platform/list/browser/listService.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { defaultButtonStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
-import { registerColor } from '@vswork/platform/theme/common/colorRegistry.js';
+} from '@/vs/editor/contrib/gotoSymbol/browser/link/clickLinkGesture.js';
+import { createActionViewItem } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { MenuWorkbenchToolBar } from '@/vs/platform/actions/browser/toolbar.js';
+import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { TextEditorSelectionRevealType } from '@/vs/platform/editor/common/editor.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { WorkbenchList } from '@/vs/platform/list/browser/listService.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { defaultButtonStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { registerColor } from '@/vs/platform/theme/common/colorRegistry.js';
 
 import { ResourceLabel } from '@/vs/workbench/browser/labels.js';
 import { IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';

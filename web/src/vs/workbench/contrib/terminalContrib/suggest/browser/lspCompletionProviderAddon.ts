@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { Disposable, IReference } from '@vswork/core/common/lifecycle.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { CompletionItemLabel, CompletionItemProvider, CompletionTriggerKind } from '@vswork/editor/common/languages.js';
-import { IResolvedTextEditorModel } from '@vswork/editor/common/services/resolverService.js';
-import { GeneralShellType, TerminalShellType } from '@vswork/platform/terminal/common/terminal.js';
+import type { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { Disposable, IReference } from '@/vs/base/common/lifecycle.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { CompletionItemLabel, CompletionItemProvider, CompletionTriggerKind } from '@/vs/editor/common/languages.js';
+import { IResolvedTextEditorModel } from '@/vs/editor/common/services/resolverService.js';
+import { GeneralShellType, TerminalShellType } from '@/vs/platform/terminal/common/terminal.js';
 import type { ITerminalAddon, Terminal } from '@xterm/xterm';
 
 import { LspTerminalModelContentProvider } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/lspTerminalModelContentProvider.js';

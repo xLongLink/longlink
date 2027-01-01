@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { equals } from '@vswork/core/common/arrays.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { parse } from '@vswork/core/common/json.js';
-import { FormattingOptions } from '@vswork/core/common/jsonFormatter.js';
-import * as objects from '@vswork/core/common/objects.js';
-import { isArrayOf } from '@vswork/core/common/types.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { parse } from '@/vs/base/common/json.js';
+import { FormattingOptions } from '@/vs/base/common/jsonFormatter.js';
+import * as objects from '@/vs/base/common/objects.js';
+import { isArrayOf } from '@/vs/base/common/types.js';
 
 import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
 import * as contentUtil from '@/vs/platform/userDataSync/common/content.js';

@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { IAddress } from '@/vs/platform/remote/common/remoteAgentConnection.js';
 import { extractLocalHostUriMetaDataForPortMapping, ITunnelService, RemoteTunnel } from '@/vs/platform/tunnel/common/tunnel.js';

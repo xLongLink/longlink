@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type { IHoverAction } from '@vswork/ui/base/hover/hover.js';
-import { asArray } from '@vswork/core/common/arrays.js';
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { basename } from '@vswork/core/common/path.js';
-import { localize } from '@vswork/core/nls.js';
-import { type IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+import type { IHoverAction } from '@/ui/base/hover/hover.js';
+import { asArray } from '@/vs/base/common/arrays.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { basename } from '@/vs/base/common/path.js';
+import { localize } from '@/vs/nls.js';
+import { type IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import type { ITerminalStatusHoverAction } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import { TerminalStorageKeys } from '@/vs/workbench/contrib/terminal/common/terminalStorageKeys.js';

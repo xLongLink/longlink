@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
 
 import * as extHostProtocol from '@/vs/workbench/api/common/extHost.protocol.js';
 

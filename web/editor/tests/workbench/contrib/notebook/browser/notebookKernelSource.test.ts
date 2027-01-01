@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { DeferredPromise } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IMenuService, MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { MenuService } from '@vswork/platform/actions/common/menuService.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { ContextKeyExpr, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { InMemoryStorageService } from '@vswork/platform/storage/common/storage.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { MockKeybindingService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
+import { DeferredPromise } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IMenuService, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { MenuService } from '@/vs/platform/actions/common/menuService.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { ContextKeyExpr, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { InMemoryStorageService } from '@/vs/platform/storage/common/storage.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { MockKeybindingService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 
 import { NotebookKernelService } from '@/vs/workbench/contrib/notebook/browser/services/notebookKernelServiceImpl.js';
 import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';

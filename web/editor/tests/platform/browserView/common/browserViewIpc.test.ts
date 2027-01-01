@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableMap, DisposableStore } from '@vswork/core/common/lifecycle.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableMap, DisposableStore } from '@/vs/base/common/lifecycle.js';
 import {
     ChannelClient,
     ChannelServer,
     IMessagePassingProtocol,
     ProxyChannel
-} from '@vswork/core/parts/ipc/common/ipc.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+} from '@/vs/base/parts/ipc/common/ipc.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import {
     BrowserViewEvent,

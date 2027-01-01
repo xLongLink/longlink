@@ -3,33 +3,33 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { equals, sortedDiff } from '@vswork/core/common/arrays.js';
-import { ThrottledDelayer } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
+import { equals, sortedDiff } from '@/vs/base/common/arrays.js';
+import { ThrottledDelayer } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
 import {
     Disposable,
     DisposableMap,
     DisposableStore,
     IReference,
     ReferenceCollection
-} from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { ISplice } from '@vswork/core/common/sequence.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { DiffState } from '@vswork/editor/browser/widget/diffEditor/diffEditorViewModel.js';
-import { toLineChanges } from '@vswork/editor/browser/widget/diffEditor/diffEditorWidget.js';
-import { IChange } from '@vswork/editor/common/diff/legacyLinesDiffComputer.js';
-import { LineRangeMapping } from '@vswork/editor/common/diff/rangeMapping.js';
-import { IDiffEditorModel } from '@vswork/editor/common/editorCommon.js';
-import { ITextModel, shouldSynchronizeModel } from '@vswork/editor/common/model.js';
-import { DiffAlgorithmName, IEditorWorkerService } from '@vswork/editor/common/services/editorWorker.js';
-import { IResolvedTextEditorModel, ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { createDecorator, IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IProgressService, ProgressLocation } from '@vswork/platform/progress/common/progress.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { ISplice } from '@/vs/base/common/sequence.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { DiffState } from '@/vs/editor/browser/widget/diffEditor/diffEditorViewModel.js';
+import { toLineChanges } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
+import { IChange } from '@/vs/editor/common/diff/legacyLinesDiffComputer.js';
+import { LineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { IDiffEditorModel } from '@/vs/editor/common/editorCommon.js';
+import { ITextModel, shouldSynchronizeModel } from '@/vs/editor/common/model.js';
+import { DiffAlgorithmName, IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { createDecorator, IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IProgressService, ProgressLocation } from '@/vs/platform/progress/common/progress.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import {

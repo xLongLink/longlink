@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CharCode } from '@vswork/core/common/charCode.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
 import { Position } from '@/vs/editor/common/core/position.js';

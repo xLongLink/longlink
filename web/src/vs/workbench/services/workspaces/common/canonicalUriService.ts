@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ICanonicalUriProvider, ICanonicalUriService } from '@vswork/platform/workspace/common/canonicalUri.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ICanonicalUriProvider, ICanonicalUriService } from '@/vs/platform/workspace/common/canonicalUri.js';
 
 /** Created at startup so Workspace Trust and extension hosts share one provider registry. */
 export class CanonicalUriService extends Disposable implements ICanonicalUriService {

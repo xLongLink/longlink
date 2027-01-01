@@ -3,31 +3,31 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asArray } from '@vswork/core/common/arrays.js';
-import * as Assert from '@vswork/core/common/assert.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { IJSONSchema } from '@vswork/core/common/jsonSchema.js';
-import { Schemas as NetworkSchemas } from '@vswork/core/common/network.js';
-import * as Objects from '@vswork/core/common/objects.js';
-import { IProblemReporter, Parser, ValidationState, ValidationStatus } from '@vswork/core/common/parsers.js';
-import { join, normalize } from '@vswork/core/common/path.js';
-import * as Platform from '@vswork/core/common/platform.js';
-import Severity from '@vswork/core/common/severity.js';
-import * as Strings from '@vswork/core/common/strings.js';
-import * as Types from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as UUID from '@vswork/core/common/uuid.js';
-import { localize } from '@vswork/core/nls.js';
+import { asArray } from '@/vs/base/common/arrays.js';
+import * as Assert from '@/vs/base/common/assert.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { IJSONSchema } from '@/vs/base/common/jsonSchema.js';
+import { Schemas as NetworkSchemas } from '@/vs/base/common/network.js';
+import * as Objects from '@/vs/base/common/objects.js';
+import { IProblemReporter, Parser, ValidationState, ValidationStatus } from '@/vs/base/common/parsers.js';
+import { join, normalize } from '@/vs/base/common/path.js';
+import * as Platform from '@/vs/base/common/platform.js';
+import Severity from '@/vs/base/common/severity.js';
+import * as Strings from '@/vs/base/common/strings.js';
+import * as Types from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as UUID from '@/vs/base/common/uuid.js';
+import { localize } from '@/vs/nls.js';
 import {
     FileType,
     IFileService,
     IFileStatWithPartialMetadata,
     IFileSystemProvider
-} from '@vswork/platform/files/common/files.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IMarkerData, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
+} from '@/vs/platform/files/common/files.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IMarkerData, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
 
 import {
     ExtensionMessageCollector,

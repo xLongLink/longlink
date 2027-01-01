@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { debounce } from '@vswork/core/common/decorators.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { DisposableStore, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { MarshalledId } from '@vswork/core/common/marshallingIds.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { IRange } from '@vswork/editor/common/core/range.js';
-import * as languages from '@vswork/editor/common/languages.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { debounce } from '@/vs/base/common/decorators.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
 import type * as vscode from 'vscode';
 
 import { MarshalledCommentThread } from '@/vs/workbench/common/comments.js';

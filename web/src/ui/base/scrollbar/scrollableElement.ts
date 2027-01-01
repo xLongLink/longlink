@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { TimeoutTimer } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { dispose, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import * as platform from '@vswork/core/common/platform.js';
+import { TimeoutTimer } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import * as platform from '@/vs/base/common/platform.js';
 import {
     INewScrollDimensions,
     INewScrollPosition,
@@ -16,11 +16,11 @@ import {
     Scrollable,
     ScrollbarVisibility,
     ScrollEvent
-} from '@vswork/core/common/scrollable.js';
-import { getZoomFactor, isChrome } from '@vswork/core/browser/browser.js';
-import * as dom from '@vswork/core/browser/dom.js';
-import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
-import { IMouseEvent, IMouseWheelEvent, StandardWheelEvent } from '@vswork/core/browser/mouseEvent.js';
+} from '@/vs/base/common/scrollable.js';
+import { getZoomFactor, isChrome } from '@/vs/base/browser/browser.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import { IMouseEvent, IMouseWheelEvent, StandardWheelEvent } from '@/vs/base/browser/mouseEvent.js';
 import { Widget } from '@/ui/base/widget.js';
 import { ScrollbarHost } from '@/ui/base/scrollbar/abstractScrollbar.js';
 import { HorizontalScrollbar } from '@/ui/base/scrollbar/horizontalScrollbar.js';

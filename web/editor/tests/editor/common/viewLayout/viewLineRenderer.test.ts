@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { CharCode } from '@vswork/core/common/charCode.js';
-import * as strings from '@vswork/core/common/strings.js';
-import { assertSnapshot } from '@vswork/core/tests/common/snapshot.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
+import * as strings from '@/vs/base/common/strings.js';
+import { assertSnapshot } from '@web/editor/tests/core/common/snapshot.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
 import { MetadataConsts } from '@/vs/editor/common/encodedTokenAttributes.js';

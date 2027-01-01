@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getWindowById } from '@vswork/core/browser/dom.js';
-import { Action } from '@vswork/core/common/actions.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { isCancellationError } from '@vswork/core/common/errors.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
+import { getWindowById } from '@/vs/base/browser/dom.js';
+import { Action } from '@/vs/base/common/actions.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { isCancellationError } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
 
 import { defaultExternalUriOpenerId } from '@/vs/workbench/contrib/externalUriOpener/common/configuration.js';
 import { ContributedExternalUriOpenersStore } from '@/vs/workbench/contrib/externalUriOpener/common/contributedOpeners.js';

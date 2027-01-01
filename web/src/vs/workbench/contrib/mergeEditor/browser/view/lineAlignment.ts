@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { compareBy } from '@vswork/core/common/arrays.js';
-import { assertFn, checkAdjacentItems } from '@vswork/core/common/assert.js';
-import { isDefined } from '@vswork/core/common/types.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { TextLength } from '@vswork/editor/common/core/text/textLength.js';
+import { compareBy } from '@/vs/base/common/arrays.js';
+import { assertFn, checkAdjacentItems } from '@/vs/base/common/assert.js';
+import { isDefined } from '@/vs/base/common/types.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { TextLength } from '@/vs/editor/common/core/text/textLength.js';
 
 import { RangeMapping } from '@/vs/workbench/contrib/mergeEditor/browser/model/mapping.js';
 import { ModifiedBaseRange } from '@/vs/workbench/contrib/mergeEditor/browser/model/modifiedBaseRange.js';

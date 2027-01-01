@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { LazyStatefulPromise, raceTimeout } from '@vswork/core/common/async.js';
-import { cancelOnDispose } from '@vswork/core/common/cancellation.js';
-import { BugIndicatingError, CancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event, ValueWithChangeEvent } from '@vswork/core/common/event.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { Disposable, DisposableStore, IDisposable, IReference } from '@vswork/core/common/lifecycle.js';
-import { parse } from '@vswork/core/common/marshalling.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { deepClone } from '@vswork/core/common/objects.js';
+import { LazyStatefulPromise, raceTimeout } from '@/vs/base/common/async.js';
+import { cancelOnDispose } from '@/vs/base/common/cancellation.js';
+import { BugIndicatingError, CancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event, ValueWithChangeEvent } from '@/vs/base/common/event.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { Disposable, DisposableStore, IDisposable, IReference } from '@/vs/base/common/lifecycle.js';
+import { parse } from '@/vs/base/common/marshalling.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { deepClone } from '@/vs/base/common/objects.js';
 import {
     autorun,
     constObservable,
@@ -25,23 +25,23 @@ import {
     recomputeInitiallyAndOnChange,
     transaction,
     ValueWithChangeEventFromObservable
-} from '@vswork/core/common/observable.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isDefined, isObject } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { RefCounted } from '@vswork/editor/browser/widget/diffEditor/utils.js';
+} from '@/vs/base/common/observable.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isDefined, isObject } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { RefCounted } from '@/vs/editor/browser/widget/diffEditor/utils.js';
 import {
     DiffItemSource,
     IDocumentDiffItem,
     IMultiDiffEditorModel
-} from '@vswork/editor/browser/widget/multiDiffEditor/model.js';
-import { MultiDiffEditorViewModel } from '@vswork/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
-import { IDiffEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
-import { IResolvedTextEditorModel, ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { ConfirmResult } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/editor/browser/widget/multiDiffEditor/model.js';
+import { MultiDiffEditorViewModel } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
+import { IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { ConfirmResult } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { IEditorConfiguration } from '@/vs/workbench/browser/parts/editor/textEditor.js';
 import {

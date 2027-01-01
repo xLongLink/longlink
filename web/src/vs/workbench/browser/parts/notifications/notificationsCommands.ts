@@ -8,32 +8,32 @@ import {
     IAction,
     WorkbenchActionExecutedClassification,
     WorkbenchActionExecutedEvent
-} from '@vswork/core/common/actions.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError, toError } from '@vswork/core/common/errors.js';
-import { KeyChord, KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { CONTEXT_ACCESSIBILITY_MODE_ENABLED } from '@vswork/platform/accessibility/common/accessibility.js';
+} from '@/vs/base/common/actions.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError, toError } from '@/vs/base/common/errors.js';
+import { KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { CONTEXT_ACCESSIBILITY_MODE_ENABLED } from '@/vs/platform/accessibility/common/accessibility.js';
 import {
     AccessibilitySignal,
     IAccessibilitySignalService
-} from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { Action2, MenuId, MenuRegistry, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingsRegistry, KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { IListService, WorkbenchList } from '@vswork/platform/list/browser/listService.js';
+} from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { Action2, MenuId, MenuRegistry, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingsRegistry, KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { IListService, WorkbenchList } from '@/vs/platform/list/browser/listService.js';
 import {
     INotificationService,
     INotificationSourceFilter,
     NotificationsFilter
-} from '@vswork/platform/notification/common/notification.js';
-import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+} from '@/vs/platform/notification/common/notification.js';
+import { IQuickInputService, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import {
     NotificationFocusedContext,

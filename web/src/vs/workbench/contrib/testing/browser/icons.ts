@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
-import { registerIcon, spinningLoading } from '@vswork/platform/theme/common/iconRegistry.js';
-import { registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
+import { registerIcon, spinningLoading } from '@/vs/platform/theme/common/iconRegistry.js';
+import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
 
 import { TestResultState } from '@/vs/workbench/contrib/testing/common/testTypes.js';
 import { testingColorRunAction, testStatesToIconColors, testStatesToRetiredIconColors } from '@/vs/workbench/contrib/testing/browser/theme.js';

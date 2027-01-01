@@ -3,32 +3,32 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getActiveDocument } from '@vswork/core/browser/dom.js';
-import { asPromise, CancelablePromise, createCancelablePromise } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { isValidBasename } from '@vswork/core/common/extpath.js';
-import { normalizeDriveLetter } from '@vswork/core/common/labels.js';
-import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import * as objects from '@vswork/core/common/objects.js';
-import { win32 } from '@vswork/core/common/path.js';
-import { isWindows, OperatingSystem } from '@vswork/core/common/platform.js';
-import * as resources from '@vswork/core/common/resources.js';
-import { equalsIgnoreCase, format, startsWithIgnoreCase } from '@vswork/core/common/strings.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { getIconClasses } from '@vswork/editor/common/services/getIconClasses.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { ICommandHandler } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IFileDialogService, IOpenDialogOptions, ISaveDialogOptions } from '@vswork/platform/dialogs/common/dialogs.js';
+import { getActiveDocument } from '@/vs/base/browser/dom.js';
+import { asPromise, CancelablePromise, createCancelablePromise } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { isValidBasename } from '@/vs/base/common/extpath.js';
+import { normalizeDriveLetter } from '@/vs/base/common/labels.js';
+import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import * as objects from '@/vs/base/common/objects.js';
+import { win32 } from '@/vs/base/common/path.js';
+import { isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
+import * as resources from '@/vs/base/common/resources.js';
+import { equalsIgnoreCase, format, startsWithIgnoreCase } from '@/vs/base/common/strings.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { getIconClasses } from '@/vs/editor/common/services/getIconClasses.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { ICommandHandler } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IFileDialogService, IOpenDialogOptions, ISaveDialogOptions } from '@/vs/platform/dialogs/common/dialogs.js';
 import {
     FileKind,
     FileSystemProviderErrorCode,
@@ -36,19 +36,19 @@ import {
     IFileStat,
     IFileStatWithPartialMetadata,
     toFileSystemProviderErrorCode
-} from '@vswork/platform/files/common/files.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
+} from '@/vs/platform/files/common/files.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
 import {
     IQuickInputService,
     IQuickPick,
     IQuickPickItem,
     ItemActivation
-} from '@vswork/platform/quickinput/common/quickInput.js';
-import { IRemoteAgentEnvironment } from '@vswork/platform/remote/common/remoteAgentEnvironment.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { IRemoteAgentEnvironment } from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { SaveReason } from '@/vs/workbench/common/editor.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';

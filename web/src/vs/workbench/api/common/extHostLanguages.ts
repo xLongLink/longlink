@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise, disposableTimeout } from '@vswork/core/common/async.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import Severity from '@vswork/core/common/severity.js';
-import { IURITransformer } from '@vswork/core/common/uriIpc.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
+import { asPromise, disposableTimeout } from '@/vs/base/common/async.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import Severity from '@/vs/base/common/severity.js';
+import { IURITransformer } from '@/vs/base/common/uriIpc.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
 import type * as vscode from 'vscode';
 
 import { checkProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';

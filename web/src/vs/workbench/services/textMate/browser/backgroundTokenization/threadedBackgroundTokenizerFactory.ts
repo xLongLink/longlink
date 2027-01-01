@@ -3,26 +3,26 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { AppResourcePath, FileAccess, nodeModulesAsarPath, nodeModulesPath } from '@vswork/core/common/network.js';
-import { IObservable } from '@vswork/core/common/observable.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { IWebWorkerClient, Proxied } from '@vswork/core/common/worker/webWorker.js';
-import { IBackgroundTokenizationStore, IBackgroundTokenizer } from '@vswork/editor/common/languages.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { ISerializedAnnotation } from '@vswork/editor/common/model/tokens/annotations.js';
-import { IFontTokenOption } from '@vswork/editor/common/textModelEvents.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { IExtensionResourceLoaderService } from '@vswork/platform/extensionResourceLoader/common/extensionResourceLoader.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { WebWorkerDescriptor } from '@vswork/platform/webWorker/browser/webWorkerDescriptor.js';
-import { IWebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerService.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { AppResourcePath, FileAccess, nodeModulesAsarPath, nodeModulesPath } from '@/vs/base/common/network.js';
+import { IObservable } from '@/vs/base/common/observable.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { IWebWorkerClient, Proxied } from '@/vs/base/common/worker/webWorker.js';
+import { IBackgroundTokenizationStore, IBackgroundTokenizer } from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ISerializedAnnotation } from '@/vs/editor/common/model/tokens/annotations.js';
+import { IFontTokenOption } from '@/vs/editor/common/textModelEvents.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IExtensionResourceLoaderService } from '@/vs/platform/extensionResourceLoader/common/extensionResourceLoader.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { WebWorkerDescriptor } from '@/vs/platform/webWorker/browser/webWorkerDescriptor.js';
+import { IWebWorkerService } from '@/vs/platform/webWorker/browser/webWorkerService.js';
 import type { IRawTheme } from 'vscode-textmate';
 
 import { IValidGrammarDefinition } from '@/vs/workbench/services/textMate/common/TMScopeRegistry.js';

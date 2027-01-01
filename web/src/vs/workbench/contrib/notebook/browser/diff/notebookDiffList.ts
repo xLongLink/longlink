@@ -4,38 +4,38 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/workbench/contrib/notebook/browser/diff/notebookDiff.css';
-import * as DOM from '@vswork/core/browser/dom.js';
-import * as domStylesheets from '@vswork/core/browser/domStylesheets.js';
-import { IMouseWheelEvent } from '@vswork/core/browser/mouseEvent.js';
-import { PixelRatio } from '@vswork/core/browser/pixelRatio.js';
-import { IListMouseEvent, IListRenderer, IListVirtualDelegate } from '@vswork/ui/base/list/list.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import * as domStylesheets from '@/vs/base/browser/domStylesheets.js';
+import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
+import { PixelRatio } from '@/vs/base/browser/pixelRatio.js';
+import { IListMouseEvent, IListRenderer, IListVirtualDelegate } from '@/ui/base/list/list.js';
 import {
     IListOptions,
     IListStyles,
     isMonacoEditor,
     IStyleController,
     MouseController
-} from '@vswork/ui/base/list/listWidget.js';
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
-import { IEditorConstructionOptions } from '@vswork/editor/browser/config/editorConfiguration.js';
-import { IDiffEditorConstructionOptions } from '@vswork/editor/browser/editorBrowser.js';
-import { EditorExtensionsRegistry } from '@vswork/editor/browser/editorExtensions.js';
-import { CodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { DiffEditorWidget } from '@vswork/editor/browser/widget/diffEditor/diffEditorWidget.js';
-import { IEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
-import { createBareFontInfoFromRawSettings } from '@vswork/editor/common/config/fontInfoFromSettings.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { WorkbenchToolBar } from '@vswork/platform/actions/browser/toolbar.js';
-import { IMenuService, MenuItemAction } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { IListService, IWorkbenchListOptions, WorkbenchList } from '@vswork/platform/list/browser/listService.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/ui/base/list/listWidget.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
+import { IEditorConstructionOptions } from '@/vs/editor/browser/config/editorConfiguration.js';
+import { IDiffEditorConstructionOptions } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorExtensionsRegistry } from '@/vs/editor/browser/editorExtensions.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { DiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
+import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { createBareFontInfoFromRawSettings } from '@/vs/editor/common/config/fontInfoFromSettings.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { WorkbenchToolBar } from '@/vs/platform/actions/browser/toolbar.js';
+import { IMenuService, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { IListService, IWorkbenchListOptions, WorkbenchList } from '@/vs/platform/list/browser/listService.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { CodiconActionViewItem } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellActionView.js';
 import { fixedDiffEditorOptions, fixedEditorOptions } from '@/vs/workbench/contrib/notebook/browser/diff/diffCellEditorOptions.js';

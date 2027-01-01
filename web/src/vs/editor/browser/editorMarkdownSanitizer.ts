@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { MarkdownSanitizerConfig } from '@vswork/core/browser/markdownRenderer.js';
+import { MarkdownSanitizerConfig } from '@/vs/base/browser/markdownRenderer.js';
 
 import { EditorOption, isMarkdownImageAllowed } from '@/vs/editor/common/config/editorOptions.js';
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';

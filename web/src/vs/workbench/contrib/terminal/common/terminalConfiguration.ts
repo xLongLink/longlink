@@ -3,24 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import type { IStringDictionary } from '@vswork/core/common/collections.js';
-import { isMacintosh, isWindows } from '@vswork/core/common/platform.js';
-import { isString } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import type { IStringDictionary } from '@/vs/base/common/collections.js';
+import { isMacintosh, isWindows } from '@/vs/base/common/platform.js';
+import { isString } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
 import {
     ConfigurationScope,
     Extensions,
     type IConfigurationPropertySchema,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import product from '@vswork/platform/product/common/product.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { TerminalLocationConfigValue, TerminalSettingId } from '@vswork/platform/terminal/common/terminal.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import product from '@/vs/platform/product/common/product.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { TerminalLocationConfigValue, TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
 import {
     terminalColorSchema,
     terminalIconSchema
-} from '@vswork/platform/terminal/common/terminalPlatformConfiguration.js';
+} from '@/vs/platform/terminal/common/terminalPlatformConfiguration.js';
 
 import {
     ConfigurationKeyValuePairs,

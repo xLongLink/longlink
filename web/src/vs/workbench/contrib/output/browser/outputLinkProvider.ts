@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { Disposable, dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { FileAccess } from '@vswork/core/common/network.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IWebWorkerClient } from '@vswork/core/common/worker/webWorker.js';
-import { ILink } from '@vswork/editor/common/languages.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { WorkerTextModelSyncClient } from '@vswork/editor/common/services/textModelSync/textModelSync.impl.js';
-import { WebWorkerDescriptor } from '@vswork/platform/webWorker/browser/webWorkerDescriptor.js';
-import { IWebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerService.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { Disposable, dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { FileAccess } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IWebWorkerClient } from '@/vs/base/common/worker/webWorker.js';
+import { ILink } from '@/vs/editor/common/languages.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { WorkerTextModelSyncClient } from '@/vs/editor/common/services/textModelSync/textModelSync.impl.js';
+import { WebWorkerDescriptor } from '@/vs/platform/webWorker/browser/webWorkerDescriptor.js';
+import { IWebWorkerService } from '@/vs/platform/webWorker/browser/webWorkerService.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { LOG_MODE_ID, OUTPUT_MODE_ID } from '@/vs/workbench/services/output/common/output.js';
 import { OutputLinkComputer } from '@/vs/workbench/contrib/output/common/outputLinkComputer.js';

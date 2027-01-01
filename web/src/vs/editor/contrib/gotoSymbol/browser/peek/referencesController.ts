@@ -3,31 +3,31 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancelablePromise, createCancelablePromise } from '@vswork/core/common/async.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { KeyChord, KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import * as nls from '@vswork/core/nls.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { CancelablePromise, createCancelablePromise } from '@/vs/base/common/async.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import * as nls from '@/vs/nls.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ContextKeyExpr,
     IContextKey,
     IContextKeyService,
     RawContextKey
-} from '@vswork/platform/contextkey/common/contextkey.js';
-import { InputFocusedContext } from '@vswork/platform/contextkey/common/contextkeys.js';
-import { TextEditorSelectionSource } from '@vswork/platform/editor/common/editor.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingsRegistry, KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { InputFocusedContext } from '@/vs/platform/contextkey/common/contextkeys.js';
+import { TextEditorSelectionSource } from '@/vs/platform/editor/common/editor.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingsRegistry, KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 import {
     IListService,
     WorkbenchListFocusContextKey,
     WorkbenchTreeElementCanCollapse,
     WorkbenchTreeElementCanExpand
-} from '@vswork/platform/list/browser/listService.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+} from '@/vs/platform/list/browser/listService.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';

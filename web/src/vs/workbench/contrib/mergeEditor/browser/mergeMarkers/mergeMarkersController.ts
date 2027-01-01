@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { h } from '@vswork/core/browser/dom.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { autorun, IObservable } from '@vswork/core/common/observable.js';
-import * as nls from '@vswork/core/nls.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
+import { h } from '@/vs/base/browser/dom.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { autorun, IObservable } from '@/vs/base/common/observable.js';
+import * as nls from '@/vs/nls.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 import { MergeEditorLineRange } from '@/vs/workbench/contrib/mergeEditor/browser/model/lineRange.js';
 import { MergeEditorViewModel } from '@/vs/workbench/contrib/mergeEditor/browser/view/viewModel.js';

@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { compare } from '@vswork/core/common/strings.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import * as nls from '@vswork/core/nls.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ContextKeyService } from '@vswork/platform/contextkey/browser/contextKeyService.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+import { compare } from '@/vs/base/common/strings.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import * as nls from '@/vs/nls.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import {
     Extensions as ViewContainerExtensions,

@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
 

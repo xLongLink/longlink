@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { raceCancellationError } from '@vswork/core/common/async.js';
-import { CancellationToken, cancelOnDispose } from '@vswork/core/common/cancellation.js';
-import { isCancellationError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { IChannel, IServerChannel } from '@vswork/core/parts/ipc/common/ipc.js';
+import { raceCancellationError } from '@/vs/base/common/async.js';
+import { CancellationToken, cancelOnDispose } from '@/vs/base/common/cancellation.js';
+import { isCancellationError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { IChannel, IServerChannel } from '@/vs/base/parts/ipc/common/ipc.js';
 
 import { ILogService } from '@/vs/platform/log/common/log.js';
 import { IGitHubAccountClient } from '@/vs/platform/github/common/account/account.js';

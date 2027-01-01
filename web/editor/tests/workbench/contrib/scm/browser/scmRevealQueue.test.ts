@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { DeferredPromise } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { extUri } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { DeferredPromise } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { extUri } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { SCMRevealQueue } from '@/vs/workbench/contrib/scm/browser/scmViewPane.js';
 

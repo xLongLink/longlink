@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import Severity from '@vswork/core/common/severity.js';
-import * as strings from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
+import Severity from '@/vs/base/common/severity.js';
+import * as strings from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { ILocalizedString } from '@/vs/platform/action/common/action.js';
 import { ExtensionKind } from '@/vs/platform/environment/common/environment.js';

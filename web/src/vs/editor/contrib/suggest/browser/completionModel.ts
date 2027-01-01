@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { quickSelect } from '@vswork/core/common/arrays.js';
-import { CharCode } from '@vswork/core/common/charCode.js';
+import { quickSelect } from '@/vs/base/common/arrays.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
 import {
     anyScore,
     FuzzyScore,
@@ -12,8 +12,8 @@ import {
     fuzzyScoreGracefulAggressive,
     FuzzyScoreOptions,
     FuzzyScorer
-} from '@vswork/core/common/filters.js';
-import { compareIgnoreCase } from '@vswork/core/common/strings.js';
+} from '@/vs/base/common/filters.js';
+import { compareIgnoreCase } from '@/vs/base/common/strings.js';
 
 import { InternalSuggestOptions } from '@/vs/editor/common/config/editorOptions.js';
 import { CompletionItemProvider } from '@/vs/editor/common/languages.js';

@@ -5,20 +5,20 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { readableToBuffer, streamToBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { join } from '@vswork/core/common/path.js';
-import { isReadable, isReadableStream } from '@vswork/core/common/stream.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ISingleEditOperation } from '@vswork/editor/common/core/editOperation.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { PLAINTEXT_LANGUAGE_ID } from '@vswork/editor/common/languages/modesRegistry.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { readableToBuffer, streamToBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { join } from '@/vs/base/common/path.js';
+import { isReadable, isReadableStream } from '@/vs/base/common/stream.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import sinon from 'sinon';
 
 import { EditorInputCapabilities } from '@/vs/workbench/common/editor.js';

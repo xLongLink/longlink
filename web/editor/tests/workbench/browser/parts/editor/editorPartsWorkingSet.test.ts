@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { DeferredPromise } from '@vswork/core/common/async.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { DeferredPromise } from '@/vs/base/common/async.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { IAuxiliaryWindowService } from '@/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
 import { IEditorWorkingSet } from '@/vs/workbench/services/editor/common/editorGroupsService.js';

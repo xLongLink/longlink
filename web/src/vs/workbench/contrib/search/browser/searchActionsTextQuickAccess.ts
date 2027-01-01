@@ -2,13 +2,13 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { asPromise } from '@vswork/core/common/async.js';
-import * as nls from '@vswork/core/nls.js';
-import { IEditor } from '@vswork/editor/common/editorCommon.js';
-import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import * as nls from '@/vs/nls.js';
+import { IEditor } from '@/vs/editor/common/editorCommon.js';
+import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import * as Constants from '@/vs/workbench/contrib/search/common/constants.js';

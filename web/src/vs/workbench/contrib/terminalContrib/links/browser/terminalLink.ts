@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import type { IHoverAction } from '@vswork/ui/base/hover/hover.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { isMacintosh } from '@vswork/core/common/platform.js';
-import type { URI } from '@vswork/core/common/uri.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import type { IHoverAction } from '@/ui/base/hover/hover.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
+import type { URI } from '@/vs/base/common/uri.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import type { IBufferRange, ILink, ILinkDecorations, IViewportRange, Terminal } from '@xterm/xterm';
 
 import { TerminalLinkType } from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';

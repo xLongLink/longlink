@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { getDriveLetter } from '@vswork/core/common/extpath.js';
-import { IExpression, IParsedExcludeExpression, parse, parseExcludeExpression } from '@vswork/core/common/glob.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceSet } from '@vswork/core/common/map.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { equals } from '@vswork/core/common/objects.js';
-import { isAbsolute } from '@vswork/core/common/path.js';
-import { relativePath } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { getDriveLetter } from '@/vs/base/common/extpath.js';
+import { IExpression, IParsedExcludeExpression, parse, parseExcludeExpression } from '@/vs/base/common/glob.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceSet } from '@/vs/base/common/map.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { equals } from '@/vs/base/common/objects.js';
+import { isAbsolute } from '@/vs/base/common/path.js';
+import { relativePath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@vswork/platform/configuration/common/configuration.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/configuration/common/configuration.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 interface IConfiguredExpression {
     readonly expression: IExpression;

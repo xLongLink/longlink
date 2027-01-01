@@ -5,24 +5,24 @@
 
 import assert from 'assert';
 
-import { IHoverOptions, IHoverWidget } from '@vswork/ui/base/hover/hover.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Action } from '@vswork/core/common/actions.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { AnchorAlignment } from '@vswork/core/common/layout.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { isMacintosh, isWeb } from '@vswork/core/common/platform.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { ICommandEvent, ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { ContextKeyExpression } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
-import { IUpdateService, State } from '@vswork/platform/update/common/update.js';
+import { IHoverOptions, IHoverWidget } from '@/ui/base/hover/hover.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Action } from '@/vs/base/common/actions.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { AnchorAlignment } from '@/vs/base/common/layout.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isMacintosh, isWeb } from '@/vs/base/common/platform.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { ICommandEvent, ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { ContextKeyExpression } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { MockContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
+import { IUpdateService, State } from '@/vs/platform/update/common/update.js';
 
 import { InEditorZenModeContext } from '@/vs/workbench/common/contextkeys.js';
 import {

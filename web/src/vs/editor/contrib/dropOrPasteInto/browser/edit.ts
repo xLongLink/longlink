@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { HierarchicalKind } from '@vswork/core/common/hierarchicalKind.js';
-import { hasKey } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { HierarchicalKind } from '@/vs/base/common/hierarchicalKind.js';
+import { hasKey } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { ResourceTextEdit } from '@/vs/editor/browser/services/bulkEditService.js';
 import { Range } from '@/vs/editor/common/core/range.js';

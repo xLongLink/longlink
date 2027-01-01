@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { TextFileContentProvider } from '@/vs/workbench/contrib/files/common/files.js';
 import { snapshotToString } from '@/vs/workbench/services/textfile/common/textfiles.js';

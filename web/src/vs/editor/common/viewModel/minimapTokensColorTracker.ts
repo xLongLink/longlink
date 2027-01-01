@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { BugIndicatingError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, markAsSingleton } from '@vswork/core/common/lifecycle.js';
+import { BugIndicatingError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, markAsSingleton } from '@/vs/base/common/lifecycle.js';
 
 import { RGBA8 } from '@/vs/editor/common/core/misc/rgba.js';
 import { ColorId } from '@/vs/editor/common/encodedTokenAttributes.js';

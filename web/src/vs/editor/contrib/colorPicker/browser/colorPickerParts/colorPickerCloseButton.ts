@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 import '@/vs/editor/contrib/colorPicker/browser/colorPicker.css';
-import * as dom from '@vswork/core/browser/dom.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
 
 const $ = dom.$;
 

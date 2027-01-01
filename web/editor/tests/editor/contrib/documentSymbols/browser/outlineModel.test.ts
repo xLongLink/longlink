@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { IMarker, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
+import { asPromise, DeferredPromise } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { IMarker, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
 
 import { Range } from '@/vs/editor/common/core/range.js';
 import { DocumentSymbol, SymbolKind } from '@/vs/editor/common/languages.js';

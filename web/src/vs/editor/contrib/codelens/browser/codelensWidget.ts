@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { renderLabelWithIcons } from '@vswork/ui/base/iconLabel/iconLabels.js';
-import { Constants } from '@vswork/core/common/uint.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
+import { Constants } from '@/vs/base/common/uint.js';
 import '@/vs/editor/contrib/codelens/browser/codelensWidget.css';
 import {
     ContentWidgetPositionPreference,

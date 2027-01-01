@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { localize } from '@vswork/core/nls.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { localize } from '@/vs/nls.js';
 
 import { IImageCarouselCollection } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselTypes.js';
 

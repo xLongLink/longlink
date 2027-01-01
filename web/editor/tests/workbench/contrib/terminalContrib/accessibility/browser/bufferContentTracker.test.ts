@@ -5,24 +5,24 @@
 
 import assert from 'assert';
 
-import { importAMDNodeModule } from '@vswork/core/amdX.js';
-import { isWindows } from '@vswork/core/common/platform.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IAccessibilitySignalService } from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ContextMenuService } from '@vswork/platform/contextview/browser/contextMenuService.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
-import { ILoggerService, NullLogService } from '@vswork/platform/log/common/log.js';
-import { TerminalCapability } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import { TerminalCapabilityStore } from '@vswork/platform/terminal/common/capabilities/terminalCapabilityStore.js';
-import { ITerminalLogService } from '@vswork/platform/terminal/common/terminal.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
-import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { importAMDNodeModule } from '@/vs/amdX.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IAccessibilitySignalService } from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ContextMenuService } from '@/vs/platform/contextview/browser/contextMenuService.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { ILoggerService, NullLogService } from '@/vs/platform/log/common/log.js';
+import { TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+import { ITerminalLogService } from '@/vs/platform/terminal/common/terminal.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { MockContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
+import { TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 import type { Terminal } from '@xterm/xterm';
 
 import { ITerminalConfigurationService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';

@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import * as domStylesheetsJs from '@vswork/core/browser/domStylesheets.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import * as domStylesheetsJs from '@/vs/base/browser/domStylesheets.js';
 import {
     IHorizontalSashLayoutProvider,
     ISashEvent,
     Orientation,
     Sash,
     SashState
-} from '@vswork/ui/base/sash/sash.js';
-import { Color, RGBA } from '@vswork/core/common/color.js';
-import { IdGenerator } from '@vswork/core/common/idGenerator.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import * as objects from '@vswork/core/common/objects.js';
+} from '@/ui/base/sash/sash.js';
+import { Color, RGBA } from '@/vs/base/common/color.js';
+import { IdGenerator } from '@/vs/base/common/idGenerator.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import * as objects from '@/vs/base/common/objects.js';
 import '@/vs/editor/contrib/zoneWidget/browser/zoneWidget.css';
 import {
     ICodeEditor,

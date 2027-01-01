@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CharCode } from '@vswork/core/common/charCode.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
 
 import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
 import { DetailedLineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';

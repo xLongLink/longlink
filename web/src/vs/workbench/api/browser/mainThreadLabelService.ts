@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable, DisposableMap } from '@vswork/core/common/lifecycle.js';
-import { ILabelService, ResourceLabelFormatter } from '@vswork/platform/label/common/label.js';
+import { Disposable, DisposableMap } from '@/vs/base/common/lifecycle.js';
+import { ILabelService, ResourceLabelFormatter } from '@/vs/platform/label/common/label.js';
 
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import { MainContext, MainThreadLabelServiceShape } from '@/vs/workbench/api/common/extHost.protocol.js';

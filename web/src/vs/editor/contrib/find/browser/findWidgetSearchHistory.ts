@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { IHistory } from '@vswork/core/common/history.js';
-import { isStringArray } from '@vswork/core/common/types.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { IHistory } from '@/vs/base/common/history.js';
+import { isStringArray } from '@/vs/base/common/types.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 export class FindWidgetSearchHistory implements IHistory<string> {
     public static readonly FIND_HISTORY_KEY = 'workbench.find.history';

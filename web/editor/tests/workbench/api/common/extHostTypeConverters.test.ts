@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { IconPath } from '@/vs/workbench/api/common/extHostTypeConverters.js';
 import { ThemeColor, ThemeIcon } from '@/vs/workbench/api/common/extHostTypes.js';

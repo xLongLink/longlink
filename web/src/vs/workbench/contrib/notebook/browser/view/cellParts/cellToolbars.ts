@@ -3,24 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { createInstantHoverDelegate } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
-import { ToolBar } from '@vswork/ui/base/toolbar/toolbar.js';
-import { IAction } from '@vswork/core/common/actions.js';
-import { disposableTimeout } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { MarshalledId } from '@vswork/core/common/marshallingIds.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { createInstantHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { ToolBar } from '@/ui/base/toolbar/toolbar.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { disposableTimeout } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
 import {
     createActionViewItem,
     getActionBarActions,
     MenuEntryActionViewItem,
     PrimaryAndSecondaryActions
-} from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { WorkbenchToolBar } from '@vswork/platform/actions/browser/toolbar.js';
-import { IMenu, IMenuService, MenuId, MenuItemAction } from '@vswork/platform/actions/common/actions.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { WorkbenchToolBar } from '@/vs/platform/actions/browser/toolbar.js';
+import { IMenu, IMenuService, MenuId, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { INotebookCellActionContext } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
 import { ICellViewModel, INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';

@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import Severity from '@vswork/core/common/severity.js';
-import { localize } from '@vswork/core/nls.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { ConfigurationTarget, IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import Severity from '@/vs/base/common/severity.js';
+import { localize } from '@/vs/nls.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     INotificationHandle,
     INotificationService,
     NotificationPriority
-} from '@vswork/platform/notification/common/notification.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
+} from '@/vs/platform/notification/common/notification.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import {

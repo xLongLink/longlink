@@ -3,48 +3,48 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { distinct } from '@vswork/core/common/arrays.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { KeyChord, KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { isDefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { IActiveCodeEditor, ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { EmbeddedCodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
-import { EditorOption, GoToLocationValues } from '@vswork/editor/common/config/editorOptions.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { EditorContextKeys } from '@vswork/editor/common/editorContextKeys.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { SymbolNavigationAction } from '@vswork/editor/contrib/gotoSymbol/browser/goToCommands.js';
-import { ReferencesModel } from '@vswork/editor/contrib/gotoSymbol/browser/referencesModel.js';
-import { MessageController } from '@vswork/editor/contrib/message/browser/messageController.js';
-import { PeekContext } from '@vswork/editor/contrib/peekView/browser/peekView.js';
-import { Categories } from '@vswork/platform/action/common/actionCommonCategories.js';
-import { Action2, IAction2Options, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { distinct } from '@/vs/base/common/arrays.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { isDefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { IActiveCodeEditor, ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { EmbeddedCodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
+import { EditorOption, GoToLocationValues } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { SymbolNavigationAction } from '@/vs/editor/contrib/gotoSymbol/browser/goToCommands.js';
+import { ReferencesModel } from '@/vs/editor/contrib/gotoSymbol/browser/referencesModel.js';
+import { MessageController } from '@/vs/editor/contrib/message/browser/messageController.js';
+import { PeekContext } from '@/vs/editor/contrib/peekView/browser/peekView.js';
+import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
+import { Action2, IAction2Options, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ContextKeyExpr,
     ContextKeyExpression,
     ContextKeyGreaterExpr
-} from '@vswork/platform/contextkey/common/contextkey.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
-import { IProgressService, ProgressLocation } from '@vswork/platform/progress/common/progress.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
+import { IProgressService, ProgressLocation } from '@/vs/platform/progress/common/progress.js';
 import {
     IQuickInputService,
     IQuickPickItem,
     IQuickPickSeparator
-} from '@vswork/platform/quickinput/common/quickInput.js';
-import { widgetClose } from '@vswork/platform/theme/common/iconRegistry.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { widgetClose } from '@/vs/platform/theme/common/iconRegistry.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { ViewAction } from '@/vs/workbench/browser/parts/views/viewPane.js';
 import { FocusedViewContext } from '@/vs/workbench/common/contextkeys.js';

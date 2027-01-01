@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { findFirstIdxMonotonousOrArrLen } from '@vswork/core/common/arraysFind.js';
-import { IPath, posix, win32 } from '@vswork/core/common/path.js';
-import { OperatingSystem } from '@vswork/core/common/platform.js';
-import { IRange } from '@vswork/editor/common/core/range.js';
+import { findFirstIdxMonotonousOrArrLen } from '@/vs/base/common/arraysFind.js';
+import { IPath, posix, win32 } from '@/vs/base/common/path.js';
+import { OperatingSystem } from '@/vs/base/common/platform.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
 import {
     ITerminalCapabilityStore,
     TerminalCapability
-} from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import { ITerminalLogService } from '@vswork/platform/terminal/common/terminal.js';
+} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { ITerminalLogService } from '@/vs/platform/terminal/common/terminal.js';
 import type {
     IBuffer,
     IBufferCell,

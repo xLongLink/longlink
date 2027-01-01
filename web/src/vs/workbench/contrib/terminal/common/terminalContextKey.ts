@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { localize } from '@vswork/core/nls.js';
-import { ContextKeyExpr, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { TerminalSettingId } from '@vswork/platform/terminal/common/terminal.js';
+import { localize } from '@/vs/nls.js';
+import { ContextKeyExpr, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
 
 import { TERMINAL_VIEW_ID } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 

@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationPropertySchema } from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { TerminalSettingId } from '@vswork/platform/terminal/common/terminal.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { localize } from '@/vs/nls.js';
+import { IConfigurationPropertySchema } from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
 
 export const enum TerminalInitialHintSettingId {
     Enabled = 'terminal.integrated.initialHint'

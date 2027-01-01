@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { IEditorSerializer } from '@/vs/workbench/common/editor.js';
 import { WebviewContentOptions, WebviewExtensionDescription, WebviewOptions } from '@/vs/workbench/contrib/webview/browser/webview.js';

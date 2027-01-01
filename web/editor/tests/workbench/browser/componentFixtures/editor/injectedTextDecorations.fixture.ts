@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { timeout } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IEditorConstructionOptions } from '@vswork/editor/browser/config/editorConfiguration.js';
-import { EditorExtensionsRegistry, IEditorContributionDescription } from '@vswork/editor/browser/editorExtensions.js';
-import { CodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { DocumentColorProvider, InlayHintsProvider } from '@vswork/editor/common/languages.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { ColorDetector } from '@vswork/editor/contrib/colorPicker/browser/colorDetector.js';
-import '@vswork/editor/contrib/colorPicker/browser/colorPickerContribution.js';
-import '@vswork/editor/contrib/colorPicker/browser/colorPicker.css';
-import { InlayHintsController } from '@vswork/editor/contrib/inlayHints/browser/inlayHintsController.js';
-import '@vswork/editor/contrib/inlayHints/browser/inlayHintsContribution.js';
-import { InlineProgressManager } from '@vswork/editor/contrib/inlineProgress/browser/inlineProgress.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IEditorConstructionOptions } from '@/vs/editor/browser/config/editorConfiguration.js';
+import { EditorExtensionsRegistry, IEditorContributionDescription } from '@/vs/editor/browser/editorExtensions.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { DocumentColorProvider, InlayHintsProvider } from '@/vs/editor/common/languages.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { ColorDetector } from '@/vs/editor/contrib/colorPicker/browser/colorDetector.js';
+import '@/vs/editor/contrib/colorPicker/browser/colorPickerContribution.js';
+import '@/vs/editor/contrib/colorPicker/browser/colorPicker.css';
+import { InlayHintsController } from '@/vs/editor/contrib/inlayHints/browser/inlayHintsController.js';
+import '@/vs/editor/contrib/inlayHints/browser/inlayHintsContribution.js';
+import { InlineProgressManager } from '@/vs/editor/contrib/inlineProgress/browser/inlineProgress.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import {
     ComponentFixtureContext,

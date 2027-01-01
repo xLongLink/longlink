@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { clamp } from '@vswork/core/common/numbers.js';
-import { isMacintosh } from '@vswork/core/common/platform.js';
-import { isString } from '@vswork/core/common/types.js';
-import { type IEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
-import { EDITOR_FONT_DEFAULTS } from '@vswork/editor/common/config/fontInfo.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { TerminalLocation, TerminalLocationConfigValue } from '@vswork/platform/terminal/common/terminal.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { clamp } from '@/vs/base/common/numbers.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
+import { isString } from '@/vs/base/common/types.js';
+import { type IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { EDITOR_FONT_DEFAULTS } from '@/vs/editor/common/config/fontInfo.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { TerminalLocation, TerminalLocationConfigValue } from '@/vs/platform/terminal/common/terminal.js';
 
 import {
     DEFAULT_BOLD_FONT_WEIGHT,

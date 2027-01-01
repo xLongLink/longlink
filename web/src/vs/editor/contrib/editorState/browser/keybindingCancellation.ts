@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { LinkedList } from '@vswork/core/common/linkedList.js';
-import { localize } from '@vswork/core/nls.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { createDecorator, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { LinkedList } from '@/vs/base/common/linkedList.js';
+import { localize } from '@/vs/nls.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { createDecorator, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorCommand, registerEditorCommand } from '@/vs/editor/browser/editorExtensions.js';

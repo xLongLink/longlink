@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { raceCancellation } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { raceCancellation } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 import {
     IKeywordRecognitionEvent,

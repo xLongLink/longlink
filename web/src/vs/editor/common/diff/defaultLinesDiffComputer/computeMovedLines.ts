@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { compareBy, numberComparator, pushMany, reverseOrder } from '@vswork/core/common/arrays.js';
-import { findLastMonotonous, MonotonousArray } from '@vswork/core/common/arraysFind.js';
-import { SetMap } from '@vswork/core/common/map.js';
+import { compareBy, numberComparator, pushMany, reverseOrder } from '@/vs/base/common/arrays.js';
+import { findLastMonotonous, MonotonousArray } from '@/vs/base/common/arraysFind.js';
+import { SetMap } from '@/vs/base/common/map.js';
 
 import { Range } from '@/vs/editor/common/core/range.js';
 import { LineRange, LineRangeSet } from '@/vs/editor/common/core/ranges/lineRange.js';

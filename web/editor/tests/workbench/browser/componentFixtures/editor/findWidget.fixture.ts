@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IContextViewProvider } from '@vswork/ui/base/contextview/contextview.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { IContextViewProvider } from '@/ui/base/contextview/contextview.js';
+import { URI } from '@/vs/base/common/uri.js';
 import {
     CodeEditorWidget,
     ICodeEditorWidgetOptions
-} from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { FindReplaceState } from '@vswork/editor/contrib/find/browser/findState.js';
-import { FindWidget, IFindController } from '@vswork/editor/contrib/find/browser/findWidget.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
+} from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { FindReplaceState } from '@/vs/editor/contrib/find/browser/findState.js';
+import { FindWidget, IFindController } from '@/vs/editor/contrib/find/browser/findWidget.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 
 import {
     ComponentFixtureContext,
@@ -25,8 +25,8 @@ import {
     defineThemedFixtureGroup
 } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
-import '@vswork/editor/contrib/find/browser/findWidget.css';
-import '@vswork/ui/base/codicons/codiconStyles.js';
+import '@/vs/editor/contrib/find/browser/findWidget.css';
+import '@/ui/base/codicons/codiconStyles.js';
 
 const SAMPLE_CODE = `import { useState } from 'react';
 

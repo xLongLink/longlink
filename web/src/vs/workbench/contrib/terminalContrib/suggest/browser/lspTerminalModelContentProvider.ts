@@ -2,20 +2,20 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { asPromise } from '@vswork/core/common/async.js';
-import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ITextModelContentProvider, ITextModelService } from '@vswork/editor/common/services/resolverService.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ITextModelContentProvider, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
 import {
     ICommandDetectionCapability,
     ITerminalCapabilityStore,
     TerminalCapability
-} from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import { TerminalShellType } from '@vswork/platform/terminal/common/terminal.js';
+} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { TerminalShellType } from '@/vs/platform/terminal/common/terminal.js';
 
 import { VSCODE_LSP_TERMINAL_PROMPT_TRACKER } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/lspTerminalUtil.js';
 

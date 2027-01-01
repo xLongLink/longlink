@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { IRemoteAuthorityResolverService } from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { IRemoteAuthorityResolverService } from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
 
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { extHostCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';

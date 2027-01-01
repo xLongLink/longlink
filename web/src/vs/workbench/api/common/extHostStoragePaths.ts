@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 import { IEnvironment, IStaticWorkspaceData } from '@/vs/workbench/services/extensions/common/extensionHostProtocol.js';
 import { IExtHostConsumerFileSystem } from '@/vs/workbench/api/common/extHostFileSystemConsumer.js';

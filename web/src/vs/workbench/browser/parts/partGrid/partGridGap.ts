@@ -4,9 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/workbench/browser/parts/partGrid/media/partGrid.css';
-import { isHTMLElement } from '@vswork/core/browser/dom.js';
-import { Direction, Grid, GridNode, isGridBranchNode, IView } from '@vswork/ui/base/grid/grid.js';
-import { Orientation } from '@vswork/ui/base/sash/sash.js';
+import { isHTMLElement } from '@/vs/base/browser/dom.js';
+import { Direction, Grid, GridNode, isGridBranchNode, IView } from '@/ui/base/grid/grid.js';
+import { Orientation } from '@/ui/base/sash/sash.js';
 
 /**
  * Marks a sash in the gap between two cells of a grid: it shows the

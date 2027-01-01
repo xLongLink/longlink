@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { GitHubHostCapabilities } from '@/vs/platform/github/common/githubTypes.js';
 import { unionPullRequestInterests } from '@/vs/platform/github/common/pullRequestInterests.js';

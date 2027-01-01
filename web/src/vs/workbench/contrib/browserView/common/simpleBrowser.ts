@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 
-import { localize } from '@vswork/core/nls.js';
+import { localize } from '@/vs/nls.js';
 
 export const invalidUrl = localize('invalidUrl', 'Enter an HTTP or HTTPS URL without credentials.');
 

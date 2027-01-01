@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { ErrorNoTelemetry } from '@vswork/core/common/errors.js';
-import { IProcessEnvironment } from '@vswork/core/common/platform.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { ErrorNoTelemetry } from '@/vs/base/common/errors.js';
+import { IProcessEnvironment } from '@/vs/base/common/platform.js';
 
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import { IWorkspaceFolderData } from '@/vs/platform/workspace/common/workspace.js';

@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/browser/media/dnd.css';
-import { BroadcastDataChannel } from '@vswork/core/browser/broadcast.js';
-import { DataTransfers, IDragAndDropData } from '@vswork/core/browser/dnd.js';
+import { BroadcastDataChannel } from '@/vs/base/browser/broadcast.js';
+import { DataTransfers, IDragAndDropData } from '@/vs/base/browser/dnd.js';
 import {
     $,
     addDisposableListener,
@@ -16,29 +16,29 @@ import {
     getActiveWindow,
     getWindow,
     onDidRegisterWindow
-} from '@vswork/core/browser/dom.js';
-import { renderFormattedText } from '@vswork/core/browser/formattedTextRenderer.js';
-import { DragMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { IListDragAndDrop } from '@vswork/ui/base/list/list.js';
-import { ElementsDragAndDropData, ListViewTargetSector } from '@vswork/ui/base/list/listView.js';
-import { ITreeDragOverReaction } from '@vswork/ui/base/tree/tree.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { UriList, VSDataTransfer } from '@vswork/core/common/dataTransfer.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
+} from '@/vs/base/browser/dom.js';
+import { renderFormattedText } from '@/vs/base/browser/formattedTextRenderer.js';
+import { DragMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { IListDragAndDrop } from '@/ui/base/list/list.js';
+import { ElementsDragAndDropData, ListViewTargetSector } from '@/ui/base/list/listView.js';
+import { ITreeDragOverReaction } from '@/ui/base/tree/tree.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { UriList, VSDataTransfer } from '@/vs/base/common/dataTransfer.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
 import {
     Disposable,
     DisposableStore,
     IDisposable,
     markAsSingleton,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { stringify } from '@vswork/core/common/marshalling.js';
-import { Mimes } from '@vswork/core/common/mime.js';
-import { FileAccess, Schemas } from '@vswork/core/common/network.js';
-import { isMacintosh, isWindows } from '@vswork/core/common/platform.js';
-import { basename, isEqual } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
+} from '@/vs/base/common/lifecycle.js';
+import { stringify } from '@/vs/base/common/marshalling.js';
+import { Mimes } from '@/vs/base/common/mime.js';
+import { FileAccess, Schemas } from '@/vs/base/common/network.js';
+import { isMacintosh, isWindows } from '@/vs/base/common/platform.js';
+import { basename, isEqual } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
 import {
     CodeDataTransfers,
     createDraggedEditorInputFromRawResourcesData,
@@ -48,20 +48,20 @@ import {
     IDraggedResourceEditorInput,
     IResourceStat,
     LocalSelectionTransfer
-} from '@vswork/platform/dnd/browser/dnd.js';
-import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { extractSelection, withSelection } from '@vswork/platform/opener/common/opener.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IRectangle, IWindowOpenable } from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/dnd/browser/dnd.js';
+import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { extractSelection, withSelection } from '@/vs/platform/opener/common/opener.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IRectangle, IWindowOpenable } from '@/vs/platform/window/common/window.js';
 import {
     hasWorkspaceFileExtension,
     isTemporaryWorkspace,
     IWorkspaceContextService
-} from '@vswork/platform/workspace/common/workspace.js';
-import { IWorkspaceFolderCreationData, IWorkspacesService } from '@vswork/platform/workspaces/common/workspaces.js';
+} from '@/vs/platform/workspace/common/workspace.js';
+import { IWorkspaceFolderCreationData, IWorkspacesService } from '@/vs/platform/workspaces/common/workspaces.js';
 
 import {
     EditorResourceAccessor,

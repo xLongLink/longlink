@@ -12,28 +12,28 @@ import {
     isHTMLElement,
     onDidUnregisterWindow,
     onWillUnregisterWindow
-} from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { CodeWindow, mainWindow } from '@vswork/core/browser/window.js';
-import { DeferredPromise, isThenable, timeout } from '@vswork/core/common/async.js';
-import { encodeBase64, VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { LRUCache } from '@vswork/core/common/map.js';
-import { isNative } from '@vswork/core/common/platform.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { localize } from '@vswork/core/nls.js';
-import { RedoCommand, UndoCommand } from '@vswork/editor/browser/editorExtensions.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { KeybindingResolver, ResultKind } from '@vswork/platform/keybinding/common/keybindingResolver.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+} from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { CodeWindow, mainWindow } from '@/vs/base/browser/window.js';
+import { DeferredPromise, isThenable, timeout } from '@/vs/base/common/async.js';
+import { encodeBase64, VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { LRUCache } from '@/vs/base/common/map.js';
+import { isNative } from '@/vs/base/common/platform.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { localize } from '@/vs/nls.js';
+import { RedoCommand, UndoCommand } from '@/vs/editor/browser/editorExtensions.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { KeybindingResolver, ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';

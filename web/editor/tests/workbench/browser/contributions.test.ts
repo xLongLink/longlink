@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { DeferredPromise } from '@vswork/core/common/async.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { isCI } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
+import { DeferredPromise } from '@/vs/base/common/async.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { isCI } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
 
 import { EditorPart } from '@/vs/workbench/browser/parts/editor/editorPart.js';
 import { WorkbenchContributionsRegistry, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';

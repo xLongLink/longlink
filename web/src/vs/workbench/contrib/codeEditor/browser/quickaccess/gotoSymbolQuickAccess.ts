@@ -3,51 +3,51 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { timeout } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { fuzzyScore } from '@vswork/core/common/filters.js';
-import { prepareQuery } from '@vswork/core/common/fuzzyScorer.js';
-import { matchesFuzzyIconAware, parseLabelWithIcons } from '@vswork/core/common/iconLabels.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { fuzzyScore } from '@/vs/base/common/filters.js';
+import { prepareQuery } from '@/vs/base/common/fuzzyScorer.js';
+import { matchesFuzzyIconAware, parseLabelWithIcons } from '@/vs/base/common/iconLabels.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
 import {
     Disposable,
     DisposableStore,
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { isCompositeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { IRange } from '@vswork/editor/common/core/range.js';
-import { SymbolKind } from '@vswork/editor/common/languages.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { IOutlineModelService } from '@vswork/editor/contrib/documentSymbols/browser/outlineModel.js';
-import { IQuickAccessTextEditorContext } from '@vswork/editor/contrib/quickAccess/browser/editorNavigationQuickAccess.js';
+} from '@/vs/base/common/lifecycle.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { isCompositeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { SymbolKind } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { IOutlineModelService } from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
+import { IQuickAccessTextEditorContext } from '@/vs/editor/contrib/quickAccess/browser/editorNavigationQuickAccess.js';
 import {
     AbstractGotoSymbolQuickAccessProvider,
     IGotoSymbolQuickPickItem
-} from '@vswork/editor/contrib/quickAccess/browser/gotoSymbolQuickAccess.js';
-import { Action2, MenuId, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ITextEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
+} from '@/vs/editor/contrib/quickAccess/browser/gotoSymbolQuickAccess.js';
+import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ITextEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 import {
     Extensions as QuickaccessExtensions,
     IQuickAccessRegistry
-} from '@vswork/platform/quickinput/common/quickAccess.js';
+} from '@/vs/platform/quickinput/common/quickAccess.js';
 import {
     IKeyMods,
     IQuickInputService,
     IQuickPick,
     IQuickPickSeparator,
     ItemActivation
-} from '@vswork/platform/quickinput/common/quickInput.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { IWorkbenchEditorConfiguration } from '@/vs/workbench/common/editor.js';
 import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';

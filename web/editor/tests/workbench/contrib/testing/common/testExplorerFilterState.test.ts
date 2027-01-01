@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { InMemoryStorageService } from '@vswork/platform/storage/common/storage.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { InMemoryStorageService } from '@/vs/platform/storage/common/storage.js';
 
 import {
     TestExplorerFilterState,

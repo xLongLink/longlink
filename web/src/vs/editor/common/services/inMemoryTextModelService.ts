@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { Lazy } from '@vswork/core/common/lazy.js';
-import { Disposable, IDisposable, IReference, ReferenceCollection } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
+import { Disposable, IDisposable, IReference, ReferenceCollection } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
 
 import { ILanguageSelection } from '@/vs/editor/common/languages/language.js';
 import { ITextBufferFactory, ITextModel, ITextSnapshot } from '@/vs/editor/common/model.js';

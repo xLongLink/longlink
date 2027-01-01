@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CompareResult, equals } from '@vswork/core/common/arrays.js';
-import { BugIndicatingError, onUnexpectedError } from '@vswork/core/common/errors.js';
+import { CompareResult, equals } from '@/vs/base/common/arrays.js';
+import { BugIndicatingError, onUnexpectedError } from '@/vs/base/common/errors.js';
 import {
     autorunHandleChanges,
     derived,
@@ -16,18 +16,18 @@ import {
     observableValue,
     transaction,
     waitForState
-} from '@vswork/core/common/observable.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
+} from '@/vs/base/common/observable.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 import {
     IResourceUndoRedoElement,
     IUndoRedoService,
     UndoRedoElementType,
     UndoRedoGroup
-} from '@vswork/platform/undoRedo/common/undoRedo.js';
+} from '@/vs/platform/undoRedo/common/undoRedo.js';
 
 import { EditorModel } from '@/vs/workbench/common/editor/editorModel.js';
 import { MergeEditorTelemetry } from '@/vs/workbench/contrib/mergeEditor/browser/telemetry.js';

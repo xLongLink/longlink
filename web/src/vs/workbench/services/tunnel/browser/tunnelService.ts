@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI } from '@vswork/core/common/uri.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IAddressProvider } from '@vswork/platform/remote/common/remoteAgentConnection.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IAddressProvider } from '@/vs/platform/remote/common/remoteAgentConnection.js';
 import {
     AbstractTunnelService,
     isTunnelProvider,
     ITunnelProvider,
     ITunnelService,
     RemoteTunnel
-} from '@vswork/platform/tunnel/common/tunnel.js';
+} from '@/vs/platform/tunnel/common/tunnel.js';
 
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 

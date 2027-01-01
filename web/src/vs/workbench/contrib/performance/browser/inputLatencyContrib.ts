@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { inputLatency } from '@vswork/core/browser/performance.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { autorun, derived, throttledObservable } from '@vswork/core/common/observable.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { observableConfigValue } from '@vswork/platform/observable/common/platformObservableUtils.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+import { inputLatency } from '@/vs/base/browser/performance.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { autorun, derived, throttledObservable } from '@/vs/base/common/observable.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { observableConfigValue } from '@/vs/platform/observable/common/platformObservableUtils.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 

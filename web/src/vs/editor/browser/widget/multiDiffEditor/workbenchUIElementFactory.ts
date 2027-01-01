@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IActionViewItem } from '@vswork/ui/base/actionbar/actionbar.js';
-import { IActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { IAction } from '@vswork/core/common/actions.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { IActionViewItem } from '@/ui/base/actionbar/actionbar.js';
+import { IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 /**
  * Which of a multi-diff entry's two file-path labels is being created: the

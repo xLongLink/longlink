@@ -3,53 +3,53 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { toError } from '@vswork/core/common/errors.js';
+import { toError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/contrib/codeEditor/browser/inspectEditorTokens/inspectEditorTokens.css';
 import type * as TreeSitter from '@vscode/tree-sitter-wasm';
-import * as dom from '@vswork/core/browser/dom.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { CharCode } from '@vswork/core/common/charCode.js';
-import { Color } from '@vswork/core/common/color.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import * as nls from '@vswork/core/nls.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
+import { Color } from '@/vs/base/common/color.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import * as nls from '@/vs/nls.js';
 import {
     ContentWidgetPositionPreference,
     IActiveCodeEditor,
     ICodeEditor,
     IContentWidget,
     IContentWidgetPosition
-} from '@vswork/editor/browser/editorBrowser.js';
+} from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     EditorContributionInstantiation,
     registerEditorAction,
     registerEditorContribution,
     ServicesAccessor
-} from '@vswork/editor/browser/editorExtensions.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { IEditorContribution } from '@vswork/editor/common/editorCommon.js';
-import { ColorId, FontStyle, StandardTokenType, TokenMetadata } from '@vswork/editor/common/encodedTokenAttributes.js';
-import { SemanticTokens, SemanticTokensLegend } from '@vswork/editor/common/languages.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { TokenizationTextModelPart } from '@vswork/editor/common/model/tokens/tokenizationTextModelPart.js';
-import { TreeSitterSyntaxTokenBackend } from '@vswork/editor/common/model/tokens/treeSitter/treeSitterSyntaxTokenBackend.js';
-import { TreeSitterTree } from '@vswork/editor/common/model/tokens/treeSitter/treeSitterTree.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { ColorId, FontStyle, StandardTokenType, TokenMetadata } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { SemanticTokens, SemanticTokensLegend } from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { TokenizationTextModelPart } from '@/vs/editor/common/model/tokens/tokenizationTextModelPart.js';
+import { TreeSitterSyntaxTokenBackend } from '@/vs/editor/common/model/tokens/treeSitter/treeSitterSyntaxTokenBackend.js';
+import { TreeSitterTree } from '@/vs/editor/common/model/tokens/treeSitter/treeSitterTree.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
 import {
     IEditorSemanticHighlightingOptions,
     SEMANTIC_HIGHLIGHTING_SETTING_ID
-} from '@vswork/editor/contrib/semanticTokens/common/semanticTokensConfig.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
+} from '@/vs/editor/contrib/semanticTokens/common/semanticTokensConfig.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
 import {
     SemanticTokenRule,
     TokenStyle,
     TokenStyleData
-} from '@vswork/platform/theme/common/tokenClassificationRegistry.js';
+} from '@/vs/platform/theme/common/tokenClassificationRegistry.js';
 import type { IGrammar, IToken, StateStack } from 'vscode-textmate';
 
 import { ITextMateTokenizationService } from '@/vs/workbench/services/textMate/browser/textMateTokenizationFeature.js';

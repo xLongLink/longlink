@@ -5,20 +5,20 @@
 
 import assert from 'assert';
 
-import { asPromise, timeout } from '@vswork/core/common/async.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@vswork/core/tests/common/utils.js';
-import { PLAINTEXT_LANGUAGE_ID } from '@vswork/editor/common/languages/modesRegistry.js';
-import { IResourceEditorInput } from '@vswork/platform/editor/common/editor.js';
+import { asPromise, timeout } from '@/vs/base/common/async.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@web/editor/tests/core/common/utils.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
+import { IResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
 import {
     FileOperationResult,
     NotModifiedSinceFileOperationError,
     TooLargeFileOperationError
-} from '@vswork/platform/files/common/files.js';
-import { InMemoryFileSystemProvider } from '@vswork/platform/files/common/inMemoryFilesystemProvider.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/files/common/files.js';
+import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import {
     EditorExtensions,

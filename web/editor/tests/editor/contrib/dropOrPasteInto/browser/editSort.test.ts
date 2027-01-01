@@ -4,8 +4,8 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { HierarchicalKind } from '@vswork/core/common/hierarchicalKind.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { HierarchicalKind } from '@/vs/base/common/hierarchicalKind.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { DocumentDropEdit } from '@/vs/editor/common/languages.js';
 import { sortEditsByYieldTo } from '@/vs/editor/contrib/dropOrPasteInto/browser/edit.js';

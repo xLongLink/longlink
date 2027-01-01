@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { $ } from '@vswork/core/browser/dom.js';
+import { $ } from '@/vs/base/browser/dom.js';
 import {
     IIdentityProvider,
     IListRenderer,
     IListVirtualDelegate,
     NotSelectableGroupId
-} from '@vswork/ui/base/list/list.js';
-import { IListAccessibilityProvider } from '@vswork/ui/base/list/listWidget.js';
-import { ITreeRenderer } from '@vswork/ui/base/tree/tree.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { IListService, WorkbenchList, WorkbenchObjectTree } from '@vswork/platform/list/browser/listService.js';
+} from '@/ui/base/list/list.js';
+import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
+import { ITreeRenderer } from '@/ui/base/tree/tree.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { IListService, WorkbenchList, WorkbenchObjectTree } from '@/vs/platform/list/browser/listService.js';
 
 import { TestListService, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 import '@/vs/workbench/browser/actions/listCommands.js';

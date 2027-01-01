@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { ILoggerService } from '@vswork/platform/log/common/log.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ILoggerService } from '@/vs/platform/log/common/log.js';
 
 import { ExtHostApiDeprecationService, IExtHostApiDeprecationService } from '@/vs/workbench/api/common/extHostApiDeprecationService.js';
 import { ExtHostBrowserTunnelProxy, IExtHostBrowserTunnelProxy } from '@/vs/workbench/api/common/extHostBrowserTunnelProxy.js';

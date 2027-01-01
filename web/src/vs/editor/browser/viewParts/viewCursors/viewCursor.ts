@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
-import { MOUSE_CURSOR_TEXT_CSS_CLASS_NAME } from '@vswork/ui/base/mouseCursor/mouseCursor.js';
-import * as strings from '@vswork/core/common/strings.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import { MOUSE_CURSOR_TEXT_CSS_CLASS_NAME } from '@/ui/base/mouseCursor/mouseCursor.js';
+import * as strings from '@/vs/base/common/strings.js';
 
 import { EditorOption, TextEditorCursorStyle } from '@/vs/editor/common/config/editorOptions.js';
 import { Position } from '@/vs/editor/common/core/position.js';

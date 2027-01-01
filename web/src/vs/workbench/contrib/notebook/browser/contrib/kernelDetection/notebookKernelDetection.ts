@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
+import { Disposable, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
 
 import {
     IWorkbenchContribution,

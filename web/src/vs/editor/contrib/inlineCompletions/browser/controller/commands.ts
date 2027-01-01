@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { asyncTransaction, transaction } from '@vswork/core/common/observable.js';
-import { splitLines } from '@vswork/core/common/strings.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { asyncTransaction, transaction } from '@/vs/base/common/observable.js';
+import { splitLines } from '@/vs/base/common/strings.js';
 import {
     vBoolean,
     vObj,
@@ -16,15 +16,15 @@ import {
     vUndefined,
     vUnion,
     vWithJsonSchemaRef
-} from '@vswork/core/common/validation.js';
-import * as nls from '@vswork/core/nls.js';
-import { CONTEXT_ACCESSIBILITY_MODE_ENABLED } from '@vswork/platform/accessibility/common/accessibility.js';
-import { Action2, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { KeybindingsRegistry, KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
+} from '@/vs/base/common/validation.js';
+import * as nls from '@/vs/nls.js';
+import { CONTEXT_ACCESSIBILITY_MODE_ENABLED } from '@/vs/platform/accessibility/common/accessibility.js';
+import { Action2, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { KeybindingsRegistry, KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorAction, ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';

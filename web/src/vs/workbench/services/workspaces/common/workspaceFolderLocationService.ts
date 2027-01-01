@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap, ResourceSet } from '@vswork/core/common/map.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { basenameOrAuthority } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap, ResourceSet } from '@/vs/base/common/map.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { basenameOrAuthority } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 import {
     FolderLocationChangeReason,
     IFolderLocation,
@@ -24,12 +24,12 @@ import {
     IWorkspaceFolderLocationProvider,
     IWorkspaceFolderLocationService,
     withoutTrailingSeparator
-} from '@vswork/platform/workspace/common/folderLocations.js';
+} from '@/vs/platform/workspace/common/folderLocations.js';
 import {
     IWorkspaceContextService,
     IWorkspaceFolder,
     WorkbenchState
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 
 interface IRegisteredProvider {
     readonly provider: IWorkspaceFolderLocationProvider;

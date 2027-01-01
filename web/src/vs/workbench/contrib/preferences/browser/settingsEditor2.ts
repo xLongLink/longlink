@@ -3,65 +3,65 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
-import * as aria from '@vswork/ui/base/aria/aria.js';
-import { Button } from '@vswork/ui/base/button/button.js';
-import { getFocusedContextView } from '@vswork/ui/base/contextview/contextview.js';
-import { Orientation, Sizing, SplitView } from '@vswork/ui/base/splitview/splitview.js';
-import { ITreeElement } from '@vswork/ui/base/tree/tree.js';
-import { CodeWindow } from '@vswork/core/browser/window.js';
-import { Action } from '@vswork/core/common/actions.js';
-import { Delayer } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { Color } from '@vswork/core/common/color.js';
-import { fromNow } from '@vswork/core/common/date.js';
-import { isCancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
+import * as aria from '@/ui/base/aria/aria.js';
+import { Button } from '@/ui/base/button/button.js';
+import { getFocusedContextView } from '@/ui/base/contextview/contextview.js';
+import { Orientation, Sizing, SplitView } from '@/ui/base/splitview/splitview.js';
+import { ITreeElement } from '@/ui/base/tree/tree.js';
+import { CodeWindow } from '@/vs/base/browser/window.js';
+import { Action } from '@/vs/base/common/actions.js';
+import { Delayer } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { Color } from '@/vs/base/common/color.js';
+import { fromNow } from '@/vs/base/common/date.js';
+import { isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
 import {
     Disposable,
     DisposableStore,
     dispose,
     type IDisposable,
     MutableDisposable
-} from '@vswork/core/common/lifecycle.js';
-import * as platform from '@vswork/core/common/platform.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
+} from '@/vs/base/common/lifecycle.js';
+import * as platform from '@/vs/base/common/platform.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 import {
     ConfigurationTarget,
     IConfigurationUpdateOverrides
-} from '@vswork/platform/configuration/common/configuration.js';
+} from '@/vs/platform/configuration/common/configuration.js';
 import {
     ConfigurationScope,
     Extensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IEditorProgressService, IProgressRunner } from '@vswork/platform/progress/common/progress.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { defaultButtonStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
-import { asCssVariable, editorForeground } from '@vswork/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IEditorProgressService, IProgressRunner } from '@/vs/platform/progress/common/progress.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { defaultButtonStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { asCssVariable, editorForeground } from '@/vs/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 import {
     IUserDataSyncEnablementService,
     IUserDataSyncService,
     SyncStatus
-} from '@vswork/platform/userDataSync/common/userDataSync.js';
-import { IWorkspaceTrustManagementService } from '@vswork/platform/workspace/common/workspaceTrust.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
+import { IWorkspaceTrustManagementService } from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import { registerNavigableContainer } from '@/vs/workbench/browser/actions/widgetNavigationCommands.js';
 import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';

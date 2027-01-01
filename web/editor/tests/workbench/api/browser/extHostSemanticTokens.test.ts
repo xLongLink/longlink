@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { isCancellationError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { decodeSemanticTokensDto } from '@vswork/editor/common/services/semanticTokensDto.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
+import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { isCancellationError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { decodeSemanticTokensDto } from '@/vs/editor/common/services/semanticTokensDto.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
 import * as sinon from 'sinon';
 import type * as vscode from 'vscode';
 

@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 import * as extHostProtocol from '@/vs/workbench/api/common/extHost.protocol.js';
 import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';

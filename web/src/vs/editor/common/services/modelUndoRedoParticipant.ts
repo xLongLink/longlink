@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable, dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
+import { Disposable, dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { IUndoRedoService } from '@/vs/platform/undoRedo/common/undoRedo.js';
 
 import { IUndoRedoDelegate, MultiModelEditStackElement } from '@/vs/editor/common/model/editStack.js';
 import { IModelService } from '@/vs/editor/common/services/model.js';

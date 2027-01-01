@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { ActionViewItem, BaseActionViewItem } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { IContextViewCloseAnimation } from '@vswork/ui/base/contextview/contextview.js';
-import { IActionProvider } from '@vswork/ui/base/dropdown/dropdown.js';
-import { DropdownMenuActionViewItem } from '@vswork/ui/base/dropdown/dropdownActionViewItem.js';
-import { IHoverDelegate } from '@vswork/ui/base/hover/hoverDelegate.js';
-import { IAction, IActionRunner } from '@vswork/core/common/actions.js';
-import { Event } from '@vswork/core/common/event.js';
-import { ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { ActionViewItem, BaseActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
+import { IContextViewCloseAnimation } from '@/ui/base/contextview/contextview.js';
+import { IActionProvider } from '@/ui/base/dropdown/dropdown.js';
+import { DropdownMenuActionViewItem } from '@/ui/base/dropdown/dropdownActionViewItem.js';
+import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
+import { IAction, IActionRunner } from '@/vs/base/common/actions.js';
+import { Event } from '@/vs/base/common/event.js';
+import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
 
 import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
 import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';

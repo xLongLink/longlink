@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Event } from '@vswork/core/common/event.js';
-import { scopesMatch } from '@vswork/core/common/oauth.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Event } from '@/vs/base/common/event.js';
+import { scopesMatch } from '@/vs/base/common/oauth.js';
 
 import type { TelemetryLevel } from '@/vs/platform/telemetry/common/telemetry.js';
 import { RequestError, RequestErrorKind, RequestFetch } from '@/vs/platform/github/common/types.js';

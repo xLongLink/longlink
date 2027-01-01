@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IMatch } from '@vswork/core/common/filters.js';
-import { IItemAccessor } from '@vswork/core/common/fuzzyScorer.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { IObservable } from '@vswork/core/common/observable.js';
-import Severity from '@vswork/core/common/severity.js';
-import { ThemeColor } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IMatch } from '@/vs/base/common/filters.js';
+import { IItemAccessor } from '@/vs/base/common/fuzzyScorer.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { IObservable } from '@/vs/base/common/observable.js';
+import Severity from '@/vs/base/common/severity.js';
+import { ThemeColor } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import { IQuickAccessController } from '@/vs/platform/quickinput/common/quickAccess.js';

@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { EditorExtensionsRegistry } from '@vswork/editor/browser/editorExtensions.js';
-import { ICodeEditorWidgetOptions } from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { IEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
-import { ContextMenuController } from '@vswork/editor/contrib/contextmenu/browser/contextmenu.js';
-import { SuggestController } from '@vswork/editor/contrib/suggest/browser/suggestController.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { EditorExtensionsRegistry } from '@/vs/editor/browser/editorExtensions.js';
+import { ICodeEditorWidgetOptions } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { ContextMenuController } from '@/vs/editor/contrib/contextmenu/browser/contextmenu.js';
+import { SuggestController } from '@/vs/editor/contrib/suggest/browser/suggestController.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     editorSelectionBackground,
     inputBackground,
     inputForeground,
     selectionBackground
-} from '@vswork/platform/theme/common/colorRegistry.js';
-import { registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
 
 import { MenuPreventer } from '@/vs/workbench/contrib/codeEditor/browser/menuPreventer.js';
 import { SelectionClipboardContributionID } from '@/vs/workbench/contrib/codeEditor/browser/selectionClipboard.js';

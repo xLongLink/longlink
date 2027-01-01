@@ -3,24 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { AsyncEmitter, Emitter, Event, IWaitUntil, IWaitUntilData } from '@vswork/core/common/event.js';
-import { GLOB_SPLIT, GLOBSTAR, IRelativePattern, parse } from '@vswork/core/common/glob.js';
-import { getOrSet } from '@vswork/core/common/map.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { normalize, sep } from '@vswork/core/common/path.js';
-import { rtrim } from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { AsyncEmitter, Emitter, Event, IWaitUntil, IWaitUntilData } from '@/vs/base/common/event.js';
+import { GLOB_SPLIT, GLOBSTAR, IRelativePattern, parse } from '@/vs/base/common/glob.js';
+import { getOrSet } from '@/vs/base/common/map.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { normalize, sep } from '@/vs/base/common/path.js';
+import { rtrim } from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
 import {
     FileChangeFilter,
     FileOperation,
     FileSystemProviderCapabilities,
     IGlobPatterns
-} from '@vswork/platform/files/common/files.js';
-import { normalizeWatcherPattern } from '@vswork/platform/files/common/watcher.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+} from '@/vs/platform/files/common/files.js';
+import { normalizeWatcherPattern } from '@/vs/platform/files/common/watcher.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
 import {

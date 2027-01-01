@@ -5,28 +5,28 @@
 
 import assert from 'assert';
 
-import { $ } from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise, DeferredPromise } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
+import { $ } from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise, DeferredPromise } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
 import {
     FileChangesEvent,
     FileChangeType,
     IFileContent,
     IFileService,
     IFileStatWithMetadata
-} from '@vswork/platform/files/common/files.js';
-import { TestClipboardService } from '@vswork/platform/tests/clipboard/common/testClipboardService.js';
-import { IWebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerService.js';
+} from '@/vs/platform/files/common/files.js';
+import { TestClipboardService } from '@web/editor/tests/platform/clipboard/common/testClipboardService.js';
+import { IWebWorkerService } from '@/vs/platform/webWorker/browser/webWorkerService.js';
 
 import { ImagePreviewEditor } from '@/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditor.js';
 import { ImagePreviewEditorInput } from '@/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditorInput.js';

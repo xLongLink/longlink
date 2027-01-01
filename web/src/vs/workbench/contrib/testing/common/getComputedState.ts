@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Iterable } from '@vswork/core/common/iterator.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
 
 import { makeEmptyCounts, maxPriority, statePriority, statesInOrder } from '@/vs/workbench/contrib/testing/common/testingStates.js';
 import { TestResultState } from '@/vs/workbench/contrib/testing/common/testTypes.js';

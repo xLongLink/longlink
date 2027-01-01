@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import type { IHoverAction, IHoverTarget } from '@vswork/ui/base/hover/hover.js';
-import { Widget } from '@vswork/ui/base/widget.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { TerminalSettingId } from '@vswork/platform/terminal/common/terminal.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import type { IHoverAction, IHoverTarget } from '@/ui/base/hover/hover.js';
+import { Widget } from '@/ui/base/widget.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
 import type { IViewportRange } from '@xterm/xterm';
 
 import { ITerminalWidget } from '@/vs/workbench/contrib/terminal/browser/widgets/widgets.js';

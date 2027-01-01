@@ -2,7 +2,7 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { escapeRegExpCharacters } from '@vswork/core/common/strings.js';
+import { escapeRegExpCharacters } from '@/vs/base/common/strings.js';
 
 import { ResolvedLanguageConfiguration } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
 import { BracketKind } from '@/vs/editor/common/languages/supports/languageBracketsConfiguration.js';

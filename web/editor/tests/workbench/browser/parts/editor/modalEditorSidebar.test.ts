@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IModalEditorPartOptions, IModalEditorSidebar } from '@vswork/platform/editor/common/editor.js';
-import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IModalEditorPartOptions, IModalEditorSidebar } from '@/vs/platform/editor/common/editor.js';
+import { MockContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 
 const MODAL_MIN_WIDTH = 400;
 const MODAL_SIDEBAR_MIN_WIDTH = 160;

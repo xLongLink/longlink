@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { Event } from '@vswork/core/common/event.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { createTextModel } from '@vswork/editor/tests/common/testTextModel.js';
-import { InMemoryStorageService } from '@vswork/platform/storage/common/storage.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+import { Event } from '@/vs/base/common/event.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
+import { InMemoryStorageService } from '@/vs/platform/storage/common/storage.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 import { LargeFileOptimizationsWarner } from '@/vs/workbench/contrib/codeEditor/browser/largeFileOptimizations.js';
 import { NotificationService } from '@/vs/workbench/services/notification/common/notificationService.js';

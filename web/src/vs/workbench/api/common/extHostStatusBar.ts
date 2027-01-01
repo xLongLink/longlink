@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as htmlContent from '@vswork/core/common/htmlContent.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { isNumber } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
+import * as htmlContent from '@/vs/base/common/htmlContent.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { isNumber } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
 import type * as vscode from 'vscode';
 
 import { checkProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';

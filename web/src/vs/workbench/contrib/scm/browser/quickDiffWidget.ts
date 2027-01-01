@@ -3,66 +3,66 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import * as domStylesheetsJs from '@vswork/core/browser/domStylesheets.js';
-import { IActionBarOptions } from '@vswork/ui/base/actionbar/actionbar.js';
-import { SelectActionViewItem } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { ISelectOptionItem } from '@vswork/ui/base/selectBox/selectBox.js';
-import { Action, ActionRunner, IAction } from '@vswork/core/common/actions.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Color } from '@vswork/core/common/color.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { KeyChord, KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { rot } from '@vswork/core/common/numbers.js';
-import { basename } from '@vswork/core/common/resources.js';
-import { ISplice } from '@vswork/core/common/sequence.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import * as nls from '@vswork/core/nls.js';
-import { ICodeEditor, IEditorMouseEvent, MouseTargetType } from '@vswork/editor/browser/editorBrowser.js';
-import { EditorAction, registerEditorAction } from '@vswork/editor/browser/editorExtensions.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { getOuterEditor } from '@vswork/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
-import { EmbeddedDiffEditorWidget } from '@vswork/editor/browser/widget/diffEditor/embeddedDiffEditorWidget.js';
-import { EditorOption, IDiffEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { IChange } from '@vswork/editor/common/diff/legacyLinesDiffComputer.js';
-import { IEditorContribution, ScrollType } from '@vswork/editor/common/editorCommon.js';
-import { EditorContextKeys } from '@vswork/editor/common/editorContextKeys.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import * as domStylesheetsJs from '@/vs/base/browser/domStylesheets.js';
+import { IActionBarOptions } from '@/ui/base/actionbar/actionbar.js';
+import { SelectActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
+import { ISelectOptionItem } from '@/ui/base/selectBox/selectBox.js';
+import { Action, ActionRunner, IAction } from '@/vs/base/common/actions.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Color } from '@/vs/base/common/color.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { rot } from '@/vs/base/common/numbers.js';
+import { basename } from '@/vs/base/common/resources.js';
+import { ISplice } from '@/vs/base/common/sequence.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import * as nls from '@/vs/nls.js';
+import { ICodeEditor, IEditorMouseEvent, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorAction, registerEditorAction } from '@/vs/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { getOuterEditor } from '@/vs/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
+import { EmbeddedDiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/embeddedDiffEditorWidget.js';
+import { EditorOption, IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IChange } from '@/vs/editor/common/diff/legacyLinesDiffComputer.js';
+import { IEditorContribution, ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
 import {
     peekViewBorder,
     peekViewTitleBackground,
     peekViewTitleForeground,
     peekViewTitleInfoForeground,
     PeekViewWidget
-} from '@vswork/editor/contrib/peekView/browser/peekView.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
+} from '@/vs/editor/contrib/peekView/browser/peekView.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
 import {
     AccessibilitySignal,
     IAccessibilitySignalService
-} from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { getFlatActionBarActions } from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { IMenu, IMenuService, MenuId, MenuItemAction, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+} from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { getFlatActionBarActions } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { IMenu, IMenuService, MenuId, MenuItemAction, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ContextKeyExpr,
     IContextKey,
     IContextKeyService,
     RawContextKey
-} from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextViewService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { KeybindingsRegistry, KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { defaultSelectBoxStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
-import { editorBackground } from '@vswork/platform/theme/common/colorRegistry.js';
-import { gotoNextLocation, gotoPreviousLocation } from '@vswork/platform/theme/common/iconRegistry.js';
-import { IColorTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { hasNativeContextMenu } from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { KeybindingsRegistry, KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { defaultSelectBoxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { editorBackground } from '@/vs/platform/theme/common/colorRegistry.js';
+import { gotoNextLocation, gotoPreviousLocation } from '@/vs/platform/theme/common/iconRegistry.js';
+import { IColorTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { hasNativeContextMenu } from '@/vs/platform/window/common/window.js';
 
 import { TextCompareEditorActiveContext } from '@/vs/workbench/common/contextkeys.js';
 import {

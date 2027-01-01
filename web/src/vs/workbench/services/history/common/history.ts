@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI } from '@vswork/core/common/uri.js';
-import { IResourceEditorInput } from '@vswork/platform/editor/common/editor.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { GroupIdentifier } from '@/vs/workbench/common/editor.js';
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';

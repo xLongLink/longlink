@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { localize2 } from '@vswork/core/nls.js';
+import { localize2 } from '@/vs/nls.js';
 
 import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
 import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';

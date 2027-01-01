@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { combinedDisposable, DisposableStore, dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { localize } from '@vswork/core/nls.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { TextEditorSelectionRevealType } from '@vswork/platform/editor/common/editor.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { createDecorator, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { KeybindingsRegistry, KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { INotificationService, IStatusHandle } from '@vswork/platform/notification/common/notification.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { combinedDisposable, DisposableStore, dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { localize } from '@/vs/nls.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { TextEditorSelectionRevealType } from '@/vs/platform/editor/common/editor.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { createDecorator, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { KeybindingsRegistry, KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { INotificationService, IStatusHandle } from '@/vs/platform/notification/common/notification.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorCommand, registerEditorCommand } from '@/vs/editor/browser/editorExtensions.js';

@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { FoldingRange, FoldingRangeKind } from '@vswork/editor/common/languages.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
+import { FoldingRange, FoldingRangeKind } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 export function getGitCommitFoldingRanges(model: ITextModel): FoldingRange[] {
     const ranges: FoldingRange[] = [];

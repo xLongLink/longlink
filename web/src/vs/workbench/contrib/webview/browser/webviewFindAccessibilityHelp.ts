@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
 import {
     AccessibleContentProvider,
     AccessibleViewProviderId,
     AccessibleViewType,
     IAccessibleViewContentProvider,
     IAccessibleViewOptions
-} from '@vswork/platform/accessibility/browser/accessibleView.js';
-import { IAccessibleViewImplementation } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/platform/accessibility/browser/accessibleView.js';
+import { IAccessibleViewImplementation } from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 import { KEYBINDING_CONTEXT_WEBVIEW_FIND_WIDGET_FOCUSED } from '@/vs/workbench/contrib/webview/browser/webview.js';

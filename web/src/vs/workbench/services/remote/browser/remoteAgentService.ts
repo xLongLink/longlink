@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import * as nls from '@vswork/core/nls.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { Severity } from '@vswork/platform/notification/common/notification.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import * as nls from '@/vs/nls.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { Severity } from '@/vs/platform/notification/common/notification.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
 import {
     IRemoteAuthorityResolverService,
     RemoteAuthorityResolverError
-} from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
-import { IRemoteSocketFactoryService } from '@vswork/platform/remote/common/remoteSocketFactoryService.js';
-import { ISignService } from '@vswork/platform/sign/common/sign.js';
+} from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
+import { IRemoteSocketFactoryService } from '@/vs/platform/remote/common/remoteSocketFactoryService.js';
+import { ISignService } from '@/vs/platform/sign/common/sign.js';
 
 import {
     IWorkbenchContribution,

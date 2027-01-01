@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { MockContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 
 import { SideBySideEditor } from '@/vs/workbench/browser/parts/editor/sideBySideEditor.js';
 import { IEditorPane, IVisibleEditorPane } from '@/vs/workbench/common/editor.js';

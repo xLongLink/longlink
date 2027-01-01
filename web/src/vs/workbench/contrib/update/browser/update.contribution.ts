@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import '@vswork/platform/update/common/update.config.contribution.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize2 } from '@vswork/core/nls.js';
-import { Action2, MenuId, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { IsWebContext } from '@vswork/platform/contextkey/common/contextkeys.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import product from '@vswork/platform/product/common/product.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { IUpdateService, StateType } from '@vswork/platform/update/common/update.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import '@/vs/platform/update/common/update.config.contribution.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize2 } from '@/vs/nls.js';
+import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { IsWebContext } from '@/vs/platform/contextkey/common/contextkeys.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import product from '@/vs/platform/product/common/product.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IUpdateService, StateType } from '@/vs/platform/update/common/update.js';
 
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import { CONTEXT_UPDATE_STATE, SwitchProductQualityContribution, UpdateContribution } from '@/vs/workbench/contrib/update/browser/update.js';

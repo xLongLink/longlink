@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IPartsSplash } from '@vswork/platform/theme/common/themeService.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IPartsSplash } from '@/vs/platform/theme/common/themeService.js';
 
 export const ISplashStorageService = createDecorator<ISplashStorageService>('ISplashStorageService');
 

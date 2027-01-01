@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { toAction } from '@vswork/core/common/actions.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { onUnexpectedError, onUnexpectedExternalError } from '@vswork/core/common/errors.js';
-import { localize } from '@vswork/core/nls.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { MANAGE_EXTENSION_COMMAND_ID } from '@vswork/platform/extensions/common/extensions.js';
-import { NotificationPriority } from '@vswork/platform/notification/common/notification.js';
-import { legacyExtensionLinkParsing } from '@vswork/platform/notification/common/notificationLegacy.js';
+import { toAction } from '@/vs/base/common/actions.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { onUnexpectedError, onUnexpectedExternalError } from '@/vs/base/common/errors.js';
+import { localize } from '@/vs/nls.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { MANAGE_EXTENSION_COMMAND_ID } from '@/vs/platform/extensions/common/extensions.js';
+import { NotificationPriority } from '@/vs/platform/notification/common/notification.js';
+import { legacyExtensionLinkParsing } from '@/vs/platform/notification/common/notificationLegacy.js';
 import {
     extensionNotificationTelemetry,
     NotificationActionTelemetryId,
     withNotificationActionTelemetry
-} from '@vswork/platform/notification/common/notificationTelemetry.js';
+} from '@/vs/platform/notification/common/notificationTelemetry.js';
 import {
     IProgress,
     IProgressNotificationOptions,
@@ -23,7 +23,7 @@ import {
     IProgressService,
     IProgressStep,
     ProgressLocation
-} from '@vswork/platform/progress/common/progress.js';
+} from '@/vs/platform/progress/common/progress.js';
 
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {

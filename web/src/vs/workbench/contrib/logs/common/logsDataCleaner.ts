@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Promises } from '@vswork/core/common/async.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { basename, dirname } from '@vswork/core/common/resources.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
+import { Promises } from '@/vs/base/common/async.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { basename, dirname } from '@/vs/base/common/resources.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
 
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';

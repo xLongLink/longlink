@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancelablePromise, createCancelablePromise, TimeoutTimer } from '@vswork/core/common/async.js';
-import { isCancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { HierarchicalKind } from '@vswork/core/common/hierarchicalKind.js';
-import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IMarkerService } from '@vswork/platform/markers/common/markers.js';
-import { IEditorProgressService, Progress } from '@vswork/platform/progress/common/progress.js';
+import { CancelablePromise, createCancelablePromise, TimeoutTimer } from '@/vs/base/common/async.js';
+import { isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { HierarchicalKind } from '@/vs/base/common/hierarchicalKind.js';
+import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IMarkerService } from '@/vs/platform/markers/common/markers.js';
+import { IEditorProgressService, Progress } from '@/vs/platform/progress/common/progress.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorOption, ShowLightbulbIconMode } from '@/vs/editor/common/config/editorOptions.js';

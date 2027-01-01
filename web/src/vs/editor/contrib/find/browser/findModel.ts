@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { findFirstIdxMonotonousOrArrLen } from '@vswork/core/common/arraysFind.js';
-import { RunOnceScheduler, TimeoutTimer } from '@vswork/core/common/async.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { DisposableStore, dispose } from '@vswork/core/common/lifecycle.js';
-import { Constants } from '@vswork/core/common/uint.js';
-import { RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IKeybindings } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
+import { findFirstIdxMonotonousOrArrLen } from '@/vs/base/common/arraysFind.js';
+import { RunOnceScheduler, TimeoutTimer } from '@/vs/base/common/async.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { DisposableStore, dispose } from '@/vs/base/common/lifecycle.js';
+import { Constants } from '@/vs/base/common/uint.js';
+import { RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IKeybindings } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 
 import { IActiveCodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { ReplaceCommand, ReplaceCommandThatPreservesSelection } from '@/vs/editor/common/commands/replaceCommand.js';

@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IListService, WorkbenchListWidget } from '@vswork/platform/list/browser/listService.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IListService, WorkbenchListWidget } from '@/vs/platform/list/browser/listService.js';
 
 import { resolveCommandsContext } from '@/vs/workbench/browser/parts/editor/editorCommandsContext.js';
 import { IEditorCommandsContext } from '@/vs/workbench/common/editor.js';

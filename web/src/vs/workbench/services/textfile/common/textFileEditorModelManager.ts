@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Promises, ResourceQueue } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { toErrorMessage } from '@vswork/core/common/errorMessage.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
+import { Promises, ResourceQueue } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
 import {
     Disposable,
     DisposableResourceMap,
     DisposableStore,
     dispose,
     IDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { extname, joinPath } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { PLAINTEXT_EXTENSION, PLAINTEXT_LANGUAGE_ID } from '@vswork/editor/common/languages/modesRegistry.js';
-import { ITextSnapshot } from '@vswork/editor/common/model.js';
-import { createTextBufferFactoryFromSnapshot } from '@vswork/editor/common/model/textModel.js';
+} from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { extname, joinPath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { PLAINTEXT_EXTENSION, PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
+import { ITextSnapshot } from '@/vs/editor/common/model.js';
+import { createTextBufferFactoryFromSnapshot } from '@/vs/editor/common/model/textModel.js';
 import {
     FileChangesEvent,
     FileChangeType,
@@ -29,11 +29,11 @@ import {
     IFileService,
     IFileSystemProviderCapabilitiesChangeEvent,
     IFileSystemProviderRegistrationEvent
-} from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { IProgress, IProgressStep } from '@vswork/platform/progress/common/progress.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IProgress, IProgressStep } from '@/vs/platform/progress/common/progress.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import {
     IStoredFileWorkingCopySaveParticipantContext,

@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { matchesSomeScheme, Schemas } from '@vswork/core/common/network.js';
-import { dirname, isEqual } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { FileKind } from '@vswork/platform/files/common/files.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { matchesSomeScheme, Schemas } from '@/vs/base/common/network.js';
+import { dirname, isEqual } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { FileKind } from '@/vs/platform/files/common/files.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 import {
     IWorkspaceContextService,
     IWorkspaceFolder,
     WorkbenchState
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 
 import { IEditorPane } from '@/vs/workbench/common/editor.js';
 import { IOutline, IOutlineService, OutlineTarget } from '@/vs/workbench/services/outline/browser/outline.js';

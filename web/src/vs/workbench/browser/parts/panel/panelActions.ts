@@ -3,26 +3,26 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/browser/parts/panel/media/panelpart.css';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { ServicesAccessor } from '@vswork/editor/browser/editorExtensions.js';
-import { ICommandActionTitle } from '@vswork/platform/action/common/action.js';
-import { Categories } from '@vswork/platform/action/common/actionCommonCategories.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { ICommandActionTitle } from '@/vs/platform/action/common/action.js';
+import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
 import {
     Action2,
     IAction2Options,
     MenuId,
     MenuRegistry,
     registerAction2
-} from '@vswork/platform/actions/common/actions.js';
-import { ContextKeyExpr, ContextKeyExpression } from '@vswork/platform/contextkey/common/contextkey.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
+} from '@/vs/platform/actions/common/actions.js';
+import { ContextKeyExpr, ContextKeyExpression } from '@/vs/platform/contextkey/common/contextkey.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
 
 import {
     IsAuxiliaryWindowContext,

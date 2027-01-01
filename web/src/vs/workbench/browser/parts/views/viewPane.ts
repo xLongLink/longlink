@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/browser/parts/views/media/paneviewlet.css';
-import { asCSSUrl, asCssValueWithDefault } from '@vswork/core/browser/cssValue.js';
+import { asCSSUrl, asCssValueWithDefault } from '@/vs/base/browser/cssValue.js';
 import {
     $,
     addDisposableListener,
@@ -17,48 +17,48 @@ import {
     isAncestorOfActiveElement,
     reset,
     trackFocus
-} from '@vswork/core/browser/dom.js';
-import { createCSSRule } from '@vswork/core/browser/domStylesheets.js';
-import { ActionsOrientation, IActionViewItem, prepareActions } from '@vswork/ui/base/actionbar/actionbar.js';
-import { BaseActionViewItem } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { Button } from '@vswork/ui/base/button/button.js';
-import { IDropdownMenuActionViewItemOptions } from '@vswork/ui/base/dropdown/dropdownActionViewItem.js';
-import type { IManagedHover } from '@vswork/ui/base/hover/hover.js';
-import { getDefaultHoverDelegate } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
-import { renderLabelWithIcons } from '@vswork/ui/base/iconLabel/iconLabels.js';
-import { IListStyles } from '@vswork/ui/base/list/listWidget.js';
-import { ProgressBar } from '@vswork/ui/base/progressbar/progressbar.js';
-import { Orientation } from '@vswork/ui/base/sash/sash.js';
-import { DomScrollableElement } from '@vswork/ui/base/scrollbar/scrollableElement.js';
-import { IPaneOptions, IPaneStyles, Pane } from '@vswork/ui/base/splitview/paneview.js';
-import { Action, IAction, IActionRunner } from '@vswork/core/common/actions.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableMap, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { parseLinkedText } from '@vswork/core/common/linkedText.js';
-import { ScrollbarVisibility } from '@vswork/core/common/scrollable.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { assertReturnsDefined, PartialExcept } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { createActionViewItem } from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { WorkbenchToolBar } from '@vswork/platform/actions/browser/toolbar.js';
-import { Action2, IAction2Options, MenuId, SubmenuItemAction } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { Link } from '@vswork/platform/opener/browser/link.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { IProgressIndicator } from '@vswork/platform/progress/common/progress.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { defaultButtonStyles, defaultProgressBarStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
-import { asCssVariable, foreground } from '@vswork/platform/theme/common/colorRegistry.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/base/browser/dom.js';
+import { createCSSRule } from '@/vs/base/browser/domStylesheets.js';
+import { ActionsOrientation, IActionViewItem, prepareActions } from '@/ui/base/actionbar/actionbar.js';
+import { BaseActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
+import { Button } from '@/ui/base/button/button.js';
+import { IDropdownMenuActionViewItemOptions } from '@/ui/base/dropdown/dropdownActionViewItem.js';
+import type { IManagedHover } from '@/ui/base/hover/hover.js';
+import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
+import { IListStyles } from '@/ui/base/list/listWidget.js';
+import { ProgressBar } from '@/ui/base/progressbar/progressbar.js';
+import { Orientation } from '@/ui/base/sash/sash.js';
+import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
+import { IPaneOptions, IPaneStyles, Pane } from '@/ui/base/splitview/paneview.js';
+import { Action, IAction, IActionRunner } from '@/vs/base/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableMap, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { parseLinkedText } from '@/vs/base/common/linkedText.js';
+import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { assertReturnsDefined, PartialExcept } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { createActionViewItem } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { WorkbenchToolBar } from '@/vs/platform/actions/browser/toolbar.js';
+import { Action2, IAction2Options, MenuId, SubmenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { Link } from '@/vs/platform/opener/browser/link.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IProgressIndicator } from '@/vs/platform/progress/common/progress.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { defaultButtonStyles, defaultProgressBarStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { asCssVariable, foreground } from '@/vs/platform/theme/common/colorRegistry.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import {
     PANEL_BACKGROUND,

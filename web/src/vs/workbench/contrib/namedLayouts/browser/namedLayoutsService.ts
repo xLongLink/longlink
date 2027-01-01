@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise, Sequencer } from '@vswork/core/common/async.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { equals } from '@vswork/core/common/objects.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { createFileSystemProviderError, FileSystemProviderErrorCode } from '@vswork/platform/files/common/files.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+import { asPromise, Sequencer } from '@/vs/base/common/async.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { equals } from '@/vs/base/common/objects.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { localize } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { createFileSystemProviderError, FileSystemProviderErrorCode } from '@/vs/platform/files/common/files.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import { IViewDescriptorService, ViewContainer, ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import { IWorkbenchConfigurationService } from '@/vs/workbench/services/configuration/common/configuration.js';

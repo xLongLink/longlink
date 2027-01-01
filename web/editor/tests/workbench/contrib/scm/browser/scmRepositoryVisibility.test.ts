@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ContextKeyService } from '@vswork/platform/contextkey/browser/contextKeyService.js';
-import { RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
+import { RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 import { ContextKeys } from '@/vs/workbench/contrib/scm/browser/scmViewPane.js';
 import { ISCMProvider, ISCMRepository } from '@/vs/workbench/contrib/scm/common/scm.js';

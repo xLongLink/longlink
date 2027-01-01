@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { UriDto } from '@vswork/core/common/uri.js';
-import { IChannel } from '@vswork/core/parts/ipc/common/ipc.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { UriDto } from '@/vs/base/common/uri.js';
+import { IChannel } from '@/vs/base/parts/ipc/common/ipc.js';
 import {
     IStorageDatabase,
     IStorageItemsChangeEvent,
     IUpdateRequest
-} from '@vswork/core/parts/storage/common/storage.js';
+} from '@/vs/base/parts/storage/common/storage.js';
 
 import { IUserDataProfile } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 import {

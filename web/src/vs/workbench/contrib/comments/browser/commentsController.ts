@@ -3,48 +3,48 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { Action, IAction } from '@vswork/core/common/actions.js';
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { findFirstIdxMonotonousOrArrLen } from '@vswork/core/common/arraysFind.js';
-import { CancelablePromise, createCancelablePromise, Delayer } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { LRUCache } from '@vswork/core/common/map.js';
-import { isMacintosh } from '@vswork/core/common/platform.js';
+import { IMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { Action, IAction } from '@/vs/base/common/actions.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { findFirstIdxMonotonousOrArrLen } from '@/vs/base/common/arraysFind.js';
+import { CancelablePromise, createCancelablePromise, Delayer } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { LRUCache } from '@/vs/base/common/map.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
 import '@/vs/workbench/contrib/comments/browser/media/review.css';
-import { status } from '@vswork/ui/base/aria/aria.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { ICodeEditor, IEditorMouseEvent, isCodeEditor, isDiffEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { EmbeddedCodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
-import { EditorOption } from '@vswork/editor/common/config/editorOptions.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { IRange, Range } from '@vswork/editor/common/core/range.js';
-import { ICursorSelectionChangedEvent } from '@vswork/editor/common/cursorEvents.js';
+import { status } from '@/ui/base/aria/aria.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { ICodeEditor, IEditorMouseEvent, isCodeEditor, isDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { EmbeddedCodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { ICursorSelectionChangedEvent } from '@/vs/editor/common/cursorEvents.js';
 import {
     EditorType,
     IDiffEditor,
     IEditor,
     IEditorContribution,
     IModelChangedEvent
-} from '@vswork/editor/common/editorCommon.js';
-import { EditorContextKeys } from '@vswork/editor/common/editorContextKeys.js';
-import * as languages from '@vswork/editor/common/languages.js';
-import { IModelDecorationOptions, IModelDeltaDecoration } from '@vswork/editor/common/model.js';
-import { ModelDecorationOptions, TextModel } from '@vswork/editor/common/model/textModel.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { IMenuService, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { IQuickInputService, IQuickPickItem, QuickPickInput } from '@vswork/platform/quickinput/common/quickInput.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { IModelDecorationOptions, IModelDeltaDecoration } from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions, TextModel } from '@/vs/editor/common/model/textModel.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IQuickInputService, IQuickPickItem, QuickPickInput } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';

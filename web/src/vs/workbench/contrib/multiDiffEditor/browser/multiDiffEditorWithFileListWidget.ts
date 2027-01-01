@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append, Dimension, getActiveElement } from '@vswork/core/browser/dom.js';
-import { LayoutPriority, Orientation, Sizing, SplitView } from '@vswork/ui/base/splitview/splitview.js';
-import { Color } from '@vswork/core/common/color.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { autorun, IObservable } from '@vswork/core/common/observable.js';
-import { multiDiffEditorBorder } from '@vswork/editor/browser/widget/multiDiffEditor/colors.js';
-import { IMultiDiffEditorWidgetOptions } from '@vswork/editor/browser/widget/multiDiffEditor/multiDiffEditorOptions.js';
-import { MultiDiffEditorWidget } from '@vswork/editor/browser/widget/multiDiffEditor/multiDiffEditorWidget.js';
-import { IWorkbenchUIElementFactory } from '@vswork/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { $, append, Dimension, getActiveElement } from '@/vs/base/browser/dom.js';
+import { LayoutPriority, Orientation, Sizing, SplitView } from '@/ui/base/splitview/splitview.js';
+import { Color } from '@/vs/base/common/color.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { autorun, IObservable } from '@/vs/base/common/observable.js';
+import { multiDiffEditorBorder } from '@/vs/editor/browser/widget/multiDiffEditor/colors.js';
+import { IMultiDiffEditorWidgetOptions } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorOptions.js';
+import { MultiDiffEditorWidget } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidget.js';
+import { IWorkbenchUIElementFactory } from '@/vs/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { MultiDiffEditorFileListPosition, MultiDiffEditorFileListViewMode } from '@/vs/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
 import { MultiDiffEditorFileList } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorFileList.js';

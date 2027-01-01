@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dimension, IDomPosition, trackFocus } from '@vswork/core/browser/dom.js';
-import { IActionViewItem } from '@vswork/ui/base/actionbar/actionbar.js';
-import { IBaseActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { IBoundarySashes } from '@vswork/ui/base/sash/sash.js';
-import { ActionRunner, IAction, IActionRunner } from '@vswork/core/common/actions.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IConstructorSignature, IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { Dimension, IDomPosition, trackFocus } from '@/vs/base/browser/dom.js';
+import { IActionViewItem } from '@/ui/base/actionbar/actionbar.js';
+import { IBaseActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
+import { IBoundarySashes } from '@/ui/base/sash/sash.js';
+import { ActionRunner, IAction, IActionRunner } from '@/vs/base/common/actions.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IConstructorSignature, IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { Component } from '@/vs/workbench/common/component.js';
 import { IComposite, ICompositeControl } from '@/vs/workbench/common/composite.js';

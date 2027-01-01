@@ -4,14 +4,14 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/workbench/contrib/scm/browser/media/scm.css';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
 import { IViewDescriptorService } from '@/vs/workbench/common/views.js';

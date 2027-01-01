@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ok } from '@vswork/core/common/assert.js';
-import { illegalArgument, onUnexpectedError, ReadonlyError } from '@vswork/core/common/errors.js';
-import { IdGenerator } from '@vswork/core/common/idGenerator.js';
-import { Lazy } from '@vswork/core/common/lazy.js';
-import { TextEditorCursorStyle } from '@vswork/editor/common/config/editorOptions.js';
-import { ISingleEditOperation } from '@vswork/editor/common/core/editOperation.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { ok } from '@/vs/base/common/assert.js';
+import { illegalArgument, onUnexpectedError, ReadonlyError } from '@/vs/base/common/errors.js';
+import { IdGenerator } from '@/vs/base/common/idGenerator.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
+import { TextEditorCursorStyle } from '@/vs/editor/common/config/editorOptions.js';
+import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
 import {

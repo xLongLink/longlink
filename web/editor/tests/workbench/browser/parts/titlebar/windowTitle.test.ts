@@ -5,25 +5,25 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
 
 import '@/vs/workbench/browser/media/style.css';
 import '@/vs/workbench/browser/parts/titlebar/media/titlebarpart.css';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { Workspace as DerivedIdentityWorkspace } from '@vswork/platform/tests/workspace/common/testWorkspace.js';
-import { IUserDataProfile } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { Workspace as DerivedIdentityWorkspace } from '@web/editor/tests/platform/workspace/common/testWorkspace.js';
+import { IUserDataProfile } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 import {
     IFolderLocationChangeEvent,
     IResolvedFolderLocation,
     IWorkspaceFolderLocationService
-} from '@vswork/platform/workspace/common/folderLocations.js';
-import { IWorkspaceContextService, Workspace, WorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/folderLocations.js';
+import { IWorkspaceContextService, Workspace, WorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
 
 import { defaultWindowTitle, WindowTitle } from '@/vs/workbench/browser/parts/titlebar/windowTitle.js';
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';

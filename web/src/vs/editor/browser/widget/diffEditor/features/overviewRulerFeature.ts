@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addDisposableListener, addStandardDisposableListener, EventType, h } from '@vswork/core/browser/dom.js';
-import { createFastDomNode } from '@vswork/core/browser/fastDomNode.js';
-import { IMouseWheelEvent } from '@vswork/core/browser/mouseEvent.js';
-import { ScrollbarState } from '@vswork/ui/base/scrollbar/scrollbarState.js';
-import { Color } from '@vswork/core/common/color.js';
-import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { addDisposableListener, addStandardDisposableListener, EventType, h } from '@/vs/base/browser/dom.js';
+import { createFastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
+import { ScrollbarState } from '@/ui/base/scrollbar/scrollbarState.js';
+import { Color } from '@/vs/base/common/color.js';
+import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     autorunWithStore,
@@ -16,7 +16,7 @@ import {
     IObservable,
     observableFromEvent,
     observableSignalFromEvent
-} from '@vswork/core/common/observable.js';
+} from '@/vs/base/common/observable.js';
 import {
     defaultInsertColor,
     defaultRemoveColor,
@@ -24,8 +24,8 @@ import {
     diffOverviewRulerInserted,
     diffOverviewRulerRemoved,
     diffRemoved
-} from '@vswork/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { EditorLayoutInfo, EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { Position } from '@/vs/editor/common/core/position.js';

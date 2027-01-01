@@ -3,50 +3,50 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DataTransfers, IDragAndDropData } from '@vswork/core/browser/dnd.js';
-import * as DOM from '@vswork/core/browser/dom.js';
-import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
-import type { IHoverAction } from '@vswork/ui/base/hover/hover.js';
-import { HoverPosition } from '@vswork/ui/base/hover/hoverWidget.js';
+import { DataTransfers, IDragAndDropData } from '@/vs/base/browser/dnd.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
+import type { IHoverAction } from '@/ui/base/hover/hover.js';
+import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
 import {
     IListDragAndDrop,
     IListDragOverReaction,
     IListRenderer,
     ListDragOverEffectPosition,
     ListDragOverEffectType
-} from '@vswork/ui/base/list/list.js';
+} from '@/ui/base/list/list.js';
 import {
     ElementsDragAndDropData,
     ListViewTargetSector,
     NativeDragAndDropData
-} from '@vswork/ui/base/list/listView.js';
-import { IListAccessibilityProvider } from '@vswork/ui/base/list/listWidget.js';
-import { Action } from '@vswork/core/common/actions.js';
-import { disposableTimeout } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import Severity from '@vswork/core/common/severity.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isObject } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { MenuEntryActionViewItem } from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { MenuItemAction } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { CodeDataTransfers, containsDragType } from '@vswork/platform/dnd/browser/dnd.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { IListService, WorkbenchList } from '@vswork/platform/list/browser/listService.js';
-import { IStorageService, StorageScope } from '@vswork/platform/storage/common/storage.js';
-import { ITerminalBackend, TerminalLocation, TerminalSettingId } from '@vswork/platform/terminal/common/terminal.js';
-import { IProcessDetails } from '@vswork/platform/terminal/common/terminalProcess.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/ui/base/list/listView.js';
+import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
+import { Action } from '@/vs/base/common/actions.js';
+import { disposableTimeout } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import Severity from '@/vs/base/common/severity.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isObject } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { MenuEntryActionViewItem } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { MenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { CodeDataTransfers, containsDragType } from '@/vs/platform/dnd/browser/dnd.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { IListService, WorkbenchList } from '@/vs/platform/list/browser/listService.js';
+import { IStorageService, StorageScope } from '@/vs/platform/storage/common/storage.js';
+import { ITerminalBackend, TerminalLocation, TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
+import { IProcessDetails } from '@/vs/platform/terminal/common/terminalProcess.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { DEFAULT_LABELS_CONTAINER, IResourceLabel, ResourceLabels } from '@/vs/workbench/browser/labels.js';
 import { InlineEditInputBox } from '@/vs/workbench/browser/parts/views/inlineEditInputBox.js';

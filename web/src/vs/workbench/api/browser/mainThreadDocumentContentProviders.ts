@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { DisposableMap, dispose } from '@vswork/core/common/lifecycle.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { EditOperation } from '@vswork/editor/common/core/editOperation.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IEditorWorkerService } from '@vswork/editor/common/services/editorWorker.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { DisposableMap, dispose } from '@/vs/base/common/lifecycle.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { EditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
 
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {

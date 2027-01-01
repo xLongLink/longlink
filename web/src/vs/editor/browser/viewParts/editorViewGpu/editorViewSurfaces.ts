@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Color } from '@vswork/core/common/color.js';
-import type { Event } from '@vswork/core/common/event.js';
+import { Color } from '@/vs/base/common/color.js';
+import type { Event } from '@/vs/base/common/event.js';
 
 import type { EditorView } from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewTypes.js';
 

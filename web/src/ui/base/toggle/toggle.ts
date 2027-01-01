@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IAction } from '@vswork/core/common/actions.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { IMarkdownString, isMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { getCodiconAriaLabel, stripIcons } from '@vswork/core/common/iconLabels.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { IMarkdownString, isMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { getCodiconAriaLabel, stripIcons } from '@/vs/base/common/iconLabels.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
 import {
     $,
     addDisposableGenericMouseDownListener,
@@ -17,8 +17,8 @@ import {
     EventType,
     isActiveElement,
     isHTMLElement
-} from '@vswork/core/browser/dom.js';
-import { IKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
+} from '@/vs/base/browser/dom.js';
+import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
 import { IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
 import { BaseActionViewItem, IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
 import { HoverStyle, IHoverLifecycleOptions } from '@/ui/base/hover/hover.js';

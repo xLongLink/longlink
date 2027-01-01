@@ -1,9 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 
-import { html } from '@vswork/core/browser/lit.js';
-
 import { EditorElement } from '@/ui/element.js';
 import { navigationIndex } from '@/ui/navigation.js';
+import { html } from '@/vs/base/browser/lit.js';
 import '@/ui/icon.js';
 
 export interface DropdownAction {

@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { canceled } from '@vswork/core/common/errors.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { canceled } from '@/vs/base/common/errors.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
 import {

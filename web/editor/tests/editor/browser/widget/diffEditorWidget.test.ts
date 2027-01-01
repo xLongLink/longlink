@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { Dimension } from '@vswork/core/browser/dom.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IAccessibilitySignalService } from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { emptyProgressRunner, IEditorProgressService } from '@vswork/platform/progress/common/progress.js';
-import { TestAccessibilityService } from '@vswork/platform/tests/accessibility/common/testAccessibilityService.js';
+import { Dimension } from '@/vs/base/browser/dom.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IAccessibilitySignalService } from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { emptyProgressRunner, IEditorProgressService } from '@/vs/platform/progress/common/progress.js';
+import { TestAccessibilityService } from '@web/editor/tests/platform/accessibility/common/testAccessibilityService.js';
 
 import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
 import { DiffEditorOptions } from '@/vs/editor/browser/widget/diffEditor/diffEditorOptions.js';

@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import * as strings from '@vswork/core/common/strings.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import * as strings from '@/vs/base/common/strings.js';
 
 import { countEOL, StringEOL } from '@/vs/editor/common/core/misc/eolCounter.js';
 import { Position } from '@/vs/editor/common/core/position.js';

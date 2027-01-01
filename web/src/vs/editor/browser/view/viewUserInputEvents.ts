@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { IMouseWheelEvent } from '@vswork/core/browser/mouseEvent.js';
+import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
 
 import { ICoordinatesConverter } from '@/vs/editor/common/coordinatesConverter.js';
 import { Position } from '@/vs/editor/common/core/position.js';

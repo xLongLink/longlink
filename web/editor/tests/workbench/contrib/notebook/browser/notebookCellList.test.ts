@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IListService } from '@vswork/platform/list/browser/listService.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IListService } from '@/vs/platform/list/browser/listService.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import { CellKind, NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import { createNotebookCellList, setupInstantiationService, withTestNotebook } from '@web/editor/tests/workbench/contrib/notebook/browser/testNotebookEditor.js';

@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Barrier, ThrottledDelayer } from '@vswork/core/common/async.js';
-import { isCancellationError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { equals } from '@vswork/core/common/objects.js';
-import { ManagedSettingsData } from '@vswork/core/common/policy.js';
-import { isObject } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { Barrier, ThrottledDelayer } from '@/vs/base/common/async.js';
+import { isCancellationError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { equals } from '@/vs/base/common/objects.js';
+import { ManagedSettingsData } from '@/vs/base/common/policy.js';
+import { isObject } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { FileOperationError, FileOperationResult, IFileService } from '@/vs/platform/files/common/files.js';
 import { ILogService } from '@/vs/platform/log/common/log.js';

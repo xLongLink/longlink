@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { h, reset } from '@vswork/core/browser/dom.js';
-import { renderLabelWithIcons } from '@vswork/ui/base/iconLabel/iconLabels.js';
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
-import { autorun, autorunWithStore, derived, IObservable } from '@vswork/core/common/observable.js';
-import { localize } from '@vswork/core/nls.js';
-import { IModelDeltaDecoration, MinimapPosition, OverviewRulerLane } from '@vswork/editor/common/model.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { h, reset } from '@/vs/base/browser/dom.js';
+import { renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
+import { autorun, autorunWithStore, derived, IObservable } from '@/vs/base/common/observable.js';
+import { localize } from '@/vs/nls.js';
+import { IModelDeltaDecoration, MinimapPosition, OverviewRulerLane } from '@/vs/editor/common/model.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { applyObservableDecorations } from '@/vs/workbench/contrib/mergeEditor/browser/utils.js';
 import { handledConflictMinimapOverViewRulerColor, unhandledConflictMinimapOverViewRulerColor } from '@/vs/workbench/contrib/mergeEditor/browser/view/colors.js';

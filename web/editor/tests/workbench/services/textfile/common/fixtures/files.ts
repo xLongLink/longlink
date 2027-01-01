@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { range } from '@vswork/core/common/arrays.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
+import { range } from '@/vs/base/common/arrays.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
 import { UTF8_BOM } from '@web/editor/src/vs/workbench/services/textfile/common/encoding.js';
 
 const fixtures: { [filename: string]: Uint8Array } = {};

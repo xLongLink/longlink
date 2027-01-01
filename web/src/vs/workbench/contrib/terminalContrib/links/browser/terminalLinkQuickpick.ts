@@ -3,26 +3,26 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { EventType } from '@vswork/core/browser/dom.js';
-import { asPromise, Sequencer, timeout } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { basenameOrAuthority, dirname } from '@vswork/core/common/resources.js';
-import { hasKey } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
+import { EventType } from '@/vs/base/browser/dom.js';
+import { asPromise, Sequencer, timeout } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { basenameOrAuthority, dirname } from '@/vs/base/common/resources.js';
+import { hasKey } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
 import {
     AccessibleViewProviderId,
     IAccessibleViewService
-} from '@vswork/platform/accessibility/browser/accessibleView.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
+} from '@/vs/platform/accessibility/browser/accessibleView.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
 import {
     IQuickInputService,
     IQuickPickItem,
     QuickInputHideReason,
     QuickPickItem
-} from '@vswork/platform/quickinput/common/quickInput.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
 import type { ILink } from '@xterm/xterm';
 
 import { PickerEditorState } from '@/vs/workbench/browser/quickaccess.js';

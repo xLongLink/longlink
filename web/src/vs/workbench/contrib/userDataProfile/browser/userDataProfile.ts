@@ -3,36 +3,36 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError, toError } from '@vswork/core/common/errors.js';
-import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { ServicesAccessor } from '@vswork/editor/browser/editorExtensions.js';
-import { Categories } from '@vswork/platform/action/common/actionCommonCategories.js';
-import { Action2, MenuId, MenuRegistry, registerAction2 } from '@vswork/platform/actions/common/actions.js';
+import { onUnexpectedError, toError } from '@/vs/base/common/errors.js';
+import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
+import { Action2, MenuId, MenuRegistry, registerAction2 } from '@/vs/platform/actions/common/actions.js';
 import {
     ContextKeyExpr,
     ContextKeyExpression,
     IContextKey,
     IContextKeyService
-} from '@vswork/platform/contextkey/common/contextkey.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
 import {
     Extensions as DndExtensions,
     IDragAndDropContributionRegistry,
     IResourceDropHandler
-} from '@vswork/platform/dnd/browser/dnd.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { IURLService } from '@vswork/platform/url/common/url.js';
-import { IUserDataProfile, IUserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/dnd/browser/dnd.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IQuickInputService, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IURLService } from '@/vs/platform/url/common/url.js';
+import { IUserDataProfile, IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
 import { IsSessionsWindowContext } from '@/vs/workbench/common/contextkeys.js';

@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { DisposableStore, IReference } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ContextKeyService } from '@vswork/platform/contextkey/browser/contextKeyService.js';
-import { InstantiationService } from '@vswork/platform/instantiation/common/instantiationService.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { IKeyboardEvent } from '@vswork/platform/keybinding/common/keybinding.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetryUtils.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { DisposableStore, IReference } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
+import { InstantiationService } from '@/vs/platform/instantiation/common/instantiationService.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { IKeyboardEvent } from '@/vs/platform/keybinding/common/keybinding.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
 
 import { InMemoryTextModelService } from '@/vs/editor/common/services/inMemoryTextModelService.js';
 import { IModelService } from '@/vs/editor/common/services/model.js';

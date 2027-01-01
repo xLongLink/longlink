@@ -5,10 +5,10 @@
 
 import * as assert from 'assert';
 
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { marked } from '@vswork/core/common/marked/marked.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { marked } from '@/vs/base/common/marked/marked.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { CommontExtensionManagementService } from '@/vs/platform/extensionManagement/common/abstractExtensionManagementService.js';
 import {

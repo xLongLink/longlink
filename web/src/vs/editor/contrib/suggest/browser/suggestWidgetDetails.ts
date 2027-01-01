@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { ResizableHTMLElement } from '@vswork/ui/base/resizable/resizable.js';
-import { DomScrollableElement } from '@vswork/ui/base/scrollbar/scrollableElement.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import * as nls from '@vswork/core/nls.js';
-import { IMarkdownRendererService } from '@vswork/platform/markdown/browser/markdownRenderer.js';
-import { isHighContrast } from '@vswork/platform/theme/common/theme.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { ResizableHTMLElement } from '@/ui/base/resizable/resizable.js';
+import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import * as nls from '@/vs/nls.js';
+import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
+import { isHighContrast } from '@/vs/platform/theme/common/theme.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { ICodeEditor, IOverlayWidget, IOverlayWidgetPosition } from '@/vs/editor/browser/editorBrowser.js';
 import { getEditorMarkdownSanitizerConfig } from '@/vs/editor/browser/editorMarkdownSanitizer.js';

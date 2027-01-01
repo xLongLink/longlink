@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { generateUuid, isUUID } from '@vswork/core/common/uuid.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { generateUuid, isUUID } from '@/vs/base/common/uuid.js';
 
 import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
 import { IFileService } from '@/vs/platform/files/common/files.js';

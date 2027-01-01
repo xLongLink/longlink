@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IAction, SubmenuAction } from '@vswork/core/common/actions.js';
-import { Event, MicrotaskEmitter } from '@vswork/core/common/event.js';
-import { DisposableStore, dispose, IDisposable, markAsSingleton, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { LinkedList } from '@vswork/core/common/linkedList.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
+import { IAction, SubmenuAction } from '@/vs/base/common/actions.js';
+import { Event, MicrotaskEmitter } from '@/vs/base/common/event.js';
+import { DisposableStore, dispose, IDisposable, markAsSingleton, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { LinkedList } from '@/vs/base/common/linkedList.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
 
 import { ICommandAction, ICommandActionTitle, Icon, ILocalizedString } from '@/vs/platform/action/common/action.js';
 import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';

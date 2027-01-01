@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { throttle } from '@vswork/core/common/decorators.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { throttle } from '@/vs/base/common/decorators.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
 import {
     IMarkerListProvider,
     IMarkerNavigationService,
     MarkerList
-} from '@vswork/editor/contrib/gotoError/browser/markerNavigationService.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IMarkerService, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
-import { editorErrorForeground, editorWarningForeground } from '@vswork/platform/theme/common/colorRegistry.js';
+} from '@/vs/editor/contrib/gotoError/browser/markerNavigationService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IMarkerService, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
+import { editorErrorForeground, editorWarningForeground } from '@/vs/platform/theme/common/colorRegistry.js';
 
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import { CellUri } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';

@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isNonEmptyArray } from '@vswork/core/common/arrays.js';
-import { asPromise, AsyncIterableEmitter, AsyncIterableProducer } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableMap, DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
+import { isNonEmptyArray } from '@/vs/base/common/arrays.js';
+import { asPromise, AsyncIterableEmitter, AsyncIterableProducer } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableMap, DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
 
 import { INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';

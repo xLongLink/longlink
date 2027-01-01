@@ -3,33 +3,33 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Barrier, Promises } from '@vswork/core/common/async.js';
-import { onUnexpectedError, toError } from '@vswork/core/common/errors.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { IRequestService } from '@vswork/platform/request/common/request.js';
-import { ISecretStorageService } from '@vswork/platform/secrets/common/secrets.js';
-import { IStorageService, StorageScope } from '@vswork/platform/storage/common/storage.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { IUserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
+import { Barrier, Promises } from '@/vs/base/common/async.js';
+import { onUnexpectedError, toError } from '@/vs/base/common/errors.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IRequestService } from '@/vs/platform/request/common/request.js';
+import { ISecretStorageService } from '@/vs/platform/secrets/common/secrets.js';
+import { IStorageService, StorageScope } from '@/vs/platform/storage/common/storage.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 import {
     GlobalStateInitializer,
     UserDataSyncStoreTypeSynchronizer
-} from '@vswork/platform/userDataSync/common/globalStateSync.js';
-import { KeybindingsInitializer } from '@vswork/platform/userDataSync/common/keybindingsSync.js';
-import { SettingsInitializer } from '@vswork/platform/userDataSync/common/settingsSync.js';
-import { TasksInitializer } from '@vswork/platform/userDataSync/common/tasksSync.js';
+} from '@/vs/platform/userDataSync/common/globalStateSync.js';
+import { KeybindingsInitializer } from '@/vs/platform/userDataSync/common/keybindingsSync.js';
+import { SettingsInitializer } from '@/vs/platform/userDataSync/common/settingsSync.js';
+import { TasksInitializer } from '@/vs/platform/userDataSync/common/tasksSync.js';
 import {
     IUserData,
     IUserDataSyncResourceInitializer,
     IUserDataSyncStoreManagementService,
     SyncResource
-} from '@vswork/platform/userDataSync/common/userDataSync.js';
-import { UserDataSyncStoreClient } from '@vswork/platform/userDataSync/common/userDataSyncStoreService.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
+import { UserDataSyncStoreClient } from '@/vs/platform/userDataSync/common/userDataSyncStoreService.js';
 
 import {
     AuthenticationSessionInfo,

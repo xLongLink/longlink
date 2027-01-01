@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI } from '@vswork/core/common/uri.js';
-import { ITelemetryService, TelemetryLevel } from '@vswork/platform/telemetry/common/telemetry.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ITelemetryService, TelemetryLevel } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import { DiffCaller, IDiffAlgorithmOptions, IDiffTiming } from '@/vs/editor/common/services/diffTiming.js';
 import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';

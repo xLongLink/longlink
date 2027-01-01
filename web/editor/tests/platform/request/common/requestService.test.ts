@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { bufferToStream, streamToBuffer, VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { CancellationError, isCancellationError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IRequestContext, IRequestOptions } from '@vswork/core/parts/request/common/request.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { bufferToStream, streamToBuffer, VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { CancellationError, isCancellationError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IRequestContext, IRequestOptions } from '@/vs/base/parts/request/common/request.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
 import {

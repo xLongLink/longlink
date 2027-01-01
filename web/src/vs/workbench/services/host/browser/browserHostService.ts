@@ -16,36 +16,36 @@ import {
     ModifierKeyEmitter,
     onDidRegisterWindow,
     trackFocus
-} from '@vswork/core/browser/dom.js';
-import { DomEmitter } from '@vswork/core/browser/event.js';
-import { isAuxiliaryWindow, mainWindow } from '@vswork/core/browser/window.js';
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { memoize } from '@vswork/core/common/decorators.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { parseLineAndColumnAware } from '@vswork/core/common/extpath.js';
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { Disposable, DisposableSet, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isIOS, isMacintosh } from '@vswork/core/common/platform.js';
-import Severity from '@vswork/core/common/severity.js';
-import { isUndefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ServicesAccessor } from '@vswork/editor/browser/editorExtensions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { ITextEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService, Verbosity } from '@vswork/platform/label/common/label.js';
-import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IUserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
+} from '@/vs/base/browser/dom.js';
+import { DomEmitter } from '@/vs/base/browser/event.js';
+import { isAuxiliaryWindow, mainWindow } from '@/vs/base/browser/window.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { memoize } from '@/vs/base/common/decorators.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { parseLineAndColumnAware } from '@/vs/base/common/extpath.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { Disposable, DisposableSet, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isIOS, isMacintosh } from '@/vs/base/common/platform.js';
+import Severity from '@/vs/base/common/severity.js';
+import { isUndefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { ITextEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService, Verbosity } from '@/vs/platform/label/common/label.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 import {
     IFileToOpen,
     IOpenedAuxiliaryWindow,
@@ -58,14 +58,14 @@ import {
     isWorkspaceToOpen,
     IWindowOpenable,
     IWindowSettings
-} from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/window/common/window.js';
 import {
     isTemporaryWorkspace,
     IWorkspaceContextService,
     toWorkspaceIdentifier
-} from '@vswork/platform/workspace/common/workspace.js';
-import { getWorkspaceIdentifier } from '@vswork/platform/workspaces/common/workspaceIdentifier.js';
-import { IWorkspaceFolderCreationData } from '@vswork/platform/workspaces/common/workspaces.js';
+} from '@/vs/platform/workspace/common/workspace.js';
+import { getWorkspaceIdentifier } from '@/vs/platform/workspaces/common/workspaceIdentifier.js';
+import { IWorkspaceFolderCreationData } from '@/vs/platform/workspaces/common/workspaces.js';
 
 import { whenEditorClosed } from '@/vs/workbench/browser/editor.js';
 import { IWorkspace, IWorkspaceProvider } from '@/vs/workbench/browser/web.api.js';

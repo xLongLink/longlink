@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
 
 import { ILogService } from '@/vs/platform/log/common/log.js';
 import { ITelemetryService, TelemetryLevel } from '@/vs/platform/telemetry/common/telemetry.js';

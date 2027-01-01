@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { IMouseWheelEvent, StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { EventType as TouchEventType } from '@vswork/core/browser/touch.js';
-import { Delayer } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, type IReference } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { IMouseWheelEvent, StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { EventType as TouchEventType } from '@/vs/base/browser/touch.js';
+import { Delayer } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, type IReference } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
 import {
     foldingCollapsedIcon,
     foldingExpandedIcon
-} from '@vswork/editor/contrib/folding/browser/foldingDecorations.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/editor/contrib/folding/browser/foldingDecorations.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import { FoldingController } from '@/vs/workbench/contrib/notebook/browser/controller/foldingController.js';

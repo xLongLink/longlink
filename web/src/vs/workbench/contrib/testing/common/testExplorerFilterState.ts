@@ -2,12 +2,12 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { splitGlobAware } from '@vswork/core/common/glob.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { ISettableObservable, observableValue } from '@vswork/core/common/observable.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { splitGlobAware } from '@/vs/base/common/glob.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { ISettableObservable, observableValue } from '@/vs/base/common/observable.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import { IObservableValue, MutableObservableValue } from '@/vs/workbench/contrib/testing/common/observableValue.js';
 import { StoredValue } from '@/vs/workbench/contrib/testing/common/storedValue.js';

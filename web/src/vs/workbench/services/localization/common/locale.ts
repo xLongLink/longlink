@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILanguagePackItem } from '@vswork/platform/languagePacks/common/languagePacks.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILanguagePackItem } from '@/vs/platform/languagePacks/common/languagePacks.js';
 
 export const ILocaleService = createDecorator<ILocaleService>('localizationService');
 

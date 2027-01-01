@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { runWhenWindowIdle } from '@vswork/core/browser/dom.js';
-import { renderAsPlaintext } from '@vswork/core/browser/markdownRenderer.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { delta, distinct, equals as arrayEquals } from '@vswork/core/common/arrays.js';
-import { Barrier, Delayer, Promises, Queue } from '@vswork/core/common/async.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { toErrorMessage } from '@vswork/core/common/errorMessage.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { IJSONSchema, IJSONSchemaMap } from '@vswork/core/common/jsonSchema.js';
-import { Disposable, DisposableMap, DisposableStore, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { equals } from '@vswork/core/common/objects.js';
-import { mark } from '@vswork/core/common/performance.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
+import { runWhenWindowIdle } from '@/vs/base/browser/dom.js';
+import { renderAsPlaintext } from '@/vs/base/browser/markdownRenderer.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { delta, distinct, equals as arrayEquals } from '@/vs/base/common/arrays.js';
+import { Barrier, Delayer, Promises, Queue } from '@/vs/base/common/async.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { IJSONSchema, IJSONSchemaMap } from '@/vs/base/common/jsonSchema.js';
+import { Disposable, DisposableMap, DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { equals } from '@/vs/base/common/objects.js';
+import { mark } from '@/vs/base/common/performance.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
 import {
     ConfigurationTarget,
     ConfigurationTargetToString,
@@ -33,12 +33,12 @@ import {
     IConfigurationValue,
     isConfigurationOverrides,
     isConfigurationUpdateOverrides
-} from '@vswork/platform/configuration/common/configuration.js';
+} from '@/vs/platform/configuration/common/configuration.js';
 import {
     ConfigurationChangeEvent,
     ConfigurationModel,
     mergeChanges
-} from '@vswork/platform/configuration/common/configurationModels.js';
+} from '@/vs/platform/configuration/common/configurationModels.js';
 import {
     allSettings,
     applicationMachineSettings,
@@ -55,23 +55,23 @@ import {
     resourceLanguageSettingsSchemaId,
     resourceSettings,
     windowSettings
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
 import {
     IPolicyConfiguration,
     NullPolicyConfiguration,
     PolicyConfiguration
-} from '@vswork/platform/configuration/common/configurations.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/platform/configuration/common/configurations.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import {
     Extensions as JSONExtensions,
     IJSONContributionRegistry
-} from '@vswork/platform/jsonschemas/common/jsonContributionRegistry.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IPolicyService, NullPolicyService } from '@vswork/platform/policy/common/policy.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { IUserDataProfile, IUserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
+} from '@/vs/platform/jsonschemas/common/jsonContributionRegistry.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IPolicyService, NullPolicyService } from '@/vs/platform/policy/common/policy.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUserDataProfile, IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 import {
     getWorkspaceScope,
     IAnyWorkspaceIdentifier,
@@ -90,15 +90,15 @@ import {
     WorkbenchState,
     Workspace as BaseWorkspace,
     WorkspaceFolder
-} from '@vswork/platform/workspace/common/workspace.js';
-import { IWorkspaceTrustManagementService } from '@vswork/platform/workspace/common/workspaceTrust.js';
+} from '@/vs/platform/workspace/common/workspace.js';
+import { IWorkspaceTrustManagementService } from '@/vs/platform/workspace/common/workspaceTrust.js';
 import {
     getStoredWorkspaceFolder,
     isStoredWorkspaceFolder,
     IStoredWorkspaceFolder,
     IWorkspaceFolderCreationData,
     toWorkspaceFolders
-} from '@vswork/platform/workspaces/common/workspaces.js';
+} from '@/vs/platform/workspaces/common/workspaces.js';
 
 import { workbenchConfigurationNodeBase } from '@/vs/workbench/common/configuration.js';
 import {

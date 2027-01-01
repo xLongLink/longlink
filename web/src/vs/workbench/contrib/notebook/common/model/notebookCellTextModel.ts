@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ThrottledDelayer } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { hash, StringSHA1 } from '@vswork/core/common/hash.js';
-import { toFormattedString } from '@vswork/core/common/jsonFormatter.js';
-import { Disposable, DisposableStore, dispose } from '@vswork/core/common/lifecycle.js';
-import { splitLines } from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as UUID from '@vswork/core/common/uuid.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { PLAINTEXT_LANGUAGE_ID } from '@vswork/editor/common/languages/modesRegistry.js';
-import * as model from '@vswork/editor/common/model.js';
-import { PieceTreeTextBuffer } from '@vswork/editor/common/model/pieceTreeTextBuffer/pieceTreeTextBuffer.js';
-import { createTextBuffer, TextModel } from '@vswork/editor/common/model/textModel.js';
-import { IModelContentChangedEvent } from '@vswork/editor/common/textModelEvents.js';
+import { ThrottledDelayer } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { hash, StringSHA1 } from '@/vs/base/common/hash.js';
+import { toFormattedString } from '@/vs/base/common/jsonFormatter.js';
+import { Disposable, DisposableStore, dispose } from '@/vs/base/common/lifecycle.js';
+import { splitLines } from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as UUID from '@/vs/base/common/uuid.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
+import * as model from '@/vs/editor/common/model.js';
+import { PieceTreeTextBuffer } from '@/vs/editor/common/model/pieceTreeTextBuffer/pieceTreeTextBuffer.js';
+import { createTextBuffer, TextModel } from '@/vs/editor/common/model/textModel.js';
+import { IModelContentChangedEvent } from '@/vs/editor/common/textModelEvents.js';
 
 import { ILanguageDetectionService } from '@/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
 import {

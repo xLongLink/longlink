@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Comparator, compareBy, numberComparator } from '@vswork/core/common/arrays.js';
+import { Comparator, compareBy, numberComparator } from '@/vs/base/common/arrays.js';
 import {
     findFirstIdxMonotonousOrArrLen,
     findLastIdxMonotonous,
     findLastMonotonous
-} from '@vswork/core/common/arraysFind.js';
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
+} from '@/vs/base/common/arraysFind.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
 
 import { IRange, Range } from '@/vs/editor/common/core/range.js';
 import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';

@@ -5,35 +5,35 @@
 
 import { deepStrictEqual } from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { isLinux, isWindows, OperatingSystem } from '@vswork/core/common/platform.js';
-import type { SingleOrMany } from '@vswork/core/common/types.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { isLinux, isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
+import type { SingleOrMany } from '@/vs/base/common/types.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     ConfigurationTarget,
     type IConfigurationChangeEvent,
     IConfigurationService
-} from '@vswork/platform/configuration/common/configuration.js';
+} from '@/vs/platform/configuration/common/configuration.js';
 import {
     IPickOptions,
     IQuickInputService,
     Omit,
     QuickPickInput
-} from '@vswork/platform/quickinput/common/quickInput.js';
-import { IRemoteAgentEnvironment } from '@vswork/platform/remote/common/remoteAgentEnvironment.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { IRemoteAgentEnvironment } from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
 import {
     IExtensionTerminalProfile,
     ITerminalBackend,
     ITerminalProfile
-} from '@vswork/platform/terminal/common/terminal.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/terminal/common/terminal.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { ITerminalInstanceService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import {

@@ -3,63 +3,63 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
-import { ActionViewItem } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { CountBadge } from '@vswork/ui/base/countBadge/countBadge.js';
-import { HighlightedLabel } from '@vswork/ui/base/highlightedlabel/highlightedLabel.js';
-import type { IManagedHover } from '@vswork/ui/base/hover/hover.js';
-import { getDefaultHoverDelegate } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
-import { IListVirtualDelegate } from '@vswork/ui/base/list/list.js';
-import { IListAccessibilityProvider } from '@vswork/ui/base/list/listWidget.js';
-import { SeverityIcon } from '@vswork/ui/base/severityIcon/severityIcon.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
+import { ActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
+import { CountBadge } from '@/ui/base/countBadge/countBadge.js';
+import { HighlightedLabel } from '@/ui/base/highlightedlabel/highlightedLabel.js';
+import type { IManagedHover } from '@/ui/base/hover/hover.js';
+import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
+import { SeverityIcon } from '@/ui/base/severityIcon/severityIcon.js';
 import {
     ITreeFilter,
     ITreeNode,
     ITreeRenderer,
     TreeFilterResult,
     TreeVisibility
-} from '@vswork/ui/base/tree/tree.js';
-import { Action, IAction, toAction } from '@vswork/core/common/actions.js';
-import { CancelablePromise, createCancelablePromise, Delayer } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { IMatch } from '@vswork/core/common/filters.js';
-import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import * as paths from '@vswork/core/common/path.js';
-import { basename, isEqual } from '@vswork/core/common/resources.js';
-import Severity from '@vswork/core/common/severity.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isUndefinedOrNull } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { CodeActionTriggerType } from '@vswork/editor/common/languages.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
+} from '@/ui/base/tree/tree.js';
+import { Action, IAction, toAction } from '@/vs/base/common/actions.js';
+import { CancelablePromise, createCancelablePromise, Delayer } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { IMatch } from '@/vs/base/common/filters.js';
+import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import * as paths from '@/vs/base/common/path.js';
+import { basename, isEqual } from '@/vs/base/common/resources.js';
+import Severity from '@/vs/base/common/severity.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isUndefinedOrNull } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { CodeActionTriggerType } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
 import {
     applyCodeAction,
     ApplyCodeActionReason,
     getCodeActions
-} from '@vswork/editor/contrib/codeAction/browser/codeAction.js';
+} from '@/vs/editor/contrib/codeAction/browser/codeAction.js';
 import {
     CodeActionKind,
     CodeActionSet,
     CodeActionTriggerSource
-} from '@vswork/editor/contrib/codeAction/common/types.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { IMarker, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
-import { unsupportedSchemas } from '@vswork/platform/markers/common/markerService.js';
-import { Link } from '@vswork/platform/opener/browser/link.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { Progress } from '@vswork/platform/progress/common/progress.js';
-import { defaultCountBadgeStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
+} from '@/vs/editor/contrib/codeAction/common/types.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { IMarker, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
+import { unsupportedSchemas } from '@/vs/platform/markers/common/markerService.js';
+import { Link } from '@/vs/platform/opener/browser/link.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { Progress } from '@/vs/platform/progress/common/progress.js';
+import { defaultCountBadgeStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
 
 import { IResourceLabel, ResourceLabels } from '@/vs/workbench/browser/labels.js';
 import { ACTIVE_GROUP, IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';

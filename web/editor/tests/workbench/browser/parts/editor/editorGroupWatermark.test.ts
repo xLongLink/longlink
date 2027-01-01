@@ -5,31 +5,31 @@
 
 import assert from 'assert';
 
-import { $, addDisposableListener, append, EventType } from '@vswork/core/browser/dom.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { KeyCodeChord, ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { isMacintosh, isWeb, OS } from '@vswork/core/common/platform.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { CommandsRegistry, ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { ConfigurationTarget } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyChangeEvent, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { USLayoutResolvedKeybinding } from '@vswork/platform/keybinding/common/usLayoutResolvedKeybinding.js';
-import { INotificationService, NotificationMessage } from '@vswork/platform/notification/common/notification.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+import { $, addDisposableListener, append, EventType } from '@/vs/base/browser/dom.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { KeyCodeChord, ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isMacintosh, isWeb, OS } from '@/vs/base/common/platform.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyChangeEvent, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { USLayoutResolvedKeybinding } from '@/vs/platform/keybinding/common/usLayoutResolvedKeybinding.js';
+import { INotificationService, NotificationMessage } from '@/vs/platform/notification/common/notification.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 import {
     MockContextKeyService,
     MockKeybindingService
-} from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
-import { TestNotificationService } from '@vswork/platform/tests/notification/common/testNotificationService.js';
-import { getIconRegistry } from '@vswork/platform/theme/common/iconRegistry.js';
-import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
+} from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
+import { TestNotificationService } from '@web/editor/tests/platform/notification/common/testNotificationService.js';
+import { getIconRegistry } from '@/vs/platform/theme/common/iconRegistry.js';
+import { IWorkspaceContextService, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
 
 import { EditorGroupWatermark } from '@/vs/workbench/browser/parts/editor/editorGroupWatermark.js';
 import { TestContextService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';

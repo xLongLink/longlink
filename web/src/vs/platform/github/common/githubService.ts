@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken, CancellationTokenSource, cancelOnDispose } from '@vswork/core/common/cancellation.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
+import { CancellationToken, CancellationTokenSource, cancelOnDispose } from '@/vs/base/common/cancellation.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
 import {
     Disposable,
     DisposableMap,
@@ -13,7 +13,7 @@ import {
     IReference,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
+} from '@/vs/base/common/lifecycle.js';
 
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import { ILogService } from '@/vs/platform/log/common/log.js';

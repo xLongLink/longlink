@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $ } from '@vswork/core/browser/dom.js';
+import { $ } from '@/vs/base/browser/dom.js';
 import '@/ui/base/dnd/dnd.css';
 
 export function applyDragImage(

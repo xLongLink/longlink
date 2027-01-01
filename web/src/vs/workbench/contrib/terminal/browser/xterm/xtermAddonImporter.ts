@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { importAMDNodeModule } from '@vswork/core/amdX.js';
+import { importAMDNodeModule } from '@/vs/amdX.js';
 import type { ClipboardAddon as ClipboardAddonType } from '@xterm/addon-clipboard';
 import type { ImageAddon as ImageAddonType } from '@xterm/addon-image';
 import type { LigaturesAddon as LigaturesAddonType } from '@xterm/addon-ligatures';

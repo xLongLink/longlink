@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { Mimes } from '@vswork/core/common/mime.js';
-import * as nls from '@vswork/core/nls.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { Mimes } from '@/vs/base/common/mime.js';
+import * as nls from '@/vs/nls.js';
 import {
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { ILanguageExtensionPoint } from '@/vs/editor/common/languages/language.js';
 

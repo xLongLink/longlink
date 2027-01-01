@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { initialize } from '@vswork/core/common/worker/webWorkerBootstrap.js';
+import { initialize } from '@/vs/base/common/worker/webWorkerBootstrap.js';
 
 import { EditorWorker, IWorkerContext } from '@/vs/editor/common/services/editorWebWorker.js';
 import { EditorWorkerHost } from '@/vs/editor/common/services/editorWorkerHost.js';

@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { dirname, joinPath } from '@vswork/core/common/resources.js';
-import { assertDefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { dirname, joinPath } from '@/vs/base/common/resources.js';
+import { assertDefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
 import { IFileService } from '@/vs/platform/files/common/files.js';

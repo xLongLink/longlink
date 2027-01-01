@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IProgressIndicator } from '@vswork/platform/progress/common/progress.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IProgressIndicator } from '@/vs/platform/progress/common/progress.js';
 
 import { IPaneComposite } from '@/vs/workbench/common/panecomposite.js';
 import { ViewContainerLocation } from '@/vs/workbench/common/views.js';

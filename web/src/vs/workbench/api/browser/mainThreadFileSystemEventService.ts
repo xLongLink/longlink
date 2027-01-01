@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { raceCancellation } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { DisposableMap, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import Severity from '@vswork/core/common/severity.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { IBulkEditService } from '@vswork/editor/browser/services/bulkEditService.js';
-import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { FileOperation, IFileService, IWatchOptions } from '@vswork/platform/files/common/files.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { NotificationTelemetryId } from '@vswork/platform/notification/common/notificationTelemetry.js';
-import { IProgressService, ProgressLocation } from '@vswork/platform/progress/common/progress.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+import { raceCancellation } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { DisposableMap, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import Severity from '@/vs/base/common/severity.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { IBulkEditService } from '@/vs/editor/browser/services/bulkEditService.js';
+import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { FileOperation, IFileService, IWatchOptions } from '@/vs/platform/files/common/files.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { NotificationTelemetryId } from '@/vs/platform/notification/common/notificationTelemetry.js';
+import { IProgressService, ProgressLocation } from '@/vs/platform/progress/common/progress.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {

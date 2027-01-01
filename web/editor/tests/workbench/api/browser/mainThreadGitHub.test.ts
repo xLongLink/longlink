@@ -5,25 +5,25 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { CancellationError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { AccountClient } from '@vswork/platform/github/common/account/accountClient.js';
-import { AnonymousClient } from '@vswork/platform/github/common/anonymous/anonymousClient.js';
+import { asPromise, DeferredPromise } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { CancellationError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { AccountClient } from '@/vs/platform/github/common/account/accountClient.js';
+import { AnonymousClient } from '@/vs/platform/github/common/anonymous/anonymousClient.js';
 import {
     ApiRequest,
     ApiRequestOptions,
     ApiResponse,
     IApiRequestProvider
-} from '@vswork/platform/github/common/client/request.js';
-import { parse } from '@vswork/platform/github/common/client/schema.js';
-import { GitHubAuthorizationContext, GitHubRequestError } from '@vswork/platform/github/common/githubTypes.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
+} from '@/vs/platform/github/common/client/request.js';
+import { parse } from '@/vs/platform/github/common/client/schema.js';
+import { GitHubAuthorizationContext, GitHubRequestError } from '@/vs/platform/github/common/githubTypes.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
 
 import { MainThreadGitHub } from '@/vs/workbench/api/browser/mainThreadGitHub.js';
 import { createInternalGitHubModule, ExtHostGitHub } from '@/vs/workbench/api/common/extHostGitHub.js';

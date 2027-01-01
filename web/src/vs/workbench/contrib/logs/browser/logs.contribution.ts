@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { Categories } from '@vswork/platform/action/common/actionCommonCategories.js';
-import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
+import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import {
     IWorkbenchContribution,

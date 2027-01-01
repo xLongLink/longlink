@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { IKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { ActionBar, IActionViewItem } from '@vswork/ui/base/actionbar/actionbar.js';
-import { IActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { Button } from '@vswork/ui/base/button/button.js';
-import type { IManagedHover } from '@vswork/ui/base/hover/hover.js';
-import { getDefaultHoverDelegate } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
-import { renderLabelWithIcons } from '@vswork/ui/base/iconLabel/iconLabels.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { ActionBar, IActionViewItem } from '@/ui/base/actionbar/actionbar.js';
+import { IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
+import { Button } from '@/ui/base/button/button.js';
+import type { IManagedHover } from '@/ui/base/hover/hover.js';
+import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
 import {
     IIdentityProvider,
     IKeyboardNavigationLabelProvider,
     IListVirtualDelegate
-} from '@vswork/ui/base/list/list.js';
+} from '@/ui/base/list/list.js';
 import {
     DefaultKeyboardNavigationDelegate,
     IListAccessibilityProvider
-} from '@vswork/ui/base/list/listWidget.js';
+} from '@/ui/base/list/listWidget.js';
 import {
     ITreeContextMenuEvent,
     ITreeFilter,
@@ -28,56 +28,56 @@ import {
     ITreeSorter,
     TreeFilterResult,
     TreeVisibility
-} from '@vswork/ui/base/tree/tree.js';
-import { Action, ActionRunner, IAction, Separator, toAction } from '@vswork/core/common/actions.js';
-import { mapFindFirst } from '@vswork/core/common/arraysFind.js';
-import { disposableTimeout, RunOnceScheduler } from '@vswork/core/common/async.js';
-import { groupBy } from '@vswork/core/common/collections.js';
-import { Color, RGBA } from '@vswork/core/common/color.js';
-import { compareFileNames } from '@vswork/core/common/comparers.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { FuzzyScore } from '@vswork/core/common/filters.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { autorun, observableFromEvent } from '@vswork/core/common/observable.js';
-import { fuzzyContains } from '@vswork/core/common/strings.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isDefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { DropdownWithPrimaryActionViewItem } from '@vswork/platform/actions/browser/dropdownWithPrimaryActionViewItem.js';
+} from '@/ui/base/tree/tree.js';
+import { Action, ActionRunner, IAction, Separator, toAction } from '@/vs/base/common/actions.js';
+import { mapFindFirst } from '@/vs/base/common/arraysFind.js';
+import { disposableTimeout, RunOnceScheduler } from '@/vs/base/common/async.js';
+import { groupBy } from '@/vs/base/common/collections.js';
+import { Color, RGBA } from '@/vs/base/common/color.js';
+import { compareFileNames } from '@/vs/base/common/comparers.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { FuzzyScore } from '@/vs/base/common/filters.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { autorun, observableFromEvent } from '@/vs/base/common/observable.js';
+import { fuzzyContains } from '@/vs/base/common/strings.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isDefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { DropdownWithPrimaryActionViewItem } from '@/vs/platform/actions/browser/dropdownWithPrimaryActionViewItem.js';
 import {
     createActionViewItem,
     getActionBarActions,
     getFlatContextMenuActions,
     MenuEntryActionViewItem
-} from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { IMenuService, MenuId, MenuItemAction } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ResultKind } from '@vswork/platform/keybinding/common/keybindingResolver.js';
-import { IMarkdownRendererService } from '@vswork/platform/markdown/browser/markdownRenderer.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { UnmanagedProgress } from '@vswork/platform/progress/common/progress.js';
+} from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { IMenuService, MenuId, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
+import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { UnmanagedProgress } from '@/vs/platform/progress/common/progress.js';
 import {
     IStorageService,
     StorageScope,
     StorageTarget,
     WillSaveStateReason
-} from '@vswork/platform/storage/common/storage.js';
-import { defaultButtonStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
-import { foreground } from '@vswork/platform/theme/common/colorRegistry.js';
-import { spinningLoading } from '@vswork/platform/theme/common/iconRegistry.js';
-import { ColorScheme } from '@vswork/platform/theme/common/theme.js';
-import { IThemeService, registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/platform/storage/common/storage.js';
+import { defaultButtonStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { foreground } from '@/vs/platform/theme/common/colorRegistry.js';
+import { spinningLoading } from '@/vs/platform/theme/common/iconRegistry.js';
+import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
+import { IThemeService, registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { registerNavigableContainer } from '@/vs/workbench/browser/actions/widgetNavigationCommands.js';
 import { ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';

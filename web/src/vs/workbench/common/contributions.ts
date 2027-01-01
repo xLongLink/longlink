@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DeferredPromise, IdleDeadline, runWhenGlobalIdle } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, DisposableStore, isDisposable } from '@vswork/core/common/lifecycle.js';
-import { getOrSet } from '@vswork/core/common/map.js';
-import { mark } from '@vswork/core/common/performance.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
+import { DeferredPromise, IdleDeadline, runWhenGlobalIdle } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, DisposableStore, isDisposable } from '@/vs/base/common/lifecycle.js';
+import { getOrSet } from '@/vs/base/common/map.js';
+import { mark } from '@/vs/base/common/performance.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
 import {
     BrandedService,
     IConstructorSignature,
     IInstantiationService,
     ServicesAccessor
-} from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { IEditorPaneService } from '@/vs/workbench/services/editor/common/editorPaneService.js';
 import { ILifecycleService, LifecyclePhase } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';

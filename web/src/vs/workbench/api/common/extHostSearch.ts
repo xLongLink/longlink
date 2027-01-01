@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { revive } from '@vswork/core/common/marshalling.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { revive } from '@/vs/base/common/marshalling.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
 import { FileSearchManager } from '@/vs/workbench/services/search/common/fileSearchManager.js';

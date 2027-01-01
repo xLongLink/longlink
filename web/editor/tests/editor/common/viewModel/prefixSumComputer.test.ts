@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { toUint32 } from '@vswork/core/common/uint.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { toUint32 } from '@/vs/base/common/uint.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import {
     ConstantTimePrefixSumComputer,

@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { diffMaps, diffSets } from '@vswork/core/common/collections.js';
-import { Event } from '@vswork/core/common/event.js';
-import { combinedDisposable, Disposable, DisposableMap, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { IActiveCodeEditor, ICodeEditor, isCodeEditor, isDiffEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { IEditor } from '@vswork/editor/common/editorCommon.js';
-import { ITextModel, shouldSynchronizeModel } from '@vswork/editor/common/model.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+import { diffMaps, diffSets } from '@/vs/base/common/collections.js';
+import { Event } from '@/vs/base/common/event.js';
+import { combinedDisposable, Disposable, DisposableMap, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { IActiveCodeEditor, ICodeEditor, isCodeEditor, isDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { IEditor } from '@/vs/editor/common/editorCommon.js';
+import { ITextModel, shouldSynchronizeModel } from '@/vs/editor/common/model.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { AbstractTextEditor } from '@/vs/workbench/browser/parts/editor/textEditor.js';
 import { IEditorPane } from '@/vs/workbench/common/editor.js';

@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dimension } from '@vswork/core/browser/dom.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
+import { Dimension } from '@/vs/base/browser/dom.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     CodeEditorWidget,
     ICodeEditorWidgetOptions
-} from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { IEditorOptions as ICodeEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
-import { IEditorViewState, ScrollType } from '@vswork/editor/common/editorCommon.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ITextEditorOptions } from '@vswork/platform/editor/common/editor.js';
+} from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { IEditorOptions as ICodeEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { IEditorViewState, ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ITextEditorOptions } from '@/vs/platform/editor/common/editor.js';
 
 import { ITextEditorPane } from '@/vs/workbench/common/editor.js';
 import { applyTextEditorOptions } from '@/vs/workbench/common/editor/editorOptions.js';

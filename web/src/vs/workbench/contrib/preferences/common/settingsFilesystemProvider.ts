@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { NotSupportedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { NotSupportedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
 import {
     createFileSystemProviderError,
     FileChangeType,
@@ -23,10 +23,10 @@ import {
     IFileSystemProviderWithFileReadWriteCapability,
     IStat,
     IWatchOptions
-} from '@vswork/platform/files/common/files.js';
-import * as JSONContributionRegistry from '@vswork/platform/jsonschemas/common/jsonContributionRegistry.js';
-import { ILogService, LogLevel } from '@vswork/platform/log/common/log.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/files/common/files.js';
+import * as JSONContributionRegistry from '@/vs/platform/jsonschemas/common/jsonContributionRegistry.js';
+import { ILogService, LogLevel } from '@/vs/platform/log/common/log.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
 

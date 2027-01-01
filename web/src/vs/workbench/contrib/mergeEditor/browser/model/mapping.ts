@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { compareBy, concatArrays, numberComparator } from '@vswork/core/common/arrays.js';
-import { assertFn, checkAdjacentItems } from '@vswork/core/common/assert.js';
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
+import { compareBy, concatArrays, numberComparator } from '@/vs/base/common/arrays.js';
+import { assertFn, checkAdjacentItems } from '@/vs/base/common/assert.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 import { LineRangeEdit } from '@/vs/workbench/contrib/mergeEditor/browser/model/editing.js';
 import { MergeEditorLineRange } from '@/vs/workbench/contrib/mergeEditor/browser/model/lineRange.js';

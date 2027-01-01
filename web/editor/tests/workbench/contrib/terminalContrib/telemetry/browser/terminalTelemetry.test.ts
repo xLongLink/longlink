@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { pushGlobalTimeApi } from '@vswork/core/tests/common/virtualScheduling/globalTimeApi.js';
-import { captureGlobalTimeApi, type TimeoutId } from '@vswork/core/tests/common/virtualScheduling/timeApi.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { TerminalCapabilityStore } from '@vswork/platform/terminal/common/capabilities/terminalCapabilityStore.js';
-import { TerminalLocation } from '@vswork/platform/terminal/common/terminal.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { pushGlobalTimeApi } from '@web/editor/tests/core/common/virtualScheduling/globalTimeApi.js';
+import { captureGlobalTimeApi, type TimeoutId } from '@web/editor/tests/core/common/virtualScheduling/timeApi.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+import { TerminalLocation } from '@/vs/platform/terminal/common/terminal.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 import {
     ITerminalEditorService,

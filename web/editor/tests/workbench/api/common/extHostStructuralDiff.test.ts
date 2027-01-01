@@ -5,21 +5,21 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { isCancellationError } from '@vswork/core/common/errors.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { Range } from '@vswork/editor/common/core/range.js';
+import { asPromise, DeferredPromise } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { isCancellationError } from '@/vs/base/common/errors.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { Range } from '@/vs/editor/common/core/range.js';
 import {
     StructuralDiffClassification,
     StructuralDiffContext,
     StructuralDiffResult,
     StructuralDiffTag,
     SymbolKind
-} from '@vswork/editor/common/languages.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
+} from '@/vs/editor/common/languages.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
 import {

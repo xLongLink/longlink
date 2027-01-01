@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getWindow } from '@vswork/core/browser/dom.js';
+import { getWindow } from '@/vs/base/browser/dom.js';
 
 export const ACTION_WIDGET_ANIMATED_CLASS = 'action-widget-animated';
 export const ACTION_WIDGET_DROPDOWN_MOTION_CLASS = 'action-widget-dropdown';

@@ -5,8 +5,8 @@
 
 import { strictEqual, throws } from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import type { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import type { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { TextureAtlas } from '@/vs/editor/browser/gpu/atlas/textureAtlas.js';
 import { TextureAtlasSlabAllocator } from '@/vs/editor/browser/gpu/atlas/textureAtlasSlabAllocator.js';

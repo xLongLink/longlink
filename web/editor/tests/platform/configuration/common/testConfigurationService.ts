@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { TernarySearchTree } from '@vswork/core/common/ternarySearchTree.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { TernarySearchTree } from '@/vs/base/common/ternarySearchTree.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import {
     getConfigurationValue,

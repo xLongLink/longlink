@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { NotSupportedError } from '@vswork/core/common/errors.js';
+import { NotSupportedError } from '@/vs/base/common/errors.js';
 
 import { StandardTokenType, TokenMetadata } from '@/vs/editor/common/encodedTokenAttributes.js';
 import { IViewLineTokens } from '@/vs/editor/common/tokens/lineTokens.js';

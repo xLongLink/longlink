@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI } from '@vswork/core/common/uri.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { refineServiceDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IPath } from '@vswork/platform/window/common/window.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { refineServiceDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IPath } from '@/vs/platform/window/common/window.js';
 
 export const IWorkbenchEnvironmentService = refineServiceDecorator<IEnvironmentService, IWorkbenchEnvironmentService>(
     IEnvironmentService

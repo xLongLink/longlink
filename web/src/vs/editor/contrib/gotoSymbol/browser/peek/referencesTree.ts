@@ -3,26 +3,26 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { IKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { CountBadge } from '@vswork/ui/base/countBadge/countBadge.js';
-import { HighlightedLabel } from '@vswork/ui/base/highlightedlabel/highlightedLabel.js';
-import { IconLabel } from '@vswork/ui/base/iconLabel/iconLabel.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { CountBadge } from '@/ui/base/countBadge/countBadge.js';
+import { HighlightedLabel } from '@/ui/base/highlightedlabel/highlightedLabel.js';
+import { IconLabel } from '@/ui/base/iconLabel/iconLabel.js';
 import {
     IIdentityProvider,
     IKeyboardNavigationLabelProvider,
     IListVirtualDelegate
-} from '@vswork/ui/base/list/list.js';
-import { IListAccessibilityProvider } from '@vswork/ui/base/list/listWidget.js';
-import { IAsyncDataSource, ITreeNode, ITreeRenderer } from '@vswork/ui/base/tree/tree.js';
-import { createMatches, FuzzyScore, IMatch } from '@vswork/core/common/filters.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { basename, dirname } from '@vswork/core/common/resources.js';
-import { localize } from '@vswork/core/nls.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { defaultCountBadgeStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
+} from '@/ui/base/list/list.js';
+import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
+import { IAsyncDataSource, ITreeNode, ITreeRenderer } from '@/ui/base/tree/tree.js';
+import { createMatches, FuzzyScore, IMatch } from '@/vs/base/common/filters.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { basename, dirname } from '@/vs/base/common/resources.js';
+import { localize } from '@/vs/nls.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { defaultCountBadgeStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 
 import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
 import { FileReferences, OneReference, ReferencesModel } from '@/vs/editor/contrib/gotoSymbol/browser/referencesModel.js';

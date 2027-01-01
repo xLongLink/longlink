@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { IExtensionGalleryManifestService } from '@vswork/platform/extensionManagement/common/extensionGalleryManifest.js';
-import { ExtensionGalleryManifestService } from '@vswork/platform/extensionManagement/common/extensionGalleryManifestService.js';
-import { AbstractExtensionGalleryService } from '@vswork/platform/extensionManagement/common/extensionGalleryService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IExtensionGalleryManifestService } from '@/vs/platform/extensionManagement/common/extensionGalleryManifest.js';
+import { ExtensionGalleryManifestService } from '@/vs/platform/extensionManagement/common/extensionGalleryManifestService.js';
+import { AbstractExtensionGalleryService } from '@/vs/platform/extensionManagement/common/extensionGalleryService.js';
 import {
     IAllowedExtensionsService,
     IExtensionGalleryService
-} from '@vswork/platform/extensionManagement/common/extensionManagement.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { IRequestService } from '@vswork/platform/request/common/request.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IRequestService } from '@/vs/platform/request/common/request.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 export class WorkbenchExtensionGalleryService extends AbstractExtensionGalleryService {
     constructor(

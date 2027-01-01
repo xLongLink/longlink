@@ -4,8 +4,8 @@
  *--------------------------------------------------------------------------------------------*/
 
 import type { Language, Parser, Query } from '@vscode/tree-sitter-wasm';
-import { IReader } from '@vswork/core/common/observable.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { IReader } from '@/vs/base/common/observable.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export const ITreeSitterLibraryService = createDecorator<ITreeSitterLibraryService>('treeSitterLibraryService');
 

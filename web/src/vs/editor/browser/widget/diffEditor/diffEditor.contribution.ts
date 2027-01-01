@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { localize } from '@vswork/core/nls.js';
-import { MenuId, MenuRegistry, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { ContextKeyEqualsExpr, ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { localize } from '@/vs/nls.js';
+import { MenuId, MenuRegistry, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { ContextKeyEqualsExpr, ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
 
 import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
 import {

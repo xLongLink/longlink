@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { getWindow } from '@vswork/core/browser/dom.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { constObservable, observableValue } from '@vswork/core/common/observable.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { getWindow } from '@/vs/base/browser/dom.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { constObservable, observableValue } from '@/vs/base/common/observable.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
 import { EDITOR_FONT_DEFAULTS } from '@/vs/editor/common/config/fontInfo.js';

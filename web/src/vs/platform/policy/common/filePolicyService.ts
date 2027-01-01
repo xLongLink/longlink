@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ThrottledDelayer } from '@vswork/core/common/async.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { PolicyName } from '@vswork/core/common/policy.js';
-import { isObject } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { ThrottledDelayer } from '@/vs/base/common/async.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { PolicyName } from '@/vs/base/common/policy.js';
+import { isObject } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { FileOperationError, FileOperationResult, IFileService } from '@/vs/platform/files/common/files.js';
 import { ILogService } from '@/vs/platform/log/common/log.js';

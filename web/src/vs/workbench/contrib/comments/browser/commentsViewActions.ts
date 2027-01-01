@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
-import { MenuId, MenuRegistry, registerAction2 } from '@vswork/platform/actions/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
+import { MenuId, MenuRegistry, registerAction2 } from '@/vs/platform/actions/common/actions.js';
 import {
     ContextKeyExpr,
     IContextKey,
     IContextKeyService,
     RawContextKey
-} from '@vswork/platform/contextkey/common/contextkey.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 
 import { viewFilterSubmenu } from '@/vs/workbench/browser/parts/views/viewFilter.js';
 import { ViewAction } from '@/vs/workbench/browser/parts/views/viewPane.js';

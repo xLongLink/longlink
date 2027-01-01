@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Queue } from '@vswork/core/common/async.js';
-import * as json from '@vswork/core/common/json.js';
-import { setProperty } from '@vswork/core/common/jsonEdit.js';
-import { Edit } from '@vswork/core/common/jsonFormatter.js';
-import { IDisposable, IReference } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { EditOperation } from '@vswork/editor/common/core/editOperation.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { Selection } from '@vswork/editor/common/core/selection.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IResolvedTextEditorModel, ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
+import { Queue } from '@/vs/base/common/async.js';
+import * as json from '@/vs/base/common/json.js';
+import { setProperty } from '@/vs/base/common/jsonEdit.js';
+import { Edit } from '@/vs/base/common/jsonFormatter.js';
+import { IDisposable, IReference } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { EditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
 
 import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
 import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';

@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
-import { IMeteredConnectionService } from '@vswork/platform/meteredConnection/common/meteredConnection.js';
+import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
+import { IMeteredConnectionService } from '@/vs/platform/meteredConnection/common/meteredConnection.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import {

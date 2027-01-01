@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { timeout } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { IMarker, IMarkerData, IMarkerService } from '@vswork/platform/markers/common/markers.js';
-import { MarkerService } from '@vswork/platform/markers/common/markerService.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { IMarker, IMarkerData, IMarkerService } from '@/vs/platform/markers/common/markers.js';
+import { MarkerService } from '@/vs/platform/markers/common/markerService.js';
 
 import {
     ProblemCollectorEventKind,

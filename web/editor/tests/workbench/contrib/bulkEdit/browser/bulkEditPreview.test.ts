@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { Event } from '@vswork/core/common/event.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ResourceFileEdit, ResourceTextEdit } from '@vswork/editor/browser/services/bulkEditService.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { InstantiationService } from '@vswork/platform/instantiation/common/instantiationService.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
+import { Event } from '@/vs/base/common/event.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ResourceFileEdit, ResourceTextEdit } from '@/vs/editor/browser/services/bulkEditService.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { InstantiationService } from '@/vs/platform/instantiation/common/instantiationService.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
 
 import { BulkFileOperations } from '@/vs/workbench/contrib/bulkEdit/browser/preview/bulkEditPreview.js';
 import { mock } from '@web/editor/tests/workbench/common/workbenchTestServices.js';

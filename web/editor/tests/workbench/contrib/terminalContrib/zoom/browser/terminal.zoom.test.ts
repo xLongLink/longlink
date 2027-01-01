@@ -5,7 +5,7 @@
 
 import { strictEqual } from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { clampTerminalFontSize } from '@/vs/workbench/contrib/terminalContrib/zoom/browser/terminal.zoom.contribution.js';
 

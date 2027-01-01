@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 import {
     ConfigurationTargetToString,
     IConfigurationService
-} from '@vswork/platform/configuration/common/configuration.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { TerminalSettingId } from '@vswork/platform/terminal/common/terminal.js';
+} from '@/vs/platform/configuration/common/configuration.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
 
 const terminalProfileSettings = [
     { settingId: TerminalSettingId.AutomationProfileLinux, profileType: 'automation', os: 'linux' },

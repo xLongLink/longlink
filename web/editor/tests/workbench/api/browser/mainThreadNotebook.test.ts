@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 import { MainThreadNotebooks } from '@/vs/workbench/api/browser/mainThreadNotebook.js';
 import { ExtHostNotebookShape } from '@/vs/workbench/api/common/extHost.protocol.js';

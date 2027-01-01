@@ -3,47 +3,47 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asArray, coalesce, isNonEmptyArray } from '@vswork/core/common/arrays.js';
-import { encodeBase64, VSBuffer } from '@vswork/core/common/buffer.js';
-import { IDataTransferFile, IDataTransferItem, UriList } from '@vswork/core/common/dataTransfer.js';
-import { createSingleCallFunction } from '@vswork/core/common/functional.js';
-import * as htmlContent from '@vswork/core/common/htmlContent.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap, ResourceSet } from '@vswork/core/common/map.js';
-import * as marked from '@vswork/core/common/marked/marked.js';
-import { parse } from '@vswork/core/common/marshalling.js';
-import { Mimes } from '@vswork/core/common/mime.js';
-import { cloneAndChange } from '@vswork/core/common/objects.js';
-import { IPrefixTreeNode, WellDefinedPrefixTree } from '@vswork/core/common/prefixTree.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isDefined, isEmptyObject, isNumber, isString, isUndefinedOrNull } from '@vswork/core/common/types.js';
-import { isUriComponents, URI, UriComponents } from '@vswork/core/common/uri.js';
-import { IURITransformer } from '@vswork/core/common/uriIpc.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { RenderLineNumbersType } from '@vswork/editor/common/config/editorOptions.js';
-import { IPosition } from '@vswork/editor/common/core/position.js';
-import * as editorRange from '@vswork/editor/common/core/range.js';
-import { ISelection } from '@vswork/editor/common/core/selection.js';
+import { asArray, coalesce, isNonEmptyArray } from '@/vs/base/common/arrays.js';
+import { encodeBase64, VSBuffer } from '@/vs/base/common/buffer.js';
+import { IDataTransferFile, IDataTransferItem, UriList } from '@/vs/base/common/dataTransfer.js';
+import { createSingleCallFunction } from '@/vs/base/common/functional.js';
+import * as htmlContent from '@/vs/base/common/htmlContent.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap, ResourceSet } from '@/vs/base/common/map.js';
+import * as marked from '@/vs/base/common/marked/marked.js';
+import { parse } from '@/vs/base/common/marshalling.js';
+import { Mimes } from '@/vs/base/common/mime.js';
+import { cloneAndChange } from '@/vs/base/common/objects.js';
+import { IPrefixTreeNode, WellDefinedPrefixTree } from '@/vs/base/common/prefixTree.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isDefined, isEmptyObject, isNumber, isString, isUndefinedOrNull } from '@/vs/base/common/types.js';
+import { isUriComponents, URI, UriComponents } from '@/vs/base/common/uri.js';
+import { IURITransformer } from '@/vs/base/common/uriIpc.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { RenderLineNumbersType } from '@/vs/editor/common/config/editorOptions.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import * as editorRange from '@/vs/editor/common/core/range.js';
+import { ISelection } from '@/vs/editor/common/core/selection.js';
 import {
     IContentDecorationRenderOptions,
     IDecorationOptions,
     IDecorationRenderOptions,
     IThemeDecorationRenderOptions
-} from '@vswork/editor/common/editorCommon.js';
-import * as encodedTokenAttributes from '@vswork/editor/common/encodedTokenAttributes.js';
-import * as languages from '@vswork/editor/common/languages.js';
-import * as languageSelector from '@vswork/editor/common/languageSelector.js';
-import { EndOfLineSequence, TrackedRangeStickiness } from '@vswork/editor/common/model.js';
-import { ITextEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
+} from '@/vs/editor/common/editorCommon.js';
+import * as encodedTokenAttributes from '@/vs/editor/common/encodedTokenAttributes.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import * as languageSelector from '@/vs/editor/common/languageSelector.js';
+import { EndOfLineSequence, TrackedRangeStickiness } from '@/vs/editor/common/model.js';
+import { ITextEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
 import {
     IMarkerData,
     IRelatedInformation,
     MarkerSeverity,
     MarkerTag
-} from '@vswork/platform/markers/common/markers.js';
-import { ProgressLocation as MainProgressLocation } from '@vswork/platform/progress/common/progress.js';
-import { WorkbenchMode as InternalWorkbenchMode } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/markers/common/markers.js';
+import { ProgressLocation as MainProgressLocation } from '@/vs/platform/progress/common/progress.js';
+import { WorkbenchMode as InternalWorkbenchMode } from '@/vs/platform/workspace/common/workspace.js';
 import type * as vscode from 'vscode';
 
 import { DEFAULT_EDITOR_ASSOCIATION, SaveReason } from '@/vs/workbench/common/editor.js';

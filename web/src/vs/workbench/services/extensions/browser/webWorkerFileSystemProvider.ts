@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { NotSupportedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { NotSupportedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
 import {
     createFileSystemProviderError,
     FileSystemProviderCapabilities,
@@ -17,7 +17,7 @@ import {
     IFileSystemProviderWithFileReadWriteCapability,
     IFileWriteOptions,
     IStat
-} from '@vswork/platform/files/common/files.js';
+} from '@/vs/platform/files/common/files.js';
 
 export class FetchFileSystemProvider implements IFileSystemProviderWithFileReadWriteCapability {
     readonly capabilities =

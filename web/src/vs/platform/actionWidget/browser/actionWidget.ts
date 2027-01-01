@@ -2,17 +2,17 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import * as dom from '@vswork/core/browser/dom.js';
-import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
-import { hasRequiredAncestorClasses, IAnchor } from '@vswork/ui/base/contextview/contextview.js';
-import { IAction } from '@vswork/core/common/actions.js';
-import { disposableTimeout } from '@vswork/core/common/async.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
+import { hasRequiredAncestorClasses, IAnchor } from '@/ui/base/contextview/contextview.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { disposableTimeout } from '@/vs/base/common/async.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
 import '@/vs/platform/actionWidget/browser/actionWidget.css';
-import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { IListAccessibilityProvider } from '@vswork/ui/base/list/listWidget.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
+import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
+import { localize, localize2 } from '@/vs/nls.js';
 
 import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
 import { ContextKeyExpr, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';

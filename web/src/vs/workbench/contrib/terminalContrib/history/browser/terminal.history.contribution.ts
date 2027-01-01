@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableMap, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { localize2 } from '@vswork/core/nls.js';
-import { AccessibleViewProviderId } from '@vswork/platform/accessibility/browser/accessibleView.js';
-import { CONTEXT_ACCESSIBILITY_MODE_ENABLED } from '@vswork/platform/accessibility/common/accessibility.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { ContextKeyExpr, type IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { TerminalCapability } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import { TerminalLocation } from '@vswork/platform/terminal/common/terminal.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableMap, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { localize2 } from '@/vs/nls.js';
+import { AccessibleViewProviderId } from '@/vs/platform/accessibility/browser/accessibleView.js';
+import { CONTEXT_ACCESSIBILITY_MODE_ENABLED } from '@/vs/platform/accessibility/common/accessibility.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { ContextKeyExpr, type IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { TerminalLocation } from '@/vs/platform/terminal/common/terminal.js';
 
 import { ResourceContextKey } from '@/vs/workbench/common/contextkeys.js';
 import {

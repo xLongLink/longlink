@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { hash } from '@vswork/core/common/hash.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { hash } from '@/vs/base/common/hash.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { ISingleFolderWorkspaceIdentifier, IWorkspaceIdentifier } from '@/vs/platform/workspace/common/workspace.js';
 

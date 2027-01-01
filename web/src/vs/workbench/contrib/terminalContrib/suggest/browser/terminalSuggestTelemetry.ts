@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { isString } from '@vswork/core/common/types.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { ICommandDetectionCapability } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import { IPromptInputModel } from '@vswork/platform/terminal/common/capabilities/commandDetection/promptInputModel.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { isString } from '@/vs/base/common/types.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { ICommandDetectionCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { IPromptInputModel } from '@/vs/platform/terminal/common/capabilities/commandDetection/promptInputModel.js';
 
 import { ITerminalCompletion, TerminalCompletionItemKind } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionItem.js';
 

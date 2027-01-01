@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { LinkedText } from '@vswork/core/common/linkedText.js';
-import Severity from '@vswork/core/common/severity.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IActiveCodeEditor, ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { EditorType } from '@vswork/editor/common/editorCommon.js';
-import { createTextModel } from '@vswork/editor/tests/common/testTextModel.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { LinkedText } from '@/vs/base/common/linkedText.js';
+import Severity from '@/vs/base/common/severity.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IActiveCodeEditor, ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorType } from '@/vs/editor/common/editorCommon.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import { LanguageStatusContribution } from '@/vs/workbench/contrib/languageStatus/browser/languageStatus.js';
 import { IEditorGroupsService, IEditorPart } from '@/vs/workbench/services/editor/common/editorGroupsService.js';

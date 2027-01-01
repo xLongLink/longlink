@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { IObservable, observableSignalFromEvent } from '@vswork/core/common/observable.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { IObservable, observableSignalFromEvent } from '@/vs/base/common/observable.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { ILanguageIdCodec, TokenizationRegistry } from '@/vs/editor/common/languages.js';
 import {

@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { illegalArgument } from '@vswork/core/common/errors.js';
+import { illegalArgument } from '@/vs/base/common/errors.js';
 import {
     AriaLabelProvider,
     ElectronAcceleratorLabelProvider,
     UILabelProvider,
     UserSettingsLabelProvider
-} from '@vswork/core/common/keybindingLabels.js';
-import { Chord, ResolvedChord, ResolvedKeybinding, SingleModifierChord } from '@vswork/core/common/keybindings.js';
-import { OperatingSystem } from '@vswork/core/common/platform.js';
+} from '@/vs/base/common/keybindingLabels.js';
+import { Chord, ResolvedChord, ResolvedKeybinding, SingleModifierChord } from '@/vs/base/common/keybindings.js';
+import { OperatingSystem } from '@/vs/base/common/platform.js';
 
 export abstract class BaseResolvedKeybinding<T extends Chord> extends ResolvedKeybinding {
     protected readonly _os: OperatingSystem;

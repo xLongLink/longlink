@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { disposableTimeout, RunOnceScheduler } from '@vswork/core/common/async.js';
-import { Color, RGBA } from '@vswork/core/common/color.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { escapeRegExpCharacters } from '@vswork/core/common/strings.js';
-import { isNumber, type SingleOrMany } from '@vswork/core/common/types.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+import { disposableTimeout, RunOnceScheduler } from '@/vs/base/common/async.js';
+import { Color, RGBA } from '@/vs/base/common/color.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { escapeRegExpCharacters } from '@/vs/base/common/strings.js';
+import { isNumber, type SingleOrMany } from '@/vs/base/common/types.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 import type { IBuffer, IDisposable, IMarker, ITerminalAddon, Terminal } from '@xterm/xterm';
 
 import { IXtermCore, XtermAttributes } from '@/vs/workbench/contrib/terminal/browser/xterm-private.js';

@@ -5,29 +5,29 @@
 
 import assert from 'assert';
 
-import { $, append } from '@vswork/core/browser/dom.js';
-import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { errorHandler, setUnexpectedErrorHandler } from '@vswork/core/common/errors.js';
-import { Emitter, IWaitUntilData } from '@vswork/core/common/event.js';
-import { FuzzyScore } from '@vswork/core/common/filters.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { dirname, extUriIgnorePathCase, joinPath } from '@vswork/core/common/resources.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/virtualScheduling/index.js';
-import { IBulkEditService, ResourceFileEdit } from '@vswork/editor/browser/services/bulkEditService.js';
+import { $, append } from '@/vs/base/browser/dom.js';
+import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { errorHandler, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
+import { Emitter, IWaitUntilData } from '@/vs/base/common/event.js';
+import { FuzzyScore } from '@/vs/base/common/filters.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { dirname, extUriIgnorePathCase, joinPath } from '@/vs/base/common/resources.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/virtualScheduling/index.js';
+import { IBulkEditService, ResourceFileEdit } from '@/vs/editor/browser/services/bulkEditService.js';
 import {
     FileChangesEvent,
     FileChangeType,
     FileOperation,
     FileOperationEvent
-} from '@vswork/platform/files/common/files.js';
-import { WorkbenchCompressibleAsyncDataTree } from '@vswork/platform/list/browser/listService.js';
-import { Progress } from '@vswork/platform/progress/common/progress.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { UndoRedoGroup } from '@vswork/platform/undoRedo/common/undoRedo.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/platform/files/common/files.js';
+import { WorkbenchCompressibleAsyncDataTree } from '@/vs/platform/list/browser/listService.js';
+import { Progress } from '@/vs/platform/progress/common/progress.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { UndoRedoGroup } from '@/vs/platform/undoRedo/common/undoRedo.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { IEditableData } from '@/vs/workbench/common/views.js';
 import { BulkFileEdits } from '@/vs/workbench/contrib/bulkEdit/browser/bulkFileEdits.js';

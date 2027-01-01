@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { assertType } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { assertType } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
 
 import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
 import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';

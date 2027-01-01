@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getActiveElement } from '@vswork/core/browser/dom.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { localize2 } from '@vswork/core/nls.js';
-import { ILocalizedString } from '@vswork/platform/action/common/action.js';
-import { Action2, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
+import { getActiveElement } from '@/vs/base/browser/dom.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { localize2 } from '@/vs/nls.js';
+import { ILocalizedString } from '@/vs/platform/action/common/action.js';
+import { Action2, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 
 import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
 import { ICodeEditor, IDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
@@ -20,7 +20,7 @@ import { EditorAction2, ServicesAccessor } from '@/vs/editor/browser/editorExten
 import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
 import { DiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
 import '@/vs/editor/browser/widget/diffEditor/registrations.contribution.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { DiffEditorSelectionHunkToolbarContext } from '@/vs/editor/browser/widget/diffEditor/features/gutterFeature.js';

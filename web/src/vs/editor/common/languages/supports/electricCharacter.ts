@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { distinct } from '@vswork/core/common/arrays.js';
+import { distinct } from '@/vs/base/common/arrays.js';
 
 import { ignoreBracketsInToken, ScopedLineTokens } from '@/vs/editor/common/languages/supports.js';
 import { BracketsUtils, RichEditBrackets } from '@/vs/editor/common/languages/supports/richEditBrackets.js';

@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { safeIntl } from '@vswork/core/common/date.js';
-import { language } from '@vswork/core/common/platform.js';
-import { localize } from '@vswork/core/nls.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { safeIntl } from '@/vs/base/common/date.js';
+import { language } from '@/vs/base/common/platform.js';
+import { localize } from '@/vs/nls.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
 
 interface ILocalHistoryDateFormatter {
     format: (timestamp: number) => string;

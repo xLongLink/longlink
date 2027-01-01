@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as browser from '@vswork/core/browser/browser.js';
-import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
-import * as platform from '@vswork/core/common/platform.js';
-import * as strings from '@vswork/core/common/strings.js';
-import { isHighContrast } from '@vswork/platform/theme/common/theme.js';
+import * as browser from '@/vs/base/browser/browser.js';
+import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import * as platform from '@/vs/base/common/platform.js';
+import * as strings from '@/vs/base/common/strings.js';
+import { isHighContrast } from '@/vs/platform/theme/common/theme.js';
 
 import { EditorFontLigatures } from '@/vs/editor/common/config/editorOptions.js';
 import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';

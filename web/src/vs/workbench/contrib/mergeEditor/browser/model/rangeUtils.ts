@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Position } from '@vswork/editor/common/core/position.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { TextLength } from '@vswork/editor/common/core/text/textLength.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { TextLength } from '@/vs/editor/common/core/text/textLength.js';
 
 export function rangeContainsPosition(range: Range, position: Position): boolean {
     if (position.lineNumber < range.startLineNumber || position.lineNumber > range.endLineNumber) {

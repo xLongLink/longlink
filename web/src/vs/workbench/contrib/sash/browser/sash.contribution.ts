@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { MAX_TIMEOUT_DELAY } from '@vswork/core/common/async.js';
-import { isIOS } from '@vswork/core/common/platform.js';
-import { localize } from '@vswork/core/nls.js';
+import { MAX_TIMEOUT_DELAY } from '@/vs/base/common/async.js';
+import { isIOS } from '@/vs/base/common/platform.js';
+import { localize } from '@/vs/nls.js';
 import {
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { workbenchConfigurationNodeBase } from '@/vs/workbench/common/configuration.js';
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';

@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import * as nls from '@vswork/core/nls.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { EditorAction, registerEditorAction, ServicesAccessor } from '@vswork/editor/browser/editorExtensions.js';
-import { EditorContextKeys } from '@vswork/editor/common/editorContextKeys.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import * as nls from '@/vs/nls.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorAction, registerEditorAction, ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
 
 registerEditorAction(
     class FormatDocumentMultipleAction extends EditorAction {

@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { FoldingMarkers } from '@/vs/editor/common/languages/languageConfiguration.js';
 import { computeRanges } from '@/vs/editor/contrib/folding/browser/indentRangeProvider.js';

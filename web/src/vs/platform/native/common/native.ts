@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { Event } from '@vswork/core/common/event.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { Event } from '@/vs/base/common/event.js';
+import { URI } from '@/vs/base/common/uri.js';
 import {
     MessageBoxOptions,
     MessageBoxReturnValue,
@@ -14,7 +14,7 @@ import {
     OpenDialogReturnValue,
     SaveDialogOptions,
     SaveDialogReturnValue
-} from '@vswork/core/parts/sandbox/common/electronTypes.js';
+} from '@/vs/base/parts/sandbox/common/electronTypes.js';
 
 import { ISerializableCommandAction } from '@/vs/platform/action/common/action.js';
 import { INativeOpenDialogOptions } from '@/vs/platform/dialogs/common/dialogs.js';

@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, addDisposableListener, append, EventType } from '@vswork/core/browser/dom.js';
-import { HoverStyle } from '@vswork/ui/base/hover/hover.js';
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
+import { $, addDisposableListener, append, EventType } from '@/vs/base/browser/dom.js';
+import { HoverStyle } from '@/ui/base/hover/hover.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 
 import { getOrganizationSupportActionTooltip, openOrganizationSupport } from '@/vs/workbench/services/policies/common/organizationSupport.js';
 

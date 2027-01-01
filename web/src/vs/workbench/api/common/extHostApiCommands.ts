@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isFalsyOrEmpty } from '@vswork/core/common/arrays.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { matchesSomeScheme, Schemas } from '@vswork/core/common/network.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IPosition } from '@vswork/editor/common/core/position.js';
-import { IRange } from '@vswork/editor/common/core/range.js';
-import * as languages from '@vswork/editor/common/languages.js';
-import { decodeSemanticTokensDto } from '@vswork/editor/common/services/semanticTokensDto.js';
-import { validateWhenClauses } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ITextEditorOptions } from '@vswork/platform/editor/common/editor.js';
+import { isFalsyOrEmpty } from '@/vs/base/common/arrays.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { matchesSomeScheme, Schemas } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { decodeSemanticTokensDto } from '@/vs/editor/common/services/semanticTokensDto.js';
+import { validateWhenClauses } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ITextEditorOptions } from '@/vs/platform/editor/common/editor.js';
 import type * as vscode from 'vscode';
 
 import { TransientCellMetadata, TransientDocumentMetadata } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';

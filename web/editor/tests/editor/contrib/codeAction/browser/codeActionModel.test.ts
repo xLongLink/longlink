@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { assertType } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { MarkerService } from '@vswork/platform/markers/common/markerService.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
+import { assertType } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { MarkerService } from '@/vs/platform/markers/common/markerService.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { MockContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';

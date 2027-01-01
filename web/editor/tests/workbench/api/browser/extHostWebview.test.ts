@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
 import { MainThreadWebviewManager } from '@/vs/workbench/api/browser/mainThreadWebviewManager.js';

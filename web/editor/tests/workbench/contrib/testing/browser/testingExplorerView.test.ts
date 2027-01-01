@@ -5,20 +5,20 @@
 
 import assert from 'assert';
 
-import { IManagedHoverContentOrFactory } from '@vswork/ui/base/hover/hover.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { isDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ResolutionResult, ResultKind } from '@vswork/platform/keybinding/common/keybindingResolver.js';
-import { NullHoverService } from '@vswork/platform/tests/hover/browser/nullHoverService.js';
-import { MockKeybindingService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
+import { IManagedHoverContentOrFactory } from '@/ui/base/hover/hover.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { isDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ResolutionResult, ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
+import { NullHoverService } from '@web/editor/tests/platform/hover/browser/nullHoverService.js';
+import { MockKeybindingService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 import {
     IUserInteractionService,
     MockUserInteractionService
-} from '@vswork/platform/userInteraction/browser/userInteractionService.js';
+} from '@/vs/platform/userInteraction/browser/userInteractionService.js';
 import sinon from 'sinon';
 
 import {

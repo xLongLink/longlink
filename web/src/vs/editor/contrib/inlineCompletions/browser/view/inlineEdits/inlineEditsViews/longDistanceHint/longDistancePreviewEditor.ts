@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { n } from '@vswork/core/browser/dom.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { clamp } from '@vswork/core/common/numbers.js';
+import { n } from '@/vs/base/browser/dom.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { clamp } from '@/vs/base/common/numbers.js';
 import {
     autorun,
     constObservable,
@@ -13,8 +13,8 @@ import {
     IObservable,
     IReader,
     observableValue
-} from '@vswork/core/common/observable.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/base/common/observable.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { ObservableCodeEditor, observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';

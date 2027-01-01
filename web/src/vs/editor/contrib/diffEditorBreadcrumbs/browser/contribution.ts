@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { compareBy, numberComparator, reverseOrder } from '@vswork/core/common/arrays.js';
-import { handleAsync } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { compareBy, numberComparator, reverseOrder } from '@/vs/base/common/arrays.js';
+import { handleAsync } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorunWithStore,
     IReader,
     observableSignalFromEvent,
     observableValue
-} from '@vswork/core/common/observable.js';
+} from '@/vs/base/common/observable.js';
 
 import {
     HideUnchangedRegionsFeature,

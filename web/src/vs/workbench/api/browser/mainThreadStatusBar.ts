@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IManagedHoverTooltipMarkdownString } from '@vswork/ui/base/hover/hover.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { Disposable, DisposableMap, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeColor } from '@vswork/core/common/themables.js';
-import { Command } from '@vswork/editor/common/languages.js';
-import { IAccessibilityInformation } from '@vswork/platform/accessibility/common/accessibility.js';
+import { IManagedHoverTooltipMarkdownString } from '@/ui/base/hover/hover.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { Disposable, DisposableMap, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeColor } from '@/vs/base/common/themables.js';
+import { Command } from '@/vs/editor/common/languages.js';
+import { IAccessibilityInformation } from '@/vs/platform/accessibility/common/accessibility.js';
 
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import { IStatusbarEntry, StatusbarAlignment } from '@/vs/workbench/services/statusbar/browser/statusbar.js';

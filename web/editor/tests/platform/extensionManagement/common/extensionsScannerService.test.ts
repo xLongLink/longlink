@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { timeout } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { dirname, joinPath } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/virtualScheduling/index.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { dirname, joinPath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/virtualScheduling/index.js';
 
 import { INativeEnvironmentService } from '@/vs/platform/environment/common/environment.js';
 import { emptyExtensionMap } from '@/vs/platform/extensionManagement/common/extensionManagementUtil.js';

@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { Event } from '@vswork/core/common/event.js';
-import { isObject } from '@vswork/core/common/types.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Event } from '@/vs/base/common/event.js';
+import { isObject } from '@/vs/base/common/types.js';
 
 import { ApiResponse, BufferedApiRequestProvider } from '@/vs/platform/github/common/client/request.js';
 import { IGitHubClient } from '@/vs/platform/github/common/githubService.js';

@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@vswork/core/common/actions.js';
-import * as arrays from '@vswork/core/common/arrays.js';
-import { IntervalTimer, TimeoutTimer } from '@vswork/core/common/async.js';
-import { illegalState } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { IME } from '@vswork/core/common/ime.js';
-import { Keybinding, ResolvedChord, ResolvedKeybinding, SingleModifierChord } from '@vswork/core/common/keybindings.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import * as nls from '@vswork/core/nls.js';
+import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@/vs/base/common/actions.js';
+import * as arrays from '@/vs/base/common/arrays.js';
+import { IntervalTimer, TimeoutTimer } from '@/vs/base/common/async.js';
+import { illegalState } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { IME } from '@/vs/base/common/ime.js';
+import { Keybinding, ResolvedChord, ResolvedKeybinding, SingleModifierChord } from '@/vs/base/common/keybindings.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import * as nls from '@/vs/nls.js';
 
 import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 import { IContext, IContextKeyService, IContextKeyServiceTarget } from '@/vs/platform/contextkey/common/contextkey.js';

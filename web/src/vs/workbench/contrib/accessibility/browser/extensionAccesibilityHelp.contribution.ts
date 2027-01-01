@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { handleAsync } from '@vswork/core/common/errors.js';
-import { Disposable, DisposableMap, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ServicesAccessor } from '@vswork/editor/browser/editorExtensions.js';
-import { AccessibleViewType, ExtensionContentProvider } from '@vswork/platform/accessibility/browser/accessibleView.js';
-import { AccessibleViewRegistry } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+import { handleAsync } from '@/vs/base/common/errors.js';
+import { Disposable, DisposableMap, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { AccessibleViewType, ExtensionContentProvider } from '@/vs/platform/accessibility/browser/accessibleView.js';
+import { AccessibleViewRegistry } from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { FocusedViewContext } from '@/vs/workbench/common/contextkeys.js';
 import { Extensions, IViewDescriptor, IViewsRegistry } from '@/vs/workbench/common/views.js';

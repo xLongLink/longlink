@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isEqual } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IDiffEditor, isDiffEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { DiffEditorViewMode } from '@vswork/editor/common/config/editorOptions.js';
-import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IDiffEditor, isDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { DiffEditorViewMode } from '@/vs/editor/common/config/editorOptions.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { ActiveCustomEditorDiffCanToggleLayoutContext } from '@/vs/workbench/common/contextkeys.js';
 import {

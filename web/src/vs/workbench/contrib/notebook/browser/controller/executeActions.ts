@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { UriComponents } from '@vswork/core/common/uri.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { MenuId, MenuRegistry, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { UriComponents } from '@/vs/base/common/uri.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { MenuId, MenuRegistry, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';

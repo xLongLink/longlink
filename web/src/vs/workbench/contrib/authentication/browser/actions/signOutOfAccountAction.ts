@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import Severity from '@vswork/core/common/severity.js';
-import { localize } from '@vswork/core/nls.js';
-import { Action2 } from '@vswork/platform/actions/common/actions.js';
-import { IDefaultAccountService } from '@vswork/platform/defaultAccount/common/defaultAccount.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+import Severity from '@/vs/base/common/severity.js';
+import { localize } from '@/vs/nls.js';
+import { Action2 } from '@/vs/platform/actions/common/actions.js';
+import { IDefaultAccountService } from '@/vs/platform/defaultAccount/common/defaultAccount.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { IAuthenticationAccessService } from '@/vs/workbench/services/authentication/browser/authenticationAccessService.js';
 import { IAuthenticationUsageService } from '@/vs/workbench/services/authentication/browser/authenticationUsageService.js';

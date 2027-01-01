@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 import * as sinon from 'sinon';
 
 import { SyncDescriptor, SyncDescriptor0 } from '@/vs/platform/instantiation/common/descriptors.js';

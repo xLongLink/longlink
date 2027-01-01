@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { observableValue } from '@vswork/core/common/observable.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ExtensionLockQueue, IExtensionLockService } from '@vswork/platform/extensions/common/extensionLock.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
+import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { observableValue } from '@/vs/base/common/observable.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ExtensionLockQueue, IExtensionLockService } from '@/vs/platform/extensions/common/extensionLock.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
 
 import { MainThreadExtensionLocks } from '@/vs/workbench/api/browser/mainThreadExtensionLocks.js';
 import {

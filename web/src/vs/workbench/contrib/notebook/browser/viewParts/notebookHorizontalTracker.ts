@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addDisposableListener, EventType, getWindow } from '@vswork/core/browser/dom.js';
-import { IMouseWheelEvent } from '@vswork/core/browser/mouseEvent.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { isChrome, isMacintosh } from '@vswork/core/common/platform.js';
-import { CodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { addDisposableListener, EventType, getWindow } from '@/vs/base/browser/dom.js';
+import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { isChrome, isMacintosh } from '@/vs/base/common/platform.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
 
 import { INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 

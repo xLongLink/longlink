@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { isWindows } from '@vswork/core/common/platform.js';
-import { originalFSPath } from '@vswork/core/common/resources.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import { originalFSPath } from '@/vs/base/common/resources.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { getTerminalInternalOptions } from '@/vs/workbench/api/common/extHost.api.impl.js';
 import { nullExtensionDescription } from '@/vs/workbench/services/extensions/common/extensions.js';

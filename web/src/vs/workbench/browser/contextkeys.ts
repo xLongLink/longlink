@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isFullscreen, onDidChangeFullscreen } from '@vswork/core/browser/browser.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { isNative } from '@vswork/core/common/platform.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { isFullscreen, onDidChangeFullscreen } from '@/vs/base/browser/browser.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { isNative } from '@/vs/base/common/platform.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     IContextKey,
     IContextKeyService,
     setConstant as setConstantContextKey
-} from '@vswork/platform/contextkey/common/contextkey.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
 import {
     IsChromeOSContext,
     IsDevelopmentContext,
@@ -25,21 +25,21 @@ import {
     IsWebContext,
     IsWindowsContext,
     ProductQualityContext
-} from '@vswork/platform/contextkey/common/contextkeys.js';
-import { WebFileSystemAccess } from '@vswork/platform/files/browser/webFileSystemAccess.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { getRemoteName } from '@vswork/platform/remote/common/remoteHosts.js';
-import { getTitleBarStyle } from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/contextkey/common/contextkeys.js';
+import { WebFileSystemAccess } from '@/vs/platform/files/browser/webFileSystemAccess.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { getRemoteName } from '@/vs/platform/remote/common/remoteHosts.js';
+import { getTitleBarStyle } from '@/vs/platform/window/common/window.js';
 import {
     getVirtualWorkspaceScheme,
     hasVirtualWorkspaceContent
-} from '@vswork/platform/workspace/common/virtualWorkspace.js';
+} from '@/vs/platform/workspace/common/virtualWorkspace.js';
 import {
     isTemporaryWorkspace,
     IWorkspaceContextService,
     WorkbenchMode,
     WorkbenchState
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 
 import {
     ActiveEditorGroupEmptyContext,

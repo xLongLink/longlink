@@ -3,39 +3,39 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { HierarchicalKind } from '@vswork/core/common/hierarchicalKind.js';
-import { createCommandUri } from '@vswork/core/common/htmlContent.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import * as strings from '@vswork/core/common/strings.js';
-import { localize } from '@vswork/core/nls.js';
-import { IActiveCodeEditor, isCodeEditor, isDiffEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { trimTrailingWhitespace } from '@vswork/editor/common/commands/trimTrailingWhitespaceCommand.js';
-import { EditOperation } from '@vswork/editor/common/core/editOperation.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { Selection } from '@vswork/editor/common/core/selection.js';
-import { CodeActionProvider, CodeActionTriggerType } from '@vswork/editor/common/languages.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { HierarchicalKind } from '@/vs/base/common/hierarchicalKind.js';
+import { createCommandUri } from '@/vs/base/common/htmlContent.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import * as strings from '@/vs/base/common/strings.js';
+import { localize } from '@/vs/nls.js';
+import { IActiveCodeEditor, isCodeEditor, isDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { trimTrailingWhitespace } from '@/vs/editor/common/commands/trimTrailingWhitespaceCommand.js';
+import { EditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { CodeActionProvider, CodeActionTriggerType } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
 import {
     applyCodeAction,
     ApplyCodeActionReason,
     getCodeActions
-} from '@vswork/editor/contrib/codeAction/browser/codeAction.js';
-import { CodeActionKind, CodeActionTriggerSource } from '@vswork/editor/contrib/codeAction/common/types.js';
+} from '@/vs/editor/contrib/codeAction/browser/codeAction.js';
+import { CodeActionKind, CodeActionTriggerSource } from '@/vs/editor/contrib/codeAction/common/types.js';
 import {
     formatDocumentRangesWithSelectedProvider,
     formatDocumentWithSelectedProvider,
     FormattingMode
-} from '@vswork/editor/contrib/format/browser/format.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IProgress, IProgressStep, Progress } from '@vswork/platform/progress/common/progress.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/editor/contrib/format/browser/format.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IProgress, IProgressStep, Progress } from '@/vs/platform/progress/common/progress.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { SideBySideEditor } from '@/vs/workbench/browser/parts/editor/sideBySideEditor.js';
 import {

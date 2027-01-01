@@ -3,28 +3,28 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesceInPlace } from '@vswork/core/common/arrays.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { extUri } from '@vswork/core/common/resources.js';
-import { MicrotaskDelay } from '@vswork/core/common/symbols.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { localize } from '@vswork/core/nls.js';
-import { ResourceEdit, ResourceFileEdit, ResourceTextEdit } from '@vswork/editor/browser/services/bulkEditService.js';
-import { EditOperation, ISingleEditOperation } from '@vswork/editor/common/core/editOperation.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { WorkspaceEditMetadata } from '@vswork/editor/common/languages.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { createTextBufferFactoryFromSnapshot } from '@vswork/editor/common/model/textModel.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ITextModelContentProvider, ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+import { coalesceInPlace } from '@/vs/base/common/arrays.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { extUri } from '@/vs/base/common/resources.js';
+import { MicrotaskDelay } from '@/vs/base/common/symbols.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { localize } from '@/vs/nls.js';
+import { ResourceEdit, ResourceFileEdit, ResourceTextEdit } from '@/vs/editor/browser/services/bulkEditService.js';
+import { EditOperation, ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { WorkspaceEditMetadata } from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { createTextBufferFactoryFromSnapshot } from '@/vs/editor/common/model/textModel.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ITextModelContentProvider, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { ConflictDetector } from '@/vs/workbench/contrib/bulkEdit/browser/conflicts.js';
 

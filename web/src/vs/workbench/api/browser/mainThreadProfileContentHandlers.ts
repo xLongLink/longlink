@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Disposable, DisposableMap, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { revive } from '@vswork/core/common/marshalling.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Disposable, DisposableMap, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { revive } from '@/vs/base/common/marshalling.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {

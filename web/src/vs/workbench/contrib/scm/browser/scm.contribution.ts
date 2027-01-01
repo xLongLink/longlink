@@ -3,31 +3,31 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getActiveElement, isActiveElement } from '@vswork/core/browser/dom.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { EditorContextKeys } from '@vswork/editor/common/editorContextKeys.js';
-import { ModesRegistry } from '@vswork/editor/common/languages/modesRegistry.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { InlineCompletionContextKeys } from '@vswork/editor/contrib/inlineCompletions/browser/controller/inlineCompletionContextKeys.js';
-import { Context as SuggestContext } from '@vswork/editor/contrib/suggest/browser/suggest.js';
-import { AccessibleViewRegistry } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
-import { MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { CommandsRegistry, ICommandService } from '@vswork/platform/commands/common/commands.js';
+import { getActiveElement, isActiveElement } from '@/vs/base/browser/dom.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { ModesRegistry } from '@/vs/editor/common/languages/modesRegistry.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { InlineCompletionContextKeys } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionContextKeys.js';
+import { Context as SuggestContext } from '@/vs/editor/contrib/suggest/browser/suggest.js';
+import { AccessibleViewRegistry } from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
+import { MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
 import {
     ConfigurationScope,
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { ContextKeyExpr, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingsRegistry, KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { IListService, WorkbenchList } from '@vswork/platform/list/browser/listService.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { ContextKeyExpr, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingsRegistry, KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { IListService, WorkbenchList } from '@/vs/platform/list/browser/listService.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
 
 import { RemoteNameContext } from '@/vs/workbench/common/contextkeys.js';
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';

@@ -3,38 +3,38 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { toFormattedString } from '@vswork/core/common/jsonFormatter.js';
-import { IJSONSchema, IJSONSchemaMap } from '@vswork/core/common/jsonSchema.js';
-import { Disposable, DisposableStore, dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { parse } from '@vswork/core/common/marshalling.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { extname, isEqual } from '@vswork/core/common/resources.js';
-import { assertType } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { ILanguageSelection, ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { ITextBufferFactory, ITextModel } from '@vswork/editor/common/model.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ITextModelContentProvider, ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { toFormattedString } from '@/vs/base/common/jsonFormatter.js';
+import { IJSONSchema, IJSONSchemaMap } from '@/vs/base/common/jsonSchema.js';
+import { Disposable, DisposableStore, dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { parse } from '@/vs/base/common/marshalling.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { extname, isEqual } from '@/vs/base/common/resources.js';
+import { assertType } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { ILanguageSelection, ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ITextBufferFactory, ITextModel } from '@/vs/editor/common/model.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ITextModelContentProvider, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     Extensions,
     IConfigurationPropertySchema,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { IResourceEditorInput } from '@vswork/platform/editor/common/editor.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import {
     Extensions as JSONExtensions,
     IJSONContributionRegistry
-} from '@vswork/platform/jsonschemas/common/jsonContributionRegistry.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
+} from '@/vs/platform/jsonschemas/common/jsonContributionRegistry.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IUndoRedoService } from '@/vs/platform/undoRedo/common/undoRedo.js';
 
 import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
 import {
@@ -127,14 +127,14 @@ import '@/vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebo
 // Diff Editor Contribution
 import '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffActions.js';
 
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
 // Services
-import { editorOptionsRegistry } from '@vswork/editor/common/config/editorOptions.js';
-import { NotebookInfo } from '@vswork/editor/common/languageFeatureRegistry.js';
-import { PLAINTEXT_LANGUAGE_ID } from '@vswork/editor/common/languages/modesRegistry.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { AccessibleViewRegistry } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
-import product from '@vswork/platform/product/common/product.js';
+import { editorOptionsRegistry } from '@/vs/editor/common/config/editorOptions.js';
+import { NotebookInfo } from '@/vs/editor/common/languageFeatureRegistry.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { AccessibleViewRegistry } from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
+import product from '@/vs/platform/product/common/product.js';
 
 import { COMMENTEDITOR_DECORATION_KEY } from '@/vs/workbench/contrib/comments/browser/commentReply.js';
 import { DefaultFormatter } from '@/vs/workbench/contrib/format/browser/formatActionsMultiple.js';

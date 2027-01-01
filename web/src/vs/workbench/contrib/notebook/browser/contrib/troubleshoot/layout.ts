@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { n } from '@vswork/core/browser/dom.js';
-import { Disposable, DisposableStore, dispose, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { localize2 } from '@vswork/core/nls.js';
-import { Categories } from '@vswork/platform/action/common/actionCommonCategories.js';
-import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+import { n } from '@/vs/base/browser/dom.js';
+import { Disposable, DisposableStore, dispose, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { localize2 } from '@/vs/nls.js';
+import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
+import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { CellStatusbarAlignment, INotebookCellStatusBarItem } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';

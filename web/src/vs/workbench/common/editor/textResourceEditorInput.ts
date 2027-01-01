@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { IReference } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { createTextBufferFactory } from '@vswork/editor/common/model/textModel.js';
-import { ITextEditorModel, ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IReference } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { createTextBufferFactory } from '@/vs/editor/common/model/textModel.js';
+import { ITextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
 
 import { ICustomEditorLabelService } from '@/vs/workbench/services/editor/common/customEditorLabelService.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';

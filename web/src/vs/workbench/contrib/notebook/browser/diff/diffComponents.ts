@@ -3,41 +3,41 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { renderIcon, renderLabelWithIcons } from '@vswork/ui/base/iconLabel/iconLabels.js';
-import { ToolBar } from '@vswork/ui/base/toolbar/toolbar.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { localize } from '@vswork/core/nls.js';
-import { EditorExtensionsRegistry } from '@vswork/editor/browser/editorExtensions.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { renderIcon, renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
+import { ToolBar } from '@/ui/base/toolbar/toolbar.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { localize } from '@/vs/nls.js';
+import { EditorExtensionsRegistry } from '@/vs/editor/browser/editorExtensions.js';
 import {
     CodeEditorWidget,
     ICodeEditorWidgetOptions
-} from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { DiffEditorWidget } from '@vswork/editor/browser/widget/diffEditor/diffEditorWidget.js';
-import { IDiffEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
-import * as editorCommon from '@vswork/editor/common/editorCommon.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { ContextMenuController } from '@vswork/editor/contrib/contextmenu/browser/contextmenu.js';
-import { SuggestController } from '@vswork/editor/contrib/suggest/browser/suggestController.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { getFlatActionBarActions } from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { WorkbenchToolBar } from '@vswork/platform/actions/browser/toolbar.js';
-import { IMenu, IMenuService, MenuId, MenuItemAction } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { DiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
+import { IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import * as editorCommon from '@/vs/editor/common/editorCommon.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { ContextMenuController } from '@/vs/editor/contrib/contextmenu/browser/contextmenu.js';
+import { SuggestController } from '@/vs/editor/contrib/suggest/browser/suggestController.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { getFlatActionBarActions } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { WorkbenchToolBar } from '@/vs/platform/actions/browser/toolbar.js';
+import { IMenu, IMenuService, MenuId, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 import { MenuPreventer } from '@/vs/workbench/contrib/codeEditor/browser/menuPreventer.js';

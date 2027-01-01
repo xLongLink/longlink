@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import * as path from '@vswork/core/common/path.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import * as path from '@/vs/base/common/path.js';
 import {
     ExtensionIdentifier,
     ExtensionIdentifierMap,
     ExtensionIdentifierSet,
     IExtensionDescription
-} from '@vswork/platform/extensions/common/extensions.js';
+} from '@/vs/platform/extensions/common/extensions.js';
 
 export class DeltaExtensionsResult {
     constructor(

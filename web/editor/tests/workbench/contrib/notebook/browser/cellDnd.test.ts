@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { performCellDropEdits } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellDnd.js';
 import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';

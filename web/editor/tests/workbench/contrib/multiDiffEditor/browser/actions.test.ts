@@ -5,19 +5,19 @@
 
 import * as assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { constObservable } from '@vswork/core/common/observable.js';
-import { hasKey } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ILanguageSelection, ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { isISubmenuItem, MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { constObservable } from '@/vs/base/common/observable.js';
+import { hasKey } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ILanguageSelection, ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { isISubmenuItem, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import {
     OpenMultiDiffEditorLayoutDebugAction,

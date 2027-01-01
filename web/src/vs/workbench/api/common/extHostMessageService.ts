@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import Severity from '@vswork/core/common/severity.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import Severity from '@/vs/base/common/severity.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
 import { checkProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';

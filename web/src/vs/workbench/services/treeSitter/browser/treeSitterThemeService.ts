@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { derived, IObservable, IReader, observableFromEvent } from '@vswork/core/common/observable.js';
-import { ITreeSitterThemeService } from '@vswork/editor/common/services/treeSitter/treeSitterThemeService.js';
+import { derived, IObservable, IReader, observableFromEvent } from '@/vs/base/common/observable.js';
+import { ITreeSitterThemeService } from '@/vs/editor/common/services/treeSitter/treeSitterThemeService.js';
 
 import { ColorThemeData, findMetadata } from '@/vs/workbench/services/themes/common/colorThemeData.js';
 import { IWorkbenchThemeService } from '@/vs/workbench/services/themes/common/workbenchThemeService.js';

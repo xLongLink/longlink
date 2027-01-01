@@ -3,40 +3,40 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getWindowById } from '@vswork/core/browser/dom.js';
-import { CodeWindow } from '@vswork/core/browser/window.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { template } from '@vswork/core/common/labels.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isMacintosh, isNative, isWeb, isWindows } from '@vswork/core/common/platform.js';
-import { basename, dirname } from '@vswork/core/common/resources.js';
-import { trim } from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ICodeEditor, isCodeEditor, isDiffEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
+import { getWindowById } from '@/vs/base/browser/dom.js';
+import { CodeWindow } from '@/vs/base/browser/window.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { template } from '@/vs/base/common/labels.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isMacintosh, isNative, isWeb, isWindows } from '@/vs/base/common/platform.js';
+import { basename, dirname } from '@/vs/base/common/resources.js';
+import { trim } from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ICodeEditor, isCodeEditor, isDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService,
     isConfigured
-} from '@vswork/platform/configuration/common/configuration.js';
+} from '@/vs/platform/configuration/common/configuration.js';
 import {
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ILabelService, Verbosity as LabelVerbosity } from '@vswork/platform/label/common/label.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IWorkspaceFolderLocationService } from '@vswork/platform/workspace/common/folderLocations.js';
-import { getVirtualWorkspaceLocation } from '@vswork/platform/workspace/common/virtualWorkspace.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ILabelService, Verbosity as LabelVerbosity } from '@/vs/platform/label/common/label.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IWorkspaceFolderLocationService } from '@/vs/platform/workspace/common/folderLocations.js';
+import { getVirtualWorkspaceLocation } from '@/vs/platform/workspace/common/virtualWorkspace.js';
 import {
     IWorkspaceContextService,
     IWorkspaceFolder,
     WorkbenchState
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 
 import { EditorResourceAccessor, SideBySideEditor, Verbosity } from '@/vs/workbench/common/editor.js';
 import { IDecorationsService } from '@/vs/workbench/services/decorations/common/decorations.js';

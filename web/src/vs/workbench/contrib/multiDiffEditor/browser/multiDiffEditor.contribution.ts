@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { localize } from '@vswork/core/nls.js';
-import { registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+import { localize } from '@/vs/nls.js';
+import { registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';

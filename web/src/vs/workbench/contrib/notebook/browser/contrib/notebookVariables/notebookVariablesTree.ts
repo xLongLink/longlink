@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { IListVirtualDelegate } from '@vswork/ui/base/list/list.js';
-import { IListAccessibilityProvider } from '@vswork/ui/base/list/listWidget.js';
-import { ITreeNode, ITreeRenderer } from '@vswork/ui/base/tree/tree.js';
-import { FuzzyScore } from '@vswork/core/common/filters.js';
-import { observableValue } from '@vswork/core/common/observable.js';
-import { ILocalizedString, localize, localize2 } from '@vswork/core/nls.js';
-import { WorkbenchObjectTree } from '@vswork/platform/list/browser/listService.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
+import { ITreeNode, ITreeRenderer } from '@/ui/base/tree/tree.js';
+import { FuzzyScore } from '@/vs/base/common/filters.js';
+import { observableValue } from '@/vs/base/common/observable.js';
+import { ILocalizedString, localize, localize2 } from '@/vs/nls.js';
+import { WorkbenchObjectTree } from '@/vs/platform/list/browser/listService.js';
 
 import { INotebookVariableElement } from '@/vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariablesDataSource.js';
 

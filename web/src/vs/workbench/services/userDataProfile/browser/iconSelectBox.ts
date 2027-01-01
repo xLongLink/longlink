@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
-import { IconSelectBox, IIconSelectBoxOptions } from '@vswork/ui/base/icons/iconSelectBox.js';
-import { toAction } from '@vswork/core/common/actions.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { codiconSearchTerms } from '@vswork/core/common/codiconsMetadata.js';
-import { getCodiconFontCharacters } from '@vswork/core/common/codiconsUtil.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { getIconRegistry } from '@vswork/platform/theme/common/iconRegistry.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
+import { IconSelectBox, IIconSelectBoxOptions } from '@/ui/base/icons/iconSelectBox.js';
+import { toAction } from '@/vs/base/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { codiconSearchTerms } from '@/vs/base/common/codiconsMetadata.js';
+import { getCodiconFontCharacters } from '@/vs/base/common/codiconsUtil.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { getIconRegistry } from '@/vs/platform/theme/common/iconRegistry.js';
 import '@/vs/workbench/services/userDataProfile/browser/iconSelectBox.css';
 
 export const WorkbenchIconSelectBoxFocusContextKey = new RawContextKey<boolean>('iconSelectBoxFocus', false);

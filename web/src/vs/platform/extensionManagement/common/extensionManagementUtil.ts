@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getErrorMessage } from '@vswork/core/common/errors.js';
-import { IMarkdownString, MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { isLinux, platform } from '@vswork/core/common/platform.js';
-import { arch } from '@vswork/core/common/process.js';
-import { compareIgnoreCase } from '@vswork/core/common/strings.js';
-import { isString } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
+import { getErrorMessage } from '@/vs/base/common/errors.js';
+import { IMarkdownString, MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { isLinux, platform } from '@/vs/base/common/platform.js';
+import { arch } from '@/vs/base/common/process.js';
+import { compareIgnoreCase } from '@/vs/base/common/strings.js';
+import { isString } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
 
 import {
     ExtensionIdentifier,

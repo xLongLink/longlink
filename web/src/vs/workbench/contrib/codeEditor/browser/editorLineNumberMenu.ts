@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IAction, Separator } from '@vswork/core/common/actions.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { isMacintosh } from '@vswork/core/common/platform.js';
-import { ICodeEditor, IEditorMouseEvent, MouseTargetType } from '@vswork/editor/browser/editorBrowser.js';
+import { IAction, Separator } from '@/vs/base/common/actions.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
+import { ICodeEditor, IEditorMouseEvent, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorContributionInstantiation,
     registerEditorContribution
-} from '@vswork/editor/browser/editorExtensions.js';
-import { IEditorContribution } from '@vswork/editor/common/editorCommon.js';
-import { IMenuService, MenuId, MenuItemAction, SubmenuItemAction } from '@vswork/platform/actions/common/actions.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { TextEditorSelectionSource } from '@vswork/platform/editor/common/editor.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { IMenuService, MenuId, MenuItemAction, SubmenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { TextEditorSelectionSource } from '@/vs/platform/editor/common/editor.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 export interface IGutterActionsGenerator {
     (

@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { AnimatedValue, easeOutCubic, ObservableAnimatedValue } from '@vswork/core/browser/animatedValue.js';
-import { mapFindFirst } from '@vswork/core/common/arraysFind.js';
-import { IDefaultAccount } from '@vswork/core/common/defaultAccount.js';
-import { arrayEqualsC } from '@vswork/core/common/equals.js';
-import { BugIndicatingError, onUnexpectedError, onUnexpectedExternalError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
+import { AnimatedValue, easeOutCubic, ObservableAnimatedValue } from '@/vs/base/browser/animatedValue.js';
+import { mapFindFirst } from '@/vs/base/common/arraysFind.js';
+import { IDefaultAccount } from '@/vs/base/common/defaultAccount.js';
+import { arrayEqualsC } from '@/vs/base/common/equals.js';
+import { BugIndicatingError, onUnexpectedError, onUnexpectedExternalError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
 import {
     autorun,
     constObservable,
@@ -28,15 +28,15 @@ import {
     recomputeInitiallyAndOnChange,
     subtransaction,
     transaction
-} from '@vswork/core/common/observable.js';
-import { firstNonWhitespaceIndex } from '@vswork/core/common/strings.js';
-import { isDefined } from '@vswork/core/common/types.js';
-import { isUriComponents, URI } from '@vswork/core/common/uri.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IDefaultAccountService } from '@vswork/platform/defaultAccount/common/defaultAccount.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import product from '@vswork/platform/product/common/product.js';
+} from '@/vs/base/common/observable.js';
+import { firstNonWhitespaceIndex } from '@/vs/base/common/strings.js';
+import { isDefined } from '@/vs/base/common/types.js';
+import { isUriComponents, URI } from '@/vs/base/common/uri.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IDefaultAccountService } from '@/vs/platform/defaultAccount/common/defaultAccount.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import product from '@/vs/platform/product/common/product.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';

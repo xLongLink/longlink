@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
+import { asPromise, DeferredPromise } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
 import {
     CancellationError,
     errorHandler,
     isCancellationError,
     setUnexpectedErrorHandler
-} from '@vswork/core/common/errors.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+} from '@/vs/base/common/errors.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import { Range } from '@/vs/editor/common/core/range.js';
 import { IDocumentDiff, IDocumentDiffProviderOptions } from '@/vs/editor/common/diff/documentDiffProvider.js';

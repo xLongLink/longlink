@@ -3,38 +3,38 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/browser/parts/editor/media/editorplaceholder.css';
-import { $, clearNode, Dimension, EventHelper, size } from '@vswork/core/browser/dom.js';
-import { ButtonBar } from '@vswork/ui/base/button/button.js';
-import { SimpleIconLabel } from '@vswork/ui/base/iconLabel/simpleIconLabel.js';
-import { DomScrollableElement } from '@vswork/ui/base/scrollbar/scrollableElement.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { toErrorMessage } from '@vswork/core/common/errorMessage.js';
-import { DisposableStore, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { ScrollbarVisibility } from '@vswork/core/common/scrollable.js';
-import Severity from '@vswork/core/common/severity.js';
-import { truncate } from '@vswork/core/common/strings.js';
-import { assertReturnsAllDefined } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { EditorOpenSource, IEditorOptions } from '@vswork/platform/editor/common/editor.js';
+import { $, clearNode, Dimension, EventHelper, size } from '@/vs/base/browser/dom.js';
+import { ButtonBar } from '@/ui/base/button/button.js';
+import { SimpleIconLabel } from '@/ui/base/iconLabel/simpleIconLabel.js';
+import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
+import { DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
+import Severity from '@/vs/base/common/severity.js';
+import { truncate } from '@/vs/base/common/strings.js';
+import { assertReturnsAllDefined } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { EditorOpenSource, IEditorOptions } from '@/vs/platform/editor/common/editor.js';
 import {
     FileChangeType,
     FileOperationError,
     FileOperationResult,
     IFileService
-} from '@vswork/platform/files/common/files.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { defaultButtonStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/files/common/files.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { defaultButtonStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 import {
     isSingleFolderWorkspaceIdentifier,
     IWorkspaceContextService,
     toWorkspaceIdentifier
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 
 import { IEditorOpenContext, isEditorOpenError } from '@/vs/workbench/common/editor.js';
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';

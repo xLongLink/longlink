@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IHeaders } from '@vswork/core/parts/request/common/request.js';
+import { IHeaders } from '@/vs/base/parts/request/common/request.js';
 
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';

@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { LengthEdit, LengthReplacement } from '@vswork/editor/common/core/edits/lengthEdit.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { LengthEdit, LengthReplacement } from '@/vs/editor/common/core/edits/lengthEdit.js';
 
 import { MonotonousIndexTransformer } from '@/vs/workbench/services/textMate/browser/indexTransformer.js';
 

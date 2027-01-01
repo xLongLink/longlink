@@ -3,33 +3,33 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
+import { asPromise } from '@/vs/base/common/async.js';
 import {
     bufferToReadable,
     bufferToStream,
     VSBuffer,
     VSBufferReadable,
     VSBufferReadableStream
-} from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { getCharContainingOffset } from '@vswork/core/common/strings.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureValidWordDefinition } from '@vswork/editor/common/core/wordHelper.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { createTextBufferFactory, createTextBufferFactoryFromStream } from '@vswork/editor/common/model/textModel.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ITextEditorModel } from '@vswork/editor/common/services/resolverService.js';
+} from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { getCharContainingOffset } from '@/vs/base/common/strings.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureValidWordDefinition } from '@/vs/editor/common/core/wordHelper.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { createTextBufferFactory, createTextBufferFactoryFromStream } from '@/vs/editor/common/model/textModel.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ITextEditorModel } from '@/vs/editor/common/services/resolverService.js';
 import {
     ITextResourceConfigurationChangeEvent,
     ITextResourceConfigurationService
-} from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { IModelContentChangedEvent } from '@vswork/editor/common/textModelEvents.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
+} from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { IModelContentChangedEvent } from '@/vs/editor/common/textModelEvents.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
 
 import { ISaveOptions, UntitledTextEditorOrigin } from '@/vs/workbench/common/editor.js';
 import { BaseTextEditorModel } from '@/vs/workbench/common/editor/textEditorModel.js';

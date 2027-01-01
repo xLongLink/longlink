@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { MarshalledId } from '@vswork/core/common/marshallingIds.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { Range } from '@vswork/editor/common/core/range.js';
+import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { Range } from '@/vs/editor/common/core/range.js';
 
 import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
 import { buildTestUri, TestUriType } from '@/vs/workbench/contrib/testing/common/testingUri.js';

@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Action, IAction, IActionRunner } from '@vswork/core/common/actions.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import * as nls from '@vswork/core/nls.js';
-import { IContextMenuProvider } from '@vswork/core/browser/contextmenu.js';
-import { $, addDisposableListener, append, EventType, h } from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
+import { Action, IAction, IActionRunner } from '@/vs/base/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import * as nls from '@/vs/nls.js';
+import { IContextMenuProvider } from '@/vs/base/browser/contextmenu.js';
+import { $, addDisposableListener, append, EventType, h } from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
 import { IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
 import {
     ActionViewItem,

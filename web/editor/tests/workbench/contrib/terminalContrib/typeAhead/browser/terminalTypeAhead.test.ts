@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { importAMDNodeModule } from '@vswork/core/amdX.js';
-import { timeout } from '@vswork/core/common/async.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { isString } from '@vswork/core/common/types.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { Random } from '@vswork/editor/tests/common/core/random.js';
-import { IConfigurationChangeEvent } from '@vswork/platform/configuration/common/configuration.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+import { importAMDNodeModule } from '@/vs/amdX.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isString } from '@/vs/base/common/types.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { Random } from '@web/editor/tests/editor/common/core/random.js';
+import { IConfigurationChangeEvent } from '@/vs/platform/configuration/common/configuration.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 import type { IBuffer, Terminal } from '@xterm/xterm';
 import { SinonStub, stub, useFakeTimers } from 'sinon';
 

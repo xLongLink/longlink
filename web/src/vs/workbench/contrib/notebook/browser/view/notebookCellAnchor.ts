@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IListView } from '@vswork/ui/base/list/listView.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ScrollEvent } from '@vswork/core/common/scrollable.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { IListView } from '@/ui/base/list/listView.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ScrollEvent } from '@/vs/base/common/scrollable.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 
 import { CellKind, NotebookCellExecutionState, NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';

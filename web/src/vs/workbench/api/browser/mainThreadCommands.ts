@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { DisposableMap, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { revive } from '@vswork/core/common/marshalling.js';
-import { isString } from '@vswork/core/common/types.js';
-import { CommandsRegistry, ICommandMetadata, ICommandService } from '@vswork/platform/commands/common/commands.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { DisposableMap, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { revive } from '@/vs/base/common/marshalling.js';
+import { isString } from '@/vs/base/common/types.js';
+import { CommandsRegistry, ICommandMetadata, ICommandService } from '@/vs/platform/commands/common/commands.js';
 
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';

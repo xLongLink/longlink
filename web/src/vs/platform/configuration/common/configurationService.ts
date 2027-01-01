@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { distinct, equals as arrayEquals } from '@vswork/core/common/arrays.js';
-import { Queue, RunOnceScheduler } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { JSONPath, parse, ParseError } from '@vswork/core/common/json.js';
-import { applyEdits, setProperty } from '@vswork/core/common/jsonEdit.js';
-import { Edit, FormattingOptions } from '@vswork/core/common/jsonFormatter.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { equals } from '@vswork/core/common/objects.js';
-import { OperatingSystem, OS } from '@vswork/core/common/platform.js';
-import { extUriBiasedIgnorePathCase } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { distinct, equals as arrayEquals } from '@/vs/base/common/arrays.js';
+import { Queue, RunOnceScheduler } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { JSONPath, parse, ParseError } from '@/vs/base/common/json.js';
+import { applyEdits, setProperty } from '@/vs/base/common/jsonEdit.js';
+import { Edit, FormattingOptions } from '@/vs/base/common/jsonFormatter.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { equals } from '@/vs/base/common/objects.js';
+import { OperatingSystem, OS } from '@/vs/base/common/platform.js';
+import { extUriBiasedIgnorePathCase } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { FileOperationError, FileOperationResult, IFileService } from '@/vs/platform/files/common/files.js';
 import { ILogService } from '@/vs/platform/log/common/log.js';

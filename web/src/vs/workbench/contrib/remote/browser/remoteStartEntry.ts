@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@vswork/core/common/actions.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import * as nls from '@vswork/core/nls.js';
-import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IExtensionManagementService } from '@vswork/platform/extensionManagement/common/extensionManagement.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@/vs/base/common/actions.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import * as nls from '@/vs/nls.js';
+import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IExtensionManagementService } from '@/vs/platform/extensionManagement/common/extensionManagement.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { IWorkbenchExtensionEnablementService } from '@/vs/workbench/services/extensionManagement/common/extensionManagement.js';

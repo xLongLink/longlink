@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { createFastDomNode } from '@vswork/core/browser/fastDomNode.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { TestColorTheme } from '@vswork/platform/tests/theme/common/testThemeService.js';
+import { createFastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { TestColorTheme } from '@web/editor/tests/platform/theme/common/testThemeService.js';
 
 import {
     HorizontalPosition,

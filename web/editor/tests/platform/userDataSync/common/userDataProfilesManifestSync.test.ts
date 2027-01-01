@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 import { isSyncData } from '@/vs/platform/userDataSync/common/abstractSynchronizer.js';

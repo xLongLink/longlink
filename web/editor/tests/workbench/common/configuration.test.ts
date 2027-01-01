@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { Event } from '@vswork/core/common/event.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { Event } from '@/vs/base/common/event.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     ConfigurationTarget,
     IConfigurationOverrides,
     IConfigurationValue
-} from '@vswork/platform/configuration/common/configuration.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { testIWorkspace } from '@vswork/platform/tests/workspace/common/testWorkspace.js';
-import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/configuration/common/configuration.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { testIWorkspace } from '@web/editor/tests/platform/workspace/common/testWorkspace.js';
+import { IWorkspaceContextService, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
 
 import {
     ConfigurationKeyValuePairs,

@@ -10,16 +10,16 @@ import {
     DisposableResizeObserver,
     EventType,
     getWindow
-} from '@vswork/core/browser/dom.js';
-import { Button } from '@vswork/ui/base/button/button.js';
-import { renderIcon } from '@vswork/ui/base/iconLabel/iconLabels.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { equals } from '@vswork/core/common/arrays.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
-import { defaultButtonStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
+} from '@/vs/base/browser/dom.js';
+import { Button } from '@/ui/base/button/button.js';
+import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
+import { defaultButtonStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 import '@/vs/workbench/contrib/screenshotTool/browser/media/screenshotAnnotation.css';
 
 const enum AnnotationTool {

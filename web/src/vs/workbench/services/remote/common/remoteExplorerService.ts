@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { createDecorator, IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { TunnelInformation, TunnelPrivacy } from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { ITunnelService, RemoteTunnel, TunnelProtocol } from '@vswork/platform/tunnel/common/tunnel.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { createDecorator, IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { TunnelInformation, TunnelPrivacy } from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ITunnelService, RemoteTunnel, TunnelProtocol } from '@/vs/platform/tunnel/common/tunnel.js';
 
 import { IEditableData } from '@/vs/workbench/common/views.js';
 import { ExtensionsRegistry, IExtensionPointUser } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';

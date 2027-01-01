@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { $, append } from '@vswork/core/browser/dom.js';
-import { IconLabel } from '@vswork/ui/base/iconLabel/iconLabel.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { FileAccess } from '@vswork/core/common/network.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { getIconClasses } from '@vswork/editor/common/services/getIconClasses.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { IExtensionResourceLoaderService } from '@vswork/platform/extensionResourceLoader/common/extensionResourceLoader.js';
+import { $, append } from '@/vs/base/browser/dom.js';
+import { IconLabel } from '@/ui/base/iconLabel/iconLabel.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { FileAccess } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { getIconClasses } from '@/vs/editor/common/services/getIconClasses.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { IExtensionResourceLoaderService } from '@/vs/platform/extensionResourceLoader/common/extensionResourceLoader.js';
 
 import { FileIconThemeData, FileIconThemeLoader } from '@/vs/workbench/services/themes/browser/fileIconThemeData.js';
 import { isThemeObject } from '@/vs/workbench/services/themes/common/workbenchThemeService.js';

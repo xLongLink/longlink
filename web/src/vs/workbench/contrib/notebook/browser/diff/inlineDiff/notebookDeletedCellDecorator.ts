@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { createTrustedTypesPolicy } from '@vswork/core/browser/trustedTypes.js';
-import { IActionViewItemProvider } from '@vswork/ui/base/actionbar/actionbar.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, DisposableStore, dispose, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { splitLines } from '@vswork/core/common/strings.js';
-import { EditorOption } from '@vswork/editor/common/config/editorOptions.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { tokenizeToString } from '@vswork/editor/common/languages/textToHtmlTokenizer.js';
-import { HiddenItemStrategy, MenuWorkbenchToolBar } from '@vswork/platform/actions/browser/toolbar.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { createTrustedTypesPolicy } from '@/vs/base/browser/trustedTypes.js';
+import { IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, DisposableStore, dispose, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { splitLines } from '@/vs/base/common/strings.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { tokenizeToString } from '@/vs/editor/common/languages/textToHtmlTokenizer.js';
+import { HiddenItemStrategy, MenuWorkbenchToolBar } from '@/vs/platform/actions/browser/toolbar.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
 
 import { overviewRulerDeletedForeground } from '@/vs/workbench/contrib/scm/common/quickDiff.js';
 import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';

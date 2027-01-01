@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { clamp } from '@vswork/core/common/numbers.js';
+import { clamp } from '@/vs/base/common/numbers.js';
 
 /** Room kept between an automatically placed widget and the edges of the editor or other widgets. */
 export const EDGE_MARGIN = 8;

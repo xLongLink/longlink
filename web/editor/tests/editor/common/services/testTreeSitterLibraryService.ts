@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import type { Language, Parser, Query } from '@vscode/tree-sitter-wasm';
-import { IReader } from '@vswork/core/common/observable.js';
+import { IReader } from '@/vs/base/common/observable.js';
 
 import { ITreeSitterLibraryService } from '@/vs/editor/common/services/treeSitter/treeSitterLibraryService.js';
 

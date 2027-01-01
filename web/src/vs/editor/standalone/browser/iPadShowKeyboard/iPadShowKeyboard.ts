@@ -4,9 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/editor/standalone/browser/iPadShowKeyboard/iPadShowKeyboard.css';
-import * as dom from '@vswork/core/browser/dom.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { isIOS } from '@vswork/core/common/platform.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { isIOS } from '@/vs/base/common/platform.js';
 
 import {
     ICodeEditor,

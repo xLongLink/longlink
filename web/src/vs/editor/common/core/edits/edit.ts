@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { sumBy } from '@vswork/core/common/arrays.js';
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
+import { sumBy } from '@/vs/base/common/arrays.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
 
 import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
 

@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { language } from '@vswork/core/common/platform.js';
-import { localize } from '@vswork/core/nls.js';
-import { RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { language } from '@/vs/base/common/platform.js';
+import { localize } from '@/vs/nls.js';
+import { RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export const ISpeechService = createDecorator<ISpeechService>('speechService');
 

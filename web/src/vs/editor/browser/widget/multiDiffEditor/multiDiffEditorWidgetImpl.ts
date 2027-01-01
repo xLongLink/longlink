@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dimension, h } from '@vswork/core/browser/dom.js';
-import { CancellationToken, cancelOnDispose } from '@vswork/core/common/cancellation.js';
-import { arrayEqualsC } from '@vswork/core/common/equals.js';
-import { BugIndicatingError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { Dimension, h } from '@/vs/base/browser/dom.js';
+import { CancellationToken, cancelOnDispose } from '@/vs/base/common/cancellation.js';
+import { arrayEqualsC } from '@/vs/base/common/equals.js';
+import { BugIndicatingError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     autorunWithStore,
@@ -22,15 +22,15 @@ import {
     observableValue,
     transaction,
     waitForState
-} from '@vswork/core/common/observable.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyValue, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { bindContextKey, observableConfigValue } from '@vswork/platform/observable/common/platformObservableUtils.js';
+} from '@/vs/base/common/observable.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyValue, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { bindContextKey, observableConfigValue } from '@/vs/platform/observable/common/platformObservableUtils.js';
 
 import { IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
 import { Position } from '@/vs/editor/common/core/position.js';

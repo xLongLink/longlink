@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationTokenSource, cancelOnDispose } from '@vswork/core/common/cancellation.js';
-import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { autorun, IObservable, observableValue } from '@vswork/core/common/observable.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
+import { CancellationTokenSource, cancelOnDispose } from '@/vs/base/common/cancellation.js';
+import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { autorun, IObservable, observableValue } from '@/vs/base/common/observable.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
 import {
     ILinkPresentation,
     ILinkPresentationProvider,
@@ -15,27 +15,27 @@ import {
     ILinkPresentationStatus,
     ILinkPresentationWatcher,
     LinkPresentationKind
-} from '@vswork/platform/dataChannel/common/dataChannel.js';
-import { IDefaultAccountService } from '@vswork/platform/defaultAccount/common/defaultAccount.js';
+} from '@/vs/platform/dataChannel/common/dataChannel.js';
+import { IDefaultAccountService } from '@/vs/platform/defaultAccount/common/defaultAccount.js';
 import {
     FragmentState,
     PullRequestChecks,
     PullRequestCore,
     PullRequestRef,
     PullRequestSnapshot
-} from '@vswork/platform/github/common/githubPullRequestService.js';
+} from '@/vs/platform/github/common/githubPullRequestService.js';
 import {
     GitHubHydratableResourceRef,
     GitHubIssue,
     GitHubIssueRef,
     GitHubRepository
-} from '@vswork/platform/github/common/githubQueryService.js';
-import { IGitHubClient } from '@vswork/platform/github/common/githubService.js';
-import { GitHubRequestError } from '@vswork/platform/github/common/githubTransport.js';
-import { GitHubLinkTarget, parseGitHubLinkTarget } from '@vswork/platform/github/common/githubUrls.js';
-import { getRequiredPullRequestChecksStatus } from '@vswork/platform/github/common/pullRequestRequiredChecks.js';
-import { AccountHandle, RequestErrorKind } from '@vswork/platform/github/common/types.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+} from '@/vs/platform/github/common/githubQueryService.js';
+import { IGitHubClient } from '@/vs/platform/github/common/githubService.js';
+import { GitHubRequestError } from '@/vs/platform/github/common/githubTransport.js';
+import { GitHubLinkTarget, parseGitHubLinkTarget } from '@/vs/platform/github/common/githubUrls.js';
+import { getRequiredPullRequestChecksStatus } from '@/vs/platform/github/common/pullRequestRequiredChecks.js';
+import { AccountHandle, RequestErrorKind } from '@/vs/platform/github/common/types.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 import {
     IWorkbenchContribution,

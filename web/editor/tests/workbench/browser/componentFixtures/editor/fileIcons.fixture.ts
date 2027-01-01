@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append } from '@vswork/core/browser/dom.js';
-import { IconLabel } from '@vswork/ui/base/iconLabel/iconLabel.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { getIconClasses, getIconClassesForLanguageId } from '@vswork/editor/common/services/getIconClasses.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { FileKind } from '@vswork/platform/files/common/files.js';
+import { $, append } from '@/vs/base/browser/dom.js';
+import { IconLabel } from '@/ui/base/iconLabel/iconLabel.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { getIconClasses, getIconClassesForLanguageId } from '@/vs/editor/common/services/getIconClasses.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { FileKind } from '@/vs/platform/files/common/files.js';
 
 import { ComponentFixtureContext, defineComponentFixture, defineThemedFixtureGroup } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 

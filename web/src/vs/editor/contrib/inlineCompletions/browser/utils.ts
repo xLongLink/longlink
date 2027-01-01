@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { compareBy, Permutation } from '@vswork/core/common/arrays.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
+import { compareBy, Permutation } from '@/vs/base/common/arrays.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     IObservable,
@@ -13,9 +13,9 @@ import {
     ISettableObservable,
     observableValue,
     transaction
-} from '@vswork/core/common/observable.js';
-import { ContextKeyValue, IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { bindContextKey } from '@vswork/platform/observable/common/platformObservableUtils.js';
+} from '@/vs/base/common/observable.js';
+import { ContextKeyValue, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { bindContextKey } from '@/vs/platform/observable/common/platformObservableUtils.js';
 
 import { TextEdit, TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
 import { Position } from '@/vs/editor/common/core/position.js';

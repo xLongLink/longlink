@@ -4,12 +4,12 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { timeout } from '@vswork/core/common/async.js';
-import { KeyChord, KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { OperatingSystem, OS } from '@vswork/core/common/platform.js';
-import Severity from '@vswork/core/common/severity.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { OperatingSystem, OS } from '@/vs/base/common/platform.js';
+import Severity from '@/vs/base/common/severity.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 import {

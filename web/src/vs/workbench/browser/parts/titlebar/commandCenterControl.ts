@@ -3,29 +3,29 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isActiveDocument, reset } from '@vswork/core/browser/dom.js';
-import { BaseActionViewItem, IBaseActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { IHoverDelegate } from '@vswork/ui/base/hover/hoverDelegate.js';
-import { getDefaultHoverDelegate } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
-import { renderIcon } from '@vswork/ui/base/iconLabel/iconLabels.js';
-import { IAction, SubmenuAction } from '@vswork/core/common/actions.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { autorun } from '@vswork/core/common/observable.js';
-import { localize } from '@vswork/core/nls.js';
-import { createActionViewItem } from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
+import { isActiveDocument, reset } from '@/vs/base/browser/dom.js';
+import { BaseActionViewItem, IBaseActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
+import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
+import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
+import { IAction, SubmenuAction } from '@/vs/base/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { autorun } from '@/vs/base/common/observable.js';
+import { localize } from '@/vs/nls.js';
+import { createActionViewItem } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
 import {
     HiddenItemStrategy,
     MenuWorkbenchToolBar,
     WorkbenchToolBar
-} from '@vswork/platform/actions/browser/toolbar.js';
-import { MenuId, MenuRegistry, SubmenuItemAction } from '@vswork/platform/actions/common/actions.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
+} from '@/vs/platform/actions/browser/toolbar.js';
+import { MenuId, MenuRegistry, SubmenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
 
 import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import { CommandCenterLabel } from '@/vs/workbench/browser/parts/titlebar/commandCenterLabel.js';

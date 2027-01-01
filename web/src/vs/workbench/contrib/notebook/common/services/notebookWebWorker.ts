@@ -2,20 +2,20 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { IDiffChange, ISequence, LcsDiff } from '@vswork/core/common/diff/diff.js';
-import { DiffChange } from '@vswork/core/common/diff/diffChange.js';
-import { doHash, hash, numberHash } from '@vswork/core/common/hash.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { filter } from '@vswork/core/common/objects.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { IWebWorkerServerRequestHandler } from '@vswork/core/common/worker/webWorker.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { DefaultEndOfLine } from '@vswork/editor/common/model.js';
-import { IModelChangedEvent } from '@vswork/editor/common/model/mirrorTextModel.js';
-import { PieceTreeTextBufferBuilder } from '@vswork/editor/common/model/pieceTreeTextBuffer/pieceTreeTextBufferBuilder.js';
-import { SearchParams } from '@vswork/editor/common/model/textModelSearch.js';
-import { MirrorModel } from '@vswork/editor/common/services/textModelSync/textModelSync.impl.js';
+import { IDiffChange, ISequence, LcsDiff } from '@/vs/base/common/diff/diff.js';
+import { DiffChange } from '@/vs/base/common/diff/diffChange.js';
+import { doHash, hash, numberHash } from '@/vs/base/common/hash.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { filter } from '@/vs/base/common/objects.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { IWebWorkerServerRequestHandler } from '@/vs/base/common/worker/webWorker.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { DefaultEndOfLine } from '@/vs/editor/common/model.js';
+import { IModelChangedEvent } from '@/vs/editor/common/model/mirrorTextModel.js';
+import { PieceTreeTextBufferBuilder } from '@/vs/editor/common/model/pieceTreeTextBuffer/pieceTreeTextBufferBuilder.js';
+import { SearchParams } from '@/vs/editor/common/model/textModelSearch.js';
+import { MirrorModel } from '@/vs/editor/common/services/textModelSync/textModelSync.impl.js';
 
 import {
     CellKind,

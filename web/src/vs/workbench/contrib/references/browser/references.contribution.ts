@@ -1,26 +1,26 @@
 /* SPDX-License-Identifier: MIT */
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { EditorContextKeys } from '@vswork/editor/common/editorContextKeys.js';
-import { LocationLink } from '@vswork/editor/common/languages.js';
-import { Action2, MenuId, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { CommandsRegistry, ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { LocationLink } from '@/vs/editor/common/languages.js';
+import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     Extensions as Configuration,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { ContextKeyExpr, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { ContextKeyExpr, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
 import { Extensions, IViewContainersRegistry, IViewsRegistry, ViewContainerLocation } from '@/vs/workbench/common/views.js';

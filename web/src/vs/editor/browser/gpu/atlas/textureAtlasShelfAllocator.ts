@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
 
 import { ensureNonNullable } from '@/vs/editor/browser/gpu/gpuUtils.js';
 import type { IRasterizedGlyph } from '@/vs/editor/browser/gpu/raster/raster.js';

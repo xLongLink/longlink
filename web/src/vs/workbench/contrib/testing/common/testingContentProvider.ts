@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { removeAnsiEscapeCodes } from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ILanguageSelection, ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ITextModelContentProvider, ITextModelService } from '@vswork/editor/common/services/resolverService.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { removeAnsiEscapeCodes } from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ILanguageSelection, ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ITextModelContentProvider, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { parseTestUri, TEST_DATA_SCHEME, TestUriType } from '@/vs/workbench/contrib/testing/common/testingUri.js';

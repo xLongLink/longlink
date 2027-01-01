@@ -3,26 +3,26 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Action } from '@vswork/core/common/actions.js';
-import { timeout } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { EditorExtensionsRegistry } from '@vswork/editor/browser/editorExtensions.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { getIconClasses } from '@vswork/editor/common/services/getIconClasses.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { isLocalizedString } from '@vswork/platform/action/common/action.js';
-import { isIMenuItem, MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { Extensions, IConfigurationRegistry } from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ExtensionIdentifierSet } from '@vswork/platform/extensions/common/extensions.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+import { Action } from '@/vs/base/common/actions.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { EditorExtensionsRegistry } from '@/vs/editor/browser/editorExtensions.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { getIconClasses } from '@/vs/editor/common/services/getIconClasses.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { isLocalizedString } from '@/vs/platform/action/common/action.js';
+import { isIMenuItem, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { Extensions, IConfigurationRegistry } from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ExtensionIdentifierSet } from '@/vs/platform/extensions/common/extensions.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { IQuickInputService, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import {
     EnablementState,

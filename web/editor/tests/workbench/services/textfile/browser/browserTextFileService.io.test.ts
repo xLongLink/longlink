@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { join } from '@vswork/core/common/path.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IFileService, IStat } from '@vswork/platform/files/common/files.js';
-import { FileService } from '@vswork/platform/files/common/fileService.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentityService.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { join } from '@/vs/base/common/path.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IFileService, IStat } from '@/vs/platform/files/common/files.js';
+import { FileService } from '@/vs/platform/files/common/fileService.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
 
 import {
     detectEncodingByBOMFromBuffer,

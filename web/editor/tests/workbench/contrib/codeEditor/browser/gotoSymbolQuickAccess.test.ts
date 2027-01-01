@@ -5,23 +5,23 @@
 
 import assert from 'assert';
 
-import { asPromise, timeout } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { IRange, Range } from '@vswork/editor/common/core/range.js';
-import { ISelection } from '@vswork/editor/common/core/selection.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { IOutlineModelService } from '@vswork/editor/contrib/documentSymbols/browser/outlineModel.js';
-import { IQuickAccessTextEditorContext } from '@vswork/editor/contrib/quickAccess/browser/editorNavigationQuickAccess.js';
+import { asPromise, timeout } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { ISelection } from '@/vs/editor/common/core/selection.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { IOutlineModelService } from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
+import { IQuickAccessTextEditorContext } from '@/vs/editor/contrib/quickAccess/browser/editorNavigationQuickAccess.js';
 import {
     IGotoSymbolQuickAccessProviderOptions,
     IGotoSymbolQuickPickItem
-} from '@vswork/editor/contrib/quickAccess/browser/gotoSymbolQuickAccess.js';
-import { IKeyMods, IQuickPick, IQuickPickSeparator } from '@vswork/platform/quickinput/common/quickInput.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+} from '@/vs/editor/contrib/quickAccess/browser/gotoSymbolQuickAccess.js';
+import { IKeyMods, IQuickPick, IQuickPickSeparator } from '@/vs/platform/quickinput/common/quickInput.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 import { IVisibleEditorPane } from '@/vs/workbench/common/editor.js';
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';

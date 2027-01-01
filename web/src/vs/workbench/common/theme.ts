@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Color } from '@vswork/core/common/color.js';
-import { localize } from '@vswork/core/nls.js';
+import { Color } from '@/vs/base/common/color.js';
+import { localize } from '@/vs/nls.js';
 import {
     activeContrastBorder,
     contrastBorder,
@@ -35,10 +35,10 @@ import {
     transparent,
     treeIndentGuidesStroke,
     widgetBorder
-} from '@vswork/platform/theme/common/colorRegistry.js';
-import { foreground } from '@vswork/platform/theme/common/colors/baseColors.js';
-import { ColorScheme, isDark } from '@vswork/platform/theme/common/theme.js';
-import { IColorTheme } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { foreground } from '@/vs/platform/theme/common/colors/baseColors.js';
+import { ColorScheme, isDark } from '@/vs/platform/theme/common/theme.js';
+import { IColorTheme } from '@/vs/platform/theme/common/themeService.js';
 
 // < --- Workbench (not customizable) --- >
 

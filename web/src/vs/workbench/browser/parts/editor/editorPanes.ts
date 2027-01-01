@@ -13,23 +13,23 @@ import {
     isAncestor,
     isEditableElement,
     show
-} from '@vswork/core/browser/dom.js';
-import { IBoundarySashes } from '@vswork/ui/base/sash/sash.js';
-import { IAction } from '@vswork/core/common/actions.js';
-import { toErrorMessage } from '@vswork/core/common/errorMessage.js';
-import { isCancellationError, onUnexpectedError, toError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import Severity from '@vswork/core/common/severity.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { IDialogService, IPromptButton, IPromptCancelButton } from '@vswork/platform/dialogs/common/dialogs.js';
-import { EditorOpenSource, IEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IEditorProgressService, LongRunningOperation } from '@vswork/platform/progress/common/progress.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IWorkspaceTrustManagementService } from '@vswork/platform/workspace/common/workspaceTrust.js';
+} from '@/vs/base/browser/dom.js';
+import { IBoundarySashes } from '@/ui/base/sash/sash.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
+import { isCancellationError, onUnexpectedError, toError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import Severity from '@/vs/base/common/severity.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { IDialogService, IPromptButton, IPromptCancelButton } from '@/vs/platform/dialogs/common/dialogs.js';
+import { EditorOpenSource, IEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IEditorProgressService, LongRunningOperation } from '@/vs/platform/progress/common/progress.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IWorkspaceTrustManagementService } from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import {
     EditorExtensions,

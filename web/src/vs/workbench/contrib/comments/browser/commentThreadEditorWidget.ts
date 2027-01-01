@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Color } from '@vswork/core/common/color.js';
-import { Event } from '@vswork/core/common/event.js';
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import Severity from '@vswork/core/common/severity.js';
-import * as nls from '@vswork/core/nls.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { IPosition } from '@vswork/editor/common/core/position.js';
-import { IRange, Range } from '@vswork/editor/common/core/range.js';
-import * as languages from '@vswork/editor/common/languages.js';
-import { peekViewBorder } from '@vswork/editor/contrib/peekView/browser/peekView.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IColorTheme } from '@vswork/platform/theme/common/themeService.js';
+import { Color } from '@/vs/base/common/color.js';
+import { Event } from '@/vs/base/common/event.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import Severity from '@/vs/base/common/severity.js';
+import * as nls from '@/vs/nls.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { peekViewBorder } from '@/vs/editor/contrib/peekView/browser/peekView.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IColorTheme } from '@/vs/platform/theme/common/themeService.js';
 
 import { getCommentThreadStateBorderColor } from '@/vs/workbench/contrib/comments/browser/commentColors.js';
 import { CommentGlyphWidget } from '@/vs/workbench/contrib/comments/browser/commentGlyphWidget.js';

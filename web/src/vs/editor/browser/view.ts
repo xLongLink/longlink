@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
-import { IMouseWheelEvent } from '@vswork/core/browser/mouseEvent.js';
-import { inputLatency } from '@vswork/core/browser/performance.js';
-import { CodeWindow } from '@vswork/core/browser/window.js';
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { BugIndicatingError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { hasKey } from '@vswork/core/common/types.js';
-import { AccessibilitySupport } from '@vswork/platform/accessibility/common/accessibility.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { getThemeTypeSelector, IColorTheme } from '@vswork/platform/theme/common/themeService.js';
-import { IUserInteractionService } from '@vswork/platform/userInteraction/browser/userInteractionService.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
+import { inputLatency } from '@/vs/base/browser/performance.js';
+import { CodeWindow } from '@/vs/base/browser/window.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { BugIndicatingError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { hasKey } from '@/vs/base/common/types.js';
+import { AccessibilitySupport } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { getThemeTypeSelector, IColorTheme } from '@/vs/platform/theme/common/themeService.js';
+import { IUserInteractionService } from '@/vs/platform/userInteraction/browser/userInteractionService.js';
 
 import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';

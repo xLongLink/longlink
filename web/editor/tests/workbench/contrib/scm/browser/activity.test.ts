@@ -5,13 +5,13 @@
 
 import * as assert from 'assert';
 
-import { Event } from '@vswork/core/common/event.js';
-import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { observableValue } from '@vswork/core/common/observable.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { observableValue } from '@/vs/base/common/observable.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { MockContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 
 import { SCMActiveRepositoryController } from '@/vs/workbench/contrib/scm/browser/activity.js';
 import { ISCMHistoryProvider } from '@/vs/workbench/contrib/scm/common/history.js';

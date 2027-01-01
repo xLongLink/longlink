@@ -3,54 +3,54 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DelayedDragHandler } from '@vswork/core/browser/dnd.js';
-import * as DOM from '@vswork/core/browser/dom.js';
-import { AbstractTreePart } from '@vswork/ui/base/tree/abstractTree.js';
-import { IAsyncDataTreeViewState } from '@vswork/ui/base/tree/asyncDataTree.js';
-import { ITreeContextMenuEvent, TreeVisibility } from '@vswork/ui/base/tree/tree.js';
-import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@vswork/core/common/actions.js';
-import { Sequencer } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { memoize } from '@vswork/core/common/decorators.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { FuzzyScore } from '@vswork/core/common/filters.js';
-import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import * as perf from '@vswork/core/common/performance.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { Action2, MenuId, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
+import { DelayedDragHandler } from '@/vs/base/browser/dnd.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { AbstractTreePart } from '@/ui/base/tree/abstractTree.js';
+import { IAsyncDataTreeViewState } from '@/ui/base/tree/asyncDataTree.js';
+import { ITreeContextMenuEvent, TreeVisibility } from '@/ui/base/tree/tree.js';
+import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@/vs/base/common/actions.js';
+import { Sequencer } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { memoize } from '@/vs/base/common/decorators.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { FuzzyScore } from '@/vs/base/common/filters.js';
+import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import * as perf from '@/vs/base/common/performance.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpr, IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { EditorOpenSource } from '@vswork/platform/editor/common/editor.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { FileSystemProviderCapabilities, IFileService } from '@vswork/platform/files/common/files.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { WorkbenchCompressibleAsyncDataTree } from '@vswork/platform/list/browser/listService.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { IProgressService, ProgressLocation } from '@vswork/platform/progress/common/progress.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IFileIconTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { IWorkspaceFolderLocationService } from '@vswork/platform/workspace/common/folderLocations.js';
+} from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr, IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { EditorOpenSource } from '@/vs/platform/editor/common/editor.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { FileSystemProviderCapabilities, IFileService } from '@/vs/platform/files/common/files.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { WorkbenchCompressibleAsyncDataTree } from '@/vs/platform/list/browser/listService.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IProgressService, ProgressLocation } from '@/vs/platform/progress/common/progress.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IFileIconTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IWorkspaceFolderLocationService } from '@/vs/platform/workspace/common/folderLocations.js';
 import {
     isUntitledWorkspace,
     IWorkspace,
     IWorkspaceContextService,
     WorkbenchState
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 
 import { ResourceLabels } from '@/vs/workbench/browser/labels.js';
 import { IViewPaneOptions, ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';

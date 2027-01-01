@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 import {
     ITunnel,
     ITunnelService,
@@ -17,7 +17,7 @@ import {
     TunnelOptions,
     TunnelPrivacyId,
     TunnelProtocol
-} from '@vswork/platform/tunnel/common/tunnel.js';
+} from '@/vs/platform/tunnel/common/tunnel.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';

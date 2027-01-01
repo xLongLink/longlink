@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addDisposableListener, addStandardDisposableListener, reset } from '@vswork/core/browser/dom.js';
-import { createTrustedTypesPolicy } from '@vswork/core/browser/trustedTypes.js';
-import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
-import { DomScrollableElement } from '@vswork/ui/base/scrollbar/scrollableElement.js';
-import { forEachAdjacent, groupAdjacentBy } from '@vswork/core/common/arrays.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { addDisposableListener, addStandardDisposableListener, reset } from '@/vs/base/browser/dom.js';
+import { createTrustedTypesPolicy } from '@/vs/base/browser/trustedTypes.js';
+import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
+import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
+import { forEachAdjacent, groupAdjacentBy } from '@/vs/base/common/arrays.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     autorunWithStore,
@@ -22,15 +22,15 @@ import {
     observableValue,
     subtransaction,
     transaction
-} from '@vswork/core/common/observable.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
+} from '@/vs/base/common/observable.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
 import {
     AccessibilitySignal,
     IAccessibilitySignalService
-} from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
+} from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
 
 import { EditorFontLigatures, EditorOption, IComputedEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
 import { Position } from '@/vs/editor/common/core/position.js';
@@ -47,7 +47,7 @@ import { ViewLineRenderingData } from '@/vs/editor/common/viewModel.js';
 import { applyFontInfo } from '@/vs/editor/browser/config/domFontInfo.js';
 import { applyStyle } from '@/vs/editor/browser/widget/diffEditor/utils.js';
 import '@/vs/editor/browser/widget/diffEditor/components/accessibleDiffViewer.css';
-import { toAction } from '@vswork/core/common/actions.js';
+import { toAction } from '@/vs/base/common/actions.js';
 
 import { DiffEditorEditors } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorEditors.js';
 

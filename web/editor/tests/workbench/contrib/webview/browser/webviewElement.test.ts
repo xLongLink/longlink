@@ -5,46 +5,46 @@
 
 import assert from 'assert';
 
-import { isSafari } from '@vswork/core/browser/browser.js';
-import { $, addDisposableListener, append, registerWindow } from '@vswork/core/browser/dom.js';
-import { Orientation, Sash } from '@vswork/ui/base/sash/sash.js';
-import { ensureCodeWindow, mainWindow } from '@vswork/core/browser/window.js';
-import { Action } from '@vswork/core/common/actions.js';
-import { DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { errorHandler, setUnexpectedErrorHandler } from '@vswork/core/common/errors.js';
-import { Event, setGlobalLeakWarningThreshold } from '@vswork/core/common/event.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { OperatingSystem } from '@vswork/core/common/platform.js';
-import { newWriteableStream, WriteableStream } from '@vswork/core/common/stream.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
+import { isSafari } from '@/vs/base/browser/browser.js';
+import { $, addDisposableListener, append, registerWindow } from '@/vs/base/browser/dom.js';
+import { Orientation, Sash } from '@/ui/base/sash/sash.js';
+import { ensureCodeWindow, mainWindow } from '@/vs/base/browser/window.js';
+import { Action } from '@/vs/base/common/actions.js';
+import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { errorHandler, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
+import { Event, setGlobalLeakWarningThreshold } from '@/vs/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { OperatingSystem } from '@/vs/base/common/platform.js';
+import { newWriteableStream, WriteableStream } from '@/vs/base/common/stream.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
 import {
     FileSystemProviderCapabilities,
     IFileReadStreamOptions,
     IFileService
-} from '@vswork/platform/files/common/files.js';
-import { FileService } from '@vswork/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '@vswork/platform/files/common/inMemoryFilesystemProvider.js';
-import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
-import { ILogService, NullLogService } from '@vswork/platform/log/common/log.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { IRemoteAgentEnvironment } from '@vswork/platform/remote/common/remoteAgentEnvironment.js';
-import { IRemoteAuthorityResolverService } from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
-import { ITunnelService } from '@vswork/platform/tunnel/common/tunnel.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentityService.js';
+} from '@/vs/platform/files/common/files.js';
+import { FileService } from '@/vs/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IRemoteAgentEnvironment } from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
+import { IRemoteAuthorityResolverService } from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { MockContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
+import { ITunnelService } from '@/vs/platform/tunnel/common/tunnel.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
 import sinon from 'sinon';
 
 import { SASH_GRIPPERS_HIDDEN_ATTRIBUTE, SashGrippersController } from '@/vs/workbench/contrib/sash/browser/sash.js';

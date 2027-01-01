@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append } from '@vswork/core/browser/dom.js';
-import { CountBadge } from '@vswork/ui/base/countBadge/countBadge.js';
-import { ITreeNode } from '@vswork/ui/base/tree/tree.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Event } from '@vswork/core/common/event.js';
-import { FuzzyScore } from '@vswork/core/common/filters.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import * as resourceUtils from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { StructuralDiffClassification, SymbolKind } from '@vswork/editor/common/languages.js';
-import { FileKind } from '@vswork/platform/files/common/files.js';
-import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
-import { getCountBadgeStyle } from '@vswork/platform/theme/browser/defaultStyles.js';
-import { UnthemedProductIconTheme } from '@vswork/platform/theme/browser/iconsStyleSheet.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+import { $, append } from '@/vs/base/browser/dom.js';
+import { CountBadge } from '@/ui/base/countBadge/countBadge.js';
+import { ITreeNode } from '@/ui/base/tree/tree.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Event } from '@/vs/base/common/event.js';
+import { FuzzyScore } from '@/vs/base/common/filters.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import * as resourceUtils from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { StructuralDiffClassification, SymbolKind } from '@/vs/editor/common/languages.js';
+import { FileKind } from '@/vs/platform/files/common/files.js';
+import { TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
+import { getCountBadgeStyle } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { UnthemedProductIconTheme } from '@/vs/platform/theme/browser/iconsStyleSheet.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '@/vs/workbench/browser/labels.js';
 import '@/vs/workbench/contrib/scm/browser/media/scm.css';

@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { OperatingSystem, OS } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ITextResourcePropertiesService } from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IRemoteAgentEnvironment } from '@vswork/platform/remote/common/remoteAgentEnvironment.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { OperatingSystem, OS } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ITextResourcePropertiesService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IRemoteAgentEnvironment } from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';

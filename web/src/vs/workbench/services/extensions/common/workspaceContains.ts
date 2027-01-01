@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { handleAsync } from '@vswork/core/common/errors.js';
-import * as errors from '@vswork/core/common/errors.js';
-import * as resources from '@vswork/core/common/resources.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { ExtensionIdentifier, IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { toWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { handleAsync } from '@/vs/base/common/errors.js';
+import * as errors from '@/vs/base/common/errors.js';
+import * as resources from '@/vs/base/common/resources.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { ExtensionIdentifier, IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { toWorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
 
 import { QueryBuilder } from '@/vs/workbench/services/search/common/queryBuilder.js';
 import { ISearchService } from '@/vs/workbench/services/search/common/search.js';

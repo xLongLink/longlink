@@ -4,26 +4,26 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/editor/browser/viewParts/minimap/minimap.css';
-import * as dom from '@vswork/core/browser/dom.js';
-import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
-import { DEFAULT_FONT_FAMILY } from '@vswork/core/browser/fonts.js';
-import { GlobalPointerMoveMonitor } from '@vswork/core/browser/globalPointerMoveMonitor.js';
-import { EventType, Gesture, GestureEvent } from '@vswork/core/browser/touch.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { CharCode } from '@vswork/core/common/charCode.js';
-import { Color } from '@vswork/core/common/color.js';
-import type { Event } from '@vswork/core/common/event.js';
-import { createSingleCallFunction } from '@vswork/core/common/functional.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { LRUCache } from '@vswork/core/common/map.js';
-import * as platform from '@vswork/core/common/platform.js';
-import * as strings from '@vswork/core/common/strings.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import { DEFAULT_FONT_FAMILY } from '@/vs/base/browser/fonts.js';
+import { GlobalPointerMoveMonitor } from '@/vs/base/browser/globalPointerMoveMonitor.js';
+import { EventType, Gesture, GestureEvent } from '@/vs/base/browser/touch.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
+import { Color } from '@/vs/base/common/color.js';
+import type { Event } from '@/vs/base/common/event.js';
+import { createSingleCallFunction } from '@/vs/base/common/functional.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { LRUCache } from '@/vs/base/common/map.js';
+import * as platform from '@/vs/base/common/platform.js';
+import * as strings from '@/vs/base/common/strings.js';
 import {
     editorForeground,
     minimapBackground,
     minimapForegroundOpacity,
     minimapSelection
-} from '@vswork/platform/theme/common/colorRegistry.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
 
 import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
 import {

@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import * as platform from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { TestColorTheme, TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
+import * as platform from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { TestColorTheme, TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
 
 import { IDecorationRenderOptions } from '@/vs/editor/common/editorCommon.js';
 import { TestCodeEditorService, TestGlobalStyleSheet } from '@web/editor/tests/editor/browser/editorTestServices.js';

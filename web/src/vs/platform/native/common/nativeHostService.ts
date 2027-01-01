@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ProxyChannel } from '@vswork/core/parts/ipc/common/ipc.js';
+import { ProxyChannel } from '@/vs/base/parts/ipc/common/ipc.js';
 
 import { IMainProcessService } from '@/vs/platform/ipc/common/mainProcessService.js';
 import { INativeHostService } from '@/vs/platform/native/common/native.js';

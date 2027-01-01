@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { mark } from '@vswork/core/common/performance.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { mark } from '@/vs/base/common/performance.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import {
     IWorkbenchContribution,

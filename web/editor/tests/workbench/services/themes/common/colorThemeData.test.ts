@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { Color } from '@vswork/core/common/color.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IExtensionResourceLoaderService } from '@vswork/platform/extensionResourceLoader/common/extensionResourceLoader.js';
-import { InMemoryStorageService, StorageScope } from '@vswork/platform/storage/common/storage.js';
+import { Color } from '@/vs/base/common/color.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IExtensionResourceLoaderService } from '@/vs/platform/extensionResourceLoader/common/extensionResourceLoader.js';
+import { InMemoryStorageService, StorageScope } from '@/vs/platform/storage/common/storage.js';
 import {
     editorBackground,
     editorHoverLinkForeground,
     foreground,
     inputBackground,
     inputForeground
-} from '@vswork/platform/theme/common/colorRegistry.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
 
 import { ColorThemeData } from '@/vs/workbench/services/themes/common/colorThemeData.js';
 

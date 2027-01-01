@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { rejectIfNotCanceled, timeout } from '@vswork/core/common/async.js';
-import { cancelOnDispose } from '@vswork/core/common/cancellation.js';
-import { Disposable, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { rejectIfNotCanceled, timeout } from '@/vs/base/common/async.js';
+import { cancelOnDispose } from '@/vs/base/common/cancellation.js';
+import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     constObservable,
     derived,
@@ -19,11 +19,11 @@ import {
     observableValue,
     transaction,
     waitForState
-} from '@vswork/core/common/observable.js';
-import { isDefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ContextKeyValue } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/base/common/observable.js';
+import { isDefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ContextKeyValue } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
 import { Selection } from '@/vs/editor/common/core/selection.js';

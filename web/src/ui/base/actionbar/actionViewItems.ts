@@ -11,15 +11,15 @@ import {
     IActionChangeEvent,
     IActionRunner,
     Separator
-} from '@vswork/core/common/actions.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import * as platform from '@vswork/core/common/platform.js';
-import * as types from '@vswork/core/common/types.js';
-import { isFirefox } from '@vswork/core/browser/browser.js';
-import { DataTransfers } from '@vswork/core/browser/dnd.js';
-import { addDisposableListener, EventHelper, EventLike, EventType } from '@vswork/core/browser/dom.js';
-import { EventType as TouchEventType, Gesture } from '@vswork/core/browser/touch.js';
+} from '@/vs/base/common/actions.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import * as platform from '@/vs/base/common/platform.js';
+import * as types from '@/vs/base/common/types.js';
+import { isFirefox } from '@/vs/base/browser/browser.js';
+import { DataTransfers } from '@/vs/base/browser/dnd.js';
+import { addDisposableListener, EventHelper, EventLike, EventType } from '@/vs/base/browser/dom.js';
+import { EventType as TouchEventType, Gesture } from '@/vs/base/browser/touch.js';
 import { IContextViewProvider } from '@/ui/base/contextview/contextview.js';
 import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
 import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
@@ -27,7 +27,7 @@ import { ISelectBoxOptions, ISelectBoxStyles, ISelectOptionItem, SelectBox } fro
 import { IToggleStyles } from '@/ui/base/toggle/toggle.js';
 import { IActionViewItem } from '@/ui/base/actionbar/actionbar.js';
 import '@/ui/base/actionbar/actionbar.css';
-import * as nls from '@vswork/core/nls.js';
+import * as nls from '@/vs/nls.js';
 import type { IManagedHover, IManagedHoverContent, IManagedHoverOptions } from '@/ui/base/hover/hover.js';
 import { getBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
 

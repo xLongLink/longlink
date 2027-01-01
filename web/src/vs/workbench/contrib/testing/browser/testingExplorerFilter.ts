@@ -3,24 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import {
     BaseActionViewItem,
     IActionViewItemOptions,
     IBaseActionViewItemOptions
-} from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { AnchorAlignment } from '@vswork/ui/base/contextview/contextview.js';
-import { DropdownMenuActionViewItem } from '@vswork/ui/base/dropdown/dropdownActionViewItem.js';
-import { Action, IAction, IActionRunner, Separator } from '@vswork/core/common/actions.js';
-import { Delayer } from '@vswork/core/common/async.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+} from '@/ui/base/actionbar/actionViewItems.js';
+import { AnchorAlignment } from '@/ui/base/contextview/contextview.js';
+import { DropdownMenuActionViewItem } from '@/ui/base/dropdown/dropdownActionViewItem.js';
+import { Action, IAction, IActionRunner, Separator } from '@/vs/base/common/actions.js';
+import { Delayer } from '@/vs/base/common/async.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import {
     ContextScopedSuggestEnabledInputWithHistory,

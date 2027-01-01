@@ -4,29 +4,29 @@
  *--------------------------------------------------------------------------------------------*/
 
 import type { Language, Parser, Query } from '@vscode/tree-sitter-wasm';
-import { importAMDNodeModule } from '@vswork/core/amdX.js';
-import { CachedFunction } from '@vswork/core/common/cache.js';
-import { Lazy } from '@vswork/core/common/lazy.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { importAMDNodeModule } from '@/vs/amdX.js';
+import { CachedFunction } from '@/vs/base/common/cache.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 import {
     AppResourcePath,
     FileAccess,
     nodeModulesAsarUnpackedPath,
     nodeModulesPath
-} from '@vswork/core/common/network.js';
-import { IReader, ObservablePromise } from '@vswork/core/common/observable.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ITreeSitterLibraryService } from '@vswork/editor/common/services/treeSitter/treeSitterLibraryService.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
+} from '@/vs/base/common/network.js';
+import { IReader, ObservablePromise } from '@/vs/base/common/observable.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ITreeSitterLibraryService } from '@/vs/editor/common/services/treeSitter/treeSitterLibraryService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
 import {
     FileOperationResult,
     IFileContent,
     IFileService,
     toFileOperationResult
-} from '@vswork/platform/files/common/files.js';
-import { observableConfigValue } from '@vswork/platform/observable/common/platformObservableUtils.js';
+} from '@/vs/platform/files/common/files.js';
+import { observableConfigValue } from '@/vs/platform/observable/common/platformObservableUtils.js';
 
 export const EDITOR_EXPERIMENTAL_PREFER_TREESITTER = 'editor.experimental.preferTreeSitter';
 export const TREESITTER_ALLOWED_SUPPORT = ['css', 'typescript', 'ini', 'regex'];

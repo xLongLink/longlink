@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IFilter, matchesFuzzy, matchesFuzzy2 } from '@vswork/core/common/filters.js';
+import { IFilter, matchesFuzzy, matchesFuzzy2 } from '@/vs/base/common/filters.js';
 import {
     getEmptyExpression,
     IExpression,
     ParsedExpression,
     parseExcludeExpression,
     splitGlobAware
-} from '@vswork/core/common/glob.js';
-import { relativePath } from '@vswork/core/common/resources.js';
-import * as strings from '@vswork/core/common/strings.js';
-import { TernarySearchTree } from '@vswork/core/common/ternarySearchTree.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/base/common/glob.js';
+import { relativePath } from '@/vs/base/common/resources.js';
+import * as strings from '@/vs/base/common/strings.js';
+import { TernarySearchTree } from '@/vs/base/common/ternarySearchTree.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 const SOURCE_FILTER_REGEX = /(!)?@source:("[^"]*"|[^\s,]+)(\s*)/i;
 

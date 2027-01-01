@@ -5,25 +5,25 @@
 
 import assert from 'assert';
 
-import { DomScrollableElement } from '@vswork/ui/base/scrollbar/scrollableElement.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { errorHandler } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { normalizeDriveLetter } from '@vswork/core/common/labels.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { isWindows } from '@vswork/core/common/platform.js';
-import { basename } from '@vswork/core/common/resources.js';
-import { ScrollbarVisibility } from '@vswork/core/common/scrollable.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IFileDialogService, IOpenDialogOptions } from '@vswork/platform/dialogs/common/dialogs.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { errorHandler } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { normalizeDriveLetter } from '@/vs/base/common/labels.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import { basename } from '@/vs/base/common/resources.js';
+import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IFileDialogService, IOpenDialogOptions } from '@/vs/platform/dialogs/common/dialogs.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 import {
     IWorkspaceTrustManagementService,
     IWorkspaceTrustUriInfo
-} from '@vswork/platform/workspace/common/workspaceTrust.js';
+} from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import {
     WorkspaceTrustEditor,

@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import * as resources from '@vswork/core/common/resources.js';
-import { isString } from '@vswork/core/common/types.js';
-import * as nls from '@vswork/core/nls.js';
-import { IExtensionManifest } from '@vswork/platform/extensions/common/extensions.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import * as resources from '@/vs/base/common/resources.js';
+import { isString } from '@/vs/base/common/types.js';
+import * as nls from '@/vs/nls.js';
+import { IExtensionManifest } from '@/vs/platform/extensions/common/extensions.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import {
     Extensions,

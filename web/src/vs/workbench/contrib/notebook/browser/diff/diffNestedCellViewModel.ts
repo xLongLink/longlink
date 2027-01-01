@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { PrefixSumComputer } from '@vswork/editor/common/model/prefixSumComputer.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { PrefixSumComputer } from '@/vs/editor/common/model/prefixSumComputer.js';
 
 import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
 import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';

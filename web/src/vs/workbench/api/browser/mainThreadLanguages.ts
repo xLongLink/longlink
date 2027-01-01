@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { Color } from '@vswork/core/common/color.js';
-import { Disposable, DisposableMap } from '@vswork/core/common/lifecycle.js';
-import { parseLinkedText } from '@vswork/core/common/linkedText.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { IPosition } from '@vswork/editor/common/core/position.js';
-import { IRange, Range } from '@vswork/editor/common/core/range.js';
-import { FontStyle, StandardTokenType, TokenMetadata } from '@vswork/editor/common/encodedTokenAttributes.js';
-import { TokenizationRegistry } from '@vswork/editor/common/languages.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Color } from '@/vs/base/common/color.js';
+import { Disposable, DisposableMap } from '@/vs/base/common/lifecycle.js';
+import { parseLinkedText } from '@/vs/base/common/linkedText.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { FontStyle, StandardTokenType, TokenMetadata } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { TokenizationRegistry } from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import { ILanguageStatusService } from '@/vs/workbench/services/languageStatus/common/languageStatusService.js';

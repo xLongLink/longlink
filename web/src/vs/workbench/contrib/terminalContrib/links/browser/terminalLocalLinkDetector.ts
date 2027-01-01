@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { OS } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { OS } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
 import {
     ITerminalCapabilityStore,
     TerminalCapability
-} from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import { ITerminalBackend, ITerminalLogService } from '@vswork/platform/terminal/common/terminal.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { ITerminalBackend, ITerminalLogService } from '@/vs/platform/terminal/common/terminal.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 import type { IBufferLine, IBufferRange, Terminal } from '@xterm/xterm';
 
 import { ITerminalProcessManager } from '@/vs/workbench/contrib/terminal/common/terminal.js';

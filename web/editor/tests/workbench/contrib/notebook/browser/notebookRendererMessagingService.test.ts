@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { timeout } from '@vswork/core/common/async.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import { stub } from 'sinon';
 
 import { NotebookRendererMessagingService } from '@/vs/workbench/contrib/notebook/browser/services/notebookRendererMessagingServiceImpl.js';

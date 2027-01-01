@@ -5,20 +5,20 @@
 
 import { deepStrictEqual, fail, strictEqual } from 'assert';
 
-import { importAMDNodeModule } from '@vswork/core/amdX.js';
-import { getActiveDocument } from '@vswork/core/browser/dom.js';
-import { timeout } from '@vswork/core/common/async.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetryUtils.js';
+import { importAMDNodeModule } from '@/vs/amdX.js';
+import { getActiveDocument } from '@/vs/base/browser/dom.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
 import {
     type ICommandDetectionCapability,
     TerminalCapability
-} from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import type { TerminalCapabilityStore } from '@vswork/platform/terminal/common/capabilities/terminalCapabilityStore.js';
-import { ShellIntegrationAddon } from '@vswork/platform/terminal/common/xterm/shellIntegrationAddon.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestXtermLogger } from '@vswork/platform/tests/terminal/common/terminalTestHelpers.js';
+} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import type { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+import { ShellIntegrationAddon } from '@/vs/platform/terminal/common/xterm/shellIntegrationAddon.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestXtermLogger } from '@web/editor/tests/platform/terminal/common/terminalTestHelpers.js';
 import type { Terminal } from '@xterm/xterm';
 
 import { ITerminalConfigurationService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';

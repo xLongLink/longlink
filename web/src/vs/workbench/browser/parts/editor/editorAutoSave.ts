@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IMarkerService } from '@vswork/platform/markers/common/markers.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IMarkerService } from '@/vs/platform/markers/common/markers.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { EditorInputCapabilities, GroupIdentifier, IEditorIdentifier, SaveReason } from '@/vs/workbench/common/editor.js';

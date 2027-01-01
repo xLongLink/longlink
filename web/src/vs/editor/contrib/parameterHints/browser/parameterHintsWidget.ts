@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import * as aria from '@vswork/ui/base/aria/aria.js';
-import { DomScrollableElement } from '@vswork/ui/base/scrollbar/scrollableElement.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { escapeRegExpCharacters } from '@vswork/core/common/strings.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import * as aria from '@/ui/base/aria/aria.js';
+import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { escapeRegExpCharacters } from '@/vs/base/common/strings.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
 import '@/vs/editor/contrib/parameterHints/browser/parameterHints.css';
-import { IRenderedMarkdown } from '@vswork/core/browser/markdownRenderer.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import * as nls from '@vswork/core/nls.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IMarkdownRendererService } from '@vswork/platform/markdown/browser/markdownRenderer.js';
-import { listHighlightForeground, registerColor } from '@vswork/platform/theme/common/colorRegistry.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
+import { IRenderedMarkdown } from '@/vs/base/browser/markdownRenderer.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import * as nls from '@/vs/nls.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
+import { listHighlightForeground, registerColor } from '@/vs/platform/theme/common/colorRegistry.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
 
 import {
     ContentWidgetPositionPreference,

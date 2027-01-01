@@ -3,42 +3,42 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IAction } from '@vswork/core/common/actions.js';
-import { coalesce } from '@vswork/core/common/arrays.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
 import {
     CancelablePromise,
     createCancelablePromise,
     DeferredPromise,
     raceCancellation
-} from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
+} from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
 import {
     createStringDataTransferItem,
     IReadonlyVSDataTransfer,
     matchesMimeType,
     UriList,
     VSDataTransfer
-} from '@vswork/core/common/dataTransfer.js';
-import { handleAsync, isCancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { HierarchicalKind } from '@vswork/core/common/hierarchicalKind.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Mimes } from '@vswork/core/common/mime.js';
-import { isLinux, isNative } from '@vswork/core/common/platform.js';
-import { isStringArray, upcast } from '@vswork/core/common/types.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { localize } from '@vswork/core/nls.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IProgressService, ProgressLocation } from '@vswork/platform/progress/common/progress.js';
+} from '@/vs/base/common/dataTransfer.js';
+import { handleAsync, isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { HierarchicalKind } from '@/vs/base/common/hierarchicalKind.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Mimes } from '@/vs/base/common/mime.js';
+import { isLinux, isNative } from '@/vs/base/common/platform.js';
+import { isStringArray, upcast } from '@/vs/base/common/types.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { localize } from '@/vs/nls.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IProgressService, ProgressLocation } from '@/vs/platform/progress/common/progress.js';
 import {
     IQuickInputService,
     IQuickPickItem,
     IQuickPickSeparator
-} from '@vswork/platform/quickinput/common/quickInput.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
 
 import {
     IClipboardCopyEvent,

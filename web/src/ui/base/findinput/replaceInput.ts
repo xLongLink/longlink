@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { IKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { IMouseEvent } from '@vswork/core/browser/mouseEvent.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { IMouseEvent } from '@/vs/base/browser/mouseEvent.js';
 import { IContextViewProvider } from '@/ui/base/contextview/contextview.js';
 import {
     HistoryInputBox,
@@ -18,8 +18,8 @@ import { IToggleStyles, Toggle } from '@/ui/base/toggle/toggle.js';
 import { Widget } from '@/ui/base/widget.js';
 import { IFindInputToggleOpts, navigateToggles } from '@/ui/base/findinput/findInputToggles.js';
 import '@/ui/base/findinput/findInput.css';
-import { IHistory } from '@vswork/core/common/history.js';
-import * as nls from '@vswork/core/nls.js';
+import { IHistory } from '@/vs/base/common/history.js';
+import * as nls from '@/vs/nls.js';
 import { type IHoverLifecycleOptions } from '@/ui/base/hover/hover.js';
 
 export interface IReplaceInputOptions {

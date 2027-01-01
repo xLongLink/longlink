@@ -4,8 +4,8 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/workbench/contrib/terminalContrib/suggest/browser/media/terminalSymbolIcons.css';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { localize } from '@vswork/core/nls.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { localize } from '@/vs/nls.js';
 import {
     SYMBOL_ICON_ENUMERATOR_FOREGROUND,
     SYMBOL_ICON_ENUMERATOR_MEMBER_FOREGROUND,
@@ -13,9 +13,9 @@ import {
     SYMBOL_ICON_FOLDER_FOREGROUND,
     SYMBOL_ICON_METHOD_FOREGROUND,
     SYMBOL_ICON_VARIABLE_FOREGROUND
-} from '@vswork/editor/contrib/symbolIcons/browser/symbolIcons.js';
-import { registerColor } from '@vswork/platform/theme/common/colorUtils.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
+} from '@/vs/editor/contrib/symbolIcons/browser/symbolIcons.js';
+import { registerColor } from '@/vs/platform/theme/common/colorUtils.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
 
 export const TERMINAL_SYMBOL_ICON_FLAG_FOREGROUND = registerColor(
     'terminalSymbolIcon.flagForeground',

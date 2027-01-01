@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { joinPath } from '@vswork/core/common/resources.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { joinPath } from '@/vs/base/common/resources.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { HTMLFileSystemProvider } from '@/vs/platform/files/browser/htmlFileSystemProvider.js';
 import { NullLogService } from '@/vs/platform/log/common/log.js';

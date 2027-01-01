@@ -3,42 +3,42 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { clamp } from '@vswork/core/common/numbers.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
+import { clamp } from '@/vs/base/common/numbers.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     EditorContributionInstantiation,
     EditorExtensionsRegistry,
     IEditorContributionDescription
-} from '@vswork/editor/browser/editorExtensions.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
 import {
     CodeEditorWidget,
     ICodeEditorWidgetOptions
-} from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { EditorOption, IEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
-import { ILanguageConfigurationService } from '@vswork/editor/common/languages/languageConfigurationRegistry.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { CodeActionController } from '@vswork/editor/contrib/codeAction/browser/codeActionController.js';
-import { ContextMenuController } from '@vswork/editor/contrib/contextmenu/browser/contextmenu.js';
-import { CopyPasteController } from '@vswork/editor/contrib/dropOrPasteInto/browser/copyPasteController.js';
-import { DropIntoEditorController } from '@vswork/editor/contrib/dropOrPasteInto/browser/dropIntoEditorController.js';
-import { ContentHoverController } from '@vswork/editor/contrib/hover/browser/contentHoverController.js';
-import { GlyphHoverController } from '@vswork/editor/contrib/hover/browser/glyphHoverController.js';
-import { InlineCompletionsController } from '@vswork/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
-import { LinkDetector } from '@vswork/editor/contrib/links/browser/links.js';
-import { MessageController } from '@vswork/editor/contrib/message/browser/messageController.js';
-import { PlaceholderTextContribution } from '@vswork/editor/contrib/placeholderText/browser/placeholderTextContribution.js';
-import { SuggestController } from '@vswork/editor/contrib/suggest/browser/suggestController.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { IUserInteractionService } from '@vswork/platform/userInteraction/browser/userInteractionService.js';
+} from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { EditorOption, IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { CodeActionController } from '@/vs/editor/contrib/codeAction/browser/codeActionController.js';
+import { ContextMenuController } from '@/vs/editor/contrib/contextmenu/browser/contextmenu.js';
+import { CopyPasteController } from '@/vs/editor/contrib/dropOrPasteInto/browser/copyPasteController.js';
+import { DropIntoEditorController } from '@/vs/editor/contrib/dropOrPasteInto/browser/dropIntoEditorController.js';
+import { ContentHoverController } from '@/vs/editor/contrib/hover/browser/contentHoverController.js';
+import { GlyphHoverController } from '@/vs/editor/contrib/hover/browser/glyphHoverController.js';
+import { InlineCompletionsController } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
+import { LinkDetector } from '@/vs/editor/contrib/links/browser/links.js';
+import { MessageController } from '@/vs/editor/contrib/message/browser/messageController.js';
+import { PlaceholderTextContribution } from '@/vs/editor/contrib/placeholderText/browser/placeholderTextContribution.js';
+import { SuggestController } from '@/vs/editor/contrib/suggest/browser/suggestController.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IUserInteractionService } from '@/vs/platform/userInteraction/browser/userInteractionService.js';
 
 // Allowed Editor Contributions:
 import { MenuPreventer } from '@/vs/workbench/contrib/codeEditor/browser/menuPreventer.js';

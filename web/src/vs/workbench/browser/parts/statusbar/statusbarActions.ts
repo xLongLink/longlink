@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getActiveWindow } from '@vswork/core/browser/dom.js';
-import { Action } from '@vswork/core/common/actions.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { ServicesAccessor } from '@vswork/editor/browser/editorExtensions.js';
-import { Categories } from '@vswork/platform/action/common/actionCommonCategories.js';
-import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { MANAGE_EXTENSION_COMMAND_ID } from '@vswork/platform/extensions/common/extensions.js';
-import { KeybindingsRegistry, KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
+import { getActiveWindow } from '@/vs/base/browser/dom.js';
+import { Action } from '@/vs/base/common/actions.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
+import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { MANAGE_EXTENSION_COMMAND_ID } from '@/vs/platform/extensions/common/extensions.js';
+import { KeybindingsRegistry, KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 
 import { StatusBarFocused } from '@/vs/workbench/common/contextkeys.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';

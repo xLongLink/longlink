@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Lazy } from '@vswork/core/common/lazy.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { basenameOrAuthority, dirname, hasTrailingPathSeparator } from '@vswork/core/common/resources.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isUriComponents, URI } from '@vswork/core/common/uri.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { getIconClasses } from '@vswork/editor/common/services/getIconClasses.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { FileKind } from '@vswork/platform/files/common/files.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { basenameOrAuthority, dirname, hasTrailingPathSeparator } from '@/vs/base/common/resources.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isUriComponents, URI } from '@/vs/base/common/uri.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { getIconClasses } from '@/vs/editor/common/services/getIconClasses.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { FileKind } from '@/vs/platform/files/common/files.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
 import {
     IInputOptions,
     IPickOptions,
@@ -21,7 +21,7 @@ import {
     IQuickInputService,
     IQuickPick,
     IQuickPickItem
-} from '@vswork/platform/quickinput/common/quickInput.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
 
 import { ICustomEditorLabelService } from '@/vs/workbench/services/editor/common/customEditorLabelService.js';
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';

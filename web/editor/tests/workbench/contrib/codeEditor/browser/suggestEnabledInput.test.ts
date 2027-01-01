@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { CompletionTriggerKind } from '@vswork/editor/common/languages.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { CompletionTriggerKind } from '@/vs/editor/common/languages.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
 import {
     IUserInteractionService,
     MockUserInteractionService
-} from '@vswork/platform/userInteraction/browser/userInteractionService.js';
+} from '@/vs/platform/userInteraction/browser/userInteractionService.js';
 
 import { SuggestEnabledInput } from '@/vs/workbench/contrib/codeEditor/browser/suggestEnabledInput/suggestEnabledInput.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';

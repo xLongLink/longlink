@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DeferredPromise } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Lazy } from '@vswork/core/common/lazy.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { IObservable, observableValue } from '@vswork/core/common/observable.js';
-import { language } from '@vswork/core/common/platform.js';
-import { WellDefinedPrefixTree } from '@vswork/core/common/prefixTree.js';
-import { removeAnsiEscapeCodes } from '@vswork/core/common/strings.js';
-import { localize } from '@vswork/core/nls.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+import { DeferredPromise } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { IObservable, observableValue } from '@/vs/base/common/observable.js';
+import { language } from '@/vs/base/common/platform.js';
+import { WellDefinedPrefixTree } from '@/vs/base/common/prefixTree.js';
+import { removeAnsiEscapeCodes } from '@/vs/base/common/strings.js';
+import { localize } from '@/vs/nls.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { ComputedStateCache, IComputedStateAccessor, refreshComputedState } from '@/vs/workbench/contrib/testing/common/getComputedState.js';
 import { TestCoverage } from '@/vs/workbench/contrib/testing/common/testCoverage.js';

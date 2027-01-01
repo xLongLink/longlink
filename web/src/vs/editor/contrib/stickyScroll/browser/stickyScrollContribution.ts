@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { registerAction2 } from '@vswork/platform/actions/common/actions.js';
+import { registerAction2 } from '@/vs/platform/actions/common/actions.js';
 
 import { EditorContributionInstantiation, registerEditorContribution } from '@/vs/editor/browser/editorExtensions.js';
 import {

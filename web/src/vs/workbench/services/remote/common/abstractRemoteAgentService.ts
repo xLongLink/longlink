@@ -3,27 +3,27 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { getDelayedChannel, IChannel, IPCClient, IServerChannel } from '@vswork/core/parts/ipc/common/ipc.js';
-import { IDiagnosticInfo, IDiagnosticInfoOptions } from '@vswork/platform/diagnostics/common/diagnostics.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { getDelayedChannel, IChannel, IPCClient, IServerChannel } from '@/vs/base/parts/ipc/common/ipc.js';
+import { IDiagnosticInfo, IDiagnosticInfoOptions } from '@/vs/platform/diagnostics/common/diagnostics.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
 import {
     ConnectionGainEvent,
     connectRemoteAgentManagement,
     IConnectionOptions,
     ManagementPersistentConnection,
     PersistentConnectionEvent
-} from '@vswork/platform/remote/common/remoteAgentConnection.js';
+} from '@/vs/platform/remote/common/remoteAgentConnection.js';
 import {
     IRemoteAgentEnvironment,
     RemoteAgentConnectionContext
-} from '@vswork/platform/remote/common/remoteAgentEnvironment.js';
-import { IRemoteAuthorityResolverService } from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
-import { IRemoteSocketFactoryService } from '@vswork/platform/remote/common/remoteSocketFactoryService.js';
-import { ISignService } from '@vswork/platform/sign/common/sign.js';
+} from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
+import { IRemoteAuthorityResolverService } from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
+import { IRemoteSocketFactoryService } from '@/vs/platform/remote/common/remoteSocketFactoryService.js';
+import { ISignService } from '@/vs/platform/sign/common/sign.js';
 
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';

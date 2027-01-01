@@ -3,24 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Queue } from '@vswork/core/common/async.js';
-import * as json from '@vswork/core/common/json.js';
-import { setProperty } from '@vswork/core/common/jsonEdit.js';
-import { Edit } from '@vswork/core/common/jsonFormatter.js';
-import { Disposable, IReference } from '@vswork/core/common/lifecycle.js';
-import * as objects from '@vswork/core/common/objects.js';
-import { localize } from '@vswork/core/nls.js';
-import { EditOperation } from '@vswork/editor/common/core/editOperation.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { Selection } from '@vswork/editor/common/core/selection.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IResolvedTextEditorModel, ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService, IUserFriendlyKeybinding } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ResolvedKeybindingItem } from '@vswork/platform/keybinding/common/resolvedKeybindingItem.js';
+import { Queue } from '@/vs/base/common/async.js';
+import * as json from '@/vs/base/common/json.js';
+import { setProperty } from '@/vs/base/common/jsonEdit.js';
+import { Edit } from '@/vs/base/common/jsonFormatter.js';
+import { Disposable, IReference } from '@/vs/base/common/lifecycle.js';
+import * as objects from '@/vs/base/common/objects.js';
+import { localize } from '@/vs/nls.js';
+import { EditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService, IUserFriendlyKeybinding } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ResolvedKeybindingItem } from '@/vs/platform/keybinding/common/resolvedKeybindingItem.js';
 
 import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';

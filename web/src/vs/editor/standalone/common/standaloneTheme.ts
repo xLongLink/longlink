@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Color } from '@vswork/core/common/color.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IColorTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { Color } from '@/vs/base/common/color.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IColorTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { ITokenThemeRule, TokenTheme } from '@/vs/editor/common/languages/supports/tokenization.js';
 

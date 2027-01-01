@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IResolvableEditorModel } from '@vswork/platform/editor/common/editor.js';
+import { IResolvableEditorModel } from '@/vs/platform/editor/common/editor.js';
 
 import { EditorModel } from '@/vs/workbench/common/editor/editorModel.js';
 

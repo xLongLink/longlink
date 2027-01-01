@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { Orientation, Sash } from '@vswork/ui/base/sash/sash.js';
-import { Event } from '@vswork/core/common/event.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { Orientation, Sash } from '@/ui/base/sash/sash.js';
+import { Event } from '@/vs/base/common/event.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { SidebarPart } from '@/vs/workbench/browser/parts/sidebar/sidebarPart.js';
 import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';

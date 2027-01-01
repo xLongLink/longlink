@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { Keybinding } from '@vswork/core/common/keybindings.js';
-import { OS } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { USLayoutResolvedKeybinding } from '@vswork/platform/keybinding/common/usLayoutResolvedKeybinding.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+import { Keybinding } from '@/vs/base/common/keybindings.js';
+import { OS } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { USLayoutResolvedKeybinding } from '@/vs/platform/keybinding/common/usLayoutResolvedKeybinding.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
 import { NotebookCompatibleFileMatch } from '@/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModel.js';

@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $ } from '@vswork/core/browser/dom.js';
-import { IActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { Button } from '@vswork/ui/base/button/button.js';
-import type { IManagedHoverContent, IManagedHoverOptions } from '@vswork/ui/base/hover/hover.js';
-import { IAction } from '@vswork/core/common/actions.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { autorun, IObservable } from '@vswork/core/common/observable.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { FileKind, IFileService } from '@vswork/platform/files/common/files.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
+import { $ } from '@/vs/base/browser/dom.js';
+import { IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
+import { Button } from '@/ui/base/button/button.js';
+import type { IManagedHoverContent, IManagedHoverOptions } from '@/ui/base/hover/hover.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { autorun, IObservable } from '@/vs/base/common/observable.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { FileKind, IFileService } from '@/vs/platform/files/common/files.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
 
 import {
     ChatPillActionViewItemBase,

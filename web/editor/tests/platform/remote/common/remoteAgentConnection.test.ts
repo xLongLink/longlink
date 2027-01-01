@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
 import {
     ISocket,
     PersistentProtocol,
     SocketCloseEvent,
     SocketDiagnosticsEventType
-} from '@vswork/core/parts/ipc/common/ipc.net.js';
+} from '@/vs/base/parts/ipc/common/ipc.net.js';
 import sinon from 'sinon';
 
 import { NullLogService } from '@/vs/platform/log/common/log.js';

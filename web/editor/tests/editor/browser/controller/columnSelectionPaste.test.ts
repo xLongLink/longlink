@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { isWindows } from '@vswork/core/common/platform.js';
-import { splitLines } from '@vswork/core/common/strings.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import { splitLines } from '@/vs/base/common/strings.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
 
 import {
     createClipboardCopyEvent,

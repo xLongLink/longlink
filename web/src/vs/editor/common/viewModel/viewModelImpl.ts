@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ArrayQueue } from '@vswork/core/common/arrays.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { Color } from '@vswork/core/common/color.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import * as platform from '@vswork/core/common/platform.js';
-import * as strings from '@vswork/core/common/strings.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { ArrayQueue } from '@/vs/base/common/arrays.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { Color } from '@/vs/base/common/color.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import * as platform from '@/vs/base/common/platform.js';
+import * as strings from '@/vs/base/common/strings.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
 import {

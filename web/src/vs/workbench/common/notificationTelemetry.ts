@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IAction } from '@vswork/core/common/actions.js';
-import Severity from '@vswork/core/common/severity.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import Severity from '@/vs/base/common/severity.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
 import {
     getNotificationActionTelemetry,
     INotificationTelemetrySource,
     NotificationActionTelemetryId
-} from '@vswork/platform/notification/common/notificationTelemetry.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+} from '@/vs/platform/notification/common/notificationTelemetry.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import type { INotificationViewItem } from '@/vs/workbench/common/notifications.js';
 

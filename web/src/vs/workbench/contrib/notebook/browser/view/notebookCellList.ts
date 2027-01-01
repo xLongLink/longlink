@@ -3,29 +3,29 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import * as domStylesheetsJs from '@vswork/core/browser/domStylesheets.js';
-import { FastDomNode } from '@vswork/core/browser/fastDomNode.js';
-import { IMouseWheelEvent } from '@vswork/core/browser/mouseEvent.js';
-import { isContextViewFocused } from '@vswork/ui/base/contextview/contextview.js';
-import { IListRenderer, IListVirtualDelegate, ListError } from '@vswork/ui/base/list/list.js';
-import { IListView, IListViewOptions } from '@vswork/ui/base/list/listView.js';
-import { IListStyles, IStyleController } from '@vswork/ui/base/list/listWidget.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { clamp } from '@vswork/core/common/numbers.js';
-import { isMacintosh } from '@vswork/core/common/platform.js';
-import { ScrollEvent } from '@vswork/core/common/scrollable.js';
-import { ISplice } from '@vswork/core/common/sequence.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { Selection } from '@vswork/editor/common/core/selection.js';
-import { TrackedRangeStickiness } from '@vswork/editor/common/model.js';
-import { PrefixSumComputer } from '@vswork/editor/common/model/prefixSumComputer.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IListService, IWorkbenchListOptions, WorkbenchList } from '@vswork/platform/list/browser/listService.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import * as domStylesheetsJs from '@/vs/base/browser/domStylesheets.js';
+import { FastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
+import { isContextViewFocused } from '@/ui/base/contextview/contextview.js';
+import { IListRenderer, IListVirtualDelegate, ListError } from '@/ui/base/list/list.js';
+import { IListView, IListViewOptions } from '@/ui/base/list/listView.js';
+import { IListStyles, IStyleController } from '@/ui/base/list/listWidget.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { clamp } from '@/vs/base/common/numbers.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
+import { ScrollEvent } from '@/vs/base/common/scrollable.js';
+import { ISplice } from '@/vs/base/common/sequence.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { TrackedRangeStickiness } from '@/vs/editor/common/model.js';
+import { PrefixSumComputer } from '@/vs/editor/common/model/prefixSumComputer.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IListService, IWorkbenchListOptions, WorkbenchList } from '@/vs/platform/list/browser/listService.js';
 
 import {
     CellKind,

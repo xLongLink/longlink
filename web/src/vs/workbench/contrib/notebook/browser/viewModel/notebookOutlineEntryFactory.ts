@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { renderAsPlaintext } from '@vswork/core/browser/markdownRenderer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { localize } from '@vswork/core/nls.js';
-import { IRange } from '@vswork/editor/common/core/range.js';
-import { SymbolKind } from '@vswork/editor/common/languages.js';
-import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
+import { renderAsPlaintext } from '@/vs/base/browser/markdownRenderer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { localize } from '@/vs/nls.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { SymbolKind } from '@/vs/editor/common/languages.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
 import {
     IOutlineModelService,
     OutlineModelService
-} from '@vswork/editor/contrib/documentSymbols/browser/outlineModel.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';

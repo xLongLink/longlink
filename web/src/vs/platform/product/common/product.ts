@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type { IProductConfiguration } from '@vswork/core/common/product.js';
+import type { IProductConfiguration } from '@/vs/base/common/product.js';
 
 declare const VSWORK_BUILD: { commit?: string; date: string };
 

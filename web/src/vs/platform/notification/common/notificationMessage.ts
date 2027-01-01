@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { LinkedTextNode } from '@vswork/core/common/linkedText.js';
+import { LinkedTextNode } from '@/vs/base/common/linkedText.js';
 
 /** Notification content constructed from literal text and explicitly authored links, never parsed markup. */
 export class NotificationText {

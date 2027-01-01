@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { Event } from '@vswork/core/common/event.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { joinPath } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { joinPath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import {
     AbstractNativeEnvironmentService,

@@ -5,22 +5,22 @@
 
 import { deepStrictEqual, ok } from 'assert';
 
-import { importAMDNodeModule } from '@vswork/core/amdX.js';
-import { $, getWindow } from '@vswork/core/browser/dom.js';
-import { Orientation, SplitView } from '@vswork/ui/base/splitview/splitview.js';
-import { Event } from '@vswork/core/common/event.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { importAMDNodeModule } from '@/vs/amdX.js';
+import { $, getWindow } from '@/vs/base/browser/dom.js';
+import { Orientation, SplitView } from '@/ui/base/splitview/splitview.js';
+import { Event } from '@/vs/base/common/event.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     ICommandDetectionCapability,
     ITerminalCommand,
     TerminalCapability
-} from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import { TerminalCapabilityStore } from '@vswork/platform/terminal/common/capabilities/terminalCapabilityStore.js';
-import { TerminalLocation } from '@vswork/platform/terminal/common/terminal.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestXtermLogger } from '@vswork/platform/tests/terminal/common/terminalTestHelpers.js';
+} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+import { TerminalLocation } from '@/vs/platform/terminal/common/terminal.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestXtermLogger } from '@web/editor/tests/platform/terminal/common/terminalTestHelpers.js';
 import type { Terminal } from '@xterm/xterm';
 import { SinonFakeTimersConfig, useFakeTimers } from 'sinon';
 

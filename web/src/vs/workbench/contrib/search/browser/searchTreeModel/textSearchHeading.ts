@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { TernarySearchTree } from '@vswork/core/common/ternarySearchTree.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IProgress, IProgressStep } from '@vswork/platform/progress/common/progress.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { TernarySearchTree } from '@/vs/base/common/ternarySearchTree.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IProgress, IProgressStep } from '@/vs/platform/progress/common/progress.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import {
     IFileMatch,

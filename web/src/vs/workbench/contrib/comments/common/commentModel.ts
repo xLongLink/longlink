@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI } from '@vswork/core/common/uri.js';
-import { IRange } from '@vswork/editor/common/core/range.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
 import {
     Comment,
     CommentThread,
     CommentThreadApplicability,
     CommentThreadChangedEvent,
     CommentThreadState
-} from '@vswork/editor/common/languages.js';
+} from '@/vs/editor/common/languages.js';
 
 export interface ICommentThreadChangedEvent extends CommentThreadChangedEvent<IRange> {
     uniqueOwner: string;

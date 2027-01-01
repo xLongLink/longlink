@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dimension } from '@vswork/core/browser/dom.js';
-import { AsyncIterableProducer } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Color } from '@vswork/core/common/color.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import * as nls from '@vswork/core/nls.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { Dimension } from '@/vs/base/browser/dom.js';
+import { AsyncIterableProducer } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Color } from '@/vs/base/common/color.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import * as nls from '@/vs/nls.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';

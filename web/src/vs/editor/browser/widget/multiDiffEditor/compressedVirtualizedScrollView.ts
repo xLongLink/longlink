@@ -9,13 +9,13 @@ import {
     getWindow,
     h,
     scheduleAtNextAnimationFrame
-} from '@vswork/core/browser/dom.js';
-import { SmoothScrollableElement } from '@vswork/ui/base/scrollbar/scrollableElement.js';
-import { compareBy, numberComparator } from '@vswork/core/common/arrays.js';
-import { findFirstMax } from '@vswork/core/common/arraysFind.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+} from '@/vs/base/browser/dom.js';
+import { SmoothScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
+import { compareBy, numberComparator } from '@/vs/base/common/arrays.js';
+import { findFirstMax } from '@/vs/base/common/arraysFind.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     globalTransaction,
@@ -24,13 +24,13 @@ import {
     observableFromEvent,
     observableSignal,
     observableValue
-} from '@vswork/core/common/observable.js';
+} from '@/vs/base/common/observable.js';
 import {
     INewScrollPosition,
     IScrollPosition,
     Scrollable,
     ScrollbarVisibility
-} from '@vswork/core/common/scrollable.js';
+} from '@/vs/base/common/scrollable.js';
 
 import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
 import { ObservableElementSizeObserver } from '@/vs/editor/browser/widget/diffEditor/utils.js';

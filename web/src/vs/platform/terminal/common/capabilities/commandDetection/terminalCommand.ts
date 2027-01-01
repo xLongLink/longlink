@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isString } from '@vswork/core/common/types.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
+import { isString } from '@/vs/base/common/types.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
 import type { IBuffer, IBufferLine, IMarker, Terminal } from '@xterm/headless';
 
 import { ITerminalOutputMatch, ITerminalOutputMatcher } from '@/vs/platform/terminal/common/terminal.js';

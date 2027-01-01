@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorContributionInstantiation,
     registerEditorContribution
-} from '@vswork/editor/browser/editorExtensions.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { ReferencesController } from '@vswork/editor/contrib/gotoSymbol/browser/peek/referencesController.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { ReferencesController } from '@/vs/editor/contrib/gotoSymbol/browser/peek/referencesController.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
 
 export class WorkbenchReferencesController extends ReferencesController {
     public constructor(

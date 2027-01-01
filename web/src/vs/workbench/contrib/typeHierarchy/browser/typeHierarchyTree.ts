@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IconLabel } from '@vswork/ui/base/iconLabel/iconLabel.js';
-import { IIdentityProvider, IListVirtualDelegate } from '@vswork/ui/base/list/list.js';
-import { IListAccessibilityProvider } from '@vswork/ui/base/list/listWidget.js';
-import { IAsyncDataSource, ITreeNode, ITreeRenderer, ITreeSorter } from '@vswork/ui/base/tree/tree.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { createMatches, FuzzyScore } from '@vswork/core/common/filters.js';
-import { compare } from '@vswork/core/common/strings.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { SymbolKinds, SymbolTag } from '@vswork/editor/common/languages.js';
+import { IconLabel } from '@/ui/base/iconLabel/iconLabel.js';
+import { IIdentityProvider, IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
+import { IAsyncDataSource, ITreeNode, ITreeRenderer, ITreeSorter } from '@/ui/base/tree/tree.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { createMatches, FuzzyScore } from '@/vs/base/common/filters.js';
+import { compare } from '@/vs/base/common/strings.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { SymbolKinds, SymbolTag } from '@/vs/editor/common/languages.js';
 
 import { TypeHierarchyDirection, TypeHierarchyItem, TypeHierarchyModel } from '@/vs/workbench/contrib/typeHierarchy/common/typeHierarchy.js';
 

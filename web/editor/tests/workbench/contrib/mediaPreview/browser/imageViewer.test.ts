@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { $ } from '@vswork/core/browser/dom.js';
-import { IAnchor } from '@vswork/ui/base/contextview/contextview.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { IWebWorkerClient, Proxied } from '@vswork/core/common/worker/webWorker.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuMenuDelegate, IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { TestClipboardService } from '@vswork/platform/tests/clipboard/common/testClipboardService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
-import { IWebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerService.js';
+import { $ } from '@/vs/base/browser/dom.js';
+import { IAnchor } from '@/ui/base/contextview/contextview.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { IWebWorkerClient, Proxied } from '@/vs/base/common/worker/webWorker.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuMenuDelegate, IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { TestClipboardService } from '@web/editor/tests/platform/clipboard/common/testClipboardService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { MockContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
+import { IWebWorkerService } from '@/vs/platform/webWorker/browser/webWorkerService.js';
 
 import { ImageEncoderWorker } from '@/vs/workbench/contrib/mediaPreview/browser/imageEncoderWorker.js';
 import {

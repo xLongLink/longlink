@@ -3,30 +3,30 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { IChannel } from '@vswork/core/parts/ipc/common/ipc.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { IChannel } from '@/vs/base/parts/ipc/common/ipc.js';
 import {
     IExtensionHostDebugService,
     IOpenExtensionWindowResult
-} from '@vswork/platform/debug/common/extensionHostDebug.js';
+} from '@/vs/platform/debug/common/extensionHostDebug.js';
 import {
     ExtensionHostDebugBroadcastChannel,
     ExtensionHostDebugChannelClient
-} from '@vswork/platform/debug/common/extensionHostDebugIpc.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { isFolderToOpen, isWorkspaceToOpen } from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/debug/common/extensionHostDebugIpc.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { isFolderToOpen, isWorkspaceToOpen } from '@/vs/platform/window/common/window.js';
 import {
     hasWorkspaceFileExtension,
     isSingleFolderWorkspaceIdentifier,
     isWorkspaceIdentifier,
     IWorkspaceContextService,
     toWorkspaceIdentifier
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 
 import { IWorkspace, IWorkspaceProvider } from '@/vs/workbench/browser/web.api.js';
 import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';

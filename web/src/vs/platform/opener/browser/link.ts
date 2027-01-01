@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append, clearNode, EventHelper, EventLike } from '@vswork/core/browser/dom.js';
-import { DomEmitter } from '@vswork/core/browser/event.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { EventType as TouchEventType, Gesture } from '@vswork/core/browser/touch.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { $, append, clearNode, EventHelper, EventLike } from '@/vs/base/browser/dom.js';
+import { DomEmitter } from '@/vs/base/browser/event.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { EventType as TouchEventType, Gesture } from '@/vs/base/browser/touch.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 
 import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 import '@/vs/platform/opener/browser/link.css';
-import type { IManagedHover } from '@vswork/ui/base/hover/hover.js';
-import { IHoverDelegate } from '@vswork/ui/base/hover/hoverDelegate.js';
-import { getDefaultHoverDelegate } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
+import type { IManagedHover } from '@/ui/base/hover/hover.js';
+import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
+import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
 
 import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
 

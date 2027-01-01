@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { isMacintosh } from '@vswork/core/common/platform.js';
-import { MarkdownActionHandler } from '@vswork/core/browser/markdownRenderer.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
+import { MarkdownActionHandler } from '@/vs/base/browser/markdownRenderer.js';
 import { AnchorPosition, IContextViewProvider } from '@/ui/base/contextview/contextview.js';
 import { IListStyles, unthemedListStyles } from '@/ui/base/list/listWidget.js';
 import { Widget } from '@/ui/base/widget.js';

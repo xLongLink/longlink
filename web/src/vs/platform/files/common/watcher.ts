@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { GLOBSTAR, IRelativePattern, parse, ParsedPattern } from '@vswork/core/common/glob.js';
-import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { isAbsolute } from '@vswork/core/common/path.js';
-import { isLinux } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { GLOBSTAR, IRelativePattern, parse, ParsedPattern } from '@/vs/base/common/glob.js';
+import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { isAbsolute } from '@/vs/base/common/path.js';
+import { isLinux } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { FileChangeFilter, FileChangeType, IFileChange, isParent } from '@/vs/platform/files/common/files.js';
 

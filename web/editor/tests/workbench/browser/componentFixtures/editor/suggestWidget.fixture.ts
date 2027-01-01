@@ -3,29 +3,29 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { FuzzyScoreOptions } from '@vswork/core/common/filters.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { EditorExtensionsRegistry } from '@vswork/editor/browser/editorExtensions.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { FuzzyScoreOptions } from '@/vs/base/common/filters.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { EditorExtensionsRegistry } from '@/vs/editor/browser/editorExtensions.js';
 import {
     CodeEditorWidget,
     ICodeEditorWidgetOptions
-} from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { EditorOption, IEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
-import { CompletionItemKind, CompletionList } from '@vswork/editor/common/languages.js';
-import { CompletionModel, LineContext } from '@vswork/editor/contrib/suggest/browser/completionModel.js';
-import { CompletionItem } from '@vswork/editor/contrib/suggest/browser/suggest.js';
-import { SuggestController } from '@vswork/editor/contrib/suggest/browser/suggestController.js';
-import { ISuggestMemoryService } from '@vswork/editor/contrib/suggest/browser/suggestMemory.js';
-import { WordDistance } from '@vswork/editor/contrib/suggest/browser/wordDistance.js';
-import { IMenuChangeEvent, IMenuService } from '@vswork/platform/actions/common/actions.js';
+} from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { EditorOption, IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { CompletionItemKind, CompletionList } from '@/vs/editor/common/languages.js';
+import { CompletionModel, LineContext } from '@/vs/editor/contrib/suggest/browser/completionModel.js';
+import { CompletionItem } from '@/vs/editor/contrib/suggest/browser/suggest.js';
+import { SuggestController } from '@/vs/editor/contrib/suggest/browser/suggestController.js';
+import { ISuggestMemoryService } from '@/vs/editor/contrib/suggest/browser/suggestMemory.js';
+import { WordDistance } from '@/vs/editor/contrib/suggest/browser/wordDistance.js';
+import { IMenuChangeEvent, IMenuService } from '@/vs/platform/actions/common/actions.js';
 import {
     InMemoryStorageService,
     IStorageService,
     StorageScope,
     StorageTarget
-} from '@vswork/platform/storage/common/storage.js';
+} from '@/vs/platform/storage/common/storage.js';
 
 import {
     ComponentFixtureContext,
@@ -36,9 +36,9 @@ import {
 } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
 // CSS imports for the suggest widget
-import '@vswork/editor/contrib/suggest/browser/media/suggest.css';
-import '@vswork/editor/contrib/symbolIcons/browser/symbolIcons.js';
-import '@vswork/ui/base/codicons/codiconStyles.js';
+import '@/vs/editor/contrib/suggest/browser/media/suggest.css';
+import '@/vs/editor/contrib/symbolIcons/browser/symbolIcons.js';
+import '@/ui/base/codicons/codiconStyles.js';
 
 interface SuggestFixtureOptions extends ComponentFixtureContext {
     code: string;

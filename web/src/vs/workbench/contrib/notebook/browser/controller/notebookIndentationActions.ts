@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import * as nls from '@vswork/core/nls.js';
-import { ServicesAccessor } from '@vswork/editor/browser/editorExtensions.js';
-import { IBulkEditService, ResourceTextEdit } from '@vswork/editor/browser/services/bulkEditService.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import * as nls from '@/vs/nls.js';
+import { ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { IBulkEditService, ResourceTextEdit } from '@/vs/editor/browser/services/bulkEditService.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';

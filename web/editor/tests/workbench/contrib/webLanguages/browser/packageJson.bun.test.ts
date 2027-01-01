@@ -1,14 +1,14 @@
 /* SPDX-License-Identifier: MIT */
 
 import { expect, spyOn, test } from 'bun:test';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { CompletionTriggerKind } from '@vswork/editor/common/languages.js';
-import { LanguageFeaturesService } from '@vswork/editor/common/services/languageFeaturesService.js';
-import { createTextModel } from '@vswork/editor/tests/common/testTextModel.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { registerPackageJson } from '@vswork/workbench/contrib/webLanguages/browser/packageJson.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { CompletionTriggerKind } from '@/vs/editor/common/languages.js';
+import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFeaturesService.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { registerPackageJson } from '@/vs/workbench/contrib/webLanguages/browser/packageJson.js';
 
 test('npm suggestions and hovers use adjacent lockfiles; registry queries require opt-in', async () => {
     const store = new DisposableStore();

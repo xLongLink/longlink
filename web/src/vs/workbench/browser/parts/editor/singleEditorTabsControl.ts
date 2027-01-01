@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/browser/parts/editor/media/singleeditortabscontrol.css';
 import {
     $,
@@ -14,13 +14,13 @@ import {
     EventType,
     isAncestor,
     isHTMLElement
-} from '@vswork/core/browser/dom.js';
-import { EventType as TouchEventType, Gesture, GestureEvent } from '@vswork/core/browser/touch.js';
-import { Color } from '@vswork/core/common/color.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { equals } from '@vswork/core/common/objects.js';
-import { assertReturnsAllDefined, assertReturnsDefined } from '@vswork/core/common/types.js';
-import { defaultBreadcrumbsWidgetStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
+} from '@/vs/base/browser/dom.js';
+import { EventType as TouchEventType, Gesture, GestureEvent } from '@/vs/base/browser/touch.js';
+import { Color } from '@/vs/base/common/color.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { equals } from '@/vs/base/common/objects.js';
+import { assertReturnsAllDefined, assertReturnsDefined } from '@/vs/base/common/types.js';
+import { defaultBreadcrumbsWidgetStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 
 import {
     EditorCloseMethod,

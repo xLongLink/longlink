@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesce, distinct, equals } from '@vswork/core/common/arrays.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { toErrorMessage } from '@vswork/core/common/errorMessage.js';
-import { isCancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { IMarkdownString, isMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { Disposable, DisposableStore, dispose, IDisposable, markAsDisposed } from '@vswork/core/common/lifecycle.js';
-import { basename } from '@vswork/core/common/resources.js';
-import { isString, isUndefinedOrNull } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ITreeViewsDnDService, TreeViewsDnDService } from '@vswork/editor/common/services/treeViewsDnd.js';
-import { IAccessibilityInformation } from '@vswork/platform/accessibility/common/accessibility.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { ILogService, LogLevel } from '@vswork/platform/log/common/log.js';
+import { coalesce, distinct, equals } from '@/vs/base/common/arrays.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
+import { isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { IMarkdownString, isMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { Disposable, DisposableStore, dispose, IDisposable, markAsDisposed } from '@/vs/base/common/lifecycle.js';
+import { basename } from '@/vs/base/common/resources.js';
+import { isString, isUndefinedOrNull } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ITreeViewsDnDService, TreeViewsDnDService } from '@/vs/editor/common/services/treeViewsDnd.js';
+import { IAccessibilityInformation } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { ILogService, LogLevel } from '@/vs/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
 import {

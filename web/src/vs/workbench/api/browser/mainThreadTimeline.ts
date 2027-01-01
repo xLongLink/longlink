@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, DisposableMap } from '@vswork/core/common/lifecycle.js';
-import { revive } from '@vswork/core/common/marshalling.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, DisposableMap } from '@/vs/base/common/lifecycle.js';
+import { revive } from '@/vs/base/common/marshalling.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 import {
     ITimelineService,

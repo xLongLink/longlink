@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import * as nls from '@vswork/core/nls.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import * as nls from '@/vs/nls.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorAction, registerEditorAction, ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';

@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { extUri, extUriIgnorePathCase } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { extUri, extUriIgnorePathCase } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { AGENT_HOST_SCHEME, toAgentHostUri } from '@/vs/platform/agentHost/common/agentHostUri.js';
 import {

@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { IObservable } from '@vswork/core/common/observable.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ColorIdentifier } from '@vswork/platform/theme/common/colorUtils.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { IObservable } from '@/vs/base/common/observable.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ColorIdentifier } from '@/vs/platform/theme/common/colorUtils.js';
 
 import { ISCMRepository } from '@/vs/workbench/contrib/scm/common/scm.js';
 

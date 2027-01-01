@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
+import { TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
 
 import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
 import { TextModel } from '@/vs/editor/common/model/textModel.js';

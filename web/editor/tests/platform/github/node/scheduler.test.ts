@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { asPromise, MAX_TIMEOUT_DELAY } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { asPromise, MAX_TIMEOUT_DELAY } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { BackoffGate } from '@/vs/platform/github/common/backoff.js';
 import { GitHubRateLimitCoordinator } from '@/vs/platform/github/common/githubRateLimitCoordinator.js';

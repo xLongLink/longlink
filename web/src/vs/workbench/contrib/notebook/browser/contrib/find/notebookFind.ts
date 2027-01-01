@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/contrib/notebook/browser/contrib/find/media/notebookFind.css';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize2 } from '@vswork/core/nls.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { EditorOption } from '@vswork/editor/common/config/editorOptions.js';
-import { EditorContextKeys } from '@vswork/editor/common/editorContextKeys.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize2 } from '@/vs/nls.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 import {
     FindStartFocusAction,
     getSelectionSearchString,
@@ -23,12 +23,12 @@ import {
     PreviousMatchFindAction,
     StartFindAction,
     StartFindReplaceAction
-} from '@vswork/editor/contrib/find/browser/findController.js';
-import { CONTEXT_FIND_WIDGET_VISIBLE } from '@vswork/editor/contrib/find/browser/findModel.js';
-import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
+} from '@/vs/editor/contrib/find/browser/findController.js';
+import { CONTEXT_FIND_WIDGET_VISIBLE } from '@/vs/editor/contrib/find/browser/findModel.js';
+import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { CellUri, NotebookFindScopeType } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';

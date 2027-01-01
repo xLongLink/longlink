@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI } from '@vswork/core/common/uri.js';
+import { URI } from '@/vs/base/common/uri.js';
 import {
     CodeEditorWidget,
     ICodeEditorWidgetOptions
-} from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
+} from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
 
 import {
     ComponentFixtureContext,

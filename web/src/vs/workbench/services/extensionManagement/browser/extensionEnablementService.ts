@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { equals } from '@vswork/core/common/arrays.js';
-import { asPromise, Delayer } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { isString } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IDefaultAccountService } from '@vswork/platform/defaultAccount/common/defaultAccount.js';
-import { StorageManager } from '@vswork/platform/extensionManagement/common/extensionEnablementService.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { asPromise, Delayer } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isString } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IDefaultAccountService } from '@/vs/platform/defaultAccount/common/defaultAccount.js';
+import { StorageManager } from '@/vs/platform/extensionManagement/common/extensionEnablementService.js';
 import {
     DISABLED_EXTENSIONS_STORAGE_PATH,
     ENABLED_EXTENSIONS_STORAGE_PATH,
@@ -22,13 +22,13 @@ import {
     IGlobalExtensionEnablementService,
     InstallOperation,
     MaliciousExtensionInfo
-} from '@vswork/platform/extensionManagement/common/extensionManagement.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
 import {
     areSameExtensions,
     BetterMergeId,
     getExtensionDependencies,
     isMalicious
-} from '@vswork/platform/extensionManagement/common/extensionManagementUtil.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagementUtil.js';
 import {
     EXTENSIONS_AGENTS_WINDOW_AUTO_ENABLE,
     EXTENSIONS_AGENTS_WINDOW_AUTO_ENABLE_EXTENSIONS,
@@ -39,28 +39,28 @@ import {
     isAuthenticationProviderExtension,
     isLanguagePackExtension,
     isResolverExtension
-} from '@vswork/platform/extensions/common/extensions.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+} from '@/vs/platform/extensions/common/extensions.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import {
     INotificationService,
     NotificationPriority,
     Severity
-} from '@vswork/platform/notification/common/notification.js';
+} from '@/vs/platform/notification/common/notification.js';
 import {
     NotificationActionTelemetryId,
     NotificationTelemetryId
-} from '@vswork/platform/notification/common/notificationTelemetry.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { IUserDataSyncEnablementService } from '@vswork/platform/userDataSync/common/userDataSync.js';
-import { IUserDataSyncAccountService } from '@vswork/platform/userDataSync/common/userDataSyncAccount.js';
-import { isVirtualWorkspace } from '@vswork/platform/workspace/common/virtualWorkspace.js';
-import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/notification/common/notificationTelemetry.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { IUserDataSyncEnablementService } from '@/vs/platform/userDataSync/common/userDataSync.js';
+import { IUserDataSyncAccountService } from '@/vs/platform/userDataSync/common/userDataSyncAccount.js';
+import { isVirtualWorkspace } from '@/vs/platform/workspace/common/virtualWorkspace.js';
+import { IWorkspaceContextService, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
 import {
     IWorkspaceTrustManagementService,
     IWorkspaceTrustRequestService
-} from '@vswork/platform/workspace/common/workspaceTrust.js';
+} from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import {

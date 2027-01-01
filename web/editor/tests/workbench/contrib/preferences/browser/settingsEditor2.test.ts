@@ -5,28 +5,28 @@
 
 import assert from 'assert';
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { setARIAContainer } from '@vswork/ui/base/aria/aria.js';
-import { SplitView } from '@vswork/ui/base/splitview/splitview.js';
-import { ITreeElement } from '@vswork/ui/base/tree/tree.js';
-import { asPromise, Delayer, timeout } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ConfigurationTarget } from '@vswork/platform/configuration/common/configuration.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { setARIAContainer } from '@/ui/base/aria/aria.js';
+import { SplitView } from '@/ui/base/splitview/splitview.js';
+import { ITreeElement } from '@/ui/base/tree/tree.js';
+import { asPromise, Delayer, timeout } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ConfigurationScope,
     Extensions,
     IConfigurationNode,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
 import {
     IExtensionGalleryService,
     IExtensionManagementService
-} from '@vswork/platform/extensionManagement/common/extensionManagement.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
 import {
     COPILOT_SANDBOX_ALLOW_BYPASS_KEY,
     COPILOT_SANDBOX_ALLOW_DEV_TOOL_ACCESS_KEY,
@@ -37,12 +37,12 @@ import {
     COPILOT_SANDBOX_MCP_SERVERS_KEY,
     IManagedSettingsService,
     NullManagedSettingsService
-} from '@vswork/platform/policy/common/copilotManagedSettings.js';
-import { IEditorProgressService, IProgressRunner } from '@vswork/platform/progress/common/progress.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { AgentSandboxSettingId } from '@vswork/platform/sandbox/common/settings.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { IUserDataSyncEnablementService } from '@vswork/platform/userDataSync/common/userDataSync.js';
+} from '@/vs/platform/policy/common/copilotManagedSettings.js';
+import { IEditorProgressService, IProgressRunner } from '@/vs/platform/progress/common/progress.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { AgentSandboxSettingId } from '@/vs/platform/sandbox/common/settings.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { IUserDataSyncEnablementService } from '@/vs/platform/userDataSync/common/userDataSync.js';
 import * as sinon from 'sinon';
 
 import { SuggestEnabledInputWithHistory } from '@/vs/workbench/contrib/codeEditor/browser/suggestEnabledInput/suggestEnabledInput.js';

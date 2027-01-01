@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ArrayQueue, CompareResult } from '@vswork/core/common/arrays.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { autorunOpts, IObservable } from '@vswork/core/common/observable.js';
-import { CodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { IModelDeltaDecoration } from '@vswork/editor/common/model.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+import { ArrayQueue, CompareResult } from '@/vs/base/common/arrays.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { autorunOpts, IObservable } from '@/vs/base/common/observable.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { IModelDeltaDecoration } from '@/vs/editor/common/model.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 export function setStyle(
     element: HTMLElement,

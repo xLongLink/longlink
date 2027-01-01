@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as nls from '@vswork/core/nls.js';
-import { IConfigurationPropertySchema } from '@vswork/platform/configuration/common/configurationRegistry.js';
+import * as nls from '@/vs/nls.js';
+import { IConfigurationPropertySchema } from '@/vs/platform/configuration/common/configurationRegistry.js';
 
 export enum ViewsWelcomeExtensionPointFields {
     view = 'view',

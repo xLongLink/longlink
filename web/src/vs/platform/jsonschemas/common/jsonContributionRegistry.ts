@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { getCompressedContent, IJSONSchema } from '@vswork/core/common/jsonSchema.js';
-import { Disposable, DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { getCompressedContent, IJSONSchema } from '@/vs/base/common/jsonSchema.js';
+import { Disposable, DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 
 import * as platform from '@/vs/platform/registry/common/platform.js';
 

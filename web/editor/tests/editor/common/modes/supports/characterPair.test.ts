@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
 import { StandardAutoClosingPairConditional } from '@/vs/editor/common/languages/languageConfiguration.js';

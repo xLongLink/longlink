@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IWebWorkerClient, IWebWorkerServer } from '@vswork/core/common/worker/webWorker.js';
+import { IWebWorkerClient, IWebWorkerServer } from '@/vs/base/common/worker/webWorker.js';
 
 export abstract class EditorWorkerHost {
     public static CHANNEL_NAME = 'editorWorkerHost';

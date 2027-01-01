@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Keybinding, KeyCodeChord, ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
-import { OperatingSystem } from '@vswork/core/common/platform.js';
-import { IKeyboardEvent } from '@vswork/platform/keybinding/common/keybinding.js';
-import { USLayoutResolvedKeybinding } from '@vswork/platform/keybinding/common/usLayoutResolvedKeybinding.js';
-import { IKeyboardMapper } from '@vswork/platform/keyboardLayout/common/keyboardMapper.js';
+import { Keybinding, KeyCodeChord, ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
+import { OperatingSystem } from '@/vs/base/common/platform.js';
+import { IKeyboardEvent } from '@/vs/platform/keybinding/common/keybinding.js';
+import { USLayoutResolvedKeybinding } from '@/vs/platform/keybinding/common/usLayoutResolvedKeybinding.js';
+import { IKeyboardMapper } from '@/vs/platform/keyboardLayout/common/keyboardMapper.js';
 
 /**
  * A keyboard mapper to be used when reading the keymap from the OS fails.

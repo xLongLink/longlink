@@ -4,9 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { InMemoryStorageService, IStorageService } from '@vswork/platform/storage/common/storage.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { InMemoryStorageService, IStorageService } from '@/vs/platform/storage/common/storage.js';
 import * as sinon from 'sinon';
 
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';

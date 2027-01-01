@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { illegalArgument } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
+import { illegalArgument } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     isChrome,
     isChromeOS,
@@ -16,9 +16,9 @@ import {
     isSafari,
     isWeb,
     isWindows
-} from '@vswork/core/common/platform.js';
-import { isFalsyOrWhitespace } from '@vswork/core/common/strings.js';
-import { localize } from '@vswork/core/nls.js';
+} from '@/vs/base/common/platform.js';
+import { isFalsyOrWhitespace } from '@/vs/base/common/strings.js';
+import { localize } from '@/vs/nls.js';
 
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import { LexingError, Scanner, Token, TokenType } from '@/vs/platform/contextkey/common/scanner.js';

@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/services/progress/browser/media/progressService.css';
-import { Dialog } from '@vswork/ui/base/dialog/dialog.js';
-import { Action } from '@vswork/core/common/actions.js';
-import { asPromise, DeferredPromise, RunOnceScheduler, timeout } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { stripIcons } from '@vswork/core/common/iconLabels.js';
-import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { parseLinkedText } from '@vswork/core/common/linkedText.js';
-import { localize } from '@vswork/core/nls.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
+import { Dialog } from '@/ui/base/dialog/dialog.js';
+import { Action } from '@/vs/base/common/actions.js';
+import { asPromise, DeferredPromise, RunOnceScheduler, timeout } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { stripIcons } from '@/vs/base/common/iconLabels.js';
+import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { parseLinkedText } from '@/vs/base/common/linkedText.js';
+import { localize } from '@/vs/nls.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
 import {
     INotificationHandle,
     INotificationService,
@@ -23,13 +23,13 @@ import {
     NotificationPriority,
     NotificationsFilter,
     Severity
-} from '@vswork/platform/notification/common/notification.js';
-import { isLegacyExtensionLinkParsing } from '@vswork/platform/notification/common/notificationLegacy.js';
-import { NotificationText } from '@vswork/platform/notification/common/notificationMessage.js';
+} from '@/vs/platform/notification/common/notification.js';
+import { isLegacyExtensionLinkParsing } from '@/vs/platform/notification/common/notificationLegacy.js';
+import { NotificationText } from '@/vs/platform/notification/common/notificationMessage.js';
 import {
     NotificationActionTelemetryId,
     withNotificationActionTelemetry
-} from '@vswork/platform/notification/common/notificationTelemetry.js';
+} from '@/vs/platform/notification/common/notificationTelemetry.js';
 import {
     IProgress,
     IProgressCompositeOptions,
@@ -43,7 +43,7 @@ import {
     IProgressWindowOptions,
     Progress,
     ProgressLocation
-} from '@vswork/platform/progress/common/progress.js';
+} from '@/vs/platform/progress/common/progress.js';
 
 import { createWorkbenchDialogOptions } from '@/vs/workbench/browser/parts/dialogs/dialog.js';
 import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';

@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { IJSONSchemaMap } from '@vswork/core/common/jsonSchema.js';
-import * as Objects from '@vswork/core/common/objects.js';
-import * as resources from '@vswork/core/common/resources.js';
-import * as Types from '@vswork/core/common/types.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { ConfigurationTarget } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpression, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { TerminalExitReason } from '@vswork/platform/terminal/common/terminal.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
-import { IWorkspace, IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { IJSONSchemaMap } from '@/vs/base/common/jsonSchema.js';
+import * as Objects from '@/vs/base/common/objects.js';
+import * as resources from '@/vs/base/common/resources.js';
+import * as Types from '@/vs/base/common/types.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpression, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { TerminalExitReason } from '@/vs/platform/terminal/common/terminal.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
+import { IWorkspace, IWorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
 
 import { ProblemMatcher } from '@/vs/workbench/contrib/tasks/common/problemMatcher.js';
 import { TaskDefinitionRegistry } from '@/vs/workbench/contrib/tasks/common/taskDefinitionRegistry.js';

@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import * as domStylesheetsJs from '@vswork/core/browser/domStylesheets.js';
-import { Button } from '@vswork/ui/base/button/button.js';
-import { CountBadge } from '@vswork/ui/base/countBadge/countBadge.js';
-import { ProgressBar } from '@vswork/ui/base/progressbar/progressbar.js';
-import { ToolBar } from '@vswork/ui/base/toolbar/toolbar.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise, disposableTimeout, Sequencer } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError, toError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { isModifierKey } from '@vswork/core/common/keyCodes.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import * as domStylesheetsJs from '@/vs/base/browser/domStylesheets.js';
+import { Button } from '@/ui/base/button/button.js';
+import { CountBadge } from '@/ui/base/countBadge/countBadge.js';
+import { ProgressBar } from '@/ui/base/progressbar/progressbar.js';
+import { ToolBar } from '@/ui/base/toolbar/toolbar.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise, disposableTimeout, Sequencer } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError, toError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { isModifierKey } from '@/vs/base/common/keyCodes.js';
 import {
     Disposable,
     DisposableStore,
@@ -22,10 +22,10 @@ import {
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import Severity from '@vswork/core/common/severity.js';
-import { isString } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
+} from '@/vs/base/common/lifecycle.js';
+import Severity from '@/vs/base/common/severity.js';
+import { isString } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
 
 import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
@@ -68,13 +68,13 @@ import {
 import { QuickInputBox } from '@/vs/platform/quickinput/browser/quickInputBox.js';
 import { QuickInputList } from '@/vs/platform/quickinput/browser/quickInputList.js';
 import '@/vs/platform/quickinput/browser/quickInputActions.js';
-import { getZoomFactor } from '@vswork/core/browser/browser.js';
-import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { getAnchorRect, IAnchor } from '@vswork/ui/base/contextview/contextview.js';
-import { createToggleActionViewItemProvider, TriStateCheckbox } from '@vswork/ui/base/toggle/toggle.js';
-import { AnchorAlignment, AnchorPosition, IRect, layout2d } from '@vswork/core/common/layout.js';
-import { autorun, IObservable, observableValue } from '@vswork/core/common/observable.js';
-import { Platform, platform, setTimeout0 } from '@vswork/core/common/platform.js';
+import { getZoomFactor } from '@/vs/base/browser/browser.js';
+import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { getAnchorRect, IAnchor } from '@/ui/base/contextview/contextview.js';
+import { createToggleActionViewItemProvider, TriStateCheckbox } from '@/ui/base/toggle/toggle.js';
+import { AnchorAlignment, AnchorPosition, IRect, layout2d } from '@/vs/base/common/layout.js';
+import { autorun, IObservable, observableValue } from '@/vs/base/common/observable.js';
+import { Platform, platform, setTimeout0 } from '@/vs/base/common/platform.js';
 
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';

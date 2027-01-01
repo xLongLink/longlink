@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ReentrancyBarrier } from '@vswork/core/common/controlFlow.js';
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { derived, IObservable } from '@vswork/core/common/observable.js';
-import { isDefined } from '@vswork/core/common/types.js';
-import { CodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { ScrollType } from '@vswork/editor/common/editorCommon.js';
+import { ReentrancyBarrier } from '@/vs/base/common/controlFlow.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { derived, IObservable } from '@/vs/base/common/observable.js';
+import { isDefined } from '@/vs/base/common/types.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { ScrollType } from '@/vs/editor/common/editorCommon.js';
 
 import { DocumentLineRangeMap } from '@/vs/workbench/contrib/mergeEditor/browser/model/mapping.js';
 import { BaseCodeEditorView } from '@/vs/workbench/contrib/mergeEditor/browser/view/editors/baseCodeEditorView.js';

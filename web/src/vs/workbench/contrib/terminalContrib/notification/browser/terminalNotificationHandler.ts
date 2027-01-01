@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Action, IAction } from '@vswork/core/common/actions.js';
-import { disposableTimeout } from '@vswork/core/common/async.js';
-import { decodeBase64 } from '@vswork/core/common/buffer.js';
-import { Disposable, DisposableStore, type IDisposable } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
+import { Action, IAction } from '@/vs/base/common/actions.js';
+import { disposableTimeout } from '@/vs/base/common/async.js';
+import { decodeBase64 } from '@/vs/base/common/buffer.js';
+import { Disposable, DisposableStore, type IDisposable } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
 import {
     type INotification,
     type INotificationHandle,
     NotificationPriority,
     Severity
-} from '@vswork/platform/notification/common/notification.js';
+} from '@/vs/platform/notification/common/notification.js';
 
 const Osc99PayloadType = {
     Title: 'title',

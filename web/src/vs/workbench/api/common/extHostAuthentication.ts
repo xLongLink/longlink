@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { equals as arraysEqual } from '@vswork/core/common/arrays.js';
-import { asPromise, raceCancellationError, SequencerByKey } from '@vswork/core/common/async.js';
-import { encodeBase64, VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationError, handleAsync, isCancellationError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { stringHash } from '@vswork/core/common/hash.js';
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
+import { equals as arraysEqual } from '@/vs/base/common/arrays.js';
+import { asPromise, raceCancellationError, SequencerByKey } from '@/vs/base/common/async.js';
+import { encodeBase64, VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationError, handleAsync, isCancellationError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { stringHash } from '@/vs/base/common/hash.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     AuthorizationErrorType,
     fetchDynamicRegistration,
@@ -20,21 +20,21 @@ import {
     IAuthorizationTokenResponse,
     isAuthorizationErrorResponse,
     isAuthorizationTokenResponse
-} from '@vswork/core/common/oauth.js';
+} from '@/vs/base/common/oauth.js';
 import {
     autorun,
     derivedOpts,
     IObservable,
     ISettableObservable,
     observableValue
-} from '@vswork/core/common/observable.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { ExtensionIdentifier, IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogger, ILoggerService, ILogService } from '@vswork/platform/log/common/log.js';
-import { NotificationTelemetryId } from '@vswork/platform/notification/common/notificationTelemetry.js';
-import { IProgressStep } from '@vswork/platform/progress/common/progress.js';
+} from '@/vs/base/common/observable.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { ExtensionIdentifier, IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogger, ILoggerService, ILogService } from '@/vs/platform/log/common/log.js';
+import { NotificationTelemetryId } from '@/vs/platform/notification/common/notificationTelemetry.js';
+import { IProgressStep } from '@/vs/platform/progress/common/progress.js';
 import type * as vscode from 'vscode';
 
 import {

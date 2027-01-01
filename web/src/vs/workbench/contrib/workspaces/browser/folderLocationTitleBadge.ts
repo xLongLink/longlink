@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable, DisposableStore, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { basename } from '@vswork/core/common/resources.js';
-import { localize } from '@vswork/core/nls.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { IWorkspaceFolderLocationService } from '@vswork/platform/workspace/common/folderLocations.js';
-import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
+import { Disposable, DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { basename } from '@/vs/base/common/resources.js';
+import { localize } from '@/vs/nls.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { IWorkspaceFolderLocationService } from '@/vs/platform/workspace/common/folderLocations.js';
+import { IWorkspaceContextService, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { IActivityService, IViewTitleBadge } from '@/vs/workbench/services/activity/common/activity.js';

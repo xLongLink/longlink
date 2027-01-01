@@ -10,16 +10,16 @@ import {
     getWindow,
     isHTMLInputElement,
     isHTMLTextAreaElement
-} from '@vswork/core/browser/dom.js';
-import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { IAction, Separator, toAction } from '@vswork/core/common/actions.js';
-import { Event as BaseEvent } from '@vswork/core/common/event.js';
-import { Lazy } from '@vswork/core/common/lazy.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+} from '@/vs/base/browser/dom.js';
+import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { IAction, Separator, toAction } from '@/vs/base/common/actions.js';
+import { Event as BaseEvent } from '@/vs/base/common/event.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 import { IWorkbenchContribution, registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';

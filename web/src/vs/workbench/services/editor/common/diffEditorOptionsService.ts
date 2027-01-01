@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IObservable } from '@vswork/core/common/observable.js';
-import { localize } from '@vswork/core/nls.js';
-import { DiffEditorViewMode } from '@vswork/editor/common/config/editorOptions.js';
-import { RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { IObservable } from '@/vs/base/common/observable.js';
+import { localize } from '@/vs/nls.js';
+import { DiffEditorViewMode } from '@/vs/editor/common/config/editorOptions.js';
+import { RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export const IDiffEditorOptionsService = createDecorator<IDiffEditorOptionsService>('diffEditorOptionsService');
 

@@ -4,10 +4,10 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/workbench/contrib/terminalContrib/stickyScroll/browser/media/stickyScroll.css';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
 
 import { registerTerminalAction } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
 import { registerTerminalContribution } from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';

@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { join } from '@vswork/core/common/path.js';
-import { isLinux, isWindows, OS } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@vswork/core/tests/common/utils.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+import { join } from '@/vs/base/common/path.js';
+import { isLinux, isWindows, OS } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@web/editor/tests/core/common/utils.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 import { validateFileName } from '@/vs/workbench/contrib/files/browser/fileActions.js';
 import { ExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';

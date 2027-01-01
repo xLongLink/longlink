@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { LANGUAGE_DEFAULT } from '@vswork/core/common/platform.js';
-import { format2 } from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { LANGUAGE_DEFAULT } from '@/vs/base/common/platform.js';
+import { format2 } from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 import {
     ExtHostLocalizationShape,

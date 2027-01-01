@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { localize } from '@vswork/core/nls.js';
-import { Command, MultiCommand, ServicesAccessor } from '@vswork/editor/browser/editorExtensions.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { InlineCompletionsController } from '@vswork/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { localize } from '@/vs/nls.js';
+import { Command, MultiCommand, ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { InlineCompletionsController } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
 import {
     AccessibleViewProviderId,
     IAccessibleViewService
-} from '@vswork/platform/accessibility/browser/accessibleView.js';
-import { Action2, MenuId, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
+} from '@/vs/platform/accessibility/browser/accessibleView.js';
+import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 
 import { AccessibilityCommandId } from '@/vs/workbench/contrib/accessibility/common/accessibilityCommands.js';
 import {

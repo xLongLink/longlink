@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { computeRanges } from '@/vs/editor/contrib/folding/browser/indentRangeProvider.js';
 import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';

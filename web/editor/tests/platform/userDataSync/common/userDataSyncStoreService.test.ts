@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { asPromise, timeout } from '@vswork/core/common/async.js';
-import { newWriteableBufferStream } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Event } from '@vswork/core/common/event.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { asPromise, timeout } from '@/vs/base/common/async.js';
+import { newWriteableBufferStream } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Event } from '@/vs/base/common/event.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { NullLogService } from '@/vs/platform/log/common/log.js';
 import { IProductService } from '@/vs/platform/product/common/productService.js';

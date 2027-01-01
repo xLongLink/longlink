@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { ICodeEditor, IPasteEvent } from '@vswork/editor/browser/editorBrowser.js';
-import { EditorOption, IEditorOptions as ICodeEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
-import { ICodeEditorViewState, ScrollType } from '@vswork/editor/common/editorCommon.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { PLAINTEXT_LANGUAGE_ID } from '@vswork/editor/common/languages/modesRegistry.js';
-import { ModelConstants } from '@vswork/editor/common/model.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { ITextEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { ICodeEditor, IPasteEvent } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption, IEditorOptions as ICodeEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { ICodeEditorViewState, ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
+import { ModelConstants } from '@/vs/editor/common/model.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { ITextEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { IEditorOpenContext, isTextEditorViewState } from '@/vs/workbench/common/editor.js';
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';

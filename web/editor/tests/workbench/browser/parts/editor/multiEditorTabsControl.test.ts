@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { isSafari } from '@vswork/core/browser/browser.js';
-import { IContextMenuDelegate } from '@vswork/core/browser/contextmenu.js';
+import { isSafari } from '@/vs/base/browser/browser.js';
+import { IContextMenuDelegate } from '@/vs/base/browser/contextmenu.js';
 import {
     $,
     Dimension,
@@ -14,40 +14,40 @@ import {
     ModifierKeyEmitter,
     reset,
     scheduleAtNextAnimationFrame
-} from '@vswork/core/browser/dom.js';
-import { Menu } from '@vswork/ui/base/menu/menu.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Action } from '@vswork/core/common/actions.js';
-import { asPromise, timeout } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { TreeViewsDnDService } from '@vswork/editor/common/services/treeViewsDnd.js';
-import { ITreeViewsDnDService } from '@vswork/editor/common/services/treeViewsDndService.js';
+} from '@/vs/base/browser/dom.js';
+import { Menu } from '@/ui/base/menu/menu.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Action } from '@/vs/base/common/actions.js';
+import { asPromise, timeout } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { TreeViewsDnDService } from '@/vs/editor/common/services/treeViewsDnd.js';
+import { ITreeViewsDnDService } from '@/vs/editor/common/services/treeViewsDndService.js';
 import {
     IMenu,
     IMenuActionOptions,
     IMenuService,
     MenuId,
     MenuItemAction
-} from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
+} from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import {
     IContextMenuMenuDelegate,
     IContextMenuService,
     IContextViewService
-} from '@vswork/platform/contextview/browser/contextView.js';
-import { IModalEditorOptions, IModalEditorOptionsProvider } from '@vswork/platform/editor/common/editor.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { CapturingTelemetryService } from '@vswork/platform/tests/telemetry/common/testTelemetryService.js';
-import { TestColorTheme, TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
-import { defaultMenuStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
-import { ColorScheme } from '@vswork/platform/theme/common/theme.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/contextview/browser/contextView.js';
+import { IModalEditorOptions, IModalEditorOptionsProvider } from '@/vs/platform/editor/common/editor.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { CapturingTelemetryService } from '@web/editor/tests/platform/telemetry/common/testTelemetryService.js';
+import { TestColorTheme, TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
+import { defaultMenuStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 import { stub } from 'sinon';
 
 import {

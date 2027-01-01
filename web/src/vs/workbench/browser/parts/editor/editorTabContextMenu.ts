@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { IAction } from '@vswork/core/common/actions.js';
-import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { BrandedService, IConstructorSignature } from '@vswork/platform/instantiation/common/instantiation.js';
+import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { BrandedService, IConstructorSignature } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 

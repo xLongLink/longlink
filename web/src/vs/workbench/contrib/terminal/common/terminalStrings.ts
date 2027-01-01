@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { localize, localize2 } from '@vswork/core/nls.js';
+import { localize, localize2 } from '@/vs/nls.js';
 
 /**
  * An object holding strings shared by multiple parts of the terminal

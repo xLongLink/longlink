@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { importAMDNodeModule } from '@vswork/core/amdX.js';
-import { CharCode } from '@vswork/core/common/charCode.js';
-import { Color } from '@vswork/core/common/color.js';
-import * as Json from '@vswork/core/common/json.js';
-import { getParseErrorMessage } from '@vswork/core/common/jsonErrorMessages.js';
-import { basename } from '@vswork/core/common/path.js';
-import * as resources from '@vswork/core/common/resources.js';
-import * as types from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { ColorId, FontStyle, MetadataConsts } from '@vswork/editor/common/encodedTokenAttributes.js';
-import { toStandardTokenType } from '@vswork/editor/common/languages/supports/tokenization.js';
-import { IExtensionResourceLoaderService } from '@vswork/platform/extensionResourceLoader/common/extensionResourceLoader.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+import { importAMDNodeModule } from '@/vs/amdX.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
+import { Color } from '@/vs/base/common/color.js';
+import * as Json from '@/vs/base/common/json.js';
+import { getParseErrorMessage } from '@/vs/base/common/jsonErrorMessages.js';
+import { basename } from '@/vs/base/common/path.js';
+import * as resources from '@/vs/base/common/resources.js';
+import * as types from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { ColorId, FontStyle, MetadataConsts } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { toStandardTokenType } from '@/vs/editor/common/languages/supports/tokenization.js';
+import { IExtensionResourceLoaderService } from '@/vs/platform/extensionResourceLoader/common/extensionResourceLoader.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 import {
     ColorIdentifier,
     DEFAULT_COLOR_CONFIG_VALUE,
@@ -25,9 +25,9 @@ import {
     editorForeground,
     Extensions as ColorRegistryExtensions,
     IColorRegistry
-} from '@vswork/platform/theme/common/colorRegistry.js';
-import { ColorScheme, ThemeTypeSelector } from '@vswork/platform/theme/common/theme.js';
-import { getThemeTypeSelector, IFontTokenOptions, ITokenStyle } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { ColorScheme, ThemeTypeSelector } from '@/vs/platform/theme/common/theme.js';
+import { getThemeTypeSelector, IFontTokenOptions, ITokenStyle } from '@/vs/platform/theme/common/themeService.js';
 import {
     getTokenClassificationRegistry,
     parseClassifierString,
@@ -36,7 +36,7 @@ import {
     TokenStyle,
     TokenStyleData,
     TokenStyleValue
-} from '@vswork/platform/theme/common/tokenClassificationRegistry.js';
+} from '@/vs/platform/theme/common/tokenClassificationRegistry.js';
 
 import { createMatchers, Matcher, MatcherWithPriority } from '@/vs/workbench/services/themes/common/textMateScopeMatcher.js';
 import { convertSettings } from '@/vs/workbench/services/themes/common/themeCompatibility.js';

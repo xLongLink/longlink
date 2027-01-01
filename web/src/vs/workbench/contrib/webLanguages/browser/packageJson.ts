@@ -1,20 +1,20 @@
 /* SPDX-License-Identifier: MIT */
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { createScanner, getLocation, SyntaxKind } from '@vswork/core/common/jsonc-parser.js';
-import { combinedDisposable } from '@vswork/core/common/lifecycle.js';
-import { dirname } from '@vswork/core/common/resources.js';
-import { isRecord, isValidNPMName, registryPackage, stringField } from '@vswork/core/common/webLanguages.js';
-import { localize } from '@vswork/core/nls.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { CompletionItemKind } from '@vswork/editor/common/languages.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ConfigurationScope, Extensions, IConfigurationRegistry } from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { createScanner, getLocation, SyntaxKind } from '@/vs/base/common/jsonc-parser.js';
+import { combinedDisposable } from '@/vs/base/common/lifecycle.js';
+import { dirname } from '@/vs/base/common/resources.js';
+import { isRecord, isValidNPMName, registryPackage, stringField } from '@/vs/base/common/webLanguages.js';
+import { localize } from '@/vs/nls.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { CompletionItemKind } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ConfigurationScope, Extensions, IConfigurationRegistry } from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 import type { IWorkbenchConstructionOptions } from '@/vs/workbench/browser/web.api.js';
 
 const sections = new Set(['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies', 'catalog']);

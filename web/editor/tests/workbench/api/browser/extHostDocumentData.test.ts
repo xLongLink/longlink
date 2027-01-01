@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { setDefaultGetWordAtTextConfig } from '@vswork/editor/common/core/wordHelper.js';
-import { IModelChangedEvent } from '@vswork/editor/common/model/mirrorTextModel.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { setDefaultGetWordAtTextConfig } from '@/vs/editor/common/core/wordHelper.js';
+import { IModelChangedEvent } from '@/vs/editor/common/model/mirrorTextModel.js';
 
 import { MainThreadDocumentsShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 import { ExtHostDocumentData } from '@/vs/workbench/api/common/extHostDocumentData.js';

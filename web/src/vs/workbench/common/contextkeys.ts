@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { basename, dirname, extname, isEqual } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { EditorContextKeys } from '@vswork/editor/common/editorContextKeys.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { basename, dirname, extname, isEqual } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
 import {
     ContextKeyExpr,
     IContextKey,
     IContextKeyService,
     RawContextKey
-} from '@vswork/platform/contextkey/common/contextkey.js';
-import { InputFocusedContext, IsMacNativeContext } from '@vswork/platform/contextkey/common/contextkeys.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { MenuSettings } from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { InputFocusedContext, IsMacNativeContext } from '@/vs/platform/contextkey/common/contextkeys.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { MenuSettings } from '@/vs/platform/window/common/window.js';
 
 import { IEditorResolverService } from '@/vs/workbench/services/editor/common/editorResolverService.js';
 import {

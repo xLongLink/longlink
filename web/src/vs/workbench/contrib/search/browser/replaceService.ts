@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Promises } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, IReference } from '@vswork/core/common/lifecycle.js';
-import * as network from '@vswork/core/common/network.js';
-import { dirname } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { IBulkEditService, ResourceTextEdit } from '@vswork/editor/browser/services/bulkEditService.js';
-import { EditOperation, ISingleEditOperation } from '@vswork/editor/common/core/editOperation.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { ScrollType } from '@vswork/editor/common/editorCommon.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { createTextBufferFactoryFromSnapshot } from '@vswork/editor/common/model/textModel.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ITextModelContentProvider, ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { IProgress, IProgressStep } from '@vswork/platform/progress/common/progress.js';
+import { Promises } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, IReference } from '@/vs/base/common/lifecycle.js';
+import * as network from '@/vs/base/common/network.js';
+import { dirname } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { IBulkEditService, ResourceTextEdit } from '@/vs/editor/browser/services/bulkEditService.js';
+import { EditOperation, ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { createTextBufferFactoryFromSnapshot } from '@/vs/editor/common/model/textModel.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ITextModelContentProvider, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { IProgress, IProgressStep } from '@/vs/platform/progress/common/progress.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { SaveSourceRegistry } from '@/vs/workbench/common/editor.js';

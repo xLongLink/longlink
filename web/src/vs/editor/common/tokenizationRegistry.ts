@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Color } from '@vswork/core/common/color.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { Color } from '@/vs/base/common/color.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 
 import { ColorId } from '@/vs/editor/common/encodedTokenAttributes.js';
 import { ILazyTokenizationSupport, ITokenizationRegistry, ITokenizationSupportChangedEvent } from '@/vs/editor/common/languages.js';

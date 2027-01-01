@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { MinimapCharRendererFactory } from '@/vs/editor/browser/viewParts/minimap/minimapCharRendererFactory.js';
 import { Constants } from '@/vs/editor/browser/viewParts/minimap/minimapCharSheet.js';

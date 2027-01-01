@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { AGENTS_AUTHORITY } from '@vswork/core/common/network.js';
-import { PerformanceMark } from '@vswork/core/common/performance.js';
-import { isMacintosh, isNative, isTahoeOrNewer, isWeb } from '@vswork/core/common/platform.js';
-import { URI, UriComponents, UriDto } from '@vswork/core/common/uri.js';
-import { ISandboxConfiguration } from '@vswork/core/parts/sandbox/common/sandboxTypes.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { AGENTS_AUTHORITY } from '@/vs/base/common/network.js';
+import { PerformanceMark } from '@/vs/base/common/performance.js';
+import { isMacintosh, isNative, isTahoeOrNewer, isWeb } from '@/vs/base/common/platform.js';
+import { URI, UriComponents, UriDto } from '@/vs/base/common/uri.js';
+import { ISandboxConfiguration } from '@/vs/base/parts/sandbox/common/sandboxTypes.js';
 
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';

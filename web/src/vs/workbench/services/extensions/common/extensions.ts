@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import Severity from '@vswork/core/common/severity.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { Event } from '@/vs/base/common/event.js';
+import Severity from '@/vs/base/common/severity.js';
+import { URI } from '@/vs/base/common/uri.js';
 import {
     getExtensionId,
     getGalleryExtensionId
-} from '@vswork/platform/extensionManagement/common/extensionManagementUtil.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagementUtil.js';
 import {
     ExtensionIdentifier,
     ExtensionType,
@@ -17,10 +17,10 @@ import {
     IExtensionContributions,
     IExtensionDescription,
     TargetPlatform
-} from '@vswork/platform/extensions/common/extensions.js';
-import { ApiProposalName } from '@vswork/platform/extensions/common/extensionsApiProposals.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IV8Profile } from '@vswork/platform/profiling/common/profiling.js';
+} from '@/vs/platform/extensions/common/extensions.js';
+import { ApiProposalName } from '@/vs/platform/extensions/common/extensionsApiProposals.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IV8Profile } from '@/vs/platform/profiling/common/profiling.js';
 
 import { ExtensionHostKind } from '@/vs/workbench/services/extensions/common/extensionHostKind.js';
 import { ExtensionRunningLocation } from '@/vs/workbench/services/extensions/common/extensionRunningLocation.js';

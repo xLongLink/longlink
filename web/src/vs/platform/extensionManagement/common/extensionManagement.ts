@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { IPager } from '@vswork/core/common/paging.js';
-import { Platform } from '@vswork/core/common/platform.js';
-import { PolicyCategory } from '@vswork/core/common/policy.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { IPager } from '@/vs/base/common/paging.js';
+import { Platform } from '@/vs/base/common/platform.js';
+import { PolicyCategory } from '@/vs/base/common/policy.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize, localize2 } from '@/vs/nls.js';
 
 import {
     ConfigurationScope,

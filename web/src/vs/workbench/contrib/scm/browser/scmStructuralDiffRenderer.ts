@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append } from '@vswork/core/browser/dom.js';
-import { HoverStyle } from '@vswork/ui/base/hover/hover.js';
-import { IconLabel } from '@vswork/ui/base/iconLabel/iconLabel.js';
-import { ICompressibleTreeRenderer } from '@vswork/ui/base/tree/objectTree.js';
-import { ITreeNode } from '@vswork/ui/base/tree/tree.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { createMatches, FuzzyScore } from '@vswork/core/common/filters.js';
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { localize } from '@vswork/core/nls.js';
-import { isDiffEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { ScrollType } from '@vswork/editor/common/editorCommon.js';
-import { SymbolKinds } from '@vswork/editor/common/languages.js';
-import { IEditorOptions, TextEditorSelectionSource } from '@vswork/platform/editor/common/editor.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
+import { $, append } from '@/vs/base/browser/dom.js';
+import { HoverStyle } from '@/ui/base/hover/hover.js';
+import { IconLabel } from '@/ui/base/iconLabel/iconLabel.js';
+import { ICompressibleTreeRenderer } from '@/ui/base/tree/objectTree.js';
+import { ITreeNode } from '@/ui/base/tree/tree.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { createMatches, FuzzyScore } from '@/vs/base/common/filters.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { localize } from '@/vs/nls.js';
+import { isDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { SymbolKinds } from '@/vs/editor/common/languages.js';
+import { IEditorOptions, TextEditorSelectionSource } from '@/vs/platform/editor/common/editor.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
 
 import { DEFAULT_EDITOR_ASSOCIATION, IResourceDiffEditorInput } from '@/vs/workbench/common/editor.js';
 import { IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
@@ -31,7 +31,7 @@ import {
     SCMStructuralDiffElement,
     SCMStructuralDiffNode
 } from '@/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
-import '@vswork/editor/contrib/symbolIcons/browser/symbolIcons.js';
+import '@/vs/editor/contrib/symbolIcons/browser/symbolIcons.js';
 import '@/vs/workbench/contrib/scm/browser/media/scmStructuralDiff.css';
 
 interface StructuralDiffTemplate extends IDisposable {

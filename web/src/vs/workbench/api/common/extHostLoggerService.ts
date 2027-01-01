@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { revive } from '@vswork/core/common/marshalling.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { revive } from '@/vs/base/common/marshalling.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
 import {
     AbstractLoggerService,
     AbstractMessageLogger,
     ILogger,
     ILoggerOptions,
     LogLevel
-} from '@vswork/platform/log/common/log.js';
+} from '@/vs/platform/log/common/log.js';
 
 import { ExtHostLogLevelServiceShape, MainContext, MainThreadLoggerShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 import { IExtHostInitDataService } from '@/vs/workbench/api/common/extHostInitDataService.js';

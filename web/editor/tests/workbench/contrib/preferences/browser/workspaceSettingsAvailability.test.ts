@@ -5,30 +5,30 @@
 
 import assert from 'assert';
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { TestCommandService } from '@vswork/editor/tests/browser/editorTestServices.js';
-import { isIMenuItem, MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { CommandsRegistry, ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { TestCommandService } from '@web/editor/tests/editor/browser/editorTestServices.js';
+import { isIMenuItem, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
 import {
     INotificationHandle,
     INotificationService,
     NotificationMessage
-} from '@vswork/platform/notification/common/notification.js';
-import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
-import { TestNotificationService } from '@vswork/platform/tests/notification/common/testNotificationService.js';
-import { IURLService } from '@vswork/platform/url/common/url.js';
+} from '@/vs/platform/notification/common/notification.js';
+import { MockContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
+import { TestNotificationService } from '@web/editor/tests/platform/notification/common/testNotificationService.js';
+import { IURLService } from '@/vs/platform/url/common/url.js';
 import {
     IWorkspaceContextService,
     IWorkspaceFoldersChangeEvent,
     toWorkspaceFolder,
     WorkbenchState,
     Workspace
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 
 import { WorkspaceSettingsAvailabilityContribution } from '@/vs/workbench/contrib/preferences/browser/workspaceSettingsAvailability.js';
 import { CONTEXT_HAS_WORKSPACE_SETTINGS } from '@/vs/workbench/contrib/preferences/common/preferences.js';

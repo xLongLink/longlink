@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { binarySearch, range } from '@vswork/core/common/arrays.js';
-import { timeout } from '@vswork/core/common/async.js';
-import { Color } from '@vswork/core/common/color.js';
-import { memoize } from '@vswork/core/common/decorators.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event, EventBufferer } from '@vswork/core/common/event.js';
-import { matchesFuzzy2, matchesPrefix } from '@vswork/core/common/filters.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { DisposableStore, dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { clamp } from '@vswork/core/common/numbers.js';
-import * as platform from '@vswork/core/common/platform.js';
-import { ScrollbarVisibility, ScrollEvent } from '@vswork/core/common/scrollable.js';
-import { ISpliceable } from '@vswork/core/common/sequence.js';
-import { isNumber } from '@vswork/core/common/types.js';
-import { asCssValueWithDefault } from '@vswork/core/browser/cssValue.js';
-import { IDragAndDropData } from '@vswork/core/browser/dnd.js';
+import { binarySearch, range } from '@/vs/base/common/arrays.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { Color } from '@/vs/base/common/color.js';
+import { memoize } from '@/vs/base/common/decorators.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event, EventBufferer } from '@/vs/base/common/event.js';
+import { matchesFuzzy2, matchesPrefix } from '@/vs/base/common/filters.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { DisposableStore, dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { clamp } from '@/vs/base/common/numbers.js';
+import * as platform from '@/vs/base/common/platform.js';
+import { ScrollbarVisibility, ScrollEvent } from '@/vs/base/common/scrollable.js';
+import { ISpliceable } from '@/vs/base/common/sequence.js';
+import { isNumber } from '@/vs/base/common/types.js';
+import { asCssValueWithDefault } from '@/vs/base/browser/cssValue.js';
+import { IDragAndDropData } from '@/vs/base/browser/dnd.js';
 import {
     Dimension,
     EventHelper,
@@ -28,17 +28,17 @@ import {
     isEditableElement,
     isHTMLElement,
     isMouseEvent
-} from '@vswork/core/browser/dom.js';
-import { createStyleSheet } from '@vswork/core/browser/domStylesheets.js';
-import { DomEmitter } from '@vswork/core/browser/event.js';
-import { IKeyboardEvent, StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { Gesture } from '@vswork/core/browser/touch.js';
+} from '@/vs/base/browser/dom.js';
+import { createStyleSheet } from '@/vs/base/browser/domStylesheets.js';
+import { DomEmitter } from '@/vs/base/browser/event.js';
+import { IKeyboardEvent, StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { Gesture } from '@/vs/base/browser/touch.js';
 import { alert, AriaRole } from '@/ui/base/aria/aria.js';
 import { ScrollableElementChangeOptions } from '@/ui/base/scrollbar/scrollableElementOptions.js';
 import { CombinedSpliceable } from '@/ui/base/list/splice.js';
 import '@/ui/base/list/list.css';
-import { autorun, constObservable, IObservable } from '@vswork/core/common/observable.js';
-import { IMouseWheelEvent, StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
+import { autorun, constObservable, IObservable } from '@/vs/base/common/observable.js';
+import { IMouseWheelEvent, StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
 import {
     IIdentityProvider,
     IKeyboardNavigationDelegate,

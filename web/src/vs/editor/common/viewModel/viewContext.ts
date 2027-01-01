@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IColorTheme } from '@vswork/platform/theme/common/themeService.js';
+import { IColorTheme } from '@/vs/platform/theme/common/themeService.js';
 
 import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
 import { EditorTheme } from '@/vs/editor/common/editorTheme.js';

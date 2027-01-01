@@ -5,8 +5,8 @@
 
 import { strictEqual } from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { GeneralShellType, PosixShellType, WindowsShellType } from '@vswork/platform/terminal/common/terminal.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { GeneralShellType, PosixShellType, WindowsShellType } from '@/vs/platform/terminal/common/terminal.js';
 
 import { isInlineCompletionSupported } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalSuggestAddon.js';
 

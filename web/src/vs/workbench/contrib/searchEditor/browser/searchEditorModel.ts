@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { createTextBufferFactoryFromStream } from '@vswork/editor/common/model/textModel.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { createTextBufferFactoryFromStream } from '@/vs/editor/common/model/textModel.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { SEARCH_RESULT_LANGUAGE_ID } from '@/vs/workbench/services/search/common/search.js';
 import { IWorkingCopyBackupService } from '@/vs/workbench/services/workingCopy/common/workingCopyBackup.js';

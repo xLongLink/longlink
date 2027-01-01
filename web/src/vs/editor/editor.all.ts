@@ -70,4 +70,4 @@ import '@/vs/editor/contrib/floatingMenu/browser/floatingMenu.contribution.js';
 // in order to get them translated
 import '@/vs/editor/common/standaloneStrings.js';
 
-import '@vswork/ui/base/codicons/codiconStyles.js'; // The codicons are defined here and must be loaded
+import '@/ui/base/codicons/codiconStyles.js'; // The codicons are defined here and must be loaded

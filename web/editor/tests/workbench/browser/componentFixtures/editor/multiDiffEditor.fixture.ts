@@ -3,26 +3,26 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dimension } from '@vswork/core/browser/dom.js';
-import { createTimeout, timeout } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Event, ValueWithChangeEvent } from '@vswork/core/common/event.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IDiffProviderFactoryService } from '@vswork/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
-import { RefCounted } from '@vswork/editor/browser/widget/diffEditor/utils.js';
+import { Dimension } from '@/vs/base/browser/dom.js';
+import { createTimeout, timeout } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Event, ValueWithChangeEvent } from '@/vs/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IDiffProviderFactoryService } from '@/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
+import { RefCounted } from '@/vs/editor/browser/widget/diffEditor/utils.js';
 import {
     DiffItemSource,
     IDocumentDiffItem,
     IMultiDiffEditorModel
-} from '@vswork/editor/browser/widget/multiDiffEditor/model.js';
+} from '@/vs/editor/browser/widget/multiDiffEditor/model.js';
 import {
     IDocumentDiff,
     IDocumentDiffProvider,
     IDocumentDiffProviderOptions
-} from '@vswork/editor/common/diff/documentDiffProvider.js';
-import { linesDiffComputers } from '@vswork/editor/common/diff/linesDiffComputers.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
+} from '@/vs/editor/common/diff/documentDiffProvider.js';
+import { linesDiffComputers } from '@/vs/editor/common/diff/linesDiffComputers.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 import {
     ComponentFixtureContext,

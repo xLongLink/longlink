@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as resources from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { LanguageId } from '@vswork/editor/common/encodedTokenAttributes.js';
+import * as resources from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { LanguageId } from '@/vs/editor/common/encodedTokenAttributes.js';
 
 export interface IValidGrammarDefinition {
     location: URI;

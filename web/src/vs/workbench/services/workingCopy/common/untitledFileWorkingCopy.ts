@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise, raceCancellation } from '@vswork/core/common/async.js';
-import { VSBufferReadableStream } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { emptyStream } from '@vswork/core/common/stream.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { asPromise, raceCancellation } from '@/vs/base/common/async.js';
+import { VSBufferReadableStream } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { emptyStream } from '@/vs/base/common/stream.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 import { ISaveOptions } from '@/vs/workbench/common/editor.js';
 import {

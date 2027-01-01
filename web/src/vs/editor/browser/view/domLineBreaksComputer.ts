@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { createTrustedTypesPolicy } from '@vswork/core/browser/trustedTypes.js';
-import { CharCode } from '@vswork/core/common/charCode.js';
-import * as strings from '@vswork/core/common/strings.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
+import { createTrustedTypesPolicy } from '@/vs/base/browser/trustedTypes.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
+import * as strings from '@/vs/base/common/strings.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
 
 import { WrappingIndent } from '@/vs/editor/common/config/editorOptions.js';
 import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';

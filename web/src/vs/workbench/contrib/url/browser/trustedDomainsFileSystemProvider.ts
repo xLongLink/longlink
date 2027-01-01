@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { Event } from '@vswork/core/common/event.js';
-import { parse } from '@vswork/core/common/json.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { Event } from '@/vs/base/common/event.js';
+import { parse } from '@/vs/base/common/json.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
 import {
     FileSystemProviderCapabilities,
     FileType,
@@ -19,9 +19,9 @@ import {
     IFileWriteOptions,
     IStat,
     IWatchOptions
-} from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+} from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import {

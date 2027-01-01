@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { IHoverDelegate } from '@vswork/ui/base/hover/hoverDelegate.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IResolvedFolderLocation } from '@vswork/platform/workspace/common/folderLocations.js';
+import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IResolvedFolderLocation } from '@/vs/platform/workspace/common/folderLocations.js';
 
 import { CommandCenterLabel } from '@/vs/workbench/browser/parts/titlebar/commandCenterLabel.js';
 

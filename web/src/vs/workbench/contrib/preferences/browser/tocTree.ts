@@ -3,26 +3,26 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import * as domStylesheetsJs from '@vswork/core/browser/domStylesheets.js';
-import { IListVirtualDelegate } from '@vswork/ui/base/list/list.js';
-import { DefaultStyleController, IListAccessibilityProvider } from '@vswork/ui/base/list/listWidget.js';
-import { RenderIndentGuides } from '@vswork/ui/base/tree/abstractTree.js';
-import { ITreeElement, ITreeNode, ITreeRenderer } from '@vswork/ui/base/tree/tree.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import * as domStylesheetsJs from '@/vs/base/browser/domStylesheets.js';
+import { IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { DefaultStyleController, IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
+import { RenderIndentGuides } from '@/ui/base/tree/abstractTree.js';
+import { ITreeElement, ITreeNode, ITreeRenderer } from '@/ui/base/tree/tree.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import {
     IListService,
     IWorkbenchObjectTreeOptions,
     WorkbenchObjectTree
-} from '@vswork/platform/list/browser/listService.js';
-import { getListStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
-import { editorBackground, focusBorder } from '@vswork/platform/theme/common/colorRegistry.js';
+} from '@/vs/platform/list/browser/listService.js';
+import { getListStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { editorBackground, focusBorder } from '@/vs/platform/theme/common/colorRegistry.js';
 
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { settingsHeaderForeground, settingsHeaderHoverForeground } from '@/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.js';

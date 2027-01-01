@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { IUserActivityService } from '@/vs/workbench/services/userActivity/common/userActivityService.js';
 

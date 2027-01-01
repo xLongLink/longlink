@@ -5,10 +5,10 @@
 
 import { expect, test } from 'bun:test';
 
-import { Lazy } from '@vswork/core/common/lazy.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
 
 import type { MainThreadDocumentsShape, MainThreadTextEditorsShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 import { ExtHostDocumentData } from '@/vs/workbench/api/common/extHostDocumentData.js';

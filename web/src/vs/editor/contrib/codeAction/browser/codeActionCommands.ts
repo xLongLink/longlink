@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { HierarchicalKind } from '@vswork/core/common/hierarchicalKind.js';
-import { IJSONSchema, TypeFromJsonSchema } from '@vswork/core/common/jsonSchema.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { escapeRegExpCharacters } from '@vswork/core/common/strings.js';
-import * as nls from '@vswork/core/nls.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { HierarchicalKind } from '@/vs/base/common/hierarchicalKind.js';
+import { IJSONSchema, TypeFromJsonSchema } from '@/vs/base/common/jsonSchema.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { escapeRegExpCharacters } from '@/vs/base/common/strings.js';
+import * as nls from '@/vs/nls.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorAction, EditorAction2, EditorCommand, ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';

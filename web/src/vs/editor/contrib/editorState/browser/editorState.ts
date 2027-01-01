@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import * as strings from '@vswork/core/common/strings.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import * as strings from '@/vs/base/common/strings.js';
 
 import { IActiveCodeEditor, ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { Position } from '@/vs/editor/common/core/position.js';

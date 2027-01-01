@@ -3,37 +3,37 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { PixelRatio } from '@vswork/core/browser/pixelRatio.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { autorun, transaction } from '@vswork/core/common/observable.js';
-import type { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { FontMeasurements } from '@vswork/editor/browser/config/fontMeasurements.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { PixelRatio } from '@/vs/base/browser/pixelRatio.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { autorun, transaction } from '@/vs/base/common/observable.js';
+import type { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { FontMeasurements } from '@/vs/editor/browser/config/fontMeasurements.js';
 import type {
     DocumentDiffItemViewModel,
     MultiDiffEditorViewModel
-} from '@vswork/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
-import { MultiDiffEditorWidget } from '@vswork/editor/browser/widget/multiDiffEditor/multiDiffEditorWidget.js';
+} from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
+import { MultiDiffEditorWidget } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidget.js';
 import {
     type IResourceLabel,
     IWorkbenchUIElementFactory,
     MultiDiffEditorItemLabelKind
-} from '@vswork/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
-import { IEditorOptions as ICodeEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
-import { FontInfo } from '@vswork/editor/common/config/fontInfo.js';
-import { createBareFontInfoFromRawSettings } from '@vswork/editor/common/config/fontInfoFromSettings.js';
-import { IMultiDiffEditorOptions } from '@vswork/editor/common/multiDiffEditor.js';
-import { getIconClassesForLanguageId } from '@vswork/editor/common/services/getIconClasses.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
+import { IEditorOptions as ICodeEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';
+import { createBareFontInfoFromRawSettings } from '@/vs/editor/common/config/fontInfoFromSettings.js';
+import { IMultiDiffEditorOptions } from '@/vs/editor/common/multiDiffEditor.js';
+import { getIconClassesForLanguageId } from '@/vs/editor/common/services/getIconClasses.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { ResourceLabel } from '@/vs/workbench/browser/labels.js';
 import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';

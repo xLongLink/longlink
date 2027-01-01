@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { hash } from '@vswork/core/common/hash.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { hash } from '@/vs/base/common/hash.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
 
 import { IRange, Range } from '@/vs/editor/common/core/range.js';
 import {

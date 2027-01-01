@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { streamToBuffer, VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { getErrorMessage, isCancellationError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { listenStream } from '@vswork/core/common/stream.js';
-import { localize } from '@vswork/core/nls.js';
-import { IHeaders, IRequestContext, IRequestOptions } from '@vswork/core/parts/request/common/request.js';
+import { streamToBuffer, VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { getErrorMessage, isCancellationError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { listenStream } from '@/vs/base/common/stream.js';
+import { localize } from '@/vs/nls.js';
+import { IHeaders, IRequestContext, IRequestOptions } from '@/vs/base/parts/request/common/request.js';
 
 import {
     ConfigurationScope,

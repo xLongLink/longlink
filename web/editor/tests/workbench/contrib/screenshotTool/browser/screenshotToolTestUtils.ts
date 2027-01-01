@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CodeWindow } from '@vswork/core/browser/window.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { NullTelemetryServiceShape } from '@vswork/platform/telemetry/common/telemetryUtils.js';
-import { TestAccessibilityService } from '@vswork/platform/tests/accessibility/common/testAccessibilityService.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestDialogService } from '@vswork/platform/tests/dialogs/common/testDialogService.js';
+import { CodeWindow } from '@/vs/base/browser/window.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { NullTelemetryServiceShape } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { TestAccessibilityService } from '@web/editor/tests/platform/accessibility/common/testAccessibilityService.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestDialogService } from '@web/editor/tests/platform/dialogs/common/testDialogService.js';
 import {
     MockContextKeyService,
     MockKeybindingService
-} from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
+} from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 
 import {
     IScreenshotToolCaptureEvent,

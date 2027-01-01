@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Keybinding, ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
+import { Keybinding, ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
 
 import { IKeyboardEvent } from '@/vs/platform/keybinding/common/keybinding.js';
 

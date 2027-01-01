@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Dimension } from '@vswork/core/browser/dom.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Dimension } from '@/vs/base/browser/dom.js';
 import { Orientation, OrthogonalEdge, Sash, SashState } from '@/ui/base/sash/sash.js';
 
 export interface IResizeEvent {

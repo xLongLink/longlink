@@ -3,26 +3,26 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as arrays from '@vswork/core/common/arrays.js';
-import { Delayer, first } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { Color } from '@vswork/core/common/color.js';
-import { isCancellationError, onUnexpectedError, onUnexpectedExternalError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import * as strings from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
+import * as arrays from '@/vs/base/common/arrays.js';
+import { Delayer, first } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { Color } from '@/vs/base/common/color.js';
+import { isCancellationError, onUnexpectedError, onUnexpectedExternalError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import * as strings from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
 import {
     ContextKeyExpr,
     IContextKey,
     IContextKeyService,
     RawContextKey
-} from '@vswork/platform/contextkey/common/contextkey.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { registerColor } from '@vswork/platform/theme/common/colorRegistry.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { registerColor } from '@/vs/platform/theme/common/colorRegistry.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {

@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import * as nls from '@vswork/core/nls.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IWorkspaceTrustRequestService } from '@vswork/platform/workspace/common/workspaceTrust.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import * as nls from '@/vs/nls.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IWorkspaceTrustRequestService } from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
 import { CellKind, INotebookTextModel, NotebookCellExecutionState } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';

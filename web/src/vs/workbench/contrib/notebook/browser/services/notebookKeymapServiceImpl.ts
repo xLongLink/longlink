@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { distinct } from '@vswork/core/common/arrays.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
+import { distinct } from '@/vs/base/common/arrays.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
 import {
     IExtensionIdentifier,
     IExtensionManagementService,
     InstallOperation
-} from '@vswork/platform/extensionManagement/common/extensionManagement.js';
-import { areSameExtensions } from '@vswork/platform/extensionManagement/common/extensionManagementUtil.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
+import { areSameExtensions } from '@/vs/platform/extensionManagement/common/extensionManagementUtil.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import { Memento } from '@/vs/workbench/common/memento.js';
 import {

@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { groupBy } from '@vswork/core/common/collections.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IMarker, IRelatedInformation, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
+import { groupBy } from '@/vs/base/common/collections.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IMarker, IRelatedInformation, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
 
 import {
     Marker,

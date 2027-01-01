@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable, DisposableMap, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IMarker as ITaskMarker, IMarkerData, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
+import { Disposable, DisposableMap, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IMarker as ITaskMarker, IMarkerData, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
 
 import { ITerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import { AbstractProblemCollector } from '@/vs/workbench/contrib/tasks/common/problemCollectors.js';

@@ -3,51 +3,51 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { renderMarkdown } from '@vswork/core/browser/markdownRenderer.js';
-import { ActionBar, IActionViewItemProvider } from '@vswork/ui/base/actionbar/actionbar.js';
-import { ActionViewItem } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { getDefaultHoverDelegate } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
-import { IListRenderer, IListVirtualDelegate } from '@vswork/ui/base/list/list.js';
-import { IListStyles } from '@vswork/ui/base/list/listWidget.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { renderMarkdown } from '@/vs/base/browser/markdownRenderer.js';
+import { ActionBar, IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
+import { ActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
+import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { IListRenderer, IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { IListStyles } from '@/ui/base/list/listWidget.js';
 import {
     ITreeContextMenuEvent,
     ITreeFilter,
     ITreeNode,
     TreeFilterResult,
     TreeVisibility
-} from '@vswork/ui/base/tree/tree.js';
-import { IAction } from '@vswork/core/common/actions.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Color } from '@vswork/core/common/color.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { IMatch } from '@vswork/core/common/filters.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { MarshalledId } from '@vswork/core/common/marshallingIds.js';
-import { basename } from '@vswork/core/common/resources.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import * as nls from '@vswork/core/nls.js';
-import { CommentState, CommentThreadApplicability, CommentThreadState } from '@vswork/editor/common/languages.js';
-import { ILocalizedString } from '@vswork/platform/action/common/action.js';
+} from '@/ui/base/tree/tree.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Color } from '@/vs/base/common/color.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IMatch } from '@/vs/base/common/filters.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
+import { basename } from '@/vs/base/common/resources.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import * as nls from '@/vs/nls.js';
+import { CommentState, CommentThreadApplicability, CommentThreadState } from '@/vs/editor/common/languages.js';
+import { ILocalizedString } from '@/vs/platform/action/common/action.js';
 import {
     createActionViewItem,
     getContextMenuActions
-} from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { IMenuService, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
+} from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 import {
     IListService,
     IWorkbenchAsyncDataTreeOptions,
     WorkbenchObjectTree
-} from '@vswork/platform/list/browser/listService.js';
-import { IStyleOverride } from '@vswork/platform/theme/browser/defaultStyles.js';
-import { IColorTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/list/browser/listService.js';
+import { IStyleOverride } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { IColorTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { IResourceLabel, ResourceLabels } from '@/vs/workbench/browser/labels.js';
 import { MarshalledCommentThread, MarshalledCommentThreadInternal } from '@/vs/workbench/common/comments.js';

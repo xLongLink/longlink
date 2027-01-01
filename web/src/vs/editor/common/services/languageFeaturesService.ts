@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI } from '@vswork/core/common/uri.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
 
 import { LanguageFeatureRegistry, NotebookInfo, NotebookInfoResolver } from '@/vs/editor/common/languageFeatureRegistry.js';
 import {

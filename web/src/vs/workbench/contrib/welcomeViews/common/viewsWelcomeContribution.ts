@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import * as nls from '@vswork/core/nls.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import * as nls from '@/vs/nls.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import {

@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { insert } from '@vswork/core/common/arrays.js';
-import { Promises } from '@vswork/core/common/async.js';
-import { VSBuffer, VSBufferReadable, VSBufferReadableStream } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { CancellationError } from '@vswork/core/common/errors.js';
-import { AsyncEmitter, Event, IWaitUntil } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { FileOperation, IFileService, IFileStatWithMetadata } from '@vswork/platform/files/common/files.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { createDecorator, IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IProgress, IProgressStep } from '@vswork/platform/progress/common/progress.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+import { insert } from '@/vs/base/common/arrays.js';
+import { Promises } from '@/vs/base/common/async.js';
+import { VSBuffer, VSBufferReadable, VSBufferReadableStream } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { CancellationError } from '@/vs/base/common/errors.js';
+import { AsyncEmitter, Event, IWaitUntil } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { FileOperation, IFileService, IFileStatWithMetadata } from '@/vs/platform/files/common/files.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { createDecorator, IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IProgress, IProgressStep } from '@/vs/platform/progress/common/progress.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { SaveReason } from '@/vs/workbench/common/editor.js';
 import { IStoredFileWorkingCopy, IStoredFileWorkingCopyModel } from '@/vs/workbench/services/workingCopy/common/storedFileWorkingCopy.js';

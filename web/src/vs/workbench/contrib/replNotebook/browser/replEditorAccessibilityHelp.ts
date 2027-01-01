@@ -1,17 +1,17 @@
-import { localize } from '@vswork/core/nls.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
+import { localize } from '@/vs/nls.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
 import {
     AccessibleContentProvider,
     AccessibleViewProviderId,
     AccessibleViewType
-} from '@vswork/platform/accessibility/browser/accessibleView.js';
-import { IAccessibleViewImplementation } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
+} from '@/vs/platform/accessibility/browser/accessibleView.js';
+import { IAccessibleViewImplementation } from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
 /*---------------------------------------------------------------------------------------------
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 import { IS_COMPOSITE_NOTEBOOK, NOTEBOOK_CELL_LIST_FOCUSED } from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';

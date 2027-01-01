@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { setFullscreen } from '@vswork/core/browser/browser.js';
-import { $, append } from '@vswork/core/browser/dom.js';
-import { ActionViewItem } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { CodeWindow, mainWindow } from '@vswork/core/browser/window.js';
-import { timeout } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { isMacintosh, isWeb } from '@vswork/core/common/platform.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { setFullscreen } from '@/vs/base/browser/browser.js';
+import { $, append } from '@/vs/base/browser/dom.js';
+import { ActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
+import { CodeWindow, mainWindow } from '@/vs/base/browser/window.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isMacintosh, isWeb } from '@/vs/base/common/platform.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     IActionViewItemFactory,
     IActionViewItemService
-} from '@vswork/platform/actions/browser/actionViewItemService.js';
-import { WorkbenchToolBar } from '@vswork/platform/actions/browser/toolbar.js';
+} from '@/vs/platform/actions/browser/actionViewItemService.js';
+import { WorkbenchToolBar } from '@/vs/platform/actions/browser/toolbar.js';
 import {
     IMenu,
     IMenuCreateOptions,
@@ -28,21 +28,21 @@ import {
     MenuId,
     MenuRegistry,
     SubmenuItemAction
-} from '@vswork/platform/actions/common/actions.js';
-import { MenuService } from '@vswork/platform/actions/common/menuService.js';
+} from '@/vs/platform/actions/common/actions.js';
+import { MenuService } from '@/vs/platform/actions/common/menuService.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyService } from '@vswork/platform/contextkey/browser/contextKeyService.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { TestColorTheme, TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { IUpdateService, StateType } from '@vswork/platform/update/common/update.js';
-import { getMenuBarVisibility, hasNativeMenu } from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { TestColorTheme, TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IUpdateService, StateType } from '@/vs/platform/update/common/update.js';
+import { getMenuBarVisibility, hasNativeMenu } from '@/vs/platform/window/common/window.js';
 
 import { CustomMenubarControl } from '@/vs/workbench/browser/parts/titlebar/menubarControl.js';
 import { BrowserTitlebarPart } from '@/vs/workbench/browser/parts/titlebar/titlebarPart.js';

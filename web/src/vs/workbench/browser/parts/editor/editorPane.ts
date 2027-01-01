@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getWindowById } from '@vswork/core/browser/dom.js';
-import { IBoundarySashes } from '@vswork/ui/base/sash/sash.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { indexOfPath } from '@vswork/core/common/extpath.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { LRUCache, Touch } from '@vswork/core/common/map.js';
-import { IExtUri, isEqual, joinPath } from '@vswork/core/common/resources.js';
-import { isEmptyObject } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { getWindowById } from '@/vs/base/browser/dom.js';
+import { IBoundarySashes } from '@/ui/base/sash/sash.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { indexOfPath } from '@/vs/base/common/extpath.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { LRUCache, Touch } from '@/vs/base/common/map.js';
+import { IExtUri, isEqual, joinPath } from '@/vs/base/common/resources.js';
+import { isEmptyObject } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
 import {
     ITextResourceConfigurationChangeEvent,
     ITextResourceConfigurationService
-} from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import {
     GroupIdentifier,

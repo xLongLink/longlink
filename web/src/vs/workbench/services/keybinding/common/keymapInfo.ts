@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isLinux, isWindows } from '@vswork/core/common/platform.js';
-import { getKeyboardLayoutId, IKeyboardLayoutInfo } from '@vswork/platform/keyboardLayout/common/keyboardLayout.js';
+import { isLinux, isWindows } from '@/vs/base/common/platform.js';
+import { getKeyboardLayoutId, IKeyboardLayoutInfo } from '@/vs/platform/keyboardLayout/common/keyboardLayout.js';
 
 function deserializeMapping(serializedMapping: ISerializedMapping) {
     const mapping = serializedMapping;

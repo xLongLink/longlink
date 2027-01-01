@@ -18,10 +18,9 @@ trailingComma = "none"
 
 [lint]
 ignorePatterns = [
-    "build/",
-    "editor/",
-    "src/vs/",
-    "src/ui/base/",
+    "/build/",
+    "editor/dist/",
+    "editor/tests/editor/node/diffing/fixtures/",
     "src/protocol.d.ts",
     "src/validators.js",
     "src/lib/generated/"
@@ -33,6 +32,14 @@ all = "off"
 
 [lint.rules]
 "bun/format" = "error"
+"no-restricted-syntax" = [
+    "error",
+    { selector = ':matches(ImportDeclaration, ExportNamedDeclaration, ExportAllDeclaration, ImportExpression)[source.value=/^\.{1,2}\//]', message = "Use @/ for source files or @web/ for other web files." }
+]
+
+[[lint.overrides]]
+files = ["editor/**", "src/vs/**", "src/ui/base/**"]
+rules = { "bun/format" = "off" }
 
 [serve.static]
 plugins = ["bun-plugin-tailwind"]

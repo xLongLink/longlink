@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { BroadcastDataChannel } from '@vswork/core/browser/broadcast.js';
-import { IndexedDB } from '@vswork/core/browser/indexedDB.js';
-import { Throttler } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { getErrorCode } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ExtUri } from '@vswork/core/common/resources.js';
-import { isString } from '@vswork/core/common/types.js';
-import { URI, UriDto } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
+import { BroadcastDataChannel } from '@/vs/base/browser/broadcast.js';
+import { IndexedDB } from '@/vs/base/browser/indexedDB.js';
+import { Throttler } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { getErrorCode } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ExtUri } from '@/vs/base/common/resources.js';
+import { isString } from '@/vs/base/common/types.js';
+import { URI, UriDto } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
 
 import {
     createFileSystemProviderError,

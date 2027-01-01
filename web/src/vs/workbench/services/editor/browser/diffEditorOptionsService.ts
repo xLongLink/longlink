@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { IObservable, observableFromEvent, observableValue } from '@vswork/core/common/observable.js';
-import { DiffEditorViewMode } from '@vswork/editor/common/config/editorOptions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { bindContextKey } from '@vswork/platform/observable/common/platformObservableUtils.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { IObservable, observableFromEvent, observableValue } from '@/vs/base/common/observable.js';
+import { DiffEditorViewMode } from '@/vs/editor/common/config/editorOptions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { bindContextKey } from '@/vs/platform/observable/common/platformObservableUtils.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import {
     IDiffEditorOptionsService,

@@ -3,46 +3,46 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, addDisposableListener, clearNode, EventHelper, EventType, isEventLike } from '@vswork/core/browser/dom.js';
-import { DomEmitter } from '@vswork/core/browser/event.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { EventType as GestureEventType, Gesture } from '@vswork/core/browser/touch.js';
-import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
-import { ButtonBar, IButtonOptions } from '@vswork/ui/base/button/button.js';
-import { DropdownMenuActionViewItem } from '@vswork/ui/base/dropdown/dropdownActionViewItem.js';
-import type { IManagedHover } from '@vswork/ui/base/hover/hover.js';
-import { getDefaultHoverDelegate } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
-import { IListRenderer, IListVirtualDelegate } from '@vswork/ui/base/list/list.js';
-import { ProgressBar } from '@vswork/ui/base/progressbar/progressbar.js';
-import { Action, ActionRunner, IAction, IActionRunner, Separator, toAction } from '@vswork/core/common/actions.js';
-import { isNonEmptyArray } from '@vswork/core/common/arrays.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore, dispose, markAsSingleton } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
+import { $, addDisposableListener, clearNode, EventHelper, EventType, isEventLike } from '@/vs/base/browser/dom.js';
+import { DomEmitter } from '@/vs/base/browser/event.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { EventType as GestureEventType, Gesture } from '@/vs/base/browser/touch.js';
+import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
+import { ButtonBar, IButtonOptions } from '@/ui/base/button/button.js';
+import { DropdownMenuActionViewItem } from '@/ui/base/dropdown/dropdownActionViewItem.js';
+import type { IManagedHover } from '@/ui/base/hover/hover.js';
+import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { IListRenderer, IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { ProgressBar } from '@/ui/base/progressbar/progressbar.js';
+import { Action, ActionRunner, IAction, IActionRunner, Separator, toAction } from '@/vs/base/common/actions.js';
+import { isNonEmptyArray } from '@/vs/base/common/arrays.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore, dispose, markAsSingleton } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 import {
     INotificationService,
     isNotificationSource,
     NotificationsFilter,
     Severity
-} from '@vswork/platform/notification/common/notification.js';
+} from '@/vs/platform/notification/common/notification.js';
 import {
     NotificationActionTelemetryId,
     withNotificationActionTelemetry
-} from '@vswork/platform/notification/common/notificationTelemetry.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { defaultButtonStyles, defaultProgressBarStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
+} from '@/vs/platform/notification/common/notificationTelemetry.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { defaultButtonStyles, defaultProgressBarStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 
 import {
     ChoiceAction,

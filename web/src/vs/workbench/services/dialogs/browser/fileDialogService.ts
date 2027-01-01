@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getActiveWindow, triggerDownload, triggerUpload } from '@vswork/core/browser/dom.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { memoize } from '@vswork/core/common/decorators.js';
-import { getErrorMessage, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { getMediaOrTextMime } from '@vswork/core/common/mime.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { basename } from '@vswork/core/common/resources.js';
-import Severity from '@vswork/core/common/severity.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { EmbeddedCodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
+import { getActiveWindow, triggerDownload, triggerUpload } from '@/vs/base/browser/dom.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { memoize } from '@/vs/base/common/decorators.js';
+import { getErrorMessage, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { getMediaOrTextMime } from '@/vs/base/common/mime.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { basename } from '@/vs/base/common/resources.js';
+import Severity from '@/vs/base/common/severity.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { EmbeddedCodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
 import {
     FileFilter,
     IFileDialogService,
@@ -22,11 +22,11 @@ import {
     IPickAndOpenOptions,
     IPromptButton,
     ISaveDialogOptions
-} from '@vswork/platform/dialogs/common/dialogs.js';
-import { extractFileListData } from '@vswork/platform/dnd/browser/dnd.js';
-import { HTMLFileSystemProvider } from '@vswork/platform/files/browser/htmlFileSystemProvider.js';
-import { WebFileSystemAccess } from '@vswork/platform/files/browser/webFileSystemAccess.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
+} from '@/vs/platform/dialogs/common/dialogs.js';
+import { extractFileListData } from '@/vs/platform/dnd/browser/dnd.js';
+import { HTMLFileSystemProvider } from '@/vs/platform/files/browser/htmlFileSystemProvider.js';
+import { WebFileSystemAccess } from '@/vs/platform/files/browser/webFileSystemAccess.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
 
 import { AbstractFileDialogService } from '@/vs/workbench/services/dialogs/browser/abstractFileDialogService.js';
 

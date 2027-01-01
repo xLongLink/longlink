@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { basename, extname } from '@vswork/core/common/path.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { basename, extname } from '@/vs/base/common/path.js';
 import {
     basenameOrAuthority,
     extname as resourceExtname,
     extUriBiasedIgnorePathCase,
     joinPath
-} from '@vswork/core/common/resources.js';
-import { TernarySearchTree } from '@vswork/core/common/ternarySearchTree.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
+} from '@/vs/base/common/resources.js';
+import { TernarySearchTree } from '@/vs/base/common/ternarySearchTree.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
 
 import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';

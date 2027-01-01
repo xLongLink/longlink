@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isNonEmptyArray } from '@vswork/core/common/arrays.js';
-import { EditorExtensionsRegistry } from '@vswork/editor/browser/editorExtensions.js';
-import { isIMenuItem, MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { CommandsRegistry, ICommandMetadata } from '@vswork/platform/commands/common/commands.js';
+import { isNonEmptyArray } from '@/vs/base/common/arrays.js';
+import { EditorExtensionsRegistry } from '@/vs/editor/browser/editorExtensions.js';
+import { isIMenuItem, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { CommandsRegistry, ICommandMetadata } from '@/vs/platform/commands/common/commands.js';
 
 export function getAllUnboundCommands(boundCommands: Map<string, boolean>): string[] {
     const unboundCommands: string[] = [];

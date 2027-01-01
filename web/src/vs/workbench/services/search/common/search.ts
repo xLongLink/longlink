@@ -3,27 +3,27 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { mapArrayOrNot } from '@vswork/core/common/arrays.js';
-import { isThenable } from '@vswork/core/common/async.js';
-import { CachedFunction } from '@vswork/core/common/cache.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { isCancellationError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import * as glob from '@vswork/core/common/glob.js';
-import { normalizeDriveLetter } from '@vswork/core/common/labels.js';
-import { Lazy } from '@vswork/core/common/lazy.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceSet } from '@vswork/core/common/map.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import * as objects from '@vswork/core/common/objects.js';
-import * as paths from '@vswork/core/common/path.js';
-import { isWindows } from '@vswork/core/common/platform.js';
-import { extUri, extUriIgnorePathCase } from '@vswork/core/common/resources.js';
-import { fuzzyContains, getNLines } from '@vswork/core/common/strings.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { IFilesConfiguration } from '@vswork/platform/files/common/files.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ITelemetryData } from '@vswork/platform/telemetry/common/telemetry.js';
+import { mapArrayOrNot } from '@/vs/base/common/arrays.js';
+import { isThenable } from '@/vs/base/common/async.js';
+import { CachedFunction } from '@/vs/base/common/cache.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { isCancellationError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import * as glob from '@/vs/base/common/glob.js';
+import { normalizeDriveLetter } from '@/vs/base/common/labels.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceSet } from '@/vs/base/common/map.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import * as objects from '@/vs/base/common/objects.js';
+import * as paths from '@/vs/base/common/path.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import { extUri, extUriIgnorePathCase } from '@/vs/base/common/resources.js';
+import { fuzzyContains, getNLines } from '@/vs/base/common/strings.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { IFilesConfiguration } from '@/vs/platform/files/common/files.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ITelemetryData } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import { AISearchKeyword, GlobPattern, TextSearchCompleteMessageType } from '@/vs/workbench/services/search/common/searchExtTypes.js';
 

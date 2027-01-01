@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { TestClipboardService } from '@vswork/platform/tests/clipboard/common/testClipboardService.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { defaultInputBoxStyles, defaultToggleStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { TestClipboardService } from '@web/editor/tests/platform/clipboard/common/testClipboardService.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { defaultInputBoxStyles, defaultToggleStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 
 import { SearchWidget } from '@/vs/workbench/contrib/search/browser/searchWidget.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';

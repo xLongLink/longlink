@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { NKeyMap } from '@vswork/core/common/map.js';
+import { NKeyMap } from '@/vs/base/common/map.js';
 
 export interface IDecorationStyleSet {
     /**

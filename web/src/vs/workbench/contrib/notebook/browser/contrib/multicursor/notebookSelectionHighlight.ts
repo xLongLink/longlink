@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { Selection, SelectionDirection } from '@vswork/editor/common/core/selection.js';
-import { CursorChangeReason } from '@vswork/editor/common/cursorEvents.js';
-import { FindMatch, IModelDeltaDecoration, ITextModel } from '@vswork/editor/common/model.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { Selection, SelectionDirection } from '@/vs/editor/common/core/selection.js';
+import { CursorChangeReason } from '@/vs/editor/common/cursorEvents.js';
+import { FindMatch, IModelDeltaDecoration, ITextModel } from '@/vs/editor/common/model.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 
 import {
     IActiveNotebookEditor,

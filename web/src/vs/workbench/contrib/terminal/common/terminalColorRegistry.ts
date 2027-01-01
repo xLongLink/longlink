@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as nls from '@vswork/core/nls.js';
-import { editorOverviewRulerBorder } from '@vswork/editor/common/core/editorColorRegistry.js';
+import * as nls from '@/vs/nls.js';
+import { editorOverviewRulerBorder } from '@/vs/editor/common/core/editorColorRegistry.js';
 import {
     ColorDefaults,
     ColorIdentifier,
@@ -15,7 +15,7 @@ import {
     overviewRulerFindMatchForeground,
     registerColor,
     transparent
-} from '@vswork/platform/theme/common/colorRegistry.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
 
 import { EDITOR_DRAG_AND_DROP_BACKGROUND, PANEL_BORDER, TAB_ACTIVE_BORDER } from '@/vs/workbench/common/theme.js';
 

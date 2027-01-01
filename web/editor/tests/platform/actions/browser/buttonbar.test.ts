@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { $ } from '@vswork/core/browser/dom.js';
-import { type IAction, Separator, SubmenuAction, toAction } from '@vswork/core/common/actions.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { $ } from '@/vs/base/browser/dom.js';
+import { type IAction, Separator, SubmenuAction, toAction } from '@/vs/base/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { type IButtonConfigProvider, WorkbenchButtonBar } from '@/vs/platform/actions/browser/buttonbar.js';
 import { MenuItemAction } from '@/vs/platform/actions/common/actions.js';

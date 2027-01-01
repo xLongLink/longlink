@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import { MainContext, MainThreadClipboardShape } from '@/vs/workbench/api/common/extHost.protocol.js';

@@ -8,9 +8,9 @@
  * using regular expressions.
  */
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 
 import { LanguageId, MetadataConsts } from '@/vs/editor/common/encodedTokenAttributes.js';
 import * as languages from '@/vs/editor/common/languages.js';

@@ -11,22 +11,22 @@ import {
     IActionRunner,
     Separator,
     SubmenuAction
-} from '@vswork/core/common/actions.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { getCodiconFontCharacters } from '@vswork/core/common/codiconsUtil.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { stripIcons } from '@vswork/core/common/iconLabels.js';
-import { ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { AnchorAlignment, layout, LayoutAnchorMode, LayoutAnchorPosition } from '@vswork/core/common/layout.js';
-import { DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { isLinux, isMacintosh } from '@vswork/core/common/platform.js';
-import { ScrollbarVisibility, ScrollEvent } from '@vswork/core/common/scrollable.js';
-import * as strings from '@vswork/core/common/strings.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { getVisibleWCOTitlebarAreaRect, isFirefox } from '@vswork/core/browser/browser.js';
+} from '@/vs/base/common/actions.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { getCodiconFontCharacters } from '@/vs/base/common/codiconsUtil.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { stripIcons } from '@/vs/base/common/iconLabels.js';
+import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { AnchorAlignment, layout, LayoutAnchorMode, LayoutAnchorPosition } from '@/vs/base/common/layout.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isLinux, isMacintosh } from '@/vs/base/common/platform.js';
+import { ScrollbarVisibility, ScrollEvent } from '@/vs/base/common/scrollable.js';
+import * as strings from '@/vs/base/common/strings.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { getVisibleWCOTitlebarAreaRect, isFirefox } from '@/vs/base/browser/browser.js';
 import {
     $,
     addDisposableListener,
@@ -44,11 +44,11 @@ import {
     isHTMLElement,
     isInShadowDOM,
     ModifierKeyEmitter
-} from '@vswork/core/browser/dom.js';
-import { createStyleSheet } from '@vswork/core/browser/domStylesheets.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { EventType as TouchEventType, Gesture } from '@vswork/core/browser/touch.js';
+} from '@/vs/base/browser/dom.js';
+import { createStyleSheet } from '@/vs/base/browser/domStylesheets.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { EventType as TouchEventType, Gesture } from '@/vs/base/browser/touch.js';
 import { ActionBar, ActionsOrientation, IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
 import { ActionViewItem, BaseActionViewItem, IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
 import {

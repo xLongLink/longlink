@@ -5,21 +5,21 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { OpenerService } from '@vswork/editor/browser/services/openerService.js';
-import { ExternalUriOpenerPriority } from '@vswork/editor/common/languages.js';
-import { TestCodeEditorService } from '@vswork/editor/tests/browser/editorTestServices.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { OpenOptions } from '@vswork/platform/opener/common/opener.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
-import { NullCommandService } from '@vswork/platform/tests/commands/common/nullCommandService.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestNotificationService } from '@vswork/platform/tests/notification/common/testNotificationService.js';
-import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { OpenerService } from '@/vs/editor/browser/services/openerService.js';
+import { ExternalUriOpenerPriority } from '@/vs/editor/common/languages.js';
+import { TestCodeEditorService } from '@web/editor/tests/editor/browser/editorTestServices.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { OpenOptions } from '@/vs/platform/opener/common/opener.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
+import { NullCommandService } from '@web/editor/tests/platform/commands/common/nullCommandService.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestNotificationService } from '@web/editor/tests/platform/notification/common/testNotificationService.js';
+import { TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
 import type * as vscode from 'vscode';
 
 import { MainThreadUriOpeners } from '@/vs/workbench/api/browser/mainThreadUriOpeners.js';

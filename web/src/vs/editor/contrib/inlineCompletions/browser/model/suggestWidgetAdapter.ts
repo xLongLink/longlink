@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { compareBy, numberComparator } from '@vswork/core/common/arrays.js';
-import { findFirstMax } from '@vswork/core/common/arraysFind.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { observableFromEvent } from '@vswork/core/common/observable.js';
+import { compareBy, numberComparator } from '@/vs/base/common/arrays.js';
+import { findFirstMax } from '@/vs/base/common/arraysFind.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { observableFromEvent } from '@/vs/base/common/observable.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { ObservableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';

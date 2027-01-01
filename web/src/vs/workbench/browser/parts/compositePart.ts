@@ -4,37 +4,37 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/workbench/browser/parts/media/compositepart.css';
-import { $, append, Dimension, hide, show } from '@vswork/core/browser/dom.js';
-import { ActionsOrientation, IActionViewItem, prepareActions } from '@vswork/ui/base/actionbar/actionbar.js';
-import { IBaseActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { AnchorAlignment } from '@vswork/ui/base/contextview/contextview.js';
-import { IHoverDelegate } from '@vswork/ui/base/hover/hoverDelegate.js';
+import { $, append, Dimension, hide, show } from '@/vs/base/browser/dom.js';
+import { ActionsOrientation, IActionViewItem, prepareActions } from '@/ui/base/actionbar/actionbar.js';
+import { IBaseActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
+import { AnchorAlignment } from '@/ui/base/contextview/contextview.js';
+import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
 import {
     createInstantHoverDelegate,
     getDefaultHoverDelegate
-} from '@vswork/ui/base/hover/hoverDelegateFactory.js';
-import { ProgressBar } from '@vswork/ui/base/progressbar/progressbar.js';
-import { IBoundarySashes } from '@vswork/ui/base/sash/sash.js';
-import { IToolBarResponsiveBehaviorOptions } from '@vswork/ui/base/toolbar/toolbar.js';
-import { IAction } from '@vswork/core/common/actions.js';
-import { isCancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { defaultGenerator } from '@vswork/core/common/idGenerator.js';
-import { DisposableStore, dispose, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { createActionViewItem } from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { WorkbenchToolBar } from '@vswork/platform/actions/browser/toolbar.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import type { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { IEditorProgressService, IProgressIndicator } from '@vswork/platform/progress/common/progress.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { defaultProgressBarStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/ui/base/hover/hoverDelegateFactory.js';
+import { ProgressBar } from '@/ui/base/progressbar/progressbar.js';
+import { IBoundarySashes } from '@/ui/base/sash/sash.js';
+import { IToolBarResponsiveBehaviorOptions } from '@/ui/base/toolbar/toolbar.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { defaultGenerator } from '@/vs/base/common/idGenerator.js';
+import { DisposableStore, dispose, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { createActionViewItem } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { WorkbenchToolBar } from '@/vs/platform/actions/browser/toolbar.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import type { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IEditorProgressService, IProgressIndicator } from '@/vs/platform/progress/common/progress.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { defaultProgressBarStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { IComposite } from '@/vs/workbench/common/composite.js';
 import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';

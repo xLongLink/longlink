@@ -5,17 +5,17 @@
 
 import { deepStrictEqual, notStrictEqual, strictEqual } from 'assert';
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { IProcessEnvironment, OperatingSystem } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { IProcessEnvironment, OperatingSystem } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
 import {
     EnvironmentVariableMutatorType,
     IEnvironmentVariableMutator
-} from '@vswork/platform/terminal/common/environmentVariable.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+} from '@/vs/platform/terminal/common/environmentVariable.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import { IEnvironmentVariableCollectionWithPersistence } from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';
 import { EnvironmentVariableService } from '@/vs/workbench/contrib/terminal/common/environmentVariableService.js';

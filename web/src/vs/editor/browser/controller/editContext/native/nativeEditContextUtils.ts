@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addDisposableListener, getShadowRoot } from '@vswork/core/browser/dom.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { addDisposableListener, getShadowRoot } from '@/vs/base/browser/dom.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 export interface ITypeData {
     text: string;

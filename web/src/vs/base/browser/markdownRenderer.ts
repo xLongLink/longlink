@@ -30,7 +30,7 @@ import * as domSanitize from '@/vs/base/browser/domSanitize.js';
 import { convertTagToPlaintext } from '@/vs/base/browser/domSanitize.js';
 import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
 import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
-import { renderIcon, renderLabelWithIcons } from '@vswork/ui/base/iconLabel/iconLabels.js';
+import { renderIcon, renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
 
 export type MarkdownActionHandler = (
     linkContent: string,
@@ -225,7 +225,7 @@ export interface IRenderedMarkdown extends IDisposable {
 /**
  * Low-level way create a html element from a markdown string.
  *
- * **Note** that for most cases you should be using {@link import('@vswork/editor/browser/widget/markdownRenderer/browser/markdownRenderer.js').MarkdownRenderer MarkdownRenderer}
+ * **Note** that for most cases you should be using {@link import('@/vs/editor/browser/widget/markdownRenderer/browser/markdownRenderer.js').MarkdownRenderer MarkdownRenderer}
  * which comes with support for pretty code block rendering and which uses the default way of handling links.
  */
 export function renderMarkdown(

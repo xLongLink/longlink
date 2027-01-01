@@ -39,7 +39,7 @@ import { mkdir, rm } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { bisectConflict, readServeUrl, Renderer } from './cssOrderShared.mts';
+import { bisectConflict, readServeUrl, Renderer } from '@web/editor/tests/workbench/componentExplorer/cssOrderShared.mts';
 
 interface Args {
     readonly config: string;

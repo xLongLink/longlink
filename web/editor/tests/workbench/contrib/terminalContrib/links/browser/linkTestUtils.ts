@@ -5,12 +5,12 @@
 
 import { deepStrictEqual } from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { hasKey } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { IFileStatWithPartialMetadata } from '@vswork/platform/files/common/files.js';
-import { FileService } from '@vswork/platform/files/common/fileService.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { hasKey } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { IFileStatWithPartialMetadata } from '@/vs/platform/files/common/files.js';
+import { FileService } from '@/vs/platform/files/common/fileService.js';
 
 import {
     ITerminalLinkDetector,

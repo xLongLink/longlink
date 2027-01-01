@@ -3,40 +3,40 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { getNodeType, parse } from '@vswork/core/common/json.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { AppResourcePath, FileAccess } from '@vswork/core/common/network.js';
-import * as objects from '@vswork/core/common/objects.js';
-import { isMacintosh, isWindows, OperatingSystem, OS } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { getNodeType, parse } from '@/vs/base/common/json.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { AppResourcePath, FileAccess } from '@/vs/base/common/network.js';
+import * as objects from '@/vs/base/common/objects.js';
+import { isMacintosh, isWindows, OperatingSystem, OS } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     Extensions as ConfigExtensions,
     IConfigurationNode,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IKeyboardEvent } from '@vswork/platform/keybinding/common/keybinding.js';
-import { DispatchConfig, readKeyboardConfig } from '@vswork/platform/keyboardLayout/common/keyboardConfig.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IKeyboardEvent } from '@/vs/platform/keybinding/common/keybinding.js';
+import { DispatchConfig, readKeyboardConfig } from '@/vs/platform/keyboardLayout/common/keyboardConfig.js';
 import {
     getKeyboardLayoutId,
     IKeyboardLayoutInfo,
     IKeyboardLayoutService,
     IKeyboardMapping,
     IWindowsKeyboardMapping
-} from '@vswork/platform/keyboardLayout/common/keyboardLayout.js';
-import { CachedKeyboardMapper, IKeyboardMapper } from '@vswork/platform/keyboardLayout/common/keyboardMapper.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
+} from '@/vs/platform/keyboardLayout/common/keyboardLayout.js';
+import { CachedKeyboardMapper, IKeyboardMapper } from '@/vs/platform/keyboardLayout/common/keyboardMapper.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
 
 import { FallbackKeyboardMapper } from '@/vs/workbench/services/keybinding/common/fallbackKeyboardMapper.js';
 import { IRawMixedKeyboardMapping, KeymapInfo } from '@/vs/workbench/services/keybinding/common/keymapInfo.js';

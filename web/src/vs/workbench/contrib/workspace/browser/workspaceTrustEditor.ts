@@ -13,63 +13,63 @@ import {
     EventHelper,
     EventType,
     isAncestorOfActiveElement
-} from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
-import { ButtonBar, IButton } from '@vswork/ui/base/button/button.js';
-import { IMessage, InputBox, MessageType } from '@vswork/ui/base/inputbox/inputBox.js';
-import { DomScrollableElement } from '@vswork/ui/base/scrollbar/scrollableElement.js';
-import { ITableRenderer, ITableVirtualDelegate } from '@vswork/ui/base/table/table.js';
-import { Action, IAction } from '@vswork/core/common/actions.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { debounce } from '@vswork/core/common/decorators.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { hasDriveLetter, toSlashes } from '@vswork/core/common/extpath.js';
-import { ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { normalizeDriveLetter } from '@vswork/core/common/labels.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { parseLinkedText } from '@vswork/core/common/linkedText.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { posix, win32 } from '@vswork/core/common/path.js';
-import { isMacintosh } from '@vswork/core/common/platform.js';
-import { ScrollbarVisibility } from '@vswork/core/common/scrollable.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
+} from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
+import { ButtonBar, IButton } from '@/ui/base/button/button.js';
+import { IMessage, InputBox, MessageType } from '@/ui/base/inputbox/inputBox.js';
+import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
+import { ITableRenderer, ITableVirtualDelegate } from '@/ui/base/table/table.js';
+import { Action, IAction } from '@/vs/base/common/actions.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { debounce } from '@/vs/base/common/decorators.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { hasDriveLetter, toSlashes } from '@/vs/base/common/extpath.js';
+import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { normalizeDriveLetter } from '@/vs/base/common/labels.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { parseLinkedText } from '@/vs/base/common/linkedText.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { posix, win32 } from '@/vs/base/common/path.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
+import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
 import {
     ConfigurationScope,
     Extensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { IContextViewService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IFileDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { WorkbenchTable } from '@vswork/platform/list/browser/listService.js';
-import { Link } from '@vswork/platform/opener/browser/link.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { defaultButtonStyles, defaultInputBoxStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { WorkbenchTable } from '@/vs/platform/list/browser/listService.js';
+import { Link } from '@/vs/platform/opener/browser/link.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { defaultButtonStyles, defaultInputBoxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 import {
     asCssVariable,
     buttonBackground,
     buttonSecondaryBackground,
     editorErrorForeground
-} from '@vswork/platform/theme/common/colorRegistry.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { isVirtualResource } from '@vswork/platform/workspace/common/virtualWorkspace.js';
-import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
-import { IWorkspaceTrustManagementService } from '@vswork/platform/workspace/common/workspaceTrust.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { isVirtualResource } from '@/vs/platform/workspace/common/virtualWorkspace.js';
+import { IWorkspaceContextService, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
+import { IWorkspaceTrustManagementService } from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
 import { IEditorOpenContext } from '@/vs/workbench/common/editor.js';

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { createDecorator, IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { createDecorator, IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { IAuxiliaryTitlebarPart, ITitlebarPart } from '@/vs/workbench/browser/parts/titlebar/titlebarPart.js';
 import { WindowTitle } from '@/vs/workbench/browser/parts/titlebar/windowTitle.js';

@@ -9,7 +9,7 @@ import {
     isSafari,
     onDidChangeZoomLevel,
     setFullscreen
-} from '@vswork/core/browser/browser.js';
+} from '@/vs/base/browser/browser.js';
 import {
     HidDeviceData,
     requestHidDevice,
@@ -17,7 +17,7 @@ import {
     requestUsbDevice,
     SerialPortData,
     UsbDeviceData
-} from '@vswork/core/browser/deviceAccess.js';
+} from '@/vs/base/browser/deviceAccess.js';
 import {
     addDisposableListener,
     EventHelper,
@@ -30,29 +30,29 @@ import {
     windowOpenNoOpener,
     windowOpenPopup,
     windowOpenWithSuccess
-} from '@vswork/core/browser/dom.js';
-import { DomEmitter } from '@vswork/core/browser/event.js';
-import { IPixelRatioMonitor, PixelRatio } from '@vswork/core/browser/pixelRatio.js';
-import { CodeWindow, isAuxiliaryWindow, mainWindow } from '@vswork/core/browser/window.js';
-import { timeout } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { createSingleCallFunction } from '@vswork/core/common/functional.js';
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { Disposable, dispose, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { matchesScheme, Schemas } from '@vswork/core/common/network.js';
-import { isIOS, isMacintosh } from '@vswork/core/common/platform.js';
-import Severity from '@vswork/core/common/severity.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IDialogService, IPromptButton } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
+} from '@/vs/base/browser/dom.js';
+import { DomEmitter } from '@/vs/base/browser/event.js';
+import { IPixelRatioMonitor, PixelRatio } from '@/vs/base/browser/pixelRatio.js';
+import { CodeWindow, isAuxiliaryWindow, mainWindow } from '@/vs/base/browser/window.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { createSingleCallFunction } from '@/vs/base/common/functional.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { Disposable, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { matchesScheme, Schemas } from '@/vs/base/common/network.js';
+import { isIOS, isMacintosh } from '@/vs/base/common/platform.js';
+import Severity from '@/vs/base/common/severity.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IDialogService, IPromptButton } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
 
 import { registerWindowDriver } from '@/vs/workbench/services/driver/browser/driver.js';
 import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';

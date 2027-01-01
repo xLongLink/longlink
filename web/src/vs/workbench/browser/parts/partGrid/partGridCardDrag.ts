@@ -11,12 +11,12 @@ import {
     EventType,
     getWindow,
     scheduleAtNextAnimationFrame
-} from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { hasKey } from '@vswork/core/common/types.js';
+} from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { hasKey } from '@/vs/base/common/types.js';
 
 import type { IPartGridRect, PartGridLocation } from '@/vs/workbench/browser/parts/partGrid/partGrid.js';
 import { getPartGridDropAt } from '@/vs/workbench/browser/parts/partGrid/partGridDnd.js';

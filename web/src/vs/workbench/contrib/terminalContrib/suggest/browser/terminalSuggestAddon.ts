@@ -3,30 +3,30 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { CancelablePromise, createCancelablePromise, IntervalTimer, TimeoutTimer } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { combinedDisposable, Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { commonPrefixLength } from '@vswork/core/common/strings.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isString } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { GOLDEN_LINE_HEIGHT_RATIO } from '@vswork/editor/common/config/fontInfo.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { CancelablePromise, createCancelablePromise, IntervalTimer, TimeoutTimer } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { combinedDisposable, Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { commonPrefixLength } from '@/vs/base/common/strings.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isString } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { GOLDEN_LINE_HEIGHT_RATIO } from '@/vs/editor/common/config/fontInfo.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 import {
     type ITerminalCapabilityStore,
     TerminalCapability
-} from '@vswork/platform/terminal/common/capabilities/capabilities.js';
+} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
 import type {
     IPromptInputModel,
     IPromptInputModelState
-} from '@vswork/platform/terminal/common/capabilities/commandDetection/promptInputModel.js';
+} from '@/vs/platform/terminal/common/capabilities/commandDetection/promptInputModel.js';
 import {
     GeneralShellType,
     ITerminalLogService,
@@ -34,7 +34,7 @@ import {
     TerminalSettingId,
     TerminalShellType,
     WindowsShellType
-} from '@vswork/platform/terminal/common/terminal.js';
+} from '@/vs/platform/terminal/common/terminal.js';
 import type { ITerminalAddon, Terminal } from '@xterm/xterm';
 
 import { LineContext } from '@/vs/workbench/services/suggest/browser/simpleCompletionModel.js';

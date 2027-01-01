@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 
 import { IPosition } from '@/vs/editor/common/core/position.js';
 import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';

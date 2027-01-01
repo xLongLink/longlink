@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Action } from '@vswork/core/common/actions.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { basename, dirname, isEqual } from '@vswork/core/common/resources.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { ILoggerService, isLogLevel, LogLevel, LogLevelToLocalizedString } from '@vswork/platform/log/common/log.js';
+import { Action } from '@/vs/base/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { basename, dirname, isEqual } from '@/vs/base/common/resources.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { ILoggerService, isLogLevel, LogLevel, LogLevelToLocalizedString } from '@/vs/platform/log/common/log.js';
 import {
     IQuickInputButton,
     IQuickInputService,
     IQuickPickItem,
     IQuickPickSeparator
-} from '@vswork/platform/quickinput/common/quickInput.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';

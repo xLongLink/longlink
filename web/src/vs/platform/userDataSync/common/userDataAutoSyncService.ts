@@ -10,17 +10,17 @@ import {
     disposableTimeout,
     ThrottledDelayer,
     timeout
-} from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { toLocalISOString } from '@vswork/core/common/date.js';
-import { toErrorMessage } from '@vswork/core/common/errorMessage.js';
-import { getErrorMessage, isCancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
+} from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { toLocalISOString } from '@/vs/base/common/date.js';
+import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
+import { getErrorMessage, isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
 
 import { IMeteredConnectionService } from '@/vs/platform/meteredConnection/common/meteredConnection.js';
 import { IProductService } from '@/vs/platform/product/common/productService.js';

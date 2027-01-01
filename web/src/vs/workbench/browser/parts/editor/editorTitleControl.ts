@@ -4,10 +4,10 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/workbench/browser/parts/editor/media/editortitlecontrol.css';
-import { clearNode, Dimension } from '@vswork/core/browser/dom.js';
-import { DisposableStore, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IThemeService, Themable } from '@vswork/platform/theme/common/themeService.js';
+import { clearNode, Dimension } from '@/vs/base/browser/dom.js';
+import { DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IThemeService, Themable } from '@/vs/platform/theme/common/themeService.js';
 
 import { IEditorPartOptions } from '@/vs/workbench/common/editor.js';
 import { IReadonlyEditorGroupModel } from '@/vs/workbench/common/editor/editorGroupModel.js';

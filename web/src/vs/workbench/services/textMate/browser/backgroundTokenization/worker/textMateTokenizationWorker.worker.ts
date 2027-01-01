@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { importAMDNodeModule } from '@vswork/core/amdX.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { IWebWorkerServer, IWebWorkerServerRequestHandler } from '@vswork/core/common/worker/webWorker.js';
-import { LanguageId } from '@vswork/editor/common/encodedTokenAttributes.js';
-import { IModelChangedEvent } from '@vswork/editor/common/model/mirrorTextModel.js';
-import { ISerializedAnnotation } from '@vswork/editor/common/model/tokens/annotations.js';
-import { IFontTokenOption } from '@vswork/editor/common/textModelEvents.js';
+import { importAMDNodeModule } from '@/vs/amdX.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { IWebWorkerServer, IWebWorkerServerRequestHandler } from '@/vs/base/common/worker/webWorker.js';
+import { LanguageId } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { IModelChangedEvent } from '@/vs/editor/common/model/mirrorTextModel.js';
+import { ISerializedAnnotation } from '@/vs/editor/common/model/tokens/annotations.js';
+import { IFontTokenOption } from '@/vs/editor/common/textModelEvents.js';
 import type { IOnigLib, IRawTheme, StackDiff } from 'vscode-textmate';
 
 import { ICreateGrammarResult, TMGrammarFactory } from '@/vs/workbench/services/textMate/common/TMGrammarFactory.js';

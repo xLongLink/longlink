@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type { IAction } from '@vswork/core/common/actions.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { Event } from '@vswork/core/common/event.js';
-import type { IDisposable } from '@vswork/core/common/lifecycle.js';
-import type * as performance from '@vswork/core/common/performance.js';
-import { IProcessEnvironment, OperatingSystem } from '@vswork/core/common/platform.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import type { SingleOrMany } from '@vswork/core/common/types.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
+import type { IAction } from '@/vs/base/common/actions.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { Event } from '@/vs/base/common/event.js';
+import type { IDisposable } from '@/vs/base/common/lifecycle.js';
+import type * as performance from '@/vs/base/common/performance.js';
+import { IProcessEnvironment, OperatingSystem } from '@/vs/base/common/platform.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import type { SingleOrMany } from '@/vs/base/common/types.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
 
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import { ILogService } from '@/vs/platform/log/common/log.js';

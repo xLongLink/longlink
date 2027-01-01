@@ -3,26 +3,26 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { observableValue } from '@vswork/core/common/observable.js';
-import { setTimeout0 } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { LineRange } from '@vswork/editor/common/core/ranges/lineRange.js';
-import { OffsetRange } from '@vswork/editor/common/core/ranges/offsetRange.js';
-import { LanguageId } from '@vswork/editor/common/encodedTokenAttributes.js';
-import { EncodedTokenizationResult } from '@vswork/editor/common/languages.js';
-import { IModelChangedEvent, MirrorTextModel } from '@vswork/editor/common/model/mirrorTextModel.js';
-import { TokenizerWithStateStore } from '@vswork/editor/common/model/textModelTokens.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { observableValue } from '@/vs/base/common/observable.js';
+import { setTimeout0 } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { LanguageId } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { EncodedTokenizationResult } from '@/vs/editor/common/languages.js';
+import { IModelChangedEvent, MirrorTextModel } from '@/vs/editor/common/model/mirrorTextModel.js';
+import { TokenizerWithStateStore } from '@/vs/editor/common/model/textModelTokens.js';
 import {
     AnnotationsUpdate,
     IAnnotationUpdate,
     ISerializedAnnotation
-} from '@vswork/editor/common/model/tokens/annotations.js';
-import { IFontTokenOption, serializeFontTokenOptions } from '@vswork/editor/common/textModelEvents.js';
-import { ContiguousMultilineTokensBuilder } from '@vswork/editor/common/tokens/contiguousMultilineTokensBuilder.js';
-import { LineTokens } from '@vswork/editor/common/tokens/lineTokens.js';
+} from '@/vs/editor/common/model/tokens/annotations.js';
+import { IFontTokenOption, serializeFontTokenOptions } from '@/vs/editor/common/textModelEvents.js';
+import { ContiguousMultilineTokensBuilder } from '@/vs/editor/common/tokens/contiguousMultilineTokensBuilder.js';
+import { LineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
 import type { diffStateStacksRefEq, StackDiff, StateStack } from 'vscode-textmate';
 
 import { ICreateGrammarResult } from '@/vs/workbench/services/textMate/common/TMGrammarFactory.js';

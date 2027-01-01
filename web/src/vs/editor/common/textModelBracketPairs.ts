@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CallbackIterable } from '@vswork/core/common/arrays.js';
-import { Event } from '@vswork/core/common/event.js';
+import { CallbackIterable } from '@/vs/base/common/arrays.js';
+import { Event } from '@/vs/base/common/event.js';
 
 import { IPosition } from '@/vs/editor/common/core/position.js';
 import { IRange, Range } from '@/vs/editor/common/core/range.js';

@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDefaultChatAgent } from '@vswork/core/common/product.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
+import { IDefaultChatAgent } from '@/vs/base/common/product.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
 
 export const testChatAgent = upcastPartial<IDefaultChatAgent>({
     extensionId: 'GitHub.copilot',

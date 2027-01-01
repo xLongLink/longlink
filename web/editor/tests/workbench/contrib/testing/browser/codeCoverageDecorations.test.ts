@@ -5,12 +5,12 @@
 
 import * as assert from 'assert';
 
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { assertSnapshot } from '@vswork/core/tests/common/snapshot.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { assertSnapshot } from '@web/editor/tests/core/common/snapshot.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 import { CoverageDetailsModel } from '@/vs/workbench/contrib/testing/browser/codeCoverageDecorations.js';
 import { CoverageDetails, DetailType } from '@/vs/workbench/contrib/testing/common/testTypes.js';

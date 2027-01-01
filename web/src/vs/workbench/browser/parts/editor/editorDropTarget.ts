@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/browser/parts/editor/media/editordroptarget.css';
-import { DataTransfers } from '@vswork/core/browser/dnd.js';
+import { DataTransfers } from '@/vs/base/browser/dnd.js';
 import {
     $,
     addDisposableListener,
@@ -15,30 +15,30 @@ import {
     getWindow,
     isAncestor,
     isHTMLElement
-} from '@vswork/core/browser/dom.js';
-import { renderFormattedText } from '@vswork/core/browser/formattedTextRenderer.js';
-import { status } from '@vswork/ui/base/aria/aria.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { isMacintosh, isWeb } from '@vswork/core/common/platform.js';
-import { assertReturnsAllDefined, assertReturnsDefined } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { DraggedTreeItemsIdentifier } from '@vswork/editor/common/services/treeViewsDnd.js';
-import { ITreeViewsDnDService } from '@vswork/editor/common/services/treeViewsDndService.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
+} from '@/vs/base/browser/dom.js';
+import { renderFormattedText } from '@/vs/base/browser/formattedTextRenderer.js';
+import { status } from '@/ui/base/aria/aria.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isMacintosh, isWeb } from '@/vs/base/common/platform.js';
+import { assertReturnsAllDefined, assertReturnsDefined } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { DraggedTreeItemsIdentifier } from '@/vs/editor/common/services/treeViewsDnd.js';
+import { ITreeViewsDnDService } from '@/vs/editor/common/services/treeViewsDndService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
 import {
     CodeDataTransfers,
     containsDragType,
     Extensions as DragAndDropExtensions,
     IDragAndDropContributionRegistry,
     LocalSelectionTransfer
-} from '@vswork/platform/dnd/browser/dnd.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { activeContrastBorder } from '@vswork/platform/theme/common/colorRegistry.js';
-import { IThemeService, Themable } from '@vswork/platform/theme/common/themeService.js';
-import { isTemporaryWorkspace, IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/dnd/browser/dnd.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { activeContrastBorder } from '@/vs/platform/theme/common/colorRegistry.js';
+import { IThemeService, Themable } from '@/vs/platform/theme/common/themeService.js';
+import { isTemporaryWorkspace, IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { EditorInputCapabilities, IEditorIdentifier, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';

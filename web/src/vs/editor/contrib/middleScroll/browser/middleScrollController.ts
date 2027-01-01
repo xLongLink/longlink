@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { AnimationFrameScheduler } from '@vswork/core/browser/animatedValue.js';
-import { addDisposableListener, getWindow, n } from '@vswork/core/browser/dom.js';
-import { Disposable, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
+import { AnimationFrameScheduler } from '@/vs/base/browser/animatedValue.js';
+import { addDisposableListener, getWindow, n } from '@/vs/base/browser/dom.js';
+import { Disposable, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     derived,
     disposableObservableValue,
     IObservable,
     observableValue
-} from '@vswork/core/common/observable.js';
+} from '@/vs/base/common/observable.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';

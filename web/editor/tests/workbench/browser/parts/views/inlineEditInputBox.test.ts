@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { ContextView, ContextViewDOMPosition } from '@vswork/ui/base/contextview/contextview.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise, timeout } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import Severity from '@vswork/core/common/severity.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IContextMenuService, IContextViewService } from '@vswork/platform/contextview/browser/contextView.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+import { ContextView, ContextViewDOMPosition } from '@/ui/base/contextview/contextview.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise, timeout } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import Severity from '@/vs/base/common/severity.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import {
     IInlineEditInputBoxOptions,

@@ -5,28 +5,28 @@
 
 import assert from 'assert';
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { ITreeNode } from '@vswork/ui/base/tree/tree.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { FuzzyScore } from '@vswork/core/common/filters.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { joinPath } from '@vswork/core/common/resources.js';
-import { hasKey } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock, upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@vswork/core/tests/common/utils.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { IContextMenuMenuDelegate, IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { WorkbenchCompressibleAsyncDataTree } from '@vswork/platform/list/browser/listService.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { TestClipboardService } from '@vswork/platform/tests/clipboard/common/testClipboardService.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { testIWorkspace, Workspace } from '@vswork/platform/tests/workspace/common/testWorkspace.js';
-import { listInvalidItemForeground } from '@vswork/platform/theme/common/colorRegistry.js';
-import { IWorkspaceFolderLocationService } from '@vswork/platform/workspace/common/folderLocations.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { ITreeNode } from '@/ui/base/tree/tree.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { FuzzyScore } from '@/vs/base/common/filters.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { joinPath } from '@/vs/base/common/resources.js';
+import { hasKey } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock, upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@web/editor/tests/core/common/utils.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { IContextMenuMenuDelegate, IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { WorkbenchCompressibleAsyncDataTree } from '@/vs/platform/list/browser/listService.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { TestClipboardService } from '@web/editor/tests/platform/clipboard/common/testClipboardService.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { testIWorkspace, Workspace } from '@web/editor/tests/platform/workspace/common/testWorkspace.js';
+import { listInvalidItemForeground } from '@/vs/platform/theme/common/colorRegistry.js';
+import { IWorkspaceFolderLocationService } from '@/vs/platform/workspace/common/folderLocations.js';
 import {
     IWorkspace,
     IWorkspaceContextService,
@@ -34,7 +34,7 @@ import {
     toWorkspaceFolder,
     WorkbenchMode,
     WorkbenchState
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 
 import { DEFAULT_LABELS_CONTAINER, IResourceLabel, ResourceLabels } from '@/vs/workbench/browser/labels.js';
 import {

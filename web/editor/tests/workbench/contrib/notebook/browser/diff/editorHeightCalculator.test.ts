@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { IReference } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { FontInfo } from '@vswork/editor/common/config/fontInfo.js';
-import { DefaultLinesDiffComputer } from '@vswork/editor/common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.js';
-import { IDocumentDiff, IDocumentDiffProviderOptions } from '@vswork/editor/common/diff/documentDiffProvider.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { DiffAlgorithmName, IEditorWorkerService } from '@vswork/editor/common/services/editorWorker.js';
-import { IResolvedTextEditorModel, ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { createTextModel as createTextModelWithText } from '@vswork/editor/tests/common/testTextModel.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { IReference } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';
+import { DefaultLinesDiffComputer } from '@/vs/editor/common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.js';
+import { IDocumentDiff, IDocumentDiffProviderOptions } from '@/vs/editor/common/diff/documentDiffProvider.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { DiffAlgorithmName, IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { createTextModel as createTextModelWithText } from '@web/editor/tests/editor/common/testTextModel.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 import { getEditorPadding } from '@/vs/workbench/contrib/notebook/browser/diff/diffCellEditorOptions.js';
 import { HeightOfHiddenLinesRegionInDiffEditor } from '@/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';

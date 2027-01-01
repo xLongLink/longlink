@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { hash } from '@vswork/core/common/hash.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { DiffEditorWidget } from '@vswork/editor/browser/widget/diffEditor/diffEditorWidget.js';
-import { FontInfo } from '@vswork/editor/common/config/fontInfo.js';
-import * as editorCommon from '@vswork/editor/common/editorCommon.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { hash } from '@/vs/base/common/hash.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { DiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
+import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';
+import * as editorCommon from '@/vs/editor/common/editorCommon.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 
 import { getFormattedMetadataJSON, NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
 import { NotebookDocumentMetadataTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookMetadataTextModel.js';

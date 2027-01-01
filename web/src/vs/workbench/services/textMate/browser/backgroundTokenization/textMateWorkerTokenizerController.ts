@@ -3,29 +3,29 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { importAMDNodeModule } from '@vswork/core/amdX.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { autorun, IObservable, keepObserved } from '@vswork/core/common/observable.js';
-import { Proxied } from '@vswork/core/common/worker/webWorker.js';
-import { StringEdit } from '@vswork/editor/common/core/edits/stringEdit.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { LineRange } from '@vswork/editor/common/core/ranges/lineRange.js';
-import { OffsetRange } from '@vswork/editor/common/core/ranges/offsetRange.js';
-import { IBackgroundTokenizationStore, ILanguageIdCodec } from '@vswork/editor/common/languages.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IModelContentChange } from '@vswork/editor/common/model/mirrorTextModel.js';
-import { linesLengthEditFromModelContentChange } from '@vswork/editor/common/model/textModelStringEdit.js';
-import { TokenizationStateStore } from '@vswork/editor/common/model/textModelTokens.js';
-import { AnnotationsUpdate, ISerializedAnnotation } from '@vswork/editor/common/model/tokens/annotations.js';
+import { importAMDNodeModule } from '@/vs/amdX.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { autorun, IObservable, keepObserved } from '@/vs/base/common/observable.js';
+import { Proxied } from '@/vs/base/common/worker/webWorker.js';
+import { StringEdit } from '@/vs/editor/common/core/edits/stringEdit.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { IBackgroundTokenizationStore, ILanguageIdCodec } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IModelContentChange } from '@/vs/editor/common/model/mirrorTextModel.js';
+import { linesLengthEditFromModelContentChange } from '@/vs/editor/common/model/textModelStringEdit.js';
+import { TokenizationStateStore } from '@/vs/editor/common/model/textModelTokens.js';
+import { AnnotationsUpdate, ISerializedAnnotation } from '@/vs/editor/common/model/tokens/annotations.js';
 import {
     deserializeFontTokenOptions,
     IFontTokenOption,
     IModelContentChangedEvent
-} from '@vswork/editor/common/textModelEvents.js';
-import { ContiguousMultilineTokensBuilder } from '@vswork/editor/common/tokens/contiguousMultilineTokensBuilder.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { observableConfigValue } from '@vswork/platform/observable/common/platformObservableUtils.js';
+} from '@/vs/editor/common/textModelEvents.js';
+import { ContiguousMultilineTokensBuilder } from '@/vs/editor/common/tokens/contiguousMultilineTokensBuilder.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { observableConfigValue } from '@/vs/platform/observable/common/platformObservableUtils.js';
 import type { applyStateStackDiff, StateStack } from 'vscode-textmate';
 
 import { MonotonousIndexTransformer } from '@/vs/workbench/services/textMate/browser/indexTransformer.js';

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { binarySearch2 } from '@vswork/core/common/arrays.js';
+import { binarySearch2 } from '@/vs/base/common/arrays.js';
 
 import { StringEdit } from '@/vs/editor/common/core/edits/stringEdit.js';
 import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';

@@ -3,32 +3,32 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { CountBadge } from '@vswork/ui/base/countBadge/countBadge.js';
-import type { IManagedHover } from '@vswork/ui/base/hover/hover.js';
-import { getDefaultHoverDelegate } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
-import { IListVirtualDelegate } from '@vswork/ui/base/list/list.js';
-import { IListAccessibilityProvider } from '@vswork/ui/base/list/listWidget.js';
-import { ICompressedTreeNode } from '@vswork/ui/base/tree/compressedObjectTreeModel.js';
-import { ICompressibleTreeRenderer } from '@vswork/ui/base/tree/objectTree.js';
-import { ITreeNode } from '@vswork/ui/base/tree/tree.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import * as paths from '@vswork/core/common/path.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import * as nls from '@vswork/core/nls.js';
-import { HiddenItemStrategy, MenuWorkbenchToolBar } from '@vswork/platform/actions/browser/toolbar.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { FileKind } from '@vswork/platform/files/common/files.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { defaultCountBadgeStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { CountBadge } from '@/ui/base/countBadge/countBadge.js';
+import type { IManagedHover } from '@/ui/base/hover/hover.js';
+import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
+import { ICompressedTreeNode } from '@/ui/base/tree/compressedObjectTreeModel.js';
+import { ICompressibleTreeRenderer } from '@/ui/base/tree/objectTree.js';
+import { ITreeNode } from '@/ui/base/tree/tree.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import * as paths from '@/vs/base/common/path.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import * as nls from '@/vs/nls.js';
+import { HiddenItemStrategy, MenuWorkbenchToolBar } from '@/vs/platform/actions/browser/toolbar.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { FileKind } from '@/vs/platform/files/common/files.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { defaultCountBadgeStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IResourceLabel, ResourceLabels } from '@/vs/workbench/browser/labels.js';
 import { ISearchConfigurationProperties } from '@/vs/workbench/services/search/common/search.js';

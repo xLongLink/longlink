@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ILogService, LogLevel } from '@vswork/platform/log/common/log.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { ILogService, LogLevel } from '@/vs/platform/log/common/log.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { FontStyle, MetadataConsts, TokenMetadata } from '@/vs/editor/common/encodedTokenAttributes.js';
 import { SemanticTokens, SemanticTokensLegend } from '@/vs/editor/common/languages.js';

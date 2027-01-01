@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { ThrottledDelayer } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { getErrorMessage, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { getNodeType, parse, ParseError } from '@vswork/core/common/json.js';
-import { getParseErrorMessage } from '@vswork/core/common/jsonErrorMessages.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { revive } from '@vswork/core/common/marshalling.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import * as objects from '@vswork/core/common/objects.js';
-import * as path from '@vswork/core/common/path.js';
-import * as platform from '@vswork/core/common/platform.js';
-import { basename, isEqual, joinPath } from '@vswork/core/common/resources.js';
-import * as semver from '@vswork/core/common/semver/semver.js';
-import Severity from '@vswork/core/common/severity.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { ThrottledDelayer } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { getErrorMessage, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { getNodeType, parse, ParseError } from '@/vs/base/common/json.js';
+import { getParseErrorMessage } from '@/vs/base/common/jsonErrorMessages.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { revive } from '@/vs/base/common/marshalling.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import * as objects from '@/vs/base/common/objects.js';
+import * as path from '@/vs/base/common/path.js';
+import * as platform from '@/vs/base/common/platform.js';
+import { basename, isEqual, joinPath } from '@/vs/base/common/resources.js';
+import * as semver from '@/vs/base/common/semver/semver.js';
+import Severity from '@/vs/base/common/severity.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
 
 import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
 import {

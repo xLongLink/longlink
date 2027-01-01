@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as cssJs from '@vswork/core/browser/cssValue.js';
-import { DataTransfers, IDragAndDropData } from '@vswork/core/browser/dnd.js';
-import * as DOM from '@vswork/core/browser/dom.js';
-import { IRenderedMarkdown, renderAsPlaintext } from '@vswork/core/browser/markdownRenderer.js';
-import { ActionBar, IActionViewItemProvider } from '@vswork/ui/base/actionbar/actionbar.js';
-import { ActionViewItem } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { IHoverDelegate } from '@vswork/ui/base/hover/hoverDelegate.js';
-import { IIdentityProvider, IListVirtualDelegate } from '@vswork/ui/base/list/list.js';
-import { ElementsDragAndDropData, ListViewTargetSector } from '@vswork/ui/base/list/listView.js';
+import * as cssJs from '@/vs/base/browser/cssValue.js';
+import { DataTransfers, IDragAndDropData } from '@/vs/base/browser/dnd.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { IRenderedMarkdown, renderAsPlaintext } from '@/vs/base/browser/markdownRenderer.js';
+import { ActionBar, IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
+import { ActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
+import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
+import { IIdentityProvider, IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { ElementsDragAndDropData, ListViewTargetSector } from '@/ui/base/list/listView.js';
 import {
     IAsyncDataSource,
     ITreeContextMenuEvent,
@@ -20,57 +20,57 @@ import {
     ITreeNode,
     ITreeRenderer,
     TreeDragOverBubble
-} from '@vswork/ui/base/tree/tree.js';
-import { CollapseAllAction } from '@vswork/ui/base/tree/treeDefaults.js';
-import { ActionRunner, IAction, Separator } from '@vswork/core/common/actions.js';
-import { asArray } from '@vswork/core/common/arrays.js';
-import { asPromise, timeout } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { isCancellationError, onUnexpectedError, toError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { createMatches, FuzzyScore } from '@vswork/core/common/filters.js';
-import { IMarkdownString, isMarkdownString, MarkdownString } from '@vswork/core/common/htmlContent.js';
+} from '@/ui/base/tree/tree.js';
+import { CollapseAllAction } from '@/ui/base/tree/treeDefaults.js';
+import { ActionRunner, IAction, Separator } from '@/vs/base/common/actions.js';
+import { asArray } from '@/vs/base/common/arrays.js';
+import { asPromise, timeout } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { isCancellationError, onUnexpectedError, toError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { createMatches, FuzzyScore } from '@/vs/base/common/filters.js';
+import { IMarkdownString, isMarkdownString, MarkdownString } from '@/vs/base/common/htmlContent.js';
 import {
     Disposable,
     DisposableStore,
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { Mimes } from '@vswork/core/common/mime.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { basename, dirname } from '@vswork/core/common/resources.js';
-import { isFalsyOrWhitespace } from '@vswork/core/common/strings.js';
-import { isString, isStringArray } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
+} from '@/vs/base/common/lifecycle.js';
+import { Mimes } from '@/vs/base/common/mime.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { basename, dirname } from '@/vs/base/common/resources.js';
+import { isFalsyOrWhitespace } from '@/vs/base/common/strings.js';
+import { isString, isStringArray } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
 import '@/vs/workbench/browser/parts/views/media/views.css';
-import { AriaRole } from '@vswork/ui/base/aria/aria.js';
-import { Button } from '@vswork/ui/base/button/button.js';
-import type { IManagedHoverTooltipMarkdownString } from '@vswork/ui/base/hover/hover.js';
-import { VSDataTransfer } from '@vswork/core/common/dataTransfer.js';
-import { parseLinkedText } from '@vswork/core/common/linkedText.js';
-import { setTimeout0 } from '@vswork/core/common/platform.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
-import { toExternalVSDataTransfer } from '@vswork/editor/browser/dataTransfer.js';
-import { Command } from '@vswork/editor/common/languages.js';
-import { DraggedTreeItemsIdentifier } from '@vswork/editor/common/services/treeViewsDnd.js';
-import { ITreeViewsDnDService } from '@vswork/editor/common/services/treeViewsDndService.js';
+import { AriaRole } from '@/ui/base/aria/aria.js';
+import { Button } from '@/ui/base/button/button.js';
+import type { IManagedHoverTooltipMarkdownString } from '@/ui/base/hover/hover.js';
+import { VSDataTransfer } from '@/vs/base/common/dataTransfer.js';
+import { parseLinkedText } from '@/vs/base/common/linkedText.js';
+import { setTimeout0 } from '@/vs/base/common/platform.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
+import { toExternalVSDataTransfer } from '@/vs/editor/browser/dataTransfer.js';
+import { Command } from '@/vs/editor/common/languages.js';
+import { DraggedTreeItemsIdentifier } from '@/vs/editor/common/services/treeViewsDnd.js';
+import { ITreeViewsDnDService } from '@/vs/editor/common/services/treeViewsDndService.js';
 import {
     createActionViewItem,
     getContextMenuActions
-} from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
+} from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
 import {
     Action2,
     IMenuService,
     MenuId,
     MenuRegistry,
     registerAction2
-} from '@vswork/platform/actions/common/actions.js';
-import { CommandsRegistry, ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+} from '@/vs/platform/actions/common/actions.js';
+import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ContextKeyExpr,
     ContextKeyExpression,
@@ -78,26 +78,26 @@ import {
     IContextKeyChangeEvent,
     IContextKeyService,
     RawContextKey
-} from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { CodeDataTransfers, LocalSelectionTransfer } from '@vswork/platform/dnd/browser/dnd.js';
-import { FileKind } from '@vswork/platform/files/common/files.js';
-import { IHoverService, WorkbenchHoverDelegate } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { WorkbenchAsyncDataTree } from '@vswork/platform/list/browser/listService.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IMarkdownRendererService } from '@vswork/platform/markdown/browser/markdownRenderer.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { IProgressService } from '@vswork/platform/progress/common/progress.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { TelemetryTrustedValue } from '@vswork/platform/telemetry/common/telemetryUtils.js';
-import { defaultButtonStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
-import { isDark } from '@vswork/platform/theme/common/theme.js';
-import { FileThemeIcon, FolderThemeIcon, IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { CodeDataTransfers, LocalSelectionTransfer } from '@/vs/platform/dnd/browser/dnd.js';
+import { FileKind } from '@/vs/platform/files/common/files.js';
+import { IHoverService, WorkbenchHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { WorkbenchAsyncDataTree } from '@/vs/platform/list/browser/listService.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IProgressService } from '@/vs/platform/progress/common/progress.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { TelemetryTrustedValue } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { defaultButtonStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { isDark } from '@/vs/platform/theme/common/theme.js';
+import { FileThemeIcon, FolderThemeIcon, IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import {
     Extensions,

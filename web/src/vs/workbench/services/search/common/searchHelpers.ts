@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Range } from '@vswork/editor/common/core/range.js';
-import { FindMatch, ITextModel } from '@vswork/editor/common/model.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { FindMatch, ITextModel } from '@/vs/editor/common/model.js';
 
 import {
     ITextSearchMatch,

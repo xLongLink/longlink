@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type { IStringDictionary } from '@vswork/core/common/collections.js';
-import { localize } from '@vswork/core/nls.js';
-import type { IConfigurationPropertySchema } from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { TerminalSettingId } from '@vswork/platform/terminal/common/terminal.js';
+import type { IStringDictionary } from '@/vs/base/common/collections.js';
+import { localize } from '@/vs/nls.js';
+import type { IConfigurationPropertySchema } from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
 
 export const enum TerminalStickyScrollSettingId {
     Enabled = 'terminal.integrated.stickyScroll.enabled',

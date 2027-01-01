@@ -4,12 +4,12 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { getWindow } from '@vswork/core/browser/dom.js';
-import { basicMarkupHtmlTags, defaultAllowedAttrs, safeSetInnerHtml } from '@vswork/core/browser/domSanitize.js';
-import { renderMarkdown } from '@vswork/core/browser/markdownRenderer.js';
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { assertSnapshot } from '@vswork/core/tests/common/snapshot.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { getWindow } from '@/vs/base/browser/dom.js';
+import { basicMarkupHtmlTags, defaultAllowedAttrs, safeSetInnerHtml } from '@/vs/base/browser/domSanitize.js';
+import { renderMarkdown } from '@/vs/base/browser/markdownRenderer.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { assertSnapshot } from '@web/editor/tests/core/common/snapshot.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { MarkedKatexSupport } from '@/vs/workbench/contrib/markdown/browser/markedKatexSupport.js';
 

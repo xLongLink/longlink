@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
+import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
 
 import { ContextKeyExpression } from '@/vs/platform/contextkey/common/contextkey.js';
 

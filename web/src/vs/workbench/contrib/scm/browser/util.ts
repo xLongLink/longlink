@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { reset } from '@vswork/core/browser/dom.js';
-import { IActionViewItemProvider } from '@vswork/ui/base/actionbar/actionbar.js';
-import { ActionViewItem, IBaseActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { renderLabelWithIcons } from '@vswork/ui/base/iconLabel/iconLabels.js';
-import { Action, IAction } from '@vswork/core/common/actions.js';
-import { equals } from '@vswork/core/common/arrays.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { IResourceNode, ResourceTree } from '@vswork/core/common/resourceTree.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { Command } from '@vswork/editor/common/languages.js';
+import { reset } from '@/vs/base/browser/dom.js';
+import { IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
+import { ActionViewItem, IBaseActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
+import { renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
+import { Action, IAction } from '@/vs/base/common/actions.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { IResourceNode, ResourceTree } from '@/vs/base/common/resourceTree.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { Command } from '@/vs/editor/common/languages.js';
 import {
     createActionViewItem,
     getActionBarActions,
     getContextMenuActions
-} from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { IMenu, MenuItemAction } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { IMenu, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { SCMArtifactGroupTreeElement, SCMArtifactTreeElement } from '@/vs/workbench/contrib/scm/common/artifact.js';
 import {

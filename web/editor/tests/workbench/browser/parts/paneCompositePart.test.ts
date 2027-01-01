@@ -5,23 +5,23 @@
 
 import assert from 'assert';
 
-import { $, append } from '@vswork/core/browser/dom.js';
-import { ActionsOrientation } from '@vswork/ui/base/actionbar/actionbar.js';
-import { HoverPosition } from '@vswork/ui/base/hover/hoverWidget.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { toAction } from '@vswork/core/common/actions.js';
-import { timeout } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Event } from '@vswork/core/common/event.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { $, append } from '@/vs/base/browser/dom.js';
+import { ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
+import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { toAction } from '@/vs/base/common/actions.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Event } from '@/vs/base/common/event.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@vswork/platform/configuration/common/configuration.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+} from '@/vs/platform/configuration/common/configuration.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 import sinon from 'sinon';
 
 import { PaneComposite } from '@/vs/workbench/browser/panecomposite.js';

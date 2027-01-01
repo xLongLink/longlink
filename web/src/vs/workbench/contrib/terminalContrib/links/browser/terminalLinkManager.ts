@@ -3,29 +3,29 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { EventType } from '@vswork/core/browser/dom.js';
-import type { IHoverAction } from '@vswork/ui/base/hover/hover.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { IMarkdownString, MarkdownString } from '@vswork/core/common/htmlContent.js';
+import { EventType } from '@/vs/base/browser/dom.js';
+import type { IHoverAction } from '@/ui/base/hover/hover.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IMarkdownString, MarkdownString } from '@/vs/base/common/htmlContent.js';
 import {
     DisposableStore,
     dispose,
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { isLinux, isMacintosh, OS } from '@vswork/core/common/platform.js';
-import { isString } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { ITerminalCapabilityStore } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import { IShellLaunchConfig, ITerminalLogService } from '@vswork/platform/terminal/common/terminal.js';
-import { ITunnelService } from '@vswork/platform/tunnel/common/tunnel.js';
+} from '@/vs/base/common/lifecycle.js';
+import { isLinux, isMacintosh, OS } from '@/vs/base/common/platform.js';
+import { isString } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { ITerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { IShellLaunchConfig, ITerminalLogService } from '@/vs/platform/terminal/common/terminal.js';
+import { ITunnelService } from '@/vs/platform/tunnel/common/tunnel.js';
 import type { ILink, ILinkProvider, IViewportRange, Terminal } from '@xterm/xterm';
 
 import {

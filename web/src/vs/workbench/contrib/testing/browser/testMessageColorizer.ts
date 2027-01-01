@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { renderAsPlaintext } from '@vswork/core/browser/markdownRenderer.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { forAnsiStringParts, GraphemeIterator, removeAnsiEscapeCodes } from '@vswork/core/common/strings.js';
+import { renderAsPlaintext } from '@/vs/base/browser/markdownRenderer.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { forAnsiStringParts, GraphemeIterator, removeAnsiEscapeCodes } from '@/vs/base/common/strings.js';
 import '@/vs/workbench/contrib/testing/browser/media/testMessageColorizer.css';
-import { CodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { Range } from '@vswork/editor/common/core/range.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
 
 const colorAttrRe = /^\[([0-9]+)m$/;
 

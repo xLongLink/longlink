@@ -3,38 +3,38 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/vs/platform/hover/browser/hover.css';
-import * as dom from '@vswork/core/browser/dom.js';
-import { status } from '@vswork/ui/base/aria/aria.js';
-import { AnchorAlignment, AnchorPosition } from '@vswork/ui/base/contextview/contextview.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { status } from '@/ui/base/aria/aria.js';
+import { AnchorAlignment, AnchorPosition } from '@/ui/base/contextview/contextview.js';
 import {
     HoverStyle,
     type IHoverOptions,
     type IHoverTarget,
     type IHoverWidget
-} from '@vswork/ui/base/hover/hover.js';
+} from '@/ui/base/hover/hover.js';
 import {
     getHoverAccessibleViewHint,
     HoverAction,
     HoverPosition,
     HoverWidget as BaseHoverWidget
-} from '@vswork/ui/base/hover/hoverWidget.js';
-import { Widget } from '@vswork/ui/base/widget.js';
-import { TimeoutTimer } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { isMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
+} from '@/ui/base/hover/hoverWidget.js';
+import { Widget } from '@/ui/base/widget.js';
+import { TimeoutTimer } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { isMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
 import {
     Disposable,
     DisposableStore,
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { isMacintosh } from '@vswork/core/common/platform.js';
-import { hasKey, isNumber } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
+} from '@/vs/base/common/lifecycle.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
+import { hasKey, isNumber } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
 
 import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';

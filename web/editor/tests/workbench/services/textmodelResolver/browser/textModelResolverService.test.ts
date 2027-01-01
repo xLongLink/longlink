@@ -5,24 +5,24 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { Emitter, Event, ValueWithChangeEvent } from '@vswork/core/common/event.js';
-import { DisposableStore, IReference, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@vswork/core/tests/common/utils.js';
-import { IDiffProviderFactoryService } from '@vswork/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
-import { RefCounted } from '@vswork/editor/browser/widget/diffEditor/utils.js';
-import { DiffItemSource, IDocumentDiffItem } from '@vswork/editor/browser/widget/multiDiffEditor/model.js';
-import { MultiDiffEditorViewModel } from '@vswork/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { createTextBufferFactory } from '@vswork/editor/common/model/textModel.js';
-import { IResolvedTextEditorModel, ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { TestDiffProviderFactoryService } from '@vswork/editor/tests/browser/diff/testDiffProviderFactoryService.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
+import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { Emitter, Event, ValueWithChangeEvent } from '@/vs/base/common/event.js';
+import { DisposableStore, IReference, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@web/editor/tests/core/common/utils.js';
+import { IDiffProviderFactoryService } from '@/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
+import { RefCounted } from '@/vs/editor/browser/widget/diffEditor/utils.js';
+import { DiffItemSource, IDocumentDiffItem } from '@/vs/editor/browser/widget/multiDiffEditor/model.js';
+import { MultiDiffEditorViewModel } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { createTextBufferFactory } from '@/vs/editor/common/model/textModel.js';
+import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { TestDiffProviderFactoryService } from '@web/editor/tests/editor/browser/diff/testDiffProviderFactoryService.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
 
 import { TextResourceEditorInput } from '@/vs/workbench/common/editor/textResourceEditorInput.js';
 import { TextResourceEditorModel } from '@/vs/workbench/common/editor/textResourceEditorModel.js';

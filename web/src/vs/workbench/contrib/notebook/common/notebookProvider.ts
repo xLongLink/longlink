@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as glob from '@vswork/core/common/glob.js';
-import { basename } from '@vswork/core/common/path.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
+import * as glob from '@/vs/base/common/glob.js';
+import { basename } from '@/vs/base/common/path.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
 
 import { RegisteredEditorPriority } from '@/vs/workbench/services/editor/common/editorResolverService.js';
 import { INotebookExclusiveDocumentFilter, isDocumentExcludePattern, TransientOptions } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';

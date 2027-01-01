@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { alert } from '@vswork/ui/base/aria/aria.js';
-import { toErrorMessage } from '@vswork/core/common/errorMessage.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
-import { NotificationPriority, Severity } from '@vswork/platform/notification/common/notification.js';
+import { alert } from '@/ui/base/aria/aria.js';
+import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
+import { NotificationPriority, Severity } from '@/vs/platform/notification/common/notification.js';
 
 import {
     INotificationChangeEvent,

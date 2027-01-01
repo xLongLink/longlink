@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { Event } from '@vswork/core/common/event.js';
-import { equals } from '@vswork/core/common/objects.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { Event } from '@/vs/base/common/event.js';
+import { equals } from '@/vs/base/common/objects.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import {
     allSettings,

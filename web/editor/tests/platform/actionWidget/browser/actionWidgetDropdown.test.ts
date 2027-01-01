@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { IAnchor } from '@vswork/ui/base/contextview/contextview.js';
-import { CheckBoxAccessibleState } from '@vswork/ui/base/list/listView.js';
-import { IListAccessibilityProvider } from '@vswork/ui/base/list/listWidget.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { IAction, toAction } from '@vswork/core/common/actions.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter, IValueWithChangeEvent } from '@vswork/core/common/event.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { IAnchor } from '@/ui/base/contextview/contextview.js';
+import { CheckBoxAccessibleState } from '@/ui/base/list/listView.js';
+import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { IAction, toAction } from '@/vs/base/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter, IValueWithChangeEvent } from '@/vs/base/common/event.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { ActionWidgetDropdownActionViewItem } from '@/vs/platform/actions/browser/actionWidgetDropdownActionViewItem.js';
 import {

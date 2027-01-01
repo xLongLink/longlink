@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { handleAsync } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { basename } from '@vswork/core/common/path.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { hasKey, isString } from '@vswork/core/common/types.js';
-import * as nls from '@vswork/core/nls.js';
-import { ConfigurationTarget, IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
-import { IPickerQuickAccessItem } from '@vswork/platform/quickinput/browser/pickerQuickAccess.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { handleAsync } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { basename } from '@/vs/base/common/path.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { hasKey, isString } from '@/vs/base/common/types.js';
+import * as nls from '@/vs/nls.js';
+import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
+import { IPickerQuickAccessItem } from '@/vs/platform/quickinput/browser/pickerQuickAccess.js';
 import {
     IKeyMods,
     IPickOptions,
@@ -20,16 +20,16 @@ import {
     IQuickInputService,
     IQuickPickItem,
     IQuickPickSeparator
-} from '@vswork/platform/quickinput/common/quickInput.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
 import {
     IExtensionTerminalProfile,
     type ITerminalExecutable,
     ITerminalProfile,
     ITerminalProfileObject,
     TerminalSettingPrefix
-} from '@vswork/platform/terminal/common/terminal.js';
-import { getIconRegistry } from '@vswork/platform/theme/common/iconRegistry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/terminal/common/terminal.js';
+import { getIconRegistry } from '@/vs/platform/theme/common/iconRegistry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { ITerminalProfileResolverService, ITerminalProfileService } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import { IQuickPickTerminalObject, ITerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminal.js';

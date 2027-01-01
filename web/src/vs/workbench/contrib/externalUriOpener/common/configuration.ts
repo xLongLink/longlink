@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IJSONSchema } from '@vswork/core/common/jsonSchema.js';
-import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import * as nls from '@vswork/core/nls.js';
+import { IJSONSchema } from '@/vs/base/common/jsonSchema.js';
+import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import * as nls from '@/vs/nls.js';
 import {
     Extensions,
     IConfigurationNode,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { defaultExternalUriOpenerId } from '@vswork/platform/opener/common/opener.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { defaultExternalUriOpenerId } from '@/vs/platform/opener/common/opener.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { workbenchConfigurationNodeBase } from '@/vs/workbench/common/configuration.js';
 

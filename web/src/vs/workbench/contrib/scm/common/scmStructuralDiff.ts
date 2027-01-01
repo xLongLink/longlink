@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { findFirstIdxMonotonousOrArrLen } from '@vswork/core/common/arraysFind.js';
+import { findFirstIdxMonotonousOrArrLen } from '@/vs/base/common/arraysFind.js';
 import {
     DeferredPromise,
     Limiter,
@@ -11,18 +11,18 @@ import {
     raceCancellation,
     raceTimeout,
     RunOnceScheduler
-} from '@vswork/core/common/async.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { CancellationError, isCancellationError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, DisposableMap, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { IObservable, observableFromEvent } from '@vswork/core/common/observable.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { IPosition } from '@vswork/editor/common/core/position.js';
-import { IRange, Range } from '@vswork/editor/common/core/range.js';
-import { PositionOrRange, RangeMapping, SingleRangeMapping } from '@vswork/editor/common/core/ranges/rangeMapping.js';
+} from '@/vs/base/common/async.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { CancellationError, isCancellationError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, DisposableMap, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { IObservable, observableFromEvent } from '@/vs/base/common/observable.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { PositionOrRange, RangeMapping, SingleRangeMapping } from '@/vs/editor/common/core/ranges/rangeMapping.js';
 import {
     DiffTextChange,
     StructuralDiffClassification,
@@ -31,18 +31,18 @@ import {
     StructuralDiffResult,
     SymbolKind,
     symbolKindNames
-} from '@vswork/editor/common/languages.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IEditorWorkerService } from '@vswork/editor/common/services/editorWorker.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { StructuralDiffs } from '@vswork/editor/contrib/structuralDiff/common/structuralDiff.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { StructuralDiffs } from '@/vs/editor/contrib/structuralDiff/common/structuralDiff.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { ISCMProvider, ISCMResource, ISCMResourceGroup } from '@/vs/workbench/contrib/scm/common/scm.js';
 

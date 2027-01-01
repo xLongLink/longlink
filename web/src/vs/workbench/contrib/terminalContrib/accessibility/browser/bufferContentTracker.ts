@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ITerminalLogService, TerminalSettingId } from '@vswork/platform/terminal/common/terminal.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ITerminalLogService, TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
 import type { IMarker, Terminal } from '@xterm/xterm';
 
 import { IXtermTerminal } from '@/vs/workbench/contrib/terminal/browser/terminal.js';

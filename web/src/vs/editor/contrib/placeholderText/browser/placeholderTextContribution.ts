@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { h } from '@vswork/core/browser/dom.js';
-import { structuralEquals } from '@vswork/core/common/equals.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { h } from '@/vs/base/browser/dom.js';
+import { structuralEquals } from '@/vs/base/common/equals.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     constObservable,
@@ -15,7 +15,7 @@ import {
     derivedOpts,
     IObservable,
     IReader
-} from '@vswork/core/common/observable.js';
+} from '@/vs/base/common/observable.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';

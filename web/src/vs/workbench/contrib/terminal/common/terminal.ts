@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { MarshalledId } from '@vswork/core/common/marshallingIds.js';
-import { IProcessEnvironment, isLinux, OperatingSystem } from '@vswork/core/common/platform.js';
-import Severity from '@vswork/core/common/severity.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import type { SingleOrMany } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
+import { IProcessEnvironment, isLinux, OperatingSystem } from '@/vs/base/common/platform.js';
+import Severity from '@/vs/base/common/severity.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import type { SingleOrMany } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import {
     ISerializedCommandDetectionCapability,
     ITerminalCapabilityStore
-} from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import { IMergedEnvironmentVariableCollection } from '@vswork/platform/terminal/common/environmentVariable.js';
+} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { IMergedEnvironmentVariableCollection } from '@/vs/platform/terminal/common/environmentVariable.js';
 import {
     ICreateContributedTerminalProfileOptions,
     IExtensionTerminalProfile,
@@ -39,7 +39,7 @@ import {
     TerminalIcon,
     TerminalLocationConfigValue,
     TitleEventSource
-} from '@vswork/platform/terminal/common/terminal.js';
+} from '@/vs/platform/terminal/common/terminal.js';
 
 import { IExtensionPointDescriptor } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
 import { AccessibilityCommandId } from '@/vs/workbench/contrib/accessibility/common/accessibilityCommands.js';
@@ -165,7 +165,7 @@ export interface ITerminalProfiles {
 export type ConfirmOnKill = 'never' | 'always' | 'editor' | 'panel';
 export type ConfirmOnExit = 'never' | 'always' | 'hasChildProcesses';
 
-export type { ICompleteTerminalConfiguration } from '@vswork/platform/terminal/common/remoteTerminal.js';
+export type { ICompleteTerminalConfiguration } from '@/vs/platform/terminal/common/remoteTerminal.js';
 
 export interface ITerminalConfiguration {
     shell: { linux: string | null; osx: string | null; windows: string | null };

@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { ListProjection } from '@/vs/workbench/contrib/testing/browser/explorerProjections/listProjection.js';
 import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';

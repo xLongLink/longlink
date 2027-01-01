@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedExternalError } from '@vswork/core/common/errors.js';
-import { HierarchicalKind } from '@vswork/core/common/hierarchicalKind.js';
-import { ActionSet } from '@vswork/platform/actionWidget/common/actionWidget.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedExternalError } from '@/vs/base/common/errors.js';
+import { HierarchicalKind } from '@/vs/base/common/hierarchicalKind.js';
+import { ActionSet } from '@/vs/platform/actionWidget/common/actionWidget.js';
 
 import { Position } from '@/vs/editor/common/core/position.js';
 import * as languages from '@/vs/editor/common/languages.js';

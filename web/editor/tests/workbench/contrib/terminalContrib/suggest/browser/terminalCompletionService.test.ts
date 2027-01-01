@@ -5,31 +5,31 @@
 
 import assert, { fail } from 'assert';
 
-import { asPromise, timeout } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { type IProcessEnvironment, isWindows } from '@vswork/core/common/platform.js';
-import { count } from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/virtualScheduling/index.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { asPromise, timeout } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { type IProcessEnvironment, isWindows } from '@/vs/base/common/platform.js';
+import { count } from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/virtualScheduling/index.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     IFileService,
     IFileStatWithMetadata,
     IResolveMetadataFileOptions
-} from '@vswork/platform/files/common/files.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { TerminalCapability } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import { ShellEnvDetectionCapability } from '@vswork/platform/terminal/common/capabilities/shellEnvDetectionCapability.js';
-import { TerminalCapabilityStore } from '@vswork/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+} from '@/vs/platform/files/common/files.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { ShellEnvDetectionCapability } from '@/vs/platform/terminal/common/capabilities/shellEnvDetectionCapability.js';
+import { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
 import {
     GeneralShellType,
     ITerminalLogService,
     PosixShellType,
     WindowsShellType
-} from '@vswork/platform/terminal/common/terminal.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+} from '@/vs/platform/terminal/common/terminal.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import {
     ITerminalCompletion,

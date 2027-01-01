@@ -2,8 +2,8 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import type * as marked from '@vswork/core/common/marked/marked.js';
-import { escape, htmlAttributeEncodeValue } from '@vswork/core/common/strings.js';
+import type * as marked from '@/vs/base/common/marked/marked.js';
+import { escape, htmlAttributeEncodeValue } from '@/vs/base/common/strings.js';
 
 export const mathInlineRegExp =
     /(?<![a-zA-Z0-9])(?<dollars>\${1,2})(?!\.|\(["'])((?:\\.|[^\\\n])*?(?:\\.|[^\\\n$]))\k<dollars>(?![a-zA-Z0-9])/; // Non-standard, but ensure opening $ is not preceded and closing $ is not followed by word/number characters, opening $ not followed by ., (", ('

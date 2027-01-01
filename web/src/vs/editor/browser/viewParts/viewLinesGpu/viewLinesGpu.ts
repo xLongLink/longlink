@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getActiveWindow } from '@vswork/core/browser/dom.js';
-import { BugIndicatingError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { autorun, runOnChange } from '@vswork/core/common/observable.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { getActiveWindow } from '@/vs/base/browser/dom.js';
+import { BugIndicatingError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { autorun, runOnChange } from '@/vs/base/common/observable.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { CursorColumns } from '@/vs/editor/common/core/cursorColumns.js';

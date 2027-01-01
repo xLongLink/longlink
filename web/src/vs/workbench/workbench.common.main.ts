@@ -5,7 +5,7 @@
 
 //#region --- editor/workbench core
 
-import '@vswork/editor/editor.all.js';
+import '@/vs/editor/editor.all.js';
 
 import '@/vs/workbench/api/browser/extensionHost.contribution.js';
 import '@/vs/workbench/browser/workbench.contribution.js';
@@ -51,8 +51,8 @@ import '@/vs/workbench/browser/parts/titlebar/menubar.contribution.js';
 
 //#region --- workbench services
 
-import '@vswork/platform/actions/common/actions.contribution.js';
-import '@vswork/platform/undoRedo/common/undoRedoService.js';
+import '@/vs/platform/actions/common/actions.contribution.js';
+import '@/vs/platform/undoRedo/common/undoRedoService.js';
 import '@/vs/workbench/services/workspaces/common/editSessionIdentityService.js';
 import '@/vs/workbench/services/workspaces/common/workspaceFolderLocationService.js';
 import '@/vs/workbench/services/extensions/browser/extensionUrlHandler.js';
@@ -106,13 +106,13 @@ import '@/vs/workbench/services/authentication/browser/authenticationUsageServic
 import '@/vs/workbench/services/authentication/browser/authenticationAccessService.js';
 import '@/vs/workbench/services/authentication/browser/dynamicAuthenticationProviderStorageService.js';
 import '@/vs/workbench/services/authentication/browser/authenticationQueryService.js';
-import '@vswork/platform/hover/browser/hoverService.js';
-import '@vswork/platform/userInteraction/browser/userInteractionServiceImpl.js';
+import '@/vs/platform/hover/browser/hoverService.js';
+import '@/vs/platform/userInteraction/browser/userInteractionServiceImpl.js';
 import '@/vs/workbench/services/outline/browser/outlineService.js';
 import '@/vs/workbench/services/languageDetection/browser/languageDetectionWorkerServiceImpl.js';
-import '@vswork/editor/common/services/languageFeaturesService.js';
-import '@vswork/editor/common/services/semanticTokensStylingService.js';
-import '@vswork/editor/common/services/treeViewsDndService.js';
+import '@/vs/editor/common/services/languageFeaturesService.js';
+import '@/vs/editor/common/services/semanticTokensStylingService.js';
+import '@/vs/editor/common/services/treeViewsDndService.js';
 import '@/vs/workbench/services/textMate/browser/textMateTokenizationFeature.contribution.js';
 import '@/vs/workbench/services/treeSitter/browser/treeSitter.contribution.js';
 import '@/vs/workbench/services/userActivity/common/userActivityService.js';
@@ -125,44 +125,44 @@ import '@/vs/workbench/services/github/browser/githubService.js';
 import {
     AgentNetworkFilterService,
     IAgentNetworkFilterService
-} from '@vswork/platform/networkFilter/common/networkFilterService.js';
+} from '@/vs/platform/networkFilter/common/networkFilterService.js';
 import '@/vs/workbench/services/log/common/defaultLogLevels.js';
 registerSingleton(IAgentNetworkFilterService, AgentNetworkFilterService, InstantiationType.Delayed);
 
-import { OpenerService } from '@vswork/editor/browser/services/openerService.js';
-import { IMarkerDecorationsService } from '@vswork/editor/common/services/markerDecorations.js';
-import { MarkerDecorationsService } from '@vswork/editor/common/services/markerDecorationsService.js';
-import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { TextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfigurationService.js';
-import { ContextKeyService } from '@vswork/platform/contextkey/browser/contextKeyService.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextViewService } from '@vswork/platform/contextview/browser/contextView.js';
-import { ContextViewService } from '@vswork/platform/contextview/browser/contextViewService.js';
-import { IDownloadService } from '@vswork/platform/download/common/download.js';
-import { DownloadService } from '@vswork/platform/download/common/downloadService.js';
-import { AllowedExtensionsService } from '@vswork/platform/extensionManagement/common/allowedExtensionsService.js';
-import { GlobalExtensionEnablementService } from '@vswork/platform/extensionManagement/common/extensionEnablementService.js';
+import { OpenerService } from '@/vs/editor/browser/services/openerService.js';
+import { IMarkerDecorationsService } from '@/vs/editor/common/services/markerDecorations.js';
+import { MarkerDecorationsService } from '@/vs/editor/common/services/markerDecorationsService.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { TextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfigurationService.js';
+import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { ContextViewService } from '@/vs/platform/contextview/browser/contextViewService.js';
+import { IDownloadService } from '@/vs/platform/download/common/download.js';
+import { DownloadService } from '@/vs/platform/download/common/downloadService.js';
+import { AllowedExtensionsService } from '@/vs/platform/extensionManagement/common/allowedExtensionsService.js';
+import { GlobalExtensionEnablementService } from '@/vs/platform/extensionManagement/common/extensionEnablementService.js';
 import {
     IAllowedExtensionsService,
     IGlobalExtensionEnablementService
-} from '@vswork/platform/extensionManagement/common/extensionManagement.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
 import {
     ExtensionStorageService,
     IExtensionStorageService
-} from '@vswork/platform/extensionManagement/common/extensionStorage.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IListService, ListService } from '@vswork/platform/list/browser/listService.js';
-import { IMarkerService } from '@vswork/platform/markers/common/markers.js';
-import { MarkerService } from '@vswork/platform/markers/common/markerService.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
+} from '@/vs/platform/extensionManagement/common/extensionStorage.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IListService, ListService } from '@/vs/platform/list/browser/listService.js';
+import { IMarkerService } from '@/vs/platform/markers/common/markers.js';
+import { MarkerService } from '@/vs/platform/markers/common/markerService.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 import {
     IgnoredExtensionsManagementService,
     IIgnoredExtensionsManagementService
-} from '@vswork/platform/userDataSync/common/ignoredExtensions.js';
-import { IUserDataSyncLogService } from '@vswork/platform/userDataSync/common/userDataSync.js';
-import { UserDataSyncLogService } from '@vswork/platform/userDataSync/common/userDataSyncLog.js';
-import { IWebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerService.js';
-import { WebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerServiceImpl.js';
+} from '@/vs/platform/userDataSync/common/ignoredExtensions.js';
+import { IUserDataSyncLogService } from '@/vs/platform/userDataSync/common/userDataSync.js';
+import { UserDataSyncLogService } from '@/vs/platform/userDataSync/common/userDataSyncLog.js';
+import { IWebWorkerService } from '@/vs/platform/webWorker/browser/webWorkerService.js';
+import { WebWorkerService } from '@/vs/platform/webWorker/browser/webWorkerServiceImpl.js';
 
 registerSingleton(IUserDataSyncLogService, UserDataSyncLogService, InstantiationType.Delayed);
 registerSingleton(IAllowedExtensionsService, AllowedExtensionsService, InstantiationType.Delayed);

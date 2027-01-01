@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as browser from '@vswork/core/browser/browser.js';
-import { getWindow, getWindowById } from '@vswork/core/browser/dom.js';
-import { PixelRatio } from '@vswork/core/browser/pixelRatio.js';
-import * as arrays from '@vswork/core/common/arrays.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import * as objects from '@vswork/core/common/objects.js';
-import * as platform from '@vswork/core/common/platform.js';
-import { AccessibilitySupport, IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
+import * as browser from '@/vs/base/browser/browser.js';
+import { getWindow, getWindowById } from '@/vs/base/browser/dom.js';
+import { PixelRatio } from '@/vs/base/browser/pixelRatio.js';
+import * as arrays from '@/vs/base/common/arrays.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import * as objects from '@/vs/base/common/objects.js';
+import * as platform from '@/vs/base/common/platform.js';
+import { AccessibilitySupport, IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
 
 import { IEditorConfiguration, IEditorViewBackgrounds } from '@/vs/editor/common/config/editorConfiguration.js';
 import {

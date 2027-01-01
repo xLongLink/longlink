@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { timeout } from '@vswork/core/common/async.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentityService.js';
-import { Workspace, WorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
-import { isRecentFolder } from '@vswork/platform/workspaces/common/workspaces.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
+import { Workspace, WorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
+import { isRecentFolder } from '@/vs/platform/workspaces/common/workspaces.js';
 
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { BrowserWorkspacesService } from '@/vs/workbench/services/workspaces/browser/workspacesService.js';

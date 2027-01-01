@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise, DeferredPromise } from '@vswork/core/common/async.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { ErrorNoTelemetry, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import * as Platform from '@vswork/core/common/platform.js';
-import * as Types from '@vswork/core/common/types.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import * as nls from '@vswork/core/nls.js';
-import { ConfigurationTarget } from '@vswork/platform/configuration/common/configuration.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { IWorkspace, IWorkspaceContextService, IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
+import { asPromise, DeferredPromise } from '@/vs/base/common/async.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { ErrorNoTelemetry, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import * as Platform from '@/vs/base/common/platform.js';
+import * as Types from '@/vs/base/common/types.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import * as nls from '@/vs/nls.js';
+import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { IWorkspace, IWorkspaceContextService, IWorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
 
 import {
     CommandOptions,

@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { stripIcons } from '@vswork/core/common/iconLabels.js';
-import { ILocalizedString } from '@vswork/core/nls.js';
-import { isLocalizedString } from '@vswork/platform/action/common/action.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
+import { stripIcons } from '@/vs/base/common/iconLabels.js';
+import { ILocalizedString } from '@/vs/nls.js';
+import { isLocalizedString } from '@/vs/platform/action/common/action.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 import {
     AbstractCommandsQuickAccessProvider,
     ICommandQuickPick,
     ICommandsQuickAccessOptions
-} from '@vswork/platform/quickinput/browser/commandsQuickAccess.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+} from '@/vs/platform/quickinput/browser/commandsQuickAccess.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import { IEditor } from '@/vs/editor/common/editorCommon.js';
 

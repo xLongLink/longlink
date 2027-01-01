@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { DeferredPromise, Promises, ResourceQueue } from '@vswork/core/common/async.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { DeferredPromise, Promises, ResourceQueue } from '@/vs/base/common/async.js';
 import {
     bufferToStream,
     prefixedBufferReadable,
@@ -14,25 +14,25 @@ import {
     VSBuffer,
     VSBufferReadable,
     VSBufferReadableStream
-} from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { hash } from '@vswork/core/common/hash.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { deepClone, equals } from '@vswork/core/common/objects.js';
-import { joinPath } from '@vswork/core/common/resources.js';
-import { isReadableStream, peekStream } from '@vswork/core/common/stream.js';
-import { isEmptyObject } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { WORKING_COPY_BACKUP_TEMP_FILE_SUFFIX } from '@vswork/platform/backup/common/backup.js';
+} from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { hash } from '@/vs/base/common/hash.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { deepClone, equals } from '@/vs/base/common/objects.js';
+import { joinPath } from '@/vs/base/common/resources.js';
+import { isReadableStream, peekStream } from '@/vs/base/common/stream.js';
+import { isEmptyObject } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { WORKING_COPY_BACKUP_TEMP_FILE_SUFFIX } from '@/vs/platform/backup/common/backup.js';
 import {
     FileOperationError,
     FileOperationResult,
     FileSystemProviderCapabilities,
     IFileService
-} from '@vswork/platform/files/common/files.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+} from '@/vs/platform/files/common/files.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 import { IWorkingCopyBackupMeta, IWorkingCopyIdentifier, NO_TYPE_ID } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
 import { IResolvedWorkingCopyBackup, IWorkingCopyBackupService } from '@/vs/workbench/services/workingCopy/common/workingCopyBackup.js';

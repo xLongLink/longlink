@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
-import { IObservable, ITransaction, observableSignal, observableValue } from '@vswork/core/common/observable.js';
-import { commonPrefixLength, commonSuffixLength, splitLines } from '@vswork/core/common/strings.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
+import { IObservable, ITransaction, observableSignal, observableValue } from '@/vs/base/common/observable.js';
+import { commonPrefixLength, commonSuffixLength, splitLines } from '@/vs/base/common/strings.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 
 import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
 import { applyEditsToRanges, StringEdit, StringReplacement } from '@/vs/editor/common/core/edits/stringEdit.js';

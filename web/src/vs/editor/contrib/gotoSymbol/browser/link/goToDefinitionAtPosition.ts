@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { asPromise, CancelablePromise, createCancelablePromise } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
+import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { asPromise, CancelablePromise, createCancelablePromise } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
 import '@/vs/editor/contrib/gotoSymbol/browser/link/goToDefinitionAtPosition.css';
-import * as nls from '@vswork/core/nls.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+import * as nls from '@/vs/nls.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { ICodeEditor, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorContributionInstantiation, registerEditorContribution } from '@/vs/editor/browser/editorExtensions.js';

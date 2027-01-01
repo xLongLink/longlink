@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { IObservable, observableValue } from '@vswork/core/common/observable.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ILogService, NullLogService } from '@vswork/platform/log/common/log.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+import { IObservable, observableValue } from '@/vs/base/common/observable.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 import * as sinon from 'sinon';
 
 import {

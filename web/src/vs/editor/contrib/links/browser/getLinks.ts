@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedExternalError } from '@vswork/core/common/errors.js';
-import { DisposableStore, isDisposable } from '@vswork/core/common/lifecycle.js';
-import { assertType } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedExternalError } from '@/vs/base/common/errors.js';
+import { DisposableStore, isDisposable } from '@/vs/base/common/lifecycle.js';
+import { assertType } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
 
 import { IRange, Range } from '@/vs/editor/common/core/range.js';
 import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';

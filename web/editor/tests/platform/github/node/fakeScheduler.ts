@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 
 import type { IRequestScheduler } from '@/vs/platform/github/common/scheduler.js';
 

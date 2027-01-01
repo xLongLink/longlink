@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IRemoteConsoleLog, log } from '@vswork/core/common/console.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { ILogService, isDevConsoleLogForwardingEnabled } from '@vswork/platform/log/common/log.js';
+import { IRemoteConsoleLog, log } from '@/vs/base/common/console.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { ILogService, isDevConsoleLogForwardingEnabled } from '@/vs/platform/log/common/log.js';
 
 import { parseExtensionDevOptions } from '@/vs/workbench/services/extensions/common/extensionDevOptions.js';
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';

@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { ContentHoverController } from '@vswork/editor/contrib/hover/browser/contentHoverController.js';
-import { ParameterHintsController } from '@vswork/editor/contrib/parameterHints/browser/parameterHints.js';
-import { SuggestController } from '@vswork/editor/contrib/suggest/browser/suggestController.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ContentHoverController } from '@/vs/editor/contrib/hover/browser/contentHoverController.js';
+import { ParameterHintsController } from '@/vs/editor/contrib/parameterHints/browser/parameterHints.js';
+import { SuggestController } from '@/vs/editor/contrib/suggest/browser/suggestController.js';
 
 /** Owns the external popup host for a cell editor, including its inactive state. */
 export class CellEditorOverflowWidgets extends Disposable {

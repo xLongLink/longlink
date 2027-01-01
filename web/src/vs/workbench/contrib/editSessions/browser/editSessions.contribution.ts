@@ -3,81 +3,81 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { encodeBase64 } from '@vswork/core/common/buffer.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { CancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { hashAsync } from '@vswork/core/common/hash.js';
-import { Disposable, DisposableStore, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceSet } from '@vswork/core/common/map.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { equals } from '@vswork/core/common/objects.js';
-import { isNative, isWeb } from '@vswork/core/common/platform.js';
-import { basename, joinPath, relativePath } from '@vswork/core/common/resources.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { ServicesAccessor } from '@vswork/editor/browser/editorExtensions.js';
-import { ILocalizedString } from '@vswork/platform/action/common/action.js';
+import { encodeBase64 } from '@/vs/base/common/buffer.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { CancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { hashAsync } from '@/vs/base/common/hash.js';
+import { Disposable, DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceSet } from '@/vs/base/common/map.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { equals } from '@/vs/base/common/objects.js';
+import { isNative, isWeb } from '@/vs/base/common/platform.js';
+import { basename, joinPath, relativePath } from '@/vs/base/common/resources.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { ILocalizedString } from '@/vs/platform/action/common/action.js';
 import {
     Action2,
     IAction2Options,
     MenuId,
     MenuRegistry,
     registerAction2
-} from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+} from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
 import {
     ContextKeyExpr,
     ContextKeyExpression,
     IContextKey,
     IContextKeyService
-} from '@vswork/platform/contextkey/common/contextkey.js';
-import { IsWebContext } from '@vswork/platform/contextkey/common/contextkeys.js';
-import { getFileNamesMessage, IDialogService, IFileDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
-import { NotificationText } from '@vswork/platform/notification/common/notificationMessage.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { IsWebContext } from '@/vs/platform/contextkey/common/contextkeys.js';
+import { getFileNamesMessage, IDialogService, IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
+import { NotificationText } from '@/vs/platform/notification/common/notificationMessage.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
 import {
     IProgress,
     IProgressService,
     IProgressStep,
     ProgressLocation
-} from '@vswork/platform/progress/common/progress.js';
+} from '@/vs/platform/progress/common/progress.js';
 import {
     IQuickInputButton,
     IQuickInputService,
     IQuickPickItem,
     IQuickPickSeparator
-} from '@vswork/platform/quickinput/common/quickInput.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IRequestService } from '@vswork/platform/request/common/request.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { IUserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
-import { UserDataSyncErrorCode, UserDataSyncStoreError } from '@vswork/platform/userDataSync/common/userDataSync.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IRequestService } from '@/vs/platform/request/common/request.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { UserDataSyncErrorCode, UserDataSyncStoreError } from '@/vs/platform/userDataSync/common/userDataSync.js';
 import {
     EditSessionIdentityMatch,
     IEditSessionIdentityService
-} from '@vswork/platform/workspace/common/editSessions.js';
-import { getVirtualWorkspaceLocation } from '@vswork/platform/workspace/common/virtualWorkspace.js';
+} from '@/vs/platform/workspace/common/editSessions.js';
+import { getVirtualWorkspaceLocation } from '@/vs/platform/workspace/common/virtualWorkspace.js';
 import {
     IWorkspaceContextService,
     IWorkspaceFolder,
     WorkbenchState
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 
 import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
 import { workbenchConfigurationNodeBase } from '@/vs/workbench/common/configuration.js';

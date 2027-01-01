@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { isURLDomainTrusted } from '@vswork/platform/url/common/trustedDomains.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { isURLDomainTrusted } from '@/vs/platform/url/common/trustedDomains.js';
 
 function linkAllowedByRules(link: string, rules: string[]) {
     assert.ok(

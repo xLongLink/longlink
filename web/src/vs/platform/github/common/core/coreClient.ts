@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { isDefined } from '@vswork/core/common/types.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { isDefined } from '@/vs/base/common/types.js';
 
 import { parseGraphQLResponse, throwGraphQLErrors } from '@/vs/platform/github/common/client/graphql.js';
 import { collectPages, nextPagePath, PaginatedApiRequest } from '@/vs/platform/github/common/client/pagination.js';

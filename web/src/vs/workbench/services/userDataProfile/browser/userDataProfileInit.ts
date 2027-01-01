@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise, Barrier, Promises } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { isString } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { asJson, IRequestService } from '@vswork/platform/request/common/request.js';
-import { IStorageService, StorageScope } from '@vswork/platform/storage/common/storage.js';
-import { ProfileResourceType } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
+import { asPromise, Barrier, Promises } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { isString } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { asJson, IRequestService } from '@/vs/platform/request/common/request.js';
+import { IStorageService, StorageScope } from '@/vs/platform/storage/common/storage.js';
+import { ProfileResourceType } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 
 import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
 import { IUserDataInitializer } from '@/vs/workbench/services/userData/browser/userDataInit.js';

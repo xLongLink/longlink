@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ThrottledDelayer } from '@vswork/core/common/async.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ILanguageSelection, ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { PLAINTEXT_LANGUAGE_ID } from '@vswork/editor/common/languages/modesRegistry.js';
-import { ITextBufferFactory, ITextModel, ITextSnapshot, ModelConstants } from '@vswork/editor/common/model.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { IResolvedTextEditorModel, ITextEditorModel } from '@vswork/editor/common/services/resolverService.js';
-import { TextModelEditSource } from '@vswork/editor/common/textModelEditSource.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
+import { ThrottledDelayer } from '@/vs/base/common/async.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ILanguageSelection, ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
+import { ITextBufferFactory, ITextModel, ITextSnapshot, ModelConstants } from '@/vs/editor/common/model.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { IResolvedTextEditorModel, ITextEditorModel } from '@/vs/editor/common/services/resolverService.js';
+import { TextModelEditSource } from '@/vs/editor/common/textModelEditSource.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
 
 import {
     ILanguageDetectionService,

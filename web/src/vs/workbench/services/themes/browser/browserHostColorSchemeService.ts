@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addMatchMediaChangeListener } from '@vswork/core/browser/browser.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
+import { addMatchMediaChangeListener } from '@/vs/base/browser/browser.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
 
 import { IHostColorSchemeService } from '@/vs/workbench/services/themes/common/hostColorSchemeService.js';
 

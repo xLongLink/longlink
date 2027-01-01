@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as glob from '@vswork/core/common/glob.js';
-import { startsWithIgnoreCase } from '@vswork/core/common/strings.js';
+import * as glob from '@/vs/base/common/glob.js';
+import { startsWithIgnoreCase } from '@/vs/base/common/strings.js';
 
 export class IgnoreFile {
     private isPathIgnored: (path: string, isDir: boolean) => boolean;

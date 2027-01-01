@@ -3,29 +3,29 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDragAndDropData } from '@vswork/core/browser/dnd.js';
-import * as dom from '@vswork/core/browser/dom.js';
-import { HighlightedLabel } from '@vswork/ui/base/highlightedlabel/highlightedLabel.js';
-import { IconLabel, IIconLabelValueOptions } from '@vswork/ui/base/iconLabel/iconLabel.js';
+import { IDragAndDropData } from '@/vs/base/browser/dnd.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { HighlightedLabel } from '@/ui/base/highlightedlabel/highlightedLabel.js';
+import { IconLabel, IIconLabelValueOptions } from '@/ui/base/iconLabel/iconLabel.js';
 import {
     IIdentityProvider,
     IKeyboardNavigationLabelProvider,
     IListVirtualDelegate
-} from '@vswork/ui/base/list/list.js';
-import { ElementsDragAndDropData } from '@vswork/ui/base/list/listView.js';
-import { IListAccessibilityProvider } from '@vswork/ui/base/list/listWidget.js';
+} from '@/ui/base/list/list.js';
+import { ElementsDragAndDropData } from '@/ui/base/list/listView.js';
+import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
 import {
     ITreeDragAndDrop,
     ITreeDragOverReaction,
     ITreeFilter,
     ITreeNode,
     ITreeRenderer
-} from '@vswork/ui/base/tree/tree.js';
-import { safeIntl } from '@vswork/core/common/date.js';
-import { createMatches, FuzzyScore } from '@vswork/core/common/filters.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { Range } from '@vswork/editor/common/core/range.js';
+} from '@/ui/base/tree/tree.js';
+import { safeIntl } from '@/vs/base/common/date.js';
+import { createMatches, FuzzyScore } from '@/vs/base/common/filters.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { Range } from '@/vs/editor/common/core/range.js';
 import {
     DocumentSymbol,
     getAriaLabelForSymbol,
@@ -33,22 +33,22 @@ import {
     symbolKindNames,
     SymbolKinds,
     SymbolTag
-} from '@vswork/editor/common/languages.js';
-import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
+} from '@/vs/editor/common/languages.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
 import {
     OutlineElement,
     OutlineGroup,
     OutlineModel
-} from '@vswork/editor/contrib/documentSymbols/browser/outlineModel.js';
-import '@vswork/editor/contrib/symbolIcons/browser/symbolIcons.js'; // The codicon symbol colors are defined here and must be loaded to get colors
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { fillInSymbolsDragData, IResourceStat } from '@vswork/platform/dnd/browser/dnd.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
-import { withSelection } from '@vswork/platform/opener/common/opener.js';
-import { listErrorForeground, listWarningForeground } from '@vswork/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
+import '@/vs/editor/contrib/symbolIcons/browser/symbolIcons.js'; // The codicon symbol colors are defined here and must be loaded to get colors
+import { localize } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { fillInSymbolsDragData, IResourceStat } from '@/vs/platform/dnd/browser/dnd.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
+import { withSelection } from '@/vs/platform/opener/common/opener.js';
+import { listErrorForeground, listWarningForeground } from '@/vs/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { fillEditorsDragData } from '@/vs/workbench/browser/dnd.js';
 import { IOutlineComparator, OutlineConfigKeys, OutlineTarget } from '@/vs/workbench/services/outline/browser/outline.js';

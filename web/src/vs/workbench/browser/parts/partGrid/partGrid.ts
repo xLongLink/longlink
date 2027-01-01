@@ -13,13 +13,13 @@ import {
     getWindow,
     isActiveElement,
     isHTMLElement
-} from '@vswork/core/browser/dom.js';
+} from '@/vs/base/browser/dom.js';
 import {
     findOverlayAnchorAt,
     findOverlayAnchorOf,
     findOverlayAnchorUnderPointer
-} from '@vswork/core/browser/overlayLayoutElement.js';
-import { status } from '@vswork/ui/base/aria/aria.js';
+} from '@/vs/base/browser/overlayLayoutElement.js';
+import { status } from '@/ui/base/aria/aria.js';
 import {
     Direction,
     Grid,
@@ -35,11 +35,11 @@ import {
     orthogonal,
     SerializableGrid,
     Sizing
-} from '@vswork/ui/base/grid/grid.js';
-import { GridLocation, GridView } from '@vswork/ui/base/grid/gridview.js';
-import { equals } from '@vswork/core/common/arrays.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
+} from '@/ui/base/grid/grid.js';
+import { GridLocation, GridView } from '@/ui/base/grid/gridview.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
 import {
     Disposable,
     DisposableMap,
@@ -47,11 +47,11 @@ import {
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { hasKey } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
+} from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { hasKey } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 
 import { EditorPartInPartGridContext } from '@/vs/workbench/common/contextkeys.js';
 import { EditorsOrder, IEditorIdentifier } from '@/vs/workbench/common/editor.js';

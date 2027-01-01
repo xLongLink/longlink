@@ -3,34 +3,34 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, addDisposableListener, append, clearNode, EventHelper, EventType } from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { ActionBar, ActionsOrientation } from '@vswork/ui/base/actionbar/actionbar.js';
-import { status } from '@vswork/ui/base/aria/aria.js';
-import { renderIcon } from '@vswork/ui/base/iconLabel/iconLabels.js';
+import { $, addDisposableListener, append, clearNode, EventHelper, EventType } from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { ActionBar, ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
+import { status } from '@/ui/base/aria/aria.js';
+import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
 import {
     Action,
     IAction,
     Separator,
     WorkbenchActionExecutedClassification,
     WorkbenchActionExecutedEvent
-} from '@vswork/core/common/actions.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { isCancellationError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
-import { ICodeEditor, IOverlayWidget, IOverlayWidgetPosition } from '@vswork/editor/browser/editorBrowser.js';
-import { EditorOption } from '@vswork/editor/common/config/editorOptions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+} from '@/vs/base/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { isCancellationError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
+import { ICodeEditor, IOverlayWidget, IOverlayWidgetPosition } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import { WatermarkActionViewItem } from '@/vs/workbench/browser/parts/editor/editorGroupWatermark.js';
 import { ChangeLanguageAction } from '@/vs/workbench/browser/parts/editor/editorStatus.js';

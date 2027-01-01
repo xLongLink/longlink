@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append } from '@vswork/core/browser/dom.js';
+import { $, append } from '@/vs/base/browser/dom.js';
 
 import { createTestAuxiliaryBarPart } from '@web/editor/tests/workbench/browser/parts/auxiliaryBarTestUtils.js';
 import { ComponentFixtureContext, defineComponentFixture, defineThemedFixtureGroup } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';

@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { comparePaths } from '@vswork/core/common/comparers.js';
-import { ValueWithChangeEvent } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { comparePaths } from '@/vs/base/common/comparers.js';
+import { ValueWithChangeEvent } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 import {
     derived,
     observableFromEvent,
     ValueWithChangeEventFromObservable,
     waitForState
-} from '@vswork/core/common/observable.js';
-import { basename } from '@vswork/core/common/path.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { localize2 } from '@vswork/core/nls.js';
-import { IMultiDiffEditorOptions } from '@vswork/editor/common/multiDiffEditor.js';
-import { Action2 } from '@vswork/platform/actions/common/actions.js';
-import { ContextKeyValue } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/base/common/observable.js';
+import { basename } from '@/vs/base/common/path.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { localize2 } from '@/vs/nls.js';
+import { IMultiDiffEditorOptions } from '@/vs/editor/common/multiDiffEditor.js';
+import { Action2 } from '@/vs/platform/actions/common/actions.js';
+import { ContextKeyValue } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { IActivityService, ProgressBadge } from '@/vs/workbench/services/activity/common/activity.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';

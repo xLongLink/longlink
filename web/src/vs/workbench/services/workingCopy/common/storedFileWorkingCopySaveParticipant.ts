@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { raceCancellation } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { CancellationError, isCancellationError } from '@vswork/core/common/errors.js';
-import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { LinkedList } from '@vswork/core/common/linkedList.js';
-import { localize } from '@vswork/core/nls.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { NotificationPriority } from '@vswork/platform/notification/common/notification.js';
-import { NotificationTelemetryId } from '@vswork/platform/notification/common/notificationTelemetry.js';
+import { raceCancellation } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { CancellationError, isCancellationError } from '@/vs/base/common/errors.js';
+import { Disposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { LinkedList } from '@/vs/base/common/linkedList.js';
+import { localize } from '@/vs/nls.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { NotificationPriority } from '@/vs/platform/notification/common/notification.js';
+import { NotificationTelemetryId } from '@/vs/platform/notification/common/notificationTelemetry.js';
 import {
     IProgress,
     IProgressService,
     IProgressStep,
     ProgressLocation
-} from '@vswork/platform/progress/common/progress.js';
+} from '@/vs/platform/progress/common/progress.js';
 
 import { IStoredFileWorkingCopy, IStoredFileWorkingCopyModel } from '@/vs/workbench/services/workingCopy/common/storedFileWorkingCopy.js';
 import {

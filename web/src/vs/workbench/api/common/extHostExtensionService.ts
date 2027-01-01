@@ -3,29 +3,29 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise, Barrier, IntervalTimer, timeout } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import * as errors from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import * as path from '@vswork/core/common/path.js';
-import * as performance from '@vswork/core/common/performance.js';
-import { isCI, setTimeout0 } from '@vswork/core/common/platform.js';
-import { extUriBiasedIgnorePathCase, joinPath, originalFSPath } from '@vswork/core/common/resources.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import { TernarySearchTree } from '@vswork/core/common/ternarySearchTree.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
+import { asPromise, Barrier, IntervalTimer, timeout } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import * as errors from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import * as path from '@/vs/base/common/path.js';
+import * as performance from '@/vs/base/common/performance.js';
+import { isCI, setTimeout0 } from '@/vs/base/common/platform.js';
+import { extUriBiasedIgnorePathCase, joinPath, originalFSPath } from '@/vs/base/common/resources.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { TernarySearchTree } from '@/vs/base/common/ternarySearchTree.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
 import {
     ExtensionIdentifier,
     ExtensionIdentifierMap,
     ExtensionIdentifierSet,
     IExtensionDescription
-} from '@vswork/platform/extensions/common/extensions.js';
-import { createDecorator, IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+} from '@/vs/platform/extensions/common/extensions.js';
+import { createDecorator, IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import {
     getRemoteAuthorityPrefix,
     IRemoteConnectionData,
@@ -35,7 +35,7 @@ import {
     ResolvedOptions,
     TunnelInformation,
     WebSocketRemoteConnection
-} from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
+} from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
 import type * as vscode from 'vscode';
 
 import {

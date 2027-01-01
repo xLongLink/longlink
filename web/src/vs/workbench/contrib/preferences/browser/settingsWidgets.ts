@@ -3,37 +3,37 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { BrowserFeatures } from '@vswork/core/browser/canIUse.js';
-import * as DOM from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
-import { Button } from '@vswork/ui/base/button/button.js';
-import { applyDragImage } from '@vswork/ui/base/dnd/dnd.js';
-import { InputBox } from '@vswork/ui/base/inputbox/inputBox.js';
-import { SelectBox } from '@vswork/ui/base/selectBox/selectBox.js';
-import { Toggle, unthemedToggleStyles } from '@vswork/ui/base/toggle/toggle.js';
-import { IAction } from '@vswork/core/common/actions.js';
-import { disposableTimeout } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { IJSONSchema } from '@vswork/core/common/jsonSchema.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { isIOS } from '@vswork/core/common/platform.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isDefined, isUndefinedOrNull } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextViewService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
+import { BrowserFeatures } from '@/vs/base/browser/canIUse.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
+import { Button } from '@/ui/base/button/button.js';
+import { applyDragImage } from '@/ui/base/dnd/dnd.js';
+import { InputBox } from '@/ui/base/inputbox/inputBox.js';
+import { SelectBox } from '@/ui/base/selectBox/selectBox.js';
+import { Toggle, unthemedToggleStyles } from '@/ui/base/toggle/toggle.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { disposableTimeout } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { IJSONSchema } from '@/vs/base/common/jsonSchema.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { isIOS } from '@/vs/base/common/platform.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isDefined, isUndefinedOrNull } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
 import {
     defaultButtonStyles,
     getInputBoxStyle,
     getSelectBoxStyles
-} from '@vswork/platform/theme/browser/defaultStyles.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { hasNativeContextMenu } from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/theme/browser/defaultStyles.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { hasNativeContextMenu } from '@/vs/platform/window/common/window.js';
 
 import { SettingValueType } from '@/vs/workbench/services/preferences/common/preferences.js';
 import { validatePropertyName } from '@/vs/workbench/services/preferences/common/preferencesValidation.js';

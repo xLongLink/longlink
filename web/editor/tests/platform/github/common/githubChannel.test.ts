@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { CancellationError, isCancellationError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, IReference, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ClientConnectionEvent, getDelayedChannel, IChannel, IPCServer } from '@vswork/core/parts/ipc/common/ipc.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { asPromise, DeferredPromise } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { CancellationError, isCancellationError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, IReference, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ClientConnectionEvent, getDelayedChannel, IChannel, IPCServer } from '@/vs/base/parts/ipc/common/ipc.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { parseGraphQLRequest } from '@/vs/platform/github/common/client/graphql.js';
 import { PaginationLimitError } from '@/vs/platform/github/common/client/pagination.js';

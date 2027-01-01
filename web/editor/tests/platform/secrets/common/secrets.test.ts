@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import * as sinon from 'sinon';
 
 import { IEncryptionService, KnownStorageProvider } from '@/vs/platform/encryption/common/encryptionService.js';

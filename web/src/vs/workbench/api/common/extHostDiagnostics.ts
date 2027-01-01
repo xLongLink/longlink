@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { DebounceEmitter, Emitter, Event } from '@vswork/core/common/event.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { IExtUri } from '@vswork/core/common/resources.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IMarkerData, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { DebounceEmitter, Emitter, Event } from '@/vs/base/common/event.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { IExtUri } from '@/vs/base/common/resources.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IMarkerData, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
 import type * as vscode from 'vscode';
 
 import {

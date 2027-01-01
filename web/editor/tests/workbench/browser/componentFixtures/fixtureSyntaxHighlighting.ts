@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { createStyleSheet } from '@vswork/core/browser/domStylesheets.js';
-import { Color } from '@vswork/core/common/color.js';
-import { DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ColorId, StandardTokenType } from '@vswork/editor/common/encodedTokenAttributes.js';
-import { TokenizationRegistry } from '@vswork/editor/common/languages.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
+import { createStyleSheet } from '@/vs/base/browser/domStylesheets.js';
+import { Color } from '@/vs/base/common/color.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ColorId, StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { TokenizationRegistry } from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
 import {
     generateTokensCSSForColorMap,
     generateTokensCSSForFontMap
-} from '@vswork/editor/common/languages/supports/tokenization.js';
-import { LanguageService } from '@vswork/editor/common/services/languageService.js';
-import { ColorScheme } from '@vswork/platform/theme/common/theme.js';
-import { IColorTheme } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/editor/common/languages/supports/tokenization.js';
+import { LanguageService } from '@/vs/editor/common/services/languageService.js';
+import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
+import { IColorTheme } from '@/vs/platform/theme/common/themeService.js';
 import * as vscodeOniguruma from 'vscode-oniguruma';
 import * as vscodeTextmate from 'vscode-textmate';
 import type { IOnigLib, IRawTheme } from 'vscode-textmate';

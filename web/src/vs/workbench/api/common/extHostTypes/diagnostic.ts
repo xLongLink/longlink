@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { equals } from '@vswork/core/common/arrays.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { es5ClassCompat } from '@/vs/workbench/api/common/extHostTypes/es5ClassCompat.js';
 import { Location } from '@/vs/workbench/api/common/extHostTypes/location.js';

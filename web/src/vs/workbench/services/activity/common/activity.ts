@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Color } from '@vswork/core/common/color.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Color } from '@/vs/base/common/color.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import {
     activityErrorBadgeBackground,
     activityErrorBadgeForeground,
     activityWarningBadgeBackground,
     activityWarningBadgeForeground
-} from '@vswork/platform/theme/common/colors/miscColors.js';
-import { IColorTheme } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/theme/common/colors/miscColors.js';
+import { IColorTheme } from '@/vs/platform/theme/common/themeService.js';
 
 import { ViewContainer } from '@/vs/workbench/common/views.js';
 

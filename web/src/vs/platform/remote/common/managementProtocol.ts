@@ -1,10 +1,10 @@
 /* SPDX-License-Identifier: MIT */
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { isFunction } from '@vswork/core/common/types.js';
-import { IMessagePassingProtocol } from '@vswork/core/parts/ipc/common/ipc.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { isFunction } from '@/vs/base/common/types.js';
+import { IMessagePassingProtocol } from '@/vs/base/parts/ipc/common/ipc.js';
 
 export interface ManagementEvents {
     ipc(sequence: number, data: Uint8Array, acknowledge: () => void): void;

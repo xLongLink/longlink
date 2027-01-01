@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { EditorSettingMigration, ISettingsWriter } from '@vswork/editor/browser/config/migrateOptions.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+import { EditorSettingMigration, ISettingsWriter } from '@/vs/editor/browser/config/migrateOptions.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import {
     ConfigurationKeyValuePairs,

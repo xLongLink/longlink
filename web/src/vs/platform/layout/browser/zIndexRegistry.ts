@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { clearNode } from '@vswork/core/browser/dom.js';
-import { createCSSRule, createStyleSheet } from '@vswork/core/browser/domStylesheets.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
+import { clearNode } from '@/vs/base/browser/dom.js';
+import { createCSSRule, createStyleSheet } from '@/vs/base/browser/domStylesheets.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
 
 export enum ZIndex {
     Base = 0,

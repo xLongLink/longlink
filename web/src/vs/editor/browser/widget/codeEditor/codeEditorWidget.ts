@@ -4,41 +4,41 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/editor/browser/services/contribution.js';
-import * as dom from '@vswork/core/browser/dom.js';
-import { IKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { IMouseWheelEvent } from '@vswork/core/browser/mouseEvent.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { Color } from '@vswork/core/common/color.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Color } from '@/vs/base/common/color.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
 import {
     createEventDeliveryQueue,
     Emitter,
     EmitterOptions,
     Event,
     EventDeliveryQueue
-} from '@vswork/core/common/event.js';
-import { hash } from '@vswork/core/common/hash.js';
-import { Disposable, DisposableStore, dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
+} from '@/vs/base/common/event.js';
+import { hash } from '@/vs/base/common/hash.js';
+import { Disposable, DisposableStore, dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
 import '@/vs/editor/browser/widget/codeEditor/editor.css';
-import { isObject } from '@vswork/core/common/types.js';
-import * as nls from '@vswork/core/nls.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { ContextKeyValue, IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
-import { NotificationText } from '@vswork/platform/notification/common/notificationMessage.js';
+import { isObject } from '@/vs/base/common/types.js';
+import * as nls from '@/vs/nls.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { ContextKeyValue, IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
+import { NotificationText } from '@/vs/platform/notification/common/notificationMessage.js';
 import {
     editorErrorForeground,
     editorHintForeground,
     editorInfoForeground,
     editorWarningForeground
-} from '@vswork/platform/theme/common/colorRegistry.js';
-import { IThemeService, registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
-import { IUserInteractionService } from '@vswork/platform/userInteraction/browser/userInteractionService.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { IThemeService, registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
+import { IUserInteractionService } from '@/vs/platform/userInteraction/browser/userInteractionService.js';
 
 import { IEditorConfiguration, IEditorViewBackgrounds } from '@/vs/editor/common/config/editorConfiguration.js';
 import {

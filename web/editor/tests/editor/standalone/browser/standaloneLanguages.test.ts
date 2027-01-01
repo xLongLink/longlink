@@ -5,20 +5,20 @@
 
 import assert from 'assert';
 
-import { Color } from '@vswork/core/common/color.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { UnthemedProductIconTheme } from '@vswork/platform/theme/browser/iconsStyleSheet.js';
-import { ColorIdentifier } from '@vswork/platform/theme/common/colorRegistry.js';
-import { ColorScheme } from '@vswork/platform/theme/common/theme.js';
+import { Color } from '@/vs/base/common/color.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { UnthemedProductIconTheme } from '@/vs/platform/theme/browser/iconsStyleSheet.js';
+import { ColorIdentifier } from '@/vs/platform/theme/common/colorRegistry.js';
+import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
 import {
     IColorTheme,
     IFileIconTheme,
     IProductIconTheme,
     ITokenStyle
-} from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/theme/common/themeService.js';
 
 import { LanguageId, MetadataConsts } from '@/vs/editor/common/encodedTokenAttributes.js';
 import { IState, Token } from '@/vs/editor/common/languages.js';

@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { parse as parseGlob, ParsedPattern } from '@vswork/core/common/glob.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { MRUCache } from '@vswork/core/common/map.js';
-import { dirname, isAbsolute, parse as parsePath, ParsedPath } from '@vswork/core/common/path.js';
-import { dirname as resourceDirname, relativePath as getRelativePath } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { parse as parseGlob, ParsedPattern } from '@/vs/base/common/glob.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { MRUCache } from '@/vs/base/common/map.js';
+import { dirname, isAbsolute, parse as parsePath, ParsedPath } from '@/vs/base/common/path.js';
+import { dirname as resourceDirname, relativePath as getRelativePath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 interface ICustomEditorLabelObject {
     readonly [key: string]: string;

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { assertNever } from '@vswork/core/common/assert.js';
+import { assertNever } from '@/vs/base/common/assert.js';
 
 import { WrappingIndent } from '@/vs/editor/common/config/editorOptions.js';
 import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
 
 import { ContextKeyExpression } from '@/vs/platform/contextkey/common/contextkey.js';
 import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';

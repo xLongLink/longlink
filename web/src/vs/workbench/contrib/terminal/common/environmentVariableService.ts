@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { debounce, throttle } from '@vswork/core/common/decorators.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { OperatingSystem } from '@vswork/core/common/platform.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+import { debounce, throttle } from '@/vs/base/common/decorators.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { OperatingSystem } from '@/vs/base/common/platform.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 import {
     IMergedEnvironmentVariableCollection,
     ISerializableEnvironmentDescriptionMap,
     ISerializableEnvironmentVariableCollection
-} from '@vswork/platform/terminal/common/environmentVariable.js';
-import { MergedEnvironmentVariableCollection } from '@vswork/platform/terminal/common/environmentVariableCollection.js';
+} from '@/vs/platform/terminal/common/environmentVariable.js';
+import { MergedEnvironmentVariableCollection } from '@/vs/platform/terminal/common/environmentVariableCollection.js';
 import {
     deserializeEnvironmentDescriptionMap,
     deserializeEnvironmentVariableCollection,
     serializeEnvironmentDescriptionMap,
     serializeEnvironmentVariableCollection
-} from '@vswork/platform/terminal/common/environmentVariableShared.js';
+} from '@/vs/platform/terminal/common/environmentVariableShared.js';
 
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { IEnvironmentVariableCollectionWithPersistence, IEnvironmentVariableService } from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';

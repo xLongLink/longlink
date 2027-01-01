@@ -7,10 +7,10 @@ import {
     createScanner as createJSONScanner,
     JSONScanner,
     SyntaxKind as JSONSyntaxKind
-} from '@vswork/core/common/json.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
+} from '@/vs/base/common/json.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 export interface InsertionPoint {
     position: Position;

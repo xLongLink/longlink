@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as cssJs from '@vswork/core/browser/cssValue.js';
-import * as dom from '@vswork/core/browser/dom.js';
-import * as domStylesheets from '@vswork/core/browser/domStylesheets.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
+import * as cssJs from '@/vs/base/browser/cssValue.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import * as domStylesheets from '@/vs/base/browser/domStylesheets.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
 import {
     Disposable,
     DisposableMap,
     DisposableStore,
     IDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { LinkedList } from '@vswork/core/common/linkedList.js';
-import * as strings from '@vswork/core/common/strings.js';
-import { ThemeColor } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IResourceEditorInput } from '@vswork/platform/editor/common/editor.js';
-import { IColorTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/base/common/lifecycle.js';
+import { LinkedList } from '@/vs/base/common/linkedList.js';
+import * as strings from '@/vs/base/common/strings.js';
+import { ThemeColor } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
+import { IColorTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import {
     IContentDecorationRenderOptions,

@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { FileAccess } from '@vswork/core/common/network.js';
-import { isMacintosh } from '@vswork/core/common/platform.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import '@vswork/editor/common/config/editorConfigurationSchema.js';
-import { EditorContextKeys } from '@vswork/editor/common/editorContextKeys.js';
-import { ICommandAction } from '@vswork/platform/action/common/action.js';
-import { Categories } from '@vswork/platform/action/common/actionCommonCategories.js';
-import { IMenuItem, MenuId, MenuRegistry, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { ContextKeyExpr, ContextKeyExpression } from '@vswork/platform/contextkey/common/contextkey.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { KeybindingsRegistry, KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { FileAccess } from '@/vs/base/common/network.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import '@/vs/editor/common/config/editorConfigurationSchema.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { ICommandAction } from '@/vs/platform/action/common/action.js';
+import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
+import { IMenuItem, MenuId, MenuRegistry, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { ContextKeyExpr, ContextKeyExpression } from '@/vs/platform/contextkey/common/contextkey.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { KeybindingsRegistry, KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 import {
     Extensions as QuickAccessExtensions,
     IQuickAccessRegistry
-} from '@vswork/platform/quickinput/common/quickAccess.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
+} from '@/vs/platform/quickinput/common/quickAccess.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
 
 import {
     ActiveCompareEditorCanSwapContext,

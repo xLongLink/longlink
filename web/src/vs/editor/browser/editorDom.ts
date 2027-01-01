@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import * as domStylesheetsJs from '@vswork/core/browser/domStylesheets.js';
-import { GlobalPointerMoveMonitor } from '@vswork/core/browser/globalPointerMoveMonitor.js';
-import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { Disposable, DisposableMap, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeColor } from '@vswork/core/common/themables.js';
-import { asCssVariable } from '@vswork/platform/theme/common/colorRegistry.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import * as domStylesheetsJs from '@/vs/base/browser/domStylesheets.js';
+import { GlobalPointerMoveMonitor } from '@/vs/base/browser/globalPointerMoveMonitor.js';
+import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { Disposable, DisposableMap, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeColor } from '@/vs/base/common/themables.js';
+import { asCssVariable } from '@/vs/platform/theme/common/colorRegistry.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 

@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { Event } from '@vswork/core/common/event.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { registerTestIframe } from '@vswork/core/tests/browser/testWindow.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IMenu, IMenuService } from '@vswork/platform/actions/common/actions.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { IMarkdownRendererService } from '@vswork/platform/markdown/browser/markdownRenderer.js';
-import { InMemoryStorageService, IStorageService } from '@vswork/platform/storage/common/storage.js';
+import { Event } from '@/vs/base/common/event.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { registerTestIframe } from '@web/editor/tests/core/browser/testWindow.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IMenu, IMenuService } from '@/vs/platform/actions/common/actions.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
+import { InMemoryStorageService, IStorageService } from '@/vs/platform/storage/common/storage.js';
 
 import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';

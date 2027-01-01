@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT */
-import { isObject, isString } from '@vswork/core/common/types.js';
+import { isObject, isString } from '@/vs/base/common/types.js';
 
 export function isSyncObject(value: unknown): value is Record<string, unknown> {
     return isObject(value);

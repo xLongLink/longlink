@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { ActionBar, IActionViewItemProvider } from '@vswork/ui/base/actionbar/actionbar.js';
-import { IAction } from '@vswork/core/common/actions.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { ActionBar, IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
 import {
     MenuEntryActionViewItem,
     TextOnlyMenuEntryActionViewItem
-} from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { IMenuService, MenuId, MenuItemAction } from '@vswork/platform/actions/common/actions.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { IMenuService, MenuId, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export interface ISuggestWidgetStatusOptions {
     /**

@@ -6,13 +6,13 @@
 import {
     IManagedHoverTooltipHTMLElement,
     IManagedHoverTooltipMarkdownString
-} from '@vswork/ui/base/hover/hover.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeColor } from '@vswork/core/common/themables.js';
-import { Command } from '@vswork/editor/common/languages.js';
-import { createDecorator, IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ColorIdentifier } from '@vswork/platform/theme/common/colorRegistry.js';
+} from '@/ui/base/hover/hover.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeColor } from '@/vs/base/common/themables.js';
+import { Command } from '@/vs/editor/common/languages.js';
+import { createDecorator, IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ColorIdentifier } from '@/vs/platform/theme/common/colorRegistry.js';
 
 import { IAuxiliaryStatusbarPart, IStatusbarEntryContainer } from '@/vs/workbench/browser/parts/statusbar/statusbarPart.js';
 

@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { PolicyName } from '@vswork/core/common/policy.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { PolicyName } from '@/vs/base/common/policy.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import {
     AbstractPolicyService,

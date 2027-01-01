@@ -5,24 +5,24 @@
 
 import { deepStrictEqual, fail, strictEqual } from 'assert';
 
-import { asPromise, timeout } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import type { IConfigurationChangeEvent } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
+import { asPromise, timeout } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import type { IConfigurationChangeEvent } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
 import {
     type IShellLaunchConfig,
     type ITerminalBackend,
     type TerminalIcon,
     TerminalLocation,
     TitleEventSource
-} from '@vswork/platform/terminal/common/terminal.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestDialogService } from '@vswork/platform/tests/dialogs/common/testDialogService.js';
+} from '@/vs/platform/terminal/common/terminal.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestDialogService } from '@web/editor/tests/platform/dialogs/common/testDialogService.js';
 
 import {
     ITerminalInstance,

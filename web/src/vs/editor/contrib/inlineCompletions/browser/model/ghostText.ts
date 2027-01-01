@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { equals } from '@vswork/core/common/arrays.js';
-import { assertFn, checkAdjacentItems } from '@vswork/core/common/assert.js';
-import { splitLines } from '@vswork/core/common/strings.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { assertFn, checkAdjacentItems } from '@/vs/base/common/assert.js';
+import { splitLines } from '@/vs/base/common/strings.js';
 
 import { TextEdit, TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
 import { Position } from '@/vs/editor/common/core/position.js';

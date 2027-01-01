@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isNonEmptyArray } from '@vswork/core/common/arrays.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import * as nls from '@vswork/core/nls.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { EditorAction, registerEditorAction, ServicesAccessor } from '@vswork/editor/browser/editorExtensions.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { EditorContextKeys } from '@vswork/editor/common/editorContextKeys.js';
-import { ITextModel, shouldSynchronizeModel } from '@vswork/editor/common/model.js';
-import { IEditorWorkerService } from '@vswork/editor/common/services/editorWorker.js';
-import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
+import { isNonEmptyArray } from '@/vs/base/common/arrays.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import * as nls from '@/vs/nls.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorAction, registerEditorAction, ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { ITextModel, shouldSynchronizeModel } from '@/vs/editor/common/model.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
 import {
     formatDocumentRangesWithSelectedProvider,
     FormattingMode
-} from '@vswork/editor/contrib/format/browser/format.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { Progress } from '@vswork/platform/progress/common/progress.js';
+} from '@/vs/editor/contrib/format/browser/format.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { Progress } from '@/vs/platform/progress/common/progress.js';
 
 import { IQuickDiffService } from '@/vs/workbench/contrib/scm/common/quickDiff.js';
 import { getOriginalResource } from '@/vs/workbench/contrib/scm/common/quickDiffService.js';

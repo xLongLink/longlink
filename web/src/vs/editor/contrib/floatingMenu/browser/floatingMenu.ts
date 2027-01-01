@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { h } from '@vswork/core/browser/dom.js';
-import { Separator } from '@vswork/core/common/actions.js';
-import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { autorun, constObservable, derived, IObservable, observableFromEvent } from '@vswork/core/common/observable.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { h } from '@/vs/base/browser/dom.js';
+import { Separator } from '@/vs/base/common/actions.js';
+import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { autorun, constObservable, derived, IObservable, observableFromEvent } from '@/vs/base/common/observable.js';
+import { URI } from '@/vs/base/common/uri.js';
 import {
     getActionBarActions,
     MenuEntryActionViewItem
-} from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { HiddenItemStrategy, MenuWorkbenchToolBar } from '@vswork/platform/actions/browser/toolbar.js';
-import { IMenuService, MenuId, MenuItemAction } from '@vswork/platform/actions/common/actions.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
+} from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { HiddenItemStrategy, MenuWorkbenchToolBar } from '@/vs/platform/actions/browser/toolbar.js';
+import { IMenuService, MenuId, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 
 import { ICodeEditor, OverlayWidgetPositionPreference } from '@/vs/editor/browser/editorBrowser.js';
 import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';

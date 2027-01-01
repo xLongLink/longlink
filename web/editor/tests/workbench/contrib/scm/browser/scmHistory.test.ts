@@ -5,8 +5,8 @@
 
 import * as assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ColorIdentifier } from '@vswork/platform/theme/common/colorUtils.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ColorIdentifier } from '@/vs/platform/theme/common/colorUtils.js';
 
 import {
     colorRegistry,

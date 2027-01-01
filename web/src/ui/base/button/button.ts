@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IAction, IActionRunner, toAction } from '@vswork/core/common/actions.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Color } from '@vswork/core/common/color.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event as BaseEvent } from '@vswork/core/common/event.js';
-import { IMarkdownString, isMarkdownString, markdownStringEqual } from '@vswork/core/common/htmlContent.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { IContextMenuProvider } from '@vswork/core/browser/contextmenu.js';
+import { IAction, IActionRunner, toAction } from '@/vs/base/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Color } from '@/vs/base/common/color.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event as BaseEvent } from '@/vs/base/common/event.js';
+import { IMarkdownString, isMarkdownString, markdownStringEqual } from '@/vs/base/common/htmlContent.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { IContextMenuProvider } from '@/vs/base/browser/contextmenu.js';
 import {
     $,
     addDisposableListener,
@@ -22,16 +22,16 @@ import {
     isActiveElement,
     reset,
     trackFocus
-} from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { renderAsPlaintext, renderMarkdown } from '@vswork/core/browser/markdownRenderer.js';
-import { EventType as TouchEventType, Gesture } from '@vswork/core/browser/touch.js';
+} from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { renderAsPlaintext, renderMarkdown } from '@/vs/base/browser/markdownRenderer.js';
+import { EventType as TouchEventType, Gesture } from '@/vs/base/browser/touch.js';
 import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
 import { createInstantHoverDelegate, getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
 import { renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
 import '@/ui/base/button/button.css';
-import { localize } from '@vswork/core/nls.js';
-import { DomSanitizerConfig, safeSetInnerHtml } from '@vswork/core/browser/domSanitize.js';
+import { localize } from '@/vs/nls.js';
+import { DomSanitizerConfig, safeSetInnerHtml } from '@/vs/base/browser/domSanitize.js';
 import { IActionProvider, isActionProvider } from '@/ui/base/dropdown/dropdown.js';
 import type { IManagedHover } from '@/ui/base/hover/hover.js';
 import { getBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';

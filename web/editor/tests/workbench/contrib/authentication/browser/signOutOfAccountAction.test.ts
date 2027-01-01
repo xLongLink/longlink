@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { IDefaultAccount } from '@vswork/core/common/defaultAccount.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IDefaultAccountService } from '@vswork/platform/defaultAccount/common/defaultAccount.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { IDefaultAccount } from '@/vs/base/common/defaultAccount.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IDefaultAccountService } from '@/vs/platform/defaultAccount/common/defaultAccount.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import { SignOutOfAccountAction } from '@/vs/workbench/contrib/authentication/browser/actions/signOutOfAccountAction.js';
 import { IAuthenticationAccessService } from '@/vs/workbench/services/authentication/browser/authenticationAccessService.js';

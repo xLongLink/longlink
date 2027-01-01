@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { InMemoryStorageService } from '@vswork/platform/storage/common/storage.js';
+import { InMemoryStorageService } from '@/vs/platform/storage/common/storage.js';
 import { Chats, title } from '@/vs/workbench/contrib/chats/browser/chats.js';
 import type { WorkspaceChat } from '@/protocol';
 

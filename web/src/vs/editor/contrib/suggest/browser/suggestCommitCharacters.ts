@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isNonEmptyArray } from '@vswork/core/common/arrays.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
+import { isNonEmptyArray } from '@/vs/base/common/arrays.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';

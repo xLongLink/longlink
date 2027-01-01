@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as arrays from '@vswork/core/common/arrays.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { IJSONSchema } from '@vswork/core/common/jsonSchema.js';
-import { markAsSingleton } from '@vswork/core/common/lifecycle.js';
-import * as objects from '@vswork/core/common/objects.js';
-import * as platform from '@vswork/core/common/platform.js';
-import { ScrollbarVisibility } from '@vswork/core/common/scrollable.js';
-import { Constants } from '@vswork/core/common/uint.js';
-import * as nls from '@vswork/core/nls.js';
-import { AccessibilitySupport } from '@vswork/platform/accessibility/common/accessibility.js';
-import { IConfigurationPropertySchema } from '@vswork/platform/configuration/common/configurationRegistry.js';
+import * as arrays from '@/vs/base/common/arrays.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { IJSONSchema } from '@/vs/base/common/jsonSchema.js';
+import { markAsSingleton } from '@/vs/base/common/lifecycle.js';
+import * as objects from '@/vs/base/common/objects.js';
+import * as platform from '@/vs/base/common/platform.js';
+import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
+import { Constants } from '@/vs/base/common/uint.js';
+import * as nls from '@/vs/nls.js';
+import { AccessibilitySupport } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IConfigurationPropertySchema } from '@/vs/platform/configuration/common/configurationRegistry.js';
 
 import { EDITOR_MODEL_DEFAULTS } from '@/vs/editor/common/core/misc/textModelDefaults.js';
 import { USUAL_WORD_SEPARATORS } from '@/vs/editor/common/core/wordHelper.js';

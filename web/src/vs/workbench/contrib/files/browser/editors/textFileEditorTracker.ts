@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesce, distinct } from '@vswork/core/common/arrays.js';
-import { RunOnceWorker } from '@vswork/core/common/async.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
+import { coalesce, distinct } from '@/vs/base/common/arrays.js';
+import { RunOnceWorker } from '@/vs/base/common/async.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { DEFAULT_EDITOR_ASSOCIATION } from '@/vs/workbench/common/editor.js';

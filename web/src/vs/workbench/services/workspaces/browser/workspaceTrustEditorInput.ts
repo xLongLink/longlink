@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
 
 import { EditorInputCapabilities, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';

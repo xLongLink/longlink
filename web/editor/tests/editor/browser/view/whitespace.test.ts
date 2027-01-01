@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { TestColorTheme } from '@vswork/platform/tests/theme/common/testThemeService.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { TestColorTheme } from '@web/editor/tests/platform/theme/common/testThemeService.js';
 import * as sinon from 'sinon';
 
 import { HorizontalPosition, IViewLines, RenderingContext } from '@/vs/editor/browser/view/renderingContext.js';

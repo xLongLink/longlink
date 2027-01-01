@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { ColorIdentifier } from '@vswork/platform/theme/common/colorUtils.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { ColorIdentifier } from '@/vs/platform/theme/common/colorUtils.js';
 
 import { IDimension } from '@/vs/editor/common/core/2d/dimension.js';
 import { ConfigurationChangedEvent, IComputedEditorOptions, IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';

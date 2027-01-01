@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Schemas } from '@vswork/core/common/network.js';
-import { DataUri } from '@vswork/core/common/resources.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI, URI as uri } from '@vswork/core/common/uri.js';
-import { FileKind } from '@vswork/platform/files/common/files.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { DataUri } from '@/vs/base/common/resources.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI, URI as uri } from '@/vs/base/common/uri.js';
+import { FileKind } from '@/vs/platform/files/common/files.js';
 
 import { ILanguageService } from '@/vs/editor/common/languages/language.js';
 import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';

@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ObjectTree } from '@vswork/ui/base/tree/objectTree.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { FuzzyScore } from '@vswork/core/common/filters.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { hasKey } from '@vswork/core/common/types.js';
+import { ObjectTree } from '@/ui/base/tree/objectTree.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { FuzzyScore } from '@/vs/base/common/filters.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { hasKey } from '@/vs/base/common/types.js';
 
 import {
     ComputedStateCache,

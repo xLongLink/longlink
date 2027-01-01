@@ -3,41 +3,41 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { HierarchicalKind } from '@vswork/core/common/hierarchicalKind.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { localize } from '@vswork/core/nls.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { IBulkEditService, ResourceEdit, ResourceTextEdit } from '@vswork/editor/browser/services/bulkEditService.js';
-import { trimTrailingWhitespace } from '@vswork/editor/common/commands/trimTrailingWhitespaceCommand.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { Selection } from '@vswork/editor/common/core/selection.js';
-import { CodeActionProvider, CodeActionTriggerType, IWorkspaceTextEdit } from '@vswork/editor/common/languages.js';
-import { IReadonlyTextBuffer, ITextModel } from '@vswork/editor/common/model.js';
-import { IEditorWorkerService } from '@vswork/editor/common/services/editorWorker.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { HierarchicalKind } from '@/vs/base/common/hierarchicalKind.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { localize } from '@/vs/nls.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { IBulkEditService, ResourceEdit, ResourceTextEdit } from '@/vs/editor/browser/services/bulkEditService.js';
+import { trimTrailingWhitespace } from '@/vs/editor/common/commands/trimTrailingWhitespaceCommand.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { CodeActionProvider, CodeActionTriggerType, IWorkspaceTextEdit } from '@/vs/editor/common/languages.js';
+import { IReadonlyTextBuffer, ITextModel } from '@/vs/editor/common/model.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
 import {
     applyCodeAction,
     ApplyCodeActionReason,
     getCodeActions
-} from '@vswork/editor/contrib/codeAction/browser/codeAction.js';
+} from '@/vs/editor/contrib/codeAction/browser/codeAction.js';
 import {
     CodeActionItem,
     CodeActionKind,
     CodeActionTriggerSource
-} from '@vswork/editor/contrib/codeAction/common/types.js';
+} from '@/vs/editor/contrib/codeAction/common/types.js';
 import {
     FormattingMode,
     getDocumentFormattingEditsWithSelectedProvider
-} from '@vswork/editor/contrib/format/browser/format.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IProgress, IProgressStep } from '@vswork/platform/progress/common/progress.js';
-import { IWorkspaceTrustManagementService } from '@vswork/platform/workspace/common/workspaceTrust.js';
+} from '@/vs/editor/contrib/format/browser/format.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IProgress, IProgressStep } from '@/vs/platform/progress/common/progress.js';
+import { IWorkspaceTrustManagementService } from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import {
     IWorkbenchContribution,

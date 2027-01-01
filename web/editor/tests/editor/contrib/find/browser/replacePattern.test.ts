@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { buildReplaceStringWithCasePreserved } from '@vswork/core/common/search.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { buildReplaceStringWithCasePreserved } from '@/vs/base/common/search.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import {
     parseReplaceString,

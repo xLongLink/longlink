@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isThenable, Promises } from '@vswork/core/common/async.js';
-import { toError } from '@vswork/core/common/errors.js';
+import { isThenable, Promises } from '@/vs/base/common/async.js';
+import { toError } from '@/vs/base/common/errors.js';
 
 // Shared veto handling across main and renderer
 export function handleVetos(

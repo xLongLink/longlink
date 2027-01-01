@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isFullscreen, isWCOEnabled } from '@vswork/core/browser/browser.js';
-import { IDimension } from '@vswork/core/browser/dom.js';
-import { Direction, IViewSize } from '@vswork/ui/base/grid/grid.js';
-import { isAuxiliaryWindow, mainWindow } from '@vswork/core/browser/window.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { isMacintosh, isNative, isWeb } from '@vswork/core/common/platform.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { refineServiceDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
+import { isFullscreen, isWCOEnabled } from '@/vs/base/browser/browser.js';
+import { IDimension } from '@/vs/base/browser/dom.js';
+import { Direction, IViewSize } from '@/ui/base/grid/grid.js';
+import { isAuxiliaryWindow, mainWindow } from '@/vs/base/browser/window.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { isMacintosh, isNative, isWeb } from '@/vs/base/common/platform.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { refineServiceDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
 import {
     CustomTitleBarVisibility,
     getMenuBarVisibility,
@@ -20,7 +20,7 @@ import {
     hasNativeMenu,
     hasNativeTitlebar,
     TitleBarSetting
-} from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/window/common/window.js';
 
 import { Part } from '@/vs/workbench/browser/part.js';
 

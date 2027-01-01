@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { IUserDataProfile, toUserDataProfile } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 import { merge } from '@/vs/platform/userDataSync/common/userDataProfilesManifestMerge.js';

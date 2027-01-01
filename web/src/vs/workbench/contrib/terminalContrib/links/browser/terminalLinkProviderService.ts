@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
 
 import { ITerminalExternalLinkProvider } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import { ITerminalLinkProviderService } from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';

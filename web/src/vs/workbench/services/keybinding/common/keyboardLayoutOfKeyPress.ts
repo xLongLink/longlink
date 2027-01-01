@@ -6,8 +6,8 @@
 import {
     ILinuxKeyboardMapping,
     macLinuxKeyboardMappingEquals
-} from '@vswork/platform/keyboardLayout/common/keyboardLayout.js';
-import { IKeyboardLayoutData } from '@vswork/platform/keyboardLayout/common/keyboardLayoutService.js';
+} from '@/vs/platform/keyboardLayout/common/keyboardLayout.js';
+import { IKeyboardLayoutData } from '@/vs/platform/keyboardLayout/common/keyboardLayoutService.js';
 
 /**
  * What a key press tells about the keyboard layout that produced it.

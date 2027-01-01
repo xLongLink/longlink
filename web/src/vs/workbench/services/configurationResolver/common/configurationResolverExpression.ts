@@ -3,4 +3,4 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-export * from '@vswork/platform/configuration/common/configurationResolverExpression.js';
+export * from '@/vs/platform/configuration/common/configurationResolverExpression.js';

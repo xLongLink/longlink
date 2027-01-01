@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type { IStringDictionary } from '@vswork/core/common/collections.js';
-import { PolicyCategory } from '@vswork/core/common/policy.js';
-import { isStringArray } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { type IConfigurationPropertySchema } from '@vswork/platform/configuration/common/configurationRegistry.js';
+import type { IStringDictionary } from '@/vs/base/common/collections.js';
+import { PolicyCategory } from '@/vs/base/common/policy.js';
+import { isStringArray } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { type IConfigurationPropertySchema } from '@/vs/platform/configuration/common/configurationRegistry.js';
 import {
     COPILOT_SANDBOX_ALLOW_BYPASS_KEY,
     COPILOT_SANDBOX_ALLOW_DEV_TOOL_ACCESS_KEY,
@@ -21,13 +21,13 @@ import {
     COPILOT_SANDBOX_MCP_SERVERS_KEY,
     COPILOT_SANDBOX_READONLY_PATHS_KEY,
     COPILOT_SANDBOX_READWRITE_PATHS_KEY
-} from '@vswork/platform/policy/common/copilotManagedSettings.js';
-import { SandboxSettingsResolutionHelper } from '@vswork/platform/sandbox/common/sandboxSettingsResolutionHelper.js';
+} from '@/vs/platform/policy/common/copilotManagedSettings.js';
+import { SandboxSettingsResolutionHelper } from '@/vs/platform/sandbox/common/sandboxSettingsResolutionHelper.js';
 import {
     AgentSandboxEnabledValue,
     AgentSandboxSettingId,
     IAgentSandboxUserConfiguredPaths
-} from '@vswork/platform/sandbox/common/settings.js';
+} from '@/vs/platform/sandbox/common/settings.js';
 export const sandboxSettings: IStringDictionary<IConfigurationPropertySchema> = {
     [AgentSandboxSettingId.AgentSandboxProfilesEnabled]: {
         included: false,

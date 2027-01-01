@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getWindowId, onDidUnregisterWindow } from '@vswork/core/browser/dom.js';
-import { PixelRatio } from '@vswork/core/browser/pixelRatio.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { getWindowId, onDidUnregisterWindow } from '@/vs/base/browser/dom.js';
+import { PixelRatio } from '@/vs/base/browser/pixelRatio.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 
 import { EditorFontLigatures } from '@/vs/editor/common/config/editorOptions.js';
 import { BareFontInfo, FontInfo, SERIALIZED_FONT_INFO_VERSION } from '@/vs/editor/common/config/fontInfo.js';

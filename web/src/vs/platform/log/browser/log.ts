@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { relativePath } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { relativePath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
 import { IFileService } from '@/vs/platform/files/common/files.js';

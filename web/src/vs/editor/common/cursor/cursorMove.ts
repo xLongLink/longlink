@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as types from '@vswork/core/common/types.js';
-import { ICommandMetadata } from '@vswork/platform/commands/common/commands.js';
+import * as types from '@/vs/base/common/types.js';
+import { ICommandMetadata } from '@/vs/platform/commands/common/commands.js';
 
 function isCursorMoveArgs(arg: unknown): arg is RawArguments {
     return (

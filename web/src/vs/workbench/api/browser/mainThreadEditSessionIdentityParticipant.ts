@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { raceCancellationError } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { raceCancellationError } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import {
     IEditSessionIdentityCreateParticipant,
     IEditSessionIdentityService
-} from '@vswork/platform/workspace/common/editSessions.js';
-import { WorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/editSessions.js';
+import { WorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
 
 import { extHostCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import { ExtHostContext, ExtHostWorkspaceShape } from '@/vs/workbench/api/common/extHost.protocol.js';

@@ -3,38 +3,38 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/contrib/interactive/browser/media/interactive.css';
-import * as DOM from '@vswork/core/browser/dom.js';
-import * as domStylesheets from '@vswork/core/browser/domStylesheets.js';
-import { ToolBar } from '@vswork/ui/base/toolbar/toolbar.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { EditorExtensionsRegistry } from '@vswork/editor/browser/editorExtensions.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { CodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { ICursorPositionChangedEvent } from '@vswork/editor/common/cursorEvents.js';
-import { ICodeEditorViewState, ICompositeCodeEditor } from '@vswork/editor/common/editorCommon.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { PLAINTEXT_LANGUAGE_ID } from '@vswork/editor/common/languages/modesRegistry.js';
-import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { ContextMenuController } from '@vswork/editor/contrib/contextmenu/browser/contextmenu.js';
-import { MarkerController } from '@vswork/editor/contrib/gotoError/browser/gotoError.js';
-import { ParameterHintsController } from '@vswork/editor/contrib/parameterHints/browser/parameterHints.js';
-import { SuggestController } from '@vswork/editor/contrib/suggest/browser/suggestController.js';
-import { createActionViewItem, getActionBarActions } from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { IMenuService, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { ITextEditorOptions, TextEditorSelectionSource } from '@vswork/platform/editor/common/editor.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import * as domStylesheets from '@/vs/base/browser/domStylesheets.js';
+import { ToolBar } from '@/ui/base/toolbar/toolbar.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { EditorExtensionsRegistry } from '@/vs/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { ICursorPositionChangedEvent } from '@/vs/editor/common/cursorEvents.js';
+import { ICodeEditorViewState, ICompositeCodeEditor } from '@/vs/editor/common/editorCommon.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { ContextMenuController } from '@/vs/editor/contrib/contextmenu/browser/contextmenu.js';
+import { MarkerController } from '@/vs/editor/contrib/gotoError/browser/gotoError.js';
+import { ParameterHintsController } from '@/vs/editor/contrib/parameterHints/browser/parameterHints.js';
+import { SuggestController } from '@/vs/editor/contrib/suggest/browser/suggestController.js';
+import { createActionViewItem, getActionBarActions } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { ITextEditorOptions, TextEditorSelectionSource } from '@/vs/platform/editor/common/editor.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
 import {
@@ -79,11 +79,11 @@ import { INotebookKernelService } from '@/vs/workbench/contrib/notebook/common/n
 import { INTERACTIVE_INPUT_CURSOR_BOUNDARY, ReplEditorSettings } from '@/vs/workbench/contrib/interactive/browser/interactiveCommon.js';
 import { InteractiveEditorInput } from '@/vs/workbench/contrib/interactive/browser/interactiveEditorInput.js';
 import '@/vs/workbench/contrib/interactive/browser/interactiveEditor.css';
-import { deepClone } from '@vswork/core/common/objects.js';
-import { IEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
-import { ContentHoverController } from '@vswork/editor/contrib/hover/browser/contentHoverController.js';
-import { GlyphHoverController } from '@vswork/editor/contrib/hover/browser/glyphHoverController.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
+import { deepClone } from '@/vs/base/common/objects.js';
+import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { ContentHoverController } from '@/vs/editor/contrib/hover/browser/contentHoverController.js';
+import { GlyphHoverController } from '@/vs/editor/contrib/hover/browser/glyphHoverController.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
 
 import { ReplEditorControl } from '@/vs/workbench/contrib/replNotebook/browser/replEditor.js';
 import { ReplInputHintContentWidget } from '@/vs/workbench/contrib/interactive/browser/replInputHintContentWidget.js';

@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { $, append, getWindow } from '@vswork/core/browser/dom.js';
-import { cloneGlobalStylesheets, createStyleSheet } from '@vswork/core/browser/domStylesheets.js';
-import { OverlayLayoutElement } from '@vswork/core/browser/overlayLayoutElement.js';
-import { Button, unthemedButtonStyles } from '@vswork/ui/base/button/button.js';
-import { InputBox, unthemedInboxStyles } from '@vswork/ui/base/inputbox/inputBox.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ConfigurationTarget } from '@vswork/platform/configuration/common/configuration.js';
+import { $, append, getWindow } from '@/vs/base/browser/dom.js';
+import { cloneGlobalStylesheets, createStyleSheet } from '@/vs/base/browser/domStylesheets.js';
+import { OverlayLayoutElement } from '@/vs/base/browser/overlayLayoutElement.js';
+import { Button, unthemedButtonStyles } from '@/ui/base/button/button.js';
+import { InputBox, unthemedInboxStyles } from '@/ui/base/inputbox/inputBox.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
 import {
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestColorTheme, TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestColorTheme, TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
 import {
     agentsChatPanelsCornerRadius,
     agentsPanelsCornerRadius,
@@ -31,8 +31,8 @@ import {
     panelsSpacing,
     primarySideBarCornerRadius,
     toolsPanelCornerRadius
-} from '@vswork/platform/theme/common/sizeRegistry.js';
-import { SIZE_CUSTOMIZATIONS_SETTING } from '@vswork/platform/theme/common/sizeService.js';
+} from '@/vs/platform/theme/common/sizeRegistry.js';
+import { SIZE_CUSTOMIZATIONS_SETTING } from '@/vs/platform/theme/common/sizeService.js';
 
 import { PartOverlayCorners } from '@/vs/workbench/browser/part.js';
 import {
@@ -50,9 +50,9 @@ import '@/vs/workbench/browser/media/floatingPanels.css';
 import '@/vs/workbench/browser/media/part.css';
 import '@/vs/workbench/contrib/modernUI/browser/media/editorBorder.css';
 import '@/vs/workbench/contrib/modernUI/browser/media/roundedCorners.css';
-import '@vswork/ui/base/dialog/dialog.css';
-import '@vswork/platform/quickinput/browser/media/quickInput.css';
-import { registerTestIframe } from '@vswork/core/tests/browser/testWindow.js';
+import '@/ui/base/dialog/dialog.css';
+import '@/vs/platform/quickinput/browser/media/quickInput.css';
+import { registerTestIframe } from '@web/editor/tests/core/browser/testWindow.js';
 
 suite('WorkbenchSizeService', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

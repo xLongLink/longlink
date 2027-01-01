@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CharCode } from '@vswork/core/common/charCode.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import * as strings from '@vswork/core/common/strings.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import * as strings from '@/vs/base/common/strings.js';
 
 import { DefaultEndOfLine, ITextBuffer, ITextBufferBuilder, ITextBufferFactory } from '@/vs/editor/common/model.js';
 import { createLineStarts, createLineStartsFast, StringBuffer } from '@/vs/editor/common/model/pieceTreeTextBuffer/pieceTreeBase.js';

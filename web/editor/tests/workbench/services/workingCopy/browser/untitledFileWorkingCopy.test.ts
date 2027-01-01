@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
+import { asPromise } from '@/vs/base/common/async.js';
 import {
     bufferToStream,
     newWriteableBufferStream,
@@ -13,16 +13,16 @@ import {
     streamToBuffer,
     VSBuffer,
     VSBufferReadableStream
-} from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { basename } from '@vswork/core/common/resources.js';
-import { consumeReadable, consumeStream, isReadable, isReadableStream } from '@vswork/core/common/stream.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { basename } from '@/vs/base/common/resources.js';
+import { consumeReadable, consumeStream, isReadable, isReadableStream } from '@/vs/base/common/stream.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { SnapshotContext } from '@/vs/workbench/services/workingCopy/common/fileWorkingCopy.js';
 import {

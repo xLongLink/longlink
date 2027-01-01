@@ -8,13 +8,13 @@ import {
     createCancelablePromise,
     disposableTimeout,
     RunOnceScheduler
-} from '@vswork/core/common/async.js';
-import { onUnexpectedError, onUnexpectedExternalError } from '@vswork/core/common/errors.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
+} from '@/vs/base/common/async.js';
+import { onUnexpectedError, onUnexpectedExternalError } from '@/vs/base/common/errors.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
 
 import {
     IActiveCodeEditor,

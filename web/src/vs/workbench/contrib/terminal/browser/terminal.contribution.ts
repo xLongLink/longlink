@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
 import {
     Extensions as DragAndDropExtensions,
     IDragAndDropContributionRegistry,
     IDraggedResourceEditorInput
-} from '@vswork/platform/dnd/browser/dnd.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { ITerminalLogService } from '@vswork/platform/terminal/common/terminal.js';
-import { TerminalLogService } from '@vswork/platform/terminal/common/terminalLogService.js';
-import { registerTerminalPlatformConfiguration } from '@vswork/platform/terminal/common/terminalPlatformConfiguration.js';
+} from '@/vs/platform/dnd/browser/dnd.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { ITerminalLogService } from '@/vs/platform/terminal/common/terminal.js';
+import { TerminalLogService } from '@/vs/platform/terminal/common/terminalLogService.js';
+import { registerTerminalPlatformConfiguration } from '@/vs/platform/terminal/common/terminalPlatformConfiguration.js';
 
 import { AppearanceEditor, AppearanceEditorInput } from '@/vs/workbench/browser/appearanceCustomization/appearanceEditor.js';
 import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';

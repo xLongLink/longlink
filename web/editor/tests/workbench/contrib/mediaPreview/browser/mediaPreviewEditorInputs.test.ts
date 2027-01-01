@@ -5,33 +5,33 @@
 
 import assert from 'assert';
 
-import { $, append } from '@vswork/core/browser/dom.js';
-import { OverlayLayoutElement } from '@vswork/core/browser/overlayLayoutElement.js';
-import { CodeWindow, mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { errorHandler } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isNative } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock, upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IFileDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IEditorOptions, IResourceEditorInput } from '@vswork/platform/editor/common/editor.js';
+import { $, append } from '@/vs/base/browser/dom.js';
+import { OverlayLayoutElement } from '@/vs/base/browser/overlayLayoutElement.js';
+import { CodeWindow, mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { errorHandler } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isNative } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock, upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IEditorOptions, IResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
 import {
     FileChangesEvent,
     FileChangeType,
     IFileContent,
     IFileService,
     IFileStatWithMetadata
-} from '@vswork/platform/files/common/files.js';
-import { IOpenerService, OpenOptions } from '@vswork/platform/opener/common/opener.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+} from '@/vs/platform/files/common/files.js';
+import { IOpenerService, OpenOptions } from '@/vs/platform/opener/common/opener.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 import sinon from 'sinon';
 
 import { SideBySideEditor } from '@/vs/workbench/browser/parts/editor/sideBySideEditor.js';

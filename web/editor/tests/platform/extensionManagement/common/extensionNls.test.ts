@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { deepClone } from '@vswork/core/common/objects.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { deepClone } from '@/vs/base/common/objects.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { ILocalizedString } from '@/vs/platform/action/common/action.js';
 import { IConfigurationNode } from '@/vs/platform/configuration/common/configurationRegistry.js';

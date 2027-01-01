@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getErrorMessage } from '@vswork/core/common/errors.js';
-import { isString } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
+import { getErrorMessage } from '@/vs/base/common/errors.js';
+import { isString } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
 
 import { ILocalizedString } from '@/vs/platform/action/common/action.js';
 import { IExtensionManifest } from '@/vs/platform/extensions/common/extensions.js';

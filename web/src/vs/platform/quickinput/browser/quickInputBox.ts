@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { IActionViewItemProvider } from '@vswork/ui/base/actionbar/actionbar.js';
-import { FindInput } from '@vswork/ui/base/findinput/findInput.js';
-import { IInputBoxStyles, IRange, MessageType } from '@vswork/ui/base/inputbox/inputBox.js';
-import { createToggleActionViewItemProvider, IToggleStyles, Toggle } from '@vswork/ui/base/toggle/toggle.js';
-import { IAction } from '@vswork/core/common/actions.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import Severity from '@vswork/core/common/severity.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
+import { FindInput } from '@/ui/base/findinput/findInput.js';
+import { IInputBoxStyles, IRange, MessageType } from '@/ui/base/inputbox/inputBox.js';
+import { createToggleActionViewItemProvider, IToggleStyles, Toggle } from '@/ui/base/toggle/toggle.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import Severity from '@/vs/base/common/severity.js';
 import '@/vs/platform/quickinput/browser/media/quickInput.css';
 
 const $ = dom.$;

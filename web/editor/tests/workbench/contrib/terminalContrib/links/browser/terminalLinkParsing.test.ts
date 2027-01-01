@@ -5,8 +5,8 @@
 
 import { deepStrictEqual, ok, strictEqual } from 'assert';
 
-import { OperatingSystem } from '@vswork/core/common/platform.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { OperatingSystem } from '@/vs/base/common/platform.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import {
     detectLinks,

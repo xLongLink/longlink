@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { autorun, derived, IObservable, observableFromEvent } from '@vswork/core/common/observable.js';
-import { basename } from '@vswork/core/common/resources.js';
-import { localize } from '@vswork/core/nls.js';
-import { Command } from '@vswork/editor/common/languages.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { observableConfigValue } from '@vswork/platform/observable/common/platformObservableUtils.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { autorun, derived, IObservable, observableFromEvent } from '@/vs/base/common/observable.js';
+import { basename } from '@/vs/base/common/resources.js';
+import { localize } from '@/vs/nls.js';
+import { Command } from '@/vs/editor/common/languages.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { observableConfigValue } from '@/vs/platform/observable/common/platformObservableUtils.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { EditorResourceAccessor } from '@/vs/workbench/common/editor.js';

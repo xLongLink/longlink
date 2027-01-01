@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { toAction } from '@vswork/core/common/actions.js';
-import { localize } from '@vswork/core/nls.js';
+import { toAction } from '@/vs/base/common/actions.js';
+import { localize } from '@/vs/nls.js';
 import {
     CopyPasteController,
     pasteAsPreferenceConfig
-} from '@vswork/editor/contrib/dropOrPasteInto/browser/copyPasteController.js';
+} from '@/vs/editor/contrib/dropOrPasteInto/browser/copyPasteController.js';
 import {
     dropAsPreferenceConfig,
     DropIntoEditorController
-} from '@vswork/editor/contrib/dropOrPasteInto/browser/dropIntoEditorController.js';
+} from '@/vs/editor/contrib/dropOrPasteInto/browser/dropIntoEditorController.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';

@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 import '@/vs/editor/contrib/unicodeHighlighter/browser/bannerController.css';
-import { $, append, clearNode } from '@vswork/core/browser/dom.js';
-import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
-import { Action } from '@vswork/core/common/actions.js';
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IMarkdownRendererService } from '@vswork/platform/markdown/browser/markdownRenderer.js';
-import { ILinkDescriptor, Link } from '@vswork/platform/opener/browser/link.js';
-import { widgetClose } from '@vswork/platform/theme/common/iconRegistry.js';
+import { $, append, clearNode } from '@/vs/base/browser/dom.js';
+import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
+import { Action } from '@/vs/base/common/actions.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
+import { ILinkDescriptor, Link } from '@/vs/platform/opener/browser/link.js';
+import { widgetClose } from '@/vs/platform/theme/common/iconRegistry.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 

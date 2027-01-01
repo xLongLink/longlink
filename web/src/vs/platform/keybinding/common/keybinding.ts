@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { IJSONSchema } from '@vswork/core/common/jsonSchema.js';
-import { Keybinding, ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IJSONSchema } from '@/vs/base/common/jsonSchema.js';
+import { Keybinding, ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
 
 import { IContextKeyService, IContextKeyServiceTarget } from '@/vs/platform/contextkey/common/contextkey.js';
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';

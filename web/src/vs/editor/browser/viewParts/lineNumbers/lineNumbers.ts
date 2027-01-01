@@ -4,8 +4,8 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/editor/browser/viewParts/lineNumbers/lineNumbers.css';
-import * as platform from '@vswork/core/common/platform.js';
-import { registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
+import * as platform from '@/vs/base/common/platform.js';
+import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
 
 import { EditorOption, RenderLineNumbersType } from '@/vs/editor/common/config/editorOptions.js';
 import { editorDimmedLineNumber, editorLineNumbers } from '@/vs/editor/common/core/editorColorRegistry.js';

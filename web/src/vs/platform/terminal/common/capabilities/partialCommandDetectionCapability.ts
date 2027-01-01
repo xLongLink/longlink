@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
 import type { IMarker, Terminal } from '@xterm/headless';
 
 import { IPartialCommandDetectionCapability, TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';

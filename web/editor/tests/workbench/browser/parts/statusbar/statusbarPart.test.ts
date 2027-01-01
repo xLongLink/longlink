@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { $ } from '@vswork/core/browser/dom.js';
-import { IManagedHoverOptions } from '@vswork/ui/base/hover/hover.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ConfigurationTarget, IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyService } from '@vswork/platform/contextkey/browser/contextKeyService.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { TestColorTheme, TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
-import { WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
+import { $ } from '@/vs/base/browser/dom.js';
+import { IManagedHoverOptions } from '@/ui/base/hover/hover.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { TestColorTheme, TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
+import { WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
 
 import { StatusbarEntryItem } from '@/vs/workbench/browser/parts/statusbar/statusbarItem.js';
 import { MainStatusbarPart } from '@/vs/workbench/browser/parts/statusbar/statusbarPart.js';

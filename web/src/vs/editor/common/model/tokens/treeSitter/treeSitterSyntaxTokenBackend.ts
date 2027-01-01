@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { autorun, derived, IObservable, ObservablePromise } from '@vswork/core/common/observable.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { autorun, derived, IObservable, ObservablePromise } from '@/vs/base/common/observable.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
 import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';

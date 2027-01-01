@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { LogLevel } from '@vswork/platform/log/common/log.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { LogLevel } from '@/vs/platform/log/common/log.js';
 
 import { BrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
 import { TestProductService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';

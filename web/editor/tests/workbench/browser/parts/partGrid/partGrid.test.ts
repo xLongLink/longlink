@@ -11,26 +11,26 @@ import {
     append,
     registerWindow,
     scheduleAtNextAnimationFrame
-} from '@vswork/core/browser/dom.js';
-import { registerOverlayAnchor } from '@vswork/core/browser/overlayLayoutElement.js';
-import { setARIAContainer } from '@vswork/ui/base/aria/aria.js';
-import { Direction, Orientation } from '@vswork/ui/base/grid/grid.js';
-import { ensureCodeWindow, mainWindow } from '@vswork/core/browser/window.js';
-import { timeout } from '@vswork/core/common/async.js';
-import { errorHandler } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { isMacintosh } from '@vswork/core/common/platform.js';
-import { hasKey } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { LocalSelectionTransfer } from '@vswork/platform/dnd/browser/dnd.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { MockScopableContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
+} from '@/vs/base/browser/dom.js';
+import { registerOverlayAnchor } from '@/vs/base/browser/overlayLayoutElement.js';
+import { setARIAContainer } from '@/ui/base/aria/aria.js';
+import { Direction, Orientation } from '@/ui/base/grid/grid.js';
+import { ensureCodeWindow, mainWindow } from '@/vs/base/browser/window.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { errorHandler } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
+import { hasKey } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { LocalSelectionTransfer } from '@/vs/platform/dnd/browser/dnd.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { MockScopableContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 import sinon from 'sinon';
 
 import { DraggedEditorGroupIdentifier, DraggedEditorIdentifier } from '@/vs/workbench/browser/dnd.js';

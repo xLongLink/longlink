@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, dispose, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { isLinux, isMacintosh, isNative } from '@vswork/core/common/platform.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isLinux, isMacintosh, isNative } from '@/vs/base/common/platform.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
 import {
     ConfigurationTarget,
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@vswork/platform/configuration/common/configuration.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
+} from '@/vs/platform/configuration/common/configuration.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
 import {
     IUserDataSyncEnablementService,
     IUserDataSyncService,
     SyncStatus
-} from '@vswork/platform/userDataSync/common/userDataSync.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
 import {
     IWindowsConfiguration,
     IWindowSettings,
@@ -29,12 +29,12 @@ import {
     MenuStyleConfiguration,
     TitleBarSetting,
     TitlebarStyle
-} from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/window/common/window.js';
 import {
     IWorkspaceContextService,
     WorkbenchMode,
     WorkbenchState
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 
 import {
     IWorkbenchContribution,

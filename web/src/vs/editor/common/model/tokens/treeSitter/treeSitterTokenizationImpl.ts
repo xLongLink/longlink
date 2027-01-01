@@ -4,19 +4,19 @@
  *--------------------------------------------------------------------------------------------*/
 
 import type * as TreeSitter from '@vscode/tree-sitter-wasm';
-import { BugIndicatingError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { BugIndicatingError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     autorunHandleChanges,
     IObservable,
     recordChanges,
     runOnChange
-} from '@vswork/core/common/observable.js';
-import { setTimeout0 } from '@vswork/core/common/platform.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import { isDefined } from '@vswork/core/common/types.js';
+} from '@/vs/base/common/observable.js';
+import { setTimeout0 } from '@/vs/base/common/platform.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { isDefined } from '@/vs/base/common/types.js';
 
 import { Position } from '@/vs/editor/common/core/position.js';
 import { Range } from '@/vs/editor/common/core/range.js';

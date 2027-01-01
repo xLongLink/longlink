@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Barrier } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { hasKey } from '@vswork/core/common/types.js';
+import { Barrier } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { hasKey } from '@/vs/base/common/types.js';
 import {
     IProcessPropertyMap,
     ITerminalChildProcess,
@@ -13,7 +13,7 @@ import {
     ITerminalLaunchResult,
     ITerminalLogService,
     ProcessPropertyType
-} from '@vswork/platform/terminal/common/terminal.js';
+} from '@/vs/platform/terminal/common/terminal.js';
 
 import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { BasePty } from '@/vs/workbench/contrib/terminal/common/basePty.js';

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Color } from '@vswork/core/common/color.js';
+import { Color } from '@/vs/base/common/color.js';
 
 import { TAB_BORDER, TAB_DIVIDER } from '@/vs/workbench/common/theme.js';
 import { ColorThemeData } from '@/vs/workbench/services/themes/common/colorThemeData.js';

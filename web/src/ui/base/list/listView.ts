@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { distinct, equals, splice } from '@vswork/core/common/arrays.js';
-import { Delayer, disposableTimeout } from '@vswork/core/common/async.js';
-import { memoize } from '@vswork/core/common/decorators.js';
-import { BugIndicatingError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event, IValueWithChangeEvent } from '@vswork/core/common/event.js';
+import { distinct, equals, splice } from '@/vs/base/common/arrays.js';
+import { Delayer, disposableTimeout } from '@/vs/base/common/async.js';
+import { memoize } from '@/vs/base/common/decorators.js';
+import { BugIndicatingError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event, IValueWithChangeEvent } from '@/vs/base/common/event.js';
 import {
     Disposable,
     DisposableStore,
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { clamp } from '@vswork/core/common/numbers.js';
-import { IRange, Range } from '@vswork/core/common/range.js';
-import { INewScrollDimensions, Scrollable, ScrollbarVisibility, ScrollEvent } from '@vswork/core/common/scrollable.js';
-import { ISpliceable } from '@vswork/core/common/sequence.js';
-import { DataTransfers, IDragAndDropData } from '@vswork/core/browser/dnd.js';
+} from '@/vs/base/common/lifecycle.js';
+import { clamp } from '@/vs/base/common/numbers.js';
+import { IRange, Range } from '@/vs/base/common/range.js';
+import { INewScrollDimensions, Scrollable, ScrollbarVisibility, ScrollEvent } from '@/vs/base/common/scrollable.js';
+import { ISpliceable } from '@/vs/base/common/sequence.js';
+import { DataTransfers, IDragAndDropData } from '@/vs/base/browser/dnd.js';
 import {
     addDisposableListener,
     animate,
@@ -34,10 +34,10 @@ import {
     isHTMLElement,
     isSVGElement,
     scheduleAtNextAnimationFrame
-} from '@vswork/core/browser/dom.js';
-import { DomEmitter } from '@vswork/core/browser/event.js';
-import { IMouseWheelEvent } from '@vswork/core/browser/mouseEvent.js';
-import { EventType as TouchEventType, Gesture, GestureEvent } from '@vswork/core/browser/touch.js';
+} from '@/vs/base/browser/dom.js';
+import { DomEmitter } from '@/vs/base/browser/event.js';
+import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
+import { EventType as TouchEventType, Gesture, GestureEvent } from '@/vs/base/browser/touch.js';
 import { AriaRole } from '@/ui/base/aria/aria.js';
 import { applyDragImage } from '@/ui/base/dnd/dnd.js';
 import { SmoothScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';

@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { UILabelProvider } from '@vswork/core/common/keybindingLabels.js';
-import { ResolvedChord, ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { equals } from '@vswork/core/common/objects.js';
-import { OperatingSystem } from '@vswork/core/common/platform.js';
-import * as dom from '@vswork/core/browser/dom.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { UILabelProvider } from '@/vs/base/common/keybindingLabels.js';
+import { ResolvedChord, ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { equals } from '@/vs/base/common/objects.js';
+import { OperatingSystem } from '@/vs/base/common/platform.js';
+import * as dom from '@/vs/base/browser/dom.js';
 import type { IManagedHover } from '@/ui/base/hover/hover.js';
 import { getBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
 import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
 import '@/ui/base/keybindingLabel/keybindingLabel.css';
-import { localize } from '@vswork/core/nls.js';
+import { localize } from '@/vs/nls.js';
 
 const $ = dom.$;
 

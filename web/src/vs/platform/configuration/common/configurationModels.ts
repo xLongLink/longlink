@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as arrays from '@vswork/core/common/arrays.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import * as json from '@vswork/core/common/json.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { getOrSet, ResourceMap } from '@vswork/core/common/map.js';
-import * as objects from '@vswork/core/common/objects.js';
-import { IExtUri } from '@vswork/core/common/resources.js';
-import * as types from '@vswork/core/common/types.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
+import * as arrays from '@/vs/base/common/arrays.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import * as json from '@/vs/base/common/json.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { getOrSet, ResourceMap } from '@/vs/base/common/map.js';
+import * as objects from '@/vs/base/common/objects.js';
+import { IExtUri } from '@/vs/base/common/resources.js';
+import * as types from '@/vs/base/common/types.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
 
 import { FileOperation, IFileService } from '@/vs/platform/files/common/files.js';
 import { ILogService } from '@/vs/platform/log/common/log.js';

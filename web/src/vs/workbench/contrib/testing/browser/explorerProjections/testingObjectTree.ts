@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ITreeNode } from '@vswork/ui/base/tree/tree.js';
-import { WorkbenchObjectTree } from '@vswork/platform/list/browser/listService.js';
+import { ITreeNode } from '@/ui/base/tree/tree.js';
+import { WorkbenchObjectTree } from '@/vs/platform/list/browser/listService.js';
 
 import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
 import { TestExplorerTreeElement, TestItemTreeElement } from '@/vs/workbench/contrib/testing/browser/explorerProjections/index.js';

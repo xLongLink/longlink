@@ -5,32 +5,32 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { Handler } from '@vswork/editor/common/editorCommon.js';
-import { DocumentFormattingEditProvider, TextEdit } from '@vswork/editor/common/languages.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IEditorWorkerService } from '@vswork/editor/common/services/editorWorker.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { FormatOnType } from '@vswork/editor/contrib/format/browser/formatActions.js';
+import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Handler } from '@/vs/editor/common/editorCommon.js';
+import { DocumentFormattingEditProvider, TextEdit } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { FormatOnType } from '@/vs/editor/contrib/format/browser/formatActions.js';
 import {
     createTestCodeEditor,
     ITestCodeEditor,
     withAsyncTestCodeEditor
-} from '@vswork/editor/tests/browser/testCodeEditor.js';
-import { TestEditorWorkerService } from '@vswork/editor/tests/common/services/testEditorWorkerService.js';
-import { createTextModel } from '@vswork/editor/tests/common/testTextModel.js';
-import { IAccessibilitySignalService } from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
+} from '@web/editor/tests/editor/browser/testCodeEditor.js';
+import { TestEditorWorkerService } from '@web/editor/tests/editor/common/services/testEditorWorkerService.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
+import { IAccessibilitySignalService } from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { MockContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 import '@/vs/workbench/contrib/format/browser/formatActionsMultiple.js';
 
 const IEditorCancellationTokens = createDecorator<{ add(): () => void }>('IEditorCancelService');

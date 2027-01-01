@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { getErrorMessage } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { parse } from '@vswork/core/common/json.js';
-import { toFormattedString } from '@vswork/core/common/jsonFormatter.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { IHeaders } from '@vswork/core/parts/request/common/request.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { getErrorMessage } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { parse } from '@/vs/base/common/json.js';
+import { toFormattedString } from '@/vs/base/common/jsonFormatter.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { IHeaders } from '@/vs/base/parts/request/common/request.js';
 
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';

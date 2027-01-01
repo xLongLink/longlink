@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { isUNC, toSlashes } from '@vswork/core/common/extpath.js';
-import * as json from '@vswork/core/common/json.js';
-import * as jsonEdit from '@vswork/core/common/jsonEdit.js';
-import { FormattingOptions } from '@vswork/core/common/jsonFormatter.js';
-import { normalizeDriveLetter } from '@vswork/core/common/labels.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isAbsolute, posix } from '@vswork/core/common/path.js';
-import { isLinux, isMacintosh, isWindows } from '@vswork/core/common/platform.js';
-import { IExtUri, isEqualAuthority } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { Event } from '@/vs/base/common/event.js';
+import { isUNC, toSlashes } from '@/vs/base/common/extpath.js';
+import * as json from '@/vs/base/common/json.js';
+import * as jsonEdit from '@/vs/base/common/jsonEdit.js';
+import { FormattingOptions } from '@/vs/base/common/jsonFormatter.js';
+import { normalizeDriveLetter } from '@/vs/base/common/labels.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isAbsolute, posix } from '@/vs/base/common/path.js';
+import { isLinux, isMacintosh, isWindows } from '@/vs/base/common/platform.js';
+import { IExtUri, isEqualAuthority } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { IFolderBackupInfo, IWorkspaceBackupInfo } from '@/vs/platform/backup/common/backup.js';
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';

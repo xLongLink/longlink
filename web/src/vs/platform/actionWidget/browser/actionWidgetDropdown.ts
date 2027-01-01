@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getActiveElement, isHTMLElement } from '@vswork/core/browser/dom.js';
+import { getActiveElement, isHTMLElement } from '@/vs/base/browser/dom.js';
 import {
     CONTEXT_VIEW_MENU_MOTION_ANCESTOR_CLASSES,
     CONTEXT_VIEW_MENU_MOTION_CLOSE_ANIMATION_DURATION
-} from '@vswork/ui/base/contextview/contextview.js';
-import { BaseDropdown, IActionProvider, IBaseDropdownOptions } from '@vswork/ui/base/dropdown/dropdown.js';
-import { IListAccessibilityProvider } from '@vswork/ui/base/list/listWidget.js';
-import { IAction } from '@vswork/core/common/actions.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
-import { MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
+} from '@/ui/base/contextview/contextview.js';
+import { BaseDropdown, IActionProvider, IBaseDropdownOptions } from '@/ui/base/dropdown/dropdown.js';
+import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
+import { MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
 
 import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';

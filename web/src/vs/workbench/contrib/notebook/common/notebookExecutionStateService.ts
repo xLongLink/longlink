@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { IRange } from '@vswork/editor/common/core/range.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { NotebookCellExecutionState, NotebookExecutionState } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {

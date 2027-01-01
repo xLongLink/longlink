@@ -9,27 +9,27 @@ import {
     createCancelablePromise,
     DeferredPromise,
     raceCancellation
-} from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { handleAsync, isCancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableMap, DisposableStore, IReference, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { basename } from '@vswork/core/common/path.js';
-import { isEqual, isEqualOrParent, toLocalResource } from '@vswork/core/common/resources.js';
-import { multibyteAwareBtoa } from '@vswork/core/common/strings.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { localize } from '@vswork/core/nls.js';
-import { ISelection } from '@vswork/editor/common/core/selection.js';
-import { IFileDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { FileOperation, IFileService } from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { IUndoRedoService, UndoRedoElementType } from '@vswork/platform/undoRedo/common/undoRedo.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { handleAsync, isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableMap, DisposableStore, IReference, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { basename } from '@/vs/base/common/path.js';
+import { isEqual, isEqualOrParent, toLocalResource } from '@/vs/base/common/resources.js';
+import { multibyteAwareBtoa } from '@/vs/base/common/strings.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { localize } from '@/vs/nls.js';
+import { ISelection } from '@/vs/editor/common/core/selection.js';
+import { IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { FileOperation, IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { IUndoRedoService, UndoRedoElementType } from '@/vs/platform/undoRedo/common/undoRedo.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { IRevertOptions, ISaveOptions } from '@/vs/workbench/common/editor.js';
 import {

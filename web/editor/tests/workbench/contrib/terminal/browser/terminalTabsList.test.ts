@@ -5,25 +5,25 @@
 
 import assert from 'assert';
 
-import { IContextMenuDelegate } from '@vswork/core/browser/contextmenu.js';
-import { $, append, isHTMLElement } from '@vswork/core/browser/dom.js';
-import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { IAnchor } from '@vswork/ui/base/contextview/contextview.js';
-import { MenuContentAction } from '@vswork/ui/base/menu/menu.js';
-import { SplitView } from '@vswork/ui/base/splitview/splitview.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Event } from '@vswork/core/common/event.js';
-import { DisposableStore, isDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isLinux } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock, upcastDeepPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IContextMenuMenuDelegate, IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IShellLaunchConfig } from '@vswork/platform/terminal/common/terminal.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { TestColorTheme } from '@vswork/platform/tests/theme/common/testThemeService.js';
+import { IContextMenuDelegate } from '@/vs/base/browser/contextmenu.js';
+import { $, append, isHTMLElement } from '@/vs/base/browser/dom.js';
+import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { IAnchor } from '@/ui/base/contextview/contextview.js';
+import { MenuContentAction } from '@/ui/base/menu/menu.js';
+import { SplitView } from '@/ui/base/splitview/splitview.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Event } from '@/vs/base/common/event.js';
+import { DisposableStore, isDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isLinux } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock, upcastDeepPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IContextMenuMenuDelegate, IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IShellLaunchConfig } from '@/vs/platform/terminal/common/terminal.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { TestColorTheme } from '@web/editor/tests/platform/theme/common/testThemeService.js';
 import { spy } from 'sinon';
 
 import { ResourceLabels } from '@/vs/workbench/browser/labels.js';

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { regExpLeadsToEndlessLoop } from '@vswork/core/common/strings.js';
+import { regExpLeadsToEndlessLoop } from '@/vs/base/common/strings.js';
 
 import { IRange } from '@/vs/editor/common/core/range.js';
 import { FoldingRules } from '@/vs/editor/common/languages/languageConfiguration.js';

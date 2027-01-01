@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DataTransfers } from '@vswork/core/browser/dnd.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isStringArray } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { CodeDataTransfers, getPathForFile } from '@vswork/platform/dnd/browser/dnd.js';
+import { DataTransfers } from '@/vs/base/browser/dnd.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isStringArray } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { CodeDataTransfers, getPathForFile } from '@/vs/platform/dnd/browser/dnd.js';
 
 import { ITerminalInstance, TerminalDataTransfers } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 

@@ -1,15 +1,15 @@
 /* SPDX-License-Identifier: MIT */
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { isAbsolute } from '@vswork/core/common/path.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { CompletionItemKind, SymbolKind } from '@vswork/editor/common/languages.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { Extensions, IConfigurationRegistry } from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { isAbsolute } from '@/vs/base/common/path.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { CompletionItemKind, SymbolKind } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { Extensions, IConfigurationRegistry } from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';

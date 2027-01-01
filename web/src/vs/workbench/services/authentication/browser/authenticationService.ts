@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { raceCancellation, raceTimeout } from '@vswork/core/common/async.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { match } from '@vswork/core/common/glob.js';
-import { IJSONSchema } from '@vswork/core/common/jsonSchema.js';
+import { raceCancellation, raceTimeout } from '@/vs/base/common/async.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { match } from '@/vs/base/common/glob.js';
+import { IJSONSchema } from '@/vs/base/common/jsonSchema.js';
 import {
     Disposable,
     DisposableMap,
@@ -15,20 +15,20 @@ import {
     IDisposable,
     isDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
+} from '@/vs/base/common/lifecycle.js';
 import {
     IAuthorizationProtectedResourceMetadata,
     IAuthorizationServerMetadata,
     parseWWWAuthenticateHeader
-} from '@vswork/core/common/oauth.js';
-import { equalsIgnoreCase, isFalsyOrWhitespace } from '@vswork/core/common/strings.js';
-import { isString } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { ISecretStorageService } from '@vswork/platform/secrets/common/secrets.js';
+} from '@/vs/base/common/oauth.js';
+import { equalsIgnoreCase, isFalsyOrWhitespace } from '@/vs/base/common/strings.js';
+import { isString } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { ISecretStorageService } from '@/vs/platform/secrets/common/secrets.js';
 
 import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
 import { ActivationKind, IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';

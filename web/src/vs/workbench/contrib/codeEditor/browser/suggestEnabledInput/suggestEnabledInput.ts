@@ -3,40 +3,40 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append, Dimension } from '@vswork/core/browser/dom.js';
-import { DEFAULT_FONT_FAMILY } from '@vswork/core/browser/fonts.js';
-import { IHistoryNavigationWidget } from '@vswork/core/browser/history.js';
-import { Widget } from '@vswork/ui/base/widget.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { HistoryNavigator } from '@vswork/core/common/history.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { mixin } from '@vswork/core/common/objects.js';
-import { isMacintosh } from '@vswork/core/common/platform.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { URI as uri } from '@vswork/core/common/uri.js';
+import { $, append, Dimension } from '@/vs/base/browser/dom.js';
+import { DEFAULT_FONT_FAMILY } from '@/vs/base/browser/fonts.js';
+import { IHistoryNavigationWidget } from '@/vs/base/browser/history.js';
+import { Widget } from '@/ui/base/widget.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { HistoryNavigator } from '@/vs/base/common/history.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { mixin } from '@/vs/base/common/objects.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { URI as uri } from '@/vs/base/common/uri.js';
 import '@/vs/workbench/contrib/codeEditor/browser/suggestEnabledInput/suggestEnabledInput.css';
-import { IEditorConstructionOptions } from '@vswork/editor/browser/config/editorConfiguration.js';
-import { EditorExtensionsRegistry } from '@vswork/editor/browser/editorExtensions.js';
-import { CodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { IEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
-import { EditOperation } from '@vswork/editor/common/core/editOperation.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { ensureValidWordDefinition, getWordAtText } from '@vswork/editor/common/core/wordHelper.js';
-import * as languages from '@vswork/editor/common/languages.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ContextMenuController } from '@vswork/editor/contrib/contextmenu/browser/contextmenu.js';
-import { SuggestController } from '@vswork/editor/contrib/suggest/browser/suggestController.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
+import { IEditorConstructionOptions } from '@/vs/editor/browser/config/editorConfiguration.js';
+import { EditorExtensionsRegistry } from '@/vs/editor/browser/editorExtensions.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { EditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ensureValidWordDefinition, getWordAtText } from '@/vs/editor/common/core/wordHelper.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ContextMenuController } from '@/vs/editor/contrib/contextmenu/browser/contextmenu.js';
+import { SuggestController } from '@/vs/editor/contrib/suggest/browser/suggestController.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import {
     IHistoryNavigationContext,
     registerAndCreateHistoryNavigationContext
-} from '@vswork/platform/history/browser/contextScopedHistoryWidget.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
+} from '@/vs/platform/history/browser/contextScopedHistoryWidget.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
 import {
     asCssVariable,
     asCssVariableWithDefault,
@@ -45,7 +45,7 @@ import {
     inputBorder,
     inputForeground,
     inputPlaceholderForeground
-} from '@vswork/platform/theme/common/colorRegistry.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
 
 import { MenuPreventer } from '@/vs/workbench/contrib/codeEditor/browser/menuPreventer.js';
 import { SelectionClipboardContributionID } from '@/vs/workbench/contrib/codeEditor/browser/selectionClipboard.js';

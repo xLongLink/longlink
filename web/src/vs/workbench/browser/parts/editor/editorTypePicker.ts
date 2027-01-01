@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IAction, Separator, SubmenuAction, toAction } from '@vswork/core/common/actions.js';
-import { extname } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
+import { IAction, Separator, SubmenuAction, toAction } from '@/vs/base/common/actions.js';
+import { extname } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 
 import { canSwitchUntitledEditor } from '@/vs/workbench/common/contextkeys.js';
 import {

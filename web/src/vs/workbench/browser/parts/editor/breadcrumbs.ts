@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { BreadcrumbsWidget } from '@vswork/ui/base/breadcrumbs/breadcrumbsWidget.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import * as glob from '@vswork/core/common/glob.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationOverrides, IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { BreadcrumbsWidget } from '@/ui/base/breadcrumbs/breadcrumbsWidget.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import * as glob from '@/vs/base/common/glob.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
+import { IConfigurationOverrides, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ConfigurationScope,
     Extensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { GroupIdentifier, IEditorPartOptions } from '@/vs/workbench/common/editor.js';
 

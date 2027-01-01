@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IAction } from '@vswork/core/common/actions.js';
-import { equals } from '@vswork/core/common/arrays.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { DisposableStore, dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { DisposableStore, dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
 import '@/vs/workbench/contrib/scm/browser/media/scm.css';
-import { localize } from '@vswork/core/nls.js';
-import { getActionBarActions } from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { IMenu, IMenuService, MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
+import { localize } from '@/vs/nls.js';
+import { getActionBarActions } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { IMenu, IMenuService, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
 
 import { ISCMArtifact, ISCMArtifactGroup } from '@/vs/workbench/contrib/scm/common/artifact.js';
 import {

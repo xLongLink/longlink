@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { handleAsync } from '@vswork/core/common/errors.js';
-import { Disposable, DisposableMap, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { autorun, derived, IObservable } from '@vswork/core/common/observable.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { observableConfigValue } from '@vswork/platform/observable/common/platformObservableUtils.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+import { handleAsync } from '@/vs/base/common/errors.js';
+import { Disposable, DisposableMap, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { autorun, derived, IObservable } from '@/vs/base/common/observable.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { observableConfigValue } from '@/vs/platform/observable/common/platformObservableUtils.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { IEditorGroupsService, IEditorWorkingSet } from '@/vs/workbench/services/editor/common/editorGroupsService.js';

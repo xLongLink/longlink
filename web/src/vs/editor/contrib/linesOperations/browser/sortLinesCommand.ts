@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { safeIntl } from '@vswork/core/common/date.js';
-import { Lazy } from '@vswork/core/common/lazy.js';
+import { safeIntl } from '@/vs/base/common/date.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
 
 import { EditOperation, ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
 import { Range } from '@/vs/editor/common/core/range.js';

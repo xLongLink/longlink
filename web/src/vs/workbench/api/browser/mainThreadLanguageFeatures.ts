@@ -3,44 +3,44 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
 import {
     createStringDataTransferItem,
     IReadonlyVSDataTransfer,
     VSDataTransfer
-} from '@vswork/core/common/dataTransfer.js';
-import { CancellationError, handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { HierarchicalKind } from '@vswork/core/common/hierarchicalKind.js';
-import { combinedDisposable, Disposable, DisposableMap, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { revive } from '@vswork/core/common/marshalling.js';
-import { mixin } from '@vswork/core/common/objects.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IPosition, Position as EditorPosition } from '@vswork/editor/common/core/position.js';
-import { IRange, Range as EditorRange } from '@vswork/editor/common/core/range.js';
-import { Selection } from '@vswork/editor/common/core/selection.js';
-import * as languages from '@vswork/editor/common/languages.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
+} from '@/vs/base/common/dataTransfer.js';
+import { CancellationError, handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { HierarchicalKind } from '@/vs/base/common/hierarchicalKind.js';
+import { combinedDisposable, Disposable, DisposableMap, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { revive } from '@/vs/base/common/marshalling.js';
+import { mixin } from '@/vs/base/common/objects.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IPosition, Position as EditorPosition } from '@/vs/editor/common/core/position.js';
+import { IRange, Range as EditorRange } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
 import {
     IAutoClosingPairConditional,
     IndentationRule,
     LanguageConfiguration,
     OnEnterRule
-} from '@vswork/editor/common/languages/languageConfiguration.js';
-import { ILanguageConfigurationService } from '@vswork/editor/common/languages/languageConfigurationRegistry.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { decodeSemanticTokensDto } from '@vswork/editor/common/services/semanticTokensDto.js';
+} from '@/vs/editor/common/languages/languageConfiguration.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { decodeSemanticTokensDto } from '@/vs/editor/common/services/semanticTokensDto.js';
 import {
     InlineCompletionEndOfLifeEvent,
     sendInlineCompletionsEndOfLifeTelemetry
-} from '@vswork/editor/contrib/inlineCompletions/browser/telemetry.js';
-import { DataChannelForwardingTelemetryService } from '@vswork/platform/dataChannel/browser/forwardingTelemetryService.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/editor/contrib/inlineCompletions/browser/telemetry.js';
+import { DataChannelForwardingTelemetryService } from '@/vs/platform/dataChannel/browser/forwardingTelemetryService.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import * as callh from '@/vs/workbench/contrib/callHierarchy/common/callHierarchy.js';
 import * as search from '@/vs/workbench/contrib/search/common/search.js';

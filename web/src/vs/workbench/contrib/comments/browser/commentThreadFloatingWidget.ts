@@ -3,43 +3,43 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/contrib/comments/browser/media/review.css';
-import * as dom from '@vswork/core/browser/dom.js';
-import { GlobalPointerMoveMonitor } from '@vswork/core/browser/globalPointerMoveMonitor.js';
-import { IMouseWheelEvent } from '@vswork/core/browser/mouseEvent.js';
-import { IResizeEvent, ResizableHTMLElement } from '@vswork/ui/base/resizable/resizable.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Color } from '@vswork/core/common/color.js';
-import { Emitter } from '@vswork/core/common/event.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { GlobalPointerMoveMonitor } from '@/vs/base/browser/globalPointerMoveMonitor.js';
+import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
+import { IResizeEvent, ResizableHTMLElement } from '@/ui/base/resizable/resizable.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Color } from '@/vs/base/common/color.js';
+import { Emitter } from '@/vs/base/common/event.js';
 import {
     Disposable,
     DisposableStore,
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { clamp } from '@vswork/core/common/numbers.js';
-import * as nls from '@vswork/core/nls.js';
+} from '@/vs/base/common/lifecycle.js';
+import { clamp } from '@/vs/base/common/numbers.js';
+import * as nls from '@/vs/nls.js';
 import {
     ICodeEditor,
     IOverlayWidget,
     IOverlayWidgetPosition,
     isCodeEditor
-} from '@vswork/editor/browser/editorBrowser.js';
-import { CodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { EditorOption } from '@vswork/editor/common/config/editorOptions.js';
-import { IRange, Range } from '@vswork/editor/common/core/range.js';
-import { IEditorDecorationsCollection } from '@vswork/editor/common/editorCommon.js';
-import * as languages from '@vswork/editor/common/languages.js';
-import { ModelDecorationOptions } from '@vswork/editor/common/model/textModel.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { IEditorDecorationsCollection } from '@/vs/editor/common/editorCommon.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import {
     commentThreadStateBackgroundColorVar,

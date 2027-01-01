@@ -5,43 +5,43 @@
 
 import assert from 'assert';
 
-import { IContextMenuDelegate } from '@vswork/core/browser/contextmenu.js';
-import * as dom from '@vswork/core/browser/dom.js';
-import { Menu } from '@vswork/ui/base/menu/menu.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise, installFakeRunWhenIdle } from '@vswork/core/common/async.js';
-import { Event as VSCodeEvent, ValueWithChangeEvent } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { constObservable, waitForState } from '@vswork/core/common/observable.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { CodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { IDiffProviderFactoryService } from '@vswork/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
-import { RefCounted } from '@vswork/editor/browser/widget/diffEditor/utils.js';
-import { CompressedVirtualizedScrollView } from '@vswork/editor/browser/widget/multiDiffEditor/compressedVirtualizedScrollView.js';
-import { DiffItemSource, IDocumentDiffItem } from '@vswork/editor/browser/widget/multiDiffEditor/model.js';
-import { MultiDiffEditorWidget } from '@vswork/editor/browser/widget/multiDiffEditor/multiDiffEditorWidget.js';
-import { IWorkbenchUIElementFactory } from '@vswork/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
-import { IRange, Range } from '@vswork/editor/common/core/range.js';
-import { Comment, CommentThread, CommentThreadCollapsibleState } from '@vswork/editor/common/languages.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IResolvedTextEditorModel, ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { TestDiffProviderFactoryService } from '@vswork/editor/tests/browser/diff/testDiffProviderFactoryService.js';
-import { createCodeEditorServices } from '@vswork/editor/tests/browser/testCodeEditor.js';
-import { createTextModel, instantiateTextModel } from '@vswork/editor/tests/common/testTextModel.js';
-import { IAccessibilitySignalService } from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { IContextMenuDelegate } from '@/vs/base/browser/contextmenu.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { Menu } from '@/ui/base/menu/menu.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise, installFakeRunWhenIdle } from '@/vs/base/common/async.js';
+import { Event as VSCodeEvent, ValueWithChangeEvent } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { constObservable, waitForState } from '@/vs/base/common/observable.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { IDiffProviderFactoryService } from '@/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
+import { RefCounted } from '@/vs/editor/browser/widget/diffEditor/utils.js';
+import { CompressedVirtualizedScrollView } from '@/vs/editor/browser/widget/multiDiffEditor/compressedVirtualizedScrollView.js';
+import { DiffItemSource, IDocumentDiffItem } from '@/vs/editor/browser/widget/multiDiffEditor/model.js';
+import { MultiDiffEditorWidget } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidget.js';
+import { IWorkbenchUIElementFactory } from '@/vs/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { Comment, CommentThread, CommentThreadCollapsibleState } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { TestDiffProviderFactoryService } from '@web/editor/tests/editor/browser/diff/testDiffProviderFactoryService.js';
+import { createCodeEditorServices } from '@web/editor/tests/editor/browser/testCodeEditor.js';
+import { createTextModel, instantiateTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
+import { IAccessibilitySignalService } from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
 import {
     IActionViewItemService,
     NullActionViewItemService
-} from '@vswork/platform/actions/browser/actionViewItemService.js';
-import { IMenuService } from '@vswork/platform/actions/common/actions.js';
-import { IContextMenuMenuDelegate, IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { emptyProgressRunner, IEditorProgressService } from '@vswork/platform/progress/common/progress.js';
-import { InMemoryStorageService, IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { defaultMenuStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
+} from '@/vs/platform/actions/browser/actionViewItemService.js';
+import { IMenuService } from '@/vs/platform/actions/common/actions.js';
+import { IContextMenuMenuDelegate, IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { emptyProgressRunner, IEditorProgressService } from '@/vs/platform/progress/common/progress.js';
+import { InMemoryStorageService, IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { defaultMenuStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 
 import { CommentMenus } from '@/vs/workbench/contrib/comments/browser/commentMenus.js';
 import { ICommentService } from '@/vs/workbench/contrib/comments/browser/commentService.js';

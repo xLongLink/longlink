@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getDomNodePagePosition, h } from '@vswork/core/browser/dom.js';
+import { getDomNodePagePosition, h } from '@/vs/base/browser/dom.js';
 import {
     KeybindingLabel,
     unthemedKeybindingLabelOptions
-} from '@vswork/ui/base/keybindingLabel/keybindingLabel.js';
-import { numberComparator } from '@vswork/core/common/arrays.js';
-import { findFirstMin } from '@vswork/core/common/arraysFind.js';
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
+} from '@/ui/base/keybindingLabel/keybindingLabel.js';
+import { numberComparator } from '@/vs/base/common/arrays.js';
+import { findFirstMin } from '@/vs/base/common/arraysFind.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     DebugLocation,
     derived,
@@ -22,11 +22,11 @@ import {
     observableSignalFromEvent,
     observableValue,
     transaction
-} from '@vswork/core/common/observable.js';
-import { OS } from '@vswork/core/common/platform.js';
-import { splitLines } from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { MenuEntryActionViewItem } from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
+} from '@/vs/base/common/observable.js';
+import { OS } from '@/vs/base/common/platform.js';
+import { splitLines } from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { MenuEntryActionViewItem } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { ObservableCodeEditor, observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';

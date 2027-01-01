@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { ICommandQuickPick } from '@vswork/platform/quickinput/browser/commandsQuickAccess.js';
-import { Extensions, IQuickAccessRegistry } from '@vswork/platform/quickinput/common/quickAccess.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { ICommandQuickPick } from '@/vs/platform/quickinput/browser/commandsQuickAccess.js';
+import { Extensions, IQuickAccessRegistry } from '@/vs/platform/quickinput/common/quickAccess.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import { EditorAction, registerEditorAction } from '@/vs/editor/browser/editorExtensions.js';
 import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';

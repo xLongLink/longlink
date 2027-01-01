@@ -5,27 +5,27 @@
 
 import assert from 'assert';
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { DEFAULT_FONT_FAMILY } from '@vswork/core/browser/fonts.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { CodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { EditorOption } from '@vswork/editor/common/config/editorOptions.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { IRange } from '@vswork/editor/common/core/range.js';
-import { Comment, CommentInput, CommentThread, PendingComment } from '@vswork/editor/common/languages.js';
-import { IResolvedTextEditorModel, ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { createCodeEditorServices, instantiateTestCodeEditor } from '@vswork/editor/tests/browser/testCodeEditor.js';
-import { createTextModel } from '@vswork/editor/tests/common/testTextModel.js';
-import { IMenu, IMenuService, MenuId, MenuItemAction } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { DEFAULT_FONT_FAMILY } from '@/vs/base/browser/fonts.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { Comment, CommentInput, CommentThread, PendingComment } from '@/vs/editor/common/languages.js';
+import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { createCodeEditorServices, instantiateTestCodeEditor } from '@web/editor/tests/editor/browser/testCodeEditor.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
+import { IMenu, IMenuService, MenuId, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
 import sinon from 'sinon';
 
 import { CommentMenus } from '@/vs/workbench/contrib/comments/browser/commentMenus.js';

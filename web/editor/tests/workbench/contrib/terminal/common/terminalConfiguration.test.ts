@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ConfigurationModelParser } from '@vswork/platform/configuration/common/configurationModels.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ConfigurationModelParser } from '@/vs/platform/configuration/common/configurationModels.js';
 import {
     Extensions,
     IConfigurationNode,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { TerminalSettingId } from '@vswork/platform/terminal/common/terminal.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
 
 import { terminalConfiguration } from '@/vs/workbench/contrib/terminal/common/terminalConfiguration.js';
 import { WorkspaceConfigurationModelParser } from '@/vs/workbench/services/configuration/common/configurationModels.js';

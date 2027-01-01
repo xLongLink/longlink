@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ProcessItem } from '@vswork/core/common/processes.js';
+import { ProcessItem } from '@/vs/base/common/processes.js';
 
 import { IRemoteDiagnosticError, PerformanceInfo, SystemInfo } from '@/vs/platform/diagnostics/common/diagnostics.js';
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';

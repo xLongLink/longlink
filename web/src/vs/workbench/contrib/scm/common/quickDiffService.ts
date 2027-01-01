@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { isEqualOrParent } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { score } from '@vswork/editor/common/languageSelector.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { isEqualOrParent } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { score } from '@/vs/editor/common/languageSelector.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { IQuickDiffService, QuickDiff, QuickDiffProvider } from '@/vs/workbench/contrib/scm/common/quickDiff.js';
 

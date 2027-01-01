@@ -8,8 +8,8 @@ import {
     IDefaultAccount,
     IDefaultAccountAuthenticationProvider,
     IPolicyData
-} from '@vswork/core/common/defaultAccount.js';
-import { Event } from '@vswork/core/common/event.js';
+} from '@/vs/base/common/defaultAccount.js';
+import { Event } from '@/vs/base/common/event.js';
 
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import {

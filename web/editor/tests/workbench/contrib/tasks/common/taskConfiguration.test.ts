@@ -1,21 +1,21 @@
 import assert from 'assert';
 
-import { ValidationStatus } from '@vswork/core/common/parsers.js';
-import * as Platform from '@vswork/core/common/platform.js';
-import Severity from '@vswork/core/common/severity.js';
-import * as Types from '@vswork/core/common/types.js';
+import { ValidationStatus } from '@/vs/base/common/parsers.js';
+import * as Platform from '@/vs/base/common/platform.js';
+import Severity from '@/vs/base/common/severity.js';
+import * as Types from '@/vs/base/common/types.js';
 /*---------------------------------------------------------------------------------------------
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { URI } from '@vswork/core/common/uri.js';
-import * as UUID from '@vswork/core/common/uuid.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IContext } from '@vswork/platform/contextkey/common/contextkey.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
-import { Workspace } from '@vswork/platform/tests/workspace/common/testWorkspace.js';
-import { IWorkspace, WorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as UUID from '@/vs/base/common/uuid.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IContext } from '@/vs/platform/contextkey/common/contextkey.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { MockContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
+import { Workspace } from '@web/editor/tests/platform/workspace/common/testWorkspace.js';
+import { IWorkspace, WorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
 
 import {
     ApplyToKind,

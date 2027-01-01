@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { structuralEquals } from '@vswork/core/common/equals.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { structuralEquals } from '@/vs/base/common/equals.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { GitHubCredential } from '@/vs/platform/github/common/githubCredentialService.js';
 import { IGitHubCapabilities } from '@/vs/platform/github/common/githubHostCapabilitiesService.js';

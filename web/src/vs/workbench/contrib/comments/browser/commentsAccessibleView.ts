@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IAction } from '@vswork/core/common/actions.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { MarshalledId } from '@vswork/core/common/marshallingIds.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { isCodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { ServicesAccessor } from '@vswork/editor/browser/editorExtensions.js';
-import { IRange } from '@vswork/editor/common/core/range.js';
-import { Comment, CommentThread } from '@vswork/editor/common/languages.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { isCodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { Comment, CommentThread } from '@/vs/editor/common/languages.js';
 import {
     AccessibleViewProviderId,
     AccessibleViewType,
     IAccessibleViewContentProvider
-} from '@vswork/platform/accessibility/browser/accessibleView.js';
-import { IAccessibleViewImplementation } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
-import { IMenuService } from '@vswork/platform/actions/common/actions.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/platform/accessibility/browser/accessibleView.js';
+import { IAccessibleViewImplementation } from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
+import { IMenuService } from '@/vs/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';

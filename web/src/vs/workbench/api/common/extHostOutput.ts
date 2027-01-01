@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { toLocalISOString } from '@vswork/core/common/date.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { isString } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ExtensionIdentifier, IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { FileSystemProviderErrorCode, toFileSystemProviderErrorCode } from '@vswork/platform/files/common/files.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { toLocalISOString } from '@/vs/base/common/date.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { isString } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ExtensionIdentifier, IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { FileSystemProviderErrorCode, toFileSystemProviderErrorCode } from '@/vs/platform/files/common/files.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import {
     AbstractMessageLogger,
     ILogger,
@@ -21,7 +21,7 @@ import {
     ILogService,
     log,
     LogLevel
-} from '@vswork/platform/log/common/log.js';
+} from '@/vs/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
 import { OutputChannelUpdateMode } from '@/vs/workbench/services/output/common/output.js';

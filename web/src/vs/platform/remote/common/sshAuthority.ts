@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { decodeHex, encodeHex, VSBuffer } from '@vswork/core/common/buffer.js';
-import { isEqualAuthority } from '@vswork/core/common/resources.js';
+import { decodeHex, encodeHex, VSBuffer } from '@/vs/base/common/buffer.js';
+import { isEqualAuthority } from '@/vs/base/common/resources.js';
 /**
  * Canonicalizes a hex-encoded Remote - SSH authority that encodes a plain lowercase host
  * name with no user or port (e.g. `ssh-remote+<hex({"hostName":"mybox"})>` → `ssh-remote+mybox`).

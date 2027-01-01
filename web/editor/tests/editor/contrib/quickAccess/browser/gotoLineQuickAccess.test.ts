@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { Event } from '@vswork/core/common/event.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
+import { Event } from '@/vs/base/common/event.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
 
 import { IEditor } from '@/vs/editor/common/editorCommon.js';
 import { AbstractGotoLineQuickAccessProvider } from '@/vs/editor/contrib/quickAccess/browser/gotoLineQuickAccess.js';

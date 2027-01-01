@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { Event } from '@/vs/base/common/event.js';
+import { dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { IMarker, IMarkerService, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { listErrorForeground, listWarningForeground } from '@vswork/platform/theme/common/colorRegistry.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IMarker, IMarkerService, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { listErrorForeground, listWarningForeground } from '@/vs/platform/theme/common/colorRegistry.js';
 
 import {
     IWorkbenchContribution,

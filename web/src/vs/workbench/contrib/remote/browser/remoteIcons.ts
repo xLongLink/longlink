@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import * as nls from '@vswork/core/nls.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import * as nls from '@/vs/nls.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
 
 export const getStartedIcon = registerIcon(
     'remote-explorer-get-started',

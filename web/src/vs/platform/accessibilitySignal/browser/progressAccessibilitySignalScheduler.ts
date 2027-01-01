@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
 
 import { AccessibilitySignal, IAccessibilitySignalService } from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
 

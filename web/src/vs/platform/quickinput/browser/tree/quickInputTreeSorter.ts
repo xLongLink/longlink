@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ITreeSorter } from '@vswork/ui/base/tree/tree.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { ITreeSorter } from '@/ui/base/tree/tree.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 
 import { IQuickTreeItem } from '@/vs/platform/quickinput/common/quickInput.js';
 

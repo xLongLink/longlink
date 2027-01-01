@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CharCode } from '@vswork/core/common/charCode.js';
-import { buildReplaceStringWithCasePreserved } from '@vswork/core/common/search.js';
-import * as strings from '@vswork/core/common/strings.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
+import { buildReplaceStringWithCasePreserved } from '@/vs/base/common/search.js';
+import * as strings from '@/vs/base/common/strings.js';
 
 import { IPatternInfo } from '@/vs/workbench/services/search/common/search.js';
 

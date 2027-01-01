@@ -3,31 +3,31 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, addDisposableListener, append, EventType, getWindow, prepend } from '@vswork/core/browser/dom.js';
-import { findOverlayAnchorOf } from '@vswork/core/browser/overlayLayoutElement.js';
-import { CodeWindow, isAuxiliaryWindow } from '@vswork/core/browser/window.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { escapeDoubleQuotes } from '@vswork/core/common/htmlContent.js';
-import { DisposableStore, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { getMediaMime } from '@vswork/core/common/mime.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isNative } from '@vswork/core/common/platform.js';
-import { basename, dirname, isEqual } from '@vswork/core/common/resources.js';
-import { escape } from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IFileDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IModalEditorOptions, IResourceEditorInput } from '@vswork/platform/editor/common/editor.js';
-import { FileChangesEvent, FileChangeType, IFileService } from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { $, addDisposableListener, append, EventType, getWindow, prepend } from '@/vs/base/browser/dom.js';
+import { findOverlayAnchorOf } from '@/vs/base/browser/overlayLayoutElement.js';
+import { CodeWindow, isAuxiliaryWindow } from '@/vs/base/browser/window.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { escapeDoubleQuotes } from '@/vs/base/common/htmlContent.js';
+import { DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { getMediaMime } from '@/vs/base/common/mime.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isNative } from '@/vs/base/common/platform.js';
+import { basename, dirname, isEqual } from '@/vs/base/common/resources.js';
+import { escape } from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { localize } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IModalEditorOptions, IResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
+import { FileChangesEvent, FileChangeType, IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { SideBySideEditor } from '@/vs/workbench/browser/parts/editor/sideBySideEditor.js';
 import {

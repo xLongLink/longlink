@@ -4,20 +4,20 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/base/iconLabel/iconlabel.css';
-import { IMatch } from '@vswork/core/common/filters.js';
+import { IMatch } from '@/vs/base/common/filters.js';
 import {
     Disposable,
     DisposableStore,
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { equals } from '@vswork/core/common/objects.js';
-import { Range } from '@vswork/core/common/range.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as css from '@vswork/core/browser/cssValue.js';
-import * as dom from '@vswork/core/browser/dom.js';
+} from '@/vs/base/common/lifecycle.js';
+import { equals } from '@/vs/base/common/objects.js';
+import { Range } from '@/vs/base/common/range.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as css from '@/vs/base/browser/cssValue.js';
+import * as dom from '@/vs/base/browser/dom.js';
 import { HighlightedLabel } from '@/ui/base/highlightedlabel/highlightedLabel.js';
 import type { IManagedHoverTooltipMarkdownString } from '@/ui/base/hover/hover.js';
 import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';

@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asArray, coalesce } from '@vswork/core/common/arrays.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IProgress } from '@vswork/platform/progress/common/progress.js';
+import { asArray, coalesce } from '@/vs/base/common/arrays.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IProgress } from '@/vs/platform/progress/common/progress.js';
 
 import { DEFAULT_TEXT_SEARCH_PREVIEW_OPTIONS } from '@/vs/workbench/services/search/common/search.js';
 import {

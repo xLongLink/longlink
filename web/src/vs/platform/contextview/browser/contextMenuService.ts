@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IContextMenuDelegate } from '@vswork/core/browser/contextmenu.js';
-import { ModifierKeyEmitter } from '@vswork/core/browser/dom.js';
-import { IAction, Separator } from '@vswork/core/common/actions.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { IContextMenuDelegate } from '@/vs/base/browser/contextmenu.js';
+import { ModifierKeyEmitter } from '@/vs/base/browser/dom.js';
+import { IAction, Separator } from '@/vs/base/common/actions.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 
 import { getFlatContextMenuActions } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
 import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';

@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IRange } from '@vswork/editor/common/core/range.js';
-import { ICodeEditorViewState, IDiffEditorViewState, IEditor, ScrollType } from '@vswork/editor/common/editorCommon.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { ICodeEditorViewState, IDiffEditorViewState, IEditor, ScrollType } from '@/vs/editor/common/editorCommon.js';
 import {
     ITextEditorOptions,
     TextEditorSelectionRevealType,
     TextEditorSelectionSource
-} from '@vswork/platform/editor/common/editor.js';
+} from '@/vs/platform/editor/common/editor.js';
 
 import { isTextEditorViewState } from '@/vs/workbench/common/editor.js';
 

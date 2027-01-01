@@ -5,29 +5,29 @@
 
 import * as assert from 'assert';
 
-import { asPromise, timeout } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { IDefaultAccount } from '@vswork/core/common/defaultAccount.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { IDisposable, ImmortalReference, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { observableValue } from '@vswork/core/common/observable.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { asPromise, timeout } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { IDefaultAccount } from '@/vs/base/common/defaultAccount.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { IDisposable, ImmortalReference, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { observableValue } from '@/vs/base/common/observable.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     ILinkPresentationProvider,
     ILinkPresentationProviderRegistration,
     ILinkPresentationService
-} from '@vswork/platform/dataChannel/common/dataChannel.js';
-import { IDefaultAccountService } from '@vswork/platform/defaultAccount/common/defaultAccount.js';
+} from '@/vs/platform/dataChannel/common/dataChannel.js';
+import { IDefaultAccountService } from '@/vs/platform/defaultAccount/common/defaultAccount.js';
 import {
     FragmentState,
     PullRequestCore,
     PullRequestSnapshot
-} from '@vswork/platform/github/common/githubPullRequestService.js';
-import { GitHubIssue, GitHubRepository } from '@vswork/platform/github/common/githubQueryService.js';
-import { IGitHubClient } from '@vswork/platform/github/common/githubService.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
+} from '@/vs/platform/github/common/githubPullRequestService.js';
+import { GitHubIssue, GitHubRepository } from '@/vs/platform/github/common/githubQueryService.js';
+import { IGitHubClient } from '@/vs/platform/github/common/githubService.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
 
 import { GitHubLinkPresentationContribution } from '@/vs/workbench/contrib/github/browser/githubLinkPresentation.contribution.js';
 import { IWorkbenchGitHubService } from '@/vs/workbench/services/github/common/githubService.js';

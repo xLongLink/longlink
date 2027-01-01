@@ -4,9 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/workbench/contrib/browserView/browser/media/browserWelcome.css';
-import { $ } from '@vswork/core/browser/dom.js';
-import { renderIcon } from '@vswork/ui/base/iconLabel/iconLabels.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
+import { $ } from '@/vs/base/browser/dom.js';
+import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
 
 /**
  * Creates the browser editor's welcome content.

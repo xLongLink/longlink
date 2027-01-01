@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { numberComparator } from '@vswork/core/common/arrays.js';
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
+import { numberComparator } from '@/vs/base/common/arrays.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
 
 import { StringEdit, StringReplacement } from '@/vs/editor/common/core/edits/stringEdit.js';
 import { TextEdit, TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';

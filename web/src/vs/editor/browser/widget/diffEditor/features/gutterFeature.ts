@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addDisposableListener, EventType, h } from '@vswork/core/browser/dom.js';
-import { IMouseWheelEvent } from '@vswork/core/browser/mouseEvent.js';
-import { ActionsOrientation } from '@vswork/ui/base/actionbar/actionbar.js';
-import { HoverPosition } from '@vswork/ui/base/hover/hoverWidget.js';
-import { IBoundarySashes } from '@vswork/ui/base/sash/sash.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { addDisposableListener, EventType, h } from '@/vs/base/browser/dom.js';
+import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
+import { ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
+import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
+import { IBoundarySashes } from '@/ui/base/sash/sash.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     autorunWithStore,
@@ -18,13 +18,13 @@ import {
     IObservable,
     observableFromEvent,
     observableValue
-} from '@vswork/core/common/observable.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { HiddenItemStrategy, MenuWorkbenchToolBar } from '@vswork/platform/actions/browser/toolbar.js';
-import { IMenuService, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { WorkbenchHoverDelegate } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/base/common/observable.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { HiddenItemStrategy, MenuWorkbenchToolBar } from '@/vs/platform/actions/browser/toolbar.js';
+import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { WorkbenchHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { TextEdit } from '@/vs/editor/common/core/edits/textEdit.js';

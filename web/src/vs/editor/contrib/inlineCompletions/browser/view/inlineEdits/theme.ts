@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { assertNever } from '@vswork/core/common/assert.js';
-import { Color } from '@vswork/core/common/color.js';
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
-import { IObservable, observableFromEventOpts } from '@vswork/core/common/observable.js';
-import { localize } from '@vswork/core/nls.js';
+import { assertNever } from '@/vs/base/common/assert.js';
+import { Color } from '@/vs/base/common/color.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
+import { IObservable, observableFromEventOpts } from '@/vs/base/common/observable.js';
+import { localize } from '@/vs/nls.js';
 import {
     buttonBackground,
     buttonForeground,
@@ -18,15 +18,15 @@ import {
     editorHoverBackground,
     editorHoverBorder,
     editorHoverForeground
-} from '@vswork/platform/theme/common/colorRegistry.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
 import {
     asCssVariable,
     ColorIdentifier,
     darken,
     registerColor,
     transparent
-} from '@vswork/platform/theme/common/colorUtils.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/theme/common/colorUtils.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { InlineCompletionEditorType } from '@/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
 import { InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';

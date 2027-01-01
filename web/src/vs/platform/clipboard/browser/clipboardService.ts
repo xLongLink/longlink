@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isSafari, isWebkitWebView } from '@vswork/core/browser/browser.js';
+import { isSafari, isWebkitWebView } from '@/vs/base/browser/browser.js';
 import {
     $,
     addDisposableListener,
@@ -11,14 +11,14 @@ import {
     getActiveWindow,
     isHTMLElement,
     onDidRegisterWindow
-} from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise, DeferredPromise } from '@vswork/core/common/async.js';
-import { onUnexpectedError, toError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { hash } from '@vswork/core/common/hash.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
+} from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise, DeferredPromise } from '@/vs/base/common/async.js';
+import { onUnexpectedError, toError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { hash } from '@/vs/base/common/hash.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
 import { ILogService } from '@/vs/platform/log/common/log.js';

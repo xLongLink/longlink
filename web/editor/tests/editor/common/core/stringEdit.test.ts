@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { ArrayEdit, ArrayReplacement } from '@/vs/editor/common/core/edits/arrayEdit.js';
 import { StringEdit, StringReplacement } from '@/vs/editor/common/core/edits/stringEdit.js';

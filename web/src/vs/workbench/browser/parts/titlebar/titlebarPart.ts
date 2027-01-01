@@ -9,7 +9,7 @@ import {
     getZoomFactor,
     isWCOEnabled,
     onDidChangeFullscreen
-} from '@vswork/core/browser/browser.js';
+} from '@/vs/base/browser/browser.js';
 import {
     $,
     addDisposableListener,
@@ -25,48 +25,48 @@ import {
     isHTMLElement,
     prepend,
     reset
-} from '@vswork/core/browser/dom.js';
-import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { ActionsOrientation, IActionViewItem, prepareActions } from '@vswork/ui/base/actionbar/actionbar.js';
-import { IBaseActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { AnchorAlignment } from '@vswork/ui/base/contextview/contextview.js';
-import { IView } from '@vswork/ui/base/grid/grid.js';
-import { IHoverDelegate } from '@vswork/ui/base/hover/hoverDelegate.js';
-import { createInstantHoverDelegate } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
-import { HoverPosition } from '@vswork/ui/base/hover/hoverWidget.js';
-import { CodeWindow, mainWindow } from '@vswork/core/browser/window.js';
-import { ActionRunner, IAction, Separator } from '@vswork/core/common/actions.js';
-import { Color } from '@vswork/core/common/color.js';
-import { safeIntl } from '@vswork/core/common/date.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
-import { DisposableStore, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { isLinux, isMacintosh, isNative, isWeb, isWindows, platformLocale } from '@vswork/core/common/platform.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { Categories } from '@vswork/platform/action/common/actionCommonCategories.js';
-import { IActionViewItemService } from '@vswork/platform/actions/browser/actionViewItemService.js';
+} from '@/vs/base/browser/dom.js';
+import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { ActionsOrientation, IActionViewItem, prepareActions } from '@/ui/base/actionbar/actionbar.js';
+import { IBaseActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
+import { AnchorAlignment } from '@/ui/base/contextview/contextview.js';
+import { IView } from '@/ui/base/grid/grid.js';
+import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
+import { createInstantHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
+import { CodeWindow, mainWindow } from '@/vs/base/browser/window.js';
+import { ActionRunner, IAction, Separator } from '@/vs/base/common/actions.js';
+import { Color } from '@/vs/base/common/color.js';
+import { safeIntl } from '@/vs/base/common/date.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
+import { DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { isLinux, isMacintosh, isNative, isWeb, isWindows, platformLocale } from '@/vs/base/common/platform.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
+import { IActionViewItemService } from '@/vs/platform/actions/browser/actionViewItemService.js';
 import {
     createActionViewItem,
     fillInActionBarActions
-} from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
+} from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
 import {
     HiddenItemStrategy,
     MenuWorkbenchToolBar,
     WorkbenchToolBar
-} from '@vswork/platform/actions/browser/toolbar.js';
-import { Action2, IMenu, IMenuService, MenuId, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
+} from '@/vs/platform/actions/browser/toolbar.js';
+import { Action2, IMenu, IMenuService, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { IColorTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { IColorTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
 import {
     DEFAULT_CUSTOM_TITLEBAR_HEIGHT,
     getMenuBarVisibility,
@@ -80,7 +80,7 @@ import {
     TitleBarSetting,
     TitlebarStyle,
     WindowControlsStyle
-} from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/window/common/window.js';
 
 import { ACCOUNTS_ACTIVITY_ID } from '@/vs/workbench/common/activity.js';
 import { IsCompactTitleBarContext, TitleBarVisibleContext } from '@/vs/workbench/common/contextkeys.js';

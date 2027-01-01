@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IFilter, matchesFuzzy, matchesFuzzy2 } from '@vswork/core/common/filters.js';
-import * as strings from '@vswork/core/common/strings.js';
+import { IFilter, matchesFuzzy, matchesFuzzy2 } from '@/vs/base/common/filters.js';
+import * as strings from '@/vs/base/common/strings.js';
 
 export class FilterOptions {
     static readonly _filter: IFilter = matchesFuzzy2;

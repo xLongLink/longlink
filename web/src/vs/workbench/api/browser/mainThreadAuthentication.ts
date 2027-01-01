@@ -3,28 +3,28 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise, DeferredPromise, raceTimeout } from '@vswork/core/common/async.js';
-import { CancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableMap } from '@vswork/core/common/lifecycle.js';
-import { fetchAuthorizationServerMetadata, IAuthorizationTokenResponse } from '@vswork/core/common/oauth.js';
-import Severity from '@vswork/core/common/severity.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { IDialogService, IPromptButton } from '@vswork/platform/dialogs/common/dialogs.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
+import { asPromise, DeferredPromise, raceTimeout } from '@/vs/base/common/async.js';
+import { CancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableMap } from '@/vs/base/common/lifecycle.js';
+import { fetchAuthorizationServerMetadata, IAuthorizationTokenResponse } from '@/vs/base/common/oauth.js';
+import Severity from '@/vs/base/common/severity.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { IDialogService, IPromptButton } from '@/vs/platform/dialogs/common/dialogs.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
 import {
     NotificationActionTelemetryId,
     NotificationTelemetryId
-} from '@vswork/platform/notification/common/notificationTelemetry.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
-import { ISecretStorageService } from '@vswork/platform/secrets/common/secrets.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IURLService } from '@vswork/platform/url/common/url.js';
+} from '@/vs/platform/notification/common/notificationTelemetry.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
+import { ISecretStorageService } from '@/vs/platform/secrets/common/secrets.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IURLService } from '@/vs/platform/url/common/url.js';
 
 import { IAuthenticationAccessService } from '@/vs/workbench/services/authentication/browser/authenticationAccessService.js';
 import { getAuthenticationProviderActivationEvent } from '@/vs/workbench/services/authentication/browser/authenticationService.js';

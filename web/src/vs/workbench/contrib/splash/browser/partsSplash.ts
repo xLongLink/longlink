@@ -3,27 +3,27 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isFullscreen, onDidChangeFullscreen } from '@vswork/core/browser/browser.js';
-import * as dom from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Color } from '@vswork/core/common/color.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { DisposableStore, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import * as perf from '@vswork/core/common/performance.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { editorBackground, foreground } from '@vswork/platform/theme/common/colorRegistry.js';
+import { isFullscreen, onDidChangeFullscreen } from '@/vs/base/browser/browser.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Color } from '@/vs/base/common/color.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import * as perf from '@/vs/base/common/performance.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { editorBackground, foreground } from '@/vs/platform/theme/common/colorRegistry.js';
 import {
     activityBarCornerRadius,
     editorAreaCornerRadius,
     primarySideBarCornerRadius,
     secondarySideBarCornerRadius,
     toolsPanelCornerRadius
-} from '@vswork/platform/theme/common/sizeRegistry.js';
-import { ISizeService } from '@vswork/platform/theme/common/sizeService.js';
-import { getThemeTypeSelector, IPartsSplashPartBounds } from '@vswork/platform/theme/common/themeService.js';
-import { TitleBarSetting } from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/theme/common/sizeRegistry.js';
+import { ISizeService } from '@/vs/platform/theme/common/sizeService.js';
+import { getThemeTypeSelector, IPartsSplashPartBounds } from '@/vs/platform/theme/common/themeService.js';
+import { TitleBarSetting } from '@/vs/platform/window/common/window.js';
 
 import { DEFAULT_EDITOR_MIN_DIMENSIONS } from '@/vs/workbench/browser/parts/editor/editor.js';
 import * as themes from '@/vs/workbench/common/theme.js';

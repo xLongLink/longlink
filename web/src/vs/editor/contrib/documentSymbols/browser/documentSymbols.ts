@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { assertType } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { assertType } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
 
 import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
 import { IOutlineModelService } from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';

@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isValidBasename } from '@vswork/core/common/extpath.js';
-import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { IPath, posix, win32 } from '@vswork/core/common/path.js';
-import { OperatingSystem, OS } from '@vswork/core/common/platform.js';
-import { basename } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IPathService, type IResourcePathProvider } from '@vswork/platform/path/common/pathService.js';
-import { getVirtualWorkspaceScheme } from '@vswork/platform/workspace/common/virtualWorkspace.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+import { isValidBasename } from '@/vs/base/common/extpath.js';
+import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { IPath, posix, win32 } from '@/vs/base/common/path.js';
+import { OperatingSystem, OS } from '@/vs/base/common/platform.js';
+import { basename } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IPathService, type IResourcePathProvider } from '@/vs/platform/path/common/pathService.js';
+import { getVirtualWorkspaceScheme } from '@/vs/platform/workspace/common/virtualWorkspace.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 
-export { IPathService } from '@vswork/platform/path/common/pathService.js';
-export type { IResourcePathProvider } from '@vswork/platform/path/common/pathService.js';
+export { IPathService } from '@/vs/platform/path/common/pathService.js';
+export type { IResourcePathProvider } from '@/vs/platform/path/common/pathService.js';
 
 export abstract class AbstractPathService implements IPathService {
     declare readonly _serviceBrand: undefined;

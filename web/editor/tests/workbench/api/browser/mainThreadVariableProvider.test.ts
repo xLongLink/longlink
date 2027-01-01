@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { AsyncIterableProducer } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { AsyncIterableProducer } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { ExtHostNotebookKernelsShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 import { VariablesResult } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';

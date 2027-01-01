@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { mapValues } from '@vswork/core/common/objects.js';
+import { mapValues } from '@/vs/base/common/objects.js';
 
 import { TestResultState } from '@/vs/workbench/contrib/testing/common/testTypes.js';
 

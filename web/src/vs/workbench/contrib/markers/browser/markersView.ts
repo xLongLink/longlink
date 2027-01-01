@@ -3,54 +3,54 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/contrib/markers/browser/media/markers.css';
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { IKeyboardEvent, StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { ActionViewItem } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { IIdentityProvider, IListVirtualDelegate } from '@vswork/ui/base/list/list.js';
-import { ITableContextMenuEvent, ITableEvent } from '@vswork/ui/base/table/table.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { IKeyboardEvent, StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { ActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
+import { IIdentityProvider, IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { ITableContextMenuEvent, ITableEvent } from '@/ui/base/table/table.js';
 import {
     ITreeContextMenuEvent,
     ITreeElement,
     ITreeEvent,
     ITreeNode,
     ITreeRenderer
-} from '@vswork/ui/base/tree/tree.js';
-import { IAction, Separator } from '@vswork/core/common/actions.js';
-import { groupBy } from '@vswork/core/common/arrays.js';
-import { Event, Relay } from '@vswork/core/common/event.js';
-import { IExpression } from '@vswork/core/common/glob.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { deepClone } from '@vswork/core/common/objects.js';
-import { isDefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { fillInMarkersDragData, MarkerTransferData } from '@vswork/platform/dnd/browser/dnd.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ResultKind } from '@vswork/platform/keybinding/common/keybindingResolver.js';
+} from '@/ui/base/tree/tree.js';
+import { IAction, Separator } from '@/vs/base/common/actions.js';
+import { groupBy } from '@/vs/base/common/arrays.js';
+import { Event, Relay } from '@/vs/base/common/event.js';
+import { IExpression } from '@/vs/base/common/glob.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { deepClone } from '@/vs/base/common/objects.js';
+import { isDefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { fillInMarkersDragData, MarkerTransferData } from '@/vs/platform/dnd/browser/dnd.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
 import {
     IListService,
     IOpenEvent,
     IWorkbenchObjectTreeOptions,
     WorkbenchObjectTree
-} from '@vswork/platform/list/browser/listService.js';
-import { IMarkerService, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
-import { IOpenerService, withSelection } from '@vswork/platform/opener/common/opener.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/list/browser/listService.js';
+import { IMarkerService, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
+import { IOpenerService, withSelection } from '@/vs/platform/opener/common/opener.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { registerNavigableContainer } from '@/vs/workbench/browser/actions/widgetNavigationCommands.js';
 import { RangeHighlightDecorations } from '@/vs/workbench/browser/codeeditor.js';

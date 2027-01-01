@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { toUint8 } from '@vswork/core/common/uint.js';
+import { toUint8 } from '@/vs/base/common/uint.js';
 
 import { RGBA8 } from '@/vs/editor/common/core/misc/rgba.js';
 import { Constants, getCharIndex } from '@/vs/editor/browser/viewParts/minimap/minimapCharSheet.js';

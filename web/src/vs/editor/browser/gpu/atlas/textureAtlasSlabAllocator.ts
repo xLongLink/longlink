@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getActiveWindow } from '@vswork/core/browser/dom.js';
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
-import { NKeyMap } from '@vswork/core/common/map.js';
+import { getActiveWindow } from '@/vs/base/browser/dom.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
+import { NKeyMap } from '@/vs/base/common/map.js';
 
 import { ensureNonNullable } from '@/vs/editor/browser/gpu/gpuUtils.js';
 import type { IRasterizedGlyph } from '@/vs/editor/browser/gpu/raster/raster.js';

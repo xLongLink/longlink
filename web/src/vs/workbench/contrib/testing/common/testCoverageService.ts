@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { IObservable, ISettableObservable, observableValue, transaction } from '@vswork/core/common/observable.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { bindContextKey, observableConfigValue } from '@vswork/platform/observable/common/platformObservableUtils.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { IObservable, ISettableObservable, observableValue, transaction } from '@/vs/base/common/observable.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { bindContextKey, observableConfigValue } from '@/vs/platform/observable/common/platformObservableUtils.js';
 
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import { TestingConfigKeys } from '@/vs/workbench/contrib/testing/common/configuration.js';

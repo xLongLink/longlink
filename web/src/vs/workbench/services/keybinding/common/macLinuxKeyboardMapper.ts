@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CharCode } from '@vswork/core/common/charCode.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
 import {
     Chord,
     Keybinding,
@@ -11,7 +11,7 @@ import {
     ResolvedKeybinding,
     ScanCodeChord,
     SingleModifierChord
-} from '@vswork/core/common/keybindings.js';
+} from '@/vs/base/common/keybindings.js';
 import {
     IMMUTABLE_CODE_TO_KEY_CODE,
     IMMUTABLE_KEY_CODE_TO_CODE,
@@ -20,16 +20,16 @@ import {
     KeyCodeUtils,
     ScanCode,
     ScanCodeUtils
-} from '@vswork/core/common/keyCodes.js';
-import { OperatingSystem } from '@vswork/core/common/platform.js';
-import { hasKey } from '@vswork/core/common/types.js';
-import { BaseResolvedKeybinding } from '@vswork/platform/keybinding/common/baseResolvedKeybinding.js';
-import { IKeyboardEvent } from '@vswork/platform/keybinding/common/keybinding.js';
+} from '@/vs/base/common/keyCodes.js';
+import { OperatingSystem } from '@/vs/base/common/platform.js';
+import { hasKey } from '@/vs/base/common/types.js';
+import { BaseResolvedKeybinding } from '@/vs/platform/keybinding/common/baseResolvedKeybinding.js';
+import { IKeyboardEvent } from '@/vs/platform/keybinding/common/keybinding.js';
 import {
     IMacLinuxKeyboardMapping,
     IMacLinuxKeyMapping
-} from '@vswork/platform/keyboardLayout/common/keyboardLayout.js';
-import { IKeyboardMapper } from '@vswork/platform/keyboardLayout/common/keyboardMapper.js';
+} from '@/vs/platform/keyboardLayout/common/keyboardLayout.js';
+import { IKeyboardMapper } from '@/vs/platform/keyboardLayout/common/keyboardMapper.js';
 
 /**
  * A map from character to key codes.

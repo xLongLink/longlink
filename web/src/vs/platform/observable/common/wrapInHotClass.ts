@@ -2,9 +2,9 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { isHotReloadEnabled } from '@vswork/core/common/hotReload.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { autorunWithStore, IObservable } from '@vswork/core/common/observable.js';
+import { isHotReloadEnabled } from '@/vs/base/common/hotReload.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { autorunWithStore, IObservable } from '@/vs/base/common/observable.js';
 
 import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
 import { BrandedService, IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';

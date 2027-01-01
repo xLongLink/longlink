@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { FontInfo } from '@vswork/editor/common/config/fontInfo.js';
+import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';
 
 import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
 import { NotebookDocumentMetadata } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';

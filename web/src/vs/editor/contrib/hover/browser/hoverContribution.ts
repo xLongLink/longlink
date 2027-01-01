@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { editorHoverBorder } from '@vswork/platform/theme/common/colorRegistry.js';
-import { registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { editorHoverBorder } from '@/vs/platform/theme/common/colorRegistry.js';
+import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
 
 import {
     EditorContributionInstantiation,
@@ -36,7 +36,7 @@ import { HoverParticipantRegistry } from '@/vs/editor/contrib/hover/browser/hove
 import { MarkdownHoverParticipant } from '@/vs/editor/contrib/hover/browser/markdownHoverParticipant.js';
 import { MarkerHoverParticipant } from '@/vs/editor/contrib/hover/browser/markerHoverParticipant.js';
 import '@/vs/editor/contrib/hover/browser/hover.css';
-import { AccessibleViewRegistry } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
+import { AccessibleViewRegistry } from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
 
 import { ExtHoverAccessibleView, HoverAccessibilityHelp, HoverAccessibleView } from '@/vs/editor/contrib/hover/browser/hoverAccessibleViews.js';
 

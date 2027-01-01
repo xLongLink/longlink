@@ -3,31 +3,31 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { toError } from '@vswork/core/common/errors.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { extUriBiasedIgnorePathCase } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ResourceFileEdit } from '@vswork/editor/browser/services/bulkEditService.js';
-import { WorkspaceFileEditOptions } from '@vswork/editor/common/languages.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { toError } from '@/vs/base/common/errors.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { extUriBiasedIgnorePathCase } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ResourceFileEdit } from '@/vs/editor/browser/services/bulkEditService.js';
+import { WorkspaceFileEditOptions } from '@/vs/editor/common/languages.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     FileSystemProviderCapabilities,
     IFileContent,
     IFileService,
     IFileStatWithMetadata
-} from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IProgress } from '@vswork/platform/progress/common/progress.js';
+} from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IProgress } from '@/vs/platform/progress/common/progress.js';
 import {
     IUndoRedoService,
     IWorkspaceUndoRedoElement,
     UndoRedoElementType,
     UndoRedoGroup,
     UndoRedoSource
-} from '@vswork/platform/undoRedo/common/undoRedo.js';
+} from '@/vs/platform/undoRedo/common/undoRedo.js';
 
 import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import {

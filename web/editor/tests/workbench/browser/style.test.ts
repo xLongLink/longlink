@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { $, append } from '@vswork/core/browser/dom.js';
-import { renderMarkdown } from '@vswork/core/browser/markdownRenderer.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Color } from '@vswork/core/common/color.js';
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { $, append } from '@/vs/base/browser/dom.js';
+import { renderMarkdown } from '@/vs/base/browser/markdownRenderer.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Color } from '@/vs/base/common/color.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import '@/vs/workbench/browser/media/style.css';
 
 suite('Workbench focus styles', () => {

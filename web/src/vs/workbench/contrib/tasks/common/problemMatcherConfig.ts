@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as Types from '@vswork/core/common/types.js';
+import * as Types from '@/vs/base/common/types.js';
 
 export interface IProblemPattern {
     /**

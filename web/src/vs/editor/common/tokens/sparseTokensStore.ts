@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as arrays from '@vswork/core/common/arrays.js';
+import * as arrays from '@/vs/base/common/arrays.js';
 
 import { IRange, Range } from '@/vs/editor/common/core/range.js';
 import { MetadataConsts } from '@/vs/editor/common/encodedTokenAttributes.js';

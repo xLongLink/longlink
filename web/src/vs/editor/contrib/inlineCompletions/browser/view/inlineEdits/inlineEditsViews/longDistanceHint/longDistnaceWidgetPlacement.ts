@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { derived, IReader } from '@vswork/core/common/observable.js';
+import { derived, IReader } from '@/vs/base/common/observable.js';
 
 import { ObservableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
 import { Size2D } from '@/vs/editor/common/core/2d/size.js';

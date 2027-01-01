@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { PolicyCategory } from '@vswork/core/common/policy.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { PolicyCategory } from '@/vs/base/common/policy.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import {
     Extensions as ConfigurationExtensions,

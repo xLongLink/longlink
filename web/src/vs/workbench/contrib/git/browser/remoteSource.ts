@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 
-import { localize } from '@vswork/core/nls.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
+import { localize } from '@/vs/nls.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
 
 interface PickRemoteSourceOptions {
     title?: string;

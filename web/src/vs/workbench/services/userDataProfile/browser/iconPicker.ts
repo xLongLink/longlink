@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dimension, DisposableResizeObserver, getWindow } from '@vswork/core/browser/dom.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Disposable, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
-import { defaultInputBoxStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
-import { getIconRegistry, IconContribution, IconDefinition } from '@vswork/platform/theme/common/iconRegistry.js';
-import { IProductIconTheme } from '@vswork/platform/theme/common/themeService.js';
+import { Dimension, DisposableResizeObserver, getWindow } from '@/vs/base/browser/dom.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
+import { defaultInputBoxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { getIconRegistry, IconContribution, IconDefinition } from '@/vs/platform/theme/common/iconRegistry.js';
+import { IProductIconTheme } from '@/vs/platform/theme/common/themeService.js';
 
 import { WorkbenchIconSelectBox } from '@/vs/workbench/services/userDataProfile/browser/iconSelectBox.js';
 import '@/vs/workbench/services/userDataProfile/browser/iconPicker.css';

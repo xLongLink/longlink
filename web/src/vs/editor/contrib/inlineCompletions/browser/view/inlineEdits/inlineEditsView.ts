@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $ } from '@vswork/core/browser/dom.js';
-import { equals } from '@vswork/core/common/equals.js';
-import { BugIndicatingError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { $ } from '@/vs/base/browser/dom.js';
+import { equals } from '@/vs/base/common/equals.js';
+import { BugIndicatingError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     derived,
@@ -16,8 +16,8 @@ import {
     IReader,
     mapObservableArrayCached,
     observableValue
-} from '@vswork/core/common/observable.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/base/common/observable.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { ObservableCodeEditor, observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
@@ -61,7 +61,7 @@ import {
 import { InlineEditWithChanges } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditWithChanges.js';
 import { applyEditToModifiedRangeMappings, createReindentEdit } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
 import '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/view.css';
-import { URI } from '@vswork/core/common/uri.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { StringEdit } from '@/vs/editor/common/core/edits/stringEdit.js';
 import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';

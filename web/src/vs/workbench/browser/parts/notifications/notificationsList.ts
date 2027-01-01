@@ -11,19 +11,19 @@ import {
     isAncestorOfActiveElement,
     scheduleAtNextAnimationFrame,
     trackFocus
-} from '@vswork/core/browser/dom.js';
-import { AriaRole } from '@vswork/ui/base/aria/aria.js';
-import { IListAccessibilityProvider, IListOptions } from '@vswork/ui/base/list/listWidget.js';
-import { Disposable, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { assertReturnsAllDefined } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { WorkbenchList } from '@vswork/platform/list/browser/listService.js';
-import { withSeverityPrefix } from '@vswork/platform/notification/common/notification.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+} from '@/vs/base/browser/dom.js';
+import { AriaRole } from '@/ui/base/aria/aria.js';
+import { IListAccessibilityProvider, IListOptions } from '@/ui/base/list/listWidget.js';
+import { Disposable, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { assertReturnsAllDefined } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { WorkbenchList } from '@/vs/platform/list/browser/listService.js';
+import { withSeverityPrefix } from '@/vs/platform/notification/common/notification.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import { NotificationFocusedContext } from '@/vs/workbench/common/contextkeys.js';
 import { INotificationViewItem, NotificationsPosition } from '@/vs/workbench/common/notifications.js';

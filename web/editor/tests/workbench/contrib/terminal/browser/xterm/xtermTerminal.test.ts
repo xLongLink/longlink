@@ -5,25 +5,25 @@
 
 import { deepStrictEqual, ok, strictEqual } from 'assert';
 
-import { importAMDNodeModule } from '@vswork/core/amdX.js';
-import { timeout } from '@vswork/core/common/async.js';
-import { Color, RGBA } from '@vswork/core/common/color.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { ImmortalReference, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { isMacintosh } from '@vswork/core/common/platform.js';
-import { registerTestIframe } from '@vswork/core/tests/browser/testWindow.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IConfigurationChangeEvent } from '@vswork/platform/configuration/common/configuration.js';
-import { ITerminalCommand, TerminalCapability } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import { CommandDetectionCapability } from '@vswork/platform/terminal/common/capabilities/commandDetectionCapability.js';
-import { PartialCommandDetectionCapability } from '@vswork/platform/terminal/common/capabilities/partialCommandDetectionCapability.js';
-import { TerminalCapabilityStore } from '@vswork/platform/terminal/common/capabilities/terminalCapabilityStore.js';
-import { TerminalLocation } from '@vswork/platform/terminal/common/terminal.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { TestColorTheme, TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { importAMDNodeModule } from '@/vs/amdX.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { Color, RGBA } from '@/vs/base/common/color.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { ImmortalReference, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
+import { registerTestIframe } from '@web/editor/tests/core/browser/testWindow.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IConfigurationChangeEvent } from '@/vs/platform/configuration/common/configuration.js';
+import { ITerminalCommand, TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { CommandDetectionCapability } from '@/vs/platform/terminal/common/capabilities/commandDetectionCapability.js';
+import { PartialCommandDetectionCapability } from '@/vs/platform/terminal/common/capabilities/partialCommandDetectionCapability.js';
+import { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+import { TerminalLocation } from '@/vs/platform/terminal/common/terminal.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { TestColorTheme, TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 import type { IDecoration, IDecorationOptions, Terminal } from '@xterm/xterm';
 import { stub } from 'sinon';
 

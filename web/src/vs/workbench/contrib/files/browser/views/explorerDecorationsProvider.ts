@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { toErrorMessage } from '@vswork/core/common/errorMessage.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { listDeemphasizedForeground, listInvalidItemForeground } from '@vswork/platform/theme/common/colorRegistry.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { listDeemphasizedForeground, listInvalidItemForeground } from '@/vs/platform/theme/common/colorRegistry.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IDecorationData, IDecorationsProvider } from '@/vs/workbench/services/decorations/common/decorations.js';
 import { ExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';

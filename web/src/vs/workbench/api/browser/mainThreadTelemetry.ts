@@ -3,24 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
 import {
     ClassifiedEvent,
     IGDPRProperty,
     OmitMetadata,
     StrictPropertyCheck
-} from '@vswork/platform/telemetry/common/gdprTypings.js';
+} from '@/vs/platform/telemetry/common/gdprTypings.js';
 import {
     ITelemetryData,
     ITelemetryService,
     TELEMETRY_OLD_SETTING_ID,
     TELEMETRY_SETTING_ID,
     TelemetryLevel
-} from '@vswork/platform/telemetry/common/telemetry.js';
-import { supportsTelemetry } from '@vswork/platform/telemetry/common/telemetryUtils.js';
+} from '@/vs/platform/telemetry/common/telemetry.js';
+import { supportsTelemetry } from '@/vs/platform/telemetry/common/telemetryUtils.js';
 
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {

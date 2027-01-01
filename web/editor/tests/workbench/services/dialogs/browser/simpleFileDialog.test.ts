@@ -5,35 +5,35 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise, timeout } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { posix, win32 } from '@vswork/core/common/path.js';
-import * as resources from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { AGENT_HOST_SCHEME } from '@vswork/platform/agentHost/common/agentHostUri.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IOpenDialogOptions } from '@vswork/platform/dialogs/common/dialogs.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise, timeout } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { posix, win32 } from '@/vs/base/common/path.js';
+import * as resources from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { AGENT_HOST_SCHEME } from '@/vs/platform/agentHost/common/agentHostUri.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IOpenDialogOptions } from '@/vs/platform/dialogs/common/dialogs.js';
 import {
     createFileSystemProviderError,
     FileSystemProviderErrorCode,
     IFileService,
     IFileStat
-} from '@vswork/platform/files/common/files.js';
-import { FileService } from '@vswork/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '@vswork/platform/files/common/inMemoryFilesystemProvider.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
+} from '@/vs/platform/files/common/files.js';
+import { FileService } from '@/vs/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
 import {
     IQuickInputService,
     IQuickPick,
     IQuickPickItem,
     ItemActivation
-} from '@vswork/platform/quickinput/common/quickInput.js';
-import { TestAccessibilityService } from '@vswork/platform/tests/accessibility/common/testAccessibilityService.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { TestAccessibilityService } from '@web/editor/tests/platform/accessibility/common/testAccessibilityService.js';
 
 import { SimpleFileDialog } from '@/vs/workbench/services/dialogs/browser/simpleFileDialog.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';

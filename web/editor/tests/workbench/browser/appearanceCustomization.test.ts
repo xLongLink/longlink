@@ -5,43 +5,43 @@
 
 import assert from 'assert';
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { IKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { ContextView, ContextViewDOMPosition } from '@vswork/ui/base/contextview/contextview.js';
-import { IMenuStyles, Menu, unthemedMenuStyles } from '@vswork/ui/base/menu/menu.js';
-import { ensureCodeWindow, mainWindow } from '@vswork/core/browser/window.js';
-import { Action, IAction } from '@vswork/core/common/actions.js';
-import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { KeyCodeUtils } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { isMacintosh, isWeb, isWindows } from '@vswork/core/common/platform.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { ContextView, ContextViewDOMPosition } from '@/ui/base/contextview/contextview.js';
+import { IMenuStyles, Menu, unthemedMenuStyles } from '@/ui/base/menu/menu.js';
+import { ensureCodeWindow, mainWindow } from '@/vs/base/browser/window.js';
+import { Action, IAction } from '@/vs/base/common/actions.js';
+import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { KeyCodeUtils } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isMacintosh, isWeb, isWindows } from '@/vs/base/common/platform.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     AccesibleViewContentProvider,
     AccessibleContentProvider,
     AccessibleViewType,
     IAccessibleViewService
-} from '@vswork/platform/accessibility/browser/accessibleView.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextViewDelegate, IContextViewService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { InstantiationService } from '@vswork/platform/instantiation/common/instantiationService.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ResolutionResult, ResultKind } from '@vswork/platform/keybinding/common/keybindingResolver.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { InMemoryStorageService, IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetryUtils.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
-import { TestColorTheme, TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
-import { ColorScheme } from '@vswork/platform/theme/common/theme.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/accessibility/browser/accessibleView.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextViewDelegate, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { InstantiationService } from '@/vs/platform/instantiation/common/instantiationService.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ResolutionResult, ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { InMemoryStorageService, IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { MockContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
+import { TestColorTheme, TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
+import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { AppearanceCustomization } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomization.js';
 import {

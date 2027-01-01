@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { illegalState } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { LinkedList } from '@vswork/core/common/linkedList.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { illegalState } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { LinkedList } from '@/vs/base/common/linkedList.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
 import { SaveReason } from '@/vs/workbench/common/editor.js';

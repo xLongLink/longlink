@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Constants } from '@vswork/core/common/uint.js';
+import { Constants } from '@/vs/base/common/uint.js';
 
 import { FloatHorizontalRange } from '@/vs/editor/browser/view/renderingContext.js';
 import { DomReadingContext } from '@/vs/editor/browser/viewParts/viewLines/domReadingContext.js';

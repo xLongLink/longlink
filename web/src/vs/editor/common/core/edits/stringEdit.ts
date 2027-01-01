@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { commonPrefixLength, commonSuffixLength } from '@vswork/core/common/strings.js';
+import { commonPrefixLength, commonSuffixLength } from '@/vs/base/common/strings.js';
 
 import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
 import { StringText } from '@/vs/editor/common/core/text/abstractText.js';

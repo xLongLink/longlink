@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import '@vswork/platform/hover/browser/hoverService.js';
-import '@vswork/platform/undoRedo/common/undoRedoService.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import '@/vs/platform/hover/browser/hoverService.js';
+import '@/vs/platform/undoRedo/common/undoRedoService.js';
 import '@/vs/editor/browser/services/inlineCompletionsService.js';
 import '@/vs/editor/common/services/languageFeatureDebounce.js';
 import '@/vs/editor/common/services/languageFeaturesService.js';
@@ -13,50 +13,50 @@ import '@/vs/editor/common/services/semanticTokensStylingService.js';
 import '@/vs/editor/standalone/browser/standaloneCodeEditorService.js';
 import '@/vs/editor/standalone/browser/standaloneLayoutService.js';
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { renderAsPlaintext } from '@vswork/core/browser/markdownRenderer.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { renderAsPlaintext } from '@/vs/base/browser/markdownRenderer.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
 import {
     IDefaultAccount,
     IDefaultAccountAuthenticationProvider,
     IPolicyData
-} from '@vswork/core/common/defaultAccount.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event, IValueWithChangeEvent, ValueWithChangeEvent } from '@vswork/core/common/event.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { decodeKeybinding, Keybinding, KeyCodeChord, ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
+} from '@/vs/base/common/defaultAccount.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event, IValueWithChangeEvent, ValueWithChangeEvent } from '@/vs/base/common/event.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { decodeKeybinding, Keybinding, KeyCodeChord, ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
 import {
     combinedDisposable,
     Disposable,
     DisposableStore,
     IDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { isLinux, isMacintosh, OS } from '@vswork/core/common/platform.js';
-import { basename } from '@vswork/core/common/resources.js';
-import Severity from '@vswork/core/common/severity.js';
-import * as strings from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { AccessibilityService } from '@vswork/platform/accessibility/browser/accessibilityService.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
+} from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { isLinux, isMacintosh, OS } from '@/vs/base/common/platform.js';
+import { basename } from '@/vs/base/common/resources.js';
+import Severity from '@/vs/base/common/severity.js';
+import * as strings from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { AccessibilityService } from '@/vs/platform/accessibility/browser/accessibilityService.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
 import {
     AccessibilityModality,
     AccessibilitySignal,
     IAccessibilitySignalService,
     Sound
-} from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { IMenuService } from '@vswork/platform/actions/common/actions.js';
-import { MenuService } from '@vswork/platform/actions/common/menuService.js';
-import { BrowserClipboardService } from '@vswork/platform/clipboard/browser/clipboardService.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
+} from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { IMenuService } from '@/vs/platform/actions/common/actions.js';
+import { MenuService } from '@/vs/platform/actions/common/menuService.js';
+import { BrowserClipboardService } from '@/vs/platform/clipboard/browser/clipboardService.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
 import {
     CommandsRegistry,
     ICommandEvent,
     ICommandHandler,
     ICommandService
-} from '@vswork/platform/commands/common/commands.js';
+} from '@/vs/platform/commands/common/commands.js';
 import {
     ConfigurationTarget,
     IConfigurationChangeEvent,
@@ -65,28 +65,28 @@ import {
     IConfigurationOverrides,
     IConfigurationService,
     IConfigurationValue
-} from '@vswork/platform/configuration/common/configuration.js';
+} from '@/vs/platform/configuration/common/configuration.js';
 import {
     Configuration,
     ConfigurationChangeEvent,
     ConfigurationModel
-} from '@vswork/platform/configuration/common/configurationModels.js';
-import { DefaultConfiguration } from '@vswork/platform/configuration/common/configurations.js';
-import { ContextKeyService } from '@vswork/platform/contextkey/browser/contextKeyService.js';
-import { ContextKeyExpression, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ContextMenuService } from '@vswork/platform/contextview/browser/contextMenuService.js';
+} from '@/vs/platform/configuration/common/configurationModels.js';
+import { DefaultConfiguration } from '@/vs/platform/configuration/common/configurations.js';
+import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
+import { ContextKeyExpression, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ContextMenuService } from '@/vs/platform/contextview/browser/contextMenuService.js';
 import {
     IContextMenuService,
     IContextViewDelegate,
     IContextViewService,
     IOpenContextView
-} from '@vswork/platform/contextview/browser/contextView.js';
-import { ContextViewService } from '@vswork/platform/contextview/browser/contextViewService.js';
-import { IDataChannelService, NullDataChannelService } from '@vswork/platform/dataChannel/common/dataChannel.js';
+} from '@/vs/platform/contextview/browser/contextView.js';
+import { ContextViewService } from '@/vs/platform/contextview/browser/contextViewService.js';
+import { IDataChannelService, NullDataChannelService } from '@/vs/platform/dataChannel/common/dataChannel.js';
 import {
     IDefaultAccountService,
     MANAGED_SETTINGS_FRESHNESS_NOT_REQUIRED
-} from '@vswork/platform/defaultAccount/common/defaultAccount.js';
+} from '@/vs/platform/defaultAccount/common/defaultAccount.js';
 import {
     IConfirmation,
     IConfirmationResult,
@@ -98,48 +98,48 @@ import {
     IPromptResultWithCancel,
     IPromptWithCustomCancel,
     IPromptWithDefaultCancel
-} from '@vswork/platform/dialogs/common/dialogs.js';
+} from '@/vs/platform/dialogs/common/dialogs.js';
 import {
     ExtensionKind,
     IEnvironmentService,
     IExtensionHostDebugParams
-} from '@vswork/platform/environment/common/environment.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
+} from '@/vs/platform/environment/common/environment.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
 import {
     getSingletonServiceDescriptors,
     InstantiationType,
     registerSingleton
-} from '@vswork/platform/instantiation/common/extensions.js';
+} from '@/vs/platform/instantiation/common/extensions.js';
 import {
     createDecorator,
     IInstantiationService,
     ServiceIdentifier
-} from '@vswork/platform/instantiation/common/instantiation.js';
-import { InstantiationService } from '@vswork/platform/instantiation/common/instantiationService.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { AbstractKeybindingService } from '@vswork/platform/keybinding/common/abstractKeybindingService.js';
+} from '@/vs/platform/instantiation/common/instantiation.js';
+import { InstantiationService } from '@/vs/platform/instantiation/common/instantiationService.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { AbstractKeybindingService } from '@/vs/platform/keybinding/common/abstractKeybindingService.js';
 import {
     IKeybindingService,
     IKeyboardEvent,
     KeybindingsSchemaContribution
-} from '@vswork/platform/keybinding/common/keybinding.js';
-import { KeybindingResolver } from '@vswork/platform/keybinding/common/keybindingResolver.js';
-import { IKeybindingItem, KeybindingsRegistry } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { ResolvedKeybindingItem } from '@vswork/platform/keybinding/common/resolvedKeybindingItem.js';
-import { USLayoutResolvedKeybinding } from '@vswork/platform/keybinding/common/usLayoutResolvedKeybinding.js';
+} from '@/vs/platform/keybinding/common/keybinding.js';
+import { KeybindingResolver } from '@/vs/platform/keybinding/common/keybindingResolver.js';
+import { IKeybindingItem, KeybindingsRegistry } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { ResolvedKeybindingItem } from '@/vs/platform/keybinding/common/resolvedKeybindingItem.js';
+import { USLayoutResolvedKeybinding } from '@/vs/platform/keybinding/common/usLayoutResolvedKeybinding.js';
 import {
     IFormatterChangeEvent,
     ILabelService,
     IWorkspaceLabelDecorator,
     ResourceLabelFormatter,
     Verbosity
-} from '@vswork/platform/label/common/label.js';
-import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
-import { IListService, ListService } from '@vswork/platform/list/browser/listService.js';
-import { ConsoleLogger, ILoggerService, ILogService, NullLoggerService } from '@vswork/platform/log/common/log.js';
-import { LogService } from '@vswork/platform/log/common/logService.js';
-import { IMarkerService } from '@vswork/platform/markers/common/markers.js';
-import { MarkerService } from '@vswork/platform/markers/common/markerService.js';
+} from '@/vs/platform/label/common/label.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { IListService, ListService } from '@/vs/platform/list/browser/listService.js';
+import { ConsoleLogger, ILoggerService, ILogService, NullLoggerService } from '@/vs/platform/log/common/log.js';
+import { LogService } from '@/vs/platform/log/common/logService.js';
+import { IMarkerService } from '@/vs/platform/markers/common/markers.js';
+import { MarkerService } from '@/vs/platform/markers/common/markerService.js';
 import {
     INotification,
     INotificationHandle,
@@ -152,8 +152,8 @@ import {
     IStatusMessageOptions,
     NoOpNotification,
     NotificationsFilter
-} from '@vswork/platform/notification/common/notification.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
+} from '@/vs/platform/notification/common/notification.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 import {
     IEditorProgressService,
     IProgress,
@@ -165,13 +165,13 @@ import {
     IProgressService,
     IProgressStep,
     IProgressWindowOptions
-} from '@vswork/platform/progress/common/progress.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
-import { InMemoryStorageService, IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService, TelemetryLevel } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IUserInteractionService } from '@vswork/platform/userInteraction/browser/userInteractionService.js';
-import { UserInteractionService } from '@vswork/platform/userInteraction/browser/userInteractionServiceImpl.js';
-import { IWebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerService.js';
+} from '@/vs/platform/progress/common/progress.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
+import { InMemoryStorageService, IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService, TelemetryLevel } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IUserInteractionService } from '@/vs/platform/userInteraction/browser/userInteractionService.js';
+import { UserInteractionService } from '@/vs/platform/userInteraction/browser/userInteractionServiceImpl.js';
+import { IWebWorkerService } from '@/vs/platform/webWorker/browser/webWorkerService.js';
 import {
     getWorkspaceScope,
     ISingleFolderWorkspaceIdentifier,
@@ -185,13 +185,13 @@ import {
     WorkbenchMode,
     WorkbenchState,
     WorkspaceFolder
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 import {
     IWorkspaceTrustAuthorityMapping,
     IWorkspaceTrustManagementService,
     IWorkspaceTrustTransitionParticipant,
     IWorkspaceTrustUriInfo
-} from '@vswork/platform/workspace/common/workspaceTrust.js';
+} from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import { ICodeEditor, IDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {

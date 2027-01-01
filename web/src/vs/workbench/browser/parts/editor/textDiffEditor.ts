@@ -3,47 +3,47 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dimension } from '@vswork/core/browser/dom.js';
-import { IBoundarySashes } from '@vswork/ui/base/sash/sash.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError, toError } from '@vswork/core/common/errors.js';
-import { deepClone } from '@vswork/core/common/objects.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import { multibyteAwareBtoa } from '@vswork/core/common/strings.js';
-import { assertReturnsDefined, isObject } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ICodeEditor, IDiffEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { DiffEditorWidget } from '@vswork/editor/browser/widget/diffEditor/diffEditorWidget.js';
+import { Dimension } from '@/vs/base/browser/dom.js';
+import { IBoundarySashes } from '@/ui/base/sash/sash.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError, toError } from '@/vs/base/common/errors.js';
+import { deepClone } from '@/vs/base/common/objects.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { multibyteAwareBtoa } from '@/vs/base/common/strings.js';
+import { assertReturnsDefined, isObject } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ICodeEditor, IDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { DiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
 import {
     IDiffEditorOptions,
     IEditorOptions as ICodeEditorOptions
-} from '@vswork/editor/common/config/editorOptions.js';
+} from '@/vs/editor/common/config/editorOptions.js';
 import {
     IDiffEditorModel,
     IDiffEditorViewModel,
     IDiffEditorViewState,
     ScrollType
-} from '@vswork/editor/common/editorCommon.js';
+} from '@/vs/editor/common/editorCommon.js';
 import {
     ITextResourceConfigurationChangeEvent,
     ITextResourceConfigurationService
-} from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { EditorActivation, ITextEditorOptions } from '@vswork/platform/editor/common/editor.js';
+} from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { EditorActivation, ITextEditorOptions } from '@/vs/platform/editor/common/editor.js';
 import {
     ByteSize,
     FileOperationError,
     FileOperationResult,
     IFileService,
     TooLargeFileOperationError
-} from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import {
     createTooLargeFileError,

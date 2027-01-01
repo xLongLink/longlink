@@ -1,10 +1,10 @@
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { TernarySearchTree, UriIterator } from '@vswork/core/common/ternarySearchTree.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { TernarySearchTree, UriIterator } from '@/vs/base/common/ternarySearchTree.js';
 /*---------------------------------------------------------------------------------------------
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { URI } from '@vswork/core/common/uri.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { IFolderQuery } from '@/vs/workbench/services/search/common/search.js';
 

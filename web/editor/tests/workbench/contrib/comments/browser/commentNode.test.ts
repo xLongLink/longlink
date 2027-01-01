@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IRange } from '@vswork/editor/common/core/range.js';
-import { Comment, CommentThread } from '@vswork/editor/common/languages.js';
-import { createCodeEditorServices } from '@vswork/editor/tests/browser/testCodeEditor.js';
-import { IMenuService } from '@vswork/platform/actions/common/actions.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IMarkdownRendererService } from '@vswork/platform/markdown/browser/markdownRenderer.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { Comment, CommentThread } from '@/vs/editor/common/languages.js';
+import { createCodeEditorServices } from '@web/editor/tests/editor/browser/testCodeEditor.js';
+import { IMenuService } from '@/vs/platform/actions/common/actions.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
 
 import { CommentMenus } from '@/vs/workbench/contrib/comments/browser/commentMenus.js';
 import { CommentNode } from '@/vs/workbench/contrib/comments/browser/commentNode.js';

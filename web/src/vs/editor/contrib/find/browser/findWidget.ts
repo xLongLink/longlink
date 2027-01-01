@@ -3,41 +3,41 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { IKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { IMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { alert as alertFn } from '@vswork/ui/base/aria/aria.js';
-import { IContextViewProvider } from '@vswork/ui/base/contextview/contextview.js';
-import { FindInput } from '@vswork/ui/base/findinput/findInput.js';
-import { ReplaceInput } from '@vswork/ui/base/findinput/replaceInput.js';
-import { IMessage as InputBoxMessage } from '@vswork/ui/base/inputbox/inputBox.js';
-import { ISashEvent, IVerticalSashLayoutProvider, Orientation, Sash } from '@vswork/ui/base/sash/sash.js';
-import { Toggle } from '@vswork/ui/base/toggle/toggle.js';
-import { Widget } from '@vswork/ui/base/widget.js';
-import { Delayer, disposableTimeout } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import * as platform from '@vswork/core/common/platform.js';
-import * as strings from '@vswork/core/common/strings.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { IMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { alert as alertFn } from '@/ui/base/aria/aria.js';
+import { IContextViewProvider } from '@/ui/base/contextview/contextview.js';
+import { FindInput } from '@/ui/base/findinput/findInput.js';
+import { ReplaceInput } from '@/ui/base/findinput/replaceInput.js';
+import { IMessage as InputBoxMessage } from '@/ui/base/inputbox/inputBox.js';
+import { ISashEvent, IVerticalSashLayoutProvider, Orientation, Sash } from '@/ui/base/sash/sash.js';
+import { Toggle } from '@/ui/base/toggle/toggle.js';
+import { Widget } from '@/ui/base/widget.js';
+import { Delayer, disposableTimeout } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import * as platform from '@/vs/base/common/platform.js';
+import * as strings from '@/vs/base/common/strings.js';
 import '@/vs/editor/contrib/find/browser/findWidget.css';
-import { HoverStyle, type IHoverLifecycleOptions } from '@vswork/ui/base/hover/hover.js';
-import { IHistory } from '@vswork/core/common/history.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import * as nls from '@vswork/core/nls.js';
-import { AccessibilitySupport, IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
+import { HoverStyle, type IHoverLifecycleOptions } from '@/ui/base/hover/hover.js';
+import { IHistory } from '@/vs/base/common/history.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import * as nls from '@/vs/nls.js';
+import { AccessibilitySupport, IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import {
     ContextScopedFindInput,
     ContextScopedReplaceInput
-} from '@vswork/platform/history/browser/contextScopedHistoryWidget.js';
-import { showHistoryKeybindingHint } from '@vswork/platform/history/browser/historyWidgetKeybindingHint.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { defaultInputBoxStyles, defaultToggleStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
+} from '@/vs/platform/history/browser/contextScopedHistoryWidget.js';
+import { showHistoryKeybindingHint } from '@/vs/platform/history/browser/historyWidgetKeybindingHint.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { defaultInputBoxStyles, defaultToggleStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 import {
     asCssVariable,
     contrastBorder,
@@ -48,10 +48,10 @@ import {
     inputActiveOptionBackground,
     inputActiveOptionBorder,
     inputActiveOptionForeground
-} from '@vswork/platform/theme/common/colorRegistry.js';
-import { registerIcon, widgetClose } from '@vswork/platform/theme/common/iconRegistry.js';
-import { isHighContrast } from '@vswork/platform/theme/common/theme.js';
-import { registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { registerIcon, widgetClose } from '@/vs/platform/theme/common/iconRegistry.js';
+import { isHighContrast } from '@/vs/platform/theme/common/theme.js';
+import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
 
 import {
     ICodeEditor,

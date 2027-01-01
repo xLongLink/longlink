@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
 
 import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
 import { Point } from '@/vs/editor/common/core/2d/point.js';

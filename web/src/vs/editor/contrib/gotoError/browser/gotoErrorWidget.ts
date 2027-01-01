@@ -3,27 +3,27 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import * as aria from '@vswork/ui/base/aria/aria.js';
-import { ScrollableElement } from '@vswork/ui/base/scrollbar/scrollableElement.js';
-import { isNonEmptyArray } from '@vswork/core/common/arrays.js';
-import { Color } from '@vswork/core/common/color.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore, dispose } from '@vswork/core/common/lifecycle.js';
-import { basename } from '@vswork/core/common/resources.js';
-import { ScrollbarVisibility } from '@vswork/core/common/scrollable.js';
-import { splitLines } from '@vswork/core/common/strings.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import * as aria from '@/ui/base/aria/aria.js';
+import { ScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
+import { isNonEmptyArray } from '@/vs/base/common/arrays.js';
+import { Color } from '@/vs/base/common/color.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore, dispose } from '@/vs/base/common/lifecycle.js';
+import { basename } from '@/vs/base/common/resources.js';
+import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
+import { splitLines } from '@/vs/base/common/strings.js';
 import '@/vs/editor/contrib/gotoError/browser/media/gotoErrorWidget.css';
-import { SeverityIcon } from '@vswork/ui/base/severityIcon/severityIcon.js';
-import * as nls from '@vswork/core/nls.js';
-import { getFlatActionBarActions } from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { IMenuService, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { IMarker, IRelatedInformation, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
+import { SeverityIcon } from '@/ui/base/severityIcon/severityIcon.js';
+import * as nls from '@/vs/nls.js';
+import { getFlatActionBarActions } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { IMarker, IRelatedInformation, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 import {
     contrastBorder,
     editorBackground,
@@ -36,8 +36,8 @@ import {
     oneOf,
     registerColor,
     transparent
-} from '@vswork/platform/theme/common/colorRegistry.js';
-import { IColorTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { IColorTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';

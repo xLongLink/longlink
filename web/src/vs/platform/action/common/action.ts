@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI, UriDto } from '@vswork/core/common/uri.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI, UriDto } from '@/vs/base/common/uri.js';
 
 import { ICommandMetadata } from '@/vs/platform/commands/common/commands.js';
 import { ContextKeyExpression } from '@/vs/platform/contextkey/common/contextkey.js';

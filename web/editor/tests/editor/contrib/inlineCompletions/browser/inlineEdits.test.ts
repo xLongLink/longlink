@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { constObservable, observableValue } from '@vswork/core/common/observable.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { TestColorTheme } from '@vswork/platform/tests/theme/common/testThemeService.js';
-import { getColorRegistry } from '@vswork/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { IUserInteractionService } from '@vswork/platform/userInteraction/browser/userInteractionService.js';
+import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { constObservable, observableValue } from '@/vs/base/common/observable.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { TestColorTheme } from '@web/editor/tests/platform/theme/common/testThemeService.js';
+import { getColorRegistry } from '@/vs/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IUserInteractionService } from '@/vs/platform/userInteraction/browser/userInteractionService.js';
 import * as sinon from 'sinon';
 
 import { Position } from '@/vs/editor/common/core/position.js';

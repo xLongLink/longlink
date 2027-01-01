@@ -3,26 +3,26 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { IJSONSchema } from '@vswork/core/common/jsonSchema.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import Severity from '@vswork/core/common/severity.js';
-import * as nls from '@vswork/core/nls.js';
-import { ExtensionKind } from '@vswork/platform/environment/common/environment.js';
-import { EXTENSION_IDENTIFIER_PATTERN } from '@vswork/platform/extensionManagement/common/extensionManagement.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IJSONSchema } from '@/vs/base/common/jsonSchema.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import Severity from '@/vs/base/common/severity.js';
+import * as nls from '@/vs/nls.js';
+import { ExtensionKind } from '@/vs/platform/environment/common/environment.js';
+import { EXTENSION_IDENTIFIER_PATTERN } from '@/vs/platform/extensionManagement/common/extensionManagement.js';
 import {
     IActivationEventsGenerator,
     ImplicitActivationEvents
-} from '@vswork/platform/extensionManagement/common/implicitActivationEvents.js';
+} from '@/vs/platform/extensionManagement/common/implicitActivationEvents.js';
 import {
     EXTENSION_CATEGORIES,
     ExtensionIdentifierSet,
     IExtensionDescription
-} from '@vswork/platform/extensions/common/extensions.js';
-import { allApiProposals } from '@vswork/platform/extensions/common/extensionsApiProposals.js';
-import { Extensions, IJSONContributionRegistry } from '@vswork/platform/jsonschemas/common/jsonContributionRegistry.js';
-import { productSchemaId } from '@vswork/platform/product/common/productService.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/extensions/common/extensions.js';
+import { allApiProposals } from '@/vs/platform/extensions/common/extensionsApiProposals.js';
+import { Extensions, IJSONContributionRegistry } from '@/vs/platform/jsonschemas/common/jsonContributionRegistry.js';
+import { productSchemaId } from '@/vs/platform/product/common/productService.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { IMessage } from '@/vs/workbench/services/extensions/common/extensions.js';
 

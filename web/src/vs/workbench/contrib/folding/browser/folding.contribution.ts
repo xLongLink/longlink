@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import * as nls from '@vswork/core/nls.js';
-import { editorConfigurationBaseNode } from '@vswork/editor/common/config/editorConfigurationSchema.js';
-import { FoldingRangeProvider } from '@vswork/editor/common/languages.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { FoldingController } from '@vswork/editor/contrib/folding/browser/folding.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import * as nls from '@/vs/nls.js';
+import { editorConfigurationBaseNode } from '@/vs/editor/common/config/editorConfigurationSchema.js';
+import { FoldingRangeProvider } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { FoldingController } from '@/vs/editor/contrib/folding/browser/folding.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import {
     IWorkbenchContribution,

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { mainWindow } from '@vswork/core/browser/window.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
 
 import { MainEditorAreaVisibleContext } from '@/vs/workbench/common/contextkeys.js';
 import { EditorInputCapabilities } from '@/vs/workbench/common/editor.js';

@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import * as objects from '@vswork/core/common/objects.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { normalizeVersion, parseVersion } from '@vswork/platform/extensions/common/extensionValidator.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import * as objects from '@/vs/base/common/objects.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { normalizeVersion, parseVersion } from '@/vs/platform/extensions/common/extensionValidator.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
 import { asWebviewUri, webviewGenericCspSource, WebviewRemoteInfo } from '@/vs/workbench/contrib/webview/common/webview.js';

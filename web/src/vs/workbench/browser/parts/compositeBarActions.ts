@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/browser/parts/media/paneCompositePart.css';
-import { DelayedDragHandler } from '@vswork/core/browser/dnd.js';
+import { DelayedDragHandler } from '@/vs/base/browser/dnd.js';
 import {
     $,
     addDisposableListener,
@@ -17,28 +17,28 @@ import {
     getDomNodePagePosition,
     hide,
     show
-} from '@vswork/core/browser/dom.js';
-import { BaseActionViewItem, IActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { HoverStyle } from '@vswork/ui/base/hover/hover.js';
-import { HoverPosition } from '@vswork/ui/base/hover/hoverWidget.js';
-import { Action, IAction, Separator } from '@vswork/core/common/actions.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Color } from '@vswork/core/common/color.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { Action2, IAction2Options } from '@vswork/platform/actions/common/actions.js';
-import { createConfigureKeybindingAction } from '@vswork/platform/actions/common/menuService.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { badgeBackground, badgeForeground, contrastBorder } from '@vswork/platform/theme/common/colorRegistry.js';
-import { IColorTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/base/browser/dom.js';
+import { BaseActionViewItem, IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
+import { HoverStyle } from '@/ui/base/hover/hover.js';
+import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
+import { Action, IAction, Separator } from '@/vs/base/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Color } from '@/vs/base/common/color.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { Action2, IAction2Options } from '@/vs/platform/actions/common/actions.js';
+import { createConfigureKeybindingAction } from '@/vs/platform/actions/common/menuService.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { badgeBackground, badgeForeground, contrastBorder } from '@/vs/platform/theme/common/colorRegistry.js';
+import { IColorTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import { IActivity, IBadge, IconBadge, NumberBadge, ProgressBadge } from '@/vs/workbench/services/activity/common/activity.js';

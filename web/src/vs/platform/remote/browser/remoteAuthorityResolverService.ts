@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { DeferredPromise } from '@vswork/core/common/async.js';
-import * as errors from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { RemoteAuthorities } from '@vswork/core/common/network.js';
-import * as performance from '@vswork/core/common/performance.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { DeferredPromise } from '@/vs/base/common/async.js';
+import * as errors from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { RemoteAuthorities } from '@/vs/base/common/network.js';
+import * as performance from '@/vs/base/common/performance.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { ILogService } from '@/vs/platform/log/common/log.js';
 import { IProductService } from '@/vs/platform/product/common/productService.js';

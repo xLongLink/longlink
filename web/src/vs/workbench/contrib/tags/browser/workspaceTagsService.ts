@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI } from '@vswork/core/common/uri.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IWorkspace, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IWorkspace, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IWorkspaceTagsService, Tags } from '@/vs/workbench/contrib/tags/common/workspaceTags.js';
 

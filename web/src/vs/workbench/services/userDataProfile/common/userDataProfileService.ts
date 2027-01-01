@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DeferredPromise, Promises } from '@vswork/core/common/async.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { equals } from '@vswork/core/common/objects.js';
-import { IUserDataProfile } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
+import { DeferredPromise, Promises } from '@/vs/base/common/async.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { equals } from '@/vs/base/common/objects.js';
+import { IUserDataProfile } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 
 import { DidChangeUserDataProfileEvent, IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 

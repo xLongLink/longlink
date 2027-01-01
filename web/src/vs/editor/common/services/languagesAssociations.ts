@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { parse, ParsedPattern } from '@vswork/core/common/glob.js';
-import { Mimes } from '@vswork/core/common/mime.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { basename, posix } from '@vswork/core/common/path.js';
-import { DataUri } from '@vswork/core/common/resources.js';
-import { endsWithIgnoreCase, equals, startsWithUTF8BOM } from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { parse, ParsedPattern } from '@/vs/base/common/glob.js';
+import { Mimes } from '@/vs/base/common/mime.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { basename, posix } from '@/vs/base/common/path.js';
+import { DataUri } from '@/vs/base/common/resources.js';
+import { endsWithIgnoreCase, equals, startsWithUTF8BOM } from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
 

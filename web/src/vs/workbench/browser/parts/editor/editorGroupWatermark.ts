@@ -3,42 +3,42 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append, clearNode, h } from '@vswork/core/browser/dom.js';
-import { ActionBar, ActionsOrientation } from '@vswork/ui/base/actionbar/actionbar.js';
-import { BaseActionViewItem } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { renderIcon } from '@vswork/ui/base/iconLabel/iconLabels.js';
-import { KeybindingLabel } from '@vswork/ui/base/keybindingLabel/keybindingLabel.js';
-import { Action, IAction } from '@vswork/core/common/actions.js';
-import { coalesce, shuffle } from '@vswork/core/common/arrays.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { isCancellationError } from '@vswork/core/common/errors.js';
-import { ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { isMacintosh, isWeb, OS } from '@vswork/core/common/platform.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
-import { HiddenItemStrategy, MenuWorkbenchToolBar } from '@vswork/platform/actions/browser/toolbar.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { CommandsRegistry, ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { $, append, clearNode, h } from '@/vs/base/browser/dom.js';
+import { ActionBar, ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
+import { BaseActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
+import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
+import { KeybindingLabel } from '@/ui/base/keybindingLabel/keybindingLabel.js';
+import { Action, IAction } from '@/vs/base/common/actions.js';
+import { coalesce, shuffle } from '@/vs/base/common/arrays.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { isCancellationError } from '@/vs/base/common/errors.js';
+import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { isMacintosh, isWeb, OS } from '@/vs/base/common/platform.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
+import { HiddenItemStrategy, MenuWorkbenchToolBar } from '@/vs/platform/actions/browser/toolbar.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ContextKeyExpr,
     ContextKeyExpression,
     IContextKeyService
-} from '@vswork/platform/contextkey/common/contextkey.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
 import {
     IStorageService,
     StorageScope,
     StorageTarget,
     WillSaveStateReason
-} from '@vswork/platform/storage/common/storage.js';
-import { defaultKeybindingLabelStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
-import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/storage/common/storage.js';
+import { defaultKeybindingLabelStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
+import { IWorkspaceContextService, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
 
 interface WatermarkEntry {
     readonly id: string;

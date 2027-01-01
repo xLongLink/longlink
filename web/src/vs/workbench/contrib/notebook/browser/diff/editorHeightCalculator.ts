@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI } from '@vswork/core/common/uri.js';
-import { UnchangedRegion } from '@vswork/editor/browser/widget/diffEditor/diffEditorViewModel.js';
-import { IEditorWorkerService } from '@vswork/editor/common/services/editorWorker.js';
-import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { UnchangedRegion } from '@/vs/editor/browser/widget/diffEditor/diffEditorViewModel.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 
 import { getEditorPadding } from '@/vs/workbench/contrib/notebook/browser/diff/diffCellEditorOptions.js';
 import { HeightOfHiddenLinesRegionInDiffEditor } from '@/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';

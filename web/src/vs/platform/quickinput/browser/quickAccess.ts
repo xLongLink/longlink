@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DeferredPromise } from '@vswork/core/common/async.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, IDisposable, isDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { DeferredPromise } from '@/vs/base/common/async.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, IDisposable, isDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 
 import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';

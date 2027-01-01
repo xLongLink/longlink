@@ -3,34 +3,34 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asCSSUrl } from '@vswork/core/browser/cssValue.js';
-import { Dimension, isMouseEvent } from '@vswork/core/browser/dom.js';
-import { createCSSRule } from '@vswork/core/browser/domStylesheets.js';
-import { GestureEvent } from '@vswork/core/browser/touch.js';
-import { ActionsOrientation } from '@vswork/ui/base/actionbar/actionbar.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { IAction, Separator, SubmenuAction, toAction } from '@vswork/core/common/actions.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { StringSHA1 } from '@vswork/core/common/hash.js';
+import { asCSSUrl } from '@/vs/base/browser/cssValue.js';
+import { Dimension, isMouseEvent } from '@/vs/base/browser/dom.js';
+import { createCSSRule } from '@/vs/base/browser/domStylesheets.js';
+import { GestureEvent } from '@/vs/base/browser/touch.js';
+import { ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { IAction, Separator, SubmenuAction, toAction } from '@/vs/base/common/actions.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { StringSHA1 } from '@/vs/base/common/hash.js';
 import {
     combinedDisposable,
     Disposable,
     DisposableMap,
     DisposableStore,
     IDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { isNative } from '@vswork/core/common/platform.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { hasKey, isString } from '@vswork/core/common/types.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpr, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { IColorTheme } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/base/common/lifecycle.js';
+import { isNative } from '@/vs/base/common/platform.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { hasKey, isString } from '@/vs/base/common/types.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { IColorTheme } from '@/vs/platform/theme/common/themeService.js';
 
 import {
     IViewContainerModel,

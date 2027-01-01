@@ -6,11 +6,11 @@
 import assert from 'assert';
 import { readFileSync } from 'fs';
 
-import { asPromise, Barrier, raceTimeout, timeout } from '@vswork/core/common/async.js';
-import { FileAccess } from '@vswork/core/common/network.js';
-import { join } from '@vswork/core/common/path.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/virtualScheduling/index.js';
+import { asPromise, Barrier, raceTimeout, timeout } from '@/vs/base/common/async.js';
+import { FileAccess } from '@/vs/base/common/network.js';
+import { join } from '@/vs/base/common/path.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/virtualScheduling/index.js';
 
 import { runWebviewScript } from '@web/editor/tests/workbench/contrib/webview/node/webviewScript.js';
 

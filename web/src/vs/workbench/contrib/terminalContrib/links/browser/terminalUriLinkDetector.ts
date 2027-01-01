@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Schemas } from '@vswork/core/common/network.js';
-import { isString } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { LinkComputer } from '@vswork/editor/common/languages/linkComputer.js';
-import { ITerminalBackend, ITerminalLogService } from '@vswork/platform/terminal/common/terminal.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isString } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { LinkComputer } from '@/vs/editor/common/languages/linkComputer.js';
+import { ITerminalBackend, ITerminalLogService } from '@/vs/platform/terminal/common/terminal.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 import type { IBufferLine, Terminal } from '@xterm/xterm';
 
 import { ITerminalProcessManager } from '@/vs/workbench/contrib/terminal/common/terminal.js';

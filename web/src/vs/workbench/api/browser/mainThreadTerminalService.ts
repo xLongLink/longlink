@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise, Promises } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { asPromise, Promises } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import {
     combinedDisposable,
     Disposable,
@@ -12,22 +12,22 @@ import {
     DisposableStore,
     IDisposable,
     MutableDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { OperatingSystem, OS } from '@vswork/core/common/platform.js';
-import { hasKey } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { TerminalCapability } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
+} from '@/vs/base/common/lifecycle.js';
+import { OperatingSystem, OS } from '@/vs/base/common/platform.js';
+import { hasKey } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
 import {
     ISerializableEnvironmentDescriptionMap,
     ISerializableEnvironmentVariableCollection
-} from '@vswork/platform/terminal/common/environmentVariable.js';
+} from '@/vs/platform/terminal/common/environmentVariable.js';
 import {
     deserializeEnvironmentDescriptionMap,
     deserializeEnvironmentVariableCollection,
     serializeEnvironmentVariableCollection
-} from '@vswork/platform/terminal/common/environmentVariableShared.js';
+} from '@/vs/platform/terminal/common/environmentVariableShared.js';
 import {
     IProcessProperty,
     type IProcessPropertyMap,
@@ -40,8 +40,8 @@ import {
     remoteResolverTerminal,
     TerminalExitReason,
     TerminalLocation
-} from '@vswork/platform/terminal/common/terminal.js';
-import { TerminalDataBufferer } from '@vswork/platform/terminal/common/terminalDataBuffering.js';
+} from '@/vs/platform/terminal/common/terminal.js';
+import { TerminalDataBufferer } from '@/vs/platform/terminal/common/terminalDataBuffering.js';
 import { TerminalEditorLocationOptions } from 'vscode';
 
 import {

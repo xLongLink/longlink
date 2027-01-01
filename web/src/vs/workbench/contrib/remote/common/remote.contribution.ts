@@ -3,31 +3,31 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { IJSONSchema } from '@vswork/core/common/jsonSchema.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isWeb, OperatingSystem, OS } from '@vswork/core/common/platform.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { Categories } from '@vswork/platform/action/common/actionCommonCategories.js';
-import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IJSONSchema } from '@/vs/base/common/jsonSchema.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isWeb, OperatingSystem, OS } from '@/vs/base/common/platform.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
+import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
 import {
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { IDialogService, IFileDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IDownloadService } from '@vswork/platform/download/common/download.js';
-import { DownloadServiceChannel } from '@vswork/platform/download/common/downloadIpc.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService, ResourceLabelFormatting } from '@vswork/platform/label/common/label.js';
-import { ILoggerService } from '@vswork/platform/log/common/log.js';
-import { RemoteLoggerChannelClient } from '@vswork/platform/log/common/logIpc.js';
-import product from '@vswork/platform/product/common/product.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { REMOTE_DEFAULT_IF_LOCAL_EXTENSIONS } from '@vswork/platform/remote/common/remote.js';
-import { PersistentConnection } from '@vswork/platform/remote/common/remoteAgentConnection.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IDialogService, IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IDownloadService } from '@/vs/platform/download/common/download.js';
+import { DownloadServiceChannel } from '@/vs/platform/download/common/downloadIpc.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService, ResourceLabelFormatting } from '@/vs/platform/label/common/label.js';
+import { ILoggerService } from '@/vs/platform/log/common/log.js';
+import { RemoteLoggerChannelClient } from '@/vs/platform/log/common/logIpc.js';
+import product from '@/vs/platform/product/common/product.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { REMOTE_DEFAULT_IF_LOCAL_EXTENSIONS } from '@/vs/platform/remote/common/remote.js';
+import { PersistentConnection } from '@/vs/platform/remote/common/remoteAgentConnection.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import {
     IWorkbenchContribution,

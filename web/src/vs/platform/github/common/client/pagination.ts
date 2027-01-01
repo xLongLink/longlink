@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
 
 import { nextLink } from '@/vs/platform/github/common/githubResponse.js';
 import { GitHubRequestError } from '@/vs/platform/github/common/githubTypes.js';

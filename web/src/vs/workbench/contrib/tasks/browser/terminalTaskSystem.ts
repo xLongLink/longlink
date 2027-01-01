@@ -3,42 +3,42 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asArray } from '@vswork/core/common/arrays.js';
-import * as Async from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { isUNC } from '@vswork/core/common/extpath.js';
-import { Disposable, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { LinkedMap, Touch } from '@vswork/core/common/map.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import * as Objects from '@vswork/core/common/objects.js';
-import * as path from '@vswork/core/common/path.js';
-import * as Platform from '@vswork/core/common/platform.js';
-import * as resources from '@vswork/core/common/resources.js';
-import Severity from '@vswork/core/common/severity.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import * as Types from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import * as nls from '@vswork/core/nls.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IMarkerData, IMarkerService, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { IShellLaunchConfig, WaitOnExitValue } from '@vswork/platform/terminal/common/terminal.js';
-import { formatMessageForTerminal } from '@vswork/platform/terminal/common/terminalStrings.js';
-import { serializeVSCodeOscMessage } from '@vswork/platform/terminal/common/xterm/shellIntegrationAddon.js';
+import { asArray } from '@/vs/base/common/arrays.js';
+import * as Async from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { isUNC } from '@/vs/base/common/extpath.js';
+import { Disposable, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { LinkedMap, Touch } from '@/vs/base/common/map.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import * as Objects from '@/vs/base/common/objects.js';
+import * as path from '@/vs/base/common/path.js';
+import * as Platform from '@/vs/base/common/platform.js';
+import * as resources from '@/vs/base/common/resources.js';
+import Severity from '@/vs/base/common/severity.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import * as Types from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import * as nls from '@/vs/nls.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IMarkerData, IMarkerService, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IShellLaunchConfig, WaitOnExitValue } from '@/vs/platform/terminal/common/terminal.js';
+import { formatMessageForTerminal } from '@/vs/platform/terminal/common/terminalStrings.js';
+import { serializeVSCodeOscMessage } from '@/vs/platform/terminal/common/xterm/shellIntegrationAddon.js';
 import {
     IWorkspaceContextService,
     IWorkspaceFolder,
     WorkbenchState
-} from '@vswork/platform/workspace/common/workspace.js';
-import { IWorkspaceTrustManagementService } from '@vswork/platform/workspace/common/workspaceTrust.js';
+} from '@/vs/platform/workspace/common/workspace.js';
+import { IWorkspaceTrustManagementService } from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import { IConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';

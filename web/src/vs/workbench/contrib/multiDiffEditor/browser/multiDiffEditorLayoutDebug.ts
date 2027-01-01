@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { JSONPath } from '@vswork/core/common/json.js';
-import { applyEdits, setProperty } from '@vswork/core/common/jsonEdit.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { autorun, IObservable } from '@vswork/core/common/observable.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { IMultiDiffEditorLayoutDebugState } from '@vswork/editor/browser/widget/multiDiffEditor/multiDiffEditorWidgetImpl.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
+import { JSONPath } from '@/vs/base/common/json.js';
+import { applyEdits, setProperty } from '@/vs/base/common/jsonEdit.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { autorun, IObservable } from '@/vs/base/common/observable.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { IMultiDiffEditorLayoutDebugState } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidgetImpl.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
 
 type JsonValue = null | boolean | number | string | readonly JsonValue[] | object;
 

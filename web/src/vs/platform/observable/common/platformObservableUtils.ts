@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     DebugLocation,
     derivedOpts,
@@ -11,7 +11,7 @@ import {
     IReader,
     observableFromEvent,
     observableFromEventOpts
-} from '@vswork/core/common/observable.js';
+} from '@/vs/base/common/observable.js';
 
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { ContextKeyValue, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';

@@ -3,24 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { builtinExtensionsPath, FileAccess } from '@vswork/core/common/network.js';
-import { isWeb, Language } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { getGalleryExtensionId } from '@vswork/platform/extensionManagement/common/extensionManagementUtil.js';
-import { ITranslations, localizeManifest } from '@vswork/platform/extensionManagement/common/extensionNls.js';
-import { IExtensionResourceLoaderService } from '@vswork/platform/extensionResourceLoader/common/extensionResourceLoader.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { builtinExtensionsPath, FileAccess } from '@/vs/base/common/network.js';
+import { isWeb, Language } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { getGalleryExtensionId } from '@/vs/platform/extensionManagement/common/extensionManagementUtil.js';
+import { ITranslations, localizeManifest } from '@/vs/platform/extensionManagement/common/extensionNls.js';
+import { IExtensionResourceLoaderService } from '@/vs/platform/extensionResourceLoader/common/extensionResourceLoader.js';
 import {
     ExtensionType,
     IBuiltinExtensionsScannerService,
     IExtension,
     IExtensionManifest,
     TargetPlatform
-} from '@vswork/platform/extensions/common/extensions.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/platform/extensions/common/extensions.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 

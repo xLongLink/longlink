@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { IBoundarySashes } from '@vswork/ui/base/sash/sash.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+import { IBoundarySashes } from '@/ui/base/sash/sash.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import {
     Extensions,

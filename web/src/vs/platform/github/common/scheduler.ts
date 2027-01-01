@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { disposableLongTimeout } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { CancellationError } from '@vswork/core/common/errors.js';
-import { DisposableStore, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
+import { disposableLongTimeout } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { CancellationError } from '@/vs/base/common/errors.js';
+import { DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
 
 /** Clock, timer and jitter abstraction for deterministic request scheduling. */
 export interface IRequestScheduler {

@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { matchesScheme } from '@vswork/core/common/network.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
+import { Event } from '@/vs/base/common/event.js';
+import { matchesScheme } from '@/vs/base/common/network.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
 import {
     IOpener,
     IOpenerService,
     OpenExternalOptions,
     OpenInternalOptions
-} from '@vswork/platform/opener/common/opener.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { IURLService } from '@vswork/platform/url/common/url.js';
-import { AbstractURLService } from '@vswork/platform/url/common/urlService.js';
+} from '@/vs/platform/opener/common/opener.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IURLService } from '@/vs/platform/url/common/url.js';
+import { AbstractURLService } from '@/vs/platform/url/common/urlService.js';
 
 import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
 

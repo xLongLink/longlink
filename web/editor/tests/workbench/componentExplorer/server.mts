@@ -6,7 +6,7 @@
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
-import { copyCodicons } from '../../../build/core/codicons.ts';
+import { copyCodicons } from '@web/editor/build/core/codicons.ts';
 
 const root = path.resolve(import.meta.dirname, '../../..');
 const entry = path.join(root, 'fixtures.js');

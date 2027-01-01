@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {

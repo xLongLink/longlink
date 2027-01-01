@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { h } from '@vswork/core/browser/dom.js';
-import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
-import { Action } from '@vswork/core/common/actions.js';
-import { booleanComparator, compareBy, numberComparator, tieBreakComparators } from '@vswork/core/common/arrays.js';
-import { findMaxIdx } from '@vswork/core/common/arraysFind.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { h } from '@/vs/base/browser/dom.js';
+import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
+import { Action } from '@/vs/base/common/actions.js';
+import { booleanComparator, compareBy, numberComparator, tieBreakComparators } from '@/vs/base/common/arrays.js';
+import { findMaxIdx } from '@/vs/base/common/arraysFind.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     autorunHandleChanges,
@@ -21,9 +21,9 @@ import {
     observableSignalFromEvent,
     observableValue,
     recomputeInitiallyAndOnChange
-} from '@vswork/core/common/observable.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
+} from '@/vs/base/common/observable.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
 
 import { EditorLayoutInfo } from '@/vs/editor/common/config/editorOptions.js';
 import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';

@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { URI } from '@/vs/base/common/uri.js';
 import {
     DidUninstallExtensionEvent,
     DidUpdateExtensionMetadata,
@@ -18,9 +18,9 @@ import {
     InstallOptions,
     Metadata,
     UninstallExtensionEvent
-} from '@vswork/platform/extensionManagement/common/extensionManagement.js';
-import { IExtension, IExtensionIdentifier, IExtensionManifest } from '@vswork/platform/extensions/common/extensions.js';
-import { createDecorator, refineServiceDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
+import { IExtension, IExtensionIdentifier, IExtensionManifest } from '@/vs/platform/extensions/common/extensions.js';
+import { createDecorator, refineServiceDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export type DidChangeProfileEvent = { readonly added: ILocalExtension[]; readonly removed: ILocalExtension[] };
 

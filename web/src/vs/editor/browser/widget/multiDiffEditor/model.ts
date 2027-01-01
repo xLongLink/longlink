@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event, IValueWithChangeEvent } from '@vswork/core/common/event.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ContextKeyValue } from '@vswork/platform/contextkey/common/contextkey.js';
+import { Event, IValueWithChangeEvent } from '@/vs/base/common/event.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ContextKeyValue } from '@/vs/platform/contextkey/common/contextkey.js';
 
 import { IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
 import { ITextModel } from '@/vs/editor/common/model.js';

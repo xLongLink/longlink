@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { findLastIdxMonotonous } from '@vswork/core/common/arraysFind.js';
+import { findLastIdxMonotonous } from '@/vs/base/common/arraysFind.js';
 
 import { StringEdit, StringReplacement } from '@/vs/editor/common/core/edits/stringEdit.js';
 import type { TextEdit, TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';

@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { AnchorAlignment } from '@vswork/ui/base/contextview/contextview.js';
-import { DropdownMenuActionViewItem } from '@vswork/ui/base/dropdown/dropdownActionViewItem.js';
-import { IAction, IActionRunner, Separator } from '@vswork/core/common/actions.js';
-import { localize } from '@vswork/core/nls.js';
-import { SuggestController } from '@vswork/editor/contrib/suggest/browser/suggestController.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
+import { IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
+import { AnchorAlignment } from '@/ui/base/contextview/contextview.js';
+import { DropdownMenuActionViewItem } from '@/ui/base/dropdown/dropdownActionViewItem.js';
+import { IAction, IActionRunner, Separator } from '@/vs/base/common/actions.js';
+import { localize } from '@/vs/nls.js';
+import { SuggestController } from '@/vs/editor/contrib/suggest/browser/suggestController.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
 
 import { SuggestEnabledInput } from '@/vs/workbench/contrib/codeEditor/browser/suggestEnabledInput/suggestEnabledInput.js';
 import {

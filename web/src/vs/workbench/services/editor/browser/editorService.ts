@@ -3,50 +3,50 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesce, distinct } from '@vswork/core/common/arrays.js';
-import { asPromise, Promises, timeout } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { indexOfPath } from '@vswork/core/common/extpath.js';
-import { Disposable, DisposableStore, dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap, ResourceSet } from '@vswork/core/common/map.js';
-import { joinPath } from '@vswork/core/common/resources.js';
-import { isUndefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { coalesce, distinct } from '@/vs/base/common/arrays.js';
+import { asPromise, Promises, timeout } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { indexOfPath } from '@/vs/base/common/extpath.js';
+import { Disposable, DisposableStore, dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap, ResourceSet } from '@/vs/base/common/map.js';
+import { joinPath } from '@/vs/base/common/resources.js';
+import { isUndefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
 import {
     ICodeEditor,
     IDiffEditor,
     isCodeEditor,
     isCompositeEditor,
     isDiffEditor
-} from '@vswork/editor/browser/editorBrowser.js';
+} from '@/vs/editor/browser/editorBrowser.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@vswork/platform/configuration/common/configuration.js';
+} from '@/vs/platform/configuration/common/configuration.js';
 import {
     EditorActivation,
     IEditorOptions,
     IResourceEditorInput,
     IResourceEditorInputIdentifier,
     ITextResourceEditorInput
-} from '@vswork/platform/editor/common/editor.js';
+} from '@/vs/platform/editor/common/editor.js';
 import {
     FileChangesEvent,
     FileChangeType,
     FileOperation,
     FileOperationEvent,
     IFileService
-} from '@vswork/platform/files/common/files.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/files/common/files.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 import {
     IWorkspaceTrustRequestService,
     WorkspaceTrustUriResponse
-} from '@vswork/platform/workspace/common/workspaceTrust.js';
+} from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import { EditorServiceImpl, IEditorGroupView } from '@/vs/workbench/browser/parts/editor/editor.js';
 import { EditorsObserver } from '@/vs/workbench/browser/parts/editor/editorsObserver.js';

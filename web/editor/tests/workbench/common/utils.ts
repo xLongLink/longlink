@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { LanguagesRegistry } from '@vswork/editor/common/services/languagesRegistry.js';
+import { LanguagesRegistry } from '@/vs/editor/common/services/languagesRegistry.js';
 
 /**
  * This function is called before test running and also again at the end of test running

@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { isMacintosh } from '@vswork/core/common/platform.js';
-import { PartialExcept } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
+import { PartialExcept } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
 
 import { ICommandHandler } from '@/vs/platform/commands/common/commands.js';
 import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';

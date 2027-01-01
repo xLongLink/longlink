@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { constObservable } from '@vswork/core/common/observable.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { constObservable } from '@/vs/base/common/observable.js';
 import {
     IUserInteractionService,
     MockUserInteractionService
-} from '@vswork/platform/userInteraction/browser/userInteractionService.js';
-import { UserInteractionService } from '@vswork/platform/userInteraction/browser/userInteractionServiceImpl.js';
+} from '@/vs/platform/userInteraction/browser/userInteractionService.js';
+import { UserInteractionService } from '@/vs/platform/userInteraction/browser/userInteractionServiceImpl.js';
 
 export function createFixtureUserInteractionService(
     overrideFocus = true,

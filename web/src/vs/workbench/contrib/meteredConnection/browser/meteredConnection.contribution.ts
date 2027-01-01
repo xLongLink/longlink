@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 import {
     METERED_CONNECTION_SETTING_KEY,
     MeteredConnectionSettingValue
-} from '@vswork/platform/meteredConnection/common/meteredConnection.js';
-import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
+} from '@/vs/platform/meteredConnection/common/meteredConnection.js';
+import { IQuickInputService, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
 
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import { MeteredConnectionStatusContribution } from '@/vs/workbench/contrib/meteredConnection/browser/meteredConnectionStatus.js';
 
-import '@vswork/platform/meteredConnection/common/meteredConnection.config.contribution.js';
+import '@/vs/platform/meteredConnection/common/meteredConnection.config.contribution.js';
 
 registerWorkbenchContribution2(
     MeteredConnectionStatusContribution.ID,

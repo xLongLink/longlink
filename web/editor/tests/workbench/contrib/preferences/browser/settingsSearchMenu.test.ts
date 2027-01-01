@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { Action, Separator } from '@vswork/core/common/actions.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { CodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
+import { Action, Separator } from '@/vs/base/common/actions.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
 
 import { SuggestEnabledInput } from '@/vs/workbench/contrib/codeEditor/browser/suggestEnabledInput/suggestEnabledInput.js';
 import { SettingsSearchFilterDropdownMenuActionViewItem } from '@/vs/workbench/contrib/preferences/browser/settingsSearchMenu.js';

@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { createStyleSheet } from '@vswork/core/browser/domStylesheets.js';
-import { hash } from '@vswork/core/common/hash.js';
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isString } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IExtensionTerminalProfile, ITerminalProfile } from '@vswork/platform/terminal/common/terminal.js';
-import { getIconRegistry } from '@vswork/platform/theme/common/iconRegistry.js';
-import { ColorScheme, isDark } from '@vswork/platform/theme/common/theme.js';
-import { IColorTheme } from '@vswork/platform/theme/common/themeService.js';
+import { createStyleSheet } from '@/vs/base/browser/domStylesheets.js';
+import { hash } from '@/vs/base/common/hash.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isString } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IExtensionTerminalProfile, ITerminalProfile } from '@/vs/platform/terminal/common/terminal.js';
+import { getIconRegistry } from '@/vs/platform/theme/common/iconRegistry.js';
+import { ColorScheme, isDark } from '@/vs/platform/theme/common/theme.js';
+import { IColorTheme } from '@/vs/platform/theme/common/themeService.js';
 
 import { ITerminalProfileResolverService } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import { ansiColorMap } from '@/vs/workbench/contrib/terminal/common/terminalColorRegistry.js';

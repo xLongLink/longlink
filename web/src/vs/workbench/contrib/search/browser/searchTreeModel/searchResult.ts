@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event, PauseableEmitter } from '@vswork/core/common/event.js';
-import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IProgress, IProgressStep } from '@vswork/platform/progress/common/progress.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event, PauseableEmitter } from '@/vs/base/common/event.js';
+import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IProgress, IProgressStep } from '@/vs/platform/progress/common/progress.js';
 
 import {
     IAITextQuery,

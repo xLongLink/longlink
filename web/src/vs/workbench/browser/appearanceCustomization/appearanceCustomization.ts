@@ -3,37 +3,37 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { IMenuContent, IMenuContentDelegate, Menu, MenuContentAction } from '@vswork/ui/base/menu/menu.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { UILabelProvider } from '@vswork/core/common/keybindingLabels.js';
-import { KeyCode, KeyCodeUtils } from '@vswork/core/common/keyCodes.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { IMenuContent, IMenuContentDelegate, Menu, MenuContentAction } from '@/ui/base/menu/menu.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { UILabelProvider } from '@/vs/base/common/keybindingLabels.js';
+import { KeyCode, KeyCodeUtils } from '@/vs/base/common/keyCodes.js';
 import {
     Disposable,
     DisposableStore,
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { isMacintosh, isWeb, isWindows, OperatingSystem } from '@vswork/core/common/platform.js';
-import { localize } from '@vswork/core/nls.js';
+} from '@/vs/base/common/lifecycle.js';
+import { isMacintosh, isWeb, isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
+import { localize } from '@/vs/nls.js';
 import {
     AccessibleContentProvider,
     AccessibleViewProviderId,
     AccessibleViewType,
     IAccessibleViewService
-} from '@vswork/platform/accessibility/browser/accessibleView.js';
-import { AccessibleViewRegistry } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextViewService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ResultKind } from '@vswork/platform/keybinding/common/keybindingResolver.js';
-import { defaultMenuStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/accessibility/browser/accessibleView.js';
+import { AccessibleViewRegistry } from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
+import { defaultMenuStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import {
     AppearanceCustomizationModel,

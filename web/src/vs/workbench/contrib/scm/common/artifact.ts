@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { Command } from '@vswork/editor/common/languages.js';
+import { Event } from '@/vs/base/common/event.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { Command } from '@/vs/editor/common/languages.js';
 
 import { ISCMRepository } from '@/vs/workbench/contrib/scm/common/scm.js';
 

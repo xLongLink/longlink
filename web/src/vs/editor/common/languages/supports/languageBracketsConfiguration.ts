@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CachedFunction } from '@vswork/core/common/cache.js';
-import { RegExpOptions } from '@vswork/core/common/strings.js';
+import { CachedFunction } from '@/vs/base/common/cache.js';
+import { RegExpOptions } from '@/vs/base/common/strings.js';
 
 import { LanguageConfiguration } from '@/vs/editor/common/languages/languageConfiguration.js';
 import { createBracketOrRegExp } from '@/vs/editor/common/languages/supports/richEditBrackets.js';

@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import * as platform from '@vswork/core/common/platform.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import * as platform from '@/vs/base/common/platform.js';
 
 export interface IFullSemanticTokensDto {
     id: number;

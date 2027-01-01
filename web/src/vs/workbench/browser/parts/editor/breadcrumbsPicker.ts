@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { compareFileNames } from '@vswork/core/common/comparers.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { createMatches, FuzzyScore } from '@vswork/core/common/filters.js';
-import * as glob from '@vswork/core/common/glob.js';
-import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { posix, relative } from '@vswork/core/common/path.js';
-import { basename, dirname, isEqual } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { compareFileNames } from '@/vs/base/common/comparers.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { createMatches, FuzzyScore } from '@/vs/base/common/filters.js';
+import * as glob from '@/vs/base/common/glob.js';
+import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { posix, relative } from '@/vs/base/common/path.js';
+import { basename, dirname, isEqual } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
 import '@/vs/workbench/browser/parts/editor/media/breadcrumbscontrol.css';
 import {
     IIdentityProvider,
     IKeyboardNavigationLabelProvider,
     IListVirtualDelegate
-} from '@vswork/ui/base/list/list.js';
-import { IListAccessibilityProvider } from '@vswork/ui/base/list/listWidget.js';
+} from '@/ui/base/list/list.js';
+import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
 import {
     IAsyncDataSource,
     ITreeFilter,
@@ -26,28 +26,28 @@ import {
     ITreeRenderer,
     ITreeSorter,
     TreeVisibility
-} from '@vswork/ui/base/tree/tree.js';
-import { localize } from '@vswork/core/nls.js';
-import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
+} from '@/ui/base/tree/tree.js';
+import { localize } from '@/vs/nls.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
 import {
     FileKind,
     FileSystemProviderCapabilities,
     IFileService,
     IFileStat
-} from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { WorkbenchAsyncDataTree, WorkbenchDataTree } from '@vswork/platform/list/browser/listService.js';
-import { breadcrumbsPickerBackground, widgetBorder } from '@vswork/platform/theme/common/colorRegistry.js';
-import { IFileIconTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { WorkbenchAsyncDataTree, WorkbenchDataTree } from '@/vs/platform/list/browser/listService.js';
+import { breadcrumbsPickerBackground, widgetBorder } from '@/vs/platform/theme/common/colorRegistry.js';
+import { IFileIconTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
 import {
     isWorkspace,
     isWorkspaceFolder,
     IWorkspace,
     IWorkspaceContextService,
     IWorkspaceFolder
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 
 import { IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IOutline, IOutlineComparator } from '@/vs/workbench/services/outline/browser/outline.js';

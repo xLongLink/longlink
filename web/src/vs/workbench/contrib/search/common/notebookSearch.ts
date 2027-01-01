@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { ResourceSet } from '@vswork/core/common/map.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { ResourceSet } from '@/vs/base/common/map.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { ISearchComplete, ISearchProgressItem, ITextQuery } from '@/vs/workbench/services/search/common/search.js';
 

@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 
 import { EXPAND_CELL_OUTPUT_COMMAND_ID, INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { CellContentPart } from '@/vs/workbench/contrib/notebook/browser/view/cellPart.js';

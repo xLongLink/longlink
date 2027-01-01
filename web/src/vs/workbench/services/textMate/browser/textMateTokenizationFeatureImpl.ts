@@ -3,37 +3,37 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { importAMDNodeModule, resolveAmdNodeModulePath } from '@vswork/core/amdX.js';
-import * as domStylesheets from '@vswork/core/browser/domStylesheets.js';
-import { equals as equalArray } from '@vswork/core/common/arrays.js';
-import { Color } from '@vswork/core/common/color.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { FileAccess, nodeModulesAsarUnpackedPath, nodeModulesPath } from '@vswork/core/common/network.js';
-import { IObservable, observableFromEvent } from '@vswork/core/common/observable.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import * as resources from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { StandardTokenType } from '@vswork/editor/common/encodedTokenAttributes.js';
+import { importAMDNodeModule, resolveAmdNodeModulePath } from '@/vs/amdX.js';
+import * as domStylesheets from '@/vs/base/browser/domStylesheets.js';
+import { equals as equalArray } from '@/vs/base/common/arrays.js';
+import { Color } from '@/vs/base/common/color.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { FileAccess, nodeModulesAsarUnpackedPath, nodeModulesPath } from '@/vs/base/common/network.js';
+import { IObservable, observableFromEvent } from '@/vs/base/common/observable.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import * as resources from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
 import {
     ITokenizationSupport,
     LazyTokenizationSupport,
     TokenizationRegistry
-} from '@vswork/editor/common/languages.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
+} from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
 import {
     generateTokensCSSForColorMap,
     generateTokensCSSForFontMap
-} from '@vswork/editor/common/languages/supports/tokenization.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IExtensionResourceLoaderService } from '@vswork/platform/extensionResourceLoader/common/extensionResourceLoader.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { IProgressService, ProgressLocation } from '@vswork/platform/progress/common/progress.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IFontTokenOptions } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/editor/common/languages/supports/tokenization.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IExtensionResourceLoaderService } from '@/vs/platform/extensionResourceLoader/common/extensionResourceLoader.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IProgressService, ProgressLocation } from '@/vs/platform/progress/common/progress.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IFontTokenOptions } from '@/vs/platform/theme/common/themeService.js';
 import type { IGrammar, IOnigLib, IRawTheme } from 'vscode-textmate';
 
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';

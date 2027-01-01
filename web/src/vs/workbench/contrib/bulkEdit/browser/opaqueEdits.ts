@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { isObject } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ResourceEdit } from '@vswork/editor/browser/services/bulkEditService.js';
-import { ICustomEdit, WorkspaceEditMetadata } from '@vswork/editor/common/languages.js';
-import { IProgress } from '@vswork/platform/progress/common/progress.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { isObject } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ResourceEdit } from '@/vs/editor/browser/services/bulkEditService.js';
+import { ICustomEdit, WorkspaceEditMetadata } from '@/vs/editor/common/languages.js';
+import { IProgress } from '@/vs/platform/progress/common/progress.js';
 import {
     IUndoRedoService,
     UndoRedoElementType,
     UndoRedoGroup,
     UndoRedoSource
-} from '@vswork/platform/undoRedo/common/undoRedo.js';
+} from '@/vs/platform/undoRedo/common/undoRedo.js';
 
 export class ResourceAttachmentEdit extends ResourceEdit implements ICustomEdit {
     static is(candidate: unknown): candidate is ICustomEdit {

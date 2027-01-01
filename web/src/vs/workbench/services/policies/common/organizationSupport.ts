@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { localize } from '@vswork/core/nls.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
+import { localize } from '@/vs/nls.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 
 /**
  * Label for actions that open the organization's support page. The page may not be a contact form,

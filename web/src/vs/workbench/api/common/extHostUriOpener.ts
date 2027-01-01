@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import * as languages from '@vswork/editor/common/languages.js';
-import { ViewColumn } from '@vswork/platform/editor/common/editor.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { ViewColumn } from '@/vs/platform/editor/common/editor.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
 import type * as vscode from 'vscode';
 
 import {

@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isNumber, isObject } from '@vswork/core/common/types.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { isNumber, isObject } from '@/vs/base/common/types.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { IEditorSerializer } from '@/vs/workbench/common/editor.js';
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';

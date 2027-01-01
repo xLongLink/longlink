@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type { ILanguageExtensionPoint } from '@vswork/editor/common/languages/language.js';
+import type { ILanguageExtensionPoint } from '@/vs/editor/common/languages/language.js';
 
 import type { ITMSyntaxExtensionPoint } from '@/vs/workbench/services/textMate/common/TMGrammars.js';
 

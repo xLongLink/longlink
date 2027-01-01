@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
 
 import { Position } from '@/vs/editor/common/core/position.js';
 import { USUAL_WORD_SEPARATORS } from '@/vs/editor/common/core/wordHelper.js';

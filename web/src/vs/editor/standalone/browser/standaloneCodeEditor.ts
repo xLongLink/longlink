@@ -3,33 +3,33 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as aria from '@vswork/ui/base/aria/aria.js';
-import { setBaseLayerHoverDelegate } from '@vswork/ui/base/hover/hoverDelegate2.js';
-import { setHoverDelegateFactory } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Disposable, DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { IAccessibilitySignalService } from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { IMenuItem, MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { CommandsRegistry, ICommandHandler, ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import * as aria from '@/ui/base/aria/aria.js';
+import { setBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
+import { setHoverDelegateFactory } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Disposable, DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IAccessibilitySignalService } from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { IMenuItem, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { CommandsRegistry, ICommandHandler, ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ContextKeyExpr,
     ContextKeyValue,
     IContextKey,
     IContextKeyService
-} from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IHoverService, WorkbenchHoverDelegate } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { IMarkdownRendererService } from '@vswork/platform/markdown/browser/markdownRenderer.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { IEditorProgressService } from '@vswork/platform/progress/common/progress.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { IUserInteractionService } from '@vswork/platform/userInteraction/browser/userInteractionService.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IHoverService, WorkbenchHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IEditorProgressService } from '@/vs/platform/progress/common/progress.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IUserInteractionService } from '@/vs/platform/userInteraction/browser/userInteractionService.js';
 
 import { IEditorConstructionOptions } from '@/vs/editor/browser/config/editorConfiguration.js';
 import { ICodeEditor, IDiffEditor, IDiffEditorConstructionOptions } from '@/vs/editor/browser/editorBrowser.js';

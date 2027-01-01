@@ -1,14 +1,14 @@
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
 /*---------------------------------------------------------------------------------------------
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceSet } from '@vswork/core/common/map.js';
-import { ReadableStreamEvents } from '@vswork/core/common/stream.js';
-import { TernarySearchTree } from '@vswork/core/common/ternarySearchTree.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceSet } from '@/vs/base/common/map.js';
+import { ReadableStreamEvents } from '@/vs/base/common/stream.js';
+import { TernarySearchTree } from '@/vs/base/common/ternarySearchTree.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import {
     FileSystemProviderCapabilities,

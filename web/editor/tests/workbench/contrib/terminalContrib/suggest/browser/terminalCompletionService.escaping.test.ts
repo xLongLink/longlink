@@ -5,13 +5,13 @@
 
 import { strictEqual } from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     GeneralShellType,
     PosixShellType,
     TerminalShellType,
     WindowsShellType
-} from '@vswork/platform/terminal/common/terminal.js';
+} from '@/vs/platform/terminal/common/terminal.js';
 
 import { escapeTerminalCompletionLabel } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.js';
 

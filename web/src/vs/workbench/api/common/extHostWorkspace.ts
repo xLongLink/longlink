@@ -3,31 +3,31 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { delta as arrayDelta, mapArrayOrNot } from '@vswork/core/common/arrays.js';
-import { AsyncIterableProducer, Barrier } from '@vswork/core/common/async.js';
-import { bufferToStream, readableToBuffer, VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { AsyncEmitter, Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { revive } from '@vswork/core/common/marshalling.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { Counter } from '@vswork/core/common/numbers.js';
-import { basename, basenameOrAuthority, dirname, ExtUri, relativePath } from '@vswork/core/common/resources.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import { consumeStream } from '@vswork/core/common/stream.js';
-import { compare } from '@vswork/core/common/strings.js';
-import { TernarySearchTree } from '@vswork/core/common/ternarySearchTree.js';
-import { isUriComponents, URI, UriComponents } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ExtensionIdentifier, IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { FileSystemProviderCapabilities } from '@vswork/platform/files/common/files.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { Severity } from '@vswork/platform/notification/common/notification.js';
-import { AuthInfo, Credentials } from '@vswork/platform/request/common/request.js';
-import { EditSessionIdentityMatch } from '@vswork/platform/workspace/common/editSessions.js';
-import { WorkbenchMode, Workspace, WorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
+import { delta as arrayDelta, mapArrayOrNot } from '@/vs/base/common/arrays.js';
+import { AsyncIterableProducer, Barrier } from '@/vs/base/common/async.js';
+import { bufferToStream, readableToBuffer, VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { AsyncEmitter, Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { revive } from '@/vs/base/common/marshalling.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { Counter } from '@/vs/base/common/numbers.js';
+import { basename, basenameOrAuthority, dirname, ExtUri, relativePath } from '@/vs/base/common/resources.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { consumeStream } from '@/vs/base/common/stream.js';
+import { compare } from '@/vs/base/common/strings.js';
+import { TernarySearchTree } from '@/vs/base/common/ternarySearchTree.js';
+import { isUriComponents, URI, UriComponents } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ExtensionIdentifier, IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { FileSystemProviderCapabilities } from '@/vs/platform/files/common/files.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { Severity } from '@/vs/platform/notification/common/notification.js';
+import { AuthInfo, Credentials } from '@/vs/platform/request/common/request.js';
+import { EditSessionIdentityMatch } from '@/vs/platform/workspace/common/editSessions.js';
+import { WorkbenchMode, Workspace, WorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
 import type * as vscode from 'vscode';
 
 import {

@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { localize } from '@vswork/core/nls.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { localize } from '@/vs/nls.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
 
 import { EditorInputCapabilities, GroupIdentifier } from '@/vs/workbench/common/editor.js';
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';

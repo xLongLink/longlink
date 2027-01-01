@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ContextKeyExpr, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
+import { ContextKeyExpr, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
 
 import { InEditorZenModeContext, MenuBarVisibleContext } from '@/vs/workbench/common/contextkeys.js';
 

@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { $ } from '@vswork/core/browser/dom.js';
-import { EventType as TouchEventType } from '@vswork/core/browser/touch.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise, timeout } from '@vswork/core/common/async.js';
-import { Event } from '@vswork/core/common/event.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IHoverService, WorkbenchHoverDelegate } from '@vswork/platform/hover/browser/hover.js';
-import { HoverService } from '@vswork/platform/hover/browser/hoverService.js';
-import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
+import { $ } from '@/vs/base/browser/dom.js';
+import { EventType as TouchEventType } from '@/vs/base/browser/touch.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise, timeout } from '@/vs/base/common/async.js';
+import { Event } from '@/vs/base/common/event.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IHoverService, WorkbenchHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
+import { HoverService } from '@/vs/platform/hover/browser/hoverService.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
 
 import { StatusbarEntryItem } from '@/vs/workbench/browser/parts/statusbar/statusbarItem.js';
 import {

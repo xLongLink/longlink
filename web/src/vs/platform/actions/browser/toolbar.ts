@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addDisposableListener, getWindow } from '@vswork/core/browser/dom.js';
-import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { IToolBarOptions, ToggleMenuAction, ToolBar } from '@vswork/ui/base/toolbar/toolbar.js';
+import { addDisposableListener, getWindow } from '@/vs/base/browser/dom.js';
+import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { IToolBarOptions, ToggleMenuAction, ToolBar } from '@/ui/base/toolbar/toolbar.js';
 import {
     IAction,
     Separator,
@@ -13,14 +13,14 @@ import {
     toAction,
     WorkbenchActionExecutedClassification,
     WorkbenchActionExecutedEvent
-} from '@vswork/core/common/actions.js';
-import { coalesceInPlace } from '@vswork/core/common/arrays.js';
-import { intersection } from '@vswork/core/common/collections.js';
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
+} from '@/vs/base/common/actions.js';
+import { coalesceInPlace } from '@/vs/base/common/arrays.js';
+import { intersection } from '@/vs/base/common/collections.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
 
 import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';

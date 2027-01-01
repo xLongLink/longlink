@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ObjectTree } from '@vswork/ui/base/tree/objectTree.js';
-import { ITreeElement } from '@vswork/ui/base/tree/tree.js';
-import { FuzzyScore } from '@vswork/core/common/filters.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { StructuralDiffClassification, StructuralDiffNode, SymbolKind } from '@vswork/editor/common/languages.js';
-import { getListStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
+import { ObjectTree } from '@/ui/base/tree/objectTree.js';
+import { ITreeElement } from '@/ui/base/tree/tree.js';
+import { FuzzyScore } from '@/vs/base/common/filters.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { StructuralDiffClassification, StructuralDiffNode, SymbolKind } from '@/vs/editor/common/languages.js';
+import { getListStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 
 import { SCMStructuralDiffRenderer } from '@/vs/workbench/contrib/scm/browser/scmStructuralDiffRenderer.js';
 import { ISCMResource } from '@/vs/workbench/contrib/scm/common/scm.js';

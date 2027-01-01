@@ -2,7 +2,7 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { ThemeIcon } from '@vswork/core/common/themables.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
 
 import { Command } from '@/vs/editor/common/languages.js';
 

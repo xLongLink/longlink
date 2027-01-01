@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { arrayInsert } from '@vswork/core/common/arrays.js';
+import { arrayInsert } from '@/vs/base/common/arrays.js';
 
 /**
  * An array that avoids being sparse by always

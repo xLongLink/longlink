@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/editor/browser/viewParts/editorViewGpu/editorViewGpu.css';
-import { resolveAmdNodeModulePath } from '@vswork/core/amdX.js';
+import { resolveAmdNodeModulePath } from '@/vs/amdX.js';
 import {
     addDisposableListener,
     EventType,
@@ -12,23 +12,23 @@ import {
     getWindow,
     onDidUnregisterWindow,
     WindowIntervalTimer
-} from '@vswork/core/browser/dom.js';
-import { createFastDomNode, type FastDomNode } from '@vswork/core/browser/fastDomNode.js';
-import { equals } from '@vswork/core/common/arrays.js';
-import { Color } from '@vswork/core/common/color.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, type Event } from '@vswork/core/common/event.js';
-import { type IDisposable, markAsSingleton, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+} from '@/vs/base/browser/dom.js';
+import { createFastDomNode, type FastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { Color } from '@/vs/base/common/color.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, type Event } from '@/vs/base/common/event.js';
+import { type IDisposable, markAsSingleton, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     editorBackground,
     editorForeground,
     editorInactiveSelection,
     editorSelectionBackground,
     editorSelectionForeground
-} from '@vswork/platform/theme/common/colorRegistry.js';
-import { isHighContrast } from '@vswork/platform/theme/common/theme.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { isHighContrast } from '@/vs/platform/theme/common/theme.js';
 
 import {
     EditorFontLigatures,

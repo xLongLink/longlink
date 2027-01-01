@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { raceTimeout } from '@vswork/core/common/async.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { LcsDiff, StringDiffSequence } from '@vswork/core/common/diff/diff.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import type { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { CommandsRegistry, ICommandService } from '@vswork/platform/commands/common/commands.js';
+import { raceTimeout } from '@/vs/base/common/async.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { LcsDiff, StringDiffSequence } from '@/vs/base/common/diff/diff.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import type { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
 
 import type { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';

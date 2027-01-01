@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IObservable, observableValue } from '@vswork/core/common/observable.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { IObservable, observableValue } from '@/vs/base/common/observable.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { Position } from '@/vs/editor/common/core/position.js';
 import { Range } from '@/vs/editor/common/core/range.js';

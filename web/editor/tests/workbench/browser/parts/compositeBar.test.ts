@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { IContextMenuDelegate } from '@vswork/core/browser/contextmenu.js';
-import { $, append, Dimension } from '@vswork/core/browser/dom.js';
-import { ActionsOrientation } from '@vswork/ui/base/actionbar/actionbar.js';
-import { HoverPosition } from '@vswork/ui/base/hover/hoverWidget.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { IAction, toAction } from '@vswork/core/common/actions.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
+import { IContextMenuDelegate } from '@/vs/base/browser/contextmenu.js';
+import { $, append, Dimension } from '@/vs/base/browser/dom.js';
+import { ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
+import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { IAction, toAction } from '@/vs/base/common/actions.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
 
 import { ActivitybarPart } from '@/vs/workbench/browser/parts/activitybar/activitybarPart.js';
 import { CompositeBar, ICompositeBarOptions } from '@/vs/workbench/browser/parts/compositeBar.js';
 import { CompositeBarAction } from '@/vs/workbench/browser/parts/compositeBarActions.js';
 import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
-import '@vswork/ui/base/codicons/codiconStyles.js';
+import '@/ui/base/codicons/codiconStyles.js';
 import '@/vs/workbench/browser/media/floatingPanels.css';
 import '@/vs/workbench/browser/parts/activitybar/media/activityaction.css';
 import '@/vs/workbench/browser/parts/activitybar/media/activitybarpart.css';

@@ -6,10 +6,10 @@
 import {
     AccessibilitySignalService,
     IAccessibilitySignalService
-} from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { wrapInReloadableClass0 } from '@vswork/platform/observable/common/wrapInReloadableClass.js';
+} from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { wrapInReloadableClass0 } from '@/vs/platform/observable/common/wrapInReloadableClass.js';
 
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import { ShowAccessibilityAnnouncementHelp, ShowSignalSoundHelp } from '@/vs/workbench/contrib/accessibilitySignals/browser/commands.js';

@@ -3,49 +3,49 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getActiveWindow, isDragEvent, triggerDownload } from '@vswork/core/browser/dom.js';
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { Limiter, Promises, RunOnceWorker } from '@vswork/core/common/async.js';
-import { newWriteableBufferStream, VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { canceled, handleAsync, onUnexpectedError, toError } from '@vswork/core/common/errors.js';
-import { createSingleCallFunction } from '@vswork/core/common/functional.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { FileAccess, Schemas } from '@vswork/core/common/network.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { basename, dirname, joinPath } from '@vswork/core/common/resources.js';
-import { listenStream } from '@vswork/core/common/stream.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ResourceFileEdit } from '@vswork/editor/browser/services/bulkEditService.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { getActiveWindow, isDragEvent, triggerDownload } from '@/vs/base/browser/dom.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { Limiter, Promises, RunOnceWorker } from '@/vs/base/common/async.js';
+import { newWriteableBufferStream, VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { canceled, handleAsync, onUnexpectedError, toError } from '@/vs/base/common/errors.js';
+import { createSingleCallFunction } from '@/vs/base/common/functional.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { FileAccess, Schemas } from '@/vs/base/common/network.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { basename, dirname, joinPath } from '@/vs/base/common/resources.js';
+import { listenStream } from '@/vs/base/common/stream.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ResourceFileEdit } from '@/vs/editor/browser/services/bulkEditService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     getFileNamesMessage,
     IConfirmation,
     IDialogService,
     IFileDialogService,
     IPromptButton
-} from '@vswork/platform/dialogs/common/dialogs.js';
-import { extractEditorsAndFilesDropData } from '@vswork/platform/dnd/browser/dnd.js';
-import { WebFileSystemAccess } from '@vswork/platform/files/browser/webFileSystemAccess.js';
+} from '@/vs/platform/dialogs/common/dialogs.js';
+import { extractEditorsAndFilesDropData } from '@/vs/platform/dnd/browser/dnd.js';
+import { WebFileSystemAccess } from '@/vs/platform/files/browser/webFileSystemAccess.js';
 import {
     ByteSize,
     FileSystemProviderCapabilities,
     IFileService,
     IFileStat,
     IFileStatWithMetadata
-} from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
+} from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
 import {
     IProgress,
     IProgressService,
     IProgressStep,
     ProgressLocation
-} from '@vswork/platform/progress/common/progress.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/progress/common/progress.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';

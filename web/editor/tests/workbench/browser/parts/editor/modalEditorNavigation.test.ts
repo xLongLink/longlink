@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IModalEditorNavigation, IModalEditorPartOptions } from '@vswork/platform/editor/common/editor.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IModalEditorNavigation, IModalEditorPartOptions } from '@/vs/platform/editor/common/editor.js';
 
 /**
  * Simple test harness that mimics the ModalEditorPartImpl navigation behavior

@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asArray, isNonEmptyArray } from '@vswork/core/common/arrays.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError, onUnexpectedExternalError } from '@vswork/core/common/errors.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { IDisposable, IReference } from '@vswork/core/common/lifecycle.js';
-import { LinkedList } from '@vswork/core/common/linkedList.js';
-import { assertType } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { asArray, isNonEmptyArray } from '@/vs/base/common/arrays.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError, onUnexpectedExternalError } from '@/vs/base/common/errors.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { IDisposable, IReference } from '@/vs/base/common/lifecycle.js';
+import { LinkedList } from '@/vs/base/common/linkedList.js';
+import { assertType } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
 import {
     AccessibilitySignal,
     IAccessibilitySignalService
-} from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { ExtensionIdentifierSet } from '@vswork/platform/extensions/common/extensions.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IProgress } from '@vswork/platform/progress/common/progress.js';
+} from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { ExtensionIdentifierSet } from '@/vs/platform/extensions/common/extensions.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IProgress } from '@/vs/platform/progress/common/progress.js';
 
 import { IActiveCodeEditor, isCodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';

@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { toFormattedString } from '@vswork/core/common/jsonFormatter.js';
-import { IExtUri } from '@vswork/core/common/resources.js';
-import { trim } from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
+import { toFormattedString } from '@/vs/base/common/jsonFormatter.js';
+import { IExtUri } from '@/vs/base/common/resources.js';
+import { trim } from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
 
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';

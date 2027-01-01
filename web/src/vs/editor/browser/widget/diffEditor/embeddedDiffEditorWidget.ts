@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as objects from '@vswork/core/common/objects.js';
-import { IAccessibilitySignalService } from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IEditorProgressService } from '@vswork/platform/progress/common/progress.js';
+import * as objects from '@/vs/base/common/objects.js';
+import { IAccessibilitySignalService } from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IEditorProgressService } from '@/vs/platform/progress/common/progress.js';
 
 import { ConfigurationChangedEvent, IDiffEditorOptions, IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
 import { ICodeEditor, IDiffEditorConstructionOptions } from '@/vs/editor/browser/editorBrowser.js';

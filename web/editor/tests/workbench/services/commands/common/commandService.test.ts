@@ -4,11 +4,11 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { InstantiationService } from '@vswork/platform/instantiation/common/instantiationService.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { InstantiationService } from '@/vs/platform/instantiation/common/instantiationService.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
 
 import { CommandService } from '@/vs/workbench/services/commands/common/commandService.js';
 import { NullExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';

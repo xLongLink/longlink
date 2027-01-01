@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IReference } from '@vswork/core/common/lifecycle.js';
-import { IGitHubAccountClient } from '@vswork/platform/github/common/account/account.js';
-import { IGitHubAnonymousClient } from '@vswork/platform/github/common/anonymous/anonymous.js';
-import { IGitHubClient, IGitHubService } from '@vswork/platform/github/common/githubService.js';
-import { GitHubAuthorizationContext } from '@vswork/platform/github/common/githubTypes.js';
-import { refineServiceDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IReference } from '@/vs/base/common/lifecycle.js';
+import { IGitHubAccountClient } from '@/vs/platform/github/common/account/account.js';
+import { IGitHubAnonymousClient } from '@/vs/platform/github/common/anonymous/anonymous.js';
+import { IGitHubClient, IGitHubService } from '@/vs/platform/github/common/githubService.js';
+import { GitHubAuthorizationContext } from '@/vs/platform/github/common/githubTypes.js';
+import { refineServiceDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { AuthenticationSession } from '@/vs/workbench/services/authentication/common/authentication.js';
 

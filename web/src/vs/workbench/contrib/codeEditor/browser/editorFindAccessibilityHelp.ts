@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { isMacintosh } from '@vswork/core/common/platform.js';
-import { localize } from '@vswork/core/nls.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { CommonFindController } from '@vswork/editor/contrib/find/browser/findController.js';
-import { CONTEXT_FIND_WIDGET_FOCUSED } from '@vswork/editor/contrib/find/browser/findModel.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
+import { localize } from '@/vs/nls.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { CommonFindController } from '@/vs/editor/contrib/find/browser/findController.js';
+import { CONTEXT_FIND_WIDGET_FOCUSED } from '@/vs/editor/contrib/find/browser/findModel.js';
 import {
     AccessibleViewProviderId,
     AccessibleViewType,
     IAccessibleViewContentProvider,
     IAccessibleViewOptions
-} from '@vswork/platform/accessibility/browser/accessibleView.js';
+} from '@/vs/platform/accessibility/browser/accessibleView.js';
 import {
     AccessibleViewRegistry,
     IAccessibleViewImplementation
-} from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 

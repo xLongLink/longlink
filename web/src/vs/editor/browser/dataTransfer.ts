@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DataTransfers } from '@vswork/core/browser/dnd.js';
+import { DataTransfers } from '@/vs/base/browser/dnd.js';
 import {
     createFileDataTransferItem,
     createStringDataTransferItem,
     IDataTransferItem,
     UriList,
     VSDataTransfer
-} from '@vswork/core/common/dataTransfer.js';
-import { Mimes } from '@vswork/core/common/mime.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { CodeDataTransfers, getPathForFile } from '@vswork/platform/dnd/browser/dnd.js';
+} from '@/vs/base/common/dataTransfer.js';
+import { Mimes } from '@/vs/base/common/mime.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { CodeDataTransfers, getPathForFile } from '@/vs/platform/dnd/browser/dnd.js';
 
 export function toVSDataTransfer(dataTransfer: DataTransfer): VSDataTransfer {
     const vsDataTransfer = new VSDataTransfer();

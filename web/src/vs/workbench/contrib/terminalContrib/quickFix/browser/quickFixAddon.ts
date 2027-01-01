@@ -3,40 +3,40 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { IAnchor } from '@vswork/ui/base/contextview/contextview.js';
-import { IAction } from '@vswork/core/common/actions.js';
-import { asArray } from '@vswork/core/common/arrays.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, type IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { hasKey, type SingleOrMany } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { CodeActionKind } from '@vswork/editor/contrib/codeAction/common/types.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { IAnchor } from '@/ui/base/contextview/contextview.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { asArray } from '@/vs/base/common/arrays.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, type IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { hasKey, type SingleOrMany } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { CodeActionKind } from '@/vs/editor/contrib/codeAction/common/types.js';
 import {
     AccessibilitySignal,
     IAccessibilitySignalService
-} from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { ActionListItemKind, IActionListItem } from '@vswork/platform/actionWidget/browser/actionList.js';
-import { IActionWidgetService } from '@vswork/platform/actionWidget/browser/actionWidget.js';
-import { ActionSet } from '@vswork/platform/actionWidget/common/actionWidget.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+} from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { ActionListItemKind, IActionListItem } from '@/vs/platform/actionWidget/browser/actionList.js';
+import { IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
+import { ActionSet } from '@/vs/platform/actionWidget/common/actionWidget.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 import {
     ITerminalCapabilityStore,
     ITerminalCommand,
     TerminalCapability
-} from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import { getLinesForCommand } from '@vswork/platform/terminal/common/capabilities/commandDetectionCapability.js';
-import { ITerminalCommandSelector, TerminalSettingId } from '@vswork/platform/terminal/common/terminal.js';
+} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { getLinesForCommand } from '@/vs/platform/terminal/common/capabilities/commandDetectionCapability.js';
+import { ITerminalCommandSelector, TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
 import type { ITerminalAddon } from '@xterm/headless';
 import type { IDecoration, Terminal } from '@xterm/xterm';
 

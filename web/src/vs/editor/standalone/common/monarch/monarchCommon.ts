@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { escapeRegExpCharacters } from '@vswork/core/common/strings.js';
+import { escapeRegExpCharacters } from '@/vs/base/common/strings.js';
 
 /*
  * This module exports common types and functionality shared between

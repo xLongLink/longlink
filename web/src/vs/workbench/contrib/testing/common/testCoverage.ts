@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { deepClone } from '@vswork/core/common/objects.js';
-import { ITransaction, observableSignal } from '@vswork/core/common/observable.js';
-import { IPrefixTreeNode, WellDefinedPrefixTree } from '@vswork/core/common/prefixTree.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { deepClone } from '@/vs/base/common/objects.js';
+import { ITransaction, observableSignal } from '@/vs/base/common/observable.js';
+import { IPrefixTreeNode, WellDefinedPrefixTree } from '@/vs/base/common/prefixTree.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
 import { LiveTestResult } from '@/vs/workbench/contrib/testing/common/testResult.js';

@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { IME } from '@vswork/core/common/ime.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
-import { NotificationText } from '@vswork/platform/notification/common/notificationMessage.js';
-import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
-import { TestNotificationService } from '@vswork/platform/tests/notification/common/testNotificationService.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IME } from '@/vs/base/common/ime.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
+import { NotificationText } from '@/vs/platform/notification/common/notificationMessage.js';
+import { MockContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
+import { TestNotificationService } from '@web/editor/tests/platform/notification/common/testNotificationService.js';
 
 import { TabFocus } from '@/vs/editor/browser/config/tabFocus.js';
 import { ContentWidgetPositionPreference, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';

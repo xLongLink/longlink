@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ConfigurationTarget } from '@vswork/platform/configuration/common/configuration.js';
-import { TerminalSettingId } from '@vswork/platform/terminal/common/terminal.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestTelemetryService } from '@vswork/platform/tests/telemetry/common/testTelemetryService.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
+import { TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestTelemetryService } from '@web/editor/tests/platform/telemetry/common/testTelemetryService.js';
 
 import { TerminalProfileConfigurationTelemetry } from '@/vs/workbench/contrib/terminalContrib/telemetry/browser/terminalProfileConfigurationTelemetry.js';
 

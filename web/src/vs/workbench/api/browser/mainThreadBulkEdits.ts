@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { decodeBase64, VSBuffer } from '@vswork/core/common/buffer.js';
-import { revive } from '@vswork/core/common/marshalling.js';
+import { decodeBase64, VSBuffer } from '@/vs/base/common/buffer.js';
+import { revive } from '@/vs/base/common/marshalling.js';
 import {
     IBulkEditService,
     ResourceFileEdit,
     ResourceTextEdit
-} from '@vswork/editor/browser/services/bulkEditService.js';
-import { WorkspaceEdit } from '@vswork/editor/common/languages.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/editor/browser/services/bulkEditService.js';
+import { WorkspaceEdit } from '@/vs/editor/common/languages.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { ResourceNotebookCellEdit } from '@/vs/workbench/contrib/bulkEdit/browser/bulkCellEdits.js';
 import { CellEditType } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';

@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { IJSONSchema } from '@vswork/core/common/jsonSchema.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import * as objects from '@vswork/core/common/objects.js';
-import { hasKey, isObject, isUndefined } from '@vswork/core/common/types.js';
-import * as nls from '@vswork/core/nls.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { IJSONSchema } from '@/vs/base/common/jsonSchema.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import * as objects from '@/vs/base/common/objects.js';
+import { hasKey, isObject, isUndefined } from '@/vs/base/common/types.js';
+import * as nls from '@/vs/nls.js';
 import {
     configurationDefaultsSchemaId,
     ConfigurationScope,
@@ -25,17 +25,17 @@ import {
     overrideIdentifiersFromKey,
     parseScope,
     validateProperty
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { ExtensionIdentifierMap, IExtensionManifest } from '@vswork/platform/extensions/common/extensions.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { ExtensionIdentifierMap, IExtensionManifest } from '@/vs/platform/extensions/common/extensions.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
 import {
     Extensions as JSONExtensions,
     IJSONContributionRegistry
-} from '@vswork/platform/jsonschemas/common/jsonContributionRegistry.js';
-import product from '@vswork/platform/product/common/product.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { getColorRegistry, workbenchColorsSchemaId } from '@vswork/platform/theme/common/colorUtils.js';
-import { getIconRegistry, iconsSchemaId } from '@vswork/platform/theme/common/iconRegistry.js';
+} from '@/vs/platform/jsonschemas/common/jsonContributionRegistry.js';
+import product from '@/vs/platform/product/common/product.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { getColorRegistry, workbenchColorsSchemaId } from '@/vs/platform/theme/common/colorUtils.js';
+import { getIconRegistry, iconsSchemaId } from '@/vs/platform/theme/common/iconRegistry.js';
 
 import {
     launchSchemaId,

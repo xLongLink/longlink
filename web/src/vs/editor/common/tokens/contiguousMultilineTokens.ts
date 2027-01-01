@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as arrays from '@vswork/core/common/arrays.js';
-import { readUInt32BE, writeUInt32BE } from '@vswork/core/common/buffer.js';
+import * as arrays from '@/vs/base/common/arrays.js';
+import { readUInt32BE, writeUInt32BE } from '@/vs/base/common/buffer.js';
 
 import { countEOL } from '@/vs/editor/common/core/misc/eolCounter.js';
 import { Position } from '@/vs/editor/common/core/position.js';

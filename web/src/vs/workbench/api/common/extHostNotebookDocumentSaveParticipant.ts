@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { AsyncEmitter, Event } from '@vswork/core/common/event.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { AsyncEmitter, Event } from '@/vs/base/common/event.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import { NotebookDocumentWillSaveEvent } from 'vscode';
 
 import { SaveReason } from '@/vs/workbench/common/editor.js';

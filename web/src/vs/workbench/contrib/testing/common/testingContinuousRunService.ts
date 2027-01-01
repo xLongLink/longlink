@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as arrays from '@vswork/core/common/arrays.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableMap, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { autorunIterableDelta, ISettableObservable, observableValue } from '@vswork/core/common/observable.js';
-import { WellDefinedPrefixTree } from '@vswork/core/common/prefixTree.js';
-import { isArrayOf, isNumber } from '@vswork/core/common/types.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+import * as arrays from '@/vs/base/common/arrays.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableMap, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { autorunIterableDelta, ISettableObservable, observableValue } from '@/vs/base/common/observable.js';
+import { WellDefinedPrefixTree } from '@/vs/base/common/prefixTree.js';
+import { isArrayOf, isNumber } from '@/vs/base/common/types.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import { StoredValue } from '@/vs/workbench/contrib/testing/common/storedValue.js';
 import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';

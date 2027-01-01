@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { CommandsRegistry, ICommandService } from '@vswork/platform/commands/common/commands.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
 
 import { MainThreadCommands } from '@/vs/workbench/api/browser/mainThreadCommands.js';
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';

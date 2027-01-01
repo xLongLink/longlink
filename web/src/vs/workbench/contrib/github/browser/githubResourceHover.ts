@@ -5,16 +5,16 @@
 
 import '@/vs/workbench/contrib/github/browser/media/githubResourceHover.css';
 
-import { $, append } from '@vswork/core/browser/dom.js';
-import { renderAsPlaintext } from '@vswork/core/browser/markdownRenderer.js';
-import { renderIcon } from '@vswork/ui/base/iconLabel/iconLabels.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { safeIntl } from '@vswork/core/common/date.js';
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { language } from '@vswork/core/common/platform.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
-import { asCssVariable } from '@vswork/platform/theme/common/colorUtils.js';
+import { $, append } from '@/vs/base/browser/dom.js';
+import { renderAsPlaintext } from '@/vs/base/browser/markdownRenderer.js';
+import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { safeIntl } from '@/vs/base/common/date.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { language } from '@/vs/base/common/platform.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
+import { asCssVariable } from '@/vs/platform/theme/common/colorUtils.js';
 
 import { createChatPillHoverElement, type IChatPillHoverContent } from '@/vs/workbench/browser/chatPillHover.js';
 import { computeIssueIcon } from '@/vs/workbench/common/chatIssue.js';

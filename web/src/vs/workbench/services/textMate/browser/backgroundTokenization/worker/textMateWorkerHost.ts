@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { UriComponents } from '@vswork/core/common/uri.js';
-import { IWebWorkerClient, IWebWorkerServer } from '@vswork/core/common/worker/webWorker.js';
-import { ISerializedAnnotation } from '@vswork/editor/common/model/tokens/annotations.js';
-import { IFontTokenOption } from '@vswork/editor/common/textModelEvents.js';
+import { UriComponents } from '@/vs/base/common/uri.js';
+import { IWebWorkerClient, IWebWorkerServer } from '@/vs/base/common/worker/webWorker.js';
+import { ISerializedAnnotation } from '@/vs/editor/common/model/tokens/annotations.js';
+import { IFontTokenOption } from '@/vs/editor/common/textModelEvents.js';
 
 import { StateDeltas } from '@/vs/workbench/services/textMate/browser/backgroundTokenization/worker/textMateTokenizationWorker.worker.js';
 

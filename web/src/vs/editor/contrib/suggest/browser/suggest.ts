@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { CancellationError, isCancellationError, onUnexpectedExternalError } from '@vswork/core/common/errors.js';
-import { FuzzyScore } from '@vswork/core/common/filters.js';
-import { DisposableStore, IDisposable, isDisposable } from '@vswork/core/common/lifecycle.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import { getLeadingWhitespace } from '@vswork/core/common/strings.js';
-import { assertType } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { historyNavigationVisible } from '@vswork/platform/history/browser/contextScopedHistoryWidget.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { CancellationError, isCancellationError, onUnexpectedExternalError } from '@/vs/base/common/errors.js';
+import { FuzzyScore } from '@/vs/base/common/filters.js';
+import { DisposableStore, IDisposable, isDisposable } from '@/vs/base/common/lifecycle.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { getLeadingWhitespace } from '@/vs/base/common/strings.js';
+import { assertType } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { historyNavigationVisible } from '@/vs/platform/history/browser/contextScopedHistoryWidget.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { InternalQuickSuggestionsOptions, QuickSuggestionsValue } from '@/vs/editor/common/config/editorOptions.js';

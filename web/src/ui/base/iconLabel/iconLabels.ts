@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import * as dom from '@vswork/core/browser/dom.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import * as dom from '@/vs/base/browser/dom.js';
 
 const labelWithIconsRegex = new RegExp(
     `(\\\\)?\\$\\((${ThemeIcon.iconNameExpression}(?:${ThemeIcon.iconModifierExpression})?)\\)`,

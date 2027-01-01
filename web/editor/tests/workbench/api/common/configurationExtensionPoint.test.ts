@@ -5,20 +5,20 @@
 
 import assert from 'assert';
 
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
 import {
     Extensions as JSONExtensions,
     IJSONContributionRegistry
-} from '@vswork/platform/jsonschemas/common/jsonContributionRegistry.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { getColorRegistry, workbenchColorsSchemaId } from '@vswork/platform/theme/common/colorUtils.js';
-import { getIconRegistry, iconsSchemaId } from '@vswork/platform/theme/common/iconRegistry.js';
+} from '@/vs/platform/jsonschemas/common/jsonContributionRegistry.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { getColorRegistry, workbenchColorsSchemaId } from '@/vs/platform/theme/common/colorUtils.js';
+import { getIconRegistry, iconsSchemaId } from '@/vs/platform/theme/common/iconRegistry.js';
 
 import { workspaceConfigSchemaId } from '@/vs/workbench/api/common/configurationExtensionPoint.js';
 import { nullExtensionDescription } from '@/vs/workbench/services/extensions/common/extensions.js';

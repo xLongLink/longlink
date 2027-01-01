@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { getIconsStyleSheet } from '@vswork/platform/theme/browser/iconsStyleSheet.js';
+import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { getIconsStyleSheet } from '@/vs/platform/theme/browser/iconsStyleSheet.js';
 import {
     Extensions as ThemingExtensions,
     IThemingParticipant,
     IThemingRegistry
-} from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/theme/common/themeService.js';
 
 import { registerColors as registerTerminalAnsiColors } from '@/vs/workbench/contrib/terminal/common/terminalColorRegistry.js';
 import { generateColorThemeCSS } from '@/vs/workbench/services/themes/browser/colorThemeCss.js';

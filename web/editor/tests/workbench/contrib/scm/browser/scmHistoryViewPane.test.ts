@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { $ } from '@vswork/core/browser/dom.js';
-import { AsyncDataTree } from '@vswork/ui/base/tree/asyncDataTree.js';
-import { ITreeNode } from '@vswork/ui/base/tree/tree.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { constObservable } from '@vswork/core/common/observable.js';
-import { basename } from '@vswork/core/common/path.js';
-import { IResourceNode, ResourceTree } from '@vswork/core/common/resourceTree.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { SymbolKind } from '@vswork/editor/common/languages.js';
+import { $ } from '@/vs/base/browser/dom.js';
+import { AsyncDataTree } from '@/ui/base/tree/asyncDataTree.js';
+import { ITreeNode } from '@/ui/base/tree/tree.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { constObservable } from '@/vs/base/common/observable.js';
+import { basename } from '@/vs/base/common/path.js';
+import { IResourceNode, ResourceTree } from '@/vs/base/common/resourceTree.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { SymbolKind } from '@/vs/editor/common/languages.js';
 
 import {
     SCMHistoryTreeDataSource,

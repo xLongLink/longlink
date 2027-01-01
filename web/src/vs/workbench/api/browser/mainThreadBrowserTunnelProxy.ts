@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { handleAsync } from '@vswork/core/common/errors.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { handleAsync } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 
 import { IBrowserViewWorkbenchService } from '@/vs/workbench/contrib/browserView/common/browserView.js';
 import { ExtensionHostKind } from '@/vs/workbench/services/extensions/common/extensionHostKind.js';

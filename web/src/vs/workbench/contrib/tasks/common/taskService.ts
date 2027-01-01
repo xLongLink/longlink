@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Action } from '@vswork/core/common/actions.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import type { SingleOrMany } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { ContextKeyExpr, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IMarkerData } from '@vswork/platform/markers/common/markers.js';
-import { IWorkspace, IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
+import { Action } from '@/vs/base/common/actions.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import type { SingleOrMany } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { ContextKeyExpr, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IMarkerData } from '@/vs/platform/markers/common/markers.js';
+import { IWorkspace, IWorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
 
 import {
     ConfiguringTask,

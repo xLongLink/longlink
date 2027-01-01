@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { DeferredPromise } from '@vswork/core/common/async.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@vswork/core/tests/common/utils.js';
-import { Selection } from '@vswork/editor/common/core/selection.js';
-import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
+import { DeferredPromise } from '@/vs/base/common/async.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@web/editor/tests/core/common/utils.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
 
 import { TextEditorPaneSelection } from '@/vs/workbench/browser/parts/editor/textEditor.js';
 import {

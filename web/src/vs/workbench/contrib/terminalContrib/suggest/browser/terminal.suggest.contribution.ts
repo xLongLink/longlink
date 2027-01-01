@@ -3,28 +3,28 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { AutoOpenBarrier } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { AutoOpenBarrier } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
 import {
     Disposable,
     DisposableMap,
     DisposableStore,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { isWindows } from '@vswork/core/common/platform.js';
-import { localize2 } from '@vswork/core/nls.js';
-import { EditorContextKeys } from '@vswork/editor/common/editorContextKeys.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpr, IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { TerminalLocation } from '@vswork/platform/terminal/common/terminal.js';
+} from '@/vs/base/common/lifecycle.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import { localize2 } from '@/vs/nls.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr, IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { TerminalLocation } from '@/vs/platform/terminal/common/terminal.js';
 import type { Terminal as RawXtermTerminal } from '@xterm/xterm';
 
 import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
@@ -50,10 +50,10 @@ import {
 import { ITerminalCompletionService, TerminalCompletionService } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.js';
 import { SuggestAddon } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalSuggestAddon.js';
 import '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalSymbolIcons.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 
 import { LspCompletionProviderAddon } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/lspCompletionProviderAddon.js';
 import {

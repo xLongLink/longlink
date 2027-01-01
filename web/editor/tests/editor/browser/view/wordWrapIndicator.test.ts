@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { ScrollEvent } from '@vswork/core/common/scrollable.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { TestColorTheme } from '@vswork/platform/tests/theme/common/testThemeService.js';
+import { ScrollEvent } from '@/vs/base/common/scrollable.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { TestColorTheme } from '@web/editor/tests/platform/theme/common/testThemeService.js';
 import sinon from 'sinon';
 
 import { IViewLines, RenderingContext } from '@/vs/editor/browser/view/renderingContext.js';

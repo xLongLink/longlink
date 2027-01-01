@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type { NKeyMap } from '@vswork/core/common/map.js';
+import type { NKeyMap } from '@/vs/base/common/map.js';
 
 import type { IBoundingBox, IRasterizedGlyph } from '@/vs/editor/browser/gpu/raster/raster.js';
 

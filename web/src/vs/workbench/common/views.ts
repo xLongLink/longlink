@@ -3,29 +3,29 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { VSDataTransfer } from '@vswork/core/common/dataTransfer.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { IMarkdownString, MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { getOrSet, SetMap } from '@vswork/core/common/map.js';
-import { mixin } from '@vswork/core/common/objects.js';
-import Severity from '@vswork/core/common/severity.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { Command } from '@vswork/editor/common/languages.js';
-import { IAccessibilityInformation } from '@vswork/platform/accessibility/common/accessibility.js';
-import { ILocalizedString } from '@vswork/platform/action/common/action.js';
-import { ContextKeyExpression } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindings } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { IProgressIndicator } from '@vswork/platform/progress/common/progress.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { VSDataTransfer } from '@/vs/base/common/dataTransfer.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { IMarkdownString, MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { Disposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { getOrSet, SetMap } from '@/vs/base/common/map.js';
+import { mixin } from '@/vs/base/common/objects.js';
+import Severity from '@/vs/base/common/severity.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { Command } from '@/vs/editor/common/languages.js';
+import { IAccessibilityInformation } from '@/vs/platform/accessibility/common/accessibility.js';
+import { ILocalizedString } from '@/vs/platform/action/common/action.js';
+import { ContextKeyExpression } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindings } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { IProgressIndicator } from '@/vs/platform/progress/common/progress.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
 
 export const VIEWS_LOG_ID = 'views';
 export const VIEWS_LOG_NAME = localize('views log', 'Views');

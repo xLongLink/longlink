@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI } from '@vswork/core/common/uri.js';
-import { IFileDialogService, IOpenDialogOptions, ISaveDialogOptions } from '@vswork/platform/dialogs/common/dialogs.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IFileDialogService, IOpenDialogOptions, ISaveDialogOptions } from '@/vs/platform/dialogs/common/dialogs.js';
 
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {

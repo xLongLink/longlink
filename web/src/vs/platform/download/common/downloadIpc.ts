@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { IURITransformer } from '@vswork/core/common/uriIpc.js';
-import { IChannel, IServerChannel } from '@vswork/core/parts/ipc/common/ipc.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { IURITransformer } from '@/vs/base/common/uriIpc.js';
+import { IChannel, IServerChannel } from '@/vs/base/parts/ipc/common/ipc.js';
 
 import { IDownloadService } from '@/vs/platform/download/common/download.js';
 

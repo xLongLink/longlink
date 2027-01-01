@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { ManagedSettingsData } from '@vswork/core/common/policy.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IChannel } from '@vswork/core/parts/ipc/common/ipc.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { ManagedSettingsData } from '@/vs/base/common/policy.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IChannel } from '@/vs/base/parts/ipc/common/ipc.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { FileService } from '@/vs/platform/files/common/fileService.js';
 import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';

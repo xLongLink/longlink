@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import type * as performance from '@vswork/core/common/performance.js';
-import { IProcessEnvironment, OperatingSystem } from '@vswork/core/common/platform.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { IChannel } from '@vswork/core/parts/ipc/common/ipc.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { IRemoteAuthorityResolverService } from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
-import { IPtyHostProcessReplayEvent } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import type * as performance from '@/vs/base/common/performance.js';
+import { IProcessEnvironment, OperatingSystem } from '@/vs/base/common/platform.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { IChannel } from '@/vs/base/parts/ipc/common/ipc.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { IRemoteAuthorityResolverService } from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
+import { IPtyHostProcessReplayEvent } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
 import {
     ISerializableEnvironmentDescriptionMap,
     ISerializableEnvironmentVariableCollection
-} from '@vswork/platform/terminal/common/environmentVariable.js';
+} from '@/vs/platform/terminal/common/environmentVariable.js';
 import {
     serializeEnvironmentDescriptionMap,
     serializeEnvironmentVariableCollection
-} from '@vswork/platform/terminal/common/environmentVariableShared.js';
+} from '@/vs/platform/terminal/common/environmentVariableShared.js';
 import {
     IProcessDataEvent,
     IProcessProperty,
@@ -40,13 +40,13 @@ import {
     ProcessPropertyType,
     TerminalIcon,
     TitleEventSource
-} from '@vswork/platform/terminal/common/terminal.js';
+} from '@/vs/platform/terminal/common/terminal.js';
 import {
     IGetTerminalLayoutInfoArgs,
     IProcessDetails,
     ISetTerminalLayoutInfoArgs
-} from '@vswork/platform/terminal/common/terminalProcess.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/terminal/common/terminalProcess.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { EditorResourceAccessor, SideBySideEditor } from '@/vs/workbench/common/editor.js';
 import { IWorkbenchConfigurationService } from '@/vs/workbench/services/configuration/common/configuration.js';
@@ -58,7 +58,7 @@ import { IEnvironmentVariableService } from '@/vs/workbench/contrib/terminal/com
 import { ICompleteTerminalConfiguration } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import { RemoteTerminalChannelEvent, RemoteTerminalChannelRequest } from '@/vs/workbench/contrib/terminal/common/remote/terminal.js';
 
-export { REMOTE_TERMINAL_CHANNEL_NAME } from '@vswork/platform/terminal/common/remoteTerminal.js';
+export { REMOTE_TERMINAL_CHANNEL_NAME } from '@/vs/platform/terminal/common/remoteTerminal.js';
 
 export type ITerminalEnvironmentVariableCollections = [
     string,

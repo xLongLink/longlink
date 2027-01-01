@@ -3,29 +3,29 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise, Promises } from '@vswork/core/common/async.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { NotSupportedError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { MarshalledId } from '@vswork/core/common/marshallingIds.js';
-import { isWindows } from '@vswork/core/common/platform.js';
-import { ThemeColor } from '@vswork/core/common/themables.js';
-import { hasKey } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { localize } from '@vswork/core/nls.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { asPromise, Promises } from '@/vs/base/common/async.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { NotSupportedError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import { ThemeColor } from '@/vs/base/common/themables.js';
+import { hasKey } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { localize } from '@/vs/nls.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import {
     IEnvironmentVariableCollectionDescription,
     IEnvironmentVariableMutator,
     ISerializableEnvironmentVariableCollection
-} from '@vswork/platform/terminal/common/environmentVariable.js';
+} from '@/vs/platform/terminal/common/environmentVariable.js';
 import {
     serializeEnvironmentDescriptionMap,
     serializeEnvironmentVariableCollection
-} from '@vswork/platform/terminal/common/environmentVariableShared.js';
+} from '@/vs/platform/terminal/common/environmentVariableShared.js';
 import {
     ICreateContributedTerminalProfileOptions,
     IProcessProperty,
@@ -40,8 +40,8 @@ import {
     TerminalLocation,
     TerminalShellType,
     WindowsShellType
-} from '@vswork/platform/terminal/common/terminal.js';
-import { TerminalDataBufferer } from '@vswork/platform/terminal/common/terminalDataBuffering.js';
+} from '@/vs/platform/terminal/common/terminal.js';
+import { TerminalDataBufferer } from '@/vs/platform/terminal/common/terminalDataBuffering.js';
 import type * as vscode from 'vscode';
 
 import { ISerializedTerminalInstanceContext } from '@/vs/workbench/contrib/terminal/common/terminal.js';

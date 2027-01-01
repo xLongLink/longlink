@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Queue } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { joinPath } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { FileOperationError, FileOperationResult, IFileService } from '@vswork/platform/files/common/files.js';
+import { Queue } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { joinPath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { FileOperationError, FileOperationResult, IFileService } from '@/vs/platform/files/common/files.js';
 
 import { ConfigurationKey, IConfigurationCache } from '@/vs/workbench/services/configuration/common/configuration.js';
 

@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Color } from '@vswork/core/common/color.js';
-import { autorun, type IReader } from '@vswork/core/common/observable.js';
+import { Color } from '@/vs/base/common/color.js';
+import { autorun, type IReader } from '@/vs/base/common/observable.js';
 
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { editorRuler } from '@/vs/editor/common/core/editorColorRegistry.js';

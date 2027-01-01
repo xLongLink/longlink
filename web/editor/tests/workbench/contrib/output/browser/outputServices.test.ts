@@ -5,15 +5,15 @@
 
 import * as assert from 'assert';
 
-import { timeout } from '@vswork/core/common/async.js';
-import { Event } from '@vswork/core/common/event.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { Workspace } from '@vswork/platform/tests/workspace/common/testWorkspace.js';
-import { IWebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerService.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { Event } from '@/vs/base/common/event.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { Workspace } from '@web/editor/tests/platform/workspace/common/testWorkspace.js';
+import { IWebWorkerService } from '@/vs/platform/webWorker/browser/webWorkerService.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { OutputService } from '@/vs/workbench/contrib/output/browser/outputServices.js';
 import { IDefaultLogLevelsService } from '@/vs/workbench/services/log/common/defaultLogLevels.js';

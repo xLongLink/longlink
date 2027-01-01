@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { h, n } from '@vswork/core/browser/dom.js';
-import { renderMarkdown } from '@vswork/core/browser/markdownRenderer.js';
-import { ActionViewItem } from '@vswork/ui/base/actionbar/actionViewItems.js';
+import { h, n } from '@/vs/base/browser/dom.js';
+import { renderMarkdown } from '@/vs/base/browser/markdownRenderer.js';
+import { ActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
 import {
     KeybindingLabel,
     unthemedKeybindingLabelOptions
-} from '@vswork/ui/base/keybindingLabel/keybindingLabel.js';
-import { Action, IAction, Separator } from '@vswork/core/common/actions.js';
-import { equals } from '@vswork/core/common/arrays.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { createHotClass } from '@vswork/core/common/hotReloadHelpers.js';
-import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
+} from '@/ui/base/keybindingLabel/keybindingLabel.js';
+import { Action, IAction, Separator } from '@/vs/base/common/actions.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { createHotClass } from '@/vs/base/common/hotReloadHelpers.js';
+import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     autorunWithStore,
@@ -24,23 +24,23 @@ import {
     derivedObservableWithCache,
     IObservable,
     observableFromEvent
-} from '@vswork/core/common/observable.js';
-import { OS } from '@vswork/core/common/platform.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
+} from '@/vs/base/common/observable.js';
+import { OS } from '@/vs/base/common/platform.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
 import {
     getActionBarActions,
     MenuEntryActionViewItem
-} from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { IMenuWorkbenchToolBarOptions, WorkbenchToolBar } from '@vswork/platform/actions/browser/toolbar.js';
-import { IMenuService, MenuId, MenuItemAction } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
+} from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { IMenuWorkbenchToolBarOptions, WorkbenchToolBar } from '@/vs/platform/actions/browser/toolbar.js';
+import { IMenuService, MenuId, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
 
 import {
     ContentWidgetPositionPreference,

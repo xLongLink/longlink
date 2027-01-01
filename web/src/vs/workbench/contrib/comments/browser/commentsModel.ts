@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { groupBy } from '@vswork/core/common/arrays.js';
-import { isMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { CommentThread } from '@vswork/editor/common/languages.js';
+import { groupBy } from '@/vs/base/common/arrays.js';
+import { isMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { CommentThread } from '@/vs/editor/common/languages.js';
 
 import { ICommentThreadChangedEvent, ResourceWithCommentThreads } from '@/vs/workbench/contrib/comments/common/commentModel.js';
 

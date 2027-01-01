@@ -5,27 +5,27 @@
 
 import assert from 'assert';
 
-import { $, registerWindow } from '@vswork/core/browser/dom.js';
-import { CodeWindow, mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise, DeferredPromise } from '@vswork/core/common/async.js';
-import { decodeBase64, VSBuffer } from '@vswork/core/common/buffer.js';
-import { Keybinding, KeyCodeChord } from '@vswork/core/common/keybindings.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { OS } from '@vswork/core/common/platform.js';
-import { mock, upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IConfirmation, IConfirmationResult } from '@vswork/platform/dialogs/common/dialogs.js';
-import { ResolvedKeybindingItem } from '@vswork/platform/keybinding/common/resolvedKeybindingItem.js';
-import { USLayoutResolvedKeybinding } from '@vswork/platform/keybinding/common/usLayoutResolvedKeybinding.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { TestAccessibilityService } from '@vswork/platform/tests/accessibility/common/testAccessibilityService.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestDialogService } from '@vswork/platform/tests/dialogs/common/testDialogService.js';
+import { $, registerWindow } from '@/vs/base/browser/dom.js';
+import { CodeWindow, mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise, DeferredPromise } from '@/vs/base/common/async.js';
+import { decodeBase64, VSBuffer } from '@/vs/base/common/buffer.js';
+import { Keybinding, KeyCodeChord } from '@/vs/base/common/keybindings.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { OS } from '@/vs/base/common/platform.js';
+import { mock, upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IConfirmation, IConfirmationResult } from '@/vs/platform/dialogs/common/dialogs.js';
+import { ResolvedKeybindingItem } from '@/vs/platform/keybinding/common/resolvedKeybindingItem.js';
+import { USLayoutResolvedKeybinding } from '@/vs/platform/keybinding/common/usLayoutResolvedKeybinding.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { TestAccessibilityService } from '@web/editor/tests/platform/accessibility/common/testAccessibilityService.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestDialogService } from '@web/editor/tests/platform/dialogs/common/testDialogService.js';
 import {
     MockContextKeyService,
     MockKeybindingService
-} from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
+} from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 
 import { IEditorPane } from '@/vs/workbench/common/editor.js';
 import { ImageCarouselEditorInput } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditorInput.js';

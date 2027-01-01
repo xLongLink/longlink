@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { PositionAffinity } from '@/vs/editor/common/model.js';
 import { ModelDecorationInjectedTextOptions } from '@/vs/editor/common/model/textModel.js';

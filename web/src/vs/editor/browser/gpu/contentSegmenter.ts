@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { safeIntl } from '@vswork/core/common/date.js';
+import { safeIntl } from '@/vs/base/common/date.js';
 
 import type { ViewLineRenderingData } from '@/vs/editor/common/viewModel.js';
 import type { ViewLineOptions } from '@/vs/editor/browser/viewParts/viewLines/viewLineOptions.js';

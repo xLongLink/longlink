@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IdleDeadline, runWhenGlobalIdle } from '@vswork/core/common/async.js';
-import { BugIndicatingError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { setTimeout0 } from '@vswork/core/common/platform.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
+import { IdleDeadline, runWhenGlobalIdle } from '@/vs/base/common/async.js';
+import { BugIndicatingError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { setTimeout0 } from '@/vs/base/common/platform.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
 
 import { countEOL } from '@/vs/editor/common/core/misc/eolCounter.js';
 import { Position } from '@/vs/editor/common/core/position.js';

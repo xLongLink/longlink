@@ -3,29 +3,29 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { AsyncIterableObject, raceCancellationError } from '@vswork/core/common/async.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import * as errors from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { combinedDisposable } from '@vswork/core/common/lifecycle.js';
-import { matchesScheme, Schemas } from '@vswork/core/common/network.js';
-import Severity from '@vswork/core/common/severity.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { TextEditorCursorStyle } from '@vswork/editor/common/config/editorOptions.js';
-import * as languageConfiguration from '@vswork/editor/common/languages/languageConfiguration.js';
-import { score, targetsNotebooks } from '@vswork/editor/common/languageSelector.js';
-import { OverviewRulerLane } from '@vswork/editor/common/model.js';
+import { AsyncIterableObject, raceCancellationError } from '@/vs/base/common/async.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import * as errors from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { combinedDisposable } from '@/vs/base/common/lifecycle.js';
+import { matchesScheme, Schemas } from '@/vs/base/common/network.js';
+import Severity from '@/vs/base/common/severity.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { TextEditorCursorStyle } from '@/vs/editor/common/config/editorOptions.js';
+import * as languageConfiguration from '@/vs/editor/common/languages/languageConfiguration.js';
+import { score, targetsNotebooks } from '@/vs/editor/common/languageSelector.js';
+import { OverviewRulerLane } from '@/vs/editor/common/model.js';
 import {
     ExtensionError,
     ExtensionIdentifierSet,
     IExtensionDescription
-} from '@vswork/platform/extensions/common/extensions.js';
-import * as files from '@vswork/platform/files/common/files.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILoggerService, ILogService, LogLevel } from '@vswork/platform/log/common/log.js';
-import { getRemoteName } from '@vswork/platform/remote/common/remoteHosts.js';
-import { TelemetryTrustedValue } from '@vswork/platform/telemetry/common/telemetryUtils.js';
-import { EditSessionIdentityMatch } from '@vswork/platform/workspace/common/editSessions.js';
+} from '@/vs/platform/extensions/common/extensions.js';
+import * as files from '@/vs/platform/files/common/files.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILoggerService, ILogService, LogLevel } from '@/vs/platform/log/common/log.js';
+import { getRemoteName } from '@/vs/platform/remote/common/remoteHosts.js';
+import { TelemetryTrustedValue } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { EditSessionIdentityMatch } from '@/vs/platform/workspace/common/editSessions.js';
 import type * as vscode from 'vscode';
 
 import { ExtensionDescriptionRegistry } from '@/vs/workbench/services/extensions/common/extensionDescriptionRegistry.js';

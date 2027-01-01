@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { URI, UriComponents, UriDto } from '@vswork/core/common/uri.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { URI, UriComponents, UriDto } from '@/vs/base/common/uri.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 import {
     ILoggerOptions,
     ILoggerResource,
@@ -20,7 +20,7 @@ import {
     LogLevel,
     LogLevelToString,
     parseLogLevel
-} from '@vswork/platform/log/common/log.js';
+} from '@/vs/platform/log/common/log.js';
 
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import { ExtHostContext, MainContext, MainThreadLoggerShape } from '@/vs/workbench/api/common/extHost.protocol.js';

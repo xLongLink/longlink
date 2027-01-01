@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { isCancellationError } from '@vswork/core/common/errors.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { isCancellationError } from '@/vs/base/common/errors.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { CooldownState } from '@/vs/platform/github/common/cooldownState.js';
 import { BootstrapAccount } from '@/vs/platform/github/common/types.js';

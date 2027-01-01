@@ -4,25 +4,25 @@
  *--------------------------------------------------------------------------------------------*/
 
 // base
-import * as browser from '@vswork/core/browser/browser.js';
-import { BrowserFeatures, KeyboardSupport } from '@vswork/core/browser/canIUse.js';
-import * as dom from '@vswork/core/browser/dom.js';
+import * as browser from '@/vs/base/browser/browser.js';
+import { BrowserFeatures, KeyboardSupport } from '@/vs/base/browser/canIUse.js';
+import * as dom from '@/vs/base/browser/dom.js';
 import {
     printKeyboardEvent,
     printStandardKeyboardEvent,
     StandardKeyboardEvent
-} from '@vswork/core/browser/keyboardEvent.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
+} from '@/vs/base/browser/keyboardEvent.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
 // workbench
-import { remove } from '@vswork/core/common/arrays.js';
-import { asPromise, DeferredPromise, RunOnceScheduler } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { parse } from '@vswork/core/common/json.js';
-import { IJSONSchema, TypeFromJsonSchema } from '@vswork/core/common/jsonSchema.js';
-import { UserSettingsLabelProvider } from '@vswork/core/common/keybindingLabels.js';
-import { KeybindingParser } from '@vswork/core/common/keybindingParser.js';
-import { Keybinding, KeyCodeChord, ResolvedKeybinding, ScanCodeChord } from '@vswork/core/common/keybindings.js';
+import { remove } from '@/vs/base/common/arrays.js';
+import { asPromise, DeferredPromise, RunOnceScheduler } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { parse } from '@/vs/base/common/json.js';
+import { IJSONSchema, TypeFromJsonSchema } from '@/vs/base/common/jsonSchema.js';
+import { UserSettingsLabelProvider } from '@/vs/base/common/keybindingLabels.js';
+import { KeybindingParser } from '@/vs/base/common/keybindingParser.js';
+import { Keybinding, KeyCodeChord, ResolvedKeybinding, ScanCodeChord } from '@/vs/base/common/keybindings.js';
 import {
     IMMUTABLE_CODE_TO_KEY_CODE,
     KeyCode,
@@ -30,54 +30,54 @@ import {
     KeyMod,
     ScanCode,
     ScanCodeUtils
-} from '@vswork/core/common/keyCodes.js';
+} from '@/vs/base/common/keyCodes.js';
 import {
     combinedDisposable,
     Disposable,
     DisposableStore,
     IDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import * as objects from '@vswork/core/common/objects.js';
-import { isMacintosh, OperatingSystem, OS } from '@vswork/core/common/platform.js';
-import { dirname } from '@vswork/core/common/resources.js';
-import * as nls from '@vswork/core/nls.js';
-import { EditorContextKeys } from '@vswork/editor/common/editorContextKeys.js';
+} from '@/vs/base/common/lifecycle.js';
+import * as objects from '@/vs/base/common/objects.js';
+import { isMacintosh, OperatingSystem, OS } from '@/vs/base/common/platform.js';
+import { dirname } from '@/vs/base/common/resources.js';
+import * as nls from '@/vs/nls.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
 // platform
-import { ILocalizedString, isLocalizedString } from '@vswork/platform/action/common/action.js';
-import { MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { CommandsRegistry, ICommandService } from '@vswork/platform/commands/common/commands.js';
+import { ILocalizedString, isLocalizedString } from '@/vs/platform/action/common/action.js';
+import { MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
 import {
     ContextKeyExpr,
     ContextKeyExpression,
     IContextKey,
     IContextKeyService
-} from '@vswork/platform/contextkey/common/contextkey.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { FileOperation, IFileService } from '@vswork/platform/files/common/files.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { Extensions, IJSONContributionRegistry } from '@vswork/platform/jsonschemas/common/jsonContributionRegistry.js';
-import { AbstractKeybindingService } from '@vswork/platform/keybinding/common/abstractKeybindingService.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { FileOperation, IFileService } from '@/vs/platform/files/common/files.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { Extensions, IJSONContributionRegistry } from '@/vs/platform/jsonschemas/common/jsonContributionRegistry.js';
+import { AbstractKeybindingService } from '@/vs/platform/keybinding/common/abstractKeybindingService.js';
 import {
     IKeybindingService,
     IKeyboardEvent,
     KeybindingsSchemaContribution
-} from '@vswork/platform/keybinding/common/keybinding.js';
-import { KeybindingResolver } from '@vswork/platform/keybinding/common/keybindingResolver.js';
+} from '@/vs/platform/keybinding/common/keybinding.js';
+import { KeybindingResolver } from '@/vs/platform/keybinding/common/keybindingResolver.js';
 import {
     IExtensionKeybindingRule,
     IKeybindingItem,
     KeybindingsRegistry,
     KeybindingWeight
-} from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { ResolvedKeybindingItem } from '@vswork/platform/keybinding/common/resolvedKeybindingItem.js';
-import { IKeyboardLayoutService } from '@vswork/platform/keyboardLayout/common/keyboardLayout.js';
-import { IKeyboardMapper } from '@vswork/platform/keyboardLayout/common/keyboardMapper.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { ResolvedKeybindingItem } from '@/vs/platform/keybinding/common/resolvedKeybindingItem.js';
+import { IKeyboardLayoutService } from '@/vs/platform/keyboardLayout/common/keyboardLayout.js';
+import { IKeyboardMapper } from '@/vs/platform/keyboardLayout/common/keyboardMapper.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { commandsExtensionPoint } from '@/vs/workbench/services/actions/common/menusExtensionPoint.js';
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';

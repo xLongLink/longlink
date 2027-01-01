@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import * as nls from '@vswork/core/nls.js';
-import { ILogger, ILoggerService } from '@vswork/platform/log/common/log.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import * as nls from '@/vs/nls.js';
+import { ILogger, ILoggerService } from '@/vs/platform/log/common/log.js';
 
 import { windowLogGroup } from '@/vs/workbench/services/log/common/logConstants.js';
 import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';

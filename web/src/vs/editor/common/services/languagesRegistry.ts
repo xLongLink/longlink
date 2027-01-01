@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { compareIgnoreCase, regExpLeadsToEndlessLoop } from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { Extensions, IConfigurationRegistry } from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { compareIgnoreCase, regExpLeadsToEndlessLoop } from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { Extensions, IConfigurationRegistry } from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { LanguageId } from '@/vs/editor/common/encodedTokenAttributes.js';
 import { ILanguageIdCodec } from '@/vs/editor/common/languages.js';

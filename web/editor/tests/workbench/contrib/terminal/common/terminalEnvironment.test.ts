@@ -5,13 +5,13 @@
 
 import { deepStrictEqual, strictEqual } from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { isWindows, OperatingSystem } from '@vswork/core/common/platform.js';
-import { URI as Uri } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { GeneralShellType, PosixShellType, WindowsShellType } from '@vswork/platform/terminal/common/terminal.js';
-import { testWorkspace } from '@vswork/platform/tests/workspace/common/testWorkspace.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
+import { URI as Uri } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { GeneralShellType, PosixShellType, WindowsShellType } from '@/vs/platform/terminal/common/terminal.js';
+import { testWorkspace } from '@web/editor/tests/platform/workspace/common/testWorkspace.js';
 
 import {
     addTerminalEnvironmentKeys,

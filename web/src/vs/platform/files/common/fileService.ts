@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { Promises, ResourceQueue } from '@vswork/core/common/async.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { Promises, ResourceQueue } from '@/vs/base/common/async.js';
 import {
     bufferedStreamToBuffer,
     bufferToReadable,
@@ -15,16 +15,16 @@ import {
     VSBufferReadable,
     VSBufferReadableBufferedStream,
     VSBufferReadableStream
-} from '@vswork/core/common/buffer.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { CancellationError, ErrorNoTelemetry, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { hash } from '@vswork/core/common/hash.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { mark } from '@vswork/core/common/performance.js';
-import { extUri, extUriIgnorePathCase, IExtUri, isAbsolutePath } from '@vswork/core/common/resources.js';
+} from '@/vs/base/common/buffer.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { CancellationError, ErrorNoTelemetry, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { hash } from '@/vs/base/common/hash.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { mark } from '@/vs/base/common/performance.js';
+import { extUri, extUriIgnorePathCase, IExtUri, isAbsolutePath } from '@/vs/base/common/resources.js';
 import {
     consumeStream,
     isReadableBufferedStream,
@@ -34,10 +34,10 @@ import {
     peekReadable,
     peekStream,
     transform
-} from '@vswork/core/common/stream.js';
-import { TernarySearchTree } from '@vswork/core/common/ternarySearchTree.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
+} from '@/vs/base/common/stream.js';
+import { TernarySearchTree } from '@/vs/base/common/ternarySearchTree.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
 
 import { ILogService } from '@/vs/platform/log/common/log.js';
 import {

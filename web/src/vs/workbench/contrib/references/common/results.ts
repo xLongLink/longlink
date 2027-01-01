@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 
-import type { Position } from '@vswork/editor/common/core/position.js';
-import { USUAL_WORD_SEPARATORS } from '@vswork/editor/common/core/wordHelper.js';
-import type { ITextModel } from '@vswork/editor/common/model.js';
+import type { Position } from '@/vs/editor/common/core/position.js';
+import { USUAL_WORD_SEPARATORS } from '@/vs/editor/common/core/wordHelper.js';
+import type { ITextModel } from '@/vs/editor/common/model.js';
 
 export function textMatches(model: ITextModel, position: Position) {
     const word = model.getWordAtPosition(position)?.word;

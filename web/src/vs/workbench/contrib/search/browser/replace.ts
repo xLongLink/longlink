@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IProgress, IProgressStep } from '@vswork/platform/progress/common/progress.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IProgress, IProgressStep } from '@/vs/platform/progress/common/progress.js';
 
 import { FileMatchOrMatch, ISearchTreeFileMatch, ISearchTreeMatch } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
 

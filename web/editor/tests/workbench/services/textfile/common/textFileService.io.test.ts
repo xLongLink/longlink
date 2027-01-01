@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { bufferToStream, VSBuffer } from '@vswork/core/common/buffer.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { basename, join } from '@vswork/core/common/path.js';
-import { isWindows } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { DefaultEndOfLine, ITextSnapshot } from '@vswork/editor/common/model.js';
-import { createTextBufferFactoryFromStream } from '@vswork/editor/common/model/textModel.js';
-import { createTextModel } from '@vswork/editor/tests/common/testTextModel.js';
+import { bufferToStream, VSBuffer } from '@/vs/base/common/buffer.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { basename, join } from '@/vs/base/common/path.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { DefaultEndOfLine, ITextSnapshot } from '@/vs/editor/common/model.js';
+import { createTextBufferFactoryFromStream } from '@/vs/editor/common/model/textModel.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
 
 import {
     UTF8,

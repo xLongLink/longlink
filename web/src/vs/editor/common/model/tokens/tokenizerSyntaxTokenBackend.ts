@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableMap, MutableDisposable } from '@vswork/core/common/lifecycle.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableMap, MutableDisposable } from '@/vs/base/common/lifecycle.js';
 
 import { countEOL } from '@/vs/editor/common/core/misc/eolCounter.js';
 import { Position } from '@/vs/editor/common/core/position.js';

@@ -8,7 +8,7 @@
  * into a typed and checked ILexer definition.
  */
 
-import { isString, isStringArray } from '@vswork/core/common/types.js';
+import { isString, isStringArray } from '@/vs/base/common/types.js';
 
 import * as monarchCommon from '@/vs/editor/standalone/common/monarch/monarchCommon.js';
 import { IMonarchLanguage, IMonarchLanguageBracket, IMonarchLanguageRule } from '@/vs/editor/standalone/common/monarch/monarchTypes.js';

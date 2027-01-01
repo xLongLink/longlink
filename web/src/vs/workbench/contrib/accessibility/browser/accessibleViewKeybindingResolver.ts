@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { IPickerQuickAccessItem } from '@vswork/platform/quickinput/browser/pickerQuickAccess.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { IPickerQuickAccessItem } from '@/vs/platform/quickinput/browser/pickerQuickAccess.js';
 
 export function resolveContentAndKeybindingItems(
     keybindingService: IKeybindingService,

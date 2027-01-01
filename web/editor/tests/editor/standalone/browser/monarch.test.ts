@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
 
 import { Token, TokenizationRegistry } from '@/vs/editor/common/languages.js';
 import { ILanguageService } from '@/vs/editor/common/languages/language.js';

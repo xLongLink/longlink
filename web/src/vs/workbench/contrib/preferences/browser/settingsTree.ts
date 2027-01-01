@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { BrowserFeatures } from '@vswork/core/browser/canIUse.js';
-import * as DOM from '@vswork/core/browser/dom.js';
-import * as domStylesheetsJs from '@vswork/core/browser/domStylesheets.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { renderAsPlaintext } from '@vswork/core/browser/markdownRenderer.js';
-import * as aria from '@vswork/ui/base/aria/aria.js';
-import { SimpleIconLabel } from '@vswork/ui/base/iconLabel/simpleIconLabel.js';
-import { IInputOptions, InputBox } from '@vswork/ui/base/inputbox/inputBox.js';
-import { CachedListVirtualDelegate } from '@vswork/ui/base/list/list.js';
-import { DefaultStyleController, IListAccessibilityProvider } from '@vswork/ui/base/list/listWidget.js';
-import { ISelectOptionItem, SelectBox } from '@vswork/ui/base/selectBox/selectBox.js';
-import { Toggle, unthemedToggleStyles } from '@vswork/ui/base/toggle/toggle.js';
-import { ToolBar } from '@vswork/ui/base/toolbar/toolbar.js';
-import { RenderIndentGuides } from '@vswork/ui/base/tree/abstractTree.js';
-import { IObjectTreeOptions } from '@vswork/ui/base/tree/objectTree.js';
-import { ObjectTreeModel } from '@vswork/ui/base/tree/objectTreeModel.js';
+import { BrowserFeatures } from '@/vs/base/browser/canIUse.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import * as domStylesheetsJs from '@/vs/base/browser/domStylesheets.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { renderAsPlaintext } from '@/vs/base/browser/markdownRenderer.js';
+import * as aria from '@/ui/base/aria/aria.js';
+import { SimpleIconLabel } from '@/ui/base/iconLabel/simpleIconLabel.js';
+import { IInputOptions, InputBox } from '@/ui/base/inputbox/inputBox.js';
+import { CachedListVirtualDelegate } from '@/ui/base/list/list.js';
+import { DefaultStyleController, IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
+import { ISelectOptionItem, SelectBox } from '@/ui/base/selectBox/selectBox.js';
+import { Toggle, unthemedToggleStyles } from '@/ui/base/toggle/toggle.js';
+import { ToolBar } from '@/ui/base/toolbar/toolbar.js';
+import { RenderIndentGuides } from '@/ui/base/tree/abstractTree.js';
+import { IObjectTreeOptions } from '@/ui/base/tree/objectTree.js';
+import { ObjectTreeModel } from '@/ui/base/tree/objectTreeModel.js';
 import {
     ITreeFilter,
     ITreeModel,
@@ -26,48 +26,48 @@ import {
     ITreeRenderer,
     TreeFilterResult,
     TreeVisibility
-} from '@vswork/ui/base/tree/tree.js';
-import { Action, IAction, Separator } from '@vswork/core/common/actions.js';
-import { distinct } from '@vswork/core/common/arrays.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { IJSONSchema } from '@vswork/core/common/jsonSchema.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore, isDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { isIOS } from '@vswork/core/common/platform.js';
-import { escapeRegExpCharacters } from '@vswork/core/common/strings.js';
-import { isDefined, isUndefinedOrNull } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
+} from '@/ui/base/tree/tree.js';
+import { Action, IAction, Separator } from '@/vs/base/common/actions.js';
+import { distinct } from '@/vs/base/common/arrays.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { IJSONSchema } from '@/vs/base/common/jsonSchema.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore, isDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isIOS } from '@/vs/base/common/platform.js';
+import { escapeRegExpCharacters } from '@/vs/base/common/strings.js';
+import { isDefined, isUndefinedOrNull } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
 import {
     ConfigurationTarget,
     getLanguageTagSettingPlainKey,
     IConfigurationService
-} from '@vswork/platform/configuration/common/configuration.js';
-import { ConfigurationScope } from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService, IContextViewService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { IListService, WorkbenchObjectTree } from '@vswork/platform/list/browser/listService.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IMarkdownRendererService } from '@vswork/platform/markdown/browser/markdownRenderer.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { getInputBoxStyle, getListStyles, getSelectBoxStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
-import { editorBackground, foreground } from '@vswork/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { IUserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
-import { getIgnoredSettings } from '@vswork/platform/userDataSync/common/settingsMerge.js';
+} from '@/vs/platform/configuration/common/configuration.js';
+import { ConfigurationScope } from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { IListService, WorkbenchObjectTree } from '@/vs/platform/list/browser/listService.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { getInputBoxStyle, getListStyles, getSelectBoxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { editorBackground, foreground } from '@/vs/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { getIgnoredSettings } from '@/vs/platform/userDataSync/common/settingsMerge.js';
 import {
     getDefaultIgnoredSettings,
     IUserDataSyncEnablementService
-} from '@vswork/platform/userDataSync/common/userDataSync.js';
-import { hasNativeContextMenu } from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
+import { hasNativeContextMenu } from '@/vs/platform/window/common/window.js';
 
 import {
     APPLICATION_SCOPES,

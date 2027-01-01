@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { ITextModel } from '@/vs/editor/common/model.js';
 

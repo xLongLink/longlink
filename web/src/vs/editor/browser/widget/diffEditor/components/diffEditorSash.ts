@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IBoundarySashes, ISashEvent, Orientation, Sash, SashState } from '@vswork/ui/base/sash/sash.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { IBoundarySashes, ISashEvent, Orientation, Sash, SashState } from '@/ui/base/sash/sash.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     derivedWithSetter,
@@ -12,7 +12,7 @@ import {
     IReader,
     ISettableObservable,
     observableValue
-} from '@vswork/core/common/observable.js';
+} from '@/vs/base/common/observable.js';
 
 import { DiffEditorOptions } from '@/vs/editor/browser/widget/diffEditor/diffEditorOptions.js';
 

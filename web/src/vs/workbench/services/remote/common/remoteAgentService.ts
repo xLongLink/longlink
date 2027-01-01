@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { timeout } from '@vswork/core/common/async.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IChannel, IServerChannel } from '@vswork/core/parts/ipc/common/ipc.js';
-import { IDiagnosticInfo, IDiagnosticInfoOptions } from '@vswork/platform/diagnostics/common/diagnostics.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { PersistentConnectionEvent } from '@vswork/platform/remote/common/remoteAgentConnection.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IChannel, IServerChannel } from '@/vs/base/parts/ipc/common/ipc.js';
+import { IDiagnosticInfo, IDiagnosticInfoOptions } from '@/vs/platform/diagnostics/common/diagnostics.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { PersistentConnectionEvent } from '@/vs/platform/remote/common/remoteAgentConnection.js';
 import {
     IExtensionHostExitInfo,
     IRemoteAgentEnvironment,
     RemoteAgentConnectionContext
-} from '@vswork/platform/remote/common/remoteAgentEnvironment.js';
+} from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
 
 export const IRemoteAgentService = createDecorator<IRemoteAgentService>('remoteAgentService');
 

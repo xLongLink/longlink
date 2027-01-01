@@ -6,11 +6,11 @@
 import assert from 'assert';
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'fs';
 
-import { setUnexpectedErrorHandler } from '@vswork/core/common/errors.js';
-import { FileAccess, nodeModulesPath } from '@vswork/core/common/network.js';
-import { join } from '@vswork/core/common/path.js';
-import { isElectron } from '@vswork/core/common/platform.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
+import { FileAccess, nodeModulesPath } from '@/vs/base/common/network.js';
+import { join } from '@/vs/base/common/path.js';
+import { isElectron } from '@/vs/base/common/platform.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { TextEdit, TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
 import { Range } from '@/vs/editor/common/core/range.js';

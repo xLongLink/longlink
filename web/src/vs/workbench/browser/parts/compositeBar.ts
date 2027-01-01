@@ -11,20 +11,20 @@ import {
     EventType,
     getWindow,
     isAncestor
-} from '@vswork/core/browser/dom.js';
-import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { EventType as TouchEventType, Gesture, GestureEvent } from '@vswork/core/browser/touch.js';
-import { ActionBar, ActionsOrientation } from '@vswork/ui/base/actionbar/actionbar.js';
-import { Widget } from '@vswork/ui/base/widget.js';
-import { IAction, toAction } from '@vswork/core/common/actions.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { isUndefinedOrNull } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IColorTheme } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/base/browser/dom.js';
+import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { EventType as TouchEventType, Gesture, GestureEvent } from '@/vs/base/browser/touch.js';
+import { ActionBar, ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
+import { Widget } from '@/ui/base/widget.js';
+import { IAction, toAction } from '@/vs/base/common/actions.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { isUndefinedOrNull } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IColorTheme } from '@/vs/platform/theme/common/themeService.js';
 
 import { IComposite } from '@/vs/workbench/common/composite.js';
 import { IPaneComposite } from '@/vs/workbench/common/panecomposite.js';

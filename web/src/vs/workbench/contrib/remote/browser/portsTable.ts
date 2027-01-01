@@ -4,26 +4,26 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/workbench/contrib/remote/browser/media/tunnelView.css';
-import * as dom from '@vswork/core/browser/dom.js';
-import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
-import { IHoverDelegate } from '@vswork/ui/base/hover/hoverDelegate.js';
-import { getDefaultHoverDelegate } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
-import { IconLabel } from '@vswork/ui/base/iconLabel/iconLabel.js';
-import { ITableRenderer } from '@vswork/ui/base/table/table.js';
-import { ActionRunner, IAction } from '@vswork/core/common/actions.js';
-import { IMarkdownString, MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { isMacintosh } from '@vswork/core/common/platform.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import * as nls from '@vswork/core/nls.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
+import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
+import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { IconLabel } from '@/ui/base/iconLabel/iconLabel.js';
+import { ITableRenderer } from '@/ui/base/table/table.js';
+import { ActionRunner, IAction } from '@/vs/base/common/actions.js';
+import { IMarkdownString, MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import * as nls from '@/vs/nls.js';
 import {
     createActionViewItem,
     getFlatActionBarActions
-} from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { IMenuService, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 /** The height of a row, and of the header row, of a Ports table. */
 export const PORTS_TABLE_ROW_HEIGHT = 22;

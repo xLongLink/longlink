@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { IRange } from '@vswork/editor/common/core/range.js';
-import { IEditorWorkerService } from '@vswork/editor/common/services/editorWorker.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
 
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {

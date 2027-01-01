@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { raceCancellationError } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ISettableObservable, observableValue } from '@vswork/core/common/observable.js';
-import { hasKey } from '@vswork/core/common/types.js';
+import { raceCancellationError } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ISettableObservable, observableValue } from '@/vs/base/common/observable.js';
+import { hasKey } from '@/vs/base/common/types.js';
 
 import { ILogService } from '@/vs/platform/log/common/log.js';
 import { backoffDelay, BackoffPolicy } from '@/vs/platform/github/common/backoff.js';

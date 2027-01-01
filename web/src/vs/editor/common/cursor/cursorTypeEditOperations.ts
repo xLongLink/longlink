@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CharCode } from '@vswork/core/common/charCode.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import * as strings from '@vswork/core/common/strings.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import * as strings from '@/vs/base/common/strings.js';
 
 import { ColumnSelectionPasteCommand } from '@/vs/editor/common/commands/columnSelectionPasteCommand.js';
 import {

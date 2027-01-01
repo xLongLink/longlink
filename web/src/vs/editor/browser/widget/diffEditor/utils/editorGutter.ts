@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { h, reset } from '@vswork/core/browser/dom.js';
-import { Disposable, DisposableMap, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { h, reset } from '@/vs/base/browser/dom.js';
+import { Disposable, DisposableMap, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     IObservable,
@@ -15,7 +15,7 @@ import {
     observableSignalFromEvent,
     observableValue,
     transaction
-} from '@vswork/core/common/observable.js';
+} from '@/vs/base/common/observable.js';
 
 import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
 import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';

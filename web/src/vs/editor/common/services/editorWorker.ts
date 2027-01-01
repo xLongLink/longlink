@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI } from '@vswork/core/common/uri.js';
+import { URI } from '@/vs/base/common/uri.js';
 import type { DiffRequest, DiffResult } from '@/protocol.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { StringEdit } from '@/vs/editor/common/core/edits/stringEdit.js';
 import { IRange } from '@/vs/editor/common/core/range.js';

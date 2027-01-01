@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { IPath, posix, win32 } from '@vswork/core/common/path.js';
-import { isWindows, OperatingSystem, OS } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { ITerminalBackend } from '@vswork/platform/terminal/common/terminal.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { IPath, posix, win32 } from '@/vs/base/common/path.js';
+import { isWindows, OperatingSystem, OS } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { ITerminalBackend } from '@/vs/platform/terminal/common/terminal.js';
 
 import { ITerminalProcessManager } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import { ITerminalLinkResolver, ResolvedLink } from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';

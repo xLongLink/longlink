@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { localize } from '@vswork/core/nls.js';
-import { IRequestContext, IRequestOptions } from '@vswork/core/parts/request/common/request.js';
-import { request } from '@vswork/core/parts/request/common/requestImpl.js';
-import { ServicesAccessor } from '@vswork/editor/browser/editorExtensions.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ILoggerService } from '@vswork/platform/log/common/log.js';
-import { LogService } from '@vswork/platform/log/common/logService.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { localize } from '@/vs/nls.js';
+import { IRequestContext, IRequestOptions } from '@/vs/base/parts/request/common/request.js';
+import { request } from '@/vs/base/parts/request/common/requestImpl.js';
+import { ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ILoggerService } from '@/vs/platform/log/common/log.js';
+import { LogService } from '@/vs/platform/log/common/logService.js';
 import {
     AbstractRequestService,
     AuthInfo,
     Credentials,
     IRequestService
-} from '@vswork/platform/request/common/request.js';
-import { RequestChannelClient } from '@vswork/platform/request/common/requestIpc.js';
+} from '@/vs/platform/request/common/request.js';
+import { RequestChannelClient } from '@/vs/platform/request/common/requestIpc.js';
 
 import { windowLogGroup } from '@/vs/workbench/services/log/common/logConstants.js';
 import { IRemoteAgentConnection, IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';

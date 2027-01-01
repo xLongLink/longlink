@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { autorun, observableFromEvent } from '@vswork/core/common/observable.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { canLog, ILoggerService, LogLevel } from '@vswork/platform/log/common/log.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { autorun, observableFromEvent } from '@/vs/base/common/observable.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { canLog, ILoggerService, LogLevel } from '@/vs/platform/log/common/log.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';

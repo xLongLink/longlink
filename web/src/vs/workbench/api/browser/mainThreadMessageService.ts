@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IAction, toAction } from '@vswork/core/common/actions.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import Severity from '@vswork/core/common/severity.js';
-import * as nls from '@vswork/core/nls.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IDialogService, IPromptButton } from '@vswork/platform/dialogs/common/dialogs.js';
-import { MANAGE_EXTENSION_COMMAND_ID } from '@vswork/platform/extensions/common/extensions.js';
+import { IAction, toAction } from '@/vs/base/common/actions.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import Severity from '@/vs/base/common/severity.js';
+import * as nls from '@/vs/nls.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IDialogService, IPromptButton } from '@/vs/platform/dialogs/common/dialogs.js';
+import { MANAGE_EXTENSION_COMMAND_ID } from '@/vs/platform/extensions/common/extensions.js';
 import {
     INotificationService,
     INotificationSource,
     NotificationPriority
-} from '@vswork/platform/notification/common/notification.js';
-import { legacyExtensionLinkParsing } from '@vswork/platform/notification/common/notificationLegacy.js';
+} from '@/vs/platform/notification/common/notification.js';
+import { legacyExtensionLinkParsing } from '@/vs/platform/notification/common/notificationLegacy.js';
 import {
     extensionNotificationTelemetry,
     NotificationActionTelemetryId,
     withNotificationActionTelemetry
-} from '@vswork/platform/notification/common/notificationTelemetry.js';
+} from '@/vs/platform/notification/common/notificationTelemetry.js';
 
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';

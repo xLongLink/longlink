@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IProductConfiguration } from '@vswork/core/common/product.js';
+import { IProductConfiguration } from '@/vs/base/common/product.js';
 
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 

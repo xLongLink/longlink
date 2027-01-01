@@ -4,28 +4,28 @@ import assert from 'assert';
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { asPromise } from '@vswork/core/common/async.js';
-import { encodeHex, VSBuffer } from '@vswork/core/common/buffer.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { IDefaultAccountAuthenticationProvider } from '@vswork/core/common/defaultAccount.js';
-import { handleAsync } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { ValidationStatus } from '@vswork/core/common/parsers.js';
-import { platform } from '@vswork/core/common/platform.js';
-import { isUndefinedOrNull } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock, upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { encodeHex, VSBuffer } from '@/vs/base/common/buffer.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { IDefaultAccountAuthenticationProvider } from '@/vs/base/common/defaultAccount.js';
+import { handleAsync } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { ValidationStatus } from '@/vs/base/common/parsers.js';
+import { platform } from '@/vs/base/common/platform.js';
+import { isUndefinedOrNull } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock, upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyService } from '@vswork/platform/contextkey/browser/contextKeyService.js';
-import { IDefaultAccountService } from '@vswork/platform/defaultAccount/common/defaultAccount.js';
-import { AllowedExtensionsService } from '@vswork/platform/extensionManagement/common/allowedExtensionsService.js';
-import { GlobalExtensionEnablementService } from '@vswork/platform/extensionManagement/common/extensionEnablementService.js';
+} from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
+import { IDefaultAccountService } from '@/vs/platform/defaultAccount/common/defaultAccount.js';
+import { AllowedExtensionsService } from '@/vs/platform/extensionManagement/common/allowedExtensionsService.js';
+import { GlobalExtensionEnablementService } from '@/vs/platform/extensionManagement/common/extensionEnablementService.js';
 import {
     AllowedExtensionsConfigKey,
     DidUninstallExtensionEvent,
@@ -38,8 +38,8 @@ import {
     InstallExtensionResult,
     InstallOperation,
     UninstallExtensionEvent
-} from '@vswork/platform/extensionManagement/common/extensionManagement.js';
-import { areSameExtensions } from '@vswork/platform/extensionManagement/common/extensionManagementUtil.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
+import { areSameExtensions } from '@/vs/platform/extensionManagement/common/extensionManagementUtil.js';
 import {
     EXTENSIONS_AGENTS_WINDOW_AUTO_ENABLE,
     EXTENSIONS_AGENTS_WINDOW_AUTO_ENABLE_EXTENSIONS,
@@ -49,43 +49,43 @@ import {
     IExtensionContributions,
     IExtensionIdentifier,
     IExtensionManifest
-} from '@vswork/platform/extensions/common/extensions.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { FileService } from '@vswork/platform/files/common/fileService.js';
-import { ILogService, NullLogService } from '@vswork/platform/log/common/log.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { IRemoteAuthorityResolverService } from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
+} from '@/vs/platform/extensions/common/extensions.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { FileService } from '@/vs/platform/files/common/fileService.js';
+import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IRemoteAuthorityResolverService } from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
 import {
     InMemoryStorageService,
     IStorageService,
     StorageScope,
     StorageTarget
-} from '@vswork/platform/storage/common/storage.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { TestNotificationService } from '@vswork/platform/tests/notification/common/testNotificationService.js';
-import { TestWorkspace, Workspace } from '@vswork/platform/tests/workspace/common/testWorkspace.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentityService.js';
-import { IUserDataSyncEnablementService } from '@vswork/platform/userDataSync/common/userDataSync.js';
+} from '@/vs/platform/storage/common/storage.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { TestNotificationService } from '@web/editor/tests/platform/notification/common/testNotificationService.js';
+import { TestWorkspace, Workspace } from '@web/editor/tests/platform/workspace/common/testWorkspace.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
+import { IUserDataSyncEnablementService } from '@/vs/platform/userDataSync/common/userDataSync.js';
 import {
     IUserDataSyncAccountService,
     UserDataSyncAccountService
-} from '@vswork/platform/userDataSync/common/userDataSyncAccount.js';
-import { ICanonicalUriService } from '@vswork/platform/workspace/common/canonicalUri.js';
+} from '@/vs/platform/userDataSync/common/userDataSyncAccount.js';
+import { ICanonicalUriService } from '@/vs/platform/workspace/common/canonicalUri.js';
 import {
     IWorkspace,
     IWorkspaceContextService,
     toWorkspaceFolder,
     WorkbenchState
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 import {
     IWorkspaceTrustEnablementService,
     IWorkspaceTrustManagementService,
     IWorkspaceTrustRequestService,
     WorkspaceTrustRequestOptions
-} from '@vswork/platform/workspace/common/workspaceTrust.js';
+} from '@/vs/platform/workspace/common/workspaceTrust.js';
 import * as sinon from 'sinon';
 
 import { ExtensionEnablementWorkspaceTrustTransitionParticipant } from '@/vs/workbench/contrib/extensions/browser/extensionEnablementWorkspaceTrustTransitionParticipant.js';

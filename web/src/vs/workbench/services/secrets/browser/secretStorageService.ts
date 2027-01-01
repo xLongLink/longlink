@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { SequencerByKey } from '@vswork/core/common/async.js';
-import { IEncryptionService } from '@vswork/platform/encryption/common/encryptionService.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { SequencerByKey } from '@/vs/base/common/async.js';
+import { IEncryptionService } from '@/vs/platform/encryption/common/encryptionService.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import {
     BaseSecretStorageService,
     ISecretStorageProvider,
     ISecretStorageService
-} from '@vswork/platform/secrets/common/secrets.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
+} from '@/vs/platform/secrets/common/secrets.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
 
 import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
 

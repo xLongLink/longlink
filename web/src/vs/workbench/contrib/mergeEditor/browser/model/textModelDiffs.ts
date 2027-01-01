@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { compareBy, numberComparator } from '@vswork/core/common/arrays.js';
-import { ReentrancyBarrier } from '@vswork/core/common/controlFlow.js';
-import { BugIndicatingError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { compareBy, numberComparator } from '@/vs/base/common/arrays.js';
+import { ReentrancyBarrier } from '@/vs/base/common/controlFlow.js';
+import { BugIndicatingError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     IObservableWithChange,
@@ -15,9 +15,9 @@ import {
     observableSignal,
     observableValue,
     transaction
-} from '@vswork/core/common/observable.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { UndoRedoGroup } from '@vswork/platform/undoRedo/common/undoRedo.js';
+} from '@/vs/base/common/observable.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { UndoRedoGroup } from '@/vs/platform/undoRedo/common/undoRedo.js';
 
 import { IMergeDiffComputer } from '@/vs/workbench/contrib/mergeEditor/browser/model/diffComputer.js';
 import { LineRangeEdit } from '@/vs/workbench/contrib/mergeEditor/browser/model/editing.js';

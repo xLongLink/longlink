@@ -3,40 +3,40 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { CancellationToken, cancelOnDispose } from '@vswork/core/common/cancellation.js';
-import { asGitHubAccount } from '@vswork/core/common/defaultAccount.js';
-import { isCancellationError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { DisposableStore, IReference, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IDefaultAccountService } from '@vswork/platform/defaultAccount/common/defaultAccount.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { IGitHubAccountClient } from '@vswork/platform/github/common/account/account.js';
-import { AccountClient } from '@vswork/platform/github/common/account/accountClient.js';
-import { IGitHubAnonymousClient } from '@vswork/platform/github/common/anonymous/anonymous.js';
-import { withGitHubCredentialDeadline } from '@vswork/platform/github/common/githubCredentialService.js';
-import { deriveGitHubEndpoints } from '@vswork/platform/github/common/githubEndpoints.js';
-import { createGitHubClientMetadata } from '@vswork/platform/github/common/githubRequestMetadata.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { CancellationToken, cancelOnDispose } from '@/vs/base/common/cancellation.js';
+import { asGitHubAccount } from '@/vs/base/common/defaultAccount.js';
+import { isCancellationError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { DisposableStore, IReference, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { localize } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IDefaultAccountService } from '@/vs/platform/defaultAccount/common/defaultAccount.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { IGitHubAccountClient } from '@/vs/platform/github/common/account/account.js';
+import { AccountClient } from '@/vs/platform/github/common/account/accountClient.js';
+import { IGitHubAnonymousClient } from '@/vs/platform/github/common/anonymous/anonymous.js';
+import { withGitHubCredentialDeadline } from '@/vs/platform/github/common/githubCredentialService.js';
+import { deriveGitHubEndpoints } from '@/vs/platform/github/common/githubEndpoints.js';
+import { createGitHubClientMetadata } from '@/vs/platform/github/common/githubRequestMetadata.js';
 import {
     GitHubService,
     IGitHubClient,
     IGitHubRequestProviderScope
-} from '@vswork/platform/github/common/githubService.js';
-import { GitHubClientOptions, GitHubRequestError } from '@vswork/platform/github/common/githubTypes.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
+} from '@/vs/platform/github/common/githubService.js';
+import { GitHubClientOptions, GitHubRequestError } from '@/vs/platform/github/common/githubTypes.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
 import {
     ITelemetryService,
     TELEMETRY_CRASH_REPORTER_SETTING_ID,
     TELEMETRY_OLD_SETTING_ID,
     TELEMETRY_SETTING_ID
-} from '@vswork/platform/telemetry/common/telemetry.js';
-import { getTelemetryLevel } from '@vswork/platform/telemetry/common/telemetryUtils.js';
+} from '@/vs/platform/telemetry/common/telemetry.js';
+import { getTelemetryLevel } from '@/vs/platform/telemetry/common/telemetryUtils.js';
 
 import {
     AuthenticationSession,

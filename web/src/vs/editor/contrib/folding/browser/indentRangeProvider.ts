@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
 
 import { FoldingMarkers } from '@/vs/editor/common/languages/languageConfiguration.js';
 import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';

@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise, Promises } from '@vswork/core/common/async.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { hash } from '@vswork/core/common/hash.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { basename, joinPath } from '@vswork/core/common/resources.js';
-import { escapeRegExpCharacters } from '@vswork/core/common/strings.js';
-import { isString, Mutable } from '@vswork/core/common/types.js';
-import { URI, UriDto } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { localize } from '@vswork/core/nls.js';
+import { asPromise, Promises } from '@/vs/base/common/async.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { hash } from '@/vs/base/common/hash.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { basename, joinPath } from '@/vs/base/common/resources.js';
+import { escapeRegExpCharacters } from '@/vs/base/common/strings.js';
+import { isString, Mutable } from '@/vs/base/common/types.js';
+import { URI, UriDto } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { localize } from '@/vs/nls.js';
 
 import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
 import { FileOperationResult, IFileService, toFileOperationResult } from '@/vs/platform/files/common/files.js';

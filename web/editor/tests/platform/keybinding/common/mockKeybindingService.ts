@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { Keybinding, KeyCodeChord, ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { OS } from '@vswork/core/common/platform.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Keybinding, KeyCodeChord, ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { OS } from '@/vs/base/common/platform.js';
 
 import {
     ContextKeyExpression,

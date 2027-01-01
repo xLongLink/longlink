@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dimension, reset } from '@vswork/core/browser/dom.js';
+import { Dimension, reset } from '@/vs/base/browser/dom.js';
 import {
     Grid,
     GridNodeDescriptor,
     ISerializableView,
     IView,
     SerializableGrid
-} from '@vswork/ui/base/grid/grid.js';
-import { Orientation } from '@vswork/ui/base/splitview/splitview.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Color } from '@vswork/core/common/color.js';
-import { BugIndicatingError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
+} from '@/ui/base/grid/grid.js';
+import { Orientation } from '@/ui/base/splitview/splitview.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Color } from '@/vs/base/common/color.js';
+import { BugIndicatingError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
 import {
     Disposable,
     DisposableStore,
@@ -23,7 +23,7 @@ import {
     MutableDisposable,
     thenIfNotDisposed,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
+} from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     autorunWithStore,
@@ -31,25 +31,25 @@ import {
     IReader,
     observableValue,
     transaction
-} from '@vswork/core/common/observable.js';
-import { basename, isEqual } from '@vswork/core/common/resources.js';
-import { isDefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
+} from '@/vs/base/common/observable.js';
+import { basename, isEqual } from '@/vs/base/common/resources.js';
+import { isDefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
 import '@/vs/workbench/contrib/mergeEditor/browser/view/media/mergeEditor.css';
-import { localize } from '@vswork/core/nls.js';
-import { ICodeEditor, IViewZoneChangeAccessor } from '@vswork/editor/browser/editorBrowser.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { IEditorOptions as ICodeEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
-import { ICodeEditorViewState, ScrollType } from '@vswork/editor/common/editorCommon.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IEditorOptions, ITextEditorOptions, ITextResourceEditorInput } from '@vswork/platform/editor/common/editor.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { localize } from '@/vs/nls.js';
+import { ICodeEditor, IViewZoneChangeAccessor } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { IEditorOptions as ICodeEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { ICodeEditorViewState, ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IEditorOptions, ITextEditorOptions, ITextResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { AbstractTextEditor } from '@/vs/workbench/browser/parts/editor/textEditor.js';
 import {

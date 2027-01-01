@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { isWeb, OperatingSystem } from '@vswork/core/common/platform.js';
-import Severity from '@vswork/core/common/severity.js';
-import { localize } from '@vswork/core/nls.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { ILinkDescriptor } from '@vswork/platform/opener/browser/link.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { getRemoteName, getRemoteServerRootPath } from '@vswork/platform/remote/common/remoteHosts.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { isWeb, OperatingSystem } from '@/vs/base/common/platform.js';
+import Severity from '@/vs/base/common/severity.js';
+import { localize } from '@/vs/nls.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { ILinkDescriptor } from '@/vs/platform/opener/browser/link.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { getRemoteName, getRemoteServerRootPath } from '@/vs/platform/remote/common/remoteHosts.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { IBannerService } from '@/vs/workbench/services/banner/browser/bannerService.js';

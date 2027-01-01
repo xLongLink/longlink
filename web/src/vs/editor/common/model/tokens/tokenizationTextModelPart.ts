@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CharCode } from '@vswork/core/common/charCode.js';
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { derived, IObservable, ISettableObservable, observableValue } from '@vswork/core/common/observable.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { derived, IObservable, ISettableObservable, observableValue } from '@/vs/base/common/observable.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { countEOL } from '@/vs/editor/common/core/misc/eolCounter.js';
 import { IPosition, Position } from '@/vs/editor/common/core/position.js';

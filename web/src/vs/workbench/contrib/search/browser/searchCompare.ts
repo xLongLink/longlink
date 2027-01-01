@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { compareFileExtensions, compareFileNames, comparePaths } from '@vswork/core/common/comparers.js';
-import { Range } from '@vswork/editor/common/core/range.js';
+import { compareFileExtensions, compareFileNames, comparePaths } from '@/vs/base/common/comparers.js';
+import { Range } from '@/vs/editor/common/core/range.js';
 
 import { SearchSortOrder } from '@/vs/workbench/services/search/common/search.js';
 import { isSearchTreeAIFileMatch } from '@/vs/workbench/contrib/search/browser/AISearch/aiSearchModelBase.js';

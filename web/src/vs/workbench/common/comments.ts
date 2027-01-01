@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { MarshalledId } from '@vswork/core/common/marshallingIds.js';
-import { CommentThread } from '@vswork/editor/common/languages.js';
+import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
+import { CommentThread } from '@/vs/editor/common/languages.js';
 
 export interface MarshalledCommentThread {
     $mid: MarshalledId.CommentThread;

@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { $, getActiveElement } from '@vswork/core/browser/dom.js';
-import { ContextViewDOMPosition } from '@vswork/ui/base/contextview/contextview.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Action, Separator } from '@vswork/core/common/actions.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { $, getActiveElement } from '@/vs/base/browser/dom.js';
+import { ContextViewDOMPosition } from '@/ui/base/contextview/contextview.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Action, Separator } from '@/vs/base/common/actions.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { MenuItemAction } from '@/vs/platform/actions/common/actions.js';
 import { ContextMenuHandler } from '@/vs/platform/contextview/browser/contextMenuHandler.js';

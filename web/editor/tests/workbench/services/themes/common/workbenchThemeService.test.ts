@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { Event } from '@vswork/core/common/event.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+import { Event } from '@/vs/base/common/event.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 import { IHostColorSchemeService } from '@/vs/workbench/services/themes/common/hostColorSchemeService.js';
 import { ThemeConfiguration } from '@/vs/workbench/services/themes/common/themeConfiguration.js';

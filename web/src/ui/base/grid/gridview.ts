@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { equals as arrayEquals, tail } from '@vswork/core/common/arrays.js';
-import { Color } from '@vswork/core/common/color.js';
-import { Emitter, Event, Relay } from '@vswork/core/common/event.js';
+import { equals as arrayEquals, tail } from '@/vs/base/common/arrays.js';
+import { Color } from '@/vs/base/common/color.js';
+import { Emitter, Event, Relay } from '@/vs/base/common/event.js';
 import {
     Disposable,
     DisposableStore,
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { rot } from '@vswork/core/common/numbers.js';
-import { isUndefined } from '@vswork/core/common/types.js';
-import { $ } from '@vswork/core/browser/dom.js';
+} from '@/vs/base/common/lifecycle.js';
+import { rot } from '@/vs/base/common/numbers.js';
+import { isUndefined } from '@/vs/base/common/types.js';
+import { $ } from '@/vs/base/browser/dom.js';
 import { IBoundarySashes, Orientation, Sash } from '@/ui/base/sash/sash.js';
 import {
     AutoSizing,

@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CharCode } from '@vswork/core/common/charCode.js';
-import { illegalState } from '@vswork/core/common/errors.js';
-import { localize } from '@vswork/core/nls.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
+import { illegalState } from '@/vs/base/common/errors.js';
+import { localize } from '@/vs/nls.js';
 
 export const enum TokenType {
     LParen,

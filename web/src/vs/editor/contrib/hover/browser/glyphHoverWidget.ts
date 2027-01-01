@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { HoverWidget } from '@vswork/ui/base/hover/hoverWidget.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { IMarkdownRendererService } from '@vswork/platform/markdown/browser/markdownRenderer.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { HoverWidget } from '@/ui/base/hover/hoverWidget.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
 
 import {
     ICodeEditor,

@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as extpath from '@vswork/core/common/extpath.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isWindows } from '@vswork/core/common/platform.js';
-import * as resources from '@vswork/core/common/resources.js';
-import * as strings from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IWebWorkerServer, IWebWorkerServerRequestHandler } from '@vswork/core/common/worker/webWorker.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { ILink } from '@vswork/editor/common/languages.js';
+import * as extpath from '@/vs/base/common/extpath.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import * as resources from '@/vs/base/common/resources.js';
+import * as strings from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IWebWorkerServer, IWebWorkerServerRequestHandler } from '@/vs/base/common/worker/webWorker.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ILink } from '@/vs/editor/common/languages.js';
 import {
     ICommonModel,
     WorkerTextModelSyncServer
-} from '@vswork/editor/common/services/textModelSync/textModelSync.impl.js';
+} from '@/vs/editor/common/services/textModelSync/textModelSync.impl.js';
 
 export interface IResourceCreator {
     toResource: (folderRelativePath: string) => URI | null;

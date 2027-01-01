@@ -3,34 +3,34 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise, Barrier } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { structuralEquals } from '@vswork/core/common/equals.js';
-import { handleAsync } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
+import { asPromise, Barrier } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { structuralEquals } from '@/vs/base/common/equals.js';
+import { handleAsync } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
 import {
     combinedDisposable,
     Disposable,
     DisposableStore,
     dispose,
     IDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { MarshalledId } from '@vswork/core/common/marshallingIds.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { IObservable, observableValue, observableValueOpts, transaction } from '@vswork/core/common/observable.js';
-import { basename } from '@vswork/core/common/resources.js';
-import { ResourceTree } from '@vswork/core/common/resourceTree.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isUriComponents, URI, UriComponents } from '@vswork/core/common/uri.js';
-import { Command } from '@vswork/editor/common/languages.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ITextModelContentProvider, ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { ColorIdentifier } from '@vswork/platform/theme/common/colorUtils.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/base/common/lifecycle.js';
+import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { IObservable, observableValue, observableValueOpts, transaction } from '@/vs/base/common/observable.js';
+import { basename } from '@/vs/base/common/resources.js';
+import { ResourceTree } from '@/vs/base/common/resourceTree.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isUriComponents, URI, UriComponents } from '@/vs/base/common/uri.js';
+import { Command } from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ITextModelContentProvider, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { ColorIdentifier } from '@/vs/platform/theme/common/colorUtils.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import {
     historyItemBaseRefColor,

@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
-import { PixelRatio } from '@vswork/core/browser/pixelRatio.js';
-import { Color } from '@vswork/core/common/color.js';
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import { PixelRatio } from '@/vs/base/browser/pixelRatio.js';
+import { Color } from '@/vs/base/common/color.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     defaultInsertColor,
     defaultRemoveColor,
@@ -15,8 +15,8 @@ import {
     diffOverviewRulerInserted,
     diffOverviewRulerRemoved,
     diffRemoved
-} from '@vswork/platform/theme/common/colorRegistry.js';
-import { IColorTheme, IThemeService, Themable } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { IColorTheme, IThemeService, Themable } from '@/vs/platform/theme/common/themeService.js';
 
 import { IDiffElementViewModelBase } from '@/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
 import { NotebookDiffEditorEventDispatcher } from '@/vs/workbench/contrib/notebook/browser/diff/eventDispatcher.js';

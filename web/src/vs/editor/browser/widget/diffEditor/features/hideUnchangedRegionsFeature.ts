@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, addDisposableListener, EventType, getWindow, h, reset } from '@vswork/core/browser/dom.js';
-import { renderIcon, renderLabelWithIcons } from '@vswork/ui/base/iconLabel/iconLabels.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
+import { $, addDisposableListener, EventType, getWindow, h, reset } from '@/vs/base/browser/dom.js';
+import { renderIcon, renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     derived,
@@ -16,12 +16,12 @@ import {
     IReader,
     observableValue,
     transaction
-} from '@vswork/core/common/observable.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isDefined } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/base/common/observable.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isDefined } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { Position } from '@/vs/editor/common/core/position.js';

@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { TimeoutTimer } from '@vswork/core/common/async.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { TerminalShellType } from '@vswork/platform/terminal/common/terminal.js';
+import { TimeoutTimer } from '@/vs/base/common/async.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { TerminalShellType } from '@/vs/platform/terminal/common/terminal.js';
 
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 

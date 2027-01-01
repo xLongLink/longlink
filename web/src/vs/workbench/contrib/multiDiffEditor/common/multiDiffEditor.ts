@@ -3,24 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { compareFileNames, comparePaths } from '@vswork/core/common/comparers.js';
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { autorun, derived, IObservable, observableFromEvent } from '@vswork/core/common/observable.js';
-import { IResourceNode, ResourceTree } from '@vswork/core/common/resourceTree.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import type { MultiDiffEditorVariant } from '@vswork/editor/common/multiDiffEditor.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { compareFileNames, comparePaths } from '@/vs/base/common/comparers.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { autorun, derived, IObservable, observableFromEvent } from '@/vs/base/common/observable.js';
+import { IResourceNode, ResourceTree } from '@/vs/base/common/resourceTree.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import type { MultiDiffEditorVariant } from '@/vs/editor/common/multiDiffEditor.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ConfigurationScope,
     Extensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { ContextKeyExpr, IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { observableConfigValue } from '@vswork/platform/observable/common/platformObservableUtils.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { ContextKeyExpr, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { observableConfigValue } from '@/vs/platform/observable/common/platformObservableUtils.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import { ActiveEditorContext } from '@/vs/workbench/common/contextkeys.js';
 

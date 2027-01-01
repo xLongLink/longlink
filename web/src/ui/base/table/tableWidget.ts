@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ScrollbarVisibility, ScrollEvent } from '@vswork/core/common/scrollable.js';
-import { ISpliceable } from '@vswork/core/common/sequence.js';
-import { $, append, clearNode, getContentHeight, getContentWidth } from '@vswork/core/browser/dom.js';
-import { createStyleSheet } from '@vswork/core/browser/domStylesheets.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ScrollbarVisibility, ScrollEvent } from '@/vs/base/common/scrollable.js';
+import { ISpliceable } from '@/vs/base/common/sequence.js';
+import { $, append, clearNode, getContentHeight, getContentWidth } from '@/vs/base/browser/dom.js';
+import { createStyleSheet } from '@/vs/base/browser/domStylesheets.js';
 import { getBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
 import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
 import { IListElementRenderDetails, IListRenderer, IListVirtualDelegate } from '@/ui/base/list/list.js';

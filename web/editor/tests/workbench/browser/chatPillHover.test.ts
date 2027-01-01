@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { $, append } from '@vswork/core/browser/dom.js';
-import { isManagedHoverTooltipHTMLElement } from '@vswork/ui/base/hover/hover.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { toAction } from '@vswork/core/common/actions.js';
-import { DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { $, append } from '@/vs/base/browser/dom.js';
+import { isManagedHoverTooltipHTMLElement } from '@/ui/base/hover/hover.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { toAction } from '@/vs/base/common/actions.js';
+import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { ChatPillHoverCache, createChatPillHover, IChatPillHoverContent } from '@/vs/workbench/browser/chatPillHover.js';
 import { getChatPillLocationHover, IChatPillEntry } from '@/vs/workbench/browser/chatPills.js';

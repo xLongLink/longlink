@@ -7,14 +7,14 @@ import { IAction, IActionRunner } from '@/vs/base/common/actions.js';
 import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
 import { OmitOptional } from '@/vs/base/common/types.js';
 import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
-import { IActionViewItem } from '@vswork/ui/base/actionbar/actionbar.js';
-import { IActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
+import { IActionViewItem } from '@/ui/base/actionbar/actionbar.js';
+import { IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
 import {
     AnchorAlignment,
     AnchorAxisAlignment,
     IAnchor,
     IContextViewCloseAnimation
-} from '@vswork/ui/base/contextview/contextview.js';
+} from '@/ui/base/contextview/contextview.js';
 
 export interface IContextMenuEvent {
     readonly shiftKey?: boolean;

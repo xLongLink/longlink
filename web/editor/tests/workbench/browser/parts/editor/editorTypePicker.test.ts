@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { SubmenuAction } from '@vswork/core/common/actions.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { Selection } from '@vswork/editor/common/core/selection.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IEditorOptions, TextEditorSelectionRevealType } from '@vswork/platform/editor/common/editor.js';
+import { SubmenuAction } from '@/vs/base/common/actions.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IEditorOptions, TextEditorSelectionRevealType } from '@/vs/platform/editor/common/editor.js';
 
 import { IEditorGroupsView, IEditorGroupView } from '@/vs/workbench/browser/parts/editor/editor.js';
 import {

@@ -4,13 +4,13 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { HierarchicalKind } from '@vswork/core/common/hierarchicalKind.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IMarkerData, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
-import { Progress } from '@vswork/platform/progress/common/progress.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { HierarchicalKind } from '@/vs/base/common/hierarchicalKind.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IMarkerData, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
+import { Progress } from '@/vs/platform/progress/common/progress.js';
 
 import { Range } from '@/vs/editor/common/core/range.js';
 import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';

@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type { VSBuffer } from '@vswork/core/common/buffer.js';
-import type { CancellationToken } from '@vswork/core/common/cancellation.js';
+import type { VSBuffer } from '@/vs/base/common/buffer.js';
+import type { CancellationToken } from '@/vs/base/common/cancellation.js';
 
 export interface IRPCProtocol {
     /**

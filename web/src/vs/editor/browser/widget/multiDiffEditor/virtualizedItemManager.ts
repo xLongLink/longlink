@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { BugIndicatingError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, IDisposable, IReference, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { BugIndicatingError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, IDisposable, IReference, toDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     derived,
@@ -14,7 +14,7 @@ import {
     mapObservableArrayCached,
     observableValue,
     transaction
-} from '@vswork/core/common/observable.js';
+} from '@/vs/base/common/observable.js';
 
 import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
 import {

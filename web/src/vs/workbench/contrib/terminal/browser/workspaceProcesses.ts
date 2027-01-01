@@ -1,12 +1,12 @@
 /* SPDX-License-Identifier: MIT */
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { removeAnsiEscapeCodes } from '@vswork/core/common/strings.js';
-import { MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { removeAnsiEscapeCodes } from '@/vs/base/common/strings.js';
+import { MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';

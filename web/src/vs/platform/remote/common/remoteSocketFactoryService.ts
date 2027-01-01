@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ISocket } from '@vswork/core/parts/ipc/common/ipc.net.js';
+import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ISocket } from '@/vs/base/parts/ipc/common/ipc.net.js';
 
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import { RemoteConnection, RemoteConnectionOfType, RemoteConnectionType } from '@/vs/platform/remote/common/remoteAuthorityResolver.js';

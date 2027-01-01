@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isActiveElement } from '@vswork/core/browser/dom.js';
-import { List } from '@vswork/ui/base/list/listWidget.js';
-import { AsyncDataTree } from '@vswork/ui/base/tree/asyncDataTree.js';
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ResourceFileEdit } from '@vswork/editor/browser/services/bulkEditService.js';
-import { createDecorator, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IListService } from '@vswork/platform/list/browser/listService.js';
-import { ProgressLocation } from '@vswork/platform/progress/common/progress.js';
+import { isActiveElement } from '@/vs/base/browser/dom.js';
+import { List } from '@/ui/base/list/listWidget.js';
+import { AsyncDataTree } from '@/ui/base/tree/asyncDataTree.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ResourceFileEdit } from '@/vs/editor/browser/services/bulkEditService.js';
+import { createDecorator, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IListService } from '@/vs/platform/list/browser/listService.js';
+import { ProgressLocation } from '@/vs/platform/progress/common/progress.js';
 
 import { EditorResourceAccessor, IEditorIdentifier, SideBySideEditor } from '@/vs/workbench/common/editor.js';
 import { IEditableData } from '@/vs/workbench/common/views.js';

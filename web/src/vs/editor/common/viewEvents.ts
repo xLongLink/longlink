@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ScrollEvent } from '@vswork/core/common/scrollable.js';
-import { IColorTheme } from '@vswork/platform/theme/common/themeService.js';
+import { ScrollEvent } from '@/vs/base/common/scrollable.js';
+import { IColorTheme } from '@/vs/platform/theme/common/themeService.js';
 
 import { ConfigurationChangedEvent, EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { Range } from '@/vs/editor/common/core/range.js';

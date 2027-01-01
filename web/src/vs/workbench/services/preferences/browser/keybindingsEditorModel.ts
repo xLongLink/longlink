@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesce, distinct } from '@vswork/core/common/arrays.js';
+import { coalesce, distinct } from '@/vs/base/common/arrays.js';
 import {
     IFilter,
     IMatch,
@@ -12,28 +12,28 @@ import {
     matchesContiguousSubString,
     matchesWords,
     or
-} from '@vswork/core/common/filters.js';
+} from '@/vs/base/common/filters.js';
 import {
     AriaLabelProvider,
     ModifierLabels as ModLabels,
     UILabelProvider,
     UserSettingsLabelProvider
-} from '@vswork/core/common/keybindingLabels.js';
-import { ResolvedChord, ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
-import { Language, OperatingSystem } from '@vswork/core/common/platform.js';
-import * as strings from '@vswork/core/common/strings.js';
-import { isEmptyObject, isString } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { ICommandAction, ILocalizedString } from '@vswork/platform/action/common/action.js';
-import { MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
+} from '@/vs/base/common/keybindingLabels.js';
+import { ResolvedChord, ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
+import { Language, OperatingSystem } from '@/vs/base/common/platform.js';
+import * as strings from '@/vs/base/common/strings.js';
+import { isEmptyObject, isString } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { ICommandAction, ILocalizedString } from '@/vs/platform/action/common/action.js';
+import { MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
 import {
     ExtensionIdentifier,
     ExtensionIdentifierMap,
     IExtensionDescription
-} from '@vswork/platform/extensions/common/extensions.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ResolvedKeybindingItem } from '@vswork/platform/keybinding/common/resolvedKeybindingItem.js';
+} from '@/vs/platform/extensions/common/extensions.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ResolvedKeybindingItem } from '@/vs/platform/keybinding/common/resolvedKeybindingItem.js';
 
 import { EditorModel } from '@/vs/workbench/common/editor/editorModel.js';
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';

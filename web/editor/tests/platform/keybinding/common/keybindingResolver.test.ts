@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { createSimpleKeybinding, decodeKeybinding, KeyCodeChord } from '@vswork/core/common/keybindings.js';
-import { KeyChord, KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { OS } from '@vswork/core/common/platform.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { createSimpleKeybinding, decodeKeybinding, KeyCodeChord } from '@/vs/base/common/keybindings.js';
+import { KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { OS } from '@/vs/base/common/platform.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { ContextKeyExpr, ContextKeyExpression, IContext } from '@/vs/platform/contextkey/common/contextkey.js';
 import { KeybindingResolver, ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';

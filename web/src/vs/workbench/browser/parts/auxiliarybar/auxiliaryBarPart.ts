@@ -4,29 +4,29 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/workbench/browser/parts/auxiliarybar/media/auxiliaryBarPart.css';
-import { ActionsOrientation, IActionViewItem } from '@vswork/ui/base/actionbar/actionbar.js';
-import { HoverPosition } from '@vswork/ui/base/hover/hoverWidget.js';
-import { LayoutPriority } from '@vswork/ui/base/splitview/splitview.js';
-import { IToolBarResponsiveBehaviorOptions } from '@vswork/ui/base/toolbar/toolbar.js';
-import { IAction, Separator, SubmenuAction, toAction } from '@vswork/core/common/actions.js';
-import { Delayer } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { MicrotaskDelay } from '@vswork/core/common/symbols.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { getContextMenuActions } from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { IMenuService, MenuId, SubmenuItemAction } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { contrastBorder } from '@vswork/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { ActionsOrientation, IActionViewItem } from '@/ui/base/actionbar/actionbar.js';
+import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
+import { LayoutPriority } from '@/ui/base/splitview/splitview.js';
+import { IToolBarResponsiveBehaviorOptions } from '@/ui/base/toolbar/toolbar.js';
+import { IAction, Separator, SubmenuAction, toAction } from '@/vs/base/common/actions.js';
+import { Delayer } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { MicrotaskDelay } from '@/vs/base/common/symbols.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { getContextMenuActions } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { IMenuService, MenuId, SubmenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { contrastBorder } from '@/vs/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { ActiveAuxiliaryContext, AuxiliaryBarFocusContext } from '@/vs/workbench/common/contextkeys.js';
 import {

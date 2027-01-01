@@ -4,9 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/editor/contrib/placeholderText/browser/placeholderText.css';
-import { localize } from '@vswork/core/nls.js';
-import { wrapInReloadableClass1 } from '@vswork/platform/observable/common/wrapInReloadableClass.js';
-import { registerColor } from '@vswork/platform/theme/common/colorUtils.js';
+import { localize } from '@/vs/nls.js';
+import { wrapInReloadableClass1 } from '@/vs/platform/observable/common/wrapInReloadableClass.js';
+import { registerColor } from '@/vs/platform/theme/common/colorUtils.js';
 
 import { EditorContributionInstantiation, registerEditorContribution } from '@/vs/editor/browser/editorExtensions.js';
 import { ghostTextForeground } from '@/vs/editor/common/core/editorColorRegistry.js';

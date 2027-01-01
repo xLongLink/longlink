@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { KeyChord, KeyMod as ConstKeyMod } from '@vswork/core/common/keyCodes.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { KeyChord, KeyMod as ConstKeyMod } from '@/vs/base/common/keyCodes.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { Position } from '@/vs/editor/common/core/position.js';
 import { Range } from '@/vs/editor/common/core/range.js';

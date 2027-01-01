@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { dispose, IDisposable, IReference } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { ResourceTextEdit } from '@vswork/editor/browser/services/bulkEditService.js';
-import { EditOperation, ISingleEditOperation } from '@vswork/editor/common/core/editOperation.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { Selection } from '@vswork/editor/common/core/selection.js';
-import { EndOfLineSequence, ITextModel } from '@vswork/editor/common/model.js';
-import { MultiModelEditStackElement, SingleModelEditStackElement } from '@vswork/editor/common/model/editStack.js';
-import { IEditorWorkerService } from '@vswork/editor/common/services/editorWorker.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { IResolvedTextEditorModel, ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { TextModelEditSource } from '@vswork/editor/common/textModelEditSource.js';
-import { IProgress } from '@vswork/platform/progress/common/progress.js';
-import { IUndoRedoService, UndoRedoGroup, UndoRedoSource } from '@vswork/platform/undoRedo/common/undoRedo.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { dispose, IDisposable, IReference } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ResourceTextEdit } from '@/vs/editor/browser/services/bulkEditService.js';
+import { EditOperation, ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { EndOfLineSequence, ITextModel } from '@/vs/editor/common/model.js';
+import { MultiModelEditStackElement, SingleModelEditStackElement } from '@/vs/editor/common/model/editStack.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { TextModelEditSource } from '@/vs/editor/common/textModelEditSource.js';
+import { IProgress } from '@/vs/platform/progress/common/progress.js';
+import { IUndoRedoService, UndoRedoGroup, UndoRedoSource } from '@/vs/platform/undoRedo/common/undoRedo.js';
 
 type ValidationResult = { canApply: true } | { canApply: false; reason: URI };
 

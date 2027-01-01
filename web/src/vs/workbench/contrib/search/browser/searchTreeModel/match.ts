@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { memoize } from '@vswork/core/common/decorators.js';
-import { lcut } from '@vswork/core/common/strings.js';
-import { Range } from '@vswork/editor/common/core/range.js';
+import { memoize } from '@/vs/base/common/decorators.js';
+import { lcut } from '@/vs/base/common/strings.js';
+import { Range } from '@/vs/editor/common/core/range.js';
 
 import { ISearchRange, ITextSearchMatch, OneLineRange } from '@/vs/workbench/services/search/common/search.js';
 import { ISearchTreeFileMatch, ISearchTreeMatch, MATCH_PREFIX } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';

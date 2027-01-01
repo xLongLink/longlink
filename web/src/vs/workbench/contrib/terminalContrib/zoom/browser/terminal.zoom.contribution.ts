@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { IMouseWheelEvent } from '@vswork/core/browser/mouseEvent.js';
-import { MouseWheelClassifier } from '@vswork/ui/base/scrollbar/scrollableElement.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { isMacintosh } from '@vswork/core/common/platform.js';
-import { isNumber } from '@vswork/core/common/types.js';
-import { localize2 } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { TerminalSettingId } from '@vswork/platform/terminal/common/terminal.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
+import { MouseWheelClassifier } from '@/ui/base/scrollbar/scrollableElement.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
+import { isNumber } from '@/vs/base/common/types.js';
+import { localize2 } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
 import type { Terminal as RawXtermTerminal } from '@xterm/xterm';
 
 import {

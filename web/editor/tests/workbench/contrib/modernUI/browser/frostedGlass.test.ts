@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { EventType, getWindow } from '@vswork/core/browser/dom.js';
+import { EventType, getWindow } from '@/vs/base/browser/dom.js';
 import {
     CONTEXT_VIEW_CLOSE_ANIMATION_DURATION_VARIABLE,
     CONTEXT_VIEW_MENU_MOTION_CLASS,
@@ -13,13 +13,13 @@ import {
     ContextView,
     ContextViewDOMPosition,
     contextViewMenuCloseAnimation
-} from '@vswork/ui/base/contextview/contextview.js';
-import { Menu } from '@vswork/ui/base/menu/menu.js';
-import { Action, SubmenuAction } from '@vswork/core/common/actions.js';
-import { Color, RGBA } from '@vswork/core/common/color.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { defaultMenuStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
+} from '@/ui/base/contextview/contextview.js';
+import { Menu } from '@/ui/base/menu/menu.js';
+import { Action, SubmenuAction } from '@/vs/base/common/actions.js';
+import { Color, RGBA } from '@/vs/base/common/color.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { defaultMenuStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 
 import { append, createFrostedGlassOverlays, readColor, supportsGlass } from '@web/editor/tests/workbench/contrib/modernUI/browser/frostedGlassTestUtils.js';
 

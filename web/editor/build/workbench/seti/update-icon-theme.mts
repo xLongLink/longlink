@@ -7,8 +7,8 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { builtinLanguages } from '../../../../src/vs/workbench/services/language/common/builtinLanguages.ts';
-import { addVSWorkIcons, type Icon } from './vswork-icons.mts';
+import { builtinLanguages } from '@/vs/workbench/services/language/common/builtinLanguages.ts';
+import { addVSWorkIcons, type Icon } from '@web/editor/build/workbench/seti/vswork-icons.mts';
 
 type Mapping = { extensions?: string[]; fileNames?: string[]; filenamePatterns?: string[] };
 type Associations = Record<string, string>;

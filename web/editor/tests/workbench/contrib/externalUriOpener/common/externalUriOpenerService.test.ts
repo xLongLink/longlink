@@ -5,25 +5,25 @@
 
 import assert from 'assert';
 
-import { asPromise, AsyncIterableObject } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { CancellationError } from '@vswork/core/common/errors.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ExternalUriOpenerPriority } from '@vswork/editor/common/languages.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ViewColumn } from '@vswork/platform/editor/common/editor.js';
-import { ILogService, NullLogService } from '@vswork/platform/log/common/log.js';
-import { IOpenerService, OpenOptions } from '@vswork/platform/opener/common/opener.js';
+import { asPromise, AsyncIterableObject } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { CancellationError } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ExternalUriOpenerPriority } from '@/vs/editor/common/languages.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ViewColumn } from '@/vs/platform/editor/common/editor.js';
+import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
+import { IOpenerService, OpenOptions } from '@/vs/platform/opener/common/opener.js';
 import {
     IPickOptions,
     IQuickInputService,
     IQuickPickItem,
     QuickPickInput
-} from '@vswork/platform/quickinput/common/quickInput.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import {
     ExternalUriOpenerService,

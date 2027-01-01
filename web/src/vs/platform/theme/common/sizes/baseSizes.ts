@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as nls from '@vswork/core/nls.js';
+import * as nls from '@/vs/nls.js';
 
 import { registerSize, sizeForAllThemes } from '@/vs/platform/theme/common/sizeUtils.js';
 

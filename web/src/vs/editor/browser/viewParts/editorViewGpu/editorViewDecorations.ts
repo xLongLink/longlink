@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { MOUSE_CURSOR_TEXT_CSS_CLASS_NAME } from '@vswork/ui/base/mouseCursor/mouseCursor.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Color, RGBA } from '@vswork/core/common/color.js';
+import { MOUSE_CURSOR_TEXT_CSS_CLASS_NAME } from '@/ui/base/mouseCursor/mouseCursor.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Color, RGBA } from '@/vs/base/common/color.js';
 
 import type { BareFontInfo } from '@/vs/editor/common/config/fontInfo.js';
 import type { ViewModelDecoration } from '@/vs/editor/common/viewModel/viewModelDecoration.js';

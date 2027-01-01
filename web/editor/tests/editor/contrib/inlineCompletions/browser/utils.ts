@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise, timeout } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, IReference } from '@vswork/core/common/lifecycle.js';
-import { autorun, derived } from '@vswork/core/common/observable.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { buildHistoryFromTasks, renderSwimlanes } from '@vswork/core/tests/common/executionGraph.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { createTraceLogger, ITraceLogEntry, ITraceLogger } from '@vswork/core/tests/common/virtualScheduling/index.js';
-import { IAccessibilitySignalService } from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { asPromise, timeout } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, IReference } from '@/vs/base/common/lifecycle.js';
+import { autorun, derived } from '@/vs/base/common/observable.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { buildHistoryFromTasks, renderSwimlanes } from '@web/editor/tests/core/common/executionGraph.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { createTraceLogger, ITraceLogEntry, ITraceLogger } from '@web/editor/tests/core/common/virtualScheduling/index.js';
+import { IAccessibilitySignalService } from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
 import {
     IDefaultAccountService,
     MANAGED_SETTINGS_FRESHNESS_NOT_REQUIRED
-} from '@vswork/platform/defaultAccount/common/defaultAccount.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+} from '@/vs/platform/defaultAccount/common/defaultAccount.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import { CoreEditingCommands, CoreNavigationCommands } from '@/vs/editor/browser/coreCommands.js';
 import { IBulkEditService } from '@/vs/editor/browser/services/bulkEditService.js';

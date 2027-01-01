@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import * as nls from '@vswork/core/nls.js';
+import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import * as nls from '@/vs/nls.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { IActivityService, NumberBadge } from '@/vs/workbench/services/activity/common/activity.js';

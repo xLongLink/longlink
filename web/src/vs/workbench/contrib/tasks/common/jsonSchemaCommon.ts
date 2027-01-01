@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IJSONSchema } from '@vswork/core/common/jsonSchema.js';
-import * as nls from '@vswork/core/nls.js';
+import { IJSONSchema } from '@/vs/base/common/jsonSchema.js';
+import * as nls from '@/vs/nls.js';
 
 import { Schemas } from '@/vs/workbench/contrib/tasks/common/problemMatcher.js';
 

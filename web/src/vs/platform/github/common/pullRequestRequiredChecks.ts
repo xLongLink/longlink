@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { escapeRegExpCharacters } from '@vswork/core/common/strings.js';
-import { parse, YamlMapNode, YamlNode } from '@vswork/core/common/yaml.js';
+import { escapeRegExpCharacters } from '@/vs/base/common/strings.js';
+import { parse, YamlMapNode, YamlNode } from '@/vs/base/common/yaml.js';
 
 import { PullRequestCheck, PullRequestChecks, PullRequestCheckSuite } from '@/vs/platform/github/common/githubPullRequestService.js';
 

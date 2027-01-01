@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { Direction } from '@vswork/ui/base/grid/grid.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { CommandsRegistry, ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+import { Direction } from '@/ui/base/grid/grid.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import { NAVIGATE_VIEW_COMMANDS } from '@/vs/workbench/browser/actions/navigationActions.js';
 import { ViewContainerLocation } from '@/vs/workbench/common/views.js';

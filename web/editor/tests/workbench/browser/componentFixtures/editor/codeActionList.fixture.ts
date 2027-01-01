@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Event } from '@vswork/core/common/event.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Event } from '@/vs/base/common/event.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
 import {
     ActionList,
     ActionListItemKind,
     IActionListDelegate,
     IActionListItem
-} from '@vswork/platform/actionWidget/browser/actionList.js';
-import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
+} from '@/vs/platform/actionWidget/browser/actionList.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
 
 import {
     ComponentFixtureContext,
@@ -22,9 +22,9 @@ import {
     registerWorkbenchServices
 } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
-import '@vswork/platform/actionWidget/browser/actionWidget.css';
-import '@vswork/ui/base/codicons/codiconStyles.js';
-import '@vswork/editor/contrib/symbolIcons/browser/symbolIcons.js';
+import '@/vs/platform/actionWidget/browser/actionWidget.css';
+import '@/ui/base/codicons/codiconStyles.js';
+import '@/vs/editor/contrib/symbolIcons/browser/symbolIcons.js';
 
 interface CodeActionFixtureOptions extends ComponentFixtureContext {
     items: IActionListItem<string>[];

@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { Menu } from '@vswork/ui/base/menu/menu.js';
-import { Action, Separator } from '@vswork/core/common/actions.js';
-import { Event } from '@vswork/core/common/event.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { IAccessibleViewService } from '@vswork/platform/accessibility/browser/accessibleView.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { HoverService } from '@vswork/platform/hover/browser/hoverService.js';
-import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { Menu } from '@/ui/base/menu/menu.js';
+import { Action, Separator } from '@/vs/base/common/actions.js';
+import { Event } from '@/vs/base/common/event.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { IAccessibleViewService } from '@/vs/platform/accessibility/browser/accessibleView.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { HoverService } from '@/vs/platform/hover/browser/hoverService.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
 import {
     IMarkdownRendererService,
     MarkdownRendererService
-} from '@vswork/platform/markdown/browser/markdownRenderer.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { defaultMenuStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
+} from '@/vs/platform/markdown/browser/markdownRenderer.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { defaultMenuStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 
 import { AppearanceCustomization } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomization.js';
 import {

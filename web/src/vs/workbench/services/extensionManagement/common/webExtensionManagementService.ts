@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { localize } from '@vswork/core/nls.js';
-import { ILocalExtension } from '@vswork/platform/extensionManagement/common/extensionManagement.js';
+import { Event } from '@/vs/base/common/event.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { localize } from '@/vs/nls.js';
+import { ILocalExtension } from '@/vs/platform/extensionManagement/common/extensionManagement.js';
 import {
     ExtensionType,
     IBuiltinExtensionsScannerService,
     TargetPlatform
-} from '@vswork/platform/extensions/common/extensions.js';
+} from '@/vs/platform/extensions/common/extensions.js';
 
 import { IProfileAwareExtensionManagementService } from '@/vs/workbench/services/extensionManagement/common/extensionManagement.js';
 

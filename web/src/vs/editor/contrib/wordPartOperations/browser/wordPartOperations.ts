@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 
 import { registerEditorCommand } from '@/vs/editor/browser/editorExtensions.js';
 import { Position } from '@/vs/editor/common/core/position.js';

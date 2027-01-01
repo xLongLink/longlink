@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { localize } from '@vswork/core/nls.js';
-import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { ByteSize } from '@vswork/platform/files/common/files.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { localize } from '@/vs/nls.js';
+import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { ByteSize } from '@/vs/platform/files/common/files.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { BinaryEditorModel } from '@/vs/workbench/common/editor/binaryEditorModel.js';
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';

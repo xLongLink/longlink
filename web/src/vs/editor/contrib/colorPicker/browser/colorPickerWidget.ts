@@ -4,10 +4,10 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/editor/contrib/colorPicker/browser/colorPicker.css';
-import * as dom from '@vswork/core/browser/dom.js';
-import { PixelRatio } from '@vswork/core/browser/pixelRatio.js';
-import { Widget } from '@vswork/ui/base/widget.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { PixelRatio } from '@/vs/base/browser/pixelRatio.js';
+import { Widget } from '@/ui/base/widget.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { IEditorHoverColorPickerWidget } from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
 import { ColorPickerModel } from '@/vs/editor/contrib/colorPicker/browser/colorPickerModel.js';

@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, DisposableMap, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { autorun, observableValue } from '@vswork/core/common/observable.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, DisposableMap, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { autorun, observableValue } from '@/vs/base/common/observable.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
 import {
     IDataChannelService,
     ILinkPresentation,
@@ -16,8 +16,8 @@ import {
     ILinkPresentationWatcher,
     LinkPresentationKind,
     parseLinkPresentation
-} from '@vswork/platform/dataChannel/common/dataChannel.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+} from '@/vs/platform/dataChannel/common/dataChannel.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {

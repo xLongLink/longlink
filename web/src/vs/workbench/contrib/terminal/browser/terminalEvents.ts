@@ -8,12 +8,12 @@ import {
     Event,
     EventMultiplexer,
     IDynamicListEventMultiplexer
-} from '@vswork/core/common/event.js';
-import { DisposableMap, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
+} from '@/vs/base/common/event.js';
+import { DisposableMap, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     ITerminalCapabilityImplMap,
     TerminalCapability
-} from '@vswork/platform/terminal/common/capabilities/capabilities.js';
+} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
 
 import { ITerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 

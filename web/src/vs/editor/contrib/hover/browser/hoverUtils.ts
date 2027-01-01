@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
+import * as dom from '@/vs/base/browser/dom.js';
 
 import { IEditorMouseEvent } from '@/vs/editor/browser/editorBrowser.js';
 

@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { status } from '@vswork/ui/base/aria/aria.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { handleAsync } from '@vswork/core/common/errors.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
+import { status } from '@/ui/base/aria/aria.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { handleAsync } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
 
 import { SimpleButton } from '@/vs/editor/contrib/find/browser/findWidget.js';
 

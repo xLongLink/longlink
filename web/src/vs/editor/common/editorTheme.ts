@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Color } from '@vswork/core/common/color.js';
-import { ColorIdentifier } from '@vswork/platform/theme/common/colorRegistry.js';
-import { ColorScheme } from '@vswork/platform/theme/common/theme.js';
-import { IColorTheme } from '@vswork/platform/theme/common/themeService.js';
+import { Color } from '@/vs/base/common/color.js';
+import { ColorIdentifier } from '@/vs/platform/theme/common/colorRegistry.js';
+import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
+import { IColorTheme } from '@/vs/platform/theme/common/themeService.js';
 
 export class EditorTheme {
     private _theme: IColorTheme;

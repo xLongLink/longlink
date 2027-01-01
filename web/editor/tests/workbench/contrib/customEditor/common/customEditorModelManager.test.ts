@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { ICustomEditorModel } from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
 import { CustomEditorModelManager } from '@/vs/workbench/contrib/customEditor/common/customEditorModelManager.js';

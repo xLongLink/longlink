@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CharCode } from '@vswork/core/common/charCode.js';
-import * as strings from '@vswork/core/common/strings.js';
-import * as nls from '@vswork/core/nls.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
+import * as strings from '@/vs/base/common/strings.js';
+import * as nls from '@/vs/nls.js';
 
 import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
 import { StringBuilder } from '@/vs/editor/common/core/stringBuilder.js';

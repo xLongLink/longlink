@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dimension, getWindow } from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
+import { Dimension, getWindow } from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
 
 import { ImageCarouselEditor } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditor.js';
 import { ImageCarouselEditorInput } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditorInput.js';
@@ -24,17 +24,17 @@ import {
     registerWorkbenchServices
 } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 import '@/vs/workbench/contrib/imageCarousel/browser/media/imageCarousel.css';
-import { Schemas } from '@vswork/core/common/network.js';
-import { IFileDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { FileService } from '@vswork/platform/files/common/fileService.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { NullFileSystemProvider } from '@vswork/platform/tests/files/common/nullFileSystemProvider.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { FileService } from '@/vs/platform/files/common/fileService.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { NullFileSystemProvider } from '@web/editor/tests/platform/files/common/nullFileSystemProvider.js';
 import {
     ISharedWebContentExtractorService,
     NullSharedWebContentExtractorService
-} from '@vswork/platform/webContentExtractor/common/webContentExtractor.js';
-import { IWebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerService.js';
+} from '@/vs/platform/webContentExtractor/common/webContentExtractor.js';
+import { IWebWorkerService } from '@/vs/platform/webWorker/browser/webWorkerService.js';
 
 import { IWebviewService } from '@/vs/workbench/contrib/webview/browser/webview.js';
 

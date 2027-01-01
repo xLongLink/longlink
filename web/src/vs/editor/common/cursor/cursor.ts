@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, dispose } from '@vswork/core/common/lifecycle.js';
-import * as strings from '@vswork/core/common/strings.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, dispose } from '@/vs/base/common/lifecycle.js';
+import * as strings from '@/vs/base/common/strings.js';
 
 import { ICoordinatesConverter } from '@/vs/editor/common/coordinatesConverter.js';
 import { Position } from '@/vs/editor/common/core/position.js';

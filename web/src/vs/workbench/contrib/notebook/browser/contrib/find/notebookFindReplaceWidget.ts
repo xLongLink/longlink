@@ -3,33 +3,33 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import * as nls from '@vswork/core/nls.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import * as nls from '@/vs/nls.js';
 import '@/vs/workbench/contrib/notebook/browser/contrib/find/notebookFindReplaceWidget.css';
-import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
-import { IActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { AnchorAlignment, IContextViewProvider } from '@vswork/ui/base/contextview/contextview.js';
-import { DropdownMenuActionViewItem } from '@vswork/ui/base/dropdown/dropdownActionViewItem.js';
-import { FindInput, IFindInputOptions } from '@vswork/ui/base/findinput/findInput.js';
-import { ReplaceInput } from '@vswork/ui/base/findinput/replaceInput.js';
-import type { IHoverLifecycleOptions } from '@vswork/ui/base/hover/hover.js';
-import { IMessage as InputBoxMessage } from '@vswork/ui/base/inputbox/inputBox.js';
-import { ProgressBar } from '@vswork/ui/base/progressbar/progressbar.js';
-import { ISashEvent, Orientation, Sash } from '@vswork/ui/base/sash/sash.js';
-import { IToggleStyles, Toggle } from '@vswork/ui/base/toggle/toggle.js';
-import { Widget } from '@vswork/ui/base/widget.js';
-import { Action, ActionRunner, IAction, IActionRunner, Separator } from '@vswork/core/common/actions.js';
-import { Delayer } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IHistory } from '@vswork/core/common/history.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { isSafari } from '@vswork/core/common/platform.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { FindReplaceState, FindReplaceStateChangedEvent } from '@vswork/editor/contrib/find/browser/findState.js';
+import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
+import { IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
+import { AnchorAlignment, IContextViewProvider } from '@/ui/base/contextview/contextview.js';
+import { DropdownMenuActionViewItem } from '@/ui/base/dropdown/dropdownActionViewItem.js';
+import { FindInput, IFindInputOptions } from '@/ui/base/findinput/findInput.js';
+import { ReplaceInput } from '@/ui/base/findinput/replaceInput.js';
+import type { IHoverLifecycleOptions } from '@/ui/base/hover/hover.js';
+import { IMessage as InputBoxMessage } from '@/ui/base/inputbox/inputBox.js';
+import { ProgressBar } from '@/ui/base/progressbar/progressbar.js';
+import { ISashEvent, Orientation, Sash } from '@/ui/base/sash/sash.js';
+import { IToggleStyles, Toggle } from '@/ui/base/toggle/toggle.js';
+import { Widget } from '@/ui/base/widget.js';
+import { Action, ActionRunner, IAction, IActionRunner, Separator } from '@/vs/base/common/actions.js';
+import { Delayer } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IHistory } from '@/vs/base/common/history.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { isSafari } from '@/vs/base/common/platform.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { FindReplaceState, FindReplaceStateChangedEvent } from '@/vs/editor/contrib/find/browser/findState.js';
 import {
     findNextMatchIcon,
     findPreviousMatchIcon,
@@ -37,32 +37,32 @@ import {
     findReplaceIcon,
     findSelectionIcon,
     SimpleButton
-} from '@vswork/editor/contrib/find/browser/findWidget.js';
-import { parseReplaceString, ReplacePattern } from '@vswork/editor/contrib/find/browser/replacePattern.js';
-import { getActionBarActions } from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { IMenu } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService, IContextViewService } from '@vswork/platform/contextview/browser/contextView.js';
+} from '@/vs/editor/contrib/find/browser/findWidget.js';
+import { parseReplaceString, ReplacePattern } from '@/vs/editor/contrib/find/browser/replacePattern.js';
+import { getActionBarActions } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { IMenu } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
 import {
     ContextScopedReplaceInput,
     registerAndCreateHistoryNavigationContext
-} from '@vswork/platform/history/browser/contextScopedHistoryWidget.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/platform/history/browser/contextScopedHistoryWidget.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import {
     defaultInputBoxStyles,
     defaultProgressBarStyles,
     defaultToggleStyles
-} from '@vswork/platform/theme/browser/defaultStyles.js';
+} from '@/vs/platform/theme/browser/defaultStyles.js';
 import {
     asCssVariable,
     inputActiveOptionBackground,
     inputActiveOptionBorder,
     inputActiveOptionForeground
-} from '@vswork/platform/theme/common/colorRegistry.js';
-import { registerIcon, widgetClose } from '@vswork/platform/theme/common/iconRegistry.js';
-import { registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { registerIcon, widgetClose } from '@/vs/platform/theme/common/iconRegistry.js';
+import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
 
 import { NotebookFindScopeType, NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';

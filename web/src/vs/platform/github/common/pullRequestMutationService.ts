@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { isCancellationError } from '@vswork/core/common/errors.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { escapeRegExpCharacters } from '@vswork/core/common/strings.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { isCancellationError } from '@/vs/base/common/errors.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { escapeRegExpCharacters } from '@/vs/base/common/strings.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
 
 import { ILogService } from '@/vs/platform/log/common/log.js';
 import { GitHubCredential, GitHubCredentialInvalidation, IGitHubCredentials } from '@/vs/platform/github/common/githubCredentialService.js';

@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Event } from '@vswork/core/common/event.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { FocusMode } from '@vswork/platform/native/common/native.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Event } from '@/vs/base/common/event.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { FocusMode } from '@/vs/platform/native/common/native.js';
 import {
     IOpenedAuxiliaryWindow,
     IOpenedMainWindow,
@@ -16,7 +16,7 @@ import {
     IPoint,
     IRectangle,
     IWindowOpenable
-} from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/window/common/window.js';
 
 export const IHostService = createDecorator<IHostService>('hostService');
 

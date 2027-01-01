@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { shorten } from '@vswork/core/common/labels.js';
-import { localize } from '@vswork/core/nls.js';
-import { isResolvedEditorModel } from '@vswork/platform/editor/common/editor.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { shorten } from '@/vs/base/common/labels.js';
+import { localize } from '@/vs/nls.js';
+import { isResolvedEditorModel } from '@/vs/platform/editor/common/editor.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {

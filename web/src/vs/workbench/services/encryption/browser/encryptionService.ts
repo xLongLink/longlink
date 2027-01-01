@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IEncryptionService, KnownStorageProvider } from '@vswork/platform/encryption/common/encryptionService.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
+import { IEncryptionService, KnownStorageProvider } from '@/vs/platform/encryption/common/encryptionService.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
 
 export class EncryptionService implements IEncryptionService {
     declare readonly _serviceBrand: undefined;

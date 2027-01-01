@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type { IHoverAction } from '@vswork/ui/base/hover/hover.js';
-import type { MaybePromise } from '@vswork/core/common/async.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ITextEditorSelection } from '@vswork/platform/editor/common/editor.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ITerminalBackend } from '@vswork/platform/terminal/common/terminal.js';
+import type { IHoverAction } from '@/ui/base/hover/hover.js';
+import type { MaybePromise } from '@/vs/base/common/async.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ITextEditorSelection } from '@/vs/platform/editor/common/editor.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ITerminalBackend } from '@/vs/platform/terminal/common/terminal.js';
 import type { IBufferLine, IBufferRange, Terminal } from '@xterm/xterm';
 
 import { ITerminalExternalLinkProvider } from '@/vs/workbench/contrib/terminal/browser/terminal.js';

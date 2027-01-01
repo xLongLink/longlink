@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
 import type { IWebglAddonOptions, WebglAddon } from '@xterm/addon-webgl';
 import type { IEvent } from '@xterm/xterm';
 

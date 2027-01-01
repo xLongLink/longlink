@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $ } from '@vswork/core/browser/dom.js';
+import { $ } from '@/vs/base/browser/dom.js';
 import {
     IMarkdownString,
     isEmptyMarkdownString,
     isMarkdownString,
     MarkdownString
-} from '@vswork/core/common/htmlContent.js';
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { rot } from '@vswork/core/common/numbers.js';
-import { deepClone } from '@vswork/core/common/objects.js';
-import { htmlAttributeEncodeValue } from '@vswork/core/common/strings.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
-import { IMarkdownRendererService } from '@vswork/platform/markdown/browser/markdownRenderer.js';
-import { badgeBackground, chartsBlue, chartsPurple, foreground } from '@vswork/platform/theme/common/colorRegistry.js';
-import { asCssVariable, ColorIdentifier, registerColor } from '@vswork/platform/theme/common/colorUtils.js';
+} from '@/vs/base/common/htmlContent.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { rot } from '@/vs/base/common/numbers.js';
+import { deepClone } from '@/vs/base/common/objects.js';
+import { htmlAttributeEncodeValue } from '@/vs/base/common/strings.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
+import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
+import { badgeBackground, chartsBlue, chartsPurple, foreground } from '@/vs/platform/theme/common/colorRegistry.js';
+import { asCssVariable, ColorIdentifier, registerColor } from '@/vs/platform/theme/common/colorUtils.js';
 
 import { PANEL_BACKGROUND } from '@/vs/workbench/common/theme.js';
 import {

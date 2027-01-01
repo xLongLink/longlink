@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { AsyncIterableProducer } from '@vswork/core/common/async.js';
-import { CachedFunction } from '@vswork/core/common/cache.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { groupByMap } from '@vswork/core/common/collections.js';
-import { BugIndicatingError, onUnexpectedError, onUnexpectedExternalError } from '@vswork/core/common/errors.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { isDefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { prefixedUuid } from '@vswork/core/common/uuid.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
+import { AsyncIterableProducer } from '@/vs/base/common/async.js';
+import { CachedFunction } from '@/vs/base/common/cache.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { groupByMap } from '@/vs/base/common/collections.js';
+import { BugIndicatingError, onUnexpectedError, onUnexpectedExternalError } from '@/vs/base/common/errors.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { isDefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { prefixedUuid } from '@/vs/base/common/uuid.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 
 import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
 import { StringReplacement } from '@/vs/editor/common/core/edits/stringEdit.js';

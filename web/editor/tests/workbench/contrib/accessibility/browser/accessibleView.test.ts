@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { toAction } from '@vswork/core/common/actions.js';
-import { asPromise, timeout } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { EditorOption } from '@vswork/editor/common/config/editorOptions.js';
-import { shouldSynchronizeModel } from '@vswork/editor/common/model.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
+import { toAction } from '@/vs/base/common/actions.js';
+import { asPromise, timeout } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { shouldSynchronizeModel } from '@/vs/editor/common/model.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
 import {
     AccesibleViewContentProvider,
     AccessibleContentProvider,
@@ -21,19 +21,19 @@ import {
     AccessibleViewType,
     ExtensionContentProvider,
     IAccessibleViewContentProvider
-} from '@vswork/platform/accessibility/browser/accessibleView.js';
-import { IMenu, IMenuService } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
+} from '@/vs/platform/accessibility/browser/accessibleView.js';
+import { IMenu, IMenuService } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 import {
     IContextViewDelegate,
     IContextViewService,
     IOpenContextView
-} from '@vswork/platform/contextview/browser/contextView.js';
-import { NullCommandService } from '@vswork/platform/tests/commands/common/nullCommandService.js';
+} from '@/vs/platform/contextview/browser/contextView.js';
+import { NullCommandService } from '@web/editor/tests/platform/commands/common/nullCommandService.js';
 import {
     IUserInteractionService,
     MockUserInteractionService
-} from '@vswork/platform/userInteraction/browser/userInteractionService.js';
+} from '@/vs/platform/userInteraction/browser/userInteractionService.js';
 import { spy } from 'sinon';
 
 import { AccessibleView } from '@/vs/workbench/contrib/accessibility/browser/accessibleView.js';

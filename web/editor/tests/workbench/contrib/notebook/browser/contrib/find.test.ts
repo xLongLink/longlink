@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { USUAL_WORD_SEPARATORS } from '@vswork/editor/common/core/wordHelper.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { FindMatch, ITextBuffer, ValidAnnotatedEditOperation } from '@vswork/editor/common/model.js';
-import { FindReplaceState } from '@vswork/editor/contrib/find/browser/findState.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { USUAL_WORD_SEPARATORS } from '@/vs/editor/common/core/wordHelper.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { FindMatch, ITextBuffer, ValidAnnotatedEditOperation } from '@/vs/editor/common/model.js';
+import { FindReplaceState } from '@/vs/editor/contrib/find/browser/findState.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 import { NotebookFindFilters } from '@/vs/workbench/contrib/notebook/browser/contrib/find/findFilters.js';
 import { CellFindMatchModel, FindModel } from '@/vs/workbench/contrib/notebook/browser/contrib/find/findModel.js';

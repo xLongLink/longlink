@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addDisposableListener } from '@vswork/core/browser/dom.js';
-import { CachedFunction } from '@vswork/core/common/cache.js';
-import { getStructuralKey } from '@vswork/core/common/equals.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event, IValueWithChangeEvent } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { FileAccess } from '@vswork/core/common/network.js';
-import { derived, observableFromEvent, ValueWithChangeEventFromObservable } from '@vswork/core/common/observable.js';
-import { localize } from '@vswork/core/nls.js';
+import { addDisposableListener } from '@/vs/base/browser/dom.js';
+import { CachedFunction } from '@/vs/base/common/cache.js';
+import { getStructuralKey } from '@/vs/base/common/equals.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event, IValueWithChangeEvent } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { FileAccess } from '@/vs/base/common/network.js';
+import { derived, observableFromEvent, ValueWithChangeEventFromObservable } from '@/vs/base/common/observable.js';
+import { localize } from '@/vs/nls.js';
 
 import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';

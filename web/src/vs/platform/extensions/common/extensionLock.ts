@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DeferredPromise, SequencerByKey } from '@vswork/core/common/async.js';
-import { Disposable, DisposableMap, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { DeferredPromise, SequencerByKey } from '@/vs/base/common/async.js';
+import { Disposable, DisposableMap, toDisposable } from '@/vs/base/common/lifecycle.js';
 
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';

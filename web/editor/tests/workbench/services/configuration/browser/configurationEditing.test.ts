@@ -5,43 +5,43 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { Event } from '@vswork/core/common/event.js';
-import { hash } from '@vswork/core/common/hash.js';
-import * as json from '@vswork/core/common/json.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { PolicyCategory } from '@vswork/core/common/policy.js';
-import { joinPath } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as uuid from '@vswork/core/common/uuid.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { ConfigurationTarget, IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { Event } from '@/vs/base/common/event.js';
+import { hash } from '@/vs/base/common/hash.js';
+import * as json from '@/vs/base/common/json.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { PolicyCategory } from '@/vs/base/common/policy.js';
+import { joinPath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as uuid from '@/vs/base/common/uuid.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { FileService } from '@vswork/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '@vswork/platform/files/common/inMemoryFilesystemProvider.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { FilePolicyService } from '@vswork/platform/policy/common/filePolicyService.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentityService.js';
-import { FileUserDataProvider } from '@vswork/platform/userData/common/fileUserDataProvider.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { FileService } from '@/vs/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { FilePolicyService } from '@/vs/platform/policy/common/filePolicyService.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
+import { FileUserDataProvider } from '@/vs/platform/userData/common/fileUserDataProvider.js';
 import {
     InMemoryUserDataProfilesService,
     IUserDataProfilesService
-} from '@vswork/platform/userDataProfile/common/userDataProfile.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
-import { getSingleFolderWorkspaceIdentifier } from '@vswork/platform/workspaces/common/workspaceIdentifier.js';
+} from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { getSingleFolderWorkspaceIdentifier } from '@/vs/platform/workspaces/common/workspaceIdentifier.js';
 import * as sinon from 'sinon';
 
 import { CommandService } from '@/vs/workbench/services/commands/common/commandService.js';

@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import { NotebookEditor } from 'vscode';
 
 import { ExtHostInteractiveShape, IMainContext } from '@/vs/workbench/api/common/extHost.protocol.js';

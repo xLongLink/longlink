@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getActiveWindow } from '@vswork/core/browser/dom.js';
-import { Color } from '@vswork/core/common/color.js';
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
+import { getActiveWindow } from '@/vs/base/browser/dom.js';
+import { Color } from '@/vs/base/common/color.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
 
 import { CursorColumns } from '@/vs/editor/common/core/cursorColumns.js';
 import type { IViewLineTokens } from '@/vs/editor/common/tokens/lineTokens.js';

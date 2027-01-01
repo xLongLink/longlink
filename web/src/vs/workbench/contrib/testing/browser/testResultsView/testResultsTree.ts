@@ -3,41 +3,41 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
-import { renderLabelWithIcons } from '@vswork/ui/base/iconLabel/iconLabels.js';
-import { IIdentityProvider } from '@vswork/ui/base/list/list.js';
-import { ICompressedTreeElement, ICompressedTreeNode } from '@vswork/ui/base/tree/compressedObjectTreeModel.js';
-import { ICompressibleTreeRenderer } from '@vswork/ui/base/tree/objectTree.js';
-import { ITreeContextMenuEvent, ITreeNode } from '@vswork/ui/base/tree/tree.js';
-import { Action, ActionRunner, IAction, Separator } from '@vswork/core/common/actions.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { FuzzyScore } from '@vswork/core/common/filters.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { MarshalledId } from '@vswork/core/common/marshallingIds.js';
-import { autorun } from '@vswork/core/common/observable.js';
-import { count } from '@vswork/core/common/strings.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isDefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
+import { renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
+import { IIdentityProvider } from '@/ui/base/list/list.js';
+import { ICompressedTreeElement, ICompressedTreeNode } from '@/ui/base/tree/compressedObjectTreeModel.js';
+import { ICompressibleTreeRenderer } from '@/ui/base/tree/objectTree.js';
+import { ITreeContextMenuEvent, ITreeNode } from '@/ui/base/tree/tree.js';
+import { Action, ActionRunner, IAction, Separator } from '@/vs/base/common/actions.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { FuzzyScore } from '@/vs/base/common/filters.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
+import { autorun } from '@/vs/base/common/observable.js';
+import { count } from '@/vs/base/common/strings.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isDefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
 import {
     fillInActionBarActions,
     MenuEntryActionViewItem
-} from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { IMenuService, MenuId, MenuItemAction } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { WorkbenchCompressibleObjectTree } from '@vswork/platform/list/browser/listService.js';
-import { IProgressService } from '@vswork/platform/progress/common/progress.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { widgetClose } from '@vswork/platform/theme/common/iconRegistry.js';
+} from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { IMenuService, MenuId, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { WorkbenchCompressibleObjectTree } from '@/vs/platform/list/browser/listService.js';
+import { IProgressService } from '@/vs/platform/progress/common/progress.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { widgetClose } from '@/vs/platform/theme/common/iconRegistry.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { TestCommandId, Testing } from '@/vs/workbench/contrib/testing/common/constants.js';

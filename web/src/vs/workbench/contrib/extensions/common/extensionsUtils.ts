@@ -7,8 +7,8 @@ import {
     IExtensionIdentifier,
     IExtensionManagementService,
     ILocalExtension
-} from '@vswork/platform/extensionManagement/common/extensionManagement.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { IWorkbenchExtensionEnablementService } from '@/vs/workbench/services/extensionManagement/common/extensionManagement.js';
 

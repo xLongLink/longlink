@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI } from '@vswork/core/common/uri.js';
-import type { ITextEditorOptions } from '@vswork/platform/editor/common/editor.js';
+import { URI } from '@/vs/base/common/uri.js';
+import type { ITextEditorOptions } from '@/vs/platform/editor/common/editor.js';
 
 import type { IRange } from '@/vs/editor/common/core/range.js';
 

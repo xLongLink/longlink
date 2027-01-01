@@ -3,33 +3,33 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { Node, parseTree } from '@vswork/core/common/json.js';
-import { KeybindingParser } from '@vswork/core/common/keybindingParser.js';
-import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { ThemeColor } from '@vswork/core/common/themables.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import * as nls from '@vswork/core/nls.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { Node, parseTree } from '@/vs/base/common/json.js';
+import { KeybindingParser } from '@/vs/base/common/keybindingParser.js';
+import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { ThemeColor } from '@/vs/base/common/themables.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import * as nls from '@/vs/nls.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorContributionInstantiation,
     registerEditorContribution
-} from '@vswork/editor/browser/editorExtensions.js';
-import { overviewRulerError, overviewRulerInfo } from '@vswork/editor/common/core/editorColorRegistry.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { IEditorDecorationsCollection } from '@vswork/editor/common/editorCommon.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { overviewRulerError, overviewRulerInfo } from '@/vs/editor/common/core/editorColorRegistry.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IEditorDecorationsCollection } from '@/vs/editor/common/editorCommon.js';
 import {
     IModelDeltaDecoration,
     ITextModel,
     OverviewRulerLane,
     TrackedRangeStickiness
-} from '@vswork/editor/common/model.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { themeColorFromId } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/editor/common/model.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { themeColorFromId } from '@/vs/platform/theme/common/themeService.js';
 
 import { WindowsNativeResolvedKeybinding } from '@/vs/workbench/services/keybinding/common/windowsKeyboardMapper.js';
 import {

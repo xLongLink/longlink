@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { basename, isEqual } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ResourceFileEdit } from '@vswork/editor/browser/services/bulkEditService.js';
-import { WorkspaceFileEditOptions } from '@vswork/editor/common/languages.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { FileType, IFileContent, IFileService, IFileStatWithMetadata } from '@vswork/platform/files/common/files.js';
-import { InstantiationService } from '@vswork/platform/instantiation/common/instantiationService.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { ILogService, NullLogService } from '@vswork/platform/log/common/log.js';
-import { Progress } from '@vswork/platform/progress/common/progress.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { IUndoRedoElement, IUndoRedoService, UndoRedoGroup } from '@vswork/platform/undoRedo/common/undoRedo.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { basename, isEqual } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ResourceFileEdit } from '@/vs/editor/browser/services/bulkEditService.js';
+import { WorkspaceFileEditOptions } from '@/vs/editor/common/languages.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { FileType, IFileContent, IFileService, IFileStatWithMetadata } from '@/vs/platform/files/common/files.js';
+import { InstantiationService } from '@/vs/platform/instantiation/common/instantiationService.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
+import { Progress } from '@/vs/platform/progress/common/progress.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { IUndoRedoElement, IUndoRedoService, UndoRedoGroup } from '@/vs/platform/undoRedo/common/undoRedo.js';
 
 import { BulkFileEdits } from '@/vs/workbench/contrib/bulkEdit/browser/bulkFileEdits.js';
 import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
