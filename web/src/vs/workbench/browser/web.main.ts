@@ -4,16 +4,16 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { setFullscreen } from '@/vs/base/browser/browser.js';
-import { addDisposableListener, detectFullscreen, domContentLoaded, EventType, getCookieValue, getWindow } from '@/vs/base/browser/dom.js';
+import { addDisposableListener, detectFullscreen, domContentLoaded, EventType, getWindow } from '@/vs/base/browser/dom.js';
 import { IndexedDB } from '@/vs/base/browser/indexedDB.js';
 import { mainWindow } from '@/vs/base/browser/window.js';
 import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
 import { VSBuffer } from '@/vs/base/common/buffer.js';
 import { toLocalISOString } from '@/vs/base/common/date.js';
-import { ErrorNoTelemetry, onUnexpectedError, toError } from '@/vs/base/common/errors.js';
+import { onUnexpectedError, toError } from '@/vs/base/common/errors.js';
 import { Event } from '@/vs/base/common/event.js';
 import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { connectionTokenCookieName, Schemas } from '@/vs/base/common/network.js';
+import { Schemas } from '@/vs/base/common/network.js';
 import { mixin, safeStringify } from '@/vs/base/common/objects.js';
 import { mark } from '@/vs/base/common/performance.js';
 import { dirname, joinPath } from '@/vs/base/common/resources.js';
@@ -38,7 +38,7 @@ import { FileService } from '@/vs/platform/files/common/fileService.js';
 import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
 import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { IStatusbarService, StatusbarAlignment } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
 import { ConsoleLogInAutomationLogger } from '@/vs/platform/log/browser/log.js';
 import { BufferLogger } from '@/vs/platform/log/common/bufferLog.js';
 import { FileLoggerService } from '@/vs/platform/log/common/fileLog.js';
@@ -57,22 +57,13 @@ import { IPolicyService } from '@/vs/platform/policy/common/policy.js';
 import product from '@/vs/platform/product/common/product.js';
 import { IProductService } from '@/vs/platform/product/common/productService.js';
 import { IProgressService } from '@/vs/platform/progress/common/progress.js';
-import { BrowserSocketFactory } from '@/vs/platform/remote/browser/browserSocketFactory.js';
+import { IRemoteAuthorityResolverService } from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
 import { RemoteAuthorityResolverService } from '@/vs/platform/remote/browser/remoteAuthorityResolverService.js';
-import {
-    IRemoteAuthorityResolverService,
-    RemoteConnectionType
-} from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
-import {
-    IRemoteSocketFactoryService,
-    RemoteSocketFactoryService
-} from '@/vs/platform/remote/common/remoteSocketFactoryService.js';
 import { IRequestService } from '@/vs/platform/request/common/request.js';
 import { ISecretStorageService } from '@/vs/platform/secrets/common/secrets.js';
 import { SignService } from '@/vs/platform/sign/browser/signService.js';
 import { ISignService } from '@/vs/platform/sign/common/sign.js';
 import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { DisposableTunnel, TunnelProtocol } from '@/vs/platform/tunnel/common/tunnel.js';
 import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
 import { BrowserUserDataProfilesService } from '@/vs/platform/userDataProfile/browser/userDataProfile.js';
@@ -112,12 +103,7 @@ import { ILifecycleService, WillShutdownEvent } from '@/vs/workbench/services/li
 import { windowLogGroup, windowLogId } from '@/vs/workbench/services/log/common/logConstants.js';
 import { DelayedLogChannel } from '@/vs/workbench/services/output/common/delayedLogChannel.js';
 import { AccountPolicyService, IAccountPolicyGateService } from '@/vs/workbench/services/policies/common/accountPolicyService.js';
-import { BrowserRemoteResourceLoader } from '@/vs/workbench/services/remote/browser/browserRemoteResourceHandler.js';
-import { RemoteAgentService } from '@/vs/workbench/services/remote/browser/remoteAgentService.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
-import { IRemoteExplorerService } from '@/vs/workbench/services/remote/common/remoteExplorerService.js';
-import { RemoteFileSystemProviderClient } from '@/vs/workbench/services/remote/common/remoteFileSystemProviderClient.js';
-import { TunnelSource } from '@/vs/workbench/services/remote/common/tunnelModel.js';
+import { IRemoteAgentService, nullRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { BrowserRequestService } from '@/vs/workbench/services/request/browser/requestService.js';
 import { BrowserSecretStorageService } from '@/vs/workbench/services/secrets/browser/secretStorageService.js';
 import { BrowserStorageService } from '@/vs/workbench/services/storage/browser/storageService.js';
@@ -135,7 +121,7 @@ import {
     WorkspaceTrustEnablementService,
     WorkspaceTrustManagementService
 } from '@/vs/workbench/services/workspaces/common/workspaceTrust.js';
-import { ITunnel, IWorkbench, IWorkbenchConstructionOptions, IWorkspace } from '@/vs/workbench/browser/web.api.js';
+import { IWorkbench, IWorkbenchConstructionOptions, IWorkspace } from '@/vs/workbench/browser/web.api.js';
 import { BrowserWindow } from '@/vs/workbench/browser/window.js';
 import { Workbench } from '@/vs/workbench/browser/workbench.js';
 
@@ -209,10 +195,23 @@ export class BrowserMain extends Disposable {
             const progressService = accessor.get(IProgressService);
             const environmentService = accessor.get(IBrowserWorkbenchEnvironmentService);
             const instantiationService = accessor.get(IInstantiationService);
-            const remoteExplorerService = accessor.get(IRemoteExplorerService);
-            const labelService = accessor.get(ILabelService);
             const embedderTerminalService = accessor.get(IEmbedderTerminalService);
-            const remoteAuthorityResolverService = accessor.get(IRemoteAuthorityResolverService);
+            const indicator = this.configuration.windowIndicator;
+            if (indicator) {
+                const entry = () => ({
+                    name: 'LongLink',
+                    kind: 'remote' as const,
+                    text: indicator.label,
+                    ariaLabel: indicator.tooltip,
+                    tooltip: indicator.tooltip,
+                    command: indicator.command
+                });
+                const statusbar = accessor.get(IStatusbarService);
+                const item = this._register(statusbar.addEntry(entry(), 'status.host', StatusbarAlignment.LEFT, Infinity));
+                if (indicator.onDidChange) {
+                    this._register(indicator.onDidChange(() => item.update(entry())));
+                }
+            }
             const notificationService = accessor.get(INotificationService);
 
             async function showMessage<T extends string>(
@@ -270,59 +269,6 @@ export class BrowserMain extends Disposable {
                     withProgress: (options, task) => progressService.withProgress(options, task),
                     createTerminal: (options) => asPromise(() => embedderTerminalService.createTerminal(options)),
                     showInformationMessage: (message, ...items) => showMessage(Severity.Info, message, ...items)
-                },
-                workspace: {
-                    didResolveRemoteAuthority: async () => {
-                        if (!this.configuration.remoteAuthority) {
-                            return;
-                        }
-
-                        await remoteAuthorityResolverService.resolveAuthority(this.configuration.remoteAuthority);
-                    },
-                    openTunnel: async (tunnelOptions) => {
-                        const tunnel = await remoteExplorerService.forward(
-                            {
-                                remote: tunnelOptions.remoteAddress,
-                                local: tunnelOptions.localAddressPort,
-                                name: tunnelOptions.label,
-                                source: {
-                                    source: TunnelSource.Extension,
-                                    description: labelService.getHostLabel(
-                                        Schemas.vscodeRemote,
-                                        this.configuration.remoteAuthority
-                                    )
-                                },
-                                elevateIfNeeded: false,
-                                privacy: tunnelOptions.privacy
-                            },
-                            {
-                                label: tunnelOptions.label,
-                                elevateIfNeeded: undefined,
-                                onAutoForward: undefined,
-                                requireLocalPort: undefined,
-                                protocol:
-                                    tunnelOptions.protocol === TunnelProtocol.Https
-                                        ? tunnelOptions.protocol
-                                        : TunnelProtocol.Http
-                            }
-                        );
-
-                        if (tunnel === undefined) {
-                            throw new ErrorNoTelemetry(
-                                `Could not open tunnel to ${tunnelOptions.remoteAddress.host}:${tunnelOptions.remoteAddress.port}.`
-                            );
-                        }
-
-                        if (typeof tunnel === 'string') {
-                            throw new Error(tunnel);
-                        }
-
-                        return new (class extends DisposableTunnel implements ITunnel {
-                            declare localAddress: string;
-                        })({ port: tunnel.tunnelRemotePort, host: tunnel.tunnelRemoteHost }, tunnel.localAddress, () =>
-                            tunnel.dispose()
-                        );
-                    }
                 },
                 shutdown: () => lifecycleService.shutdown()
             } satisfies IWorkbench;
@@ -450,32 +396,13 @@ export class BrowserMain extends Disposable {
             }
         }
 
-        const connectionToken = environmentService.options.connectionToken || getCookieValue(connectionTokenCookieName);
-        const resourceProvider = this.configuration.remoteResourceProvider;
-        const browserResourceService = this._register(
-            new BrowserResourceService(
-                resourceProvider
-                    ? (resourceId, resource) =>
-                          URI.parse(document.location.href).with({
-                              path: resourceProvider.path,
-                              query: new URLSearchParams({ resourceId }).toString(),
-                              fragment: resource.fragment
-                          })
-                    : undefined,
-                fileService
-            )
-        );
+        const browserResourceService = this._register(new BrowserResourceService(undefined, fileService));
         serviceCollection.set(IBrowserResourceService, browserResourceService);
-        const remoteResourceLoader = resourceProvider
-            ? this._register(new BrowserRemoteResourceLoader(resourceProvider, fileService, browserResourceService))
-            : undefined;
-        const resourceUriProvider =
-            this.configuration.resourceUriProvider ?? remoteResourceLoader?.getResourceUriProvider();
         const remoteAuthorityResolverService = new RemoteAuthorityResolverService(
             !environmentService.expectsResolverExtension,
-            connectionToken,
-            resourceUriProvider,
-            this.configuration.serverBasePath,
+            undefined,
+            this.configuration.resourceUriProvider,
+            undefined,
             productService,
             logService
         );
@@ -510,26 +437,8 @@ export class BrowserMain extends Disposable {
         const userDataProfileService = new UserDataProfileService(userDataProfilesService.defaultProfile);
         serviceCollection.set(IUserDataProfileService, userDataProfileService);
 
-        // Remote Agent
-        const remoteSocketFactoryService = new RemoteSocketFactoryService(!!this.configuration.webSocketFactory);
-        remoteSocketFactoryService.register(
-            RemoteConnectionType.WebSocket,
-            new BrowserSocketFactory(this.configuration.webSocketFactory)
-        );
-        serviceCollection.set(IRemoteSocketFactoryService, remoteSocketFactoryService);
-        const remoteAgentService = this._register(
-            new RemoteAgentService(
-                remoteSocketFactoryService,
-                userDataProfileService,
-                environmentService,
-                productService,
-                remoteAuthorityResolverService,
-                signService,
-                logService
-            )
-        );
+        const remoteAgentService = nullRemoteAgentService;
         serviceCollection.set(IRemoteAgentService, remoteAgentService);
-        this._register(RemoteFileSystemProviderClient.register(remoteAgentService, fileService, logService));
 
         // Default Account
         const defaultAccountService = this._register(new DefaultAccountService());
@@ -879,7 +788,7 @@ export class BrowserMain extends Disposable {
             fileService
         );
         const workspaceService = new WorkspaceService(
-            { remoteAuthority: this.configuration.remoteAuthority, configurationCache },
+            { configurationCache },
             environmentService,
             userDataProfileService,
             userDataProfilesService,

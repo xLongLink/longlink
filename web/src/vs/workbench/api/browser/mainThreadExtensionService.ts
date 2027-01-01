@@ -11,19 +11,11 @@ import { URI, UriComponents } from '@/vs/base/common/uri.js';
 import { IExtensionLockService } from '@/vs/platform/extensions/common/extensionLock.js';
 import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
 import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import {
-    IRemoteConnectionData,
-    ManagedRemoteConnection,
-    RemoteConnection,
-    RemoteConnectionType,
-    ResolvedAuthority,
-    WebSocketRemoteConnection
-} from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
 
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { ExtensionHostKind } from '@/vs/workbench/services/extensions/common/extensionHostKind.js';
 import { IExtensionDescriptionDelta } from '@/vs/workbench/services/extensions/common/extensionHostProtocol.js';
-import { IExtensionHostProxy, IResolveAuthorityResult } from '@/vs/workbench/services/extensions/common/extensionHostProxy.js';
+import { IExtensionHostProxy } from '@/vs/workbench/services/extensions/common/extensionHostProxy.js';
 import {
     ActivationKind,
     ExtensionActivationReason,
@@ -36,7 +28,6 @@ import {
     IExtHostContext,
     IInternalExtHostContext
 } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
-import { Dto } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
 import { ITimerService } from '@/vs/workbench/services/timer/browser/timerService.js';
 import {
     ExtHostContext,
@@ -165,16 +156,6 @@ class ExtensionHostProxy implements IExtensionHostProxy {
         private readonly _extensionLocks: MainThreadExtensionLocks
     ) {}
 
-    async resolveAuthority(remoteAuthority: string, resolveAttempt: number): Promise<IResolveAuthorityResult> {
-        const resolved = reviveResolveAuthorityResult(
-            await this._actual.$resolveAuthority(remoteAuthority, resolveAttempt)
-        );
-        return resolved;
-    }
-    async getCanonicalURI(remoteAuthority: string, uri: URI): Promise<URI | null> {
-        const uriComponents = await this._actual.$getCanonicalURI(remoteAuthority, uri);
-        return uriComponents ? URI.revive(uriComponents) : uriComponents;
-    }
     startExtensionHost(extensionsDelta: IExtensionDescriptionDelta): Promise<void> {
         return this._actual.$startExtensionHost(extensionsDelta);
     }
@@ -186,12 +167,6 @@ class ExtensionHostProxy implements IExtensionHostProxy {
     }
     activate(extensionId: ExtensionIdentifier, reason: ExtensionActivationReason): Promise<boolean> {
         return this._actual.$activate(extensionId, reason);
-    }
-    setRemoteEnvironment(env: { [key: string]: string | null }): Promise<void> {
-        return this._actual.$setRemoteEnvironment(env);
-    }
-    updateRemoteConnectionData(connectionData: IRemoteConnectionData): Promise<void> {
-        return this._actual.$updateRemoteConnectionData(connectionData);
     }
     deltaExtensions(extensionsDelta: IExtensionDescriptionDelta): Promise<void> {
         return this._actual.$deltaExtensions(extensionsDelta);
@@ -208,23 +183,4 @@ class ExtensionHostProxy implements IExtensionHostProxy {
     test_down(size: number): Promise<VSBuffer> {
         return this._actual.$test_down(size);
     }
-}
-
-function reviveResolveAuthorityResult(result: Dto<IResolveAuthorityResult>): IResolveAuthorityResult {
-    if (result.type === 'ok') {
-        return { type: 'ok', value: { ...result.value, authority: reviveResolvedAuthority(result.value.authority) } };
-    } else {
-        return result;
-    }
-}
-
-function reviveResolvedAuthority(resolvedAuthority: Dto<ResolvedAuthority>): ResolvedAuthority {
-    return { ...resolvedAuthority, connectTo: reviveConnection(resolvedAuthority.connectTo) };
-}
-
-function reviveConnection(connection: Dto<RemoteConnection>): RemoteConnection {
-    if (connection.type === RemoteConnectionType.WebSocket) {
-        return new WebSocketRemoteConnection(connection.host, connection.port);
-    }
-    return new ManagedRemoteConnection(connection.id);
 }

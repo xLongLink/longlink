@@ -37,7 +37,6 @@ import {
     ViewContainerLocation
 } from '@/vs/workbench/common/views.js';
 import { VIEWLET_ID as EXPLORER } from '@/vs/workbench/contrib/files/common/files.js';
-import { VIEWLET_ID as REMOTE } from '@/vs/workbench/contrib/remote/browser/remoteExplorer.js';
 import { VIEWLET_ID as SCM } from '@/vs/workbench/contrib/scm/common/scm.js';
 import { WebviewViewPane } from '@/vs/workbench/contrib/webviewView/browser/webviewViewPane.js';
 import {
@@ -138,9 +137,7 @@ interface IUserFriendlyViewDescriptor {
 
     initialSize?: number;
 
-    // From 'remoteViewDescriptor' type
     group?: string;
-    remoteName?: string | string[];
     virtualWorkspace?: string;
 
     accessibilityHelpContent?: string;
@@ -249,45 +246,6 @@ const viewDescriptor: IJSONSchema = {
     }
 };
 
-const remoteViewDescriptor: IJSONSchema = {
-    type: 'object',
-    required: ['id', 'name'],
-    properties: {
-        id: {
-            description: localize(
-                'vscode.extension.contributes.view.id',
-                'Identifier of the view. This should be unique across all views. It is recommended to include your extension id as part of the view id. Use this to register a data provider through `vscode.window.registerTreeDataProviderForView` API. Also to trigger activating your extension by registering `onView:${id}` event to `activationEvents`.'
-            ),
-            type: 'string'
-        },
-        name: {
-            description: localize(
-                'vscode.extension.contributes.view.name',
-                'The human-readable name of the view. Will be shown'
-            ),
-            type: 'string'
-        },
-        when: {
-            description: localize(
-                'vscode.extension.contributes.view.when',
-                'Condition which must be true to show this view'
-            ),
-            type: 'string'
-        },
-        group: {
-            description: localize('vscode.extension.contributes.view.group', 'Nested group in the viewlet'),
-            type: 'string'
-        },
-        remoteName: {
-            description: localize(
-                'vscode.extension.contributes.view.remoteName',
-                'The name of the remote type associated with this view'
-            ),
-            type: ['string', 'array'],
-            items: { type: 'string' }
-        }
-    }
-};
 const viewsContribution: IJSONSchema = {
     description: localize('vscode.extension.contributes.views', 'Contributes views to the editor'),
     type: 'object',
@@ -310,15 +268,6 @@ const viewsContribution: IJSONSchema = {
             items: viewDescriptor,
             default: []
         },
-        remote: {
-            description: localize(
-                'views.remote',
-                "Contributes views to Remote container in the Activity bar. To contribute to this container, the 'contribViewsRemote' API proposal must be enabled."
-            ),
-            type: 'array',
-            items: remoteViewDescriptor,
-            default: []
-        }
     },
     additionalProperties: {
         description: localize('views.contributed', 'Contributes views to contributed views container'),
@@ -635,17 +584,6 @@ class ViewsExtensionHandler implements IWorkbenchContribution {
                     return;
                 }
 
-                if (key === 'remote' && !isProposedApiEnabled(extension.description, 'contribViewsRemote')) {
-                    collector.warn(
-                        localize(
-                            'ViewContainerRequiresProposedAPI',
-                            "View container '{0}' requires 'enabledApiProposals: [\"contribViewsRemote\"]' to be added to 'Remote'.",
-                            key
-                        )
-                    );
-                    return;
-                }
-
                 const viewContainer = this.getViewContainer(key);
                 if (!viewContainer) {
                     collector.warn(
@@ -732,7 +670,7 @@ class ViewsExtensionHandler implements IWorkbenchContribution {
                                     ? viewContainer.title
                                     : viewContainer.title.value)),
                         canToggleVisibility: true,
-                        canMoveView: viewContainer?.id !== REMOTE,
+                        canMoveView: true,
                         treeView:
                             type === ViewType.Tree
                                 ? this.instantiationService.createInstance(
@@ -747,10 +685,8 @@ class ViewsExtensionHandler implements IWorkbenchContribution {
                         extensionId: extension.description.identifier,
                         originalContainerId: key,
                         group: item.group,
-                        remoteAuthority: item.remoteName || (item as { remoteAuthority?: string }).remoteAuthority, // TODO@roblou - delete after remote extensions are updated
                         virtualWorkspace: item.virtualWorkspace,
                         hideByDefault: initialVisibility === InitialVisibility.Hidden,
-                        workspace: viewContainer?.id === REMOTE ? true : undefined,
                         weight,
                         accessibilityHelpContent
                     };
@@ -878,8 +814,6 @@ class ViewsExtensionHandler implements IWorkbenchContribution {
                 return this.viewContainersRegistry.get(EXPLORER);
             case 'scm':
                 return this.viewContainersRegistry.get(SCM);
-            case 'remote':
-                return this.viewContainersRegistry.get(REMOTE);
             default:
                 return this.viewContainersRegistry.get(`workbench.view.extension.${value}`);
         }

@@ -4,41 +4,16 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { URI } from '@/vs/base/common/uri.js';
 import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
-import {
-    IRemoteConnectionData,
-    RemoteAuthorityResolverErrorCode,
-    ResolverResult
-} from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
 
 import { IExtensionDescriptionDelta } from '@/vs/workbench/services/extensions/common/extensionHostProtocol.js';
 import { ActivationKind, ExtensionActivationReason } from '@/vs/workbench/services/extensions/common/extensions.js';
 
-export interface IResolveAuthorityErrorResult {
-    type: 'error';
-    error: { message: string | undefined; code: RemoteAuthorityResolverErrorCode; detail: unknown };
-}
-
-export interface IResolveAuthorityOKResult {
-    type: 'ok';
-    value: ResolverResult;
-}
-
-export type IResolveAuthorityResult = IResolveAuthorityErrorResult | IResolveAuthorityOKResult;
-
 export interface IExtensionHostProxy {
-    resolveAuthority(remoteAuthority: string, resolveAttempt: number): Promise<IResolveAuthorityResult>;
-    /**
-     * Returns `null` if no resolver for `remoteAuthority` is found.
-     */
-    getCanonicalURI(remoteAuthority: string, uri: URI): Promise<URI | null>;
     startExtensionHost(extensionsDelta: IExtensionDescriptionDelta): Promise<void>;
     extensionTestsExecute(): Promise<number>;
     activateByEvent(activationEvent: string, activationKind: ActivationKind): Promise<void>;
     activate(extensionId: ExtensionIdentifier, reason: ExtensionActivationReason): Promise<boolean>;
-    setRemoteEnvironment(env: { [key: string]: string | null }): Promise<void>;
-    updateRemoteConnectionData(connectionData: IRemoteConnectionData): Promise<void>;
     deltaExtensions(extensionsDelta: IExtensionDescriptionDelta): Promise<void>;
     /**
      * Lets the tasks that hold an extension lock (`ExtensionContext.withLock`) finish. From now

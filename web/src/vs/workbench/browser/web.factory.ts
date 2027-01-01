@@ -23,7 +23,7 @@ import {
 } from '@/vs/platform/progress/common/progress.js';
 
 import { IEmbedderTerminalOptions } from '@/vs/workbench/services/terminal/common/embedderTerminalService.js';
-import { ICommand, ITunnel, ITunnelOptions, IWorkbench, IWorkbenchConstructionOptions, Menu } from '@/vs/workbench/browser/web.api.js';
+import { ICommand, IWorkbench, IWorkbenchConstructionOptions, Menu } from '@/vs/workbench/browser/web.api.js';
 import { BrowserMain } from '@/vs/workbench/browser/web.main.js';
 
 let created = false;
@@ -171,24 +171,5 @@ export const window = {
     async showInformationMessage<T extends string>(message: string, ...items: T[]): Promise<T | undefined> {
         const workbench = await workbenchPromise.p;
         return await workbench.window.showInformationMessage(message, ...items);
-    }
-};
-
-export const workspace = {
-    /**
-     * {@linkcode IWorkbench.workspace IWorkbench.workspace.didResolveRemoteAuthority}
-     */
-    async didResolveRemoteAuthority() {
-        const workbench = await workbenchPromise.p;
-        await workbench.workspace.didResolveRemoteAuthority();
-    },
-
-    /**
-     * {@linkcode IWorkbench.workspace IWorkbench.workspace.openTunnel}
-     */
-    async openTunnel(tunnelOptions: ITunnelOptions): Promise<ITunnel> {
-        const workbench = await workbenchPromise.p;
-
-        return workbench.workspace.openTunnel(tunnelOptions);
     }
 };

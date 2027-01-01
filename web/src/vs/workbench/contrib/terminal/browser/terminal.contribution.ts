@@ -40,7 +40,6 @@ import { parseDroppedStrings } from '@/vs/workbench/contrib/terminal/browser/ter
 import '@/vs/workbench/contrib/terminal/browser/media/terminal.css';
 import '@/vs/workbench/contrib/terminal/browser/media/widgets.css';
 import '@/vs/workbench/contrib/terminal/browser/media/xterm.css';
-import { RemoteTerminalBackendContribution } from '@/vs/workbench/contrib/terminal/browser/remoteTerminalBackend.js';
 import {
     ITerminalConfigurationService,
     ITerminalEditingService,
@@ -86,11 +85,6 @@ registerSingleton(ITerminalAppearanceCustomization, TerminalAppearanceCustomizat
 // Register workbench contributions
 // This contribution blocks startup as it's critical to enable the web embedder window.createTerminal API
 registerWorkbenchContribution2(TerminalMainContribution.ID, TerminalMainContribution, WorkbenchPhase.BlockStartup);
-registerWorkbenchContribution2(
-    RemoteTerminalBackendContribution.ID,
-    RemoteTerminalBackendContribution,
-    WorkbenchPhase.AfterRestored
-);
 registerWorkbenchContribution2(
     TerminalAppearanceMenuModality.ID,
     TerminalAppearanceMenuModality,

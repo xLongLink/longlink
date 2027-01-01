@@ -29,7 +29,7 @@ import {
 } from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
 
 import { Menu } from '@/vs/workbench/browser/web.api.js';
-import { commands, create, env, logger, window, workspace } from '@/vs/workbench/browser/web.factory.js';
+import { commands, create, env, logger, window } from '@/vs/workbench/browser/web.factory.js';
 import { GroupOrientation } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 
 export const files = {
@@ -60,7 +60,6 @@ export {
     // Facade API
     env,
     window,
-    workspace,
     commands,
     logger,
     Menu

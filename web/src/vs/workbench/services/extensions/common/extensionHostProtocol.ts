@@ -7,7 +7,6 @@ import { VSBuffer } from '@/vs/base/common/buffer.js';
 import { URI, UriComponents, UriDto } from '@/vs/base/common/uri.js';
 import { ExtensionIdentifier, IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
 import { ILoggerResource, LogLevel } from '@/vs/platform/log/common/log.js';
-import { IRemoteConnectionData } from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
 import { WorkbenchMode } from '@/vs/platform/workspace/common/workspace.js';
 
 export interface IExtensionDescriptionSnapshot {
@@ -53,7 +52,7 @@ export interface IExtensionHostInitData {
     loggers: UriDto<ILoggerResource>[];
     logsLocation: URI;
     autoStart: boolean;
-    remote: { isRemote: boolean; authority: string | undefined; connectionData: IRemoteConnectionData | null };
+    remote: { isRemote: boolean; authority: string | undefined };
     consoleForward: { includeStack: boolean; logNative: boolean };
     uiKind: UIKind;
     messagePorts?: ReadonlyMap<string, MessagePortLike>;

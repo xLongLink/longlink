@@ -54,7 +54,6 @@ import '@/vs/workbench/services/encryption/browser/encryptionService.js';
 import '@/vs/workbench/services/imageResize/browser/imageResizeService.js';
 import '@/vs/workbench/services/secrets/browser/secretStorageService.js';
 import '@/vs/workbench/services/workingCopy/browser/workingCopyBackupService.js';
-import '@/vs/workbench/services/tunnel/browser/tunnelService.js';
 import '@/vs/workbench/services/files/browser/elevatedFileService.js';
 import '@/vs/workbench/services/workingCopy/browser/workingCopyHistoryService.js';
 import '@/vs/workbench/services/userDataProfile/browser/userDataProfileStorageService.js';
@@ -143,9 +142,6 @@ import '@/vs/workbench/contrib/issue/browser/issue.contribution.js';
 
 // Splash
 import '@/vs/workbench/contrib/splash/browser/splash.contribution.js';
-
-// Remote Start Entry for the Web
-import '@/vs/workbench/contrib/remote/browser/remoteStartEntry.contribution.js';
 
 // Process Explorer
 import '@/vs/workbench/contrib/processExplorer/browser/processExplorer.web.contribution.js';

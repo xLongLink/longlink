@@ -3,19 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise, Barrier, IntervalTimer, timeout } from '@/vs/base/common/async.js';
+import { asPromise, Barrier, timeout } from '@/vs/base/common/async.js';
 import { VSBuffer } from '@/vs/base/common/buffer.js';
 import * as errors from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Event } from '@/vs/base/common/event.js';
 import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 import { Schemas } from '@/vs/base/common/network.js';
 import * as path from '@/vs/base/common/path.js';
 import * as performance from '@/vs/base/common/performance.js';
 import { isCI, setTimeout0 } from '@/vs/base/common/platform.js';
 import { extUriBiasedIgnorePathCase, joinPath, originalFSPath } from '@/vs/base/common/resources.js';
-import { StopWatch } from '@/vs/base/common/stopwatch.js';
 import { TernarySearchTree } from '@/vs/base/common/ternarySearchTree.js';
-import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { URI } from '@/vs/base/common/uri.js';
 import * as nls from '@/vs/nls.js';
 import {
     ExtensionIdentifier,
@@ -26,16 +25,6 @@ import {
 import { createDecorator, IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
 import { ILogService } from '@/vs/platform/log/common/log.js';
-import {
-    getRemoteAuthorityPrefix,
-    IRemoteConnectionData,
-    ManagedRemoteConnection,
-    RemoteAuthorityResolverErrorCode,
-    ResolvedAuthority,
-    ResolvedOptions,
-    TunnelInformation,
-    WebSocketRemoteConnection
-} from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
 import type * as vscode from 'vscode';
 
 import {
@@ -47,7 +36,6 @@ import {
     IExtensionDescriptionDelta,
     IExtensionHostInitData
 } from '@/vs/workbench/services/extensions/common/extensionHostProtocol.js';
-import { IResolveAuthorityResult } from '@/vs/workbench/services/extensions/common/extensionHostProxy.js';
 import {
     ActivationKind,
     checkProposedApiEnabled,
@@ -55,7 +43,6 @@ import {
     isProposedApiEnabled,
     MissingExtensionDependency
 } from '@/vs/workbench/services/extensions/common/extensions.js';
-import { Dto } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
 import {
     checkActivateWorkspaceContainsExtension,
     IExtensionActivationHost
@@ -82,7 +69,6 @@ import {
 import { IExtHostExtensionLocks } from '@/vs/workbench/api/common/extHostExtensionLock.js';
 import { IExtHostInitDataService } from '@/vs/workbench/api/common/extHostInitDataService.js';
 import { IExtHostLocalizationService } from '@/vs/workbench/api/common/extHostLocalizationService.js';
-import { IExtHostManagedSockets } from '@/vs/workbench/api/common/extHostManagedSockets.js';
 import { ExtensionGlobalMemento, ExtensionMemento } from '@/vs/workbench/api/common/extHostMemento.js';
 import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
 import { ExtensionSecrets } from '@/vs/workbench/api/common/extHostSecrets.js';
@@ -90,13 +76,10 @@ import { ExtHostSecretState, IExtHostSecretState } from '@/vs/workbench/api/comm
 import { ExtHostStorage, IExtHostStorage } from '@/vs/workbench/api/common/extHostStorage.js';
 import { IExtensionStoragePaths } from '@/vs/workbench/api/common/extHostStoragePaths.js';
 import { IExtHostTerminalService } from '@/vs/workbench/api/common/extHostTerminalService.js';
-import { IExtHostTunnelService } from '@/vs/workbench/api/common/extHostTunnelService.js';
 import {
     ExtensionKind,
     ExtensionMode,
     ExtensionRuntime,
-    ManagedResolvedAuthority as ExtHostManagedResolvedAuthority,
-    RemoteAuthorityResolverError
 } from '@/vs/workbench/api/common/extHostTypes.js';
 import { ExtHostWorkspace, IExtHostWorkspace } from '@/vs/workbench/api/common/extHostWorkspace.js';
 
@@ -165,9 +148,6 @@ export abstract class AbstractExtHostExtensionService extends Disposable impleme
 
     abstract readonly extensionRuntime: ExtensionRuntime;
 
-    private readonly _onDidChangeRemoteConnectionData = this._register(new Emitter<void>());
-    public readonly onDidChangeRemoteConnectionData = this._onDidChangeRemoteConnectionData.event;
-
     protected readonly _hostUtils: IHostUtils;
     protected readonly _initData: IExtensionHostInitData;
     protected readonly _extHostContext: IExtHostRpcService;
@@ -175,7 +155,6 @@ export abstract class AbstractExtHostExtensionService extends Disposable impleme
     protected readonly _extHostWorkspace: ExtHostWorkspace;
     protected readonly _extHostConfiguration: ExtHostConfiguration;
     protected readonly _logService: ILogService;
-    protected readonly _extHostTunnelService: IExtHostTunnelService;
     protected readonly _extHostTerminalService: IExtHostTerminalService;
     protected readonly _extHostLocalizationService: IExtHostLocalizationService;
 
@@ -198,12 +177,10 @@ export abstract class AbstractExtHostExtensionService extends Disposable impleme
     private _extensionPathIndex: Promise<ExtensionPaths> | null;
     private _realPathCache = new Map<string, Promise<string>>();
 
-    private readonly _resolvers: { [authorityPrefix: string]: vscode.RemoteAuthorityResolver };
 
     private _started: boolean;
     private _isTerminating: boolean = false;
     private _terminationBudget: Promise<void> | undefined;
-    private _remoteConnectionData: IRemoteConnectionData | null;
 
     constructor(
         @IInstantiationService instaService: IInstantiationService,
@@ -214,12 +191,9 @@ export abstract class AbstractExtHostExtensionService extends Disposable impleme
         @ILogService logService: ILogService,
         @IExtHostInitDataService initData: IExtHostInitDataService,
         @IExtensionStoragePaths storagePath: IExtensionStoragePaths,
-        @IExtHostTunnelService extHostTunnelService: IExtHostTunnelService,
         @IExtHostTerminalService extHostTerminalService: IExtHostTerminalService,
         @IExtHostLocalizationService
         extHostLocalizationService: IExtHostLocalizationService,
-        @IExtHostManagedSockets
-        private readonly _extHostManagedSockets: IExtHostManagedSockets,
         @IExtHostExtensionLocks
         private readonly _extensionLocks: IExtHostExtensionLocks
     ) {
@@ -231,7 +205,6 @@ export abstract class AbstractExtHostExtensionService extends Disposable impleme
         this._extHostWorkspace = extHostWorkspace;
         this._extHostConfiguration = extHostConfiguration;
         this._logService = logService;
-        this._extHostTunnelService = extHostTunnelService;
         this._extHostTerminalService = extHostTerminalService;
         this._extHostLocalizationService = extHostLocalizationService;
 
@@ -314,13 +287,7 @@ export abstract class AbstractExtHostExtensionService extends Disposable impleme
             )
         );
         this._extensionPathIndex = null;
-        this._resolvers = Object.create(null) as Record<string, vscode.RemoteAuthorityResolver>;
         this._started = false;
-        this._remoteConnectionData = this._initData.remote.connectionData;
-    }
-
-    public getRemoteConnectionData(): IRemoteConnectionData | null {
-        return this._remoteConnectionData;
     }
 
     public async initialize(): Promise<void> {
@@ -940,9 +907,7 @@ export abstract class AbstractExtHostExtensionService extends Disposable impleme
         );
         const folders = this._extHostWorkspace.workspace ? this._extHostWorkspace.workspace.folders : [];
         const workspaceContainsActivation = this._handleWorkspaceContainsEagerExtensions(folders);
-        const remoteResolverActivation = this._handleRemoteResolverEagerExtensions();
         const eagerExtensionsActivation = Promise.all([
-            remoteResolverActivation,
             starActivation,
             workspaceContainsActivation
         ]).then(() => {});
@@ -996,12 +961,6 @@ export abstract class AbstractExtHostExtensionService extends Disposable impleme
             extensionId: desc.identifier,
             activationEvent: result.activationEvent
         }).then(undefined, (err) => this._logService.error(err instanceof Error ? err : String(err)));
-    }
-
-    private async _handleRemoteResolverEagerExtensions(): Promise<void> {
-        if (this._initData.remote.authority) {
-            return this._activateByEvent(`onResolveRemoteAuthority:${this._initData.remote.authority}`, false);
-        }
     }
 
     public async $extensionTestsExecute(): Promise<number> {
@@ -1112,216 +1071,6 @@ export abstract class AbstractExtHostExtensionService extends Disposable impleme
 
     protected _onEagerExtensionsActivated(): void {}
 
-    // -- called by extensions
-
-    public registerRemoteAuthorityResolver(
-        authorityPrefix: string,
-        resolver: vscode.RemoteAuthorityResolver
-    ): vscode.Disposable {
-        this._resolvers[authorityPrefix] = resolver;
-        return toDisposable(() => {
-            delete this._resolvers[authorityPrefix];
-        });
-    }
-
-    public async getRemoteExecServer(remoteAuthority: string): Promise<vscode.ExecServer | undefined> {
-        const { resolver } = await this._activateAndGetResolver(remoteAuthority);
-        return resolver?.resolveExecServer?.(remoteAuthority, { resolveAttempt: 0 });
-    }
-
-    // -- called by main thread
-
-    private async _activateAndGetResolver(
-        remoteAuthority: string
-    ): Promise<{ authorityPrefix: string; resolver: vscode.RemoteAuthorityResolver | undefined }> {
-        const authorityPlusIndex = remoteAuthority.indexOf('+');
-        if (authorityPlusIndex === -1) {
-            throw new RemoteAuthorityResolverError(
-                `Not an authority that can be resolved!`,
-                RemoteAuthorityResolverErrorCode.InvalidAuthority
-            );
-        }
-        const authorityPrefix = remoteAuthority.substr(0, authorityPlusIndex);
-
-        await this._almostReadyToRunExtensions.wait();
-        await this._activateByEvent(`onResolveRemoteAuthority:${authorityPrefix}`, false);
-
-        return { authorityPrefix, resolver: this._resolvers[authorityPrefix] };
-    }
-
-    public async $resolveAuthority(
-        remoteAuthorityChain: string,
-        resolveAttempt: number
-    ): Promise<Dto<IResolveAuthorityResult>> {
-        const sw = StopWatch.create(false);
-        const prefix = () =>
-            `[resolveAuthority(${getRemoteAuthorityPrefix(remoteAuthorityChain)},${resolveAttempt})][${sw.elapsed()}ms] `;
-        const logInfo = (msg: string) => this._logService.info(`${prefix()}${msg}`);
-        const logWarning = (msg: string) => this._logService.warn(`${prefix()}${msg}`);
-        const logError = (msg: string, err: unknown = undefined) => this._logService.error(`${prefix()}${msg}`, err);
-        const normalizeError = (err: unknown) => {
-            if (err instanceof RemoteAuthorityResolverError) {
-                return {
-                    type: 'error' as const,
-                    error: { code: err._code, message: err._message, detail: err._detail }
-                };
-            }
-            throw err;
-        };
-
-        const getResolver = async (remoteAuthority: string) => {
-            logInfo(`activating resolver for ${remoteAuthority}...`);
-            const { resolver, authorityPrefix } = await this._activateAndGetResolver(remoteAuthority);
-            if (!resolver) {
-                logError(`no resolver for ${authorityPrefix}`);
-                throw new RemoteAuthorityResolverError(
-                    `No remote extension installed to resolve ${authorityPrefix}.`,
-                    RemoteAuthorityResolverErrorCode.NoResolverFound
-                );
-            }
-            return { resolver, authorityPrefix, remoteAuthority };
-        };
-
-        const chain = remoteAuthorityChain.split(/@|%40/g).reverse();
-        logInfo(`activating remote resolvers ${chain.join(' -> ')}`);
-
-        let resolvers;
-        try {
-            resolvers = await Promise.all(chain.map(getResolver)).catch(async (e: Error) => {
-                if (
-                    !(e instanceof RemoteAuthorityResolverError) ||
-                    e._code !== RemoteAuthorityResolverErrorCode.InvalidAuthority
-                ) {
-                    throw e;
-                }
-                logWarning(`resolving nested authorities failed: ${e instanceof Error ? e.message : String(e)}`);
-                return [await getResolver(remoteAuthorityChain)];
-            });
-        } catch (e) {
-            return normalizeError(e);
-        }
-
-        const intervalLogger = new IntervalTimer();
-        intervalLogger.cancelAndSet(() => logInfo('waiting...'), 1000);
-
-        let result!: vscode.ResolverResult;
-        let execServer: vscode.ExecServer | undefined;
-        for (const [i, { authorityPrefix, resolver, remoteAuthority }] of resolvers.entries()) {
-            try {
-                if (i === resolvers.length - 1) {
-                    logInfo(`invoking final resolve()...`);
-                    performance.mark(`code/extHost/willResolveAuthority/${authorityPrefix}`);
-                    result = await resolver.resolve(remoteAuthority, { resolveAttempt, execServer });
-                    performance.mark(`code/extHost/didResolveAuthorityOK/${authorityPrefix}`);
-                    logInfo(`setting tunnel factory...`);
-                    this._register(
-                        await this._extHostTunnelService.setTunnelFactory(
-                            resolver,
-                            ExtHostManagedResolvedAuthority.isManagedResolvedAuthority(result) ? result : undefined
-                        )
-                    );
-                } else {
-                    logInfo(`invoking resolveExecServer() for ${remoteAuthority}`);
-                    performance.mark(`code/extHost/willResolveExecServer/${authorityPrefix}`);
-                    execServer = await resolver.resolveExecServer?.(remoteAuthority, { resolveAttempt, execServer });
-                    if (!execServer) {
-                        throw new RemoteAuthorityResolverError(
-                            `Exec server was not available for ${remoteAuthority}`,
-                            RemoteAuthorityResolverErrorCode.NoResolverFound
-                        ); // we did, in fact, break the chain :(
-                    }
-                    performance.mark(`code/extHost/didResolveExecServerOK/${authorityPrefix}`);
-                }
-            } catch (e) {
-                performance.mark(`code/extHost/didResolveAuthorityError/${authorityPrefix}`);
-                logError(`returned an error`, e);
-                intervalLogger.dispose();
-                return normalizeError(e);
-            }
-        }
-
-        intervalLogger.dispose();
-
-        const tunnelInformation: TunnelInformation = {
-            environmentTunnels: result.environmentTunnels,
-            features: result.tunnelFeatures
-                ? {
-                      elevation: result.tunnelFeatures.elevation,
-                      privacyOptions: result.tunnelFeatures.privacyOptions,
-                      protocol: result.tunnelFeatures.protocol === undefined ? true : result.tunnelFeatures.protocol
-                  }
-                : undefined
-        };
-
-        // Split merged API result into separate authority/options
-        const options: ResolvedOptions = {
-            extensionHostEnv: result.extensionHostEnv,
-            isTrusted: result.isTrusted,
-            authenticationSession: result.authenticationSessionForInitializingExtensions
-                ? {
-                      id: result.authenticationSessionForInitializingExtensions.id,
-                      providerId: result.authenticationSessionForInitializingExtensions.providerId
-                  }
-                : undefined
-        };
-
-        // extension are not required to return an instance of ResolvedAuthority or ManagedResolvedAuthority, so don't use `instanceof`
-        logInfo(
-            `returned ${ExtHostManagedResolvedAuthority.isManagedResolvedAuthority(result) ? 'managed authority' : `${result.host}:${result.port}`}`
-        );
-
-        let authority: ResolvedAuthority;
-        if (ExtHostManagedResolvedAuthority.isManagedResolvedAuthority(result)) {
-            // The socket factory is identified by the `resolveAttempt`, since that is a number which
-            // always increments and is unique over all resolve() calls in a workbench session.
-            const socketFactoryId = resolveAttempt;
-
-            // There is only on managed socket factory at a time, so we can just overwrite the old one.
-            this._extHostManagedSockets.setFactory(socketFactoryId, result.makeConnection);
-
-            authority = {
-                authority: remoteAuthorityChain,
-                connectTo: new ManagedRemoteConnection(socketFactoryId),
-                connectionToken: result.connectionToken
-            };
-        } else {
-            authority = {
-                authority: remoteAuthorityChain,
-                connectTo: new WebSocketRemoteConnection(result.host, result.port),
-                connectionToken: result.connectionToken
-            };
-        }
-
-        return { type: 'ok', value: { authority: authority as Dto<ResolvedAuthority>, options, tunnelInformation } };
-    }
-
-    public async $getCanonicalURI(
-        remoteAuthority: string,
-        uriComponents: UriComponents
-    ): Promise<UriComponents | null> {
-        this._logService.info(`$getCanonicalURI invoked for authority (${getRemoteAuthorityPrefix(remoteAuthority)})`);
-
-        const { resolver } = await this._activateAndGetResolver(remoteAuthority);
-        if (!resolver) {
-            // Return `null` if no resolver for `remoteAuthority` is found.
-            return null;
-        }
-
-        const uri = URI.revive(uriComponents);
-
-        if (typeof resolver.getCanonicalURI === 'undefined') {
-            // resolver cannot compute canonical URI
-            return uri;
-        }
-
-        const result = await asPromise(() => resolver.getCanonicalURI!(uri));
-        if (!result) {
-            return uri;
-        }
-
-        return result;
-    }
-
     public async $startExtensionHost(extensionsDelta: IExtensionDescriptionDelta): Promise<void> {
         extensionsDelta.toAdd.forEach((extension) =>
             Object.assign(extension, { extensionLocation: URI.revive(extension.extensionLocation) })
@@ -1410,13 +1159,6 @@ export abstract class AbstractExtHostExtensionService extends Disposable impleme
         });
     }
 
-    public $updateRemoteConnectionData(connectionData: IRemoteConnectionData): Promise<void> {
-        return asPromise(() => {
-            this._remoteConnectionData = connectionData;
-            this._onDidChangeRemoteConnectionData.fire();
-        });
-    }
-
     protected _isESM(extensionDescription: IExtensionDescription | undefined, modulePath?: string): boolean {
         modulePath ??= extensionDescription ? this._getEntryPoint(extensionDescription) : modulePath;
         return (
@@ -1436,7 +1178,6 @@ export abstract class AbstractExtHostExtensionService extends Disposable impleme
         module: URI,
         activationTimesBuilder: ExtensionActivationTimesBuilder
     ): Promise<T>;
-    public abstract $setRemoteEnvironment(env: { [key: string]: string | null }): Promise<void>;
 }
 
 function applyExtensionsDelta(
@@ -1516,14 +1257,7 @@ export interface IExtHostExtensionService extends AbstractExtHostExtensionServic
     getExtensionExports(extensionId: ExtensionIdentifier): IExtensionAPI | null | undefined;
     getExtensionRegistry(): Promise<ExtensionDescriptionRegistry>;
     getExtensionPathIndex(): Promise<ExtensionPaths>;
-    registerRemoteAuthorityResolver(
-        authorityPrefix: string,
-        resolver: vscode.RemoteAuthorityResolver
-    ): vscode.Disposable;
-    getRemoteExecServer(authority: string): Promise<vscode.ExecServer | undefined>;
 
-    readonly onDidChangeRemoteConnectionData: Event<void>;
-    getRemoteConnectionData(): IRemoteConnectionData | null;
 }
 
 export class Extension<T extends object | null | undefined> implements vscode.Extension<T> {

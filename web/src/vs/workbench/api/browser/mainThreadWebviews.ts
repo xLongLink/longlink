@@ -190,6 +190,5 @@ export function reviveWebviewContentOptions(
         localResourceRoots: Array.isArray(webviewOptions.localResourceRoots)
             ? webviewOptions.localResourceRoots.map((r: UriComponents) => URI.revive(r))
             : undefined,
-        portMapping: webviewOptions.portMapping
     };
 }

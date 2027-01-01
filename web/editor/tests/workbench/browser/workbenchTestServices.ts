@@ -199,10 +199,6 @@ import {
 } from '@/vs/platform/quickinput/common/quickInput.js';
 import { Registry } from '@/vs/platform/registry/common/platform.js';
 import { IRemoteAgentEnvironment } from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
-import {
-    IRemoteSocketFactoryService,
-    RemoteSocketFactoryService
-} from '@/vs/platform/remote/common/remoteSocketFactoryService.js';
 import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
@@ -817,7 +813,6 @@ export function workbenchInstantiationService(
         disposables.add(instantiationService.createInstance(EnvironmentVariableService))
     );
     instantiationService.stub(IElevatedFileService, new BrowserElevatedFileService());
-    instantiationService.stub(IRemoteSocketFactoryService, new RemoteSocketFactoryService());
     instantiationService.stub(
         ICustomEditorLabelService,
         disposables.add(new CustomEditorLabelService(configService, workspaceContextService))

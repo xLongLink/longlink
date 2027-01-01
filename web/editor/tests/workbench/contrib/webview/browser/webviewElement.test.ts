@@ -38,11 +38,9 @@ import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
 import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
 import { INotificationService } from '@/vs/platform/notification/common/notification.js';
 import { IRemoteAgentEnvironment } from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
-import { IRemoteAuthorityResolverService } from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
 import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 import { MockContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
-import { ITunnelService } from '@/vs/platform/tunnel/common/tunnel.js';
 import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
 import sinon from 'sinon';
@@ -132,12 +130,10 @@ suite('WebviewElement', () => {
         instantiationService.stub(INotificationService, { error: errorNotification });
         instantiationService.stub(IWorkbenchEnvironmentService, {});
         instantiationService.stub(ILogService, store.add(new NullLogService()));
-        instantiationService.stub(IRemoteAuthorityResolverService, {});
         instantiationService.stub(IRemoteAgentService, {
             getConnection: () => null,
             getEnvironment: () => Promise.resolve(null)
         });
-        instantiationService.stub(ITunnelService, {});
         instantiationService.stub(IAccessibilityService, {
             onDidChangeReducedMotion: Event.None,
             onDidChangeScreenReaderOptimized: Event.None,

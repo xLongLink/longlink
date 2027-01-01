@@ -35,7 +35,6 @@ export type FromWebviewMessage = {
 	'do-update-state': string;
 	'do-reload': void;
 	'load-resource': { id: number; path: string; query: string; scheme: string; authority: string; ifNoneMatch?: string; range?: { readonly start: number; readonly end?: number } };
-	'load-localhost': { id: string; origin: string };
 	'did-scroll-wheel': IMouseWheelEvent;
 	'did-mouse-move': WebviewMouseActivity;
 	'fatal-error': { message: string };
@@ -75,11 +74,6 @@ export type ToWebviewMessage = {
 	// Safari fallback: transferable streams not supported
 	'did-load-resource-chunk': { id: number; data: Uint8Array };
 	'did-load-resource-end': { id: number; error?: boolean };
-	'did-load-localhost': {
-		id: string;
-		origin: string;
-		location: string | undefined;
-	};
 	'set-confirm-before-close': string;
 	'set-context-menu-visible': { visible: boolean };
 	'initial-scroll-position': number;

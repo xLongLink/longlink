@@ -403,12 +403,6 @@ const clientRemovalWatcher = new ClientRemovalWatcher(removedClientCheckInterval
  */
 const safariResourceStreams = new Map();
 
-/**
- * Map of requested localhost origins to optional redirects.
- */
-/** @type {RequestStore<string|undefined>} */
-const localhostRequestStore = new RequestStore();
-
 const unauthorized = () => new Response('Unauthorized', { status: 401 });
 
 const notFound = () => new Response('Not Found', { status: 404 });
@@ -503,13 +497,6 @@ sw.addEventListener('message', (event) => {
             }
             return;
         }
-        case 'did-load-localhost': {
-            const data = event.data.data;
-            if (!localhostRequestStore.resolve(data.id, data.location)) {
-                console.log('Could not resolve unknown localhost', data.origin);
-            }
-            return;
-        }
         default: {
             console.log('Unknown message');
         }
@@ -568,11 +555,6 @@ sw.addEventListener('fetch', (event) => {
                 return event.respondWith(methodNotAllowed());
             }
         }
-    }
-
-    // See if it's a localhost request
-    if (requestUrl.origin !== sw.origin && requestUrl.host.match(/^(localhost|127.0.0.1|0.0.0.0):(\d+)$/)) {
-        return event.respondWith(processLocalhostRequest(event, requestUrl));
     }
 });
 
@@ -823,59 +805,6 @@ async function processResourceRequest(event, requestUrlComponents) {
         throw error;
     }
 }
-
-/**
- * @param {FetchEvent} event
- * @param {URL} requestUrl
- * @returns {Promise<Response>}
- */
-async function processLocalhostRequest(event, requestUrl) {
-    const client = await sw.clients.get(event.clientId);
-    if (!client) {
-        // This is expected when requesting resources on other localhost ports
-        // that are not spawned by vs code
-        return fetch(event.request);
-    }
-    const webviewId = getWebviewIdForClient(client);
-    // Refs https://github.com/microsoft/vscode/issues/244143
-    // With PlzDedicatedWorker, worker subresources and blob workers
-    // will use clients different from the window client.
-    if (!webviewId && client.type !== 'worker' && client.type !== 'sharedworker') {
-        console.error('Could not resolve webview id');
-        return fetch(event.request);
-    }
-
-    const origin = requestUrl.origin;
-
-    /**
-     * @param {RequestStoreResult<string|undefined>} result
-     * @returns {Promise<Response>}
-     */
-    const resolveRedirect = async function (result) {
-        if (result.status !== 'ok' || !result.value) {
-            return fetch(event.request);
-        }
-
-        const redirectOrigin = result.value;
-        const location = event.request.url.replace(new RegExp(`^${requestUrl.origin}(/|$)`), `${redirectOrigin}$1`);
-        return new Response(null, { status: 302, headers: { Location: location } });
-    };
-
-    const { requestId, promise } = localhostRequestStore.create();
-    if (webviewId) {
-        const parentClients = await getOuterIframeClient(webviewId);
-        if (!parentClients.length) {
-            console.log('Could not find parent client for request');
-            return notFound();
-        }
-        for (const parentClient of parentClients) {
-            parentClient.postMessage({ channel: 'load-localhost', origin: origin, id: requestId });
-        }
-    }
-
-    return promise.then(resolveRedirect);
-}
-
 /**
  * @param {Client} client
  * @returns {string|null}

@@ -25,7 +25,6 @@ import { INotificationService, Severity } from '@/vs/platform/notification/commo
 import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 import { ITerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
 import { IShellLaunchConfig, ITerminalLogService } from '@/vs/platform/terminal/common/terminal.js';
-import { ITunnelService } from '@/vs/platform/tunnel/common/tunnel.js';
 import type { ILink, ILinkProvider, IViewportRange, Terminal } from '@xterm/xterm';
 
 import {
@@ -97,7 +96,6 @@ export class TerminalLinkManager extends DisposableStore {
         @ITerminalConfigurationService
         terminalConfigurationService: ITerminalConfigurationService,
         @ITerminalLogService private readonly _logService: ITerminalLogService,
-        @ITunnelService private readonly _tunnelService: ITunnelService
     ) {
         super();
 
@@ -648,14 +646,7 @@ export class TerminalLinkManager extends DisposableStore {
             }
         }
 
-        let fallbackLabel = nls.localize('followLink', 'Follow link');
-        try {
-            if (this._tunnelService.canTunnel(URI.parse(uri))) {
-                fallbackLabel = nls.localize('followForwardedLink', 'Follow link using forwarded port');
-            }
-        } catch {
-            // No-op, already set to fallback
-        }
+        const fallbackLabel = nls.localize('followLink', 'Follow link');
 
         const markdown = new MarkdownString('', true);
         // Escapes markdown in the label. appendLink uses the target as is.

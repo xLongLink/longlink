@@ -87,7 +87,6 @@ import '@/vs/workbench/services/notification/common/notificationService.js';
 import '@/vs/workbench/services/userDataProfile/browser/userDataProfileImportExportService.js';
 import '@/vs/workbench/services/userDataProfile/browser/userDataProfileManagement.js';
 import '@/vs/workbench/services/userDataProfile/common/remoteUserDataProfiles.js';
-import '@/vs/workbench/services/remote/common/remoteExplorerService.js';
 import '@/vs/workbench/services/terminal/common/embedderTerminalService.js';
 import '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
 import '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
@@ -307,10 +306,6 @@ import '@/vs/workbench/contrib/modernUI/browser/modernUI.contribution.js';
 
 // Tasks
 import '@/vs/workbench/contrib/tasks/browser/task.contribution.js';
-
-// Remote
-import '@/vs/workbench/contrib/remote/common/remote.contribution.js';
-import '@/vs/workbench/contrib/remote/browser/remote.contribution.js';
 
 // Emmet
 import '@/vs/workbench/contrib/emmet/browser/emmet.contribution.js';

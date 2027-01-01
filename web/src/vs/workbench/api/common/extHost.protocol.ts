@@ -54,7 +54,6 @@ import { IMarkerData } from '@/vs/platform/markers/common/markers.js';
 import { NotificationTelemetryId } from '@/vs/platform/notification/common/notificationTelemetry.js';
 import { IProgressOptions, IProgressStep } from '@/vs/platform/progress/common/progress.js';
 import * as quickInput from '@/vs/platform/quickinput/common/quickInput.js';
-import { IRemoteConnectionData, TunnelDescription } from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
 import { AuthInfo, Credentials } from '@/vs/platform/request/common/request.js';
 import {
     ClassifiedEvent,
@@ -80,13 +79,6 @@ import {
     TerminalLocation,
     TerminalShellType
 } from '@/vs/platform/terminal/common/terminal.js';
-import {
-    ProvidedPortAttributes,
-    TunnelCreationOptions,
-    TunnelOptions,
-    TunnelProviderFeatures
-} from '@/vs/platform/tunnel/common/tunnel.js';
-import { ITunnelProxyInfo } from '@/vs/platform/tunnel/common/tunnelProxy.js';
 import { EditSessionIdentityMatch } from '@/vs/platform/workspace/common/editSessions.js';
 import { WorkbenchMode } from '@/vs/platform/workspace/common/workspace.js';
 import { WorkspaceTrustRequestOptions } from '@/vs/platform/workspace/common/workspaceTrust.js';
@@ -146,7 +138,6 @@ import {
     IExtensionDescriptionDelta,
     IStaticWorkspaceData
 } from '@/vs/workbench/services/extensions/common/extensionHostProtocol.js';
-import { IResolveAuthorityResult } from '@/vs/workbench/services/extensions/common/extensionHostProxy.js';
 import {
     ActivationKind,
     ExtensionActivationReason,
@@ -160,7 +151,6 @@ import {
 } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
 import { ILanguageStatus } from '@/vs/workbench/services/languageStatus/common/languageStatusService.js';
 import { OutputChannelUpdateMode } from '@/vs/workbench/services/output/common/output.js';
-import { CandidatePort } from '@/vs/workbench/services/remote/common/tunnelModel.js';
 import { IFileQueryBuilderOptions, ITextQueryBuilderOptions } from '@/vs/workbench/services/search/common/queryBuilder.js';
 import * as search from '@/vs/workbench/services/search/common/search.js';
 import { TextSearchCompleteMessage } from '@/vs/workbench/services/search/common/searchExtTypes.js';
@@ -1349,17 +1339,11 @@ export enum WebviewEditorCapabilities {
     SupportsHotExit
 }
 
-export interface IWebviewPortMapping {
-    readonly webviewPort: number;
-    readonly extensionHostPort: number;
-}
-
 export interface IWebviewContentOptions {
     readonly enableScripts?: boolean;
     readonly enableForms?: boolean;
     readonly enableCommandUris?: boolean | readonly string[];
     readonly localResourceRoots?: readonly UriComponents[];
-    readonly portMapping?: readonly IWebviewPortMapping[];
 }
 
 export interface IWebviewPanelOptions {
@@ -1632,29 +1616,6 @@ export interface ExtHostWebviewViewsShape {
     $onDidChangeWebviewViewVisibility(webviewHandle: WebviewHandle, visible: boolean): void | Promise<void>;
 
     $disposeWebviewView(webviewHandle: WebviewHandle): void | Promise<void>;
-}
-
-export interface MainThreadManagedSocketsShape extends IDisposable {
-    $registerSocketFactory(socketFactoryId: number): Promise<void>;
-    $unregisterSocketFactory(socketFactoryId: number): Promise<void>;
-    $onDidManagedSocketHaveData(socketId: number, data: VSBuffer): void;
-    $onDidManagedSocketClose(socketId: number, error: string | undefined): void;
-    $onDidManagedSocketEnd(socketId: number): void;
-}
-
-export interface ExtHostManagedSocketsShape {
-    $openRemoteSocket(socketFactoryId: number): Promise<number>;
-    $remoteSocketWrite(socketId: number, buffer: VSBuffer): void;
-    $remoteSocketEnd(socketId: number): void;
-    $remoteSocketDrain(socketId: number): Promise<void>;
-}
-
-export type MainThreadBrowserTunnelProxyShape = IDisposable;
-
-export interface ExtHostBrowserTunnelProxyShape {
-    /** Starts (or returns the running) proxy whose connections use the network with this authority: the window's remote or an agent host. */
-    $acquireNetworkProxy(authority: string): Promise<ITunnelProxyInfo>;
-    $releaseNetworkProxy(authority: string): void;
 }
 
 export enum CellOutputKind {
@@ -2266,32 +2227,6 @@ export interface MainThreadWindowShape extends IDisposable {
     $asExternalUri(uri: UriComponents, options: IOpenUriOptions): Promise<UriComponents>;
 }
 
-export enum CandidatePortSource {
-    None = 0,
-    Process = 1,
-    Output = 2,
-    Hybrid = 3
-}
-
-export interface PortAttributesSelector {
-    portRange?: [number, number] | number;
-    commandPattern?: RegExp;
-}
-
-export interface MainThreadTunnelServiceShape extends IDisposable {
-    $openTunnel(tunnelOptions: TunnelOptions, source: string | undefined): Promise<TunnelDto | undefined>;
-    $closeTunnel(remote: { host: string; port: number }): Promise<void>;
-    $getTunnels(): Promise<TunnelDescription[]>;
-    $setTunnelProvider(features: TunnelProviderFeatures | undefined, enablePortsView: boolean): Promise<void>;
-    $hasTunnelProvider(): Promise<boolean>;
-    $setRemoteTunnelService(processId: number): Promise<void>;
-    $setCandidateFilter(): Promise<void>;
-    $onFoundNewCandidates(candidates: CandidatePort[]): Promise<void>;
-    $setCandidatePortSource(source: CandidatePortSource): Promise<void>;
-    $registerPortsAttributesProvider(selector: PortAttributesSelector, providerHandle: number): Promise<void>;
-    $unregisterPortsAttributesProvider(providerHandle: number): Promise<void>;
-}
-
 export interface MainThreadTimelineShape extends IDisposable {
     $registerTimelineProvider(provider: TimelineProviderDescriptor): void;
     $unregisterTimelineProvider(source: string): void;
@@ -2635,17 +2570,10 @@ export interface ExtHostSearchShape {
 }
 
 export interface ExtHostExtensionServiceShape {
-    $resolveAuthority(remoteAuthority: string, resolveAttempt: number): Promise<Dto<IResolveAuthorityResult>>;
-    /**
-     * Returns `null` if no resolver for `remoteAuthority` is found.
-     */
-    $getCanonicalURI(remoteAuthority: string, uri: UriComponents): Promise<UriComponents | null>;
     $startExtensionHost(extensionsDelta: IExtensionDescriptionDelta): Promise<void>;
     $extensionTestsExecute(): Promise<number>;
     $activateByEvent(activationEvent: string, activationKind: ActivationKind): Promise<void>;
     $activate(extensionId: ExtensionIdentifier, reason: ExtensionActivationReason): Promise<boolean>;
-    $setRemoteEnvironment(env: { [key: string]: string | null }): Promise<void>;
-    $updateRemoteConnectionData(connectionData: IRemoteConnectionData): Promise<void>;
 
     $deltaExtensions(extensionsDelta: IExtensionDescriptionDelta): Promise<void>;
 
@@ -3918,32 +3846,6 @@ export interface MainThreadLocalizationShape extends IDisposable {
     $fetchBundleContents(uriComponents: UriComponents): Promise<string>;
 }
 
-export interface TunnelDto {
-    remoteAddress: { port: number; host: string };
-    localAddress: { port: number; host: string } | string;
-    public: boolean;
-    privacy: string;
-    protocol: string | undefined;
-}
-
-export interface ExtHostTunnelServiceShape {
-    $forwardPort(
-        tunnelOptions: TunnelOptions,
-        tunnelCreationOptions: TunnelCreationOptions
-    ): Promise<TunnelDto | string | undefined>;
-    $closeTunnel(remote: { host: string; port: number }, silent?: boolean): Promise<void>;
-    $onDidTunnelsChange(): Promise<void>;
-    $registerCandidateFinder(enable: boolean): Promise<void>;
-    $applyCandidateFilter(candidates: CandidatePort[]): Promise<CandidatePort[]>;
-    $providePortAttributes(
-        handles: number[],
-        ports: number[],
-        pid: number | undefined,
-        commandline: string | undefined,
-        cancellationToken: CancellationToken
-    ): Promise<ProvidedPortAttributes[]>;
-}
-
 export interface ExtHostTimelineShape {
     /**
      * @param uri The file or folder to get the timeline for, or `undefined` for the workspace timeline.
@@ -4281,10 +4183,6 @@ export const MainContext = {
     MainThreadNotebookRenderers: createProxyIdentifier<MainThreadNotebookRenderersShape>('MainThreadNotebookRenderers'),
     MainThreadInteractive: createProxyIdentifier<MainThreadInteractiveShape>('MainThreadInteractive'),
     MainThreadTheming: createProxyIdentifier<MainThreadThemingShape>('MainThreadTheming'),
-    MainThreadTunnelService: createProxyIdentifier<MainThreadTunnelServiceShape>('MainThreadTunnelService'),
-    MainThreadManagedSockets: createProxyIdentifier<MainThreadManagedSocketsShape>('MainThreadManagedSockets'),
-    MainThreadBrowserTunnelProxy:
-        createProxyIdentifier<MainThreadBrowserTunnelProxyShape>('MainThreadBrowserTunnelProxy'),
     MainThreadTimeline: createProxyIdentifier<MainThreadTimelineShape>('MainThreadTimeline'),
     MainThreadTesting: createProxyIdentifier<MainThreadTestingShape>('MainThreadTesting'),
     MainThreadLocalization: createProxyIdentifier<MainThreadLocalizationShape>('MainThreadLocalizationShape'),
@@ -4357,9 +4255,6 @@ export const ExtHostContext = {
     ),
     ExtHostInteractive: createProxyIdentifier<ExtHostInteractiveShape>('ExtHostInteractive'),
     ExtHostTheming: createProxyIdentifier<ExtHostThemingShape>('ExtHostTheming'),
-    ExtHostTunnelService: createProxyIdentifier<ExtHostTunnelServiceShape>('ExtHostTunnelService'),
-    ExtHostManagedSockets: createProxyIdentifier<ExtHostManagedSocketsShape>('ExtHostManagedSockets'),
-    ExtHostBrowserTunnelProxy: createProxyIdentifier<ExtHostBrowserTunnelProxyShape>('ExtHostBrowserTunnelProxy'),
     ExtHostAuthentication: createProxyIdentifier<ExtHostAuthenticationShape>('ExtHostAuthentication'),
     ExtHostTimeline: createProxyIdentifier<ExtHostTimelineShape>('ExtHostTimeline'),
     ExtHostTesting: createProxyIdentifier<ExtHostTestingShape>('ExtHostTesting'),
