@@ -3,7 +3,6 @@ FROM oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a904
 WORKDIR /repo/web
 RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates && rm -rf /var/lib/apt/lists/*
 COPY --chown=bun:bun web/package.json web/bun.lock web/bunfig.toml ./
-COPY --chown=bun:bun web/patches/ ./patches/
 RUN bun install --frozen-lockfile
 COPY --chown=bun:bun web/ ./
 COPY --chown=bun:bun LICENSE /repo/LICENSE

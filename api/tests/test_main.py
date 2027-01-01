@@ -1,4 +1,3 @@
-import re
 import main
 import runpy
 import pytest
@@ -277,7 +276,8 @@ def test_static_sitemap_lists_public_pages() -> None:
     assert "xml" in response.headers["content-type"]
     assert "/pricing/</loc>" in response.text
     assert "/explore/" not in response.text
-    assert not re.search(r"<loc>https?://[^/]+/solutions/</loc>", response.text)
+    assert "/solutions/" not in response.text
+    assert "/docs/" not in response.text
     assert "/ch/" not in response.text
 
 
@@ -287,6 +287,8 @@ def test_static_web_bundle_serves_root() -> None:
 
     assert response.status_code == HTTPStatus.OK
     assert "text/html" in response.headers["content-type"]
+    assert 'href="/editor/"' in response.text
+    assert "<script" not in response.text
 
 
 def test_editor_loads_from_its_own_directory() -> None:
@@ -337,7 +339,9 @@ def test_missing_asset_is_not_cached() -> None:
     ("path", "status"),
     [
         ("/auth/register", 200),
-        ("/docs/api", 200),
+        ("/docs", 404),
+        ("/docs/api", 404),
+        ("/docs/sdk/views/", 404),
         ("/favicon.ico", 200),
         ("/solutions", 404),
         ("/editor/admin/solutions", 404),

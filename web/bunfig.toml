@@ -35,7 +35,4 @@ all = "off"
 "bun/format" = "error"
 
 [serve.static]
-plugins = ["./scripts/mdx.ts", "./scripts/assets.ts", "bun-plugin-tailwind"]
-
-[test]
-preload = ["./scripts/mdx.ts"]
+plugins = ["bun-plugin-tailwind"]
