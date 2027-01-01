@@ -108,7 +108,6 @@ import {
 } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import {
     accessibleViewCurrentProviderId,
     accessibleViewIsShown,
@@ -1342,14 +1341,12 @@ export function registerTerminalActions() {
         run: async (c, accessor) => {
             const quickInputService = accessor.get(IQuickInputService);
             const labelService = accessor.get(ILabelService);
-            const remoteAgentService = accessor.get(IRemoteAgentService);
             const notificationService = accessor.get(INotificationService);
 
-            const remoteAuthority = remoteAgentService.getConnection()?.remoteAuthority ?? undefined;
-            const backend = await accessor.get(ITerminalInstanceService).getBackend(remoteAuthority);
+            const backend = await accessor.get(ITerminalInstanceService).getBackend(undefined);
 
             if (!backend) {
-                throw new Error(`No backend registered for remote authority '${remoteAuthority}'`);
+                throw new Error('No terminal backend registered');
             }
 
             const terms = await backend.listProcesses();

@@ -15,7 +15,6 @@ import { getVirtualWorkspaceScheme } from '@/vs/platform/workspace/common/virtua
 import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 
 export { IPathService } from '@/vs/platform/path/common/pathService.js';
 export type { IResourcePathProvider } from '@/vs/platform/path/common/pathService.js';
@@ -23,42 +22,21 @@ export type { IResourcePathProvider } from '@/vs/platform/path/common/pathServic
 export abstract class AbstractPathService implements IPathService {
     declare readonly _serviceBrand: undefined;
 
-    private resolveOS: Promise<OperatingSystem>;
-
-    private resolveUserHome: Promise<URI>;
-    private maybeUnresolvedUserHome: URI | undefined;
     private readonly pathProviders = new Map<string, IResourcePathProvider[]>();
 
     constructor(
         private localUserHome: URI,
-        @IRemoteAgentService
-        private readonly remoteAgentService: IRemoteAgentService,
         @IWorkbenchEnvironmentService
         private readonly environmentService: IWorkbenchEnvironmentService,
         @IWorkspaceContextService private contextService: IWorkspaceContextService
-    ) {
-        // OS
-        this.resolveOS = (async () => {
-            const env = await this.remoteAgentService.getEnvironment();
-
-            return env?.os || OS;
-        })();
-
-        // User Home
-        this.resolveUserHome = (async () => {
-            const env = await this.remoteAgentService.getEnvironment();
-            const userHome = (this.maybeUnresolvedUserHome = env?.userHome ?? localUserHome);
-
-            return userHome;
-        })();
-    }
+    ) {}
 
     hasValidBasename(resource: URI, basename?: string): Promise<boolean>;
     hasValidBasename(resource: URI, os: OperatingSystem, basename?: string): boolean;
     hasValidBasename(resource: URI, arg2?: string | OperatingSystem, basename?: string): boolean | Promise<boolean> {
         // async version
         if (typeof arg2 === 'string' || typeof arg2 === 'undefined') {
-            return this.resolveOS.then((os) => this.doHasValidBasename(resource, os, arg2));
+            return Promise.resolve(this.doHasValidBasename(resource, OS, arg2));
         }
 
         // sync version
@@ -109,23 +87,20 @@ export abstract class AbstractPathService implements IPathService {
     userHome(options?: { preferLocal: boolean }): Promise<URI>;
     userHome(options: { preferLocal: true }): URI;
     userHome(options?: { preferLocal: boolean }): Promise<URI> | URI {
-        return options?.preferLocal ? this.localUserHome : this.resolveUserHome;
+        return options?.preferLocal ? this.localUserHome : Promise.resolve(this.localUserHome);
     }
 
     get resolvedUserHome(): URI | undefined {
-        return this.maybeUnresolvedUserHome;
+        return this.localUserHome;
     }
 
     get path(): Promise<IPath> {
-        return this.resolveOS.then((os) => this.pathForOperatingSystem(os));
+        return Promise.resolve(this.pathForOperatingSystem(OS));
     }
 
     async getOperatingSystem(resource: URI): Promise<OperatingSystem | undefined> {
-        if (resource.scheme === Schemas.file) {
+        if (resource.scheme === Schemas.file || resource.scheme === Schemas.vscodeRemote) {
             return OS;
-        }
-        if (resource.scheme === Schemas.vscodeRemote) {
-            return this.resolveOS;
         }
         return undefined;
     }
@@ -174,8 +149,7 @@ export abstract class AbstractPathService implements IPathService {
         // normalize to fwd-slashes on windows,
         // on other systems bwd-slashes are valid
         // filename character, eg /f\oo/ba\r.txt
-        const os = await this.resolveOS;
-        if (os === OperatingSystem.Windows) {
+        if (OS === OperatingSystem.Windows) {
             _path = _path.replace(/\\/g, '/');
         }
 

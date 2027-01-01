@@ -66,7 +66,6 @@ import { IEditorService } from '@/vs/workbench/services/editor/common/editorServ
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import {
     IStatusbarEntry,
     IStatusbarEntryAccessor,
@@ -573,8 +572,6 @@ export class WorkspaceTrustUXHandler extends Disposable implements IWorkbenchCon
         @ILabelService private readonly labelService: ILabelService,
         @IHostService private readonly hostService: IHostService,
         @IProductService private readonly productService: IProductService,
-        @IRemoteAgentService
-        private readonly remoteAgentService: IRemoteAgentService,
         @IWorkbenchEnvironmentService
         private readonly environmentService: IWorkbenchEnvironmentService,
         @IFileService private readonly fileService: IFileService
@@ -1001,7 +998,7 @@ export class WorkspaceTrustUXHandler extends Disposable implements IWorkbenchCon
         );
 
         // In serverless environments, we don't need to aggressively show the banner
-        if (result !== 'always' && isWeb && !this.remoteAgentService.getConnection()?.remoteAuthority) {
+        if (result !== 'always' && isWeb) {
             return 'never';
         }
 

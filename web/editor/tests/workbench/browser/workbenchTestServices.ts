@@ -93,7 +93,6 @@ import {
 } from '@/vs/platform/contextview/browser/contextView.js';
 import { ContextViewService } from '@/vs/platform/contextview/browser/contextViewService.js';
 import { IDefaultAccountService } from '@/vs/platform/defaultAccount/common/defaultAccount.js';
-import { IDiagnosticInfo, IDiagnosticInfoOptions } from '@/vs/platform/diagnostics/common/diagnostics.js';
 import {
     ConfirmResult,
     IDialogService,
@@ -198,7 +197,6 @@ import {
     QuickPickInput
 } from '@/vs/platform/quickinput/common/quickInput.js';
 import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { IRemoteAgentEnvironment } from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
 import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
@@ -439,11 +437,6 @@ import {
     IAccountPolicyGateService
 } from '@/vs/workbench/services/policies/common/accountPolicyService.js';
 import { QuickInputService } from '@/vs/workbench/services/quickinput/browser/quickInputService.js';
-import {
-    IExtensionHostExitInfo,
-    IRemoteAgentConnection,
-    IRemoteAgentService
-} from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { BrowserTextFileService } from '@/vs/workbench/services/textfile/browser/browserTextFileService.js';
 import { EncodingOracle, IEncodingOverride } from '@/vs/workbench/services/textfile/browser/textFileService.js';
 import { UTF8_with_bom, UTF16be, UTF16le } from '@/vs/workbench/services/textfile/common/encoding.js';
@@ -652,7 +645,6 @@ export function workbenchInstantiationService(
         disposables.add(instantiationService.createInstance(UntitledTextEditorService))
     );
     instantiationService.stub(IStorageService, disposables.add(new TestStorageService()));
-    instantiationService.stub(IRemoteAgentService, new TestRemoteAgentService());
     instantiationService.stub(ILanguageDetectionService, new TestLanguageDetectionService());
     const pathService = overrides?.pathService ? overrides.pathService(instantiationService) : new TestPathService();
     instantiationService.stub(IPathService, pathService);
@@ -3278,30 +3270,6 @@ class TestLanguageDetectionService implements ILanguageDetectionService {
     detectLanguage(_resource: URI, _supportedLangs?: string[]): Promise<string | undefined> {
         return Promise.resolve(undefined);
     }
-}
-
-export class TestRemoteAgentService implements IRemoteAgentService {
-    declare readonly _serviceBrand: undefined;
-
-    getConnection(): IRemoteAgentConnection | null {
-        return null;
-    }
-    getEnvironment(): Promise<IRemoteAgentEnvironment | null> {
-        return Promise.resolve(null);
-    }
-    getRawEnvironment(): Promise<IRemoteAgentEnvironment | null> {
-        return Promise.resolve(null);
-    }
-    getExtensionHostExitInfo(_reconnectionToken: string): Promise<IExtensionHostExitInfo | null> {
-        return Promise.resolve(null);
-    }
-    getDiagnosticInfo(_options: IDiagnosticInfoOptions): Promise<IDiagnosticInfo | undefined> {
-        return Promise.resolve(undefined);
-    }
-    getRoundTripTime(): Promise<number | undefined> {
-        return Promise.resolve(undefined);
-    }
-    async endConnection(): Promise<void> {}
 }
 
 export class TestWorkbenchExtensionEnablementService implements IWorkbenchExtensionEnablementService {

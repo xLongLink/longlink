@@ -18,7 +18,6 @@ import { coalesce } from '@/vs/base/common/arrays.js';
 import { Delayer } from '@/vs/base/common/async.js';
 import { KeyCode } from '@/vs/base/common/keyCodes.js';
 import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
 import { ProcessItem } from '@/vs/base/common/processes.js';
 import { localize } from '@/vs/nls.js';
 import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
@@ -27,12 +26,10 @@ import { IRemoteDiagnosticError, isRemoteDiagnosticError } from '@/vs/platform/d
 import { ByteSize } from '@/vs/platform/files/common/files.js';
 import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
 import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
 import { WorkbenchDataTree } from '@/vs/platform/list/browser/listService.js';
 import { IResolvedProcessInformation } from '@/vs/platform/process/common/process.js';
 import { IProductService } from '@/vs/platform/product/common/productService.js';
 
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 
 //#region --- process explorer tree
 
@@ -579,9 +576,6 @@ export class BrowserProcessExplorerControl extends ProcessExplorerControl {
         @IProductService productService: IProductService,
         @IContextMenuService contextMenuService: IContextMenuService,
         @IClipboardService clipboardService: IClipboardService,
-        @IRemoteAgentService
-        private readonly remoteAgentService: IRemoteAgentService,
-        @ILabelService private readonly labelService: ILabelService
     ) {
         super(instantiationService, productService, contextMenuService, clipboardService);
 
@@ -589,23 +583,6 @@ export class BrowserProcessExplorerControl extends ProcessExplorerControl {
     }
 
     protected override async resolveProcesses(): Promise<IResolvedProcessInformation> {
-        const connection = this.remoteAgentService.getConnection();
-        if (!connection) {
-            return { pidToNames: [], processes: [] };
-        }
-
-        const processes: { name: string; rootProcess: ProcessItem | IRemoteDiagnosticError }[] = [];
-
-        const hostName = this.labelService.getHostLabel(Schemas.vscodeRemote, connection.remoteAuthority);
-        const result = await this.remoteAgentService.getDiagnosticInfo({ includeProcesses: true });
-        if (result) {
-            if (isRemoteDiagnosticError(result)) {
-                processes.push({ name: result.hostName, rootProcess: result });
-            } else if (result.processes) {
-                processes.push({ name: hostName, rootProcess: result.processes });
-            }
-        }
-
-        return { pidToNames: [], processes };
+        return { pidToNames: [], processes: [] };
     }
 }

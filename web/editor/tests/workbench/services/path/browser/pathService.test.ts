@@ -6,53 +6,27 @@
 import assert from 'assert';
 
 import { asPromise } from '@/vs/base/common/async.js';
-import { Schemas } from '@/vs/base/common/network.js';
 import { posix, win32 } from '@/vs/base/common/path.js';
-import { OperatingSystem } from '@/vs/base/common/platform.js';
 import { URI } from '@/vs/base/common/uri.js';
-import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
-import type { IRemoteAgentEnvironment } from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
 
 import { AbstractPathService } from '@/vs/workbench/services/path/common/pathService.js';
-import type { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { TestEnvironmentService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 import { TestContextService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('PathService', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();
 
-    function createPathService(remoteOperatingSystem: OperatingSystem | undefined): AbstractPathService {
-        const remoteAgentService = upcastPartial<IRemoteAgentService>({
-            getEnvironment: () =>
-                asPromise(() =>
-                    remoteOperatingSystem === undefined
-                        ? null
-                        : upcastPartial<IRemoteAgentEnvironment>({ os: remoteOperatingSystem })
-                )
-        });
+    function createPathService(): AbstractPathService {
         return new (class extends AbstractPathService {
             constructor() {
-                super(URI.file('/home/test'), remoteAgentService, TestEnvironmentService, new TestContextService());
+                super(URI.file('/home/test'), TestEnvironmentService, new TestContextService());
             }
         })();
     }
 
-    test('resolves ambient vscode-remote semantics from the remote environment', async () => {
-        const pathService = createPathService(OperatingSystem.Windows);
-        const resource = URI.from({ scheme: Schemas.vscodeRemote, authority: 'ssh-remote+host', path: '/workspace' });
-
-        assert.deepStrictEqual(
-            {
-                operatingSystem: await pathService.getOperatingSystem(resource),
-                separator: (await pathService.getPath(resource))?.sep
-            },
-            { operatingSystem: OperatingSystem.Windows, separator: '\\' }
-        );
-    });
-
     test('resolves mixed registered authorities and falls back when semantics are unknown', async () => {
-        const pathService = createPathService(undefined);
+        const pathService = createPathService();
         const first = disposables.add(
             pathService.registerPathProvider('test-remote', {
                 getPath: (resource) => asPromise(() => (resource.authority === 'windows' ? win32 : undefined))

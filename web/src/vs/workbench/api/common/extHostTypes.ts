@@ -1603,45 +1603,6 @@ export enum FoldingRangeKind {
 
 //#endregion
 
-//#region Comment
-export enum CommentThreadCollapsibleState {
-    /**
-     * Determines an item is collapsed
-     */
-    Collapsed = 0,
-    /**
-     * Determines an item is expanded
-     */
-    Expanded = 1
-}
-
-export enum CommentMode {
-    Editing = 0,
-    Preview = 1
-}
-
-export enum CommentState {
-    Published = 0,
-    Draft = 1
-}
-
-export enum CommentThreadState {
-    Unresolved = 0,
-    Resolved = 1
-}
-
-export enum CommentThreadApplicability {
-    Current = 0,
-    Outdated = 1
-}
-
-export enum CommentThreadFocus {
-    Reply = 1,
-    Comment = 2
-}
-
-//#endregion
-
 //#region Semantic Coloring
 
 export class SemanticTokensLegend {

@@ -102,7 +102,6 @@ export const AccessibilityVerbositySettingId = {
     Notification: 'accessibility.verbosity.notification',
     EmptyEditorHint: 'accessibility.verbosity.emptyEditorHint',
     ReplEditor: 'accessibility.verbosity.replEditor',
-    Comments: 'accessibility.verbosity.comments',
     DiffEditorActive: 'accessibility.verbosity.diffEditorActive',
     ChatLevelUp: 'accessibility.verbosity.chatLevelUp',
     SourceControl: 'accessibility.verbosity.sourceControl',
@@ -285,13 +284,6 @@ const configuration: IConfigurationNode = {
             description: localize(
                 'verbosity.replEditor.description',
                 'Provide information about how to access the REPL editor accessibility help menu when the REPL editor is focused.'
-            ),
-            ...baseVerbosityProperty
-        },
-        [AccessibilityVerbositySettingId.Comments]: {
-            description: localize(
-                'verbosity.comments',
-                'Provide information about actions that can be taken in the comment widget or in a file which contains comments.'
             ),
             ...baseVerbosityProperty
         },

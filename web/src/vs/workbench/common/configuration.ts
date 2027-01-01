@@ -3,12 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DeferredPromise } from '@/vs/base/common/async.js';
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { Emitter } from '@/vs/base/common/event.js';
 import { Disposable } from '@/vs/base/common/lifecycle.js';
 import { equals } from '@/vs/base/common/objects.js';
-import { isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
+import { isWindows } from '@/vs/base/common/platform.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { localize } from '@/vs/nls.js';
 import {
@@ -31,7 +30,6 @@ import {
     WorkbenchState
 } from '@/vs/platform/workspace/common/workspace.js';
 
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 
 export const applicationConfigurationNodeBase = Object.freeze<IConfigurationNode>({
@@ -267,32 +265,10 @@ const configurationTargetToDataKey = new Map<ConfigurationTarget, keyof IConfigu
 export class DynamicWorkbenchSecurityConfiguration extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.dynamicWorkbenchSecurityConfiguration';
 
-    private readonly _ready = new DeferredPromise<void>();
-    readonly ready = this._ready.p;
-
-    constructor(
-        @IRemoteAgentService
-        private readonly remoteAgentService: IRemoteAgentService
-    ) {
+    constructor() {
         super();
-
-        this.create()?.catch(onUnexpectedError);
-    }
-
-    private async create(): Promise<void> {
-        try {
-            await this.doCreate();
-        } finally {
-            void this._ready.complete();
-        }
-    }
-
-    private async doCreate(): Promise<void> {
         if (!isWindows) {
-            const remoteEnvironment = await this.remoteAgentService.getEnvironment();
-            if (remoteEnvironment?.os !== OperatingSystem.Windows) {
-                return;
-            }
+            return;
         }
 
         // Windows: UNC allow list security configuration

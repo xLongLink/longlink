@@ -60,7 +60,6 @@ import '@/vs/workbench/api/browser/mainThreadWindow.js';
 import '@/vs/workbench/api/browser/mainThreadPower.js';
 import '@/vs/workbench/api/browser/mainThreadWebviewManager.js';
 import '@/vs/workbench/api/browser/mainThreadWorkspace.js';
-import '@/vs/workbench/api/browser/mainThreadComments.js';
 import '@/vs/workbench/api/browser/mainThreadNotebook.js';
 import '@/vs/workbench/api/browser/mainThreadNotebookKernels.js';
 import '@/vs/workbench/api/browser/mainThreadNotebookDocumentsAndEditors.js';

@@ -16,13 +16,11 @@ import {
     AccessibleViewType
 } from '@/vs/platform/accessibility/browser/accessibleView.js';
 import { IAccessibleViewImplementation } from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
-import { ContextKeyEqualsExpr, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ContextKeyEqualsExpr } from '@/vs/platform/contextkey/common/contextkey.js';
 import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
-import { getCommentCommandInfo } from '@/vs/workbench/contrib/accessibility/browser/editorAccessibilityHelp.js';
 
 export class DiffEditorAccessibilityHelp implements IAccessibleViewImplementation {
     readonly priority = 105;
@@ -32,8 +30,6 @@ export class DiffEditorAccessibilityHelp implements IAccessibleViewImplementatio
     getProvider(accessor: ServicesAccessor) {
         const editorService = accessor.get(IEditorService);
         const codeEditorService = accessor.get(ICodeEditorService);
-        const keybindingService = accessor.get(IKeybindingService);
-        const contextKeyService = accessor.get(IContextKeyService);
 
         if (!(editorService.activeTextEditorControl instanceof DiffEditorWidget)) {
             return;
@@ -84,10 +80,6 @@ export class DiffEditorAccessibilityHelp implements IAccessibleViewImplementatio
                 keys.join(', ')
             )
         ];
-        const commentCommandInfo = getCommentCommandInfo(keybindingService, contextKeyService, codeEditor);
-        if (commentCommandInfo) {
-            content.push(commentCommandInfo);
-        }
         return new AccessibleContentProvider(
             AccessibleViewProviderId.DiffEditor,
             { type: AccessibleViewType.Help },

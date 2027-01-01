@@ -48,7 +48,6 @@ import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/env
 import { IHistoryService } from '@/vs/workbench/services/history/common/history.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { ISimpleFileDialog, SimpleFileDialog } from '@/ui/workbench/services/dialogs/simpleFileDialog.js';
 
 export abstract class AbstractFileDialogService implements IFileDialogService {
@@ -77,8 +76,6 @@ export abstract class AbstractFileDialogService implements IFileDialogService {
         @ICodeEditorService
         protected readonly codeEditorService: ICodeEditorService,
         @ILogService protected readonly logService: ILogService,
-        @IRemoteAgentService
-        private readonly remoteAgentService: IRemoteAgentService
     ) {}
 
     async defaultFilePath(
@@ -87,14 +84,6 @@ export abstract class AbstractFileDialogService implements IFileDialogService {
     ): Promise<URI> {
         // Check for last active file first...
         let candidate = this.historyService.getLastActiveFile(schemeFilter, authorityFilter);
-
-        // Skip user data files (e.g. Machine/settings.json) as default path candidates
-        if (candidate && (await this.isRemoteUserData(candidate))) {
-            this.logService.debug(
-                `[FileDialogService] Skipping last active file as it is a remote user data resource: ${String(candidate)}`
-            );
-            candidate = undefined;
-        }
 
         // ...then for last active file root
         if (!candidate) {
@@ -129,15 +118,6 @@ export abstract class AbstractFileDialogService implements IFileDialogService {
         // ...then for last active file
         if (!candidate) {
             candidate = this.historyService.getLastActiveFile(schemeFilter, authorityFilter);
-
-            // Skip user data files (e.g. Machine/settings.json) as default path candidates
-            if (candidate && (await this.isRemoteUserData(candidate))) {
-                this.logService.debug(
-                    `[FileDialogService] Skipping last active file as it is a remote user data resource: ${String(candidate)}`
-                );
-                candidate = undefined;
-            }
-
             if (candidate) {
                 this.logService.debug(
                     `[FileDialogService] Default folder path using parent of last active file: ${String(candidate)}`
@@ -457,30 +437,6 @@ export abstract class AbstractFileDialogService implements IFileDialogService {
 
     private saveRemoteResource(options: ISaveDialogOptions): Promise<URI | undefined> {
         return this.getSimpleFileDialog().showSaveDialog(options);
-    }
-
-    /**
-     * Checks whether the given resource is a remote user data file
-     * that should not be used as a default file dialog path candidate.
-     * This covers remote user data files such as settings.json, keybindings.json, etc.
-     */
-    private async isRemoteUserData(resource: URI): Promise<boolean> {
-        if (!this.environmentService.remoteAuthority) {
-            return false;
-        }
-
-        const remoteEnv = await this.remoteAgentService.getEnvironment();
-        if (remoteEnv) {
-            const remoteDataHome = resources.dirname(resources.dirname(remoteEnv.settingsPath));
-            if (
-                !resources.isEqual(remoteDataHome, remoteDataHome.with({ path: '/' })) &&
-                resources.isEqualOrParent(resource, remoteDataHome)
-            ) {
-                return true;
-            }
-        }
-
-        return false;
     }
 
     private getSchemeFilterForWindow(defaultUriScheme?: string): string {

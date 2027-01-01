@@ -5,11 +5,10 @@
 
 import { deepStrictEqual } from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
 import { CancellationToken } from '@/vs/base/common/cancellation.js';
 import { Codicon } from '@/vs/base/common/codicons.js';
 import { Emitter } from '@/vs/base/common/event.js';
-import { isLinux, isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
+import { isLinux, isWindows } from '@/vs/base/common/platform.js';
 import type { SingleOrMany } from '@/vs/base/common/types.js';
 import { mock } from '@web/editor/tests/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
@@ -24,7 +23,6 @@ import {
     Omit,
     QuickPickInput
 } from '@/vs/platform/quickinput/common/quickInput.js';
-import { IRemoteAgentEnvironment } from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
 import {
     IExtensionTerminalProfile,
     ITerminalBackend,
@@ -45,7 +43,6 @@ import { ITerminalConfiguration, ITerminalProfileService } from '@/vs/workbench/
 import { ITerminalContributionService } from '@/vs/workbench/contrib/terminal/common/terminalExtensionPoints.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 import { TestExtensionService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
@@ -145,18 +142,6 @@ class TestTerminalInstanceService implements Partial<ITerminalInstanceService> {
     }
 }
 
-class TestRemoteAgentService implements Partial<IRemoteAgentService> {
-    private _os: OperatingSystem | undefined;
-    setEnvironment(os: OperatingSystem) {
-        this._os = os;
-    }
-    getEnvironment(): Promise<IRemoteAgentEnvironment | null> {
-        return asPromise(() => {
-            return { os: this._os } satisfies Partial<IRemoteAgentEnvironment> as unknown as IRemoteAgentEnvironment;
-        });
-    }
-}
-
 const defaultTerminalConfig: Partial<ITerminalConfiguration> = { profiles: { windows: {}, linux: {}, osx: {} } };
 let powershellProfile = {
     profileName: 'PowerShell',
@@ -179,7 +164,6 @@ suite('TerminalProfileService', () => {
     let configurationService: TestConfigurationService;
     let terminalInstanceService: TestTerminalInstanceService;
     let terminalProfileService: TestTerminalProfileService;
-    let remoteAgentService: TestRemoteAgentService;
     let extensionService: TestTerminalExtensionService;
     let instantiationService: TestInstantiationService;
 
@@ -192,7 +176,6 @@ suite('TerminalProfileService', () => {
             { configurationService: () => configurationService },
             store
         );
-        remoteAgentService = new TestRemoteAgentService();
         terminalInstanceService = new TestTerminalInstanceService();
         extensionService = new TestTerminalExtensionService();
 
@@ -201,7 +184,6 @@ suite('TerminalProfileService', () => {
 
         instantiationService.stub(IExtensionService, extensionService);
         instantiationService.stub(IConfigurationService, configurationService);
-        instantiationService.stub(IRemoteAgentService, remoteAgentService);
         instantiationService.stub(ITerminalContributionService, terminalContributionService);
         instantiationService.stub(ITerminalInstanceService, terminalInstanceService);
         instantiationService.stub(IWorkbenchEnvironmentService, { remoteAuthority: undefined });
@@ -224,47 +206,13 @@ suite('TerminalProfileService', () => {
         terminalInstanceService.setProfiles(undefined, [powershellProfile]);
         terminalInstanceService.setProfiles('fakeremote', []);
         terminalContributionService.setProfiles([jsdebugProfile]);
-        if (isWindows) {
-            remoteAgentService.setEnvironment(OperatingSystem.Windows);
-        } else if (isLinux) {
-            remoteAgentService.setEnvironment(OperatingSystem.Linux);
-        } else {
-            remoteAgentService.setEnvironment(OperatingSystem.Macintosh);
-        }
         terminalProfileService = store.add(instantiationService.createInstance(TestTerminalProfileService));
     });
 
     suite('Contributed Profiles', () => {
-        test('should filter out contributed profiles set to null (Linux)', async () => {
-            remoteAgentService.setEnvironment(OperatingSystem.Linux);
+        test('should filter out contributed profiles set to null', async () => {
             await configurationService.setUserConfiguration('terminal', {
-                integrated: { profiles: { linux: { 'JavaScript Debug Terminal': null } } }
-            });
-            configurationService.onDidChangeConfigurationEmitter.fire({
-                affectsConfiguration: () => true,
-                source: ConfigurationTarget.USER
-            } satisfies Partial<IConfigurationChangeEvent> as unknown as IConfigurationChangeEvent);
-            await terminalProfileService.refreshAndAwaitAvailableProfiles();
-            deepStrictEqual(terminalProfileService.availableProfiles, [powershellProfile]);
-            deepStrictEqual(terminalProfileService.contributedProfiles, []);
-        });
-        test('should filter out contributed profiles set to null (Windows)', async () => {
-            remoteAgentService.setEnvironment(OperatingSystem.Windows);
-            await configurationService.setUserConfiguration('terminal', {
-                integrated: { profiles: { windows: { 'JavaScript Debug Terminal': null } } }
-            });
-            configurationService.onDidChangeConfigurationEmitter.fire({
-                affectsConfiguration: () => true,
-                source: ConfigurationTarget.USER
-            } satisfies Partial<IConfigurationChangeEvent> as unknown as IConfigurationChangeEvent);
-            await terminalProfileService.refreshAndAwaitAvailableProfiles();
-            deepStrictEqual(terminalProfileService.availableProfiles, [powershellProfile]);
-            deepStrictEqual(terminalProfileService.contributedProfiles, []);
-        });
-        test('should filter out contributed profiles set to null (macOS)', async () => {
-            remoteAgentService.setEnvironment(OperatingSystem.Macintosh);
-            await configurationService.setUserConfiguration('terminal', {
-                integrated: { profiles: { osx: { 'JavaScript Debug Terminal': null } } }
+                integrated: { profiles: { [isWindows ? 'windows' : isLinux ? 'linux' : 'osx']: { 'JavaScript Debug Terminal': null } } }
             });
             configurationService.onDidChangeConfigurationEmitter.fire({
                 affectsConfiguration: () => true,

@@ -207,8 +207,6 @@ export interface CellLayoutInfo {
     readonly editorWidth: number;
     readonly editorHeight: number;
     readonly statusBarHeight: number;
-    readonly commentOffset: number;
-    readonly commentHeight: number;
     readonly bottomToolbarOffset: number;
     readonly totalHeight: number;
     readonly topMargin: number;
@@ -219,7 +217,6 @@ export interface CellLayoutInfo {
 export interface CellLayoutChangeEvent {
     readonly font?: FontInfo;
     readonly outerWidth?: number;
-    readonly commentHeight?: boolean;
 }
 
 export interface CodeCellLayoutInfo extends CellLayoutInfo {
@@ -288,7 +285,6 @@ export interface ICellViewModel extends IGenericCellViewModel {
     lineNumbers: 'on' | 'off' | 'inherit';
     commentOptions: IEditorCommentsOptions;
     chatHeight: number;
-    commentHeight: number;
     focusMode: CellFocusMode;
     focusedOutputId?: string | undefined;
     outputIsHovered: boolean;

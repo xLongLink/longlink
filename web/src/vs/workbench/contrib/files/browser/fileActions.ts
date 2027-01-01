@@ -56,7 +56,6 @@ import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfigu
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
 import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import { IWorkingCopy } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
 import { IWorkingCopyFileService } from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
@@ -1134,7 +1133,6 @@ async function openExplorerAndCreate(accessor: ServicesAccessor, isFolder: boole
     const editorService = accessor.get(IEditorService);
     const viewsService = accessor.get(IViewsService);
     const notificationService = accessor.get(INotificationService);
-    const remoteAgentService = accessor.get(IRemoteAgentService);
     const commandService = accessor.get(ICommandService);
     const pathService = accessor.get(IPathService);
 
@@ -1198,7 +1196,7 @@ async function openExplorerAndCreate(accessor: ServicesAccessor, isFolder: boole
         }
     };
 
-    const os = (await remoteAgentService.getEnvironment())?.os ?? OS;
+    const os = OS;
 
     await explorerService.setEditable(newStat, {
         validationMessage: (value) => validateFileName(pathService, newStat, value, os),
@@ -1232,7 +1230,6 @@ CommandsRegistry.registerCommand({
 export const renameHandler = async (accessor: ServicesAccessor) => {
     const explorerService = accessor.get(IExplorerService);
     const notificationService = accessor.get(INotificationService);
-    const remoteAgentService = accessor.get(IRemoteAgentService);
     const pathService = accessor.get(IPathService);
     const configurationService = accessor.get(IConfigurationService);
 
@@ -1242,7 +1239,7 @@ export const renameHandler = async (accessor: ServicesAccessor) => {
         return;
     }
 
-    const os = (await remoteAgentService.getEnvironment())?.os ?? OS;
+    const os = OS;
 
     await explorerService.setEditable(stat, {
         validationMessage: (value) => validateFileName(pathService, stat, value, os),

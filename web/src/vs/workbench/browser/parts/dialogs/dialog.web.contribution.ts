@@ -15,9 +15,8 @@ import {
     registerWorkbenchContribution2,
     WorkbenchPhase
 } from '@/vs/workbench/common/contributions.js';
-import { IDialogsModel, IDialogViewItem, showAboutDialog } from '@/vs/workbench/common/dialogs.js';
+import { IDialogsModel, IDialogViewItem } from '@/vs/workbench/common/dialogs.js';
 import { DialogService } from '@/vs/workbench/services/dialogs/common/dialogService.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { createBrowserAboutDialogDetails } from '@/vs/workbench/browser/parts/dialogs/dialog.js';
 import { BrowserDialogHandler } from '@/vs/workbench/browser/parts/dialogs/dialogHandler.js';
 
@@ -33,8 +32,6 @@ export class DialogHandlerContribution extends Disposable implements IWorkbenchC
         @IDialogService private dialogService: IDialogService,
         @IInstantiationService instantiationService: IInstantiationService,
         @IProductService private productService: IProductService,
-        @IRemoteAgentService
-        private readonly remoteAgentService: IRemoteAgentService
     ) {
         super();
 
@@ -69,7 +66,7 @@ export class DialogHandlerContribution extends Disposable implements IWorkbenchC
                     result = await this.impl.value.prompt(args.prompt);
                 } else {
                     const aboutDialogDetails = createBrowserAboutDialogDetails(this.productService);
-                    await showAboutDialog(this.impl.value, aboutDialogDetails, this.remoteAgentService);
+                    await this.impl.value.about(aboutDialogDetails.title, aboutDialogDetails.details, aboutDialogDetails.detailsToCopy);
                 }
             } catch (error) {
                 result = toError(error);

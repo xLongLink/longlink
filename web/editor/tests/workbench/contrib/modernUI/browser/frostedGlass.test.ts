@@ -525,24 +525,18 @@ suite('Frosted glass styles', () => {
                         Math.abs(paintWidth - bounds.width) < 0.01 && Math.abs(paintHeight - bounds.height) < 0.01
                 };
             };
-            const radii = ['8px', '8px', '5px', '8px', '8px', '4px', '4px'];
-            // The comment card's material paints its frame, so the blur never samples the host border.
+            const radii = ['8px', '8px', '5px', '8px', '4px', '4px'];
             const expected = (bordered: boolean) =>
                 overlays.geometrySurfaces.map(({ name }, index) => ({
                     name,
                     hostRadius: radii[index],
                     hostBorder: bordered ? 'solid 1px' : 'none 0px',
-                    hostBorderColor:
-                        bordered && name === 'comment card'
-                            ? 'rgba(0, 0, 0, 0)'
-                            : bordered
-                              ? 'rgb(90, 123, 157)'
-                              : undefined,
+                hostBorderColor: bordered ? 'rgb(90, 123, 157)' : undefined,
                     paintRadius: radii[index],
                     paintBorder: bordered ? 'solid 1px' : 'none 0px',
-                    paintBorderColor: bordered && name === 'comment card' ? 'rgb(90, 123, 157)' : 'rgba(0, 0, 0, 0)',
+                paintBorderColor: 'rgba(0, 0, 0, 0)',
                     paintBoxSizing: 'content-box',
-                    paintClip: name === 'comment card' ? 'border-box' : 'padding-box',
+                paintClip: 'padding-box',
                     paintBackgroundClip: 'padding-box',
                     paintFilter: 'blur(12px)',
                     sharesBorderBox: true
@@ -803,63 +797,6 @@ suite('Frosted glass styles', () => {
         assert.deepStrictEqual(
             [sticky, editor, selection].map((element) => readColor(element).rgba),
             before
-        );
-    });
-
-    test('keeps inline comments and comment reply inputs solid', () => {
-        const overlays = createOverlays();
-        const inlineComment = append(overlays.commentCard.parentElement!, 'review-widget');
-        const replyForm = append(append(overlays.commentBody, 'comment-form-container'), 'comment-form');
-        const replyButton = append(replyForm, 'review-thread-reply-button');
-        const replyEditor = append(replyForm, 'monaco-editor');
-        const editorBackground = append(replyEditor, 'monaco-editor-background');
-        const surfaces = [inlineComment, replyButton, replyEditor, editorBackground];
-        const colors = () => surfaces.map((element) => readColor(element).rgba);
-        const before = colors();
-        overlays.root.classList.add('modern-ui-frosted-glass');
-
-        assert.deepStrictEqual(
-            {
-                colors: colors(),
-                filters: surfaces.map(
-                    (element) => getWindow(element).getComputedStyle(element, '::before').backdropFilter
-                )
-            },
-            { colors: before, filters: surfaces.map(() => 'none') }
-        );
-    });
-
-    test('paints the comment card frame above its blur so the blur cannot smear the frame', () => {
-        const overlays = createOverlays();
-        const card = overlays.commentCard;
-        card.style.setProperty('--vscode-focusBorder', 'rgb(1, 2, 3)');
-        const focusable = append(overlays.commentBody, 'review-comment');
-        focusable.tabIndex = 0;
-        const frame = () => {
-            const targetWindow = getWindow(card);
-            return {
-                host: targetWindow.getComputedStyle(card).borderTopColor,
-                material: targetWindow.getComputedStyle(card, '::before').borderTopColor
-            };
-        };
-        const solid = frame();
-        overlays.root.classList.add('modern-ui-frosted-glass');
-        const rest = frame();
-        focusable.focus();
-        const focused = frame();
-        focusable.blur();
-        overlays.root.classList.remove('modern-ui-frosted-glass');
-
-        const supported = supportsGlass(overlays.root);
-        assert.deepStrictEqual(
-            { rest, focused, restored: frame() },
-            {
-                rest: supported ? { host: 'rgba(0, 0, 0, 0)', material: solid.host } : solid,
-                focused: supported
-                    ? { host: 'rgba(0, 0, 0, 0)', material: 'rgb(1, 2, 3)' }
-                    : { ...solid, host: 'rgb(1, 2, 3)' },
-                restored: solid
-            }
         );
     });
 

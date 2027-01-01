@@ -18,7 +18,6 @@ import { PerfModelContentProvider } from '@/ui/features/performance/perfviewEdit
 import { ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { ITimerService } from '@/vs/workbench/services/timer/browser/timerService.js';
 
 suite('PerfModelContentProvider', () => {
@@ -60,7 +59,6 @@ suite('PerfModelContentProvider', () => {
             { whenReady: () => neverReady } as unknown as ITimerService,
             extensionService,
             {} as IProductService,
-            { getConnection: () => undefined } as unknown as IRemoteAgentService,
             { whenConnected: Promise.resolve() } as unknown as ITerminalService
         );
 

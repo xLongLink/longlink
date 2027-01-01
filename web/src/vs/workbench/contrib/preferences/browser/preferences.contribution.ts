@@ -6,7 +6,6 @@
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
 import { Disposable, DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
 import { isBoolean, isObject, isString } from '@/vs/base/common/types.js';
 import { URI } from '@/vs/base/common/uri.js';
 import * as nls from '@/vs/nls.js';
@@ -25,7 +24,6 @@ import { InputFocusedContext, IsMacNativeContext } from '@/vs/platform/contextke
 import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
 import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 import { KeybindingsRegistry, KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
 import { IListService } from '@/vs/platform/list/browser/listService.js';
 import { Registry } from '@/vs/platform/registry/common/platform.js';
 import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
@@ -38,7 +36,7 @@ import {
 import { PICK_WORKSPACE_FOLDER_COMMAND_ID } from '@/vs/workbench/browser/actions/workspaceCommands.js';
 import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
 import { resolveCommandsContext } from '@/vs/workbench/browser/parts/editor/editorCommandsContext.js';
-import { RemoteNameContext, ResourceContextKey, WorkbenchStateContext } from '@/vs/workbench/common/contextkeys.js';
+import { ResourceContextKey, WorkbenchStateContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
@@ -48,8 +46,6 @@ import { EditorExtensions, IEditorFactoryRegistry, IEditorSerializer } from '@/v
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { KeybindingsEditorInput } from '@/vs/workbench/services/preferences/browser/keybindingsEditorInput.js';
 import {
     DEFINE_KEYBINDING_EDITOR_CONTRIB_ID,
@@ -262,16 +258,12 @@ class PreferencesActionsContribution extends Disposable implements IWorkbenchCon
     static readonly ID = 'workbench.contrib.preferencesActions';
 
     constructor(
-        @IWorkbenchEnvironmentService
-        private readonly environmentService: IWorkbenchEnvironmentService,
         @IUserDataProfileService
         private readonly userDataProfileService: IUserDataProfileService,
         @IPreferencesService
         private readonly preferencesService: IPreferencesService,
         @IWorkspaceContextService
         private readonly workspaceContextService: IWorkspaceContextService,
-        @ILabelService private readonly labelService: ILabelService,
-        @IExtensionService private readonly extensionService: IExtensionService,
         @IUserDataProfilesService
         private readonly userDataProfilesService: IUserDataProfilesService
     ) {
@@ -678,57 +670,6 @@ class PreferencesActionsContribution extends Disposable implements IWorkbenchCon
         );
 
         this.registerSettingsEditorActions();
-
-        this.extensionService
-            .whenInstalledExtensionsRegistered()
-            .then(() => {
-                const remoteAuthority = this.environmentService.remoteAuthority;
-                const hostLabel =
-                    this.labelService.getHostLabel(Schemas.vscodeRemote, remoteAuthority) || remoteAuthority;
-                this._register(
-                    registerAction2(
-                        class extends Action2 {
-                            constructor() {
-                                super({
-                                    id: 'workbench.action.openRemoteSettings',
-                                    title: nls.localize2('openRemoteSettings', 'Open Remote Settings ({0})', hostLabel),
-                                    category,
-                                    menu: { id: MenuId.CommandPalette, when: RemoteNameContext.notEqualsTo('') }
-                                });
-                            }
-                            run(accessor: ServicesAccessor, args?: IOpenSettingsActionOptions) {
-                                args = sanitizeOpenSettingsArgs(args);
-                                return accessor.get(IPreferencesService).openRemoteSettings(args);
-                            }
-                        }
-                    )
-                );
-                this._register(
-                    registerAction2(
-                        class extends Action2 {
-                            constructor() {
-                                super({
-                                    id: 'workbench.action.openRemoteSettingsFile',
-                                    title: nls.localize2(
-                                        'openRemoteSettingsJSON',
-                                        'Open Remote Settings (JSON) ({0})',
-                                        hostLabel
-                                    ),
-                                    category,
-                                    menu: { id: MenuId.CommandPalette, when: RemoteNameContext.notEqualsTo('') }
-                                });
-                            }
-                            run(accessor: ServicesAccessor, args?: IOpenSettingsActionOptions) {
-                                args = sanitizeOpenSettingsArgs(args);
-                                return accessor
-                                    .get(IPreferencesService)
-                                    .openRemoteSettings({ jsonEditor: true, ...args });
-                            }
-                        }
-                    )
-                );
-            })
-            .catch(onUnexpectedError);
     }
 
     private registerSettingsEditorActions() {

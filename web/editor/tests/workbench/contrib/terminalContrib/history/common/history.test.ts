@@ -9,13 +9,12 @@ import { asPromise } from '@/vs/base/common/async.js';
 import { VSBuffer } from '@/vs/base/common/buffer.js';
 import { Schemas } from '@/vs/base/common/network.js';
 import { join } from '@/vs/base/common/path.js';
-import { isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
+import { isWindows } from '@/vs/base/common/platform.js';
 import { env } from '@/vs/base/common/process.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { IFileService } from '@/vs/platform/files/common/files.js';
-import { IRemoteAgentEnvironment } from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
 import { IStorageService } from '@/vs/platform/storage/common/storage.js';
 import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
@@ -29,10 +28,6 @@ import {
     sanitizeFishHistoryCmd,
     TerminalPersistedHistory
 } from '@/vs/workbench/contrib/terminalContrib/history/common/history.js';
-import {
-    IRemoteAgentConnection,
-    IRemoteAgentService
-} from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { TestStorageService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 function getConfig(limit: number) {
@@ -134,7 +129,6 @@ suite('Terminal history', () => {
         });
     });
     suite('fetchBashHistory', () => {
-        let fileScheme: string;
         let filePath: string;
         const fileContent: string = [
             'single line command',
@@ -149,29 +143,19 @@ suite('Terminal history', () => {
         ].join('\n');
 
         let instantiationService: TestInstantiationService;
-        let remoteConnection: Pick<IRemoteAgentConnection, 'remoteAuthority'> | null = null;
-        let remoteEnvironment: Pick<IRemoteAgentEnvironment, 'os'> | null = null;
 
         setup(() => {
             instantiationService = new TestInstantiationService();
             instantiationService.stub(IFileService, {
                 readFile(resource: URI) {
                     return asPromise(() => {
-                        const expected = URI.from({ scheme: fileScheme, path: filePath });
+                        const expected = URI.from({ scheme: Schemas.file, path: filePath });
                         strictEqual(resource.scheme, expected.scheme);
                         strictEqual(resource.path, expected.path);
                         return { value: VSBuffer.fromString(fileContent) };
                     });
                 }
             } as Pick<IFileService, 'readFile'>);
-            instantiationService.stub(IRemoteAgentService, {
-                getEnvironment() {
-                    return Promise.resolve(remoteEnvironment);
-                },
-                getConnection() {
-                    return remoteConnection;
-                }
-            } as Pick<IRemoteAgentService, 'getConnection' | 'getEnvironment'>);
         });
 
         teardown(() => {
@@ -184,8 +168,6 @@ suite('Terminal history', () => {
                 setup(() => {
                     originalEnvValues = { HOME: env.HOME };
                     env.HOME = '/home/user';
-                    remoteConnection = { remoteAuthority: 'some-remote' };
-                    fileScheme = Schemas.vscodeRemote;
                     filePath = '/home/user/.bash_history';
                 });
                 teardown(() => {
@@ -204,44 +186,8 @@ suite('Terminal history', () => {
                 });
             });
         }
-        suite('remote', () => {
-            let originalEnvValues: { HOME: string | undefined };
-            setup(() => {
-                originalEnvValues = { HOME: env.HOME };
-                env.HOME = '/home/user';
-                remoteConnection = { remoteAuthority: 'some-remote' };
-                fileScheme = Schemas.vscodeRemote;
-                filePath = '/home/user/.bash_history';
-            });
-            teardown(() => {
-                if (originalEnvValues.HOME === undefined) {
-                    delete env.HOME;
-                } else {
-                    env.HOME = originalEnvValues.HOME;
-                }
-            });
-            test('Windows', async () => {
-                remoteEnvironment = { os: OperatingSystem.Windows };
-                strictEqual(await instantiationService.invokeFunction(fetchBashHistory), undefined);
-            });
-            test('macOS', async () => {
-                remoteEnvironment = { os: OperatingSystem.Macintosh };
-                deepStrictEqual(
-                    (await instantiationService.invokeFunction(fetchBashHistory))!.commands,
-                    expectedCommands
-                );
-            });
-            test('Linux', async () => {
-                remoteEnvironment = { os: OperatingSystem.Linux };
-                deepStrictEqual(
-                    (await instantiationService.invokeFunction(fetchBashHistory))!.commands,
-                    expectedCommands
-                );
-            });
-        });
     });
     suite('fetchZshHistory', () => {
-        let fileScheme: string;
         let filePath: string;
         const fileContentType = [
             {
@@ -275,8 +221,6 @@ suite('Terminal history', () => {
         ];
 
         let instantiationService: TestInstantiationService;
-        let remoteConnection: Pick<IRemoteAgentConnection, 'remoteAuthority'> | null = null;
-        let remoteEnvironment: Pick<IRemoteAgentEnvironment, 'os'> | null = null;
 
         for (const { type, content } of fileContentType) {
             suite(type, () => {
@@ -285,21 +229,13 @@ suite('Terminal history', () => {
                     instantiationService.stub(IFileService, {
                         readFile(resource: URI) {
                             return asPromise(() => {
-                                const expected = URI.from({ scheme: fileScheme, path: filePath });
+                                const expected = URI.from({ scheme: Schemas.file, path: filePath });
                                 strictEqual(resource.scheme, expected.scheme);
                                 strictEqual(resource.path, expected.path);
                                 return { value: VSBuffer.fromString(content) };
                             });
                         }
                     } as Pick<IFileService, 'readFile'>);
-                    instantiationService.stub(IRemoteAgentService, {
-                        getEnvironment() {
-                            return Promise.resolve(remoteEnvironment);
-                        },
-                        getConnection() {
-                            return remoteConnection;
-                        }
-                    } as Pick<IRemoteAgentService, 'getConnection' | 'getEnvironment'>);
                 });
 
                 teardown(() => {
@@ -312,8 +248,6 @@ suite('Terminal history', () => {
                         setup(() => {
                             originalEnvValues = { HOME: env.HOME };
                             env.HOME = '/home/user';
-                            remoteConnection = { remoteAuthority: 'some-remote' };
-                            fileScheme = Schemas.vscodeRemote;
                             filePath = '/home/user/.bash_history';
                         });
                         teardown(() => {
@@ -332,46 +266,10 @@ suite('Terminal history', () => {
                         });
                     });
                 }
-                suite('remote', () => {
-                    let originalEnvValues: { HOME: string | undefined };
-                    setup(() => {
-                        originalEnvValues = { HOME: env.HOME };
-                        env.HOME = '/home/user';
-                        remoteConnection = { remoteAuthority: 'some-remote' };
-                        fileScheme = Schemas.vscodeRemote;
-                        filePath = '/home/user/.zsh_history';
-                    });
-                    teardown(() => {
-                        if (originalEnvValues.HOME === undefined) {
-                            delete env.HOME;
-                        } else {
-                            env.HOME = originalEnvValues.HOME;
-                        }
-                    });
-                    test('Windows', async () => {
-                        remoteEnvironment = { os: OperatingSystem.Windows };
-                        strictEqual(await instantiationService.invokeFunction(fetchZshHistory), undefined);
-                    });
-                    test('macOS', async () => {
-                        remoteEnvironment = { os: OperatingSystem.Macintosh };
-                        deepStrictEqual(
-                            (await instantiationService.invokeFunction(fetchZshHistory))!.commands,
-                            expectedCommands
-                        );
-                    });
-                    test('Linux', async () => {
-                        remoteEnvironment = { os: OperatingSystem.Linux };
-                        deepStrictEqual(
-                            (await instantiationService.invokeFunction(fetchZshHistory))!.commands,
-                            expectedCommands
-                        );
-                    });
-                });
             });
         }
     });
     suite('fetchPwshHistory', () => {
-        let fileScheme: string;
         let filePath: string;
         const fileContent: string = [
             'single line command',
@@ -386,8 +284,6 @@ suite('Terminal history', () => {
         ].join('\n');
 
         let instantiationService: TestInstantiationService;
-        let remoteConnection: Pick<IRemoteAgentConnection, 'remoteAuthority'> | null = null;
-        let remoteEnvironment: Pick<IRemoteAgentEnvironment, 'os'> | null = null;
 
         setup(() => {
             instantiationService = new TestInstantiationService();
@@ -395,8 +291,7 @@ suite('Terminal history', () => {
                 readFile(resource: URI) {
                     return asPromise(() => {
                         const expected = URI.from({
-                            scheme: fileScheme,
-                            authority: remoteConnection?.remoteAuthority,
+                            scheme: Schemas.file,
                             path: URI.file(filePath).path
                         });
                         // Sanitize the encoded `/` chars as they don't impact behavior
@@ -408,14 +303,6 @@ suite('Terminal history', () => {
                     });
                 }
             } as Pick<IFileService, 'readFile'>);
-            instantiationService.stub(IRemoteAgentService, {
-                getEnvironment() {
-                    return Promise.resolve(remoteEnvironment);
-                },
-                getConnection() {
-                    return remoteConnection;
-                }
-            } as Pick<IRemoteAgentService, 'getConnection' | 'getEnvironment'>);
         });
 
         teardown(() => {
@@ -428,8 +315,6 @@ suite('Terminal history', () => {
                 originalEnvValues = { HOME: env.HOME, APPDATA: env.APPDATA };
                 env.HOME = '/home/user';
                 env.APPDATA = 'C:\\AppData';
-                remoteConnection = { remoteAuthority: 'some-remote' };
-                fileScheme = Schemas.vscodeRemote;
                 filePath = '/home/user/.zsh_history';
             });
             teardown(() => {
@@ -459,56 +344,8 @@ suite('Terminal history', () => {
                 );
             });
         });
-        suite('remote', () => {
-            let originalEnvValues: { HOME: string | undefined; APPDATA: string | undefined };
-            setup(() => {
-                remoteConnection = { remoteAuthority: 'some-remote' };
-                fileScheme = Schemas.vscodeRemote;
-                originalEnvValues = { HOME: env.HOME, APPDATA: env.APPDATA };
-            });
-            teardown(() => {
-                if (originalEnvValues.HOME === undefined) {
-                    delete env.HOME;
-                } else {
-                    env.HOME = originalEnvValues.HOME;
-                }
-                if (originalEnvValues.APPDATA === undefined) {
-                    delete env.APPDATA;
-                } else {
-                    env.APPDATA = originalEnvValues.APPDATA;
-                }
-            });
-            test('Windows', async () => {
-                remoteEnvironment = { os: OperatingSystem.Windows };
-                env.APPDATA = 'C:\\AppData';
-                filePath = 'C:\\AppData\\Microsoft\\Windows\\PowerShell\\PSReadLine\\ConsoleHost_history.txt';
-                deepStrictEqual(
-                    (await instantiationService.invokeFunction(fetchPwshHistory))!.commands,
-                    expectedCommands
-                );
-            });
-            test('macOS', async () => {
-                remoteEnvironment = { os: OperatingSystem.Macintosh };
-                env.HOME = '/home/user';
-                filePath = '/home/user/.local/share/powershell/PSReadline/ConsoleHost_history.txt';
-                deepStrictEqual(
-                    (await instantiationService.invokeFunction(fetchPwshHistory))!.commands,
-                    expectedCommands
-                );
-            });
-            test('Linux', async () => {
-                remoteEnvironment = { os: OperatingSystem.Linux };
-                env.HOME = '/home/user';
-                filePath = '/home/user/.local/share/powershell/PSReadline/ConsoleHost_history.txt';
-                deepStrictEqual(
-                    (await instantiationService.invokeFunction(fetchPwshHistory))!.commands,
-                    expectedCommands
-                );
-            });
-        });
     });
     suite('fetchFishHistory', () => {
-        let fileScheme: string;
         let filePath: string;
         const fileContent: string = [
             '- cmd: single line command',
@@ -522,29 +359,19 @@ suite('Terminal history', () => {
         ].join('\n');
 
         let instantiationService: TestInstantiationService;
-        let remoteConnection: Pick<IRemoteAgentConnection, 'remoteAuthority'> | null = null;
-        let remoteEnvironment: Pick<IRemoteAgentEnvironment, 'os'> | null = null;
 
         setup(() => {
             instantiationService = new TestInstantiationService();
             instantiationService.stub(IFileService, {
                 readFile(resource: URI) {
                     return asPromise(() => {
-                        const expected = URI.from({ scheme: fileScheme, path: filePath });
+                        const expected = URI.from({ scheme: Schemas.file, path: filePath });
                         strictEqual(resource.scheme, expected.scheme);
                         strictEqual(resource.path, expected.path);
                         return { value: VSBuffer.fromString(fileContent) };
                     });
                 }
             } as Pick<IFileService, 'readFile'>);
-            instantiationService.stub(IRemoteAgentService, {
-                getEnvironment() {
-                    return Promise.resolve(remoteEnvironment);
-                },
-                getConnection() {
-                    return remoteConnection;
-                }
-            } as Pick<IRemoteAgentService, 'getConnection' | 'getEnvironment'>);
         });
 
         teardown(() => {
@@ -558,8 +385,6 @@ suite('Terminal history', () => {
                     originalEnvValues = { HOME: env.HOME, XDG_DATA_HOME: env.XDG_DATA_HOME };
                     env.HOME = '/home/user';
                     delete env.XDG_DATA_HOME;
-                    remoteConnection = { remoteAuthority: 'some-remote' };
-                    fileScheme = Schemas.vscodeRemote;
                     filePath = '/home/user/.local/share/fish/fish_history';
                 });
                 teardown(() => {
@@ -588,8 +413,6 @@ suite('Terminal history', () => {
                 setup(() => {
                     originalEnvValues = { XDG_DATA_HOME: env.XDG_DATA_HOME };
                     env.XDG_DATA_HOME = '/home/user/data-home';
-                    remoteConnection = { remoteAuthority: 'some-remote' };
-                    fileScheme = Schemas.vscodeRemote;
                     filePath = '/home/user/data-home/fish/fish_history';
                 });
                 teardown(() => {
@@ -608,84 +431,6 @@ suite('Terminal history', () => {
                 });
             });
         }
-        suite('remote', () => {
-            let originalEnvValues: { HOME: string | undefined; XDG_DATA_HOME: string | undefined };
-            setup(() => {
-                originalEnvValues = { HOME: env.HOME, XDG_DATA_HOME: env.XDG_DATA_HOME };
-                env.HOME = '/home/user';
-                delete env.XDG_DATA_HOME;
-                remoteConnection = { remoteAuthority: 'some-remote' };
-                fileScheme = Schemas.vscodeRemote;
-                filePath = '/home/user/.local/share/fish/fish_history';
-            });
-            teardown(() => {
-                if (originalEnvValues.HOME === undefined) {
-                    delete env.HOME;
-                } else {
-                    env.HOME = originalEnvValues.HOME;
-                }
-                if (originalEnvValues.XDG_DATA_HOME === undefined) {
-                    delete env.XDG_DATA_HOME;
-                } else {
-                    env.XDG_DATA_HOME = originalEnvValues.XDG_DATA_HOME;
-                }
-            });
-            test('Windows', async () => {
-                remoteEnvironment = { os: OperatingSystem.Windows };
-                strictEqual(await instantiationService.invokeFunction(fetchFishHistory), undefined);
-            });
-            test('macOS', async () => {
-                remoteEnvironment = { os: OperatingSystem.Macintosh };
-                deepStrictEqual(
-                    (await instantiationService.invokeFunction(fetchFishHistory))!.commands,
-                    expectedCommands
-                );
-            });
-            test('Linux', async () => {
-                remoteEnvironment = { os: OperatingSystem.Linux };
-                deepStrictEqual(
-                    (await instantiationService.invokeFunction(fetchFishHistory))!.commands,
-                    expectedCommands
-                );
-            });
-        });
-
-        suite('remote (overriden path)', () => {
-            let originalEnvValues: { XDG_DATA_HOME: string | undefined };
-            setup(() => {
-                originalEnvValues = { XDG_DATA_HOME: env.XDG_DATA_HOME };
-                env.XDG_DATA_HOME = '/home/user/data-home';
-                remoteConnection = { remoteAuthority: 'some-remote' };
-                fileScheme = Schemas.vscodeRemote;
-                filePath = '/home/user/data-home/fish/fish_history';
-            });
-            teardown(() => {
-                if (originalEnvValues.XDG_DATA_HOME === undefined) {
-                    delete env.XDG_DATA_HOME;
-                } else {
-                    env.XDG_DATA_HOME = originalEnvValues.XDG_DATA_HOME;
-                }
-            });
-            test('Windows', async () => {
-                remoteEnvironment = { os: OperatingSystem.Windows };
-                strictEqual(await instantiationService.invokeFunction(fetchFishHistory), undefined);
-            });
-            test('macOS', async () => {
-                remoteEnvironment = { os: OperatingSystem.Macintosh };
-                deepStrictEqual(
-                    (await instantiationService.invokeFunction(fetchFishHistory))!.commands,
-                    expectedCommands
-                );
-            });
-            test('Linux', async () => {
-                remoteEnvironment = { os: OperatingSystem.Linux };
-                deepStrictEqual(
-                    (await instantiationService.invokeFunction(fetchFishHistory))!.commands,
-                    expectedCommands
-                );
-            });
-        });
-
         suite('sanitizeFishHistoryCmd', () => {
             test('valid new-lines', () => {
                 /**

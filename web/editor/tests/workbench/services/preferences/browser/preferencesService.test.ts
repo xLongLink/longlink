@@ -34,13 +34,11 @@ import {
     ISettingsEditorOptions
 } from '@/vs/workbench/services/preferences/common/preferences.js';
 import { SplitSettingsEditorInput } from '@/vs/workbench/services/preferences/common/preferencesEditorInput.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import {
     ITestInstantiationService,
     TestEditorGroupsService,
     TestEditorGroupView,
     TestEditorService,
-    TestRemoteAgentService,
     workbenchInstantiationService
 } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 import { TestJSONEditingService } from '@web/editor/tests/workbench/services/configuration/common/testServices.js';
@@ -89,7 +87,6 @@ suite('PreferencesService', () => {
 
         testInstantiationService.stub(IEditorService, disposables.add(new TestPreferencesEditorService()));
         testInstantiationService.stub(IJSONEditingService, TestJSONEditingService);
-        testInstantiationService.stub(IRemoteAgentService, TestRemoteAgentService);
         testInstantiationService.stub(ICommandService, TestCommandService);
         testInstantiationService.stub(IURLService, { registerHandler: () => {} });
         if (editorGroupsService) {

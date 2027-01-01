@@ -47,7 +47,6 @@ import { IDynamicAuthenticationProviderStorageService } from '@/vs/workbench/ser
 import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import {
     IUserActivityService,
     UserActivityService
@@ -56,7 +55,6 @@ import {
     TestEnvironmentService,
     TestHostService,
     TestQuickInputService,
-    TestRemoteAgentService
 } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 import {
     TestActivityService,
@@ -108,7 +106,6 @@ suite('MainThreadAuthentication', () => {
         services.set(IQuickInputService, new SyncDescriptor(TestQuickInputService));
         services.set(IExtensionService, new SyncDescriptor(TestExtensionService));
         services.set(IActivityService, new SyncDescriptor(TestActivityService));
-        services.set(IRemoteAgentService, new SyncDescriptor(TestRemoteAgentService));
         services.set(INotificationService, new SyncDescriptor(TestNotificationService));
         services.set(IHostService, new SyncDescriptor(TestHostService));
         services.set(IUserActivityService, new SyncDescriptor(UserActivityService));

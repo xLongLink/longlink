@@ -1016,8 +1016,6 @@ export class SettingsEditor2 extends EditorPane {
                 }
             }
             return this.preferencesService.openUserSettings(openOptions);
-        } else if (currentSettingsTarget === ConfigurationTarget.USER_REMOTE) {
-            return this.preferencesService.openRemoteSettings(openOptions);
         } else if (currentSettingsTarget === ConfigurationTarget.WORKSPACE) {
             return this.preferencesService.openWorkspaceSettings(openOptions);
         } else if (currentSettingsTarget === ConfigurationTarget.LAYOUT) {

@@ -181,16 +181,6 @@ export abstract class BaseCellViewModel extends Disposable {
         this._onDidChangeState.fire({ outputCollapsedChanged: true });
     }
 
-    protected _commentHeight = 0;
-
-    set commentHeight(height: number) {
-        if (this._commentHeight === height) {
-            return;
-        }
-        this._commentHeight = height;
-        this.layoutChange({ commentHeight: true }, 'BaseCellViewModel#commentHeight');
-    }
-
     private _isDisposed = false;
     private _isReadonly = false;
 
