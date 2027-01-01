@@ -74,17 +74,17 @@ async function preview(file: File, url: string): Promise<TemplateResult> {
 }
 
 class DocumentViewer extends LitElement {
-    static properties = { signIn: { attribute: false } };
+    static override properties = { signIn: { attribute: false } };
     declare signIn: () => void;
     private file?: File;
     private url = '';
     private content?: TemplateResult;
 
-    protected createRenderRoot() {
+    protected override createRenderRoot() {
         return this;
     }
 
-    disconnectedCallback() {
+    override disconnectedCallback() {
         this.clear();
         super.disconnectedCallback();
     }
@@ -117,7 +117,7 @@ class DocumentViewer extends LitElement {
         this.requestUpdate();
     }
 
-    render() {
+    override render() {
         const choose = () => this.querySelector('input')?.click();
         return html` <main
             class="flex h-full flex-col"

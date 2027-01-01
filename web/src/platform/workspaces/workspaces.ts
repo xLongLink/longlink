@@ -29,7 +29,7 @@ export interface WorkspaceHost {
 }
 
 export class Workspaces extends LitElement {
-    static properties = { host: { attribute: false } };
+    static override properties = { host: { attribute: false } };
     declare host: WorkspaceHost;
     private editors = new Map<string, Workspace>();
     private owner = '';
@@ -41,7 +41,7 @@ export class Workspaces extends LitElement {
         return [...this.editors.values()].some((editor) => editor.hasDirty?.());
     }
 
-    protected willUpdate(changes: Map<PropertyKey, unknown>) {
+    protected override willUpdate(changes: Map<PropertyKey, unknown>) {
         if (!changes.has('host')) return;
         const { account, groups, organizations, user } = this.host;
         if (user !== this.owner) {
@@ -64,11 +64,11 @@ export class Workspaces extends LitElement {
         };
     }
 
-    protected createRenderRoot() {
+    protected override createRenderRoot() {
         return this;
     }
 
-    disconnectedCallback() {
+    override disconnectedCallback() {
         delete this.host.account.navigation;
         for (const editor of this.editors.values()) editor.dispose();
         super.disconnectedCallback();
@@ -137,7 +137,7 @@ export class Workspaces extends LitElement {
             : undefined;
     }
 
-    protected updated() {
+    protected override updated() {
         const current = this.current;
         if (this.host.home)
             document.title = `${this.host.user ? (current?.frame.title ?? 'Connected editors') : 'Document viewer'} | LongLink`;
@@ -176,7 +176,7 @@ export class Workspaces extends LitElement {
         return html`<x-workspace-launcher .model=${model}></x-workspace-launcher>`;
     }
 
-    render() {
+    override render() {
         const current = this.current;
         return html`
             ${this.host.home && !this.host.user ? html`<x-document-viewer .signIn=${this.host.account.signIn}></x-document-viewer>` : null}

@@ -9,16 +9,16 @@ export interface ConnectionFormModel {
 }
 
 class ConnectionForm extends LitElement {
-    static properties = { model: { attribute: false } };
+    static override properties = { model: { attribute: false } };
     declare model: ConnectionFormModel;
     private request?: AbortController;
     private error = '';
 
-    protected createRenderRoot() {
+    protected override createRenderRoot() {
         return this;
     }
 
-    disconnectedCallback() {
+    override disconnectedCallback() {
         this.request?.abort();
         super.disconnectedCallback();
     }
@@ -45,7 +45,7 @@ class ConnectionForm extends LitElement {
         }
     }
 
-    render() {
+    override render() {
         return html`
             <form class="mx-auto grid max-w-md gap-4" @submit=${this.submit}>
                 <h1 class="text-xl font-semibold">Connect to a server</h1>

@@ -22,7 +22,7 @@ const imports = files.map((file, i) => `import * as f${i} from ${file};`);
 const fixtures = files.map((file, i) => `${file}: f${i}`);
 const bundle = await Bun.build({
     root,
-    tsconfig: path.join(root, '../tsconfig.editor.json'),
+    tsconfig: path.join(root, '../tsconfig.json'),
     entrypoints: [entry],
     files: {
         [entry]: `
