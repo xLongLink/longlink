@@ -9,18 +9,10 @@ import { Direction, IViewSize } from '@/ui/base/grid/grid.js';
 import { isAuxiliaryWindow, mainWindow } from '@/vs/base/browser/window.js';
 import { Event } from '@/vs/base/common/event.js';
 import { IDisposable } from '@/vs/base/common/lifecycle.js';
-import { isMacintosh, isNative, isWeb } from '@/vs/base/common/platform.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { refineServiceDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
-import {
-    CustomTitleBarVisibility,
-    getMenuBarVisibility,
-    hasCustomTitlebar,
-    hasNativeMenu,
-    hasNativeTitlebar,
-    TitleBarSetting
-} from '@/vs/platform/window/common/window.js';
+import { getMenuBarVisibility, hasCustomTitlebar, hasNativeMenu, hasNativeTitlebar } from '@/vs/platform/window/common/window.js';
 
 import { Part } from '@/vs/workbench/browser/part.js';
 
@@ -841,18 +833,6 @@ export function shouldShowCustomTitleBar(
     const inFullscreen = isFullscreen(window);
     const nativeTitleBarEnabled = hasNativeTitlebar(configurationService);
 
-    if (!isWeb) {
-        const showCustomTitleBar = configurationService.getValue<CustomTitleBarVisibility>(
-            TitleBarSetting.CUSTOM_TITLE_BAR_VISIBILITY
-        );
-        if (
-            (showCustomTitleBar === CustomTitleBarVisibility.NEVER && nativeTitleBarEnabled) ||
-            (showCustomTitleBar === CustomTitleBarVisibility.WINDOWED && inFullscreen)
-        ) {
-            return false;
-        }
-    }
-
     if (!isTitleBarEmpty(configurationService, window)) {
         return true;
     }
@@ -860,16 +840,6 @@ export function shouldShowCustomTitleBar(
     // Hide custom title bar when native title bar enabled and custom title bar is empty
     if (nativeTitleBarEnabled && hasNativeMenu(configurationService)) {
         return false;
-    }
-
-    // macOS desktop does not need a title bar when full screen
-    if (isMacintosh && isNative) {
-        return !inFullscreen;
-    }
-
-    // non-fullscreen native must show the title bar
-    if (isNative && !inFullscreen) {
-        return true;
     }
 
     // if WCO is visible, we have to show the title bar
@@ -890,7 +860,7 @@ export function shouldShowCustomTitleBar(
         case 'visible':
             return true;
         default:
-            return isWeb ? false : !inFullscreen || !!menuBarToggled;
+            return false;
     }
 }
 

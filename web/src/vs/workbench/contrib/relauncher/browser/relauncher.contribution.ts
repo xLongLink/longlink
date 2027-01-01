@@ -4,9 +4,8 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { RunOnceScheduler } from '@/vs/base/common/async.js';
-import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { Disposable, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { isLinux, isMacintosh, isNative } from '@/vs/base/common/platform.js';
 import { isEqual } from '@/vs/base/common/resources.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { localize } from '@/vs/nls.js';
@@ -23,14 +22,6 @@ import {
     SyncStatus
 } from '@/vs/platform/userDataSync/common/userDataSync.js';
 import {
-    IWindowsConfiguration,
-    IWindowSettings,
-    MenuSettings,
-    MenuStyleConfiguration,
-    TitleBarSetting,
-    TitlebarStyle
-} from '@/vs/platform/window/common/window.js';
-import {
     IWorkspaceContextService,
     WorkbenchMode,
     WorkbenchState
@@ -42,45 +33,13 @@ import {
     WorkbenchPhase
 } from '@/vs/workbench/common/contributions.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import { IUserDataSyncWorkbenchService } from '@/vs/workbench/services/userDataSync/common/userDataSync.js';
-
-interface IConfiguration extends IWindowsConfiguration {
-    debug?: { console?: { wordWrap?: boolean } };
-    editor?: { accessibilitySupport?: 'on' | 'off' | 'auto' };
-    window: IWindowSettings;
-    telemetry?: { feedback?: { enabled?: boolean } };
-    _extensionsGallery?: { enablePPE?: boolean };
-    accessibility?: { verbosity?: { debug?: boolean } };
-}
 
 export class SettingsChangeRelauncher extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.settingsChangeRelauncher';
 
-    private static SETTINGS = [
-        TitleBarSetting.TITLE_BAR_STYLE,
-        MenuSettings.MenuStyle,
-        'window.nativeTabs',
-        'window.nativeFullScreen',
-        'window.clickThroughInactive',
-        'window.controlsStyle',
-        'editor.accessibilitySupport',
-        '_extensionsGallery.enablePPE',
-        'accessibility.verbosity.debug',
-        'telemetry.feedback.enabled'
-    ];
-
-    private readonly titleBarStyle = new ChangeObserver<TitlebarStyle>('string');
-    private readonly menuStyle = new ChangeObserver<MenuStyleConfiguration>('string');
-    private readonly nativeTabs = new ChangeObserver('boolean');
-    private readonly nativeFullScreen = new ChangeObserver('boolean');
-    private readonly clickThroughInactive = new ChangeObserver('boolean');
-    private readonly controlsStyle = new ChangeObserver('string');
-    private accessibilitySupport: 'on' | 'off' | 'auto' | undefined;
-    private readonly enablePPEExtensionsGallery = new ChangeObserver('boolean');
-    private readonly accessibilityVerbosityDebug = new ChangeObserver('boolean');
-    private readonly telemetryFeedbackEnabled = new ChangeObserver('boolean');
+    private readonly settings = new Map<string, boolean | undefined>([['telemetry.feedback.enabled', undefined]]);
 
     constructor(
         @IHostService private readonly hostService: IHostService,
@@ -97,13 +56,14 @@ export class SettingsChangeRelauncher extends Disposable implements IWorkbenchCo
     ) {
         super();
 
+        if (productService.quality !== 'stable') this.settings.set('_extensionsGallery.enablePPE', undefined);
         this.update(false);
         this._register(this.configurationService.onDidChangeConfiguration((e) => this.onConfigurationChange(e)));
         this._register(userDataSyncWorkbenchService.onDidTurnOnSync((_e) => this.update(true)));
     }
 
     private onConfigurationChange(e: IConfigurationChangeEvent): void {
-        if (e && !SettingsChangeRelauncher.SETTINGS.some((key) => e.affectsConfiguration(key))) {
+        if (![...this.settings.keys()].some((key) => e.affectsConfiguration(key))) {
             return;
         }
 
@@ -124,128 +84,29 @@ export class SettingsChangeRelauncher extends Disposable implements IWorkbenchCo
     private update(askToRelaunch: boolean): void {
         let changed = false;
 
-        function processChanged(didChange: boolean) {
-            changed = changed || didChange;
-        }
-
-        const config = this.configurationService.getValue<IConfiguration>();
-        if (isNative) {
-            // Titlebar style
-            processChanged(
-                (config.window.titleBarStyle === TitlebarStyle.NATIVE ||
-                    config.window.titleBarStyle === TitlebarStyle.CUSTOM) &&
-                    this.titleBarStyle.handleChange(config.window?.titleBarStyle)
-            );
-
-            // Windows/Linux: Menu style
-            processChanged(!isMacintosh && this.menuStyle.handleChange(config.window?.menuStyle));
-
-            // macOS: Native tabs
-            processChanged(isMacintosh && this.nativeTabs.handleChange(config.window?.nativeTabs));
-
-            // macOS: Native fullscreen
-            processChanged(isMacintosh && this.nativeFullScreen.handleChange(config.window?.nativeFullScreen));
-
-            // macOS: Click through (accept first mouse)
-            processChanged(isMacintosh && this.clickThroughInactive.handleChange(config.window?.clickThroughInactive));
-
-            // Windows/Linux: Window controls style
-            processChanged(!isMacintosh && this.controlsStyle.handleChange(config.window?.controlsStyle));
-
-            // On linux turning on accessibility support will also pass this flag to the chrome renderer, thus a restart is required
-            if (
-                isLinux &&
-                typeof config.editor?.accessibilitySupport === 'string' &&
-                config.editor.accessibilitySupport !== this.accessibilitySupport
-            ) {
-                this.accessibilitySupport = config.editor.accessibilitySupport;
-                if (this.accessibilitySupport === 'on') {
-                    changed = true;
-                }
+        for (const [key, previous] of this.settings) {
+            const value = this.configurationService.getValue<unknown>(key);
+            if (typeof value === 'boolean' && value !== previous) {
+                this.settings.set(key, value);
+                changed = true;
             }
-
-            // Debug accessibility verbosity
-            processChanged(this.accessibilityVerbosityDebug.handleChange(config?.accessibility?.verbosity?.debug));
         }
-
-        // Profiles
-        processChanged(
-            this.productService.quality !== 'stable' &&
-                this.enablePPEExtensionsGallery.handleChange(config._extensionsGallery?.enablePPE)
-        );
-
-        // Enable Feedback
-        processChanged(this.telemetryFeedbackEnabled.handleChange(config.telemetry?.feedback?.enabled));
-
         if (askToRelaunch && changed && this.hostService.hasFocus) {
-            this.doConfirm(
-                isNative
-                    ? localize(
-                          'relaunchSettingMessage',
-                          'A setting has changed that requires a restart to take effect.'
-                      )
-                    : localize(
-                          'relaunchSettingMessageWeb',
-                          'A setting has changed that requires a reload to take effect.'
-                      ),
-                isNative
-                    ? localize(
-                          'relaunchSettingDetail',
-                          'Press the restart button to restart {0} and enable the setting.',
-                          this.productService.nameLong
-                      )
-                    : localize(
-                          'relaunchSettingDetailWeb',
-                          'Press the reload button to reload {0} and enable the setting.',
-                          this.productService.nameLong
-                      ),
-                isNative
-                    ? localize({ key: 'restart', comment: ['&& denotes a mnemonic'] }, '&&Restart')
-                    : localize({ key: 'restartWeb', comment: ['&& denotes a mnemonic'] }, '&&Reload'),
-                handleAsync(() => this.hostService.restart())
-            )?.catch(onUnexpectedError);
+            void this.confirmReload().catch(onUnexpectedError);
         }
     }
 
-    private async doConfirm(
-        message: string,
-        detail: string,
-        primaryButton: string,
-        confirmedFn: () => void
-    ): Promise<void> {
-        const { confirmed } = await this.dialogService.confirm({ message, detail, primaryButton });
-        if (confirmed) {
-            confirmedFn();
-        }
-    }
-}
-
-interface TypeNameToType {
-    readonly boolean: boolean;
-    readonly string: string;
-}
-
-class ChangeObserver<T> {
-    static create<TTypeName extends 'boolean' | 'string'>(
-        typeName: TTypeName
-    ): ChangeObserver<TypeNameToType[TTypeName]> {
-        return new ChangeObserver(typeName);
-    }
-
-    constructor(private readonly typeName: string) {}
-
-    private lastValue: T | undefined = undefined;
-
-    /**
-     * Returns if there was a change compared to the last value
-     */
-    handleChange(value: T | undefined): boolean {
-        if (typeof value === this.typeName && value !== this.lastValue) {
-            this.lastValue = value;
-            return true;
-        }
-
-        return false;
+    private async confirmReload(): Promise<void> {
+        const { confirmed } = await this.dialogService.confirm({
+            message: localize('relaunchSettingMessageWeb', 'A setting has changed that requires a reload to take effect.'),
+            detail: localize(
+                'relaunchSettingDetailWeb',
+                'Press the reload button to reload {0} and enable the setting.',
+                this.productService.nameLong
+            ),
+            primaryButton: localize({ key: 'restartWeb', comment: ['&& denotes a mnemonic'] }, '&&Reload')
+        });
+        if (confirmed) await this.hostService.restart();
     }
 }
 
@@ -260,7 +121,6 @@ export class WorkspaceChangeExtHostRelauncher extends Disposable implements IWor
     constructor(
         @IWorkspaceContextService
         private readonly contextService: IWorkspaceContextService,
-        @IExtensionService extensionService: IExtensionService,
         @IHostService hostService: IHostService,
         @IWorkbenchEnvironmentService
         environmentService: IWorkbenchEnvironmentService
@@ -268,7 +128,7 @@ export class WorkspaceChangeExtHostRelauncher extends Disposable implements IWor
         super();
 
         this.extensionHostRestarter = this._register(
-            new RunOnceScheduler(async () => {
+            new RunOnceScheduler(() => {
                 if (environmentService.extensionTestsLocationURI) {
                     return; // no restart when in tests: see https://github.com/microsoft/vscode/issues/66936
                 }
@@ -283,13 +143,6 @@ export class WorkspaceChangeExtHostRelauncher extends Disposable implements IWor
 
                 if (environmentService.remoteAuthority) {
                     hostService.reload()?.catch(onUnexpectedError); // TODO@aeschli, workaround
-                } else if (isNative) {
-                    const stopped = await extensionService.stopExtensionHosts(
-                        localize('restartExtensionHost.reason', 'Changing workspace folders')
-                    );
-                    if (stopped) {
-                        extensionService.startExtensionHosts()?.catch(onUnexpectedError);
-                    }
                 }
             }, 10)
         );

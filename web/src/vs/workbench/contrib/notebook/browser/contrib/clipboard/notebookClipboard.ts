@@ -7,7 +7,6 @@ import { getActiveElement, getWindow, isEditableElement, isHTMLElement } from '@
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
 import { Disposable } from '@/vs/base/common/lifecycle.js';
-import * as platform from '@/vs/base/common/platform.js';
 import { localize, localize2 } from '@/vs/nls.js';
 import { RedoCommand, UndoCommand } from '@/vs/editor/browser/editorExtensions.js';
 import { CopyAction, CutAction, PasteAction } from '@/vs/editor/contrib/clipboard/browser/clipboard.js';
@@ -536,14 +535,12 @@ registerAction2(
                     group: CellOverflowToolbarGroups.Copy,
                     order: 2
                 },
-                keybinding: platform.isNative
-                    ? undefined
-                    : {
-                          primary: KeyMod.CtrlCmd | KeyCode.KeyC,
-                          win: { primary: KeyMod.CtrlCmd | KeyCode.KeyC, secondary: [KeyMod.CtrlCmd | KeyCode.Insert] },
-                          when: ContextKeyExpr.and(NOTEBOOK_EDITOR_FOCUSED, ContextKeyExpr.not(InputFocusedContextKey)),
-                          weight: KeybindingWeight.WorkbenchContrib
-                      }
+                keybinding: {
+                    primary: KeyMod.CtrlCmd | KeyCode.KeyC,
+                    win: { primary: KeyMod.CtrlCmd | KeyCode.KeyC, secondary: [KeyMod.CtrlCmd | KeyCode.Insert] },
+                    when: ContextKeyExpr.and(NOTEBOOK_EDITOR_FOCUSED, ContextKeyExpr.not(InputFocusedContextKey)),
+                    weight: KeybindingWeight.WorkbenchContrib
+                }
             });
         }
 
@@ -565,14 +562,12 @@ registerAction2(
                     group: CellOverflowToolbarGroups.Copy,
                     order: 1
                 },
-                keybinding: platform.isNative
-                    ? undefined
-                    : {
-                          when: ContextKeyExpr.and(NOTEBOOK_EDITOR_FOCUSED, ContextKeyExpr.not(InputFocusedContextKey)),
-                          primary: KeyMod.CtrlCmd | KeyCode.KeyX,
-                          win: { primary: KeyMod.CtrlCmd | KeyCode.KeyX, secondary: [KeyMod.Shift | KeyCode.Delete] },
-                          weight: KeybindingWeight.WorkbenchContrib
-                      }
+                keybinding: {
+                    when: ContextKeyExpr.and(NOTEBOOK_EDITOR_FOCUSED, ContextKeyExpr.not(InputFocusedContextKey)),
+                    primary: KeyMod.CtrlCmd | KeyCode.KeyX,
+                    win: { primary: KeyMod.CtrlCmd | KeyCode.KeyX, secondary: [KeyMod.Shift | KeyCode.Delete] },
+                    weight: KeybindingWeight.WorkbenchContrib
+                }
             });
         }
 
@@ -594,15 +589,13 @@ registerAction2(
                     group: CellOverflowToolbarGroups.Copy,
                     order: 3
                 },
-                keybinding: platform.isNative
-                    ? undefined
-                    : {
-                          when: ContextKeyExpr.and(NOTEBOOK_EDITOR_FOCUSED, ContextKeyExpr.not(InputFocusedContextKey)),
-                          primary: KeyMod.CtrlCmd | KeyCode.KeyV,
-                          win: { primary: KeyMod.CtrlCmd | KeyCode.KeyV, secondary: [KeyMod.Shift | KeyCode.Insert] },
-                          linux: { primary: KeyMod.CtrlCmd | KeyCode.KeyV, secondary: [KeyMod.Shift | KeyCode.Insert] },
-                          weight: KeybindingWeight.EditorContrib
-                      }
+                keybinding: {
+                    when: ContextKeyExpr.and(NOTEBOOK_EDITOR_FOCUSED, ContextKeyExpr.not(InputFocusedContextKey)),
+                    primary: KeyMod.CtrlCmd | KeyCode.KeyV,
+                    win: { primary: KeyMod.CtrlCmd | KeyCode.KeyV, secondary: [KeyMod.Shift | KeyCode.Insert] },
+                    linux: { primary: KeyMod.CtrlCmd | KeyCode.KeyV, secondary: [KeyMod.Shift | KeyCode.Insert] },
+                    weight: KeybindingWeight.EditorContrib
+                }
             });
         }
 
