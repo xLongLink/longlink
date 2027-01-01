@@ -12,7 +12,6 @@ import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { Emitter } from '@/vs/base/common/event.js';
 import { Disposable, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
 import { assertReturnsDefined } from '@/vs/base/common/types.js';
 import {
     InMemoryStorageDatabase,
@@ -32,7 +31,7 @@ import {
     StorageTarget
 } from '@/vs/platform/storage/common/storage.js';
 import { isUserDataProfile, IUserDataProfile } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
-import { IAnyWorkspaceIdentifier, isSingleFolderWorkspaceIdentifier } from '@/vs/platform/workspace/common/workspace.js';
+import { IAnyWorkspaceIdentifier } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 
@@ -202,10 +201,7 @@ export class BrowserStorageService extends AbstractStorageService {
     }
 
     private async createWorkspaceStorage(): Promise<void> {
-        const workspaceStorageIndexedDB =
-            isSingleFolderWorkspaceIdentifier(this.workspace) && this.workspace.uri.scheme === Schemas.tmp
-                ? new InMemoryIndexedDBStorageDatabase()
-                : await IndexedDBStorageDatabase.createWorkspaceStorage(this.workspace.id, this.logService);
+        const workspaceStorageIndexedDB = await IndexedDBStorageDatabase.createWorkspaceStorage(this.workspace.id, this.logService);
 
         this.workspaceStorageDatabase = this._register(workspaceStorageIndexedDB);
         this.workspaceStorage = this._register(new Storage(this.workspaceStorageDatabase));

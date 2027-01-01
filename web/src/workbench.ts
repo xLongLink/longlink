@@ -2,7 +2,7 @@ import { Connection, workspaceChats } from '@/connection';
 import { type Engine, type Resource, workspaceFiles } from '@/files';
 import { workspaceGit } from '@/git';
 import type { DiffRequest } from '@/protocol';
-import type { Project, Session, UntitledSession } from '@/session';
+import type { Project, Session } from '@/session';
 import { workspaceTerminals } from '@/terminal';
 import type { ICommand } from '@/vs/workbench/browser/web.api';
 
@@ -62,45 +62,8 @@ const defaults = {
     'files.autoSave': 'off'
 };
 
-export async function open(session: Session | UntitledSession) {
+export async function open(session: Session) {
     const engine = await loadEngine();
-    if (!('project' in session)) {
-        const { account, projects } = session;
-        const folderUri = engine.URI.from({ scheme: 'tmp', authority: '', path: '/Untitled' });
-        const changed = new engine.Emitter<void>();
-        const update = () => changed.fire();
-        account.addEventListener('change', update);
-        window.addEventListener('pagehide', () => account.removeEventListener('change', update), { once: true });
-        const command = {
-            id: 'vswork.projects',
-            label: 'Switch Project',
-            handler: () => (account.user ? projects() : account.signIn())
-        };
-        engine.create(document.body, {
-            platformAccount: account,
-            workspaceProvider: { workspace: { folderUri }, trusted: false, open: () => Promise.resolve(false) },
-            configurationDefaults: {
-                ...defaults,
-                'workbench.localHistory.enabled': false,
-                'workbench.startupEditor': 'newUntitledFile',
-                'workbench.editor.restoreViewState': false,
-                'files.hotExit': 'off'
-            },
-            commands: [command],
-            windowIndicator: {
-                get label() {
-                    return account.user ? '$(multiple-windows) Switch Project' : '$(account) Sign in';
-                },
-                get tooltip() {
-                    return account.user ? 'Switch Project' : 'Sign in';
-                },
-                command: command.id,
-                onDidChange: changed.event
-            },
-            onReady: session.onReady
-        });
-        return;
-    }
     const { project } = session;
     const remote = await connectWorkspace(engine, project, session.connected);
     if (!remote) return;

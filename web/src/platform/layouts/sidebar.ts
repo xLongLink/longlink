@@ -60,6 +60,8 @@ class EditorSidebar extends LitElement {
         this.requestUpdate();
         try {
             await this.model.signOut();
+            this.logout = 'idle';
+            this.requestUpdate();
         } catch {
             this.logout = 'failed';
             this.requestUpdate();
