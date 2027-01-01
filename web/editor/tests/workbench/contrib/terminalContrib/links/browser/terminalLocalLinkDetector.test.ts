@@ -5,7 +5,7 @@
 
 import { strictEqual } from 'assert';
 
-import { importAMDNodeModule } from '@/vs/amdX.js';
+import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
 import { asPromise, timeout } from '@/vs/base/common/async.js';
 import { isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
 import { format } from '@/vs/base/common/strings.js';
@@ -268,8 +268,7 @@ suite('Workbench - TerminalLocalLinkDetector', () => {
         resolver = instantiationService.createInstance(TerminalLinkResolver);
         validResources = [];
 
-        const TerminalCtor = (await importAMDNodeModule<typeof import('@xterm/xterm')>('@xterm/xterm', 'lib/xterm.js'))
-            .Terminal;
+        const TerminalCtor = (await importXterm()).Terminal;
         xterm = new TerminalCtor({ allowProposedApi: true, cols: 80, rows: 30, logger: TestXtermLogger });
     });
 

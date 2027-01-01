@@ -45,7 +45,6 @@ import {
 import { SimpleSuggestDetailsPlacement } from '@/vs/workbench/services/suggest/browser/simpleSuggestWidgetDetails.js';
 import { ISimpleSuggestWidgetFontInfo } from '@/vs/workbench/services/suggest/browser/simpleSuggestWidgetRenderer.js';
 import { ITerminalConfigurationService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import type { IXtermCore } from '@/vs/workbench/contrib/terminal/browser/xterm-private.js';
 import { TerminalStorageKeys } from '@/vs/workbench/contrib/terminal/common/terminalStorageKeys.js';
 import {
     type ITerminalSuggestConfiguration,
@@ -851,17 +850,9 @@ export class SuggestAddon extends Disposable implements ITerminalAddon, ISuggest
         }
     }
 
-    private _getTerminalDimensions(): { width: number; height: number } {
-        interface XtermWithCore extends Terminal {
-            _core: IXtermCore;
-        }
-        const cssCellDims = (this._terminal as XtermWithCore)._core._renderService.dimensions.css.cell;
-        return { width: cssCellDims.width, height: cssCellDims.height };
-    }
-
     private _getCursorPosition(terminal: Terminal): { top: number; left: number; height: number } | undefined {
-        const dimensions = this._getTerminalDimensions();
-        if (!dimensions.width || !dimensions.height) {
+        const dimensions = terminal.dimensions?.css.cell;
+        if (!dimensions?.width || !dimensions.height) {
             return undefined;
         }
         const xtermBox = this._screen!.getBoundingClientRect();
@@ -877,11 +868,7 @@ export class SuggestAddon extends Disposable implements ITerminalAddon, ISuggest
             return this._cachedFontInfo;
         }
 
-        interface XtermWithCore extends Terminal {
-            _core: IXtermCore;
-        }
-        const core = (this._terminal as XtermWithCore)._core;
-        const font = this._terminalConfigurationService.getFont(dom.getActiveWindow(), core);
+        const font = this._terminalConfigurationService.getFont(dom.getActiveWindow(), this._terminal?.dimensions?.css.cell);
         let lineHeight: number = font.lineHeight;
         const fontSize: number = font.fontSize;
         const fontFamily: string = font.fontFamily;

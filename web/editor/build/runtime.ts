@@ -23,9 +23,8 @@ export function runtimeFiles() {
             '!**/node_modules/jschardet/src/**',
             '!**/node_modules/jschardet/dist/jschardet.js',
             '!**/node_modules/vscode-textmate/webpack.config.js',
-            '!**/node_modules/@xterm/xterm/src/**',
-            '!**/node_modules/@xterm/addon-{clipboard,image,ligatures,progress,search,unicode11,webgl}/{src,out}/**',
-            '!**/node_modules/@xterm/addon-search/fixtures/**',
+            '!**/node_modules/@xterm/**',
+            '**/node_modules/@xterm/*/lib/*.mjs',
             '!**/package-lock.json',
             '!**/{test,tests}/**',
             '!node_modules/**/node_modules/**'

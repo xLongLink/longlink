@@ -72,7 +72,6 @@ import {
 } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import type { TerminalEditorInput } from '@/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
 import { ITerminalStatusList } from '@/vs/workbench/contrib/terminal/browser/terminalStatusList.js';
-import type { IBufferSet, IXtermCore } from '@/vs/workbench/contrib/terminal/browser/xterm-private.js';
 import { ScrollPosition } from '@/vs/workbench/contrib/terminal/browser/xterm/markNavigationAddon.js';
 import { XtermTerminal } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal.js';
 
@@ -542,7 +541,7 @@ export interface ITerminalConfigurationService {
 
     setPanelContainer(panelContainer: HTMLElement): void;
     configFontIsMonospace(): boolean;
-    getFont(w: Window, xtermCore?: IXtermCore, excludeDimensions?: boolean): ITerminalFont;
+    getFont(w: Window, cell?: IDimension, excludeDimensions?: boolean): ITerminalFont;
 
     /**
      * Whether a particular command should skip the shell and go to be handled like a regular
@@ -1496,7 +1495,7 @@ export interface IDetachedXtermTerminal extends IXtermTerminal {
     /**
      * Access to the terminal buffer for reading cursor position and content.
      */
-    readonly buffer: IBufferSet;
+    readonly buffer: RawXtermTerminal['buffer'];
 
     /**
      * The number of columns in the terminal.

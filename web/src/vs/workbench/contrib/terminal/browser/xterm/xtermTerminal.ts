@@ -96,7 +96,6 @@ import {
     IXtermTerminal,
     XtermTerminalConstants
 } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { IXtermCore } from '@/vs/workbench/contrib/terminal/browser/xterm-private.js';
 import { DecorationAddon } from '@/vs/workbench/contrib/terminal/browser/xterm/decorationAddon.js';
 import { MarkNavigationAddon, ScrollPosition } from '@/vs/workbench/contrib/terminal/browser/xterm/markNavigationAddon.js';
 import { updateTerminalFontRendering } from '@/vs/workbench/contrib/terminal/browser/xterm/terminalFontRendering.js';
@@ -175,7 +174,6 @@ export class XtermTerminal
 {
     /** The raw xterm.js instance */
     readonly raw: RawXtermTerminal;
-    private _core: IXtermCore;
     private readonly _xtermAddonLoader: XtermAddonImporter;
     private readonly _xtermColorProvider: IXtermColorProvider;
     private readonly _capabilities: ITerminalCapabilityStore;
@@ -375,11 +373,6 @@ export class XtermTerminal
             })
         );
         this._updateSmoothScrolling();
-        interface ITerminalWithCore extends RawXtermTerminal {
-            _core: IXtermCore;
-        }
-        this._core = (this.raw as ITerminalWithCore)._core;
-
         // Skip global service listeners for detached terminals to avoid
         // accumulating listeners when many detached instances exist concurrently.
         if (!options.detached) {
@@ -868,11 +861,7 @@ export class XtermTerminal
     }
 
     getFont(): ITerminalFont {
-        return this._terminalConfigurationService.getFont(dom.getWindow(this.raw.element), this._core);
-    }
-
-    setBufferLineWrapped(lineIndex: number, isWrapped: boolean): void {
-        this._core._bufferService.buffer.setWrapped(lineIndex, isWrapped);
+        return this._terminalConfigurationService.getFont(dom.getWindow(this.raw.element), this.raw.dimensions?.css.cell);
     }
 
     getLongestViewportWrappedLineLength(): number {

@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { importAMDNodeModule } from '@/vs/amdX.js';
+import { importXterm, XtermAddonImporter } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import { TestXtermLogger } from '@web/editor/tests/platform/terminal/common/terminalTestHelpers.js';
 import type { Terminal } from '@xterm/xterm';
@@ -17,7 +17,7 @@ suite('Workbench - Terminal Link Helpers', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();
 
     async function createTerminal(cols: number): Promise<Terminal> {
-        const { Terminal } = await importAMDNodeModule<typeof import('@xterm/xterm')>('@xterm/xterm', 'lib/xterm.js');
+        const { Terminal } = await importXterm();
         return store.add(new Terminal({ allowProposedApi: true, cols, logger: TestXtermLogger }));
     }
 
@@ -39,10 +39,8 @@ suite('Workbench - Terminal Link Helpers', () => {
 
         test('should include both cells of a wrapped Unicode 11 emoji', async () => {
             const terminal = await createTerminal(5);
-            const { Unicode11Addon } = await importAMDNodeModule<typeof import('@xterm/addon-unicode11')>(
-                '@xterm/addon-unicode11',
-                'lib/addon-unicode11.js'
-            );
+            const loader = new XtermAddonImporter();
+            const Unicode11Addon = await loader.importAddon('unicode11');
             terminal.loadAddon(new Unicode11Addon());
             terminal.unicode.activeVersion = '11';
             await new Promise<void>((resolve) => {

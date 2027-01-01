@@ -5,7 +5,7 @@
 
 import { deepStrictEqual, rejects } from 'assert';
 
-import { importAMDNodeModule } from '@/vs/amdX.js';
+import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
 import { asPromise } from '@/vs/base/common/async.js';
 import { Event } from '@/vs/base/common/event.js';
 import { Schemas } from '@/vs/base/common/network.js';
@@ -172,8 +172,7 @@ suite('Workbench - TerminalLinkOpeners', () => {
                 });
             }
         } as Partial<IEditorService>);
-        const TerminalCtor = (await importAMDNodeModule<typeof import('@xterm/xterm')>('@xterm/xterm', 'lib/xterm.js'))
-            .Terminal;
+        const TerminalCtor = (await importXterm()).Terminal;
         xterm = store.add(new TerminalCtor({ allowProposedApi: true, logger: TestXtermLogger }));
     });
 

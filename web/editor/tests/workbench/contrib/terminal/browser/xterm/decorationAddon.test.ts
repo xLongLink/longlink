@@ -5,7 +5,7 @@
 
 import { deepStrictEqual, notEqual, strictEqual, throws } from 'assert';
 
-import { importAMDNodeModule } from '@/vs/amdX.js';
+import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
 import { Action } from '@/vs/base/common/actions.js';
 import { mock } from '@web/editor/tests/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
@@ -48,8 +48,7 @@ suite('DecorationAddon', () => {
     setup(async () => {
         hoverDisposed = false;
         removedEventListeners = [];
-        const TerminalCtor = (await importAMDNodeModule<typeof import('@xterm/xterm')>('@xterm/xterm', 'lib/xterm.js'))
-            .Terminal;
+        const TerminalCtor = (await importXterm()).Terminal;
         class TestTerminal extends TerminalCtor {
             override registerDecoration(decorationOptions: IDecorationOptions): IDecoration | undefined {
                 if (decorationOptions.marker.isDisposed) {

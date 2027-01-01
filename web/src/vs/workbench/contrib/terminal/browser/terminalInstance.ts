@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { importAMDNodeModule } from '@/vs/amdX.js';
+import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
 import { isFirefox } from '@/vs/base/browser/browser.js';
 import { BrowserFeatures } from '@/vs/base/browser/canIUse.js';
 import { DataTransfers } from '@/vs/base/browser/dnd.js';
@@ -11,7 +11,7 @@ import * as dom from '@/vs/base/browser/dom.js';
 import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
 import { Orientation } from '@/ui/base/sash/sash.js';
 import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
-import { asPromise, AutoOpenBarrier, disposableTimeout, Promises, timeout } from '@/vs/base/common/async.js';
+import { asPromise, AutoOpenBarrier, disposableTimeout, timeout } from '@/vs/base/common/async.js';
 import { Codicon } from '@/vs/base/common/codicons.js';
 import { Color } from '@/vs/base/common/color.js';
 import { debounce } from '@/vs/base/common/decorators.js';
@@ -175,8 +175,6 @@ const enum Constants {
     DefaultRows = 30,
     MaxCanvasWidth = 4096
 }
-
-let xtermConstructor: Promise<typeof XTermTerminal> | undefined;
 
 interface ICanvasDimensions {
     width: number;
@@ -1049,32 +1047,25 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
         );
     }
 
-    public static getXtermConstructor(keybindingService: IKeybindingService, contextKeyService: IContextKeyService) {
+    public static async getXtermConstructor(keybindingService: IKeybindingService, contextKeyService: IContextKeyService) {
         const keybinding = keybindingService.lookupKeybinding(
             TerminalContribCommandId.A11yFocusAccessibleBuffer,
             contextKeyService
         );
-        if (xtermConstructor) {
-            return xtermConstructor;
-        }
-        xtermConstructor = Promises.withAsyncBody<typeof XTermTerminal>(async (resolve) => {
-            const Terminal = (await importAMDNodeModule<typeof import('@xterm/xterm')>('@xterm/xterm', 'lib/xterm.js'))
-                .Terminal;
-            // Localize strings
-            Terminal.strings.promptLabel = nls.localize('terminal.integrated.a11yPromptLabel', 'Terminal input');
-            Terminal.strings.tooMuchOutput = keybinding
-                ? nls.localize(
-                      'terminal.integrated.useAccessibleBuffer',
-                      'Use the accessible buffer {0} to manually review output',
-                      keybinding.getLabel()
-                  )
-                : nls.localize(
-                      'terminal.integrated.useAccessibleBufferNoKb',
-                      'Use the Terminal: Focus Accessible Buffer command to manually review output'
-                  );
-            resolve(Terminal);
-        });
-        return xtermConstructor;
+        const { Terminal } = await importXterm();
+        // Localize strings
+        Terminal.strings.promptLabel = nls.localize('terminal.integrated.a11yPromptLabel', 'Terminal input');
+        Terminal.strings.tooMuchOutput = keybinding
+            ? nls.localize(
+                  'terminal.integrated.useAccessibleBuffer',
+                  'Use the accessible buffer {0} to manually review output',
+                  keybinding.getLabel()
+              )
+            : nls.localize(
+                  'terminal.integrated.useAccessibleBufferNoKb',
+                  'Use the Terminal: Focus Accessible Buffer command to manually review output'
+              );
+        return Terminal;
     }
 
     /**
@@ -2868,13 +2859,6 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
             scrollWidth: this._fixedCols * charWidth + 40 // Padding + scroll bar
         });
         this._horizontalScrollbar.getDomNode().style.paddingBottom = '16px';
-
-        // work around for https://github.com/xtermjs/xterm.js/issues/3482
-        if (isWindows) {
-            for (let i = this.xterm.raw.buffer.active.viewportY; i < this.xterm.raw.buffer.active.length; i++) {
-                this.xterm.setBufferLineWrapped(i, false);
-            }
-        }
     }
 
     private _removeScrollbar(): Promise<void> {

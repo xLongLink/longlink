@@ -5,7 +5,7 @@
 
 import { deepStrictEqual, ok, strictEqual } from 'assert';
 
-import { importAMDNodeModule } from '@/vs/amdX.js';
+import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
 import { timeout } from '@/vs/base/common/async.js';
 import { Color, RGBA } from '@/vs/base/common/color.js';
 import { Emitter } from '@/vs/base/common/event.js';
@@ -104,8 +104,7 @@ suite('XtermTerminal', () => {
         onWillShutdown = (lifecycleService as unknown as { _onWillShutdown: Emitter<unknown> })._onWillShutdown;
         lifecycleListenerCountBeforeXterm = listenerCount(onWillShutdown);
 
-        XTermBaseCtor = (await importAMDNodeModule<typeof import('@xterm/xterm')>('@xterm/xterm', 'lib/xterm.js'))
-            .Terminal;
+        XTermBaseCtor = (await importXterm()).Terminal;
 
         capabilityStore = store.add(new TerminalCapabilityStore());
         xterm = store.add(
@@ -135,28 +134,6 @@ suite('XtermTerminal', () => {
         strictEqual(xterm.raw.rows, 30);
     });
 
-    for (const buffer of ['normal', 'alternate'] as const) {
-        test(`setBufferLineWrapped updates the active ${buffer} buffer`, async () => {
-            xterm.raw.resize(5, 3);
-            if (buffer === 'alternate') {
-                await write('\x1b[?1049h');
-            }
-            await write('12345678901');
-            const before = Array.from(
-                { length: 3 },
-                (_, lineIndex) => xterm.raw.buffer.active.getLine(lineIndex)?.isWrapped
-            );
-            xterm.setBufferLineWrapped(1, false);
-            const after = Array.from(
-                { length: 3 },
-                (_, lineIndex) => xterm.raw.buffer.active.getLine(lineIndex)?.isWrapped
-            );
-            deepStrictEqual(
-                { activeBuffer: xterm.raw.buffer.active.type, before, after },
-                { activeBuffer: buffer, before: [false, true, true], after: [false, false, true] }
-            );
-        });
-    }
 
     for (const buffer of ['normal', 'alternate'] as const) {
         test(`clearBuffer should ${buffer === 'normal' ? 'clear rich and partial command history including scrollback' : 'preserve normal-buffer command history and decorations when clearing the alternate buffer'}`, async () => {

@@ -34,7 +34,6 @@ import {
 } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import { ILinkHoverTargetOptions, TerminalHover } from '@/vs/workbench/contrib/terminal/browser/widgets/terminalHoverWidget.js';
 import { TerminalWidgetManager } from '@/vs/workbench/contrib/terminal/browser/widgets/widgetManager.js';
-import { IXtermCore } from '@/vs/workbench/contrib/terminal/browser/xterm-private.js';
 import {
     isTerminalProcessManager,
     ITerminalConfiguration,
@@ -253,14 +252,8 @@ export class TerminalLinkManager extends DisposableStore {
             hover: (e, text, range) => {
                 clearActiveLinkHover();
                 activeTooltipScheduler = new RunOnceScheduler(() => {
-                    interface XtermWithCore extends Terminal {
-                        _core: IXtermCore;
-                    }
-                    const core = (this._xterm as XtermWithCore)._core;
-                    const cellDimensions = {
-                        width: core._renderService.dimensions.css.cell.width,
-                        height: core._renderService.dimensions.css.cell.height
-                    };
+                    const cellDimensions = this._xterm.dimensions?.css.cell;
+                    if (!cellDimensions) return;
                     const terminalDimensions = { width: this._xterm.cols, height: this._xterm.rows };
                     const hoverViewportY = this._xterm.buffer.active.viewportY;
                     activeHoverDisposable = this._showHover(
@@ -526,14 +519,8 @@ export class TerminalLinkManager extends DisposableStore {
             return;
         }
 
-        interface XtermWithCore extends Terminal {
-            _core: IXtermCore;
-        }
-        const core = (this._xterm as XtermWithCore)._core;
-        const cellDimensions = {
-            width: core._renderService.dimensions.css.cell.width,
-            height: core._renderService.dimensions.css.cell.height
-        };
+        const cellDimensions = this._xterm.dimensions?.css.cell;
+        if (!cellDimensions) return;
         const terminalDimensions = { width: this._xterm.cols, height: this._xterm.rows };
 
         // Don't pass the mouse event as this avoids the modifier check
