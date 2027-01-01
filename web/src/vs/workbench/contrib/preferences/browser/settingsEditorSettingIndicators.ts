@@ -21,7 +21,6 @@ import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
 import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
 import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
-import { IUserDataSyncEnablementService } from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 import { IWorkbenchConfigurationService } from '@/vs/workbench/services/configuration/common/configuration.js';
 import {
@@ -54,19 +53,6 @@ interface SettingIndicator {
 }
 
 /**
- * Contains a set of the sync-ignored settings
- * to keep the sync ignored indicator and the getIndicatorsLabelAriaLabel() function in sync.
- * SettingsTreeIndicatorsLabel#updateSyncIgnored provides the source of truth.
- */
-let cachedSyncIgnoredSettingsSet: Set<string> = new Set<string>();
-
-/**
- * Contains a copy of the sync-ignored settings to determine when to update
- * cachedSyncIgnoredSettingsSet.
- */
-let cachedSyncIgnoredSettings: string[] = [];
-
-/**
  * Renders the indicators next to a setting, such as "Also Modified In".
  */
 export class SettingsTreeIndicatorsLabel implements IDisposable {
@@ -76,7 +62,6 @@ export class SettingsTreeIndicatorsLabel implements IDisposable {
     private readonly advancedIndicator: SettingIndicator;
     private readonly workspaceTrustIndicator: SettingIndicator;
     private readonly scopeOverridesIndicator: SettingIndicator;
-    private readonly syncIgnoredIndicator: SettingIndicator;
     private readonly defaultOverrideIndicator: SettingIndicator;
     private readonly managedDefaultIndicator: SettingIndicator;
 
@@ -95,8 +80,6 @@ export class SettingsTreeIndicatorsLabel implements IDisposable {
         @IWorkbenchConfigurationService
         private readonly configurationService: IWorkbenchConfigurationService,
         @IHoverService private readonly hoverService: IHoverService,
-        @IUserDataSyncEnablementService
-        private readonly userDataSyncEnablementService: IUserDataSyncEnablementService,
         @ILanguageService private readonly languageService: ILanguageService,
         @ICommandService private readonly commandService: ICommandService
     ) {
@@ -109,14 +92,12 @@ export class SettingsTreeIndicatorsLabel implements IDisposable {
 
         this.workspaceTrustIndicator = this.createWorkspaceTrustIndicator();
         this.scopeOverridesIndicator = this.createScopeOverridesIndicator();
-        this.syncIgnoredIndicator = this.createSyncIgnoredIndicator();
         this.defaultOverrideIndicator = this.createDefaultOverrideIndicator();
         this.managedDefaultIndicator = this.createManagedDefaultIndicator();
         this.parenthesizedIndicators = [
             this.workspaceTrustIndicator,
             this.scopeOverridesIndicator,
             this.managedDefaultIndicator,
-            this.syncIgnoredIndicator,
             this.defaultOverrideIndicator
         ];
     }
@@ -162,24 +143,6 @@ export class SettingsTreeIndicatorsLabel implements IDisposable {
         const otherOverridesElement = $('span.setting-item-overrides');
         const otherOverridesLabel = disposables.add(new SimpleIconLabel(otherOverridesElement));
         return { element: otherOverridesElement, label: otherOverridesLabel, disposables };
-    }
-
-    private createSyncIgnoredIndicator(): SettingIndicator {
-        const disposables = new DisposableStore();
-        const syncIgnoredElement = $('span.setting-indicator.setting-item-ignored');
-        const syncIgnoredLabel = disposables.add(new SimpleIconLabel(syncIgnoredElement));
-        syncIgnoredLabel.text = localize('extensionSyncIgnoredLabel', 'Not synced');
-
-        const syncIgnoredHoverContent = localize('syncIgnoredTitle', 'This setting is ignored during sync');
-        disposables.add(
-            this.hoverService.setupDelayedHover(
-                syncIgnoredElement,
-                { ...this.defaultHoverOptions, content: syncIgnoredHoverContent },
-                { setupKeyboardEvents: true }
-            )
-        );
-
-        return { element: syncIgnoredElement, label: syncIgnoredLabel, disposables };
     }
 
     private createDefaultOverrideIndicator(): SettingIndicator {
@@ -311,18 +274,6 @@ export class SettingsTreeIndicatorsLabel implements IDisposable {
     updateWorkspaceTrust(element: SettingsTreeSettingElement) {
         this.workspaceTrustIndicator.element.style.display = element.isUntrusted ? 'inline' : 'none';
         this.render();
-    }
-
-    updateSyncIgnored(element: SettingsTreeSettingElement, ignoredSettings: string[]) {
-        this.syncIgnoredIndicator.element.style.display =
-            this.userDataSyncEnablementService.isEnabled() && ignoredSettings.includes(element.setting.key)
-                ? 'inline'
-                : 'none';
-        this.render();
-        if (cachedSyncIgnoredSettings !== ignoredSettings) {
-            cachedSyncIgnoredSettings = ignoredSettings;
-            cachedSyncIgnoredSettingsSet = new Set<string>(cachedSyncIgnoredSettings);
-        }
     }
 
     updatePreviewIndicator(element: SettingsTreeSettingElement) {
@@ -736,11 +687,6 @@ export function getIndicatorsLabelAriaLabel(
 
     if (element.managedDefaultDescription) {
         ariaLabelSections.push(element.managedDefaultDescription);
-    }
-
-    // Add sync ignored text
-    if (cachedSyncIgnoredSettingsSet.has(element.setting.key)) {
-        ariaLabelSections.push(localize('syncIgnoredAriaLabel', 'Setting ignored during sync'));
     }
 
     // Add default override indicator text

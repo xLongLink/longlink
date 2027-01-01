@@ -57,7 +57,6 @@ import '@/vs/workbench/services/workingCopy/browser/workingCopyBackupService.js'
 import '@/vs/workbench/services/tunnel/browser/tunnelService.js';
 import '@/vs/workbench/services/files/browser/elevatedFileService.js';
 import '@/vs/workbench/services/workingCopy/browser/workingCopyHistoryService.js';
-import '@/vs/workbench/services/userDataSync/browser/webUserDataSyncEnablementService.js';
 import '@/vs/workbench/services/userDataProfile/browser/userDataProfileStorageService.js';
 import '@/vs/workbench/services/configurationResolver/browser/configurationResolverService.js';
 import '@/vs/platform/extensionResourceLoader/browser/extensionResourceLoaderService.js';
@@ -69,8 +68,6 @@ import { IAccessibilityService } from '@/vs/platform/accessibility/common/access
 import { ContextMenuService } from '@/vs/platform/contextview/browser/contextMenuService.js';
 import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
 import { IDiagnosticsService, NullDiagnosticsService } from '@/vs/platform/diagnostics/common/diagnostics.js';
-import { IExtensionTipsService } from '@/vs/platform/extensionManagement/common/extensionManagement.js';
-import { ExtensionTipsService } from '@/vs/platform/extensionManagement/common/extensionTipsService.js';
 import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
 import { WebLanguagePacksService } from '@/vs/platform/languagePacks/browser/languagePacks.js';
 import { ILanguagePackService } from '@/vs/platform/languagePacks/common/languagePacks.js';
@@ -79,26 +76,6 @@ import {
     NullEndpointTelemetryService,
     NullTelemetryServiceShape
 } from '@/vs/platform/telemetry/common/telemetryUtils.js';
-import { UserDataAutoSyncService } from '@/vs/platform/userDataSync/common/userDataAutoSyncService.js';
-import {
-    IUserDataAutoSyncService,
-    IUserDataSyncLocalStoreService,
-    IUserDataSyncResourceProviderService,
-    IUserDataSyncService,
-    IUserDataSyncStoreService
-} from '@/vs/platform/userDataSync/common/userDataSync.js';
-import {
-    IUserDataSyncAccountService,
-    UserDataSyncAccountService
-} from '@/vs/platform/userDataSync/common/userDataSyncAccount.js';
-import { UserDataSyncLocalStoreService } from '@/vs/platform/userDataSync/common/userDataSyncLocalStoreService.js';
-import {
-    IUserDataSyncMachinesService,
-    UserDataSyncMachinesService
-} from '@/vs/platform/userDataSync/common/userDataSyncMachines.js';
-import { UserDataSyncResourceProviderService } from '@/vs/platform/userDataSync/common/userDataSyncResourceProvider.js';
-import { UserDataSyncService } from '@/vs/platform/userDataSync/common/userDataSyncService.js';
-import { UserDataSyncStoreService } from '@/vs/platform/userDataSync/common/userDataSyncStoreService.js';
 import {
     ISharedWebContentExtractorService,
     IWebContentExtractorService,
@@ -107,27 +84,15 @@ import {
 } from '@/vs/platform/webContentExtractor/common/webContentExtractor.js';
 
 import { BrowserTitleService } from '@/vs/workbench/browser/parts/titlebar/titlebarPart.js';
-import { IWorkbenchExtensionManagementService } from '@/vs/workbench/services/extensionManagement/common/extensionManagement.js';
-import { ExtensionManagementService } from '@/vs/workbench/services/extensionManagement/common/extensionManagementService.js';
+import { IProfileAwareExtensionManagementService } from '@/vs/workbench/services/extensionManagement/common/extensionManagement.js';
+import { WebExtensionManagementService } from '@/vs/workbench/services/extensionManagement/common/webExtensionManagementService.js';
 import { ITimerService, TimerService } from '@/vs/workbench/services/timer/browser/timerService.js';
 import { ITitleService } from '@/vs/workbench/services/title/browser/titleService.js';
 
-registerSingleton(IWorkbenchExtensionManagementService, ExtensionManagementService, InstantiationType.Delayed);
+registerSingleton(IProfileAwareExtensionManagementService, WebExtensionManagementService, InstantiationType.Delayed);
 registerSingleton(IAccessibilityService, AccessibilityService, InstantiationType.Delayed);
 registerSingleton(IContextMenuService, ContextMenuService, InstantiationType.Delayed);
-registerSingleton(IUserDataSyncStoreService, UserDataSyncStoreService, InstantiationType.Delayed);
-registerSingleton(IUserDataSyncMachinesService, UserDataSyncMachinesService, InstantiationType.Delayed);
-registerSingleton(IUserDataSyncLocalStoreService, UserDataSyncLocalStoreService, InstantiationType.Delayed);
-registerSingleton(IUserDataSyncAccountService, UserDataSyncAccountService, InstantiationType.Delayed);
-registerSingleton(IUserDataSyncService, UserDataSyncService, InstantiationType.Delayed);
-registerSingleton(IUserDataSyncResourceProviderService, UserDataSyncResourceProviderService, InstantiationType.Delayed);
-registerSingleton(
-    IUserDataAutoSyncService,
-    UserDataAutoSyncService,
-    InstantiationType.Eager /* Eager to start auto sync */
-);
 registerSingleton(ITitleService, BrowserTitleService, InstantiationType.Eager);
-registerSingleton(IExtensionTipsService, ExtensionTipsService, InstantiationType.Delayed);
 registerSingleton(ITimerService, TimerService, InstantiationType.Delayed);
 registerSingleton(ITelemetryService, NullTelemetryServiceShape, InstantiationType.Delayed);
 registerSingleton(ICustomEndpointTelemetryService, NullEndpointTelemetryService, InstantiationType.Delayed);

@@ -62,11 +62,6 @@ import { getInputBoxStyle, getListStyles, getSelectBoxStyles } from '@/vs/platfo
 import { editorBackground, foreground } from '@/vs/platform/theme/common/colorRegistry.js';
 import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
-import { getIgnoredSettings } from '@/vs/platform/userDataSync/common/settingsMerge.js';
-import {
-    getDefaultIgnoredSettings,
-    IUserDataSyncEnablementService
-} from '@/vs/platform/userDataSync/common/userDataSync.js';
 import { hasNativeContextMenu } from '@/vs/platform/window/common/window.js';
 
 import {
@@ -922,9 +917,6 @@ export abstract class AbstractSettingRenderer
     protected readonly _onDidFocusSetting = this._register(new Emitter<SettingsTreeSettingElement>());
     readonly onDidFocusSetting: Event<SettingsTreeSettingElement> = this._onDidFocusSetting.event;
 
-    private ignoredSettings: string[];
-    private readonly _onDidChangeIgnoredSettings = this._register(new Emitter<void>());
-    readonly onDidChangeIgnoredSettings: Event<void> = this._onDidChangeIgnoredSettings.event;
 
     protected readonly _onDidChangeSettingHeight = this._register(new Emitter<HeightChangeParams>());
     readonly onDidChangeSettingHeight: Event<HeightChangeParams> = this._onDidChangeSettingHeight.event;
@@ -952,14 +944,6 @@ export abstract class AbstractSettingRenderer
         private readonly _markdownRendererService: IMarkdownRendererService
     ) {
         super();
-
-        this.ignoredSettings = getIgnoredSettings(getDefaultIgnoredSettings(), this._configService);
-        this._register(
-            this._configService.onDidChangeConfiguration((_e) => {
-                this.ignoredSettings = getIgnoredSettings(getDefaultIgnoredSettings(), this._configService);
-                this._onDidChangeIgnoredSettings.fire();
-            })
-        );
     }
 
     abstract renderTemplate(container: HTMLElement): IDisposableTemplate;
@@ -1169,16 +1153,10 @@ export abstract class AbstractSettingRenderer
         this.renderValue(element, template, onChange);
 
         template.indicatorsLabel.updateWorkspaceTrust(element);
-        template.indicatorsLabel.updateSyncIgnored(element, this.ignoredSettings);
         template.indicatorsLabel.updateDefaultOverrideIndicator(element);
         template.indicatorsLabel.updateManagedDefaultIndicator(element);
         template.indicatorsLabel.updatePreviewIndicator(element);
         template.indicatorsLabel.updateAdvancedIndicator(element);
-        template.elementDisposables.add(
-            this.onDidChangeIgnoredSettings(() => {
-                template.indicatorsLabel.updateSyncIgnored(element, this.ignoredSettings);
-            })
-        );
 
         this.updateSettingTabbable(element, template);
         template.elementDisposables.add(
@@ -2439,8 +2417,6 @@ export class SettingTreeRenderers extends Disposable {
         private readonly _contextMenuService: IContextMenuService,
         @IContextViewService
         private readonly _contextViewService: IContextViewService,
-        @IUserDataSyncEnablementService
-        private readonly _userDataSyncEnablementService: IUserDataSyncEnablementService
     ) {
         super();
         this.settingActions = [
@@ -2508,9 +2484,6 @@ export class SettingTreeRenderers extends Disposable {
             settingTarget === ConfigurationTarget.USER_LOCAL
         ) {
             actions.push(this._instantiationService.createInstance(ApplySettingToAllProfilesAction, setting));
-        }
-        if (this._userDataSyncEnablementService.isEnabled() && !setting.disallowSyncIgnore) {
-            actions.push(this._instantiationService.createInstance(SyncSettingAction, setting));
         }
         if (actions.length) {
             actions.splice(0, 0, new Separator());
@@ -3036,61 +3009,6 @@ class CopySettingAsURLAction extends Action {
             const uri = URI.from({ scheme: product, authority: SETTINGS_AUTHORITY, path: `/${settingKey}` }, true);
             await this.clipboardService.writeText(uri.toString());
         }
-
-        return Promise.resolve(undefined);
-    }
-}
-
-class SyncSettingAction extends Action {
-    static readonly ID = 'settings.stopSyncingSetting';
-    static readonly LABEL = localize('stopSyncingSetting', 'Sync This Setting');
-
-    constructor(
-        private readonly setting: ISetting,
-        @IConfigurationService
-        private readonly configService: IConfigurationService
-    ) {
-        super(SyncSettingAction.ID, SyncSettingAction.LABEL);
-        this._register(
-            Event.filter(configService.onDidChangeConfiguration, (e) =>
-                e.affectsConfiguration('settingsSync.ignoredSettings')
-            )(() => this.update())
-        );
-        this.update()?.catch(onUnexpectedError);
-    }
-
-    update() {
-        const ignoredSettings = getIgnoredSettings(getDefaultIgnoredSettings(), this.configService);
-        this.checked = !ignoredSettings.includes(this.setting.key);
-        return Promise.resolve();
-    }
-
-    override async run(): Promise<void> {
-        // first remove the current setting completely from ignored settings
-        let currentValue = [...this.configService.getValue<string[]>('settingsSync.ignoredSettings')];
-        currentValue = currentValue.filter((v) => v !== this.setting.key && v !== `-${this.setting.key}`);
-
-        const defaultIgnoredSettings = getDefaultIgnoredSettings();
-        const isDefaultIgnored = defaultIgnoredSettings.includes(this.setting.key);
-        const askedToSync = !this.checked;
-
-        // If asked to sync, then add only if it is ignored by default
-        if (askedToSync && isDefaultIgnored) {
-            currentValue.push(`-${this.setting.key}`);
-        }
-
-        // If asked not to sync, then add only if it is not ignored by default
-        if (!askedToSync && !isDefaultIgnored) {
-            currentValue.push(this.setting.key);
-        }
-
-        this.configService
-            .updateValue(
-                'settingsSync.ignoredSettings',
-                currentValue.length ? currentValue : undefined,
-                ConfigurationTarget.USER
-            )
-            ?.catch(onUnexpectedError);
 
         return Promise.resolve(undefined);
     }

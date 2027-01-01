@@ -88,7 +88,7 @@ class ConfigurationEditing extends Disposable {
                     })) };
                 }
                 if (settings && location.path.length === 2 &&
-                    ((key === 'remote.extensionKind' && location.isAtPropertyKey) || key === 'settingsSync.ignoredExtensions')) {
+                    key === 'remote.extensionKind' && location.isAtPropertyKey) {
                     const range = inside ? Range.fromPositions(model.getPositionAt(node.offset), model.getPositionAt(node.offset + node.length))
                         : Range.fromPositions(position);
                     const text = model.getValue();

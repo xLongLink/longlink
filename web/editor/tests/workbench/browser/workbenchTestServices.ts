@@ -403,9 +403,8 @@ import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environmen
 import {
     EnablementState,
     IExtensionManagementServer,
-    IResourceExtension,
     IWorkbenchExtensionEnablementService,
-    IWorkbenchExtensionManagementService
+    IProfileAwareExtensionManagementService
 } from '@/vs/workbench/services/extensionManagement/common/extensionManagement.js';
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { BrowserElevatedFileService } from '@/vs/workbench/services/files/browser/elevatedFileService.js';
@@ -3346,7 +3345,7 @@ export class TestWorkbenchExtensionEnablementService implements IWorkbenchExtens
     async updateExtensionsEnablementsWhenWorkspaceTrustChanges(): Promise<void> {}
 }
 
-export class TestWorkbenchExtensionManagementService implements IWorkbenchExtensionManagementService {
+export class TestWorkbenchExtensionManagementService implements IProfileAwareExtensionManagementService {
     _serviceBrand: undefined;
     onInstallExtension = Event.None;
     onDidInstallExtensions = Event.None;
@@ -3444,9 +3443,6 @@ export class TestWorkbenchExtensionManagementService implements IWorkbenchExtens
         throw new Error('Method not implemented.');
     }
     installResourceExtension(): Promise<ILocalExtension> {
-        throw new Error('Method not implemented.');
-    }
-    getExtensions(): Promise<IResourceExtension[]> {
         throw new Error('Method not implemented.');
     }
     resetPinnedStateForAllUserExtensions(_pinned: boolean): Promise<void> {

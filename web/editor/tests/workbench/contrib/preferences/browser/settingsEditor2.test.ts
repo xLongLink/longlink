@@ -24,7 +24,6 @@ import {
     IConfigurationRegistry
 } from '@/vs/platform/configuration/common/configurationRegistry.js';
 import {
-    IExtensionGalleryService,
     IExtensionManagementService
 } from '@/vs/platform/extensionManagement/common/extensionManagement.js';
 import {
@@ -42,7 +41,6 @@ import { IEditorProgressService, IProgressRunner } from '@/vs/platform/progress/
 import { Registry } from '@/vs/platform/registry/common/platform.js';
 import { AgentSandboxSettingId } from '@/vs/platform/sandbox/common/settings.js';
 import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
-import { IUserDataSyncEnablementService } from '@/vs/platform/userDataSync/common/userDataSync.js';
 import * as sinon from 'sinon';
 
 import { SuggestEnabledInputWithHistory } from '@/vs/workbench/contrib/codeEditor/browser/suggestEnabledInput/suggestEnabledInput.js';
@@ -76,7 +74,6 @@ import {
     SettingValueType
 } from '@/vs/workbench/services/preferences/common/preferences.js';
 import { Settings2EditorModel } from '@/vs/workbench/services/preferences/common/preferencesModels.js';
-import { IUserDataSyncWorkbenchService } from '@/vs/workbench/services/userDataSync/common/userDataSync.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 import { sandboxSettings } from '@web/editor/tests/workbench/contrib/preferences/browser/sandboxSettings.js';
 
@@ -171,13 +168,10 @@ suite('SettingsEditor2', () => {
             );
             instantiationService.stub(IPreferencesService, {});
             instantiationService.stub(IPreferencesSearchService, {});
-            instantiationService.stub(IUserDataSyncWorkbenchService, {});
-            instantiationService.stub(IUserDataSyncEnablementService, {});
             instantiationService.stub(IExtensionManagementService, {
                 onDidInstallExtensions: Event.None,
                 onDidUninstallExtension: Event.None
             });
-            instantiationService.stub(IExtensionGalleryService, { isEnabled: () => false });
             instantiationService.stub(IEditorProgressService, {
                 show: () =>
                     new (class extends mock<IProgressRunner>() {
@@ -459,13 +453,10 @@ suite('SettingsEditor2', () => {
                 );
                 instantiationService.stub(IPreferencesService, {});
                 instantiationService.stub(IPreferencesSearchService, {});
-                instantiationService.stub(IUserDataSyncWorkbenchService, {});
-                instantiationService.stub(IUserDataSyncEnablementService, {});
                 instantiationService.stub(IExtensionManagementService, {
                     onDidInstallExtensions: Event.None,
                     onDidUninstallExtension: Event.None
                 });
-                instantiationService.stub(IExtensionGalleryService, { isEnabled: () => false });
                 instantiationService.stub(IManagedSettingsService, new NullManagedSettingsService());
                 instantiationService.stub(
                     IManagedSettingsPresentationService,

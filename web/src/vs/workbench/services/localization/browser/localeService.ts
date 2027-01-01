@@ -3,15 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { onUnexpectedError, toError } from '@/vs/base/common/errors.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { Language, LANGUAGE_DEFAULT } from '@/vs/base/common/platform.js';
 import { localize } from '@/vs/nls.js';
 import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { IExtensionGalleryService } from '@/vs/platform/extensionManagement/common/extensionManagement.js';
 import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
 import { ILanguagePackItem } from '@/vs/platform/languagePacks/common/languagePacks.js';
-import { ILogService } from '@/vs/platform/log/common/log.js';
 import { IProductService } from '@/vs/platform/product/common/productService.js';
 
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
@@ -127,46 +124,12 @@ export class WebLocaleService implements ILocaleService {
 class WebActiveLanguagePackService implements IActiveLanguagePackService {
     _serviceBrand: undefined;
 
-    constructor(
-        @IExtensionGalleryService
-        private readonly galleryService: IExtensionGalleryService,
-        @ILogService private readonly logService: ILogService
-    ) {}
-
     async getExtensionIdProvidingCurrentLocale(): Promise<string | undefined> {
         const language = Language.value();
         if (language === LANGUAGE_DEFAULT) {
             return undefined;
         }
-        const extensionId = localeStorage.getExtensionId();
-        if (extensionId) {
-            return extensionId;
-        }
-
-        if (!this.galleryService.isEnabled()) {
-            return undefined;
-        }
-
-        try {
-            const tagResult = await this.galleryService.query({ text: `tag:lp-${language}` }, CancellationToken.None);
-
-            // Only install extensions that are published by Microsoft and start with vscode-language-pack for extra certainty
-            const extensionToInstall = tagResult.firstPage.find(
-                (e) => e.publisher === 'MS-CEINTL' && e.name.startsWith('vscode-language-pack')
-            );
-            if (extensionToInstall) {
-                localeStorage.setExtensionId(extensionToInstall.identifier.id);
-                return extensionToInstall.identifier.id;
-            }
-
-            // TODO: If a non-Microsoft language pack is installed, we should prompt the user asking if they want to install that.
-            // Since no such language packs exist yet, we can wait until that happens to implement this.
-        } catch (e) {
-            // Best effort
-            this.logService.error(toError(e));
-        }
-
-        return undefined;
+        return localeStorage.getExtensionId() ?? undefined;
     }
 }
 

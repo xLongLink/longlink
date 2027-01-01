@@ -53,8 +53,6 @@ import {
     NotificationTelemetryId
 } from '@/vs/platform/notification/common/notificationTelemetry.js';
 import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { IUserDataSyncEnablementService } from '@/vs/platform/userDataSync/common/userDataSync.js';
-import { IUserDataSyncAccountService } from '@/vs/platform/userDataSync/common/userDataSyncAccount.js';
 import { isVirtualWorkspace } from '@/vs/platform/workspace/common/virtualWorkspace.js';
 import { IWorkspaceContextService, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
 import {
@@ -70,14 +68,7 @@ import {
 import { webWorkerExtHostConfig, WebWorkerExtHostConfigValue } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import { ILifecycleService, LifecyclePhase } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
-import {
-    EnablementState,
-    ExtensionInstallLocation,
-    IExtensionManagementServer,
-    IExtensionManagementServerService,
-    IWorkbenchExtensionEnablementService,
-    IWorkbenchExtensionManagementService
-} from '@/vs/workbench/services/extensionManagement/common/extensionManagement.js';
+import { EnablementState, ExtensionInstallLocation, IExtensionManagementServerService, IWorkbenchExtensionEnablementService, IProfileAwareExtensionManagementService } from '@/vs/workbench/services/extensionManagement/common/extensionManagement.js';
 
 const SOURCE = 'IWorkbenchExtensionEnablementService';
 
@@ -112,12 +103,8 @@ export class ExtensionEnablementService extends Disposable implements IWorkbench
         private readonly configurationService: IConfigurationService,
         @IExtensionManagementServerService
         private readonly extensionManagementServerService: IExtensionManagementServerService,
-        @IUserDataSyncEnablementService
-        private readonly userDataSyncEnablementService: IUserDataSyncEnablementService,
         @IDefaultAccountService
         private readonly defaultAccountService: IDefaultAccountService,
-        @IUserDataSyncAccountService
-        private readonly userDataSyncAccountService: IUserDataSyncAccountService,
         @ILifecycleService private readonly lifecycleService: ILifecycleService,
         @INotificationService
         private readonly notificationService: INotificationService,
@@ -287,27 +274,13 @@ export class ExtensionEnablementService extends Disposable implements IWorkbench
         }
     }
 
-    private isDefaultOrSettingsSyncAuthProviderExtension(manifest: IExtensionManifest): boolean {
+    private isDefaultAuthProviderExtension(manifest: IExtensionManifest): boolean {
         if (!isAuthenticationProviderExtension(manifest)) {
             return false;
         }
 
         const defaultAccountAuthProvider = this.defaultAccountService.getDefaultAccountAuthenticationProvider();
-        if (manifest.contributes!.authentication!.some((a) => a.id === defaultAccountAuthProvider.id)) {
-            return true;
-        }
-
-        if (
-            this.userDataSyncEnablementService.isEnabled() &&
-            this.userDataSyncAccountService.account &&
-            manifest.contributes!.authentication!.some(
-                (a) => a.id === this.userDataSyncAccountService.account!.authenticationProviderId
-            )
-        ) {
-            return true;
-        }
-
-        return false;
+        return manifest.contributes!.authentication!.some((a) => a.id === defaultAccountAuthProvider.id);
     }
 
     private throwErrorIfCannotChangeEnablement(extension: IExtension, donotCheckDependencies?: boolean): void {
@@ -321,11 +294,11 @@ export class ExtensionEnablementService extends Disposable implements IWorkbench
             );
         }
 
-        if (this.isDefaultOrSettingsSyncAuthProviderExtension(extension.manifest)) {
+        if (this.isDefaultAuthProviderExtension(extension.manifest)) {
             throw new Error(
                 localize(
-                    'cannot disable settings sync auth extension',
-                    'Cannot change enablement of {0} extension because Settings Sync depends on it.',
+                    'cannot disable default account auth extension',
+                    'Cannot change enablement of {0} extension because the default account depends on it.',
                     extension.manifest.displayName || extension.identifier.id
                 )
             );
@@ -428,11 +401,11 @@ export class ExtensionEnablementService extends Disposable implements IWorkbench
             throw new Error(localize('noWorkspace', 'No workspace.'));
         }
 
-        if (this.isDefaultOrSettingsSyncAuthProviderExtension(extension.manifest)) {
+        if (this.isDefaultAuthProviderExtension(extension.manifest)) {
             throw new Error(
                 localize(
-                    'cannot disable settings sync auth extension in workspace',
-                    'Cannot change enablement of {0} extension in workspace because Settings Sync depends on it.',
+                    'cannot disable default account auth extension in workspace',
+                    'Cannot change enablement of {0} extension in workspace because the default account depends on it.',
                     extension.manifest.displayName || extension.identifier.id
                 )
             );
@@ -1191,8 +1164,8 @@ class ExtensionsManager extends Disposable {
     private disposed: boolean = false;
 
     constructor(
-        @IWorkbenchExtensionManagementService
-        private readonly extensionManagementService: IWorkbenchExtensionManagementService,
+        @IProfileAwareExtensionManagementService
+        private readonly extensionManagementService: IProfileAwareExtensionManagementService,
         @IExtensionManagementServerService
         private readonly extensionManagementServerService: IExtensionManagementServerService,
         @ILogService private readonly logService: ILogService
@@ -1208,10 +1181,7 @@ class ExtensionsManager extends Disposable {
 
     private async initialize(): Promise<void> {
         try {
-            this._extensions = [
-                ...(await this.extensionManagementService.getInstalled()),
-                ...(await this.extensionManagementService.getInstalledWorkspaceExtensions(true))
-            ];
+            this._extensions = await this.extensionManagementService.getInstalled();
             if (this.disposed) {
                 return;
             }
@@ -1229,7 +1199,6 @@ class ExtensionsManager extends Disposable {
                         return result;
                     }, []),
                     [],
-                    undefined,
                     false
                 )
             )
@@ -1238,14 +1207,13 @@ class ExtensionsManager extends Disposable {
             Event.filter(
                 this.extensionManagementService.onDidUninstallExtension,
                 (e) => !e.error
-            )((e) => this.updateExtensions([], [e.identifier], e.server, false))
+            )((e) => this.updateExtensions([], [e.identifier], false))
         );
         this._register(
-            this.extensionManagementService.onDidChangeProfile(({ added, removed, server }) => {
+            this.extensionManagementService.onDidChangeProfile(({ added, removed }) => {
                 this.updateExtensions(
                     added,
                     removed.map(({ identifier }) => identifier),
-                    server,
                     true
                 );
             })
@@ -1255,7 +1223,6 @@ class ExtensionsManager extends Disposable {
     private updateExtensions(
         added: IExtension[],
         identifiers: IExtensionIdentifier[],
-        server: IExtensionManagementServer | undefined,
         isProfileSwitch: boolean
     ): void {
         if (added.length) {
@@ -1274,11 +1241,7 @@ class ExtensionsManager extends Disposable {
         }
         const removed: IExtension[] = [];
         for (const identifier of identifiers) {
-            const index = this._extensions.findIndex(
-                (e) =>
-                    areSameExtensions(e.identifier, identifier) &&
-                    this.extensionManagementServerService.getExtensionManagementServer(e) === server
-            );
+            const index = this._extensions.findIndex((e) => areSameExtensions(e.identifier, identifier));
             if (index !== -1) {
                 removed.push(...this._extensions.splice(index, 1));
             }

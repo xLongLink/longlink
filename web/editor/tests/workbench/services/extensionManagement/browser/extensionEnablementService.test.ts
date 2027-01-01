@@ -68,11 +68,6 @@ import { TestNotificationService } from '@web/editor/tests/platform/notification
 import { TestWorkspace, Workspace } from '@web/editor/tests/platform/workspace/common/testWorkspace.js';
 import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
-import { IUserDataSyncEnablementService } from '@/vs/platform/userDataSync/common/userDataSync.js';
-import {
-    IUserDataSyncAccountService,
-    UserDataSyncAccountService
-} from '@/vs/platform/userDataSync/common/userDataSyncAccount.js';
 import { ICanonicalUriService } from '@/vs/platform/workspace/common/canonicalUri.js';
 import {
     IWorkspace,
@@ -99,10 +94,8 @@ import {
     ExtensionInstallLocation,
     IExtensionManagementServer,
     IExtensionManagementServerService,
-    IProfileAwareExtensionManagementService,
-    IWorkbenchExtensionManagementService
+    IProfileAwareExtensionManagementService
 } from '@/vs/workbench/services/extensionManagement/common/extensionManagement.js';
-import { ExtensionManagementService } from '@/vs/workbench/services/extensionManagement/common/extensionManagementService.js';
 import {
     ExtensionManifestPropertiesService,
     EXTENSIONS_SUPPORT_AGENTS_WINDOW,
@@ -159,6 +152,8 @@ export class TestExtensionEnablementService extends ExtensionEnablementService {
                         id: 'local',
                         label: 'local',
                         extensionManagementService: upcastPartial<IProfileAwareExtensionManagementService>({
+                            getInstalled: async () => [],
+                            getExtensionsControlManifest: async () => ({ malicious: [], deprecated: {}, search: [] }),
                             onInstallExtension: disposables.add(new Emitter<InstallExtensionEvent>()).event,
                             onDidInstallExtensions: disposables.add(new Emitter<readonly InstallExtensionResult[]>())
                                 .event,
@@ -174,12 +169,10 @@ export class TestExtensionEnablementService extends ExtensionEnablementService {
                     null
                 )
             );
-        const extensionManagementService = disposables.add(
-            instantiationService.createInstance(ExtensionManagementService)
-        );
+        const extensionManagementService = extensionManagementServerService.localExtensionManagementServer!.extensionManagementService;
         const workbenchExtensionManagementService =
-            instantiationService.get(IWorkbenchExtensionManagementService) ||
-            instantiationService.stub(IWorkbenchExtensionManagementService, extensionManagementService);
+            instantiationService.get(IProfileAwareExtensionManagementService) ||
+            instantiationService.stub(IProfileAwareExtensionManagementService, extensionManagementService);
         const workspaceTrustManagementService =
             instantiationService.get(IWorkspaceTrustManagementService) ||
             instantiationService.stub(
@@ -195,12 +188,6 @@ export class TestExtensionEnablementService extends ExtensionEnablementService {
             workbenchExtensionManagementService,
             instantiationService.get(IConfigurationService),
             extensionManagementServerService,
-            instantiationService.get(IUserDataSyncEnablementService) ||
-                instantiationService.stub(IUserDataSyncEnablementService, <Partial<IUserDataSyncEnablementService>>{
-                    isEnabled() {
-                        return false;
-                    }
-                }),
             instantiationService.get(IDefaultAccountService) ||
                 instantiationService.stub(
                     IDefaultAccountService,
@@ -210,8 +197,6 @@ export class TestExtensionEnablementService extends ExtensionEnablementService {
                         }
                     })()
                 ),
-            instantiationService.get(IUserDataSyncAccountService) ||
-                instantiationService.stub(IUserDataSyncAccountService, UserDataSyncAccountService),
             instantiationService.get(ILifecycleService) ||
                 instantiationService.stub(ILifecycleService, disposables.add(new TestLifecycleService())),
             instantiationService.get(INotificationService) ||
@@ -321,8 +306,8 @@ suite('ExtensionEnablementService Test', () => {
         );
         instantiationService.stub(ILogService, NullLogService);
         instantiationService.stub(
-            IWorkbenchExtensionManagementService,
-            disposableStore.add(instantiationService.createInstance(ExtensionManagementService))
+            IProfileAwareExtensionManagementService,
+            instantiationService.get(IExtensionManagementServerService).localExtensionManagementServer!.extensionManagementService
         );
         testObject = disposableStore.add(new TestExtensionEnablementService(instantiationService));
     });
@@ -780,44 +765,6 @@ suite('ExtensionEnablementService Test', () => {
         );
     });
 
-    test('test canChangeEnablement return true for auth extension when user data sync account does not depends on it', () => {
-        instantiationService.stub(IUserDataSyncAccountService, <Partial<IUserDataSyncAccountService>>{
-            account: { authenticationProviderId: 'b' }
-        });
-        testObject = disposableStore.add(new TestExtensionEnablementService(instantiationService));
-        assert.strictEqual(
-            testObject.canChangeEnablement(aLocalExtension('pub.a', { authentication: [{ id: 'a', label: 'a' }] })),
-            true
-        );
-    });
-
-    test('test canChangeEnablement return true for auth extension when user data sync account depends on it but auto sync is off', () => {
-        instantiationService.stub(IUserDataSyncAccountService, <Partial<IUserDataSyncAccountService>>{
-            account: { authenticationProviderId: 'a' }
-        });
-        testObject = disposableStore.add(new TestExtensionEnablementService(instantiationService));
-        assert.strictEqual(
-            testObject.canChangeEnablement(aLocalExtension('pub.a', { authentication: [{ id: 'a', label: 'a' }] })),
-            true
-        );
-    });
-
-    test('test canChangeEnablement return false for auth extension and user data sync account depends on it and auto sync is on', () => {
-        instantiationService.stub(IUserDataSyncEnablementService, <Partial<IUserDataSyncEnablementService>>{
-            isEnabled() {
-                return true;
-            }
-        });
-        instantiationService.stub(IUserDataSyncAccountService, <Partial<IUserDataSyncAccountService>>{
-            account: { authenticationProviderId: 'a' }
-        });
-        testObject = disposableStore.add(new TestExtensionEnablementService(instantiationService));
-        assert.strictEqual(
-            testObject.canChangeEnablement(aLocalExtension('pub.a', { authentication: [{ id: 'a', label: 'a' }] })),
-            false
-        );
-    });
-
     test('test canChangeWorkspaceEnablement return true', () => {
         assert.strictEqual(testObject.canChangeWorkspaceEnablement(aLocalExtension('pub.a')), true);
     });
@@ -827,30 +774,12 @@ suite('ExtensionEnablementService Test', () => {
         assert.strictEqual(testObject.canChangeWorkspaceEnablement(aLocalExtension('pub.a')), false);
     });
 
-    test('test canChangeWorkspaceEnablement return true for auth extension when it is not used by settings sync', () => {
+    test('test canChangeWorkspaceEnablement return true for auth extension when it is not the default provider', () => {
         assert.strictEqual(
             testObject.canChangeWorkspaceEnablement(
                 aLocalExtension('pub.a', { authentication: [{ id: 'a', label: 'a' }] })
             ),
             true
-        );
-    });
-
-    test('test canChangeWorkspaceEnablement return false for auth extension when settings sync depends on it', () => {
-        instantiationService.stub(IUserDataSyncEnablementService, <Partial<IUserDataSyncEnablementService>>{
-            isEnabled() {
-                return true;
-            }
-        });
-        instantiationService.stub(IUserDataSyncAccountService, <Partial<IUserDataSyncAccountService>>{
-            account: { authenticationProviderId: 'a' }
-        });
-        testObject = disposableStore.add(new TestExtensionEnablementService(instantiationService));
-        assert.strictEqual(
-            testObject.canChangeWorkspaceEnablement(
-                aLocalExtension('pub.a', { authentication: [{ id: 'a', label: 'a' }] })
-            ),
-            false
         );
     });
 

@@ -537,8 +537,6 @@ export const TerminalCommandId = {
     SetDimensions: 'workbench.action.terminal.setDimensions',
     FocusHover: 'workbench.action.terminal.focusHover',
     ShowEnvironmentContributions: 'workbench.action.terminal.showEnvironmentContributions',
-    StartVoice: 'workbench.action.terminal.startVoice',
-    StopVoice: 'workbench.action.terminal.stopVoice',
     RevealCommand: 'workbench.action.terminal.revealCommand'
 } as const;
 export type TerminalCommandId = (typeof TerminalCommandId)[keyof typeof TerminalCommandId];
@@ -598,7 +596,6 @@ export const DEFAULT_COMMANDS_TO_SKIP_SHELL: string[] = [
     TerminalCommandId.Toggle,
     TerminalCommandId.FocusHover,
     AccessibilityCommandId.OpenAccessibilityHelp,
-    TerminalCommandId.StopVoice,
     TerminalCommandId.SendSignal,
     'workbench.action.tasks.rerunForActiveTerminal',
     'editor.action.toggleTabFocusMode',

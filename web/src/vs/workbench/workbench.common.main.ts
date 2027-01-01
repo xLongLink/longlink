@@ -82,11 +82,8 @@ import '@/vs/workbench/services/extensions/common/extensionManifestPropertiesSer
 import '@/vs/workbench/services/extensionManagement/common/extensionGalleryService.js';
 import '@/vs/workbench/services/extensionManagement/browser/extensionEnablementService.js';
 import '@/vs/workbench/services/extensionManagement/browser/builtinExtensionsScannerService.js';
-import '@/vs/workbench/services/extensionRecommendations/common/extensionIgnoredRecommendationsService.js';
-import '@/vs/workbench/services/extensionRecommendations/common/workspaceExtensionsConfig.js';
 import '@/vs/workbench/services/extensionManagement/common/extensionFeaturesManagemetService.js';
 import '@/vs/workbench/services/notification/common/notificationService.js';
-import '@/vs/workbench/services/userDataSync/common/userDataSyncUtil.js';
 import '@/vs/workbench/services/userDataProfile/browser/userDataProfileImportExportService.js';
 import '@/vs/workbench/services/userDataProfile/browser/userDataProfileManagement.js';
 import '@/vs/workbench/services/userDataProfile/common/remoteUserDataProfiles.js';
@@ -99,7 +96,6 @@ import '@/vs/workbench/services/filesConfiguration/common/filesConfigurationServ
 import '@/vs/workbench/services/views/browser/viewDescriptorService.js';
 import '@/vs/workbench/services/views/browser/viewsService.js';
 import '@/vs/workbench/services/quickinput/browser/quickInputService.js';
-import '@/vs/workbench/services/userDataSync/browser/userDataSyncWorkbenchService.js';
 import '@/vs/workbench/services/authentication/browser/authenticationService.js';
 import '@/vs/workbench/services/authentication/browser/authenticationExtensionsService.js';
 import '@/vs/workbench/services/authentication/browser/authenticationUsageService.js';
@@ -121,7 +117,6 @@ import '@/vs/workbench/services/userAttention/browser/userAttentionBrowser.js';
 import '@/vs/workbench/services/editor/browser/editorPaneService.js';
 import '@/vs/workbench/services/editor/common/customEditorLabelService.js';
 import '@/vs/workbench/services/dataChannel/browser/dataChannelService.js';
-import '@/vs/workbench/services/github/browser/githubService.js';
 import {
     AgentNetworkFilterService,
     IAgentNetworkFilterService
@@ -155,18 +150,10 @@ import { IListService, ListService } from '@/vs/platform/list/browser/listServic
 import { IMarkerService } from '@/vs/platform/markers/common/markers.js';
 import { MarkerService } from '@/vs/platform/markers/common/markerService.js';
 import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import {
-    IgnoredExtensionsManagementService,
-    IIgnoredExtensionsManagementService
-} from '@/vs/platform/userDataSync/common/ignoredExtensions.js';
-import { IUserDataSyncLogService } from '@/vs/platform/userDataSync/common/userDataSync.js';
-import { UserDataSyncLogService } from '@/vs/platform/userDataSync/common/userDataSyncLog.js';
 import { IWebWorkerService } from '@/vs/platform/webWorker/browser/webWorkerService.js';
 import { WebWorkerService } from '@/vs/platform/webWorker/browser/webWorkerServiceImpl.js';
 
-registerSingleton(IUserDataSyncLogService, UserDataSyncLogService, InstantiationType.Delayed);
 registerSingleton(IAllowedExtensionsService, AllowedExtensionsService, InstantiationType.Delayed);
-registerSingleton(IIgnoredExtensionsManagementService, IgnoredExtensionsManagementService, InstantiationType.Delayed);
 registerSingleton(IGlobalExtensionEnablementService, GlobalExtensionEnablementService, InstantiationType.Delayed);
 registerSingleton(IExtensionStorageService, ExtensionStorageService, InstantiationType.Delayed);
 registerSingleton(IContextViewService, ContextViewService, InstantiationType.Delayed);
@@ -206,9 +193,6 @@ import '@/vs/workbench/contrib/performance/browser/performance.contribution.js';
 
 // Notebook
 import '@/vs/workbench/contrib/notebook/browser/notebook.contribution.js';
-
-// Speech
-import '@/vs/workbench/contrib/speech/browser/speech.contribution.js';
 
 // Services used by the workbench and extension host
 
@@ -258,7 +242,6 @@ import '@/vs/workbench/contrib/sash/browser/sash.contribution.js';
 // Git
 import '@/vs/workbench/contrib/git/browser/git.contributions.js';
 import '@/vs/workbench/contrib/git/browser/remoteSource.js';
-import '@/vs/workbench/contrib/github/browser/githubLinkPresentation.contribution.js';
 
 // SCM
 import '@/vs/workbench/contrib/scm/browser/scm.contribution.js';
@@ -388,12 +371,6 @@ import '@/vs/workbench/contrib/languageStatus/browser/languageStatus.contributio
 
 // Authentication
 import '@/vs/workbench/contrib/authentication/browser/authentication.contribution.js';
-
-// User Data Sync
-import '@/vs/workbench/contrib/userDataSync/browser/userDataSync.contribution.js';
-
-// Continue Edit Session
-import '@/vs/workbench/contrib/editSessions/browser/editSessions.contribution.js';
 
 // Code Actions
 import '@/vs/workbench/contrib/codeActions/browser/codeActions.contribution.js';

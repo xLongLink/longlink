@@ -27,7 +27,7 @@ import { Registry } from '@/vs/platform/registry/common/platform.js';
 import {
     EnablementState,
     IWorkbenchExtensionEnablementService,
-    IWorkbenchExtensionManagementService
+    IProfileAwareExtensionManagementService
 } from '@/vs/workbench/services/extensionManagement/common/extensionManagement.js';
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
@@ -150,7 +150,7 @@ CommandsRegistry.registerCommand({
         const configRegistry = Registry.as<IConfigurationRegistry>(Extensions.Configuration);
         const fileService = accessor.get(IFileService);
         const extensionService = accessor.get(IExtensionService);
-        const extensionManagementService = accessor.get(IWorkbenchExtensionManagementService);
+        const extensionManagementService = accessor.get(IProfileAwareExtensionManagementService);
         const extensionEnablementService = accessor.get(IWorkbenchExtensionEnablementService);
 
         // Ensure extension-contributed configuration has been registered before

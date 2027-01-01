@@ -7,7 +7,6 @@ import { CancellationToken } from '@/vs/base/common/cancellation.js';
 import { IStringDictionary } from '@/vs/base/common/collections.js';
 import { Event } from '@/vs/base/common/event.js';
 import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
-import { IPager } from '@/vs/base/common/paging.js';
 import { Platform } from '@/vs/base/common/platform.js';
 import { PolicyCategory } from '@/vs/base/common/policy.js';
 import { URI } from '@/vs/base/common/uri.js';
@@ -466,53 +465,6 @@ export interface IExtensionGalleryCapabilities {
     readonly allRepositorySigned: boolean;
 }
 
-export const IExtensionGalleryService = createDecorator<IExtensionGalleryService>('extensionGalleryService');
-
-/**
- * Service to interact with the Visual Studio Code Marketplace to get extensions.
- * @throws Error if the Marketplace is not enabled or not reachable.
- */
-export interface IExtensionGalleryService {
-    readonly _serviceBrand: undefined;
-    isEnabled(): boolean;
-    query(options: IQueryOptions, token: CancellationToken): Promise<IPager<IGalleryExtension>>;
-    getExtensions(
-        extensionInfos: ReadonlyArray<IExtensionInfo>,
-        token: CancellationToken
-    ): Promise<IGalleryExtension[]>;
-    getExtensions(
-        extensionInfos: ReadonlyArray<IExtensionInfo>,
-        options: IExtensionQueryOptions,
-        token: CancellationToken
-    ): Promise<IGalleryExtension[]>;
-    isExtensionCompatible(
-        extension: IGalleryExtension,
-        includePreRelease: boolean,
-        targetPlatform: TargetPlatform,
-        productVersion?: IProductVersion
-    ): Promise<boolean>;
-    getCompatibleExtension(
-        extension: IGalleryExtension,
-        includePreRelease: boolean,
-        targetPlatform: TargetPlatform,
-        productVersion?: IProductVersion
-    ): Promise<IGalleryExtension | null>;
-    getAllCompatibleVersions(
-        extensionIdentifier: IExtensionIdentifier,
-        includePreRelease: boolean,
-        targetPlatform: TargetPlatform
-    ): Promise<IGalleryExtensionVersion[]>;
-    getAllVersions(extensionIdentifier: IExtensionIdentifier): Promise<IGalleryExtensionVersion[]>;
-    download(extension: IGalleryExtension, location: URI, operation: InstallOperation): Promise<void>;
-    downloadSignatureArchive(extension: IGalleryExtension, location: URI): Promise<void>;
-    reportStatistic(publisher: string, name: string, version: string, type: StatisticType): Promise<void>;
-    getReadme(extension: IGalleryExtension, token: CancellationToken): Promise<string>;
-    getManifest(extension: IGalleryExtension, token: CancellationToken): Promise<IExtensionManifest | null>;
-    getChangelog(extension: IGalleryExtension, token: CancellationToken): Promise<string>;
-    getCoreTranslation(extension: IGalleryExtension, languageId: string): Promise<ITranslation | null>;
-    getExtensionsControlManifest(): Promise<IExtensionsControlManifest>;
-}
-
 export interface InstallExtensionEvent {
     readonly identifier: IExtensionIdentifier;
     readonly source: URI | IGalleryExtension;
@@ -758,34 +710,6 @@ export interface IGlobalExtensionEnablementService {
     getDisabledExtensions(): IExtensionIdentifier[];
     enableExtension(extension: IExtensionIdentifier, source?: string): Promise<boolean>;
     disableExtension(extension: IExtensionIdentifier, source?: string): Promise<boolean>;
-}
-
-export type IConfigBasedExtensionTip = {
-    readonly extensionId: string;
-    readonly extensionName: string;
-    readonly isExtensionPack: boolean;
-    readonly configName: string;
-    readonly important: boolean;
-    readonly whenNotInstalled?: string[];
-};
-
-export type IExecutableBasedExtensionTip = {
-    readonly extensionId: string;
-    readonly extensionName: string;
-    readonly isExtensionPack: boolean;
-    readonly exeName: string;
-    readonly exeFriendlyName: string;
-    readonly windowsPath?: string;
-    readonly whenNotInstalled?: string[];
-};
-
-export const IExtensionTipsService = createDecorator<IExtensionTipsService>('IExtensionTipsService');
-export interface IExtensionTipsService {
-    readonly _serviceBrand: undefined;
-
-    getConfigBasedTips(folder: URI): Promise<IConfigBasedExtensionTip[]>;
-    getImportantExecutableBasedTips(): Promise<IExecutableBasedExtensionTip[]>;
-    getOtherExecutableBasedTips(): Promise<IExecutableBasedExtensionTip[]>;
 }
 
 export type AllowedExtensionsConfigValueType = IStringDictionary<boolean | string | string[]>;

@@ -3,12 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Promises } from '@/vs/base/common/async.js';
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
 import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
 import * as nls from '@/vs/nls.js';
-import { Action2, MenuId, MenuRegistry, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
 import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
 import {
     ContextKeyExpr,
@@ -16,26 +14,13 @@ import {
     IContextKeyService,
     RawContextKey
 } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IsWebContext } from '@/vs/platform/contextkey/common/contextkeys.js';
 import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
-import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
 import { IProductService } from '@/vs/platform/product/common/productService.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 import { IUpdateService, State as UpdateState, StateType } from '@/vs/platform/update/common/update.js';
-import {
-    IUserDataSyncEnablementService,
-    IUserDataSyncService,
-    IUserDataSyncStoreManagementService,
-    SyncStatus,
-    UserDataSyncStoreType
-} from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { IActivityService, IBadge, NumberBadge, ProgressBadge } from '@/vs/workbench/services/activity/common/activity.js';
-import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { IUserDataSyncWorkbenchService } from '@/vs/workbench/services/userDataSync/common/userDataSync.js';
 import { UpdateGlobalActivityBadgeVisibleContext } from '@/vs/workbench/contrib/update/common/update.js';
 
 export const CONTEXT_UPDATE_STATE = new RawContextKey<string>('updateState', StateType.Uninitialized);
@@ -208,180 +193,5 @@ export class UpdateContribution extends Disposable implements IWorkbenchContribu
         CommandsRegistry.registerCommand('_update.state', () => this.updateService.state);
 
         appendUpdateMenuItems(MenuId.GlobalActivity, '7_update');
-    }
-}
-
-export class SwitchProductQualityContribution extends Disposable implements IWorkbenchContribution {
-    static readonly ID = 'workbench.contrib.switchProductQuality';
-
-    constructor(
-        @IProductService private readonly productService: IProductService,
-        @IBrowserWorkbenchEnvironmentService
-        private readonly environmentService: IBrowserWorkbenchEnvironmentService
-    ) {
-        super();
-
-        this.registerGlobalActivityActions();
-    }
-
-    private registerGlobalActivityActions(): void {
-        const quality = this.productService.quality;
-        const productQualityChangeHandler = this.environmentService.options?.productQualityChangeHandler;
-        if (productQualityChangeHandler && (quality === 'stable' || quality === 'insider')) {
-            const newQuality = quality === 'stable' ? 'insider' : 'stable';
-            const commandId = `update.switchQuality.${newQuality}`;
-            const isSwitchingToInsiders = newQuality === 'insider';
-            this._register(
-                registerAction2(
-                    class SwitchQuality extends Action2 {
-                        constructor() {
-                            super({
-                                id: commandId,
-                                title: isSwitchingToInsiders
-                                    ? nls.localize('switchToInsiders', 'Switch to Insiders Version...')
-                                    : nls.localize('switchToStable', 'Switch to Stable Version...'),
-                                precondition: IsWebContext,
-                                menu: { id: MenuId.GlobalActivity, when: IsWebContext, group: '7_update' }
-                            });
-                        }
-
-                        async run(accessor: ServicesAccessor): Promise<void> {
-                            const dialogService = accessor.get(IDialogService);
-                            const userDataSyncEnablementService = accessor.get(IUserDataSyncEnablementService);
-                            const userDataSyncStoreManagementService = accessor.get(
-                                IUserDataSyncStoreManagementService
-                            );
-                            const storageService = accessor.get(IStorageService);
-                            const userDataSyncWorkbenchService = accessor.get(IUserDataSyncWorkbenchService);
-                            const userDataSyncService = accessor.get(IUserDataSyncService);
-                            const notificationService = accessor.get(INotificationService);
-
-                            try {
-                                const selectSettingsSyncServiceDialogShownKey =
-                                    'switchQuality.selectSettingsSyncServiceDialogShown';
-                                const userDataSyncStore = userDataSyncStoreManagementService.userDataSyncStore;
-                                let userDataSyncStoreType: UserDataSyncStoreType | undefined;
-                                if (
-                                    userDataSyncStore &&
-                                    isSwitchingToInsiders &&
-                                    userDataSyncEnablementService.isEnabled() &&
-                                    !storageService.getBoolean(
-                                        selectSettingsSyncServiceDialogShownKey,
-                                        StorageScope.APPLICATION,
-                                        false
-                                    )
-                                ) {
-                                    userDataSyncStoreType = await this.selectSettingsSyncService(dialogService);
-                                    if (!userDataSyncStoreType) {
-                                        return;
-                                    }
-                                    storageService.store(
-                                        selectSettingsSyncServiceDialogShownKey,
-                                        true,
-                                        StorageScope.APPLICATION,
-                                        StorageTarget.USER
-                                    );
-                                    if (userDataSyncStoreType === 'stable') {
-                                        // Update the stable service type in the current window, so that it uses stable service after switched to insiders version (after reload).
-                                        await userDataSyncStoreManagementService.switch(userDataSyncStoreType);
-                                    }
-                                }
-
-                                const res = await dialogService.confirm({
-                                    type: 'info',
-                                    message: nls.localize(
-                                        'relaunchMessage',
-                                        'Changing the version requires a reload to take effect'
-                                    ),
-                                    detail:
-                                        newQuality === 'insider'
-                                            ? nls.localize(
-                                                  'relaunchDetailInsiders',
-                                                  'Press the reload button to switch to the Insiders version of VS Code.'
-                                              )
-                                            : nls.localize(
-                                                  'relaunchDetailStable',
-                                                  'Press the reload button to switch to the Stable version of VS Code.'
-                                              ),
-                                    primaryButton: nls.localize(
-                                        { key: 'reload', comment: ['&& denotes a mnemonic'] },
-                                        '&&Reload'
-                                    )
-                                });
-
-                                if (res.confirmed) {
-                                    const promises: Promise<unknown>[] = [];
-
-                                    // If sync is happening wait until it is finished before reload
-                                    if (userDataSyncService.status === SyncStatus.Syncing) {
-                                        promises.push(
-                                            Event.toPromise(
-                                                Event.filter(
-                                                    userDataSyncService.onDidChangeStatus,
-                                                    (status) => status !== SyncStatus.Syncing
-                                                )
-                                            )
-                                        );
-                                    }
-
-                                    // If user chose the sync service then synchronise the store type option in insiders service, so that other clients using insiders service are also updated.
-                                    if (isSwitchingToInsiders && userDataSyncStoreType) {
-                                        promises.push(userDataSyncWorkbenchService.synchroniseUserDataSyncStoreType());
-                                    }
-
-                                    await Promises.settled(promises);
-
-                                    productQualityChangeHandler(newQuality);
-                                } else {
-                                    // Reset
-                                    if (userDataSyncStoreType) {
-                                        storageService.remove(
-                                            selectSettingsSyncServiceDialogShownKey,
-                                            StorageScope.APPLICATION
-                                        );
-                                    }
-                                }
-                            } catch (error) {
-                                notificationService.error(error instanceof Error ? error : String(error));
-                            }
-                        }
-
-                        private async selectSettingsSyncService(
-                            dialogService: IDialogService
-                        ): Promise<UserDataSyncStoreType | undefined> {
-                            const { result } = await dialogService.prompt<UserDataSyncStoreType>({
-                                type: Severity.Info,
-                                message: nls.localize(
-                                    'selectSyncService.message',
-                                    'Choose the settings sync service to use after changing the version'
-                                ),
-                                detail: nls.localize(
-                                    'selectSyncService.detail',
-                                    'The Insiders version of VS Code will synchronize your settings, keybindings, extensions and UI State using separate insiders settings sync service by default.'
-                                ),
-                                buttons: [
-                                    {
-                                        label: nls.localize(
-                                            { key: 'use insiders', comment: ['&& denotes a mnemonic'] },
-                                            '&&Insiders'
-                                        ),
-                                        run: () => 'insiders'
-                                    },
-                                    {
-                                        label: nls.localize(
-                                            { key: 'use stable', comment: ['&& denotes a mnemonic'] },
-                                            '&&Stable (current)'
-                                        ),
-                                        run: () => 'stable'
-                                    }
-                                ],
-                                cancelButton: true
-                            });
-                            return result;
-                        }
-                    }
-                )
-            );
-        }
     }
 }

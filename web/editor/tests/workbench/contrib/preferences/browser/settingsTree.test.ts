@@ -40,7 +40,6 @@ import {
 import { Registry } from '@/vs/platform/registry/common/platform.js';
 import { AgentSandboxSettingId } from '@/vs/platform/sandbox/common/settings.js';
 import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
-import { IUserDataSyncEnablementService } from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 import { SettingsTarget } from '@/vs/workbench/contrib/preferences/browser/preferencesWidgets.js';
 import {
@@ -191,7 +190,6 @@ suite('SettingsTree renderer', () => {
                 IManagedSettingsPresentationService,
                 store.add(instantiationService.createInstance(ManagedSettingsPresentationService))
             );
-            instantiationService.stub(IUserDataSyncEnablementService, { isEnabled: () => false });
             const contextMenuService = new (class extends TestContextMenuService {
                 delegate: Parameters<IContextMenuService['showContextMenu']>[0] | undefined;
                 override showContextMenu(delegate: Parameters<IContextMenuService['showContextMenu']>[0]): void {
@@ -349,7 +347,6 @@ suite('SettingsTree renderer', () => {
                 IManagedSettingsPresentationService,
                 store.add(instantiationService.createInstance(ManagedSettingsPresentationService))
             );
-            instantiationService.stub(IUserDataSyncEnablementService, { isEnabled: () => false });
             const model = store.add(
                 instantiationService.createInstance(
                     SettingsTreeModel,
@@ -445,7 +442,6 @@ suite('SettingsTree renderer', () => {
                 IManagedSettingsPresentationService,
                 store.add(instantiationService.createInstance(ManagedSettingsPresentationService))
             );
-            instantiationService.stub(IUserDataSyncEnablementService, { isEnabled: () => false });
             const model = store.add(
                 instantiationService.createInstance(
                     SettingsTreeModel,
