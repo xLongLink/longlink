@@ -46,8 +46,6 @@ import {
     IWorkbenchConfigurationService,
     LAUNCH_CONFIGURATION_KEY,
     MCP_CONFIGURATION_KEY,
-    TASKS_CONFIGURATION_KEY,
-    TASKS_DEFAULT,
     USER_STANDALONE_CONFIGURATIONS,
     WORKSPACE_STANDALONE_CONFIGURATIONS
 } from '@/vs/workbench/services/configuration/common/configuration.js';
@@ -405,13 +403,11 @@ export class ConfigurationEditing {
         operation: IConfigurationEditOperation
     ): void {
         const openStandAloneConfigurationActionLabel =
-            operation.workspaceStandAloneConfigurationKey === TASKS_CONFIGURATION_KEY
-                ? nls.localize('openTasksConfiguration', 'Open Tasks Configuration')
-                : operation.workspaceStandAloneConfigurationKey === LAUNCH_CONFIGURATION_KEY
-                  ? nls.localize('openLaunchConfiguration', 'Open Launch Configuration')
-                  : operation.workspaceStandAloneConfigurationKey === MCP_CONFIGURATION_KEY
-                    ? nls.localize('openMcpConfiguration', 'Open MCP Configuration')
-                    : null;
+            operation.workspaceStandAloneConfigurationKey === LAUNCH_CONFIGURATION_KEY
+                ? nls.localize('openLaunchConfiguration', 'Open Launch Configuration')
+                : operation.workspaceStandAloneConfigurationKey === MCP_CONFIGURATION_KEY
+                  ? nls.localize('openMcpConfiguration', 'Open MCP Configuration')
+                  : null;
         if (openStandAloneConfigurationActionLabel) {
             this.notificationService.prompt(Severity.Error, error.message, [
                 { label: openStandAloneConfigurationActionLabel, run: () => this.openFile(operation.resource!) }
@@ -429,11 +425,9 @@ export class ConfigurationEditing {
         scopes: IConfigurationUpdateOverrides | undefined
     ): void {
         const openStandAloneConfigurationActionLabel =
-            operation.workspaceStandAloneConfigurationKey === TASKS_CONFIGURATION_KEY
-                ? nls.localize('openTasksConfiguration', 'Open Tasks Configuration')
-                : operation.workspaceStandAloneConfigurationKey === LAUNCH_CONFIGURATION_KEY
-                  ? nls.localize('openLaunchConfiguration', 'Open Launch Configuration')
-                  : null;
+            operation.workspaceStandAloneConfigurationKey === LAUNCH_CONFIGURATION_KEY
+                ? nls.localize('openLaunchConfiguration', 'Open Launch Configuration')
+                : null;
         if (openStandAloneConfigurationActionLabel) {
             this.notificationService.prompt(Severity.Error, error.message, [
                 {
@@ -599,12 +593,6 @@ export class ConfigurationEditing {
 
             // User issues
             case ConfigurationEditingErrorCode.ERROR_INVALID_CONFIGURATION: {
-                if (operation.workspaceStandAloneConfigurationKey === TASKS_CONFIGURATION_KEY) {
-                    return nls.localize(
-                        'errorInvalidTaskConfiguration',
-                        'Unable to write into the tasks configuration file. Please open it to correct errors/warnings in it and try again.'
-                    );
-                }
                 if (operation.workspaceStandAloneConfigurationKey === LAUNCH_CONFIGURATION_KEY) {
                     return nls.localize(
                         'errorInvalidLaunchConfiguration',
@@ -657,12 +645,6 @@ export class ConfigurationEditing {
                 }
             }
             case ConfigurationEditingErrorCode.ERROR_CONFIGURATION_FILE_DIRTY: {
-                if (operation.workspaceStandAloneConfigurationKey === TASKS_CONFIGURATION_KEY) {
-                    return nls.localize(
-                        'errorTasksConfigurationFileDirty',
-                        'Unable to write into tasks configuration file because the file has unsaved changes. Please save it first and then try again.'
-                    );
-                }
                 if (operation.workspaceStandAloneConfigurationKey === LAUNCH_CONFIGURATION_KEY) {
                     return nls.localize(
                         'errorLaunchConfigurationFileDirty',
@@ -721,12 +703,6 @@ export class ConfigurationEditing {
                     this.stringifyTarget(target)
                 );
             case ConfigurationEditingErrorCode.ERROR_CONFIGURATION_FILE_MODIFIED_SINCE:
-                if (operation.workspaceStandAloneConfigurationKey === TASKS_CONFIGURATION_KEY) {
-                    return nls.localize(
-                        'errorTasksConfigurationFileModifiedSince',
-                        'Unable to write into tasks configuration file because the content of the file is newer.'
-                    );
-                }
                 if (operation.workspaceStandAloneConfigurationKey === LAUNCH_CONFIGURATION_KEY) {
                     return nls.localize(
                         'errorLaunchConfigurationFileModifiedSince',
@@ -793,8 +769,6 @@ export class ConfigurationEditing {
             basename.length - this.uriIdentityService.extUri.extname(resource).length
         );
         switch (configurationValue) {
-            case TASKS_CONFIGURATION_KEY:
-                return TASKS_DEFAULT;
             default:
                 return '{}';
         }
@@ -840,7 +814,7 @@ export class ConfigurationEditing {
 
         /**
          * Key to update must be a known setting from the registry unless
-         * 	- the key is standalone configuration (eg: tasks, debug)
+         * 	- the key is standalone configuration (eg: debug)
          * 	- the key is an override identifier
          * 	- the operation is to delete the key
          */
@@ -862,7 +836,6 @@ export class ConfigurationEditing {
         if (operation.workspaceStandAloneConfigurationKey) {
             // Global launches are not supported
             if (
-                operation.workspaceStandAloneConfigurationKey !== TASKS_CONFIGURATION_KEY &&
                 operation.workspaceStandAloneConfigurationKey !== MCP_CONFIGURATION_KEY &&
                 (target === EditableConfigurationTarget.USER_LOCAL ||
                     target === EditableConfigurationTarget.USER_REMOTE)
@@ -1082,9 +1055,6 @@ export class ConfigurationEditing {
         _scope: ConfigurationScope | undefined
     ): URI | null {
         if (target === EditableConfigurationTarget.USER_LOCAL) {
-            if (key === TASKS_CONFIGURATION_KEY) {
-                return this.userDataProfileService.currentProfile.tasksResource;
-            }
             if (key === MCP_CONFIGURATION_KEY) {
                 return this.userDataProfileService.currentProfile.mcpResource;
             } else {

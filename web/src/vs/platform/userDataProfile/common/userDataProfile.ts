@@ -35,7 +35,6 @@ const AGENTS_WINDOW_PROFILE_FLAGS: UseDefaultProfileFlags = {
     prompts: true,
     mcp: true,
     languageModels: true,
-    tasks: true,
     extensions: true
 };
 
@@ -43,7 +42,6 @@ export const enum ProfileResourceType {
     Settings = 'settings',
     Keybindings = 'keybindings',
     Prompts = 'prompts',
-    Tasks = 'tasks',
     Extensions = 'extensions',
     GlobalState = 'globalState',
     Mcp = 'mcp',
@@ -67,7 +65,6 @@ export interface IUserDataProfile {
     readonly globalStorageHome: URI;
     readonly settingsResource: URI;
     readonly keybindingsResource: URI;
-    readonly tasksResource: URI;
     readonly promptsHome: URI;
     readonly extensionsResource: URI;
     readonly mcpResource: URI;
@@ -94,7 +91,6 @@ export function isUserDataProfile(thing: unknown): thing is IUserDataProfile {
         URI.isUri(candidate.globalStorageHome) &&
         URI.isUri(candidate.settingsResource) &&
         URI.isUri(candidate.keybindingsResource) &&
-        URI.isUri(candidate.tasksResource) &&
         URI.isUri(candidate.promptsHome) &&
         URI.isUri(candidate.extensionsResource) &&
         URI.isUri(candidate.mcpResource) &&
@@ -181,7 +177,6 @@ export function reviveProfile(profile: UriDto<IUserDataProfile>, scheme: string)
         globalStorageHome: URI.revive(profile.globalStorageHome).with({ scheme }),
         settingsResource: URI.revive(profile.settingsResource).with({ scheme }),
         keybindingsResource: URI.revive(profile.keybindingsResource).with({ scheme }),
-        tasksResource: URI.revive(profile.tasksResource).with({ scheme }),
         promptsHome: URI.revive(profile.promptsHome).with({ scheme }),
         extensionsResource: URI.revive(profile.extensionsResource).with({ scheme }),
         mcpResource: URI.revive(profile.mcpResource).with({ scheme }),
@@ -223,10 +218,6 @@ export function toUserDataProfile(
             defaultProfile && options?.useDefaultFlags?.keybindings
                 ? defaultProfile.keybindingsResource
                 : joinPath(location, 'keybindings.json'),
-        tasksResource:
-            defaultProfile && options?.useDefaultFlags?.tasks
-                ? defaultProfile.tasksResource
-                : joinPath(location, 'tasks.json'),
         promptsHome:
             defaultProfile && options?.useDefaultFlags?.prompts
                 ? defaultProfile.promptsHome

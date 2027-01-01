@@ -292,7 +292,6 @@ export class WorkspaceService
         this.localUserConfiguration = this._register(
             new UserConfiguration(
                 userDataProfileService.currentProfile.settingsResource,
-                userDataProfileService.currentProfile.tasksResource,
                 userDataProfileService.currentProfile.mcpResource,
                 { scopes: getLocalUserConfigurationScopes(userDataProfileService.currentProfile, !!remoteAuthority) },
                 fileService,
@@ -1182,8 +1181,7 @@ export class WorkspaceService
             }
         }
 
-        if (!this.localUserConfiguration.hasTasksLoaded) {
-            // Reload local user configuration again to load user tasks
+        if (!this.localUserConfiguration.hasMcpConfigurationLoaded) {
             this._register(
                 runWhenWindowIdle(
                     mainWindow,
@@ -1399,7 +1397,6 @@ export class WorkspaceService
                 promises.push(
                     this.localUserConfiguration.reset(
                         e.profile.settingsResource,
-                        e.profile.tasksResource,
                         e.profile.mcpResource,
                         { scopes: getLocalUserConfigurationScopes(e.profile, !!this.remoteUserConfiguration) }
                     )

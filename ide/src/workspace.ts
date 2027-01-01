@@ -208,7 +208,7 @@ export function createWorkspace(root: string, notify?: (change: FileChange) => v
             if (basename(target) !== '.vscode') return { error: 'Invalid configuration folder.' };
             if (!lstatSync(target, { throwIfNoEntry: false })?.isDirectory()) return { configuration };
             const entries = list(path, target);
-            for (const key of ['settings', 'tasks', 'launch', 'mcp']) {
+            for (const key of ['settings', 'launch', 'mcp']) {
                 const name = `${key}.json`;
                 if (!entries.some(entry => entry.name === name && entry.isFile())) continue;
                 const file = resolvePath(`${path}/${name}`);

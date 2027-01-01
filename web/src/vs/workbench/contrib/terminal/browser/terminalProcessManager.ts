@@ -42,7 +42,6 @@ import {
     IProcessProperty,
     IProcessPropertyMap,
     IProcessReadyEvent,
-    IReconnectionProperties,
     IShellLaunchConfig,
     ITerminalBackend,
     ITerminalChildProcess,
@@ -59,7 +58,6 @@ import { shouldUseEnvironmentVariableCollection } from '@/vs/platform/terminal/c
 import { TerminalRecorder } from '@/vs/platform/terminal/common/terminalRecorder.js';
 import { formatMessageForTerminal } from '@/vs/platform/terminal/common/terminalStrings.js';
 import { IWorkspaceContextService, IWorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
-import { IWorkspaceTrustManagementService } from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import { IConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
@@ -67,8 +65,6 @@ import { IHistoryService } from '@/vs/workbench/services/history/common/history.
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
 import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
-import { TaskSettingId } from '@/vs/workbench/contrib/tasks/common/tasks.js';
-import { assertTaskWorkspaceTrust, TaskWorkspaceTrustError } from '@/vs/workbench/contrib/tasks/common/taskSystem.js';
 import { IEnvironmentVariableInfo, IEnvironmentVariableService } from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';
 import {
     IBeforeProcessDataEvent,
@@ -169,20 +165,13 @@ export class TerminalProcessManager extends Disposable implements ITerminalProce
         return this._process?.id;
     }
     get shouldPersist(): boolean {
-        return !!this.reconnectionProperties || (this._process ? this._process.shouldPersist : false);
+        return this._process?.shouldPersist ?? false;
     }
     get hasWrittenData(): boolean {
         return this._hasWrittenData;
     }
     get hasChildProcesses(): boolean {
         return this._hasChildProcesses;
-    }
-    get reconnectionProperties(): IReconnectionProperties | undefined {
-        return (
-            this._shellLaunchConfig?.attachPersistentProcess?.reconnectionProperties ||
-            this._shellLaunchConfig?.reconnectionProperties ||
-            undefined
-        );
     }
     get extEnvironmentVariableCollection(): IMergedEnvironmentVariableCollection | undefined {
         return this._extEnvironmentVariableCollection;
@@ -230,8 +219,6 @@ export class TerminalProcessManager extends Disposable implements ITerminalProce
         private readonly _accessibilityService: IAccessibilityService,
         @ITerminalService private readonly _terminalService: ITerminalService,
         @IHostService private readonly _hostService: IHostService,
-        @IWorkspaceTrustManagementService
-        private readonly _workspaceTrustManagementService: IWorkspaceTrustManagementService
     ) {
         super();
         this._cwdWorkspaceFolder = terminalEnvironment.getWorkspaceForTerminal(
@@ -339,23 +326,6 @@ export class TerminalProcessManager extends Disposable implements ITerminalProce
         rows: number,
         reset: boolean = true
     ): Promise<ITerminalLaunchError | ITerminalLaunchResult | undefined> {
-        try {
-            return await this._createProcess(shellLaunchConfig, cols, rows, reset);
-        } catch (error) {
-            if (error instanceof TaskWorkspaceTrustError) {
-                this._logService.warn(error.message);
-                return { message: error.message };
-            }
-            throw error;
-        }
-    }
-
-    private async _createProcess(
-        shellLaunchConfig: IShellLaunchConfig,
-        cols: number,
-        rows: number,
-        reset: boolean = true
-    ): Promise<ITerminalLaunchError | ITerminalLaunchResult | undefined> {
         this._shellLaunchConfig = shellLaunchConfig;
         this._dimensions.cols = cols;
         this._dimensions.rows = rows;
@@ -402,9 +372,7 @@ export class TerminalProcessManager extends Disposable implements ITerminalProce
                 this.os = remoteEnv.os;
 
                 const shouldPersist =
-                    ((this._configurationService.getValue(TaskSettingId.Reconnection) &&
-                        shellLaunchConfig.reconnectionProperties) ||
-                        !shellLaunchConfig.isFeatureTerminal) &&
+                    !shellLaunchConfig.isFeatureTerminal &&
                     this._terminalConfigurationService.config.enablePersistentSessions &&
                     !shellLaunchConfig.isTransient;
                 if (shellLaunchConfig.attachPersistentProcess) {
@@ -453,9 +421,6 @@ export class TerminalProcessManager extends Disposable implements ITerminalProce
                         isScreenReaderOptimized: this._accessibilityService.isScreenReaderOptimized()
                     };
                     try {
-                        if (shellLaunchConfig.type === 'Task') {
-                            assertTaskWorkspaceTrust(this._workspaceTrustManagementService);
-                        }
                         newProcess = await backend.createProcess(
                             shellLaunchConfig,
                             '', // TODO: Fix cwd
@@ -524,16 +489,6 @@ export class TerminalProcessManager extends Disposable implements ITerminalProce
         if (this._isDisposed) {
             await this._releaseProcessBeforeStart(newProcess, isLiveAttachment);
             return undefined;
-        }
-
-        // No awaits between this check and start(), so cancellation cannot dispose a live attachment.
-        if (shellLaunchConfig.type === 'Task') {
-            try {
-                assertTaskWorkspaceTrust(this._workspaceTrustManagementService);
-            } catch (error) {
-                await this._releaseProcessBeforeStart(newProcess, isLiveAttachment);
-                throw error;
-            }
         }
 
         this._process = newProcess;
@@ -787,14 +742,9 @@ export class TerminalProcessManager extends Disposable implements ITerminalProce
             isScreenReaderOptimized: this._accessibilityService.isScreenReaderOptimized()
         };
         const shouldPersist =
-            ((this._configurationService.getValue(TaskSettingId.Reconnection) &&
-                shellLaunchConfig.reconnectionProperties) ||
-                !shellLaunchConfig.isFeatureTerminal) &&
+            !shellLaunchConfig.isFeatureTerminal &&
             this._terminalConfigurationService.config.enablePersistentSessions &&
             !shellLaunchConfig.isTransient;
-        if (shellLaunchConfig.type === 'Task') {
-            assertTaskWorkspaceTrust(this._workspaceTrustManagementService);
-        }
         return await backend.createProcess(
             shellLaunchConfig,
             initialCwd,
@@ -839,12 +789,7 @@ export class TerminalProcessManager extends Disposable implements ITerminalProce
                 this._ptyResponsiveListener?.dispose();
                 this._ptyResponsiveListener = undefined;
                 if (this._shellLaunchConfig) {
-                    if (this._shellLaunchConfig.isFeatureTerminal && !this.reconnectionProperties) {
-                        // Indicate the process is exited (and gone forever) only for feature terminals
-                        // so they can react to the exit, this is particularly important for tasks so
-                        // that it knows that the process is not still active. Note that this is not
-                        // done for regular terminals because otherwise the terminal instance would be
-                        // disposed.
+                    if (this._shellLaunchConfig.isFeatureTerminal) {
                         this._onExit(-1);
                     } else {
                         // For normal terminals write a message indicating what happened and relaunch

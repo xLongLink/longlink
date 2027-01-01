@@ -563,24 +563,6 @@ suite('Workbench - TerminalInstance', () => {
             instance.dispose();
         });
 
-        test('reusing a task terminal after a failed exit reports the next exit', async () => {
-            const service = store.add(new TestTerminalInstanceService());
-            const instance = await createTerminalInstance(service, undefined, { type: 'Task' });
-            await service.started.promise;
-            const exits: unknown[] = [];
-            store.add(instance.onExit((e) => exits.push(e)));
-            const exitProcess = (code: number) => {
-                const exited = Event.toPromise(instance.onExit);
-                service.child.exit.fire(code);
-                return exited;
-            };
-            await exitProcess(1);
-            await instance.reuseTerminal({ type: 'Task' });
-            await exitProcess(2);
-
-            deepStrictEqual({ exits, isDisposed: instance.isDisposed }, { exits: [1, 2], isDisposed: false });
-        });
-
         test('should not create a process when workspace trust is denied', async () => {
             const terminalInstanceService = store.add(new TestTerminalInstanceService());
             let resolveTrust!: (trusted: boolean) => void;
@@ -624,26 +606,6 @@ suite('Workbench - TerminalInstance', () => {
 
             ok(exitResult && typeof exitResult === 'object' && typeof exitResult.message === 'string');
             strictEqual(terminalInstanceService.createProcessCount, 0);
-        });
-
-        test('should preserve title for task terminals', async () => {
-            const instantiationService = createTerminalInstantiationService();
-            const taskTerminal = store.add(
-                instantiationService.createInstance(TerminalInstance, terminalShellTypeContextKey, {
-                    type: 'Task',
-                    name: 'Test Task Name'
-                })
-            );
-
-            // Simulate setting the title via API (as the task system would do)
-            await taskTerminal.rename('Test Task Name');
-            strictEqual(taskTerminal.title, 'Test Task Name');
-
-            // Simulate a process title change (which happens when task completes)
-            await taskTerminal.rename('some-process-name', TitleEventSource.Process);
-
-            // Verify that the task name is preserved
-            strictEqual(taskTerminal.title, 'Test Task Name', 'Task terminal should preserve API-set title');
         });
 
         test('should only load the line data event addon once when listeners are re-added', async () => {
@@ -1355,20 +1317,6 @@ suite('Workbench - TerminalInstance', () => {
             strictEqual(terminalLabelComputer.title, 'zsh');
             strictEqual(terminalLabelComputer.description, '');
         });
-        test('should resolve task', () => {
-            const terminalLabelComputer = createLabelComputer({
-                terminal: {
-                    integrated: {
-                        tabs: { separator: ' ~ ', title: '${process}${separator}${task}', description: '${task}' }
-                    }
-                }
-            });
-            terminalLabelComputer.refreshLabel(
-                createInstance({ capabilities, processName: 'zsh', shellLaunchConfig: { type: 'Task' } })
-            );
-            strictEqual(terminalLabelComputer.title, 'zsh ~ Task');
-            strictEqual(terminalLabelComputer.description, 'Task');
-        });
         test('should resolve separator', () => {
             const terminalLabelComputer = createLabelComputer({
                 terminal: {
@@ -1376,7 +1324,7 @@ suite('Workbench - TerminalInstance', () => {
                 }
             });
             terminalLabelComputer.refreshLabel(
-                createInstance({ capabilities, processName: 'zsh', shellLaunchConfig: { type: 'Task' } })
+                createInstance({ capabilities, processName: 'zsh' })
             );
             strictEqual(terminalLabelComputer.title, 'zsh');
             strictEqual(terminalLabelComputer.description, '');

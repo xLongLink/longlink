@@ -14,7 +14,6 @@ export const terminalStrings = {
     doNotShowAgain: localize('doNotShowAgain', 'Do Not Show Again'),
     currentSessionCategory: localize('currentSessionCategory', 'current session'),
     previousSessionCategory: localize('previousSessionCategory', 'previous session'),
-    typeTask: localize('task', 'Task'),
     typeLocal: localize('local', 'Local'),
     actionCategory: localize2('terminalCategory', 'Terminal'),
     focus: localize2('workbench.action.terminal.focus', 'Focus Terminal'),

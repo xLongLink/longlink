@@ -11,7 +11,6 @@ import { Emitter, Event } from '@/vs/base/common/event.js';
 import { Schemas } from '@/vs/base/common/network.js';
 import { getCaseInsensitive } from '@/vs/base/common/objects.js';
 import { type IProcessEnvironment, isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
-import { hasKey } from '@/vs/base/common/types.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
@@ -35,7 +34,6 @@ import {
     TitleEventSource
 } from '@/vs/platform/terminal/common/terminal.js';
 import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
-import { IWorkspaceTrustManagementService } from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import { ITerminalInstanceService, ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import { TerminalProcessManager } from '@/vs/workbench/contrib/terminal/browser/terminalProcessManager.js';
@@ -189,221 +187,86 @@ suite('Workbench - TerminalProcessManager', () => {
         );
     }
 
-    for (const remote of [false, true]) {
-        test(`revalidates task trust after ${remote ? 'remote' : 'local'} environment preparation without restricting ordinary terminals`, async () => {
-            const trust = instantiationService.get(IWorkspaceTrustManagementService);
+    for (const attachment of ['new', 'live', 'live with revival lookup', 'revived', 'unstarted'] as const) {
+        test(`releases a local ${attachment} process safely after disposal`, async () => {
             const entered = new DeferredPromise<void>();
             const pending = new DeferredPromise<void>();
+            const calls: string[] = [];
+            const allocations = new Set([1]);
+            const isLiveAttachment = attachment === 'live' || attachment === 'live with revival lookup';
+            const child = Object.assign(new TestTerminalChildProcess(true), {
+                isRevived: attachment === 'revived',
+                detach() {
+                    return asPromise(() => {
+                        calls.push('detach');
+                    });
+                },
+                shutdown(immediate: boolean) {
+                    calls.push(`shutdown ${immediate}`);
+                    allocations.delete(1);
+                },
+                start() {
+                    return asPromise(() => {
+                        calls.push('start');
+                        return undefined;
+                    });
+                }
+            });
             const backend = await terminalInstanceService.getBackend();
-            backend.getShellEnvironment = async () => {
+            const attach = async () => {
                 await entered.complete();
                 await pending.p;
-                return {};
+                return child;
             };
+            backend.attachToProcess = attach;
+            backend.attachToRevivedProcess = attach;
+            backend.createProcess = attach;
             instantiationService.stub(ITerminalInstanceService, { getBackend: () => Promise.resolve(backend) });
-            if (remote) {
-                instantiationService.stub(IRemoteAgentService, {
-                    getEnvironment: () =>
-                        asPromise(() =>
-                            upcastPartial<IRemoteAgentEnvironment>({
-                                os: OperatingSystem.Linux,
-                                userHome: URI.file('/home/test')
-                            })
-                        )
-                });
-            }
-            const taskManager = store.add(
+            const processManager = store.add(
                 instantiationService.createInstance(
                     TerminalProcessManager,
                     2,
-                    remote
-                        ? URI.from({ scheme: Schemas.vscodeRemote, authority: 'test-remote', path: '/workspace' })
-                        : undefined,
+                    undefined,
                     undefined,
                     undefined
                 )
             );
-            const execution = taskManager.createProcess({ type: 'Task', isFeatureTerminal: true }, 80, 24, false);
-            await entered.p;
-            await trust.setWorkspaceTrust(false);
-            await pending.complete();
-            const result = await execution;
-            ok(
-                result && hasKey(result, { message: true }) && result.message.includes('workspace is no longer trusted')
+            const execution = processManager.createProcess(
+                {
+                    attachPersistentProcess:
+                        attachment === 'new'
+                            ? undefined
+                            : {
+                                  id: 1,
+                                  pid: attachment === 'unstarted' ? -1 : 123,
+                                  findRevivedId:
+                                      attachment === 'revived' || attachment === 'live with revival lookup',
+                                  title: 'terminal',
+                                  titleSource: TitleEventSource.Process,
+                                  cwd: '',
+                                  shellIntegrationNonce: ''
+                              }
+                },
+                80,
+                24,
+                false
             );
-            const taskLaunches = terminalInstanceService.createdProcesses.length;
-            await taskManager.createProcess({}, 80, 24, false);
+            await entered.p;
+            processManager.dispose();
+            await pending.complete();
+            await execution;
             deepStrictEqual(
-                { taskLaunches, ordinaryLaunches: terminalInstanceService.createdProcesses.length },
-                { taskLaunches: 0, ordinaryLaunches: 1 }
+                {
+                    calls,
+                    allocations: [...allocations]
+                },
+                {
+                    calls: [isLiveAttachment ? 'detach' : 'shutdown false'],
+                    allocations: isLiveAttachment ? [1] : []
+                }
             );
         });
     }
-
-    test('shuts down an unstarted task process when trust is revoked while the backend prepares it', async () => {
-        const trust = instantiationService.get(IWorkspaceTrustManagementService);
-        const entered = new DeferredPromise<void>();
-        const pending = new DeferredPromise<void>();
-        const backend = await terminalInstanceService.getBackend();
-        const createProcess = backend.createProcess.bind(backend);
-        backend.createProcess = async (...args) => {
-            const child = await createProcess(...args);
-            await entered.complete();
-            await pending.p;
-            return child;
-        };
-        instantiationService.stub(ITerminalInstanceService, { getBackend: () => Promise.resolve(backend) });
-        const taskManager = store.add(
-            instantiationService.createInstance(TerminalProcessManager, 2, undefined, undefined, undefined)
-        );
-        const execution = taskManager.createProcess({ type: 'Task', isFeatureTerminal: true }, 80, 24, false);
-        await entered.p;
-        const child = terminalInstanceService.createdProcesses[0];
-        const shutdownCalls: boolean[] = [];
-        child.shutdown = (immediate) => shutdownCalls.push(immediate);
-        await trust.setWorkspaceTrust(false);
-        await pending.complete();
-        const result = await execution;
-        deepStrictEqual(
-            {
-                cancelled:
-                    result &&
-                    hasKey(result, { message: true }) &&
-                    result.message.includes('workspace is no longer trusted'),
-                startCalls: child.calls.filter((call) => call === 'start'),
-                shutdownCalls
-            },
-            { cancelled: true, startCalls: [], shutdownCalls: [false] }
-        );
-    });
-
-    for (const attachment of ['new', 'live', 'live with revival lookup', 'revived', 'unstarted'] as const) {
-        for (const cancellation of ['trust', 'disposal'] as const) {
-            test(`releases a local ${attachment} process safely after ${cancellation}`, async () => {
-                const trust = instantiationService.get(IWorkspaceTrustManagementService);
-                const entered = new DeferredPromise<void>();
-                const pending = new DeferredPromise<void>();
-                const calls: string[] = [];
-                const allocations = new Set([1]);
-                const isLiveAttachment = attachment === 'live' || attachment === 'live with revival lookup';
-                const child = Object.assign(new TestTerminalChildProcess(true), {
-                    isRevived: attachment === 'revived',
-                    detach() {
-                        return asPromise(() => {
-                            calls.push('detach');
-                        });
-                    },
-                    shutdown(immediate: boolean) {
-                        calls.push(`shutdown ${immediate}`);
-                        allocations.delete(1);
-                    },
-                    start() {
-                        return asPromise(() => {
-                            calls.push('start');
-                            return undefined;
-                        });
-                    }
-                });
-                const backend = await terminalInstanceService.getBackend();
-                const attach = async () => {
-                    await entered.complete();
-                    await pending.p;
-                    return child;
-                };
-                backend.attachToProcess = attach;
-                backend.attachToRevivedProcess = attach;
-                backend.createProcess = attach;
-                instantiationService.stub(ITerminalInstanceService, { getBackend: () => Promise.resolve(backend) });
-                const taskManager = store.add(
-                    instantiationService.createInstance(
-                        TerminalProcessManager,
-                        2,
-                        undefined,
-                        undefined,
-                        undefined
-                    )
-                );
-                const execution = taskManager.createProcess(
-                    {
-                        type: 'Task',
-                        attachPersistentProcess:
-                            attachment === 'new'
-                                ? undefined
-                                : {
-                                      id: 1,
-                                      pid:
-                                          attachment === 'unstarted' || (remote && attachment === 'revived')
-                                              ? -1
-                                              : 123,
-                                      findRevivedId:
-                                          attachment === 'revived' || attachment === 'live with revival lookup',
-                                      title: 'task',
-                                      titleSource: TitleEventSource.Process,
-                                      cwd: '',
-                                      shellIntegrationNonce: ''
-                                  }
-                    },
-                    80,
-                    24,
-                    false
-                );
-                await entered.p;
-                if (cancellation === 'trust') {
-                    await trust.setWorkspaceTrust(false);
-                } else {
-                    taskManager.dispose();
-                }
-                await pending.complete();
-                const result = await execution;
-                taskManager.dispose();
-                deepStrictEqual(
-                    {
-                        cancelled: !!(
-                            result &&
-                            hasKey(result, { message: true }) &&
-                            result.message.includes('workspace is no longer trusted')
-                        ),
-                        calls,
-                        allocations: [...allocations]
-                    },
-                    {
-                        cancelled: cancellation === 'trust',
-                        calls: [isLiveAttachment ? 'detach' : 'shutdown false'],
-                        allocations: isLiveAttachment ? [1] : []
-                    }
-                );
-            });
-        }
-    }
-
-    test('does not start a custom task terminal after trust is revoked', async () => {
-        const trust = instantiationService.get(IWorkspaceTrustManagementService);
-        const child = new TestTerminalChildProcess(false);
-        const trustChanges: Promise<void>[] = [];
-        const result = await manager.createProcess(
-            {
-                type: 'Task',
-                customPtyImplementation: () => {
-                    trustChanges.push(trust.setWorkspaceTrust(false));
-                    return child;
-                }
-            },
-            80,
-            24,
-            false
-        );
-        await Promise.all(trustChanges);
-        deepStrictEqual(
-            {
-                cancelled:
-                    result &&
-                    hasKey(result, { message: true }) &&
-                    result.message.includes('workspace is no longer trusted'),
-                startCalls: child.calls.filter((call) => call === 'start')
-            },
-            { cancelled: true, startCalls: [] }
-        );
-    });
 
     test('does not apply or serialize PATH from a different terminal host while retaining non-PATH variables', async () => {
         setCollection('foreign.extension', {
@@ -643,7 +506,7 @@ suite('Workbench - TerminalProcessManager', () => {
                 strictEqual(p, undefined);
                 strictEqual(manager.shouldPersist, true);
             });
-            test('task terminal should not persist', async () => {
+            test('feature terminal should not persist', async () => {
                 const p = await manager.createProcess({ isFeatureTerminal: true }, 1, 1, false);
                 strictEqual(p, undefined);
                 strictEqual(manager.shouldPersist, false);
@@ -702,7 +565,7 @@ suite('Workbench - TerminalProcessManager', () => {
                 strictEqual(p, undefined);
                 strictEqual(manager.shouldPersist, true);
             });
-            test('task terminal should not persist', async () => {
+            test('feature terminal should not persist', async () => {
                 const p = await manager.createProcess({ isFeatureTerminal: true, cwd: remoteCwd }, 1, 1, false);
                 strictEqual(p, undefined);
                 strictEqual(manager.shouldPersist, false);

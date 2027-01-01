@@ -300,9 +300,6 @@ import '@/vs/workbench/contrib/relauncher/browser/relauncher.contribution.js';
 // Modern UI (experimental)
 import '@/vs/workbench/contrib/modernUI/browser/modernUI.contribution.js';
 
-// Tasks
-import '@/vs/workbench/contrib/tasks/browser/task.contribution.js';
-
 // Emmet
 import '@/vs/workbench/contrib/emmet/browser/emmet.contribution.js';
 import '@/vs/workbench/contrib/webLanguages/browser/webLanguages.contribution.js';

@@ -60,7 +60,6 @@ import {
 } from '@/vs/platform/workspace/common/workspace.js';
 import * as sinon from 'sinon';
 
-import { TasksSchemaProperties } from '@/vs/workbench/contrib/tasks/common/tasks.js';
 import { WorkspaceService } from '@/vs/workbench/services/configuration/browser/configurationService.js';
 import {
     APPLY_ALL_PROFILES_SETTING,
@@ -2609,21 +2608,6 @@ suite('WorkspaceConfigurationService - Folder', () => {
             assert.strictEqual(actual.workspaceValue, 'workspaceValue');
             assert.strictEqual(actual.workspaceFolderValue, undefined);
             assert.strictEqual(actual.value, 'workspaceValue');
-
-            await fileService.writeFile(
-                joinPath(workspaceService.getWorkspace().folders[0].uri, '.vscode', 'tasks.json'),
-                VSBuffer.fromString('{ "configurationService.tasks.testSetting": "tasksValue" }')
-            );
-            await testObject.reloadConfiguration();
-            actual = testObject.inspect('tasks');
-            assert.strictEqual(actual.defaultValue, undefined);
-            assert.strictEqual(actual.application, undefined);
-            assert.deepStrictEqual(actual.userValue, {});
-            assert.deepStrictEqual(actual.workspaceValue, {
-                configurationService: { tasks: { testSetting: 'tasksValue' } }
-            });
-            assert.strictEqual(actual.workspaceFolderValue, undefined);
-            assert.deepStrictEqual(actual.value, { configurationService: { tasks: { testSetting: 'tasksValue' } } });
         }));
 
     test('inspect restricted settings', () =>
@@ -2666,21 +2650,6 @@ suite('WorkspaceConfigurationService - Folder', () => {
             assert.strictEqual(actual.workspaceFolderValue, undefined);
             assert.strictEqual(actual.value, 'userRestrictedValue');
 
-            await fileService.writeFile(
-                joinPath(workspaceService.getWorkspace().folders[0].uri, '.vscode', 'tasks.json'),
-                VSBuffer.fromString('{ "configurationService.tasks.testSetting": "tasksValue" }')
-            );
-            await testObject.reloadConfiguration();
-            actual = testObject.inspect('tasks');
-            assert.strictEqual(actual.defaultValue, undefined);
-            assert.strictEqual(actual.application, undefined);
-            assert.deepStrictEqual(actual.userValue, {});
-            assert.deepStrictEqual(actual.workspaceValue, {
-                configurationService: { tasks: { testSetting: 'tasksValue' } }
-            });
-            assert.strictEqual(actual.workspaceFolderValue, undefined);
-            assert.deepStrictEqual(actual.value, { configurationService: { tasks: { testSetting: 'tasksValue' } } });
-
             testObject.updateWorkspaceTrust(true);
             await testObject.reloadConfiguration();
             actual = testObject.inspect('configurationService.folder.restrictedSetting');
@@ -2690,21 +2659,6 @@ suite('WorkspaceConfigurationService - Folder', () => {
             assert.strictEqual(actual.workspaceValue, 'workspaceRestrictedValue');
             assert.strictEqual(actual.workspaceFolderValue, undefined);
             assert.strictEqual(actual.value, 'workspaceRestrictedValue');
-
-            await fileService.writeFile(
-                joinPath(workspaceService.getWorkspace().folders[0].uri, '.vscode', 'tasks.json'),
-                VSBuffer.fromString('{ "configurationService.tasks.testSetting": "tasksValue" }')
-            );
-            await testObject.reloadConfiguration();
-            actual = testObject.inspect('tasks');
-            assert.strictEqual(actual.defaultValue, undefined);
-            assert.strictEqual(actual.application, undefined);
-            assert.deepStrictEqual(actual.userValue, {});
-            assert.deepStrictEqual(actual.workspaceValue, {
-                configurationService: { tasks: { testSetting: 'tasksValue' } }
-            });
-            assert.strictEqual(actual.workspaceFolderValue, undefined);
-            assert.deepStrictEqual(actual.value, { configurationService: { tasks: { testSetting: 'tasksValue' } } });
         }));
 
     test('inspect restricted settings after change', () =>
@@ -2772,8 +2726,8 @@ suite('WorkspaceConfigurationService - Folder', () => {
 
     test('update workspace configuration', () => {
         return testObject
-            .updateValue('tasks.service.testSetting', 'value', ConfigurationTarget.WORKSPACE)
-            .then(() => assert.strictEqual(testObject.getValue(TasksSchemaProperties.ServiceTestSetting), 'value'));
+            .updateValue('configurationService.folder.testSetting', 'value', ConfigurationTarget.WORKSPACE)
+            .then(() => assert.strictEqual(testObject.getValue('configurationService.folder.testSetting'), 'value'));
     });
 
     test('update resource configuration', () => {
@@ -2979,17 +2933,6 @@ suite('WorkspaceConfigurationService - Folder', () => {
             );
     });
 
-    test('update tasks configuration', () => {
-        return testObject
-            .updateValue('tasks', { version: '1.0.0', tasks: [{ taskName: 'myTask' }] }, ConfigurationTarget.WORKSPACE)
-            .then(() =>
-                assert.deepStrictEqual(testObject.getValue(TasksSchemaProperties.Tasks), {
-                    version: '1.0.0',
-                    tasks: [{ taskName: 'myTask' }]
-                })
-            );
-    });
-
     test('update user configuration should trigger change event before promise is resolve', () => {
         const target = sinon.spy();
         disposables.add(testObject.onDidChangeConfiguration(target));
@@ -3192,33 +3135,6 @@ suite('WorkspaceConfigurationService - Folder', () => {
             await testObject.updateValue('configurationService.folder.testSetting', 'value', ConfigurationTarget.USER);
             await testObject.updateValue('configurationService.folder.testSetting', 'isSet', ConfigurationTarget.USER);
             assert.strictEqual(testObject.inspect('configurationService.folder.testSetting').userValue, 'isSet');
-        }));
-
-    test('update task configuration should trigger change event before promise is resolve', () => {
-        const target = sinon.spy();
-        disposables.add(testObject.onDidChangeConfiguration(target));
-        return testObject
-            .updateValue('tasks', { version: '1.0.0', tasks: [{ taskName: 'myTask' }] }, ConfigurationTarget.WORKSPACE)
-            .then(() => assert.ok(target.called));
-    });
-
-    test('no change event when there are no global tasks', () =>
-        runWithFakedTimers<void>({ useFakeTimers: true }, async () => {
-            const target = sinon.spy();
-            disposables.add(testObject.onDidChangeConfiguration(target));
-            await timeout(5);
-            assert.ok(target.notCalled);
-        }));
-
-    test('change event when there are global tasks', () =>
-        runWithFakedTimers<void>({ useFakeTimers: true }, async () => {
-            await fileService.writeFile(
-                joinPath(environmentService.userRoamingDataHome, 'tasks.json'),
-                VSBuffer.fromString('{ "version": "1.0.0", "tasks": [{ "taskName": "myTask" }')
-            );
-            const promise = Event.toPromise(testObject.onDidChangeConfiguration);
-            await testObject.reloadLocalUserConfiguration();
-            await promise;
         }));
 
     test('creating workspace settings', () =>
@@ -5024,54 +4940,6 @@ suite('WorkspaceConfigurationService-Multiroot', () => {
             assert.deepStrictEqual(actual, expectedLaunchConfiguration);
         }));
 
-    test('get tasks configuration', () =>
-        runWithFakedTimers<void>({ useFakeTimers: true }, async () => {
-            const expectedTasksConfiguration = {
-                version: '2.0.0',
-                tasks: [
-                    {
-                        label: 'Run Dev',
-                        type: 'shell',
-                        command: './build/scripts/code.sh',
-                        windows: { command: '.\\scripts\\code.bat' },
-                        problemMatcher: []
-                    }
-                ]
-            };
-            await jsonEditingServce.write(
-                workspaceContextService.getWorkspace().configuration!,
-                [{ path: ['tasks'], value: expectedTasksConfiguration }],
-                true
-            );
-            await testObject.reloadConfiguration();
-            const actual = testObject.getValue(TasksSchemaProperties.Tasks);
-            assert.deepStrictEqual(actual, expectedTasksConfiguration);
-        }));
-
-    test('inspect tasks configuration', () =>
-        runWithFakedTimers<void>({ useFakeTimers: true }, async () => {
-            const expectedTasksConfiguration = {
-                version: '2.0.0',
-                tasks: [
-                    {
-                        label: 'Run Dev',
-                        type: 'shell',
-                        command: './build/scripts/code.sh',
-                        windows: { command: '.\\scripts\\code.bat' },
-                        problemMatcher: []
-                    }
-                ]
-            };
-            await jsonEditingServce.write(
-                workspaceContextService.getWorkspace().configuration!,
-                [{ path: ['tasks'], value: expectedTasksConfiguration }],
-                true
-            );
-            await testObject.reloadConfiguration();
-            const actual = testObject.inspect('tasks').workspaceValue;
-            assert.deepStrictEqual(actual, expectedTasksConfiguration);
-        }));
-
     test('update user configuration', () =>
         runWithFakedTimers<void>({ useFakeTimers: true }, async () => {
             await testObject.updateValue(
@@ -5285,21 +5153,6 @@ suite('WorkspaceConfigurationService-Multiroot', () => {
             assert.strictEqual(actual.workspaceFolderValue, undefined);
         }));
 
-    test('update tasks configuration in a folder', () =>
-        runWithFakedTimers<void>({ useFakeTimers: true }, async () => {
-            const workspace = workspaceContextService.getWorkspace();
-            await testObject.updateValue(
-                'tasks',
-                { version: '1.0.0', tasks: [{ taskName: 'myTask' }] },
-                { resource: workspace.folders[0].uri },
-                ConfigurationTarget.WORKSPACE_FOLDER
-            );
-            assert.deepStrictEqual(
-                testObject.getValue(TasksSchemaProperties.Tasks, { resource: workspace.folders[0].uri }),
-                { version: '1.0.0', tasks: [{ taskName: 'myTask' }] }
-            );
-        }));
-
     test('update launch configuration in a workspace', () =>
         runWithFakedTimers<void>({ useFakeTimers: true }, async () => {
             const workspace = workspaceContextService.getWorkspace();
@@ -5314,20 +5167,6 @@ suite('WorkspaceConfigurationService-Multiroot', () => {
                 version: '1.0.0',
                 configurations: [{ name: 'myLaunch' }]
             });
-        }));
-
-    test('update tasks configuration in a workspace', () =>
-        runWithFakedTimers<void>({ useFakeTimers: true }, async () => {
-            const workspace = workspaceContextService.getWorkspace();
-            const tasks = { version: '2.0.0', tasks: [{ label: 'myTask' }] };
-            await testObject.updateValue(
-                'tasks',
-                tasks,
-                { resource: workspace.folders[0].uri },
-                ConfigurationTarget.WORKSPACE,
-                { donotNotifyError: true }
-            );
-            assert.deepStrictEqual(testObject.getValue(TasksSchemaProperties.Tasks), tasks);
         }));
 
     test('configuration of newly added folder is available on configuration change event', () =>

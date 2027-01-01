@@ -329,7 +329,7 @@ export abstract class BaseConfigurationResolverService extends AbstractVariableR
                 VariableKind.Input,
                 localize(
                     'inputVariable.noInputSection',
-                    "Variable '{0}' must be defined in an '{1}' section of the debug or task configuration.",
+                    "Variable '{0}' must be defined in an '{1}' section of the debug configuration.",
                     variable,
                     'inputs'
                 )

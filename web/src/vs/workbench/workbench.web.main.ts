@@ -129,9 +129,6 @@ import '@/vs/workbench/contrib/terminal/browser/terminal.web.contribution.js';
 import '@/vs/workbench/contrib/externalTerminal/browser/externalTerminal.contribution.js';
 import '@/vs/workbench/contrib/terminal/browser/terminalInstanceService.js';
 
-// Tasks
-import '@/vs/workbench/contrib/tasks/browser/taskService.js';
-
 // Tags
 import '@/vs/workbench/contrib/tags/browser/workspaceTagsService.js';
 

@@ -19,7 +19,6 @@ import {
 
 import { LayoutModeContext, ResourceContextKey } from '@/vs/workbench/common/contextkeys.js';
 import { ACTIVE_GROUP, AUX_WINDOW_GROUP, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
-import { TaskExecutionSupportedContext } from '@/vs/workbench/contrib/tasks/common/taskService.js';
 import { TERMINAL_VIEW_ID, TerminalCommandId } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import { TerminalContextKeys, TerminalContextKeyStrings } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
 import { terminalStrings } from '@/vs/workbench/contrib/terminal/common/terminalStrings.js';
@@ -324,30 +323,6 @@ export function setupTerminalMenus(): void {
                     title: localize('workbench.action.terminal.openSettings', 'Configure Terminal Settings')
                 },
                 group: '3_configure'
-            }
-        },
-        {
-            id: MenuId.TerminalNewDropdownContext,
-            item: {
-                command: {
-                    id: 'workbench.action.tasks.runTask',
-                    title: localize('workbench.action.tasks.runTask', 'Run Task...')
-                },
-                when: TaskExecutionSupportedContext,
-                group: '4_tasks',
-                order: 1
-            }
-        },
-        {
-            id: MenuId.TerminalNewDropdownContext,
-            item: {
-                command: {
-                    id: 'workbench.action.tasks.configureTaskRunner',
-                    title: localize('workbench.action.tasks.configureTaskRunner', 'Configure Tasks...')
-                },
-                when: TaskExecutionSupportedContext,
-                group: '4_tasks',
-                order: 2
             }
         }
     ]);

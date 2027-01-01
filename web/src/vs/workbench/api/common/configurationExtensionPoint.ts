@@ -41,7 +41,6 @@ import {
     launchSchemaId,
     MCP_CONFIGURATION_KEY,
     mcpSchemaId,
-    tasksSchemaId,
     workspaceSettingsSchemaId
 } from '@/vs/workbench/services/configuration/common/configuration.js';
 import {
@@ -687,12 +686,6 @@ jsonRegistry.registerSchema(workspaceConfigSchemaId, {
             default: { configurations: [], compounds: [] },
             description: nls.localize('workspaceConfig.launch.description', 'Workspace launch configurations'),
             $ref: launchSchemaId
-        },
-        tasks: {
-            type: 'object',
-            default: { version: '2.0.0', tasks: [] },
-            description: nls.localize('workspaceConfig.tasks.description', 'Workspace task configurations'),
-            $ref: tasksSchemaId
         },
         extensions: {
             type: 'object',

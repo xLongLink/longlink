@@ -47,7 +47,6 @@ async function createStorageService(): Promise<[DisposableStore, BrowserStorageS
         globalStorageHome: joinPath(inMemoryExtraProfileRoot, 'globalStorageHome'),
         settingsResource: joinPath(inMemoryExtraProfileRoot, 'settingsResource'),
         keybindingsResource: joinPath(inMemoryExtraProfileRoot, 'keybindingsResource'),
-        tasksResource: joinPath(inMemoryExtraProfileRoot, 'tasksResource'),
         mcpResource: joinPath(inMemoryExtraProfileRoot, 'mcp.json'),
         languageModelsResource: joinPath(inMemoryExtraProfileRoot, 'chatLanguageModels.json'),
         promptsHome: joinPath(inMemoryExtraProfileRoot, 'promptsHome'),

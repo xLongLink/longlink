@@ -139,7 +139,6 @@ import { TextSearchCompleteMessage } from '@/vs/workbench/services/search/common
 import { ISaveProfileResult } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 import { IExtHostDocumentSaveDelegate } from '@/vs/workbench/api/common/extHostDocumentData.js';
 import { TerminalShellExecutionCommandLineConfidence } from '@/vs/workbench/api/common/extHostTypes.js';
-import * as tasks from '@/vs/workbench/api/common/shared/tasks.js';
 
 export type IconPathDto = UriComponents | { light: UriComponents; dark: UriComponents } | ThemeIcon;
 
@@ -1960,19 +1959,6 @@ export interface MainThreadShareShape extends IDisposable {
     $unregisterShareProvider(handle: number): void;
 }
 
-export interface MainThreadTaskShape extends IDisposable {
-    $createTaskId(task: tasks.ITaskDTO): Promise<string>;
-    $registerTaskProvider(handle: number, type: string): Promise<void>;
-    $unregisterTaskProvider(handle: number): Promise<void>;
-    $fetchTasks(filter?: tasks.ITaskFilterDTO): Promise<tasks.ITaskDTO[]>;
-    $getTaskExecution(value: tasks.ITaskHandleDTO | tasks.ITaskDTO): Promise<tasks.ITaskExecutionDTO>;
-    $executeTask(task: tasks.ITaskHandleDTO | tasks.ITaskDTO): Promise<tasks.ITaskExecutionDTO>;
-    $terminateTask(id: string): Promise<void>;
-    $registerTaskSystem(scheme: string, info: tasks.ITaskSystemInfoDTO): void;
-    $customExecutionComplete(id: string, result?: number): Promise<void>;
-    $registerSupportedExecutions(custom?: boolean, shell?: boolean, process?: boolean): Promise<void>;
-}
-
 export interface MainThreadExtensionServiceShape extends IDisposable {
     $getExtension(extensionId: string): Promise<Dto<IExtensionDescription> | undefined>;
     $activateExtension(extensionId: ExtensionIdentifier, reason: ExtensionActivationReason): Promise<void>;
@@ -3377,10 +3363,9 @@ export interface ExtHostTerminalServiceShape {
 }
 
 export interface ExtHostTerminalShellIntegrationShape {
-    $shellIntegrationChange(instanceId: number, supportsExecuteCommandApi: boolean): void;
+    $shellIntegrationChange(instanceId: number): void;
     $shellExecutionStart(
         instanceId: number,
-        supportsExecuteCommandApi: boolean,
         commandLineValue: string,
         commandLineConfidence: TerminalShellExecutionCommandLineConfidence,
         isTrusted: boolean,
@@ -3476,29 +3461,6 @@ export interface ExtHostShareShape {
         shareableItem: IShareableItemDto,
         token: CancellationToken
     ): Promise<UriComponents | string | undefined>;
-}
-
-export interface ExtHostTaskShape {
-    $provideTasks(handle: number, validTypes: { [key: string]: boolean }): Promise<tasks.ITaskSetDTO>;
-    $resolveTask(handle: number, taskDTO: tasks.ITaskDTO): Promise<tasks.ITaskDTO | undefined>;
-    $onWillStartTask(taskId: string, startId?: string): void;
-    $onDidStartTask(
-        execution: tasks.ITaskExecutionDTO,
-        terminalId: number,
-        resolvedDefinition: tasks.ITaskDefinitionDTO,
-        startId?: string
-    ): void | Promise<void>;
-    $onDidStartTaskProcess(value: tasks.ITaskProcessStartedDTO): void | Promise<void>;
-    $onDidEndTaskProcess(value: tasks.ITaskProcessEndedDTO): void | Promise<void>;
-    $OnDidEndTask(execution: tasks.ITaskExecutionDTO, startId?: string): void | Promise<void>;
-    $onDidStartTaskProblemMatchers(status: tasks.ITaskProblemMatcherStartedDto): void | Promise<void>;
-    $onDidEndTaskProblemMatchers(status: tasks.ITaskProblemMatcherEndedDto): void | Promise<void>;
-    $resolveVariables(
-        workspaceFolder: UriComponents,
-        toResolve: { process?: { name: string; cwd?: string }; variables: string[] }
-    ): Promise<{ process?: string; variables: { [key: string]: string } }>;
-    $jsonTasksSupported(): Promise<boolean>;
-    $findExecutable(command: string, cwd?: string, paths?: string[]): Promise<string | undefined>;
 }
 
 export interface DecorationRequest {
@@ -4020,7 +3982,6 @@ export const MainContext = {
     MainThreadSCM: createProxyIdentifier<MainThreadSCMShape>('MainThreadSCM'),
     MainThreadSearch: createProxyIdentifier<MainThreadSearchShape>('MainThreadSearch'),
     MainThreadShare: createProxyIdentifier<MainThreadShareShape>('MainThreadShare'),
-    MainThreadTask: createProxyIdentifier<MainThreadTaskShape>('MainThreadTask'),
     MainThreadWindow: createProxyIdentifier<MainThreadWindowShape>('MainThreadWindow'),
     MainThreadPower: createProxyIdentifier<MainThreadPowerShape>('MainThreadPower'),
     MainThreadLabelService: createProxyIdentifier<MainThreadLabelServiceShape>('MainThreadLabelService'),
@@ -4073,7 +4034,6 @@ export const ExtHostContext = {
     ),
     ExtHostSCM: createProxyIdentifier<ExtHostSCMShape>('ExtHostSCM'),
     ExtHostSearch: createProxyIdentifier<ExtHostSearchShape>('ExtHostSearch'),
-    ExtHostTask: createProxyIdentifier<ExtHostTaskShape>('ExtHostTask'),
     ExtHostWorkspace: createProxyIdentifier<ExtHostWorkspaceShape>('ExtHostWorkspace'),
     ExtHostWindow: createProxyIdentifier<ExtHostWindowShape>('ExtHostWindow'),
     ExtHostPower: createProxyIdentifier<ExtHostPowerShape>('ExtHostPower'),

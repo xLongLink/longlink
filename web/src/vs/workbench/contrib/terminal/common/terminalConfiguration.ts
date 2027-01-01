@@ -60,7 +60,6 @@ const terminalDescriptors =
                 '(` - `)'
             ),
         '`${sequence}`: ' + localize('sequence', 'the name provided to the terminal by the process.'),
-        '`${task}`: ' + localize('task', 'indicates this terminal is associated with a task.'),
         '`${shellType}`: ' + localize('shellType', 'the detected shell type.'),
         '`${shellCommand}`: ' +
             localize(
@@ -123,7 +122,7 @@ export const terminalConfiguration: IStringDictionary<IConfigurationPropertySche
     [TerminalSettingId.TabsEnableAnimation]: {
         description: localize(
             'terminal.integrated.tabs.enableAnimation',
-            'Controls whether terminal tab statuses support animation (eg. in progress tasks).'
+            'Controls whether terminal tab statuses support animation.'
         ),
         type: 'boolean',
         default: true
@@ -622,7 +621,7 @@ export const terminalConfiguration: IStringDictionary<IConfigurationPropertySche
     [TerminalSettingId.TerminalTitle]: { type: 'string', default: '${process}', markdownDescription: terminalTitle },
     [TerminalSettingId.TerminalDescription]: {
         type: 'string',
-        default: '${task}${separator}${local}${separator}${host}${separator}${cwdFolder}',
+        default: '${local}${separator}${host}${separator}${cwdFolder}',
         markdownDescription: terminalDescription
     },
     [TerminalSettingId.RightClickBehavior]: {
