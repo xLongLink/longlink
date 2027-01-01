@@ -4,7 +4,6 @@ import { renderMarkdown } from '@/vs/base/browser/markdownRenderer.js';
 import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
 import { EventType as TouchEventType } from '@/vs/base/browser/touch.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
-import { ActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
 import { getAnchorRect, IAnchor, IContextViewCloseAnimation } from '@/ui/base/contextview/contextview.js';
 import { HoverStyle, IHoverAction } from '@/ui/base/hover/hover.js';
 import { HoverAction } from '@/ui/base/hover/hoverWidget.js';
@@ -229,8 +228,6 @@ export interface IActionListItem<T> {
     readonly toolbarActions?: IAction[];
     /** Show toolbar action labels instead of icons. */
     readonly toolbarLabels?: boolean;
-    /** IDs of {@link toolbarActions} that open a dialog, so screen readers announce the popup. */
-    readonly toolbarDialogActionIds?: readonly string[];
     /**
      * Optional section identifier. Items with the same section belong to the same
      * collapsible group. Only meaningful when the ActionList is created with
@@ -284,7 +281,6 @@ interface IActionMenuTemplateData {
     readonly badge: HTMLElement;
     readonly additionalBadges: HTMLElement;
     readonly description?: HTMLElement;
-    readonly groupTitle: HTMLElement;
     readonly keybinding: KeybindingLabel;
     readonly toolbar: HTMLElement;
     readonly submenuIndicator: HTMLElement;
@@ -403,13 +399,6 @@ function hasSubmenuIndicator<T>(item: IActionListItem<T>): boolean {
 }
 
 /** A row toolbar action that opens a dialog. */
-class DialogActionViewItem extends ActionViewItem {
-    override render(container: HTMLElement): void {
-        super.render(container);
-        this.label?.setAttribute('aria-haspopup', 'dialog');
-    }
-}
-
 class ActionItemRenderer<T> implements IListRenderer<IActionListItem<T>, IActionMenuTemplateData> {
     get templateId(): string {
         return ActionListItemKind.Action;
@@ -420,7 +409,6 @@ class ActionItemRenderer<T> implements IListRenderer<IActionListItem<T>, IAction
         private readonly _onRemoveItem: ((item: IActionListItem<T>) => void) | undefined,
         private readonly _onClickSubmenuIndicator: ((item: IActionListItem<T>) => void) | undefined,
         private readonly _reservesSubmenuSpace: () => boolean,
-        private readonly _groupTitleByIndex: ReadonlyMap<number, string>,
         private readonly _linkHandler: ((uri: URI, item: IActionListItem<T>) => void) | undefined,
         private readonly _hideDefaultKeybindingTooltip: boolean,
         private readonly _stopToolbarPointerPropagation: boolean,
@@ -459,10 +447,6 @@ class ActionItemRenderer<T> implements IListRenderer<IActionListItem<T>, IAction
         description.className = 'description';
         container.append(description);
 
-        const groupTitle = document.createElement('span');
-        groupTitle.className = 'group-title';
-        container.append(groupTitle);
-
         const detail = document.createElement('span');
         detail.className = 'detail';
         container.append(detail);
@@ -493,7 +477,6 @@ class ActionItemRenderer<T> implements IListRenderer<IActionListItem<T>, IAction
             badge,
             additionalBadges,
             description,
-            groupTitle,
             keybinding,
             toolbar,
             submenuIndicator,
@@ -591,16 +574,6 @@ class ActionItemRenderer<T> implements IListRenderer<IActionListItem<T>, IAction
         } else {
             data.description!.textContent = '';
             data.description!.style.display = 'none';
-        }
-
-        // Render group title (shown to the right, separate from description)
-        const groupTitleText = this._groupTitleByIndex.get(_index);
-        if (groupTitleText) {
-            data.groupTitle.textContent = groupTitleText;
-            data.groupTitle.style.display = '';
-        } else {
-            data.groupTitle.textContent = '';
-            data.groupTitle.style.display = 'none';
         }
 
         // Render optional detail (shown as second line below the label)
@@ -742,18 +715,7 @@ class ActionItemRenderer<T> implements IListRenderer<IActionListItem<T>, IAction
         }
         data.container.classList.toggle('has-toolbar', toolbarActions.length > 0);
         if (toolbarActions.length > 0) {
-            const dialogActionIds = element.toolbarDialogActionIds;
-            const actionBar = new ActionBar(
-                data.toolbar,
-                dialogActionIds?.length
-                    ? {
-                          actionViewItemProvider: (action, options) =>
-                              dialogActionIds.includes(action.id)
-                                  ? new DialogActionViewItem(undefined, action, options)
-                                  : undefined
-                      }
-                    : undefined
-            );
+            const actionBar = new ActionBar(data.toolbar);
             data.elementDisposables.add(actionBar);
             if (this._stopToolbarPointerPropagation) {
                 data.elementDisposables.add(
@@ -946,27 +908,6 @@ export interface IActionListOptions {
     readonly inlineDescription?: boolean;
 
     /**
-     * Height (in px) used for action items that have a `detail` line.
-     * Defaults to 48.
-     */
-    readonly detailItemHeight?: number;
-
-    /** Wrap detail text and measure each row at the available width. */
-    readonly wrapDetails?: boolean;
-
-    /**
-     * Height (in px) used for action items that have an `inlineToggle`.
-     * Defaults to 70.
-     */
-    readonly inlineToggleItemHeight?: number;
-
-    /**
-     * When true, the group title is shown on the first item of each group
-     * in the description area (aligned to the right).
-     */
-    readonly showGroupTitleOnFirstItem?: boolean;
-
-    /**
      * When true and filtering is enabled, focuses the filter input when the list opens.
      */
     readonly focusFilterOnOpen?: boolean;
@@ -1074,14 +1015,6 @@ export interface IActionListOptions {
     readonly preferredAnchorPosition?: AnchorPosition;
     /** Uses the available height instead of the usual fractional viewport cap. */
     readonly useFullHeight?: boolean;
-    /**
-     * Measures everything the containing popup shows besides the list's rows, including the
-     * list's own filter, header and footer and anything the popup adds around them, such as
-     * tabs. Placement then fits the whole popup beside the anchor, while the viewport cap
-     * still applies to the list and its own chrome. Defaults to the list's own chrome plus
-     * the action widget's padding and border.
-     */
-    readonly getPopupChromeHeight?: (listElement: HTMLElement) => number;
 }
 
 /**
@@ -1093,7 +1026,6 @@ export class ActionListWidget<T> extends Disposable {
     public readonly domNode: HTMLElement;
 
     private readonly _list: List<IActionListItem<T>>;
-    private readonly _measuredItemHeights = new WeakMap<IActionListItem<T>, number>();
     private _initialFocusItemId: string | undefined;
 
     protected readonly _actionLineHeight: number;
@@ -1134,7 +1066,6 @@ export class ActionListWidget<T> extends Disposable {
     private readonly _footerContainer: HTMLElement | undefined;
     private _headerContainer: HTMLElement | undefined;
     private readonly _filterCts = this._register(new MutableDisposable<CancellationTokenSource>());
-    private readonly _groupTitleByIndex = new Map<number, string>();
     private readonly _standaloneToggles = new Map<IActionListItem<T>, Switch>();
     private readonly _itemToolbars = new Map<IActionListItem<T>, ActionBar>();
     private readonly _itemDetailLinks = new Map<IActionListItem<T>, readonly HTMLElement[]>();
@@ -1170,7 +1101,6 @@ export class ActionListWidget<T> extends Disposable {
         if (this._options?.inlineDescription) {
             this.domNode.classList.add('inline-description');
         }
-        this.domNode.classList.toggle('wrap-details', this._options?.wrapDetails === true);
         if (this._options?.className) {
             const classNames = this._options.className.split(/\s+/).filter((className) => className.length > 0);
             if (classNames.length > 0) {
@@ -1264,12 +1194,8 @@ export class ActionListWidget<T> extends Disposable {
         }
 
         const virtualDelegate: IListVirtualDelegate<IActionListItem<T>> = {
-            getHeight: (element) => {
-                return this._getItemHeight(element);
-            },
-            getTemplateId: (element) => element.kind,
-            hasDynamicHeight: (element) => this._options?.wrapDetails === true && !!element.detail,
-            setDynamicHeight: (element, height) => this._measuredItemHeights.set(element, height)
+            getHeight: (element) => this._getItemHeight(element),
+            getTemplateId: (element) => element.kind
         };
 
         // Read on every render: whether any item opens a panel can change when the items
@@ -1294,7 +1220,6 @@ export class ActionListWidget<T> extends Disposable {
                         (item) => this._removeItem(item),
                         (item) => this._onClickSubmenuIndicator(item),
                         reservesSubmenuSpace,
-                        this._groupTitleByIndex,
                         this._options?.linkHandler,
                         this._options?.hideDefaultKeybindingTooltip ?? false,
                         this._options?.stopToolbarPointerPropagation ?? false,
@@ -1331,7 +1256,6 @@ export class ActionListWidget<T> extends Disposable {
                     new SeparatorRenderer(this._hoverService)
                 ],
                 {
-                    supportDynamicHeights: this._options?.wrapDetails,
                     // This optimization's rows layer clips a device pixel off the right and bottom edges of the
                     // rows' focus outline at fractional device pixel ratios, such as in a zoomed window.
                     transformOptimization: false,
@@ -2097,11 +2021,6 @@ export class ActionListWidget<T> extends Disposable {
             }
         }
 
-        // Recompute group title positions based on visible items
-        if (this._options?.showGroupTitleOnFirstItem) {
-            this._recomputeGroupTitles(visible);
-        }
-
         // Capture whether the filter input currently has focus before splice
         // which may cause DOM changes that shift focus.
         const filterInputHasFocus = this._filterInput && dom.isActiveElement(this._filterInput);
@@ -2648,55 +2567,21 @@ export class ActionListWidget<T> extends Disposable {
      * for items with a detail (second line).
      */
     protected _getItemHeight(item: IActionListItem<T>): number {
-        return this._options?.wrapDetails
-            ? (this._measuredItemHeights.get(item) ?? this._itemHeightWith(item, this._options))
-            : this._itemHeightWith(item, this._options);
-    }
-
-    /** Row heights depend on the options of the tab the items belong to, not the shown one. */
-    private _itemHeightWith(item: IActionListItem<T>, options: IActionListOptions | undefined): number {
         if (item.heightInLines !== undefined && Number.isFinite(item.heightInLines) && item.heightInLines >= 1) {
             return Math.round(item.heightInLines * this._actionLineHeight);
         }
-        switch (item.kind) {
-            case ActionListItemKind.Header:
-                return this._headerLineHeight;
-            case ActionListItemKind.Separator:
-                return item.detail
-                    ? (options?.detailItemHeight ?? 48)
-                    : item.label
-                      ? this._actionLineHeight
-                      : this._separatorLineHeight;
-            default:
-                if (item.inlineToggle) {
-                    return options?.inlineToggleItemHeight ?? 70;
-                }
-                return item.detail ? (options?.detailItemHeight ?? 48) : this._actionLineHeight;
+        if (item.kind === ActionListItemKind.Header) {
+            return this._headerLineHeight;
         }
-    }
-
-    /**
-     * Computes the total height of all items (including collapsed/filtered items).
-     */
-    computeFullHeight(): number {
-        return this.computeHeightForItems(this._allMenuItems, undefined, this._options);
-    }
-
-    /** Height the list would need for `items`, leaving out anything in a collapsed section. */
-    computeHeightForItems(
-        items: readonly IActionListItem<T>[],
-        collapsedSections: ReadonlySet<string> | undefined,
-        options: IActionListOptions | undefined
-    ): number {
-        let height = 0;
-        for (const item of items) {
-            // The toggle is the row that reopens its own section, so it stays on screen.
-            if (collapsedSections && item.section && !item.isSectionToggle && collapsedSections.has(item.section)) {
-                continue;
-            }
-            height += this._itemHeightWith(item, options);
+        if (item.kind === ActionListItemKind.Action && item.inlineToggle) {
+            return 70;
         }
-        return height;
+        if (item.detail) {
+            return 48;
+        }
+        return item.kind === ActionListItemKind.Separator && !item.label
+            ? this._separatorLineHeight
+            : this._actionLineHeight;
     }
 
     /**
@@ -2712,18 +2597,15 @@ export class ActionListWidget<T> extends Disposable {
         return listHeight;
     }
 
-    private computeMaxVisibleItemsHeightFor(items: readonly IActionListItem<T>[]): number {
-        const maxVisibleItems = this._options?.maxVisibleItems;
-        if (maxVisibleItems === undefined) {
-            return Number.POSITIVE_INFINITY;
-        }
+    private computeCappedHeight(items: readonly IActionListItem<T>[]): number {
+        const maxVisibleItems = this._options?.maxVisibleItems ?? Infinity;
         let height = 0;
         let actionCount = 0;
         for (const item of items) {
             if (actionCount >= maxVisibleItems) {
                 break;
             }
-            height += this._itemHeightWith(item, this._options);
+            height += this._getItemHeight(item);
             if (item.kind === ActionListItemKind.Action) {
                 actionCount++;
             }
@@ -2737,7 +2619,7 @@ export class ActionListWidget<T> extends Disposable {
      * `Number.POSITIVE_INFINITY` when the list is not capped.
      */
     computeMaxVisibleItemsHeight(): number {
-        return this.computeMaxVisibleItemsHeightFor(this._visibleMenuItems);
+        return this._options?.maxVisibleItems === undefined ? Infinity : this.computeCappedHeight(this._visibleMenuItems);
     }
 
     /**
@@ -2745,7 +2627,7 @@ export class ActionListWidget<T> extends Disposable {
      * number of visible action rows.
      */
     computeMaxFullHeight(): number {
-        return Math.min(this.computeFullHeight(), this.computeMaxVisibleItemsHeightFor(this._allMenuItems));
+        return this.computeCappedHeight(this._allMenuItems);
     }
 
     /**
@@ -2764,9 +2646,6 @@ export class ActionListWidget<T> extends Disposable {
     layout(height: number, width?: number): void {
         const firstLayout = !this._hasLaidOut;
         this._hasLaidOut = true;
-        if (this._options?.wrapDetails) {
-            this.domNode.style.width = width === undefined ? '' : `${width}px`;
-        }
         this._list.layout(height, width);
         this.domNode.style.height = `${height}px`;
         // What was focused before the list had its height shows now, scrolling only where it is out of view
@@ -3093,18 +2972,6 @@ export class ActionListWidget<T> extends Disposable {
         if (index >= 0) {
             this._allMenuItems.splice(index, 1);
             this._applyFilter();
-        }
-    }
-
-    private _recomputeGroupTitles(items: readonly IActionListItem<T>[]): void {
-        this._groupTitleByIndex.clear();
-        const seenTitles = new Set<string>();
-        for (let i = 0; i < items.length; i++) {
-            const item = items[i];
-            if (item.kind === ActionListItemKind.Action && item.group?.title && !seenTitles.has(item.group.title)) {
-                seenTitles.add(item.group.title);
-                this._groupTitleByIndex.set(i, item.group.title);
-            }
         }
     }
 
@@ -4137,8 +4004,6 @@ export class ActionList<T> extends Disposable {
     private readonly _anchorPosition: AnchorPosition | undefined;
     private readonly _preferredAnchorPosition: AnchorPosition | undefined;
     private readonly _useFullHeight: boolean;
-    private readonly _wrapDetails: boolean;
-    private readonly _getPopupChromeHeight: ((listElement: HTMLElement) => number) | undefined;
     private readonly _widgetClassName: string | undefined;
 
     get domNode(): HTMLElement {
@@ -4200,9 +4065,7 @@ export class ActionList<T> extends Disposable {
         this._anchor = anchor;
         this._anchorPosition = options?.anchorPosition;
         this._preferredAnchorPosition = options?.preferredAnchorPosition;
-        this._wrapDetails = options?.wrapDetails === true;
         this._useFullHeight = options?.useFullHeight ?? false;
-        this._getPopupChromeHeight = options?.getPopupChromeHeight;
         this._widgetClassName = options?.widgetClassName;
 
         this._widget = this._register(
@@ -4286,15 +4149,6 @@ export class ActionList<T> extends Disposable {
         return this._widget.getFocusedElement();
     }
 
-    /** Height the list would need for `items`, for a caller sizing against other contents. */
-    computeHeightForItems(
-        items: readonly IActionListItem<T>[],
-        collapsedSections: ReadonlySet<string> | undefined,
-        options: IActionListOptions | undefined
-    ): number {
-        return this._widget.computeHeightForItems(items, collapsedSections, options);
-    }
-
     focusItemById(itemId: string): void {
         this._widget.focusItemById(itemId);
     }
@@ -4335,13 +4189,7 @@ export class ActionList<T> extends Disposable {
                 ? this._widget.headerContainer.offsetHeight || 36
                 : 0;
         const chromeHeight = filterHeight + footerHeight + headerHeight;
-        // Space the popup takes up around the list and its own chrome, e.g. its padding, border
-        // or tabs. It counts toward fitting beside the anchor but not toward the viewport cap.
-        const popupChromeHeight = this._getPopupChromeHeight?.(this.domNode);
-        const outerChromeHeight =
-            popupChromeHeight === undefined
-                ? this.computeActionWidgetVerticalChromeHeight()
-                : Math.max(0, popupChromeHeight - chromeHeight);
+        const outerChromeHeight = this.computeActionWidgetVerticalChromeHeight();
         const targetWindow = dom.getWindow(this.domNode);
         let availableHeight;
 
@@ -4422,9 +4270,6 @@ export class ActionList<T> extends Disposable {
         const computedWidth = this._widget.computeMaxWidth(minWidth);
         this._cachedMaxWidth = computedWidth;
         this._widget.layout(listHeight, this._cachedMaxWidth);
-        if (this._wrapDetails) {
-            this._widget.layout(this.computeHeight(), this._cachedMaxWidth);
-        }
 
         return this._cachedMaxWidth;
     }

@@ -430,77 +430,22 @@ suite('ActionListWidget', () => {
         );
     });
 
-    test('wrapped details resize rows without clipping or overlapping subsequent items', () => {
+    test('detail rows keep the next action aligned when the list narrows', () => {
         const widget = createActionListWidget(disposables, {
-            items: [
-                {
-                    ...action('Remote environment'),
-                    detail: 'Access agents on this machine from VS Code, vscode.dev/agents, GitHub apps, or github.com/copilot. '.repeat(
-                        3
-                    )
-                },
-                action('Next')
-            ],
-            listOptions: { showFilter: false, wrapDetails: true }
+            items: [{ ...action('Remote environment'), detail: 'A long description. '.repeat(10) }, action('Next')],
+            listOptions: { showFilter: false }
         });
-        const wrapper = document.createElement('div');
-        wrapper.classList.add('action-widget');
-        widget.domNode.parentElement?.insertBefore(wrapper, widget.domNode);
-        wrapper.appendChild(widget.domNode);
-        disposables.add({ dispose: () => wrapper.remove() });
-        widget.layout(600, 180);
-        const rows = widget.domNode.querySelectorAll<HTMLElement>('.monaco-list-row.action');
-        const detail = rows[0].querySelector<HTMLElement>('.detail')!;
-        const narrowHeight = rows[0].getBoundingClientRect().height;
-        const narrow = {
-            wraps: detail.getBoundingClientRect().height > 14,
-            fitsWidth: detail.scrollWidth <= detail.clientWidth,
-            fitsHeight: detail.getBoundingClientRect().bottom <= rows[0].getBoundingClientRect().bottom,
-            noOverlap: rows[1].getBoundingClientRect().top >= rows[0].getBoundingClientRect().bottom
-        };
-        widget.layout(600, 360);
-        assert.deepStrictEqual(
-            {
-                ...narrow,
-                shrinksWhenWidened: rows[0].getBoundingClientRect().height < narrowHeight,
-                measuredTotal:
-                    widget.computeListHeight() ===
-                    [...rows].reduce((sum, row) => sum + row.getBoundingClientRect().height, 0)
-            },
-            {
-                wraps: true,
-                fitsWidth: true,
-                fitsHeight: true,
-                noOverlap: true,
-                shrinksWhenWidened: true,
-                measuredTotal: true
-            }
-        );
-    });
 
-    test('wrapped details release the explicit width before a natural-width layout', () => {
-        const widget = createActionListWidget(disposables, {
-            items: [{ ...action('Remote environment'), detail: 'A wrapping description for this remote environment.' }],
-            listOptions: { showFilter: false, wrapDetails: true }
-        });
-        const wrapper = document.createElement('div');
-        wrapper.classList.add('action-widget');
-        wrapper.style.width = '240px';
-        widget.domNode.parentElement?.insertBefore(wrapper, widget.domNode);
-        wrapper.appendChild(widget.domNode);
-        disposables.add({ dispose: () => wrapper.remove() });
+        widget.layout(200, 360);
+        const initialHeight = widget.computeListHeight();
         widget.layout(200, 180);
-        const explicitWidth = widget.domNode.style.width;
-        widget.layout(200);
-        const naturalWidth = {
-            style: widget.domNode.style.width,
-            measured: widget.domNode.getBoundingClientRect().width
-        };
-        widget.layout(200, 300);
-        assert.deepStrictEqual(
-            { explicitWidth, naturalWidth, updatedWidth: widget.domNode.style.width },
-            { explicitWidth: '180px', naturalWidth: { style: '', measured: 240 }, updatedWidth: '300px' }
-        );
+
+        const rows = widget.domNode.querySelectorAll<HTMLElement>('.monaco-list-row.action');
+        const first = rows[0].getBoundingClientRect();
+        const next = rows[1].getBoundingClientRect();
+        assert.strictEqual(first.height, 48);
+        assert.strictEqual(next.top, first.bottom);
+        assert.strictEqual(next.bottom - first.top, initialHeight);
     });
 
     test('the footer describes the list for screen readers', () => {
