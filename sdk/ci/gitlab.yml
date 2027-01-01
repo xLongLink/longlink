@@ -1,0 +1,13 @@
+workflow:
+    rules:
+        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+        - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+test:
+    image: oven/bun:1.5.0
+    timeout: 15 minutes
+    script:
+        - bun install --frozen-lockfile
+        - bun run typecheck
+        - bun test
+        - bun run build --compile-only
