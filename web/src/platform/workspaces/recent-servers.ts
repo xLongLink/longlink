@@ -1,10 +1,8 @@
-import { useState } from 'react';
-
 import { endpoint } from '@/discovery';
 
 const key = 'vswork.recentServers';
 
-function load(): string[] {
+export function recentServers(): string[] {
     let saved: unknown;
     try {
         saved = JSON.parse(localStorage.getItem(key) ?? '[]');
@@ -23,25 +21,10 @@ function load(): string[] {
     return [...origins];
 }
 
-export function useRecentServers() {
-    const [recent, setRecent] = useState(load);
-
-    function save(origins: string[]) {
-        setRecent(origins);
-        try {
-            localStorage.setItem(key, JSON.stringify(origins));
-        } catch {
-            // Connections also work without persistent storage.
-        }
+export function saveServers(origins: string[]) {
+    try {
+        localStorage.setItem(key, JSON.stringify(origins));
+    } catch {
+        // Connections also work without persistent storage.
     }
-
-    return {
-        recent,
-        remember(origin: string) {
-            if (!recent.includes(origin)) save([...recent, origin]);
-        },
-        forget(origin: string) {
-            save(recent.filter((value) => value !== origin));
-        }
-    };
 }
