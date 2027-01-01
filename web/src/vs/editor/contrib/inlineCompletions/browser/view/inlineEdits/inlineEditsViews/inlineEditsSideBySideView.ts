@@ -2,10 +2,10 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { $, getWindow, n } from '@vswork/core/browser/dom.js';
-import { Color } from '@vswork/core/common/color.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { $, getWindow, n } from '@/vs/base/browser/dom.js';
+import { Color } from '@/vs/base/common/color.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     constObservable,
@@ -14,11 +14,11 @@ import {
     IObservable,
     IReader,
     observableFromEvent
-} from '@vswork/core/common/observable.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { asCssVariable } from '@vswork/platform/theme/common/colorUtils.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { IUserInteractionService } from '@vswork/platform/userInteraction/browser/userInteractionService.js';
+} from '@/vs/base/common/observable.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { asCssVariable } from '@/vs/platform/theme/common/colorUtils.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IUserInteractionService } from '@/vs/platform/userInteraction/browser/userInteractionService.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';

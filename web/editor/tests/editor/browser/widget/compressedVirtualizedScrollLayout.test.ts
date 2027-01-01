@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { Dimension } from '@vswork/core/browser/dom.js';
-import { timeout } from '@vswork/core/common/async.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
+import { Dimension } from '@/vs/base/browser/dom.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     constObservable,
     IObservable,
     ITransaction,
     observableValue,
     transaction
-} from '@vswork/core/common/observable.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+} from '@/vs/base/common/observable.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import {
     asLayoutRevision,

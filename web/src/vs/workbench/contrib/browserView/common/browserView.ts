@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { structuralEquals } from '@vswork/core/common/equals.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, IDisposable, IReference } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isWindows } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { structuralEquals } from '@/vs/base/common/equals.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, IDisposable, IReference } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
 import {
     BrowserHistoryStore,
     ISerializedBrowserFaviconsSnapshot,
     ISerializedBrowserHistoryEntriesSnapshot
-} from '@vswork/platform/browserView/common/browserHistory.js';
+} from '@/vs/platform/browserView/common/browserHistory.js';
 import {
     BrowserPermissionStore,
     IPermissionCategoryState
-} from '@vswork/platform/browserView/common/browserPermissions.js';
+} from '@/vs/platform/browserView/common/browserPermissions.js';
 import {
     BROWSER_REMOTE_FILE_SCHEMES,
     BrowserViewEventData,
@@ -61,16 +61,16 @@ import {
     IBrowserViewVisibilityEvent,
     IElementData,
     isInMemoryStorageScope
-} from '@vswork/platform/browserView/common/browserView.js';
-import type { IntegratedBrowserOpenSource } from '@vswork/platform/browserView/common/browserViewTelemetry.js';
-import { CDPEvent, CDPRequest, CDPResponse } from '@vswork/platform/browserView/common/cdp/types.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { ISandboxNetworkRestrictions } from '@vswork/platform/sandbox/common/sandboxSettingsResolutionHelper.js';
-import { IStorageService, StorageScope } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { ITunnelProxyInfo } from '@vswork/platform/tunnel/common/tunnelProxy.js';
-import { isLocalhostAuthority } from '@vswork/platform/url/common/trustedDomains.js';
+} from '@/vs/platform/browserView/common/browserView.js';
+import type { IntegratedBrowserOpenSource } from '@/vs/platform/browserView/common/browserViewTelemetry.js';
+import { CDPEvent, CDPRequest, CDPResponse } from '@/vs/platform/browserView/common/cdp/types.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { ISandboxNetworkRestrictions } from '@/vs/platform/sandbox/common/sandboxSettingsResolutionHelper.js';
+import { IStorageService, StorageScope } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { ITunnelProxyInfo } from '@/vs/platform/tunnel/common/tunnelProxy.js';
+import { isLocalhostAuthority } from '@/vs/platform/url/common/trustedDomains.js';
 
 import type { PreferredGroup } from '@/vs/workbench/services/editor/common/editorService.js';
 import type { BrowserEditorInput, IBrowserEditorInputData } from '@/vs/workbench/contrib/browserView/common/browserEditorInput.js';

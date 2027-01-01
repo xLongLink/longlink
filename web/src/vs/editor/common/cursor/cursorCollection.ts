@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { compareBy } from '@vswork/core/common/arrays.js';
-import { findFirstMin, findLastMax } from '@vswork/core/common/arraysFind.js';
+import { compareBy } from '@/vs/base/common/arrays.js';
+import { findFirstMin, findLastMax } from '@/vs/base/common/arraysFind.js';
 
 import { Position } from '@/vs/editor/common/core/position.js';
 import { Range } from '@/vs/editor/common/core/range.js';

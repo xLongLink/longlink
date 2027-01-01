@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { memoize } from '@vswork/core/common/decorators.js';
-import { toError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { isEqual } from '@vswork/core/common/extpath.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { posix } from '@vswork/core/common/path.js';
-import { basenameOrAuthority, isEqualOrParent, joinPath } from '@vswork/core/common/resources.js';
-import { equalsIgnoreCase, rtrim, startsWithIgnoreCase } from '@vswork/core/common/strings.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { FileSystemProviderCapabilities, IFileService, IFileStat } from '@vswork/platform/files/common/files.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { memoize } from '@/vs/base/common/decorators.js';
+import { toError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { isEqual } from '@/vs/base/common/extpath.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { posix } from '@/vs/base/common/path.js';
+import { basenameOrAuthority, isEqualOrParent, joinPath } from '@/vs/base/common/resources.js';
+import { equalsIgnoreCase, rtrim, startsWithIgnoreCase } from '@/vs/base/common/strings.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { FileSystemProviderCapabilities, IFileService, IFileStat } from '@/vs/platform/files/common/files.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
 import { ExplorerFileNestingTrie } from '@/vs/workbench/contrib/files/common/explorerFileNestingTrie.js';

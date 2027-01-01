@@ -3,32 +3,32 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IAction, toAction } from '@vswork/core/common/actions.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
+import { IAction, toAction } from '@/vs/base/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
 import {
     AccessibleContentProvider,
     AccessibleViewProviderId,
     AccessibleViewType,
     IAccessibleViewService
-} from '@vswork/platform/accessibility/browser/accessibleView.js';
-import { IAccessibleViewImplementation } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
+} from '@/vs/platform/accessibility/browser/accessibleView.js';
+import { IAccessibleViewImplementation } from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
 import {
     AccessibilitySignal,
     IAccessibilitySignalService
-} from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IListService, WorkbenchList } from '@vswork/platform/list/browser/listService.js';
-import { withSeverityPrefix } from '@vswork/platform/notification/common/notification.js';
-import { NotificationText } from '@vswork/platform/notification/common/notificationMessage.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+} from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IListService, WorkbenchList } from '@/vs/platform/list/browser/listService.js';
+import { withSeverityPrefix } from '@/vs/platform/notification/common/notification.js';
+import { NotificationText } from '@/vs/platform/notification/common/notificationMessage.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import { NotificationFocusedContext } from '@/vs/workbench/common/contextkeys.js';
 import { INotificationViewItem, NotificationViewItemContentChangeKind } from '@/vs/workbench/common/notifications.js';

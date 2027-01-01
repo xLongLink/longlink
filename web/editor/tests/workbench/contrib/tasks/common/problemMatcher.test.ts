@@ -1,8 +1,8 @@
 import assert from 'assert';
 
-import { IProblemReporter, ValidationState, ValidationStatus } from '@vswork/core/common/parsers.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
+import { IProblemReporter, ValidationState, ValidationStatus } from '@/vs/base/common/parsers.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
 
 /*---------------------------------------------------------------------------------------------
  *  Copyright (c) Microsoft Corporation. All rights reserved.

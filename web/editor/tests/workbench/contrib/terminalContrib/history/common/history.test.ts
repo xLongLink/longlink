@@ -5,20 +5,20 @@
 
 import { deepStrictEqual, ok, strictEqual } from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { join } from '@vswork/core/common/path.js';
-import { isWindows, OperatingSystem } from '@vswork/core/common/platform.js';
-import { env } from '@vswork/core/common/process.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ConfigurationTarget, IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { IRemoteAgentEnvironment } from '@vswork/platform/remote/common/remoteAgentEnvironment.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { join } from '@/vs/base/common/path.js';
+import { isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
+import { env } from '@/vs/base/common/process.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IRemoteAgentEnvironment } from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import {
     fetchBashHistory,

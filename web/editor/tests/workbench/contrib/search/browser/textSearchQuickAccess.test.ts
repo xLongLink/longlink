@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { DeferredPromise, raceCancellationError } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { ResourceSet } from '@vswork/core/common/map.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IPickerQuickAccessItem } from '@vswork/platform/quickinput/browser/pickerQuickAccess.js';
-import { IQuickPick, IQuickPickSeparator } from '@vswork/platform/quickinput/common/quickInput.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+import { DeferredPromise, raceCancellationError } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { ResourceSet } from '@/vs/base/common/map.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IPickerQuickAccessItem } from '@/vs/platform/quickinput/browser/pickerQuickAccess.js';
+import { IQuickPick, IQuickPickSeparator } from '@/vs/platform/quickinput/common/quickInput.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 import * as sinon from 'sinon';
 
 import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';

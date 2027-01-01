@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 
 /**
  * The editor model is the heavyweight counterpart of editor input. Depending on the editor input, it

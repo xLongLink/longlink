@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import * as nls from '@vswork/core/nls.js';
-import { Action2, MenuId, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { ICommandHandler } from '@vswork/platform/commands/common/commands.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import * as nls from '@/vs/nls.js';
+import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { ICommandHandler } from '@/vs/platform/commands/common/commands.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 import {
     WorkbenchCompressibleAsyncDataTree,
     WorkbenchListFocusContextKey
-} from '@vswork/platform/list/browser/listService.js';
+} from '@/vs/platform/list/browser/listService.js';
 
 import { VIEW_ID } from '@/vs/workbench/services/search/common/search.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';

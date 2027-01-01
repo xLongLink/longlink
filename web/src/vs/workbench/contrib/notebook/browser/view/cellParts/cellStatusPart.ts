@@ -3,30 +3,30 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import type { IManagedHoverTooltipMarkdownString } from '@vswork/ui/base/hover/hover.js';
-import { IHoverDelegate, IHoverDelegateOptions } from '@vswork/ui/base/hover/hoverDelegate.js';
-import { HoverPosition } from '@vswork/ui/base/hover/hoverWidget.js';
-import { SimpleIconLabel } from '@vswork/ui/base/iconLabel/simpleIconLabel.js';
-import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@vswork/core/common/actions.js';
-import { toErrorMessage } from '@vswork/core/common/errorMessage.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { stripIcons } from '@vswork/core/common/iconLabels.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore, dispose } from '@vswork/core/common/lifecycle.js';
-import { MarshalledId } from '@vswork/core/common/marshallingIds.js';
-import { ThemeColor } from '@vswork/core/common/themables.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { isThemeColor } from '@vswork/editor/common/editorCommon.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import type { IManagedHoverTooltipMarkdownString } from '@/ui/base/hover/hover.js';
+import { IHoverDelegate, IHoverDelegateOptions } from '@/ui/base/hover/hoverDelegate.js';
+import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
+import { SimpleIconLabel } from '@/ui/base/iconLabel/simpleIconLabel.js';
+import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@/vs/base/common/actions.js';
+import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { stripIcons } from '@/vs/base/common/iconLabels.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore, dispose } from '@/vs/base/common/lifecycle.js';
+import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
+import { ThemeColor } from '@/vs/base/common/themables.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { isThemeColor } from '@/vs/editor/common/editorCommon.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { CellStatusbarAlignment, INotebookCellStatusBarItem } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import { INotebookCellActionContext } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';

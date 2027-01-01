@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { IKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { IContextViewProvider } from '@vswork/ui/base/contextview/contextview.js';
-import { HistoryInputBox, IInputBoxStyles } from '@vswork/ui/base/inputbox/inputBox.js';
-import { Toggle } from '@vswork/ui/base/toggle/toggle.js';
-import { Widget } from '@vswork/ui/base/widget.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter, Event as CommonEvent } from '@vswork/core/common/event.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import * as nls from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ContextScopedHistoryInputBox } from '@vswork/platform/history/browser/contextScopedHistoryWidget.js';
-import { showHistoryKeybindingHint } from '@vswork/platform/history/browser/historyWidgetKeybindingHint.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { defaultToggleStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { IContextViewProvider } from '@/ui/base/contextview/contextview.js';
+import { HistoryInputBox, IInputBoxStyles } from '@/ui/base/inputbox/inputBox.js';
+import { Toggle } from '@/ui/base/toggle/toggle.js';
+import { Widget } from '@/ui/base/widget.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter, Event as CommonEvent } from '@/vs/base/common/event.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import * as nls from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ContextScopedHistoryInputBox } from '@/vs/platform/history/browser/contextScopedHistoryWidget.js';
+import { showHistoryKeybindingHint } from '@/vs/platform/history/browser/historyWidgetKeybindingHint.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { defaultToggleStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 
 export interface IOptions {
     placeholder?: string;

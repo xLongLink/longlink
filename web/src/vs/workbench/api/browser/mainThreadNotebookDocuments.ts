@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { DisposableStore, dispose } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+import { Event } from '@/vs/base/common/event.js';
+import { DisposableStore, dispose } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import { NotebookCellsChangeType } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';

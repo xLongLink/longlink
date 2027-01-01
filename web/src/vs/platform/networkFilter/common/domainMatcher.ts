@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI } from '@vswork/core/common/uri.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 /**
  * Common file extensions that are unlikely to be network domains.

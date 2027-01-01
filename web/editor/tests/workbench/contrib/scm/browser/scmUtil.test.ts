@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { IAction } from '@vswork/core/common/actions.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IMenu, IMenuChangeEvent, MenuItemAction, SubmenuItemAction } from '@vswork/platform/actions/common/actions.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IMenu, IMenuChangeEvent, MenuItemAction, SubmenuItemAction } from '@/vs/platform/actions/common/actions.js';
 
 import { connectPrimaryMenu } from '@/vs/workbench/contrib/scm/browser/util.js';
 

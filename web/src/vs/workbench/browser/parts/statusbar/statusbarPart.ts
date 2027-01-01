@@ -12,20 +12,20 @@ import {
     EventType,
     getWindow,
     isHTMLElement
-} from '@vswork/core/browser/dom.js';
-import { createStyleSheet } from '@vswork/core/browser/domStylesheets.js';
-import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { EventType as TouchEventType, Gesture, GestureEvent } from '@vswork/core/browser/touch.js';
-import { IView } from '@vswork/ui/base/grid/grid.js';
+} from '@/vs/base/browser/dom.js';
+import { createStyleSheet } from '@/vs/base/browser/domStylesheets.js';
+import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { EventType as TouchEventType, Gesture, GestureEvent } from '@/vs/base/browser/touch.js';
+import { IView } from '@/ui/base/grid/grid.js';
 import {
     isManagedHoverTooltipHTMLElement,
     isManagedHoverTooltipMarkdownString
-} from '@vswork/ui/base/hover/hover.js';
-import { CodeWindow, mainWindow } from '@vswork/core/browser/window.js';
-import { IAction, Separator, toAction } from '@vswork/core/common/actions.js';
-import { equals } from '@vswork/core/common/arrays.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { hash } from '@vswork/core/common/hash.js';
+} from '@/ui/base/hover/hover.js';
+import { CodeWindow, mainWindow } from '@/vs/base/browser/window.js';
+import { IAction, Separator, toAction } from '@/vs/base/common/actions.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { hash } from '@/vs/base/common/hash.js';
 import {
     Disposable,
     DisposableStore,
@@ -33,20 +33,20 @@ import {
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { WorkbenchHoverDelegate } from '@vswork/platform/hover/browser/hover.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { activeContrastBorder, ColorIdentifier, contrastBorder } from '@vswork/platform/theme/common/colorRegistry.js';
-import { isHighContrast } from '@vswork/platform/theme/common/theme.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/base/common/lifecycle.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { WorkbenchHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { activeContrastBorder, ColorIdentifier, contrastBorder } from '@/vs/platform/theme/common/colorRegistry.js';
+import { isHighContrast } from '@/vs/platform/theme/common/theme.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IWorkspaceContextService, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
 
 import { StatusBarFocused } from '@/vs/workbench/common/contextkeys.js';
 import {

@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ConfigurationTarget } from '@vswork/platform/configuration/common/configuration.js';
-import { IResourceEditorInput } from '@vswork/platform/editor/common/editor.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
+import { IResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 import { DEFAULT_EDITOR_ASSOCIATION } from '@/vs/workbench/common/editor.js';
 import { findGroup } from '@/vs/workbench/services/editor/common/editorGroupFinder.js';

@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ISequence, LcsDiff } from '@vswork/core/common/diff/diff.js';
-import { Emitter, Event, PauseableEmitter } from '@vswork/core/common/event.js';
-import { hash } from '@vswork/core/common/hash.js';
-import { Disposable, dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { filter } from '@vswork/core/common/objects.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { hasKey, isDefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { FindMatch, ITextModel } from '@vswork/editor/common/model.js';
-import { TextModel } from '@vswork/editor/common/model/textModel.js';
-import { SearchParams } from '@vswork/editor/common/model/textModelSearch.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { IModelContentChangedEvent } from '@vswork/editor/common/textModelEvents.js';
+import { ISequence, LcsDiff } from '@/vs/base/common/diff/diff.js';
+import { Emitter, Event, PauseableEmitter } from '@/vs/base/common/event.js';
+import { hash } from '@/vs/base/common/hash.js';
+import { Disposable, dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { filter } from '@/vs/base/common/objects.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { hasKey, isDefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { FindMatch, ITextModel } from '@/vs/editor/common/model.js';
+import { TextModel } from '@/vs/editor/common/model/textModel.js';
+import { SearchParams } from '@/vs/editor/common/model/textModelSearch.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { IModelContentChangedEvent } from '@/vs/editor/common/textModelEvents.js';
 import {
     IResourceUndoRedoElement,
     IUndoRedoElement,
@@ -27,7 +27,7 @@ import {
     IWorkspaceUndoRedoElement,
     UndoRedoElementType,
     UndoRedoGroup
-} from '@vswork/platform/undoRedo/common/undoRedo.js';
+} from '@/vs/platform/undoRedo/common/undoRedo.js';
 
 import { ILanguageDetectionService } from '@/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
 import { SnapshotContext } from '@/vs/workbench/services/workingCopy/common/fileWorkingCopy.js';

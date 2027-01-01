@@ -1,26 +1,26 @@
 /* SPDX-License-Identifier: MIT */
 
-import { $, append } from '@vswork/core/browser/dom.js';
-import { IconLabel } from '@vswork/ui/base/iconLabel/iconLabel.js';
-import { toAction } from '@vswork/core/common/actions.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { basename, dirname } from '@vswork/core/common/resources.js';
-import { localize } from '@vswork/core/nls.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { LocationLink } from '@vswork/editor/common/languages.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
+import { $, append } from '@/vs/base/browser/dom.js';
+import { IconLabel } from '@/ui/base/iconLabel/iconLabel.js';
+import { toAction } from '@/vs/base/common/actions.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { basename, dirname } from '@/vs/base/common/resources.js';
+import { localize } from '@/vs/nls.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { LocationLink } from '@/vs/editor/common/languages.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
 import {
     FileReferences,
     OneReference,
     ReferencesModel
-} from '@vswork/editor/contrib/gotoSymbol/browser/referencesModel.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { WorkbenchAsyncDataTree } from '@vswork/platform/list/browser/listService.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+} from '@/vs/editor/contrib/gotoSymbol/browser/referencesModel.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { WorkbenchAsyncDataTree } from '@/vs/platform/list/browser/listService.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import { ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';
 import { IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';

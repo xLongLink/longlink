@@ -5,30 +5,30 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { AGENT_HOST_SCHEME } from '@vswork/platform/agentHost/common/agentHostUri.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IDialogService, IPrompt } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
+import { asPromise, DeferredPromise } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { AGENT_HOST_SCHEME } from '@/vs/platform/agentHost/common/agentHostUri.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IDialogService, IPrompt } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
 import {
     isSingleFolderWorkspaceIdentifier,
     Workspace,
     WorkspaceFolder
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 import {
     IWorkspaceTrustEnablementService,
     IWorkspaceTrustManagementService,
     IWorkspaceTrustRequestService,
     ResourceTrustRequestOptions
-} from '@vswork/platform/workspace/common/workspaceTrust.js';
+} from '@/vs/platform/workspace/common/workspaceTrust.js';
 import { stub } from 'sinon';
 
 import {

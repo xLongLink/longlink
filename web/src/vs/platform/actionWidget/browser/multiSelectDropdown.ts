@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { AnchorPosition } from '@vswork/core/common/layout.js';
-import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { AnchorPosition } from '@/vs/base/common/layout.js';
+import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
 
 import { ActionListItemKind, IActionListItem } from '@/vs/platform/actionWidget/browser/actionList.js';
 import { IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';

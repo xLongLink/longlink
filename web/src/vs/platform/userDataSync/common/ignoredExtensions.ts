@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { distinct } from '@vswork/core/common/arrays.js';
+import { distinct } from '@/vs/base/common/arrays.js';
 
 import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { ILocalExtension } from '@/vs/platform/extensionManagement/common/extensionManagement.js';

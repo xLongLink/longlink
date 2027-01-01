@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { RunOnceScheduler, timeout } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { handleAsync } from '@vswork/core/common/errors.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetryUtils.js';
-import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+import { RunOnceScheduler, timeout } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { handleAsync } from '@/vs/base/common/errors.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { MockContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
 import { makeEmptyCounts } from '@/vs/workbench/contrib/testing/common/testingStates.js';

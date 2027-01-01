@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { OperatingSystem } from '@vswork/core/common/platform.js';
+import { OperatingSystem } from '@/vs/base/common/platform.js';
 
 import { IBrowser } from '@/vs/editor/browser/controller/editContext/textArea/textAreaEditContextInput.js';
 

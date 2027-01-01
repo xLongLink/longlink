@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as css from '@vswork/core/browser/cssValue.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
+import * as css from '@/vs/base/browser/cssValue.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
 
 import { getIconRegistry, IconContribution, IconFontDefinition } from '@/vs/platform/theme/common/iconRegistry.js';
 import { IProductIconTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';

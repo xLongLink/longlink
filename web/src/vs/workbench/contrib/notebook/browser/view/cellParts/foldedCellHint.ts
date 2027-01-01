@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
 
 import { CellKind, NotebookCellExecutionState } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';

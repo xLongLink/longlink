@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise, CancelablePromise, createCancelablePromise, timeout } from '@vswork/core/common/async.js';
-import { VSBufferReadableStream } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { getErrorMessage, isCancellationError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { Mimes } from '@vswork/core/common/mime.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { joinPath, relativePath } from '@vswork/core/common/resources.js';
-import { isString, isStringArray } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { IHeaders, IRequestContext, IRequestOptions } from '@vswork/core/parts/request/common/request.js';
+import { asPromise, CancelablePromise, createCancelablePromise, timeout } from '@/vs/base/common/async.js';
+import { VSBufferReadableStream } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { getErrorMessage, isCancellationError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Mimes } from '@/vs/base/common/mime.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { joinPath, relativePath } from '@/vs/base/common/resources.js';
+import { isString, isStringArray } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { IHeaders, IRequestContext, IRequestOptions } from '@/vs/base/parts/request/common/request.js';
 
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';

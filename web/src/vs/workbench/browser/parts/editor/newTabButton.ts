@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { ILocalizedString } from '@vswork/core/nls.js';
-import { Action2, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { ContextKeyExpr, ContextKeyExpression } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { ILocalizedString } from '@/vs/nls.js';
+import { Action2, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { ContextKeyExpr, ContextKeyExpression } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { EditorTabsVisibleContext } from '@/vs/workbench/common/contextkeys.js';
 import { isEditorCommandsContext } from '@/vs/workbench/common/editor.js';

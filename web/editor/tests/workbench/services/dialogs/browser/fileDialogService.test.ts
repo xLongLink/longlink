@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { mock, upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { HTMLFileSystemProvider } from '@vswork/platform/files/browser/htmlFileSystemProvider.js';
-import { FileService } from '@vswork/platform/files/common/fileService.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { mock, upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { HTMLFileSystemProvider } from '@/vs/platform/files/browser/htmlFileSystemProvider.js';
+import { FileService } from '@/vs/platform/files/common/fileService.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
 
 import { FileDialogService } from '@/vs/workbench/services/dialogs/browser/fileDialogService.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';

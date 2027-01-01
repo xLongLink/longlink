@@ -4,45 +4,45 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/workbench/browser/style.js';
-import { isChrome, isFirefox, isSafari } from '@vswork/core/browser/browser.js';
-import { runWhenWindowIdle } from '@vswork/core/browser/dom.js';
-import { PixelRatio } from '@vswork/core/browser/pixelRatio.js';
-import { setARIAContainer } from '@vswork/ui/base/aria/aria.js';
-import { setBaseLayerHoverDelegate } from '@vswork/ui/base/hover/hoverDelegate2.js';
-import { setHoverDelegateFactory } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
-import { setProgressAccessibilitySignalScheduler } from '@vswork/ui/base/progressbar/progressAccessibilitySignal.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { RunOnceScheduler, timeout } from '@vswork/core/common/async.js';
-import { onUnexpectedError, setUnexpectedErrorHandler } from '@vswork/core/common/errors.js';
-import { Emitter, Event, setGlobalLeakWarningThreshold } from '@vswork/core/common/event.js';
-import { mark } from '@vswork/core/common/performance.js';
-import { isLinux, isMacintosh, isNative, isWeb, isWindows } from '@vswork/core/common/platform.js';
-import { FontMeasurements, ISerializedFontInfo } from '@vswork/editor/browser/config/fontMeasurements.js';
-import { EditorMarkdownCodeBlockRenderer } from '@vswork/editor/browser/widget/markdownRenderer/browser/editorMarkdownCodeBlockRenderer.js';
-import { createBareFontInfoFromRawSettings } from '@vswork/editor/common/config/fontInfoFromSettings.js';
-import { AccessibleViewRegistry } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
-import { AccessibilityProgressSignalScheduler } from '@vswork/platform/accessibilitySignal/browser/progressAccessibilitySignalScheduler.js';
+import { isChrome, isFirefox, isSafari } from '@/vs/base/browser/browser.js';
+import { runWhenWindowIdle } from '@/vs/base/browser/dom.js';
+import { PixelRatio } from '@/vs/base/browser/pixelRatio.js';
+import { setARIAContainer } from '@/ui/base/aria/aria.js';
+import { setBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
+import { setHoverDelegateFactory } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { setProgressAccessibilitySignalScheduler } from '@/ui/base/progressbar/progressAccessibilitySignal.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { RunOnceScheduler, timeout } from '@/vs/base/common/async.js';
+import { onUnexpectedError, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
+import { Emitter, Event, setGlobalLeakWarningThreshold } from '@/vs/base/common/event.js';
+import { mark } from '@/vs/base/common/performance.js';
+import { isLinux, isMacintosh, isNative, isWeb, isWindows } from '@/vs/base/common/platform.js';
+import { FontMeasurements, ISerializedFontInfo } from '@/vs/editor/browser/config/fontMeasurements.js';
+import { EditorMarkdownCodeBlockRenderer } from '@/vs/editor/browser/widget/markdownRenderer/browser/editorMarkdownCodeBlockRenderer.js';
+import { createBareFontInfoFromRawSettings } from '@/vs/editor/common/config/fontInfoFromSettings.js';
+import { AccessibleViewRegistry } from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
+import { AccessibilityProgressSignalScheduler } from '@/vs/platform/accessibilitySignal/browser/progressAccessibilitySignalScheduler.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@vswork/platform/configuration/common/configuration.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IHoverService, WorkbenchHoverDelegate } from '@vswork/platform/hover/browser/hover.js';
-import { getSingletonServiceDescriptors } from '@vswork/platform/instantiation/common/extensions.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { InstantiationService } from '@vswork/platform/instantiation/common/instantiationService.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { createUnexpectedErrorHandler, ILogService } from '@vswork/platform/log/common/log.js';
-import { IMarkdownRendererService } from '@vswork/platform/markdown/browser/markdownRenderer.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/configuration/common/configuration.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IHoverService, WorkbenchHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
+import { getSingletonServiceDescriptors } from '@/vs/platform/instantiation/common/extensions.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { InstantiationService } from '@/vs/platform/instantiation/common/instantiationService.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { createUnexpectedErrorHandler, ILogService } from '@/vs/platform/log/common/log.js';
+import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 import {
     IStorageService,
     StorageScope,
     StorageTarget,
     WillSaveStateReason
-} from '@vswork/platform/storage/common/storage.js';
+} from '@/vs/platform/storage/common/storage.js';
 
 import { Extensions as WorkbenchExtensions, IWorkbenchContributionsRegistry } from '@/vs/workbench/common/contributions.js';
 import { EditorExtensions, IEditorFactoryRegistry } from '@/vs/workbench/common/editor.js';

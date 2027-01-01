@@ -5,27 +5,27 @@
 
 import assert from 'assert';
 
-import { ModifierKeyEmitter } from '@vswork/core/browser/dom.js';
-import { asPromise, timeout } from '@vswork/core/common/async.js';
-import { setUnexpectedErrorHandler } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { autorun } from '@vswork/core/common/observable.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IAccessibilitySignalService } from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { IMenu, IMenuService } from '@vswork/platform/actions/common/actions.js';
-import { IDefaultAccountService } from '@vswork/platform/defaultAccount/common/defaultAccount.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { ILogService, NullLogService } from '@vswork/platform/log/common/log.js';
-import { InMemoryStorageService, IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetryUtils.js';
-import { MockKeybindingService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+import { ModifierKeyEmitter } from '@/vs/base/browser/dom.js';
+import { asPromise, timeout } from '@/vs/base/common/async.js';
+import { setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { autorun } from '@/vs/base/common/observable.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IAccessibilitySignalService } from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { IMenu, IMenuService } from '@/vs/platform/actions/common/actions.js';
+import { IDefaultAccountService } from '@/vs/platform/defaultAccount/common/defaultAccount.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
+import { InMemoryStorageService, IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { MockKeybindingService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { Range } from '@/vs/editor/common/core/range.js';
 import {

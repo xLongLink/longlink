@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 
 import { ICodeEditor, IEditorMouseEvent } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';

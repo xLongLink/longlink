@@ -1,9 +1,9 @@
-import { IJSONSchema } from '@vswork/core/common/jsonSchema.js';
+import { IJSONSchema } from '@/vs/base/common/jsonSchema.js';
 /*---------------------------------------------------------------------------------------------
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import * as nls from '@vswork/core/nls.js';
+import * as nls from '@/vs/nls.js';
 
 export function applyDeprecatedVariableMessage(schema: IJSONSchema) {
     schema.pattern = schema.pattern || '^(?!.*\\$\\{(env|config|command)\\.)';

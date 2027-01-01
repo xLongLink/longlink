@@ -4,19 +4,19 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/editor/browser/controller/editContext/textArea/textAreaEditContext.css';
-import * as browser from '@vswork/core/browser/browser.js';
-import { $ } from '@vswork/core/browser/dom.js';
-import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
-import { IKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { MOUSE_CURSOR_TEXT_CSS_CLASS_NAME } from '@vswork/ui/base/mouseCursor/mouseCursor.js';
-import { Color } from '@vswork/core/common/color.js';
-import { IME } from '@vswork/core/common/ime.js';
-import * as platform from '@vswork/core/common/platform.js';
-import * as strings from '@vswork/core/common/strings.js';
-import * as nls from '@vswork/core/nls.js';
-import { AccessibilitySupport } from '@vswork/platform/accessibility/common/accessibility.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
+import * as browser from '@/vs/base/browser/browser.js';
+import { $ } from '@/vs/base/browser/dom.js';
+import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { MOUSE_CURSOR_TEXT_CSS_CLASS_NAME } from '@/ui/base/mouseCursor/mouseCursor.js';
+import { Color } from '@/vs/base/common/color.js';
+import { IME } from '@/vs/base/common/ime.js';
+import * as platform from '@/vs/base/common/platform.js';
+import * as strings from '@/vs/base/common/strings.js';
+import * as nls from '@/vs/nls.js';
+import { AccessibilitySupport } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 
 import {
     EditorOption,

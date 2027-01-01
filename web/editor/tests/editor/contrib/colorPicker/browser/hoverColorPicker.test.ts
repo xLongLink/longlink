@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Event } from '@vswork/core/common/event.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Event } from '@/vs/base/common/event.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { MouseTarget } from '@/vs/editor/browser/controller/mouseTarget.js';
 import { ICodeEditor, IPartialEditorMouseEvent } from '@/vs/editor/browser/editorBrowser.js';

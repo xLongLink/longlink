@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { $ } from '@vswork/core/browser/dom.js';
-import { asPromise, timeout } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IMenuService, MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { MenuService } from '@vswork/platform/actions/common/menuService.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { ContextKeyService } from '@vswork/platform/contextkey/browser/contextKeyService.js';
-import { ContextKeyExpr, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+import { $ } from '@/vs/base/browser/dom.js';
+import { asPromise, timeout } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IMenuService, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { MenuService } from '@/vs/platform/actions/common/menuService.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
+import { ContextKeyExpr, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 import {
     DEFAULT_EDITOR_PART_OPTIONS,

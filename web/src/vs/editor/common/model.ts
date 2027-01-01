@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { equals } from '@vswork/core/common/objects.js';
-import { ThemeColor } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { UndoRedoGroup } from '@vswork/platform/undoRedo/common/undoRedo.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { equals } from '@/vs/base/common/objects.js';
+import { ThemeColor } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { UndoRedoGroup } from '@/vs/platform/undoRedo/common/undoRedo.js';
 
 import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
 import { TextEdit } from '@/vs/editor/common/core/edits/textEdit.js';

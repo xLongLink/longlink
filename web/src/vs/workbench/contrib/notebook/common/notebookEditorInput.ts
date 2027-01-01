@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import * as glob from '@vswork/core/common/glob.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { IDisposable, IReference } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isAbsolute } from '@vswork/core/common/path.js';
-import { isEqual, toLocalResource } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { IFileDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IResourceEditorInput } from '@vswork/platform/editor/common/editor.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import * as glob from '@/vs/base/common/glob.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { IDisposable, IReference } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isAbsolute } from '@/vs/base/common/path.js';
+import { isEqual, toLocalResource } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
 
 import {
     EditorInputCapabilities,

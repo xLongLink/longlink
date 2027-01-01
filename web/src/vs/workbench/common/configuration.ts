@@ -3,33 +3,33 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DeferredPromise } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { equals } from '@vswork/core/common/objects.js';
-import { isWindows, OperatingSystem } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
+import { DeferredPromise } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { equals } from '@/vs/base/common/objects.js';
+import { isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
 import {
     ConfigurationTarget,
     IConfigurationService,
     IConfigurationValue,
     IInspectValue
-} from '@vswork/platform/configuration/common/configuration.js';
+} from '@/vs/platform/configuration/common/configuration.js';
 import {
     ConfigurationScope,
     Extensions as ConfigurationExtensions,
     IConfigurationNode,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IUserDataProfile, IUserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IUserDataProfile, IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 import {
     IWorkspaceContextService,
     IWorkspaceFolder,
     WorkbenchState
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 
 import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';

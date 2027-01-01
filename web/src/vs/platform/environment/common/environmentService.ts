@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { toLocalISOString } from '@vswork/core/common/date.js';
-import { memoize } from '@vswork/core/common/decorators.js';
-import { FileAccess, Schemas } from '@vswork/core/common/network.js';
-import { join, normalize, posix, resolve, win32 } from '@vswork/core/common/path.js';
-import { OperatingSystem, OS } from '@vswork/core/common/platform.js';
-import { env } from '@vswork/core/common/process.js';
-import { joinPath } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { toLocalISOString } from '@/vs/base/common/date.js';
+import { memoize } from '@/vs/base/common/decorators.js';
+import { FileAccess, Schemas } from '@/vs/base/common/network.js';
+import { join, normalize, posix, resolve, win32 } from '@/vs/base/common/path.js';
+import { OperatingSystem, OS } from '@/vs/base/common/platform.js';
+import { env } from '@/vs/base/common/process.js';
+import { joinPath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { IProductService } from '@/vs/platform/product/common/productService.js';
 import { NativeParsedArgs } from '@/vs/platform/environment/common/argv.js';

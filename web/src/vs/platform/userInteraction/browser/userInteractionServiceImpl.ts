@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getWindow, IFocusTracker, ModifierKeyEmitter, trackFocus } from '@vswork/core/browser/dom.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { IObservable, IReader, observableFromEvent, observableValue } from '@vswork/core/common/observable.js';
+import { getWindow, IFocusTracker, ModifierKeyEmitter, trackFocus } from '@/vs/base/browser/dom.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { IObservable, IReader, observableFromEvent, observableValue } from '@/vs/base/common/observable.js';
 
 import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
 import { IModifierKeyStatus, IUserInteractionService } from '@/vs/platform/userInteraction/browser/userInteractionService.js';

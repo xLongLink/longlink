@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { hide, isAncestorOfActiveElement, show } from '@vswork/core/browser/dom.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+import { hide, isAncestorOfActiveElement, show } from '@/vs/base/browser/dom.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import {
     isStatusbarEntryLocation,

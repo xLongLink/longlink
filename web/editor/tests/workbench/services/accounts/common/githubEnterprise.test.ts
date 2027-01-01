@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ConfigurationTarget } from '@vswork/platform/configuration/common/configuration.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 import sinon from 'sinon';
 
 import {

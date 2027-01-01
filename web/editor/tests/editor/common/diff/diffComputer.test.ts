@@ -4,8 +4,8 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { Constants } from '@vswork/core/common/uint.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { Constants } from '@/vs/base/common/uint.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { Range } from '@/vs/editor/common/core/range.js';
 import { DiffComputer, ICharChange, ILineChange } from '@/vs/editor/common/diff/legacyLinesDiffComputer.js';

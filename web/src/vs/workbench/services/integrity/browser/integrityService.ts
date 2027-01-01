@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
 
 import { IIntegrityService, IntegrityTestResult } from '@/vs/workbench/services/integrity/common/integrity.js';
 

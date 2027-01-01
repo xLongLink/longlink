@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
 import { IRange } from '@/vs/editor/common/core/range.js';

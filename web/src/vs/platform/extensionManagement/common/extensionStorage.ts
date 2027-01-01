@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { distinct } from '@vswork/core/common/arrays.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { isString, isStringArray } from '@vswork/core/common/types.js';
+import { distinct } from '@/vs/base/common/arrays.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { isString, isStringArray } from '@/vs/base/common/types.js';
 
 import { IExtension } from '@/vs/platform/extensions/common/extensions.js';
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';

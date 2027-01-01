@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { InMemoryStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { InMemoryStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { MockContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 
 import { DiffEditorOptionsService } from '@/vs/workbench/services/editor/browser/diffEditorOptionsService.js';
 import {

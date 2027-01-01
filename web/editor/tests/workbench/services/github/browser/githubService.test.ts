@@ -5,29 +5,29 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { asGitHubAccount, IDefaultAccount } from '@vswork/core/common/defaultAccount.js';
-import { isCancellationError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IConfigurationChangeEvent } from '@vswork/platform/configuration/common/configuration.js';
-import { IDefaultAccountService } from '@vswork/platform/defaultAccount/common/defaultAccount.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { GitHubClientOptions } from '@vswork/platform/github/common/githubTypes.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
+import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { asGitHubAccount, IDefaultAccount } from '@/vs/base/common/defaultAccount.js';
+import { isCancellationError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IConfigurationChangeEvent } from '@/vs/platform/configuration/common/configuration.js';
+import { IDefaultAccountService } from '@/vs/platform/defaultAccount/common/defaultAccount.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { GitHubClientOptions } from '@/vs/platform/github/common/githubTypes.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
 import {
     ITelemetryService,
     TELEMETRY_SETTING_ID,
     TelemetryLevel
-} from '@vswork/platform/telemetry/common/telemetry.js';
-import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetryUtils.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { getGitHubClientInternals } from '@vswork/platform/tests/github/common/githubClientTestUtils.js';
+} from '@/vs/platform/telemetry/common/telemetry.js';
+import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { getGitHubClientInternals } from '@web/editor/tests/platform/github/common/githubClientTestUtils.js';
 import sinon from 'sinon';
 
 import {

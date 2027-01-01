@@ -3,24 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dimension } from '@vswork/core/browser/dom.js';
-import { IActionViewItem } from '@vswork/ui/base/actionbar/actionbar.js';
-import { IBaseActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { IBoundarySashes } from '@vswork/ui/base/sash/sash.js';
-import { IAction, Separator } from '@vswork/core/common/actions.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { MenuId, SubmenuItemAction } from '@vswork/platform/actions/common/actions.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
+import { Dimension } from '@/vs/base/browser/dom.js';
+import { IActionViewItem } from '@/ui/base/actionbar/actionbar.js';
+import { IBaseActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
+import { IBoundarySashes } from '@/ui/base/sash/sash.js';
+import { IAction, Separator } from '@/vs/base/common/actions.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { MenuId, SubmenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
 import {
     BrandedService,
     IConstructorSignature,
     IInstantiationService
-} from '@vswork/platform/instantiation/common/instantiation.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/instantiation/common/instantiation.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IPaneComposite } from '@/vs/workbench/common/panecomposite.js';
 import { IView } from '@/vs/workbench/common/views.js';

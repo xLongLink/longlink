@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { SimplePagedScreenReaderStrategy } from '@/vs/editor/browser/controller/editContext/screenReaderUtils.js';
 import {

@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DeferredPromise } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { CancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
+import { DeferredPromise } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { CancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
 
 import { IDecorationData, IDecorationsService } from '@/vs/workbench/services/decorations/common/decorations.js';
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';

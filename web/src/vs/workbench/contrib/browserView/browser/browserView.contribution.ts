@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable, IReference } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable, IReference } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
 import {
     IBrowserViewEditorOpenOptions,
     IBrowserViewNetwork,
     IBrowserViewNetworkFileSystem
-} from '@vswork/platform/browserView/common/browserView.js';
-import { CDPEvent, CDPRequest, CDPResponse } from '@vswork/platform/browserView/common/cdp/types.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
+} from '@/vs/platform/browserView/common/browserView.js';
+import { CDPEvent, CDPRequest, CDPResponse } from '@/vs/platform/browserView/common/cdp/types.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
 
 import type { PreferredGroup } from '@/vs/workbench/services/editor/common/editorService.js';
 import { BrowserEditorInput, IBrowserEditorInputData } from '@/vs/workbench/contrib/browserView/common/browserEditorInput.js';

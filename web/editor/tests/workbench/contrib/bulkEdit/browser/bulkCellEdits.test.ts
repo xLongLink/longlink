@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IProgress } from '@vswork/platform/progress/common/progress.js';
-import { UndoRedoGroup, UndoRedoSource } from '@vswork/platform/undoRedo/common/undoRedo.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IProgress } from '@/vs/platform/progress/common/progress.js';
+import { UndoRedoGroup, UndoRedoSource } from '@/vs/platform/undoRedo/common/undoRedo.js';
 
 import { BulkCellEdits, ResourceNotebookCellEdit } from '@/vs/workbench/contrib/bulkEdit/browser/bulkCellEdits.js';
 import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';

@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Barrier, timeout } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import * as perf from '@vswork/core/common/performance.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { ITelemetryData, ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { TelemetryTrustedValue } from '@vswork/platform/telemetry/common/telemetryUtils.js';
-import { ITerminalBackendRegistry, TerminalExtensions } from '@vswork/platform/terminal/common/terminal.js';
-import { IUpdateService } from '@vswork/platform/update/common/update.js';
-import { createBlobWorker } from '@vswork/platform/webWorker/browser/webWorkerServiceImpl.js';
-import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
+import { Barrier, timeout } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import * as perf from '@/vs/base/common/performance.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { ITelemetryData, ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { TelemetryTrustedValue } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { ITerminalBackendRegistry, TerminalExtensions } from '@/vs/platform/terminal/common/terminal.js';
+import { IUpdateService } from '@/vs/platform/update/common/update.js';
+import { createBlobWorker } from '@/vs/platform/webWorker/browser/webWorkerServiceImpl.js';
+import { IWorkspaceContextService, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
 
 import { ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';

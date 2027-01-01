@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { CodeWindow } from '@vswork/core/browser/window.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { CodeWindow } from '@/vs/base/browser/window.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 
 import { IWebview } from '@/vs/workbench/contrib/webview/browser/webview.js';
 

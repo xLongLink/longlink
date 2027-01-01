@@ -3,26 +3,26 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { alert as alertFn } from '@vswork/ui/base/aria/aria.js';
-import { Delayer } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import * as strings from '@vswork/core/common/strings.js';
-import * as nls from '@vswork/core/nls.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpr, IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextViewService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { themeColorFromId } from '@vswork/platform/theme/common/themeService.js';
+import { alert as alertFn } from '@/ui/base/aria/aria.js';
+import { Delayer } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import * as strings from '@/vs/base/common/strings.js';
+import * as nls from '@/vs/nls.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr, IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { themeColorFromId } from '@/vs/platform/theme/common/themeService.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {

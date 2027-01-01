@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { localize2 } from '@vswork/core/nls.js';
-import { Categories } from '@vswork/platform/action/common/actionCommonCategories.js';
-import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILoggerService, LogLevel } from '@vswork/platform/log/common/log.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { supportsTelemetry, TelemetryLogGroup } from '@vswork/platform/telemetry/common/telemetryUtils.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { localize2 } from '@/vs/nls.js';
+import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
+import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILoggerService, LogLevel } from '@/vs/platform/log/common/log.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { supportsTelemetry, TelemetryLogGroup } from '@/vs/platform/telemetry/common/telemetryUtils.js';
 
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';

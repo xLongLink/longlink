@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import * as resources from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { Action2 } from '@vswork/platform/actions/common/actions.js';
-import { ConfigurationTarget, IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { IWorkspaceTrustManagementService } from '@vswork/platform/workspace/common/workspaceTrust.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import * as resources from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { Action2 } from '@/vs/platform/actions/common/actions.js';
+import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IQuickInputService, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { IWorkspaceTrustManagementService } from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import {

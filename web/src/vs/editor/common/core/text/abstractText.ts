@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { assert } from '@vswork/core/common/assert.js';
-import { splitLines } from '@vswork/core/common/strings.js';
+import { assert } from '@/vs/base/common/assert.js';
+import { splitLines } from '@/vs/base/common/strings.js';
 
 import { Position } from '@/vs/editor/common/core/position.js';
 import { Range } from '@/vs/editor/common/core/range.js';

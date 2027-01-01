@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { IPolicyData } from '@vswork/core/common/defaultAccount.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { IManagedSettingsPolicyDefinitions, PolicyName } from '@vswork/core/common/policy.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { IPolicyData } from '@/vs/base/common/defaultAccount.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { IManagedSettingsPolicyDefinitions, PolicyName } from '@/vs/base/common/policy.js';
 
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 

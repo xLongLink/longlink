@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IAction, toAction } from '@vswork/core/common/actions.js';
-import { raceCancellation, TaskSequentializer, timeout } from '@vswork/core/common/async.js';
-import { VSBufferReadableStream } from '@vswork/core/common/buffer.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { isErrorWithActions, toErrorMessage } from '@vswork/core/common/errorMessage.js';
-import { isCancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { hash } from '@vswork/core/common/hash.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { isWindows } from '@vswork/core/common/platform.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
+import { IAction, toAction } from '@/vs/base/common/actions.js';
+import { raceCancellation, TaskSequentializer, timeout } from '@/vs/base/common/async.js';
+import { VSBufferReadableStream } from '@/vs/base/common/buffer.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { isErrorWithActions, toErrorMessage } from '@/vs/base/common/errorMessage.js';
+import { isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { hash } from '@/vs/base/common/hash.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
 import {
     ETAG_DISABLED,
     FileOperationError,
@@ -26,15 +26,15 @@ import {
     IFileStreamContent,
     IWriteFileOptions,
     NotModifiedSinceFileOperationError
-} from '@vswork/platform/files/common/files.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
+} from '@/vs/platform/files/common/files.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
 import {
     IProgress,
     IProgressService,
     IProgressStep,
     ProgressLocation
-} from '@vswork/platform/progress/common/progress.js';
+} from '@/vs/platform/progress/common/progress.js';
 
 import { IRevertOptions, ISaveOptions, SaveReason } from '@/vs/workbench/common/editor.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';

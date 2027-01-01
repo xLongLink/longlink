@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { AccessibilitySupport } from '@vswork/platform/accessibility/common/accessibility.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { TestAccessibilityService } from '@vswork/platform/tests/accessibility/common/testAccessibilityService.js';
+import { AccessibilitySupport } from '@/vs/platform/accessibility/common/accessibility.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { TestAccessibilityService } from '@web/editor/tests/platform/accessibility/common/testAccessibilityService.js';
 
 import { EditorConfiguration, IEnvConfiguration } from '@/vs/editor/browser/config/editorConfiguration.js';
 import { EditorFontLigatures, EditorFontVariations } from '@/vs/editor/common/config/editorOptions.js';

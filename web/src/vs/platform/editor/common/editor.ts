@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { equals } from '@vswork/core/common/arrays.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';

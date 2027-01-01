@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { toError } from '@vswork/core/common/errors.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import * as path from '@vswork/core/common/path.js';
-import * as nls from '@vswork/core/nls.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
+import { toError } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import * as path from '@/vs/base/common/path.js';
+import * as nls from '@/vs/nls.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorContributionInstantiation,
     registerEditorContribution
-} from '@vswork/editor/browser/editorExtensions.js';
-import { IEditorContribution } from '@vswork/editor/common/editorCommon.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
 
 /**
  * Shows a message when opening a large file which has been memory optimized (and features disabled).

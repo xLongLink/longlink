@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { LanguageId, MetadataConsts, StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
 import {

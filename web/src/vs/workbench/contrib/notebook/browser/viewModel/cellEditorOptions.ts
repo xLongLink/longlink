@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { deepClone } from '@vswork/core/common/objects.js';
-import { IEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { deepClone } from '@/vs/base/common/objects.js';
+import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 
 import { IBaseCellEditorOptions, INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { NotebookOptions } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';

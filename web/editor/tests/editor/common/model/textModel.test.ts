@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { UTF8_BOM_CHARACTER } from '@vswork/core/common/strings.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { UTF8_BOM_CHARACTER } from '@/vs/base/common/strings.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { Position } from '@/vs/editor/common/core/position.js';
 import { Range } from '@/vs/editor/common/core/range.js';

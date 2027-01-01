@@ -5,9 +5,9 @@
 
 import * as assert from 'assert';
 
-import { Color } from '@vswork/core/common/color.js';
-import { DisposableTracker, setDisposableTracker } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { Color } from '@/vs/base/common/color.js';
+import { DisposableTracker, setDisposableTracker } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { ColorPickerModel } from '@/vs/editor/contrib/colorPicker/browser/colorPickerModel.js';
 import { ColorPickerWidgetType } from '@/vs/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';

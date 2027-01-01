@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CharCode } from '@vswork/core/common/charCode.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
 
 import { countEOL } from '@/vs/editor/common/core/misc/eolCounter.js';
 import { Position } from '@/vs/editor/common/core/position.js';

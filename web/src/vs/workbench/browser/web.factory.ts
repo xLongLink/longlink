@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asArray } from '@vswork/core/common/arrays.js';
-import { DeferredPromise } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { mark, PerformanceMark } from '@vswork/core/common/performance.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { LogLevel } from '@vswork/platform/log/common/log.js';
+import { asArray } from '@/vs/base/common/arrays.js';
+import { DeferredPromise } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { mark, PerformanceMark } from '@/vs/base/common/performance.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { LogLevel } from '@/vs/platform/log/common/log.js';
 import {
     IProgress,
     IProgressCompositeOptions,
@@ -20,7 +20,7 @@ import {
     IProgressOptions,
     IProgressStep,
     IProgressWindowOptions
-} from '@vswork/platform/progress/common/progress.js';
+} from '@/vs/platform/progress/common/progress.js';
 
 import { IEmbedderTerminalOptions } from '@/vs/workbench/services/terminal/common/embedderTerminalService.js';
 import { ICommand, ITunnel, ITunnelOptions, IWorkbench, IWorkbenchConstructionOptions, Menu } from '@/vs/workbench/browser/web.api.js';

@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/browser/parts/editor/media/modalEditorPart.css';
 import {
     $,
@@ -21,32 +21,32 @@ import {
     isHTMLElement,
     setVisibility,
     show
-} from '@vswork/core/browser/dom.js';
-import { GlobalPointerMoveMonitor } from '@vswork/core/browser/globalPointerMoveMonitor.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { ActionBar, prepareActions } from '@vswork/ui/base/actionbar/actionbar.js';
-import { Button } from '@vswork/ui/base/button/button.js';
-import { createInstantHoverDelegate } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
-import { ResizableHTMLElement } from '@vswork/ui/base/resizable/resizable.js';
-import { Orientation, Sash, SashState } from '@vswork/ui/base/sash/sash.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Action, Separator } from '@vswork/core/common/actions.js';
-import { equals } from '@vswork/core/common/arrays.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { DisposableStore, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
+} from '@/vs/base/browser/dom.js';
+import { GlobalPointerMoveMonitor } from '@/vs/base/browser/globalPointerMoveMonitor.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { ActionBar, prepareActions } from '@/ui/base/actionbar/actionbar.js';
+import { Button } from '@/ui/base/button/button.js';
+import { createInstantHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { ResizableHTMLElement } from '@/ui/base/resizable/resizable.js';
+import { Orientation, Sash, SashState } from '@/ui/base/sash/sash.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Action, Separator } from '@/vs/base/common/actions.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
 import {
     HiddenItemStrategy,
     MenuWorkbenchToolBar,
     WorkbenchToolBar
-} from '@vswork/platform/actions/browser/toolbar.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
+} from '@/vs/platform/actions/browser/toolbar.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
 import {
     canMoveModalEditorToEditorArea,
     IModalEditorNavigation,
@@ -54,13 +54,13 @@ import {
     IModalEditorSidebar,
     isModalEditorOptionsProvider,
     resolveModalEditorOptions
-} from '@vswork/platform/editor/common/editor.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ResultKind } from '@vswork/platform/keybinding/common/keybindingResolver.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/editor/common/editor.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import {
     EditorPartModalCanMaximizeContext,

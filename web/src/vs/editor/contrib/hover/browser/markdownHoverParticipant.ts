@@ -3,24 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { ClickAction, HoverPosition, KeyDownAction } from '@vswork/ui/base/hover/hoverWidget.js';
-import { asArray, compareBy, numberComparator } from '@vswork/core/common/arrays.js';
-import { AsyncIterableProducer } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { handleAsync, onUnexpectedExternalError } from '@vswork/core/common/errors.js';
-import { IMarkdownString, isEmptyMarkdownString, MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import * as nls from '@vswork/core/nls.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IHoverService, WorkbenchHoverDelegate } from '@vswork/platform/hover/browser/hover.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { IMarkdownRendererService } from '@vswork/platform/markdown/browser/markdownRenderer.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { ClickAction, HoverPosition, KeyDownAction } from '@/ui/base/hover/hoverWidget.js';
+import { asArray, compareBy, numberComparator } from '@/vs/base/common/arrays.js';
+import { AsyncIterableProducer } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { handleAsync, onUnexpectedExternalError } from '@/vs/base/common/errors.js';
+import { IMarkdownString, isEmptyMarkdownString, MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import * as nls from '@/vs/nls.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IHoverService, WorkbenchHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { getEditorMarkdownSanitizerConfig } from '@/vs/editor/browser/editorMarkdownSanitizer.js';

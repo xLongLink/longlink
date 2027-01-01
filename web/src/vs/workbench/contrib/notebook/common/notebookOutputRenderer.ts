@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as glob from '@vswork/core/common/glob.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { joinPath } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ExtensionIdentifier, IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
+import * as glob from '@/vs/base/common/glob.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { joinPath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ExtensionIdentifier, IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
 
 import {
     ContributedNotebookRendererEntrypoint,

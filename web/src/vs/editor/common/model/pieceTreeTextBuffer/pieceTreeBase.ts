@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CharCode } from '@vswork/core/common/charCode.js';
-import { isHighSurrogate } from '@vswork/core/common/strings.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
+import { isHighSurrogate } from '@/vs/base/common/strings.js';
 
 import { Position } from '@/vs/editor/common/core/position.js';
 import { Range } from '@/vs/editor/common/core/range.js';

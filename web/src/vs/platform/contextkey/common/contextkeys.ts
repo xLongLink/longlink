@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isChromeOS, isIOS, isLinux, isMacintosh, isMobile, isWeb, isWindows } from '@vswork/core/common/platform.js';
-import { localize } from '@vswork/core/nls.js';
+import { isChromeOS, isIOS, isLinux, isMacintosh, isMobile, isWeb, isWindows } from '@/vs/base/common/platform.js';
+import { localize } from '@/vs/nls.js';
 
 import { RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
 

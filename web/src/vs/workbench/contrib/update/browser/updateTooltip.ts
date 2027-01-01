@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
 import {
     AvailableForDownload,
     Disabled,
@@ -28,7 +28,7 @@ import {
     State,
     StateType,
     Updating
-} from '@vswork/platform/update/common/update.js';
+} from '@/vs/platform/update/common/update.js';
 
 import {
     computeDownloadSpeed,

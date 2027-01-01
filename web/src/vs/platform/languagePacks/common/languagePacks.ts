@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { language } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { language } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
 
 import { IExtensionGalleryService, IGalleryExtension } from '@/vs/platform/extensionManagement/common/extensionManagement.js';
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';

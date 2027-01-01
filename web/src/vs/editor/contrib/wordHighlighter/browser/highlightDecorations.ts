@@ -4,15 +4,15 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/editor/contrib/wordHighlighter/browser/highlightDecorations.css';
-import * as nls from '@vswork/core/nls.js';
+import * as nls from '@/vs/nls.js';
 import {
     activeContrastBorder,
     editorSelectionHighlight,
     minimapSelectionOccurrenceHighlight,
     overviewRulerSelectionHighlightForeground,
     registerColor
-} from '@vswork/platform/theme/common/colorRegistry.js';
-import { registerThemingParticipant, themeColorFromId } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { registerThemingParticipant, themeColorFromId } from '@/vs/platform/theme/common/themeService.js';
 
 import { DocumentHighlightKind } from '@/vs/editor/common/languages.js';
 import { MinimapPosition, OverviewRulerLane, TrackedRangeStickiness } from '@/vs/editor/common/model.js';

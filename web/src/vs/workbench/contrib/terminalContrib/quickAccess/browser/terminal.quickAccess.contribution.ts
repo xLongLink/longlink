@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as nls from '@vswork/core/nls.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
+import * as nls from '@/vs/nls.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
 import {
     Extensions as QuickAccessExtensions,
     IQuickAccessRegistry
-} from '@vswork/platform/quickinput/common/quickAccess.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/quickinput/common/quickAccess.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { getQuickNavigateHandler } from '@/vs/workbench/browser/quickaccess.js';
 import { registerTerminalAction } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';

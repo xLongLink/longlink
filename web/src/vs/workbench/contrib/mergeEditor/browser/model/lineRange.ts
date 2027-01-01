@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Constants } from '@vswork/core/common/uint.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { LineRange } from '@vswork/editor/common/core/ranges/lineRange.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
+import { Constants } from '@/vs/base/common/uint.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 /**
  * TODO: Deprecate in favor of LineRange!

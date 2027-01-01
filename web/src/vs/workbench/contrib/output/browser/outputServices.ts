@@ -3,27 +3,27 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { toLocalISOString } from '@vswork/core/common/date.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableMap } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { joinPath } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { ITextModelContentProvider, ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IFileDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILoggerService, ILogService, LogLevel, LogLevelToString } from '@vswork/platform/log/common/log.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { telemetryLogId } from '@vswork/platform/telemetry/common/telemetryUtils.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { toLocalISOString } from '@/vs/base/common/date.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableMap } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { joinPath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ITextModelContentProvider, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILoggerService, ILogService, LogLevel, LogLevelToString } from '@/vs/platform/log/common/log.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { telemetryLogId } from '@/vs/platform/telemetry/common/telemetryUtils.js';
 
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';

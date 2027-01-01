@@ -5,24 +5,24 @@
 
 import assert from 'assert';
 
-import { Dimension } from '@vswork/core/browser/dom.js';
-import { BreadcrumbsWidget } from '@vswork/ui/base/breadcrumbs/breadcrumbsWidget.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { Event } from '@vswork/core/common/event.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock, upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationChangeEvent } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextViewService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IFileService, IFileStatWithMetadata } from '@vswork/platform/files/common/files.js';
-import { IQuickAccessController } from '@vswork/platform/quickinput/common/quickAccess.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+import { Dimension } from '@/vs/base/browser/dom.js';
+import { BreadcrumbsWidget } from '@/ui/base/breadcrumbs/breadcrumbsWidget.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { Event } from '@/vs/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock, upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationChangeEvent } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IFileService, IFileStatWithMetadata } from '@/vs/platform/files/common/files.js';
+import { IQuickAccessController } from '@/vs/platform/quickinput/common/quickAccess.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 import { restore, SinonSpy, spy, stub } from 'sinon';
 
 import { BreadcrumbsService, IBreadcrumbsService } from '@/vs/workbench/browser/parts/editor/breadcrumbs.js';

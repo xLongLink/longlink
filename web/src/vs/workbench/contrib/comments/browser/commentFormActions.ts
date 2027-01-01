@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Button, ButtonWithDropdown, IButton } from '@vswork/ui/base/button/button.js';
-import { ActionRunner, IAction } from '@vswork/core/common/actions.js';
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { IMenu, SubmenuItemAction } from '@vswork/platform/actions/common/actions.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { defaultButtonStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
+import { Button, ButtonWithDropdown, IButton } from '@/ui/base/button/button.js';
+import { ActionRunner, IAction } from '@/vs/base/common/actions.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { IMenu, SubmenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { defaultButtonStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 
 import { CommentCommandId } from '@/vs/workbench/contrib/comments/common/commentCommandIds.js';
 

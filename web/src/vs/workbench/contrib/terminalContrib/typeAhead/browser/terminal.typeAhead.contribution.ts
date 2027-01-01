@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import type { Terminal as RawXtermTerminal } from '@xterm/xterm';
 
 import { ITerminalContribution, ITerminalInstance, IXtermTerminal } from '@/vs/workbench/contrib/terminal/browser/terminal.js';

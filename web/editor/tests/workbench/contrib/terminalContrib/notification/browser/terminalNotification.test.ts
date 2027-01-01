@@ -5,9 +5,9 @@
 
 import { strictEqual } from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     type INotification,
     type INotificationActions,
@@ -16,7 +16,7 @@ import {
     type NotificationMessage,
     NotificationPriority,
     Severity
-} from '@vswork/platform/notification/common/notification.js';
+} from '@/vs/platform/notification/common/notification.js';
 
 import {
     type IOsc99NotificationHost,

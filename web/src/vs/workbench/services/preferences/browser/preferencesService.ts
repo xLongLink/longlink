@@ -3,42 +3,42 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DeferredPromise } from '@vswork/core/common/async.js';
-import { getErrorMessage, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { parse } from '@vswork/core/common/json.js';
-import { Disposable, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceSet } from '@vswork/core/common/map.js';
-import * as network from '@vswork/core/common/network.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { compareIgnoreCase } from '@vswork/core/common/strings.js';
-import { isObject } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { CoreEditingCommands } from '@vswork/editor/browser/coreCommands.js';
-import { getCodeEditor, ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { IPosition } from '@vswork/editor/common/core/position.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { SuggestController } from '@vswork/editor/contrib/suggest/browser/suggestController.js';
-import { ConfigurationTarget } from '@vswork/platform/configuration/common/configuration.js';
+import { DeferredPromise } from '@/vs/base/common/async.js';
+import { getErrorMessage, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { parse } from '@/vs/base/common/json.js';
+import { Disposable, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceSet } from '@/vs/base/common/map.js';
+import * as network from '@/vs/base/common/network.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { compareIgnoreCase } from '@/vs/base/common/strings.js';
+import { isObject } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { CoreEditingCommands } from '@/vs/editor/browser/coreCommands.js';
+import { getCodeEditor, ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { SuggestController } from '@/vs/editor/contrib/suggest/browser/suggestController.js';
+import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
 import {
     Extensions,
     getDefaultValue,
     IConfigurationRegistry,
     OVERRIDE_PROPERTY_REGEX
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { FileOperationError, FileOperationResult } from '@vswork/platform/files/common/files.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { IProgressService, ProgressLocation } from '@vswork/platform/progress/common/progress.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IURLService } from '@vswork/platform/url/common/url.js';
-import { IUserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
-import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { FileOperationError, FileOperationResult } from '@/vs/platform/files/common/files.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IProgressService, ProgressLocation } from '@/vs/platform/progress/common/progress.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IURLService } from '@/vs/platform/url/common/url.js';
+import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { IWorkspaceContextService, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
 
 import { DEFAULT_EDITOR_ASSOCIATION, IEditorPane } from '@/vs/workbench/common/editor.js';
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';

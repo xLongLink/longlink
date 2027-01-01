@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { ElementsDragAndDropData } from '@vswork/ui/base/list/listView.js';
-import { asPromise, DeferredPromise } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { createStringDataTransferItem, VSDataTransfer } from '@vswork/core/common/dataTransfer.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { TreeViewsDnDService } from '@vswork/editor/common/services/treeViewsDnd.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
+import { ElementsDragAndDropData } from '@/ui/base/list/listView.js';
+import { asPromise, DeferredPromise } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { createStringDataTransferItem, VSDataTransfer } from '@/vs/base/common/dataTransfer.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { TreeViewsDnDService } from '@/vs/editor/common/services/treeViewsDnd.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
 
 import { CustomTreeViewDragAndDrop } from '@/vs/workbench/browser/parts/views/treeView.js';
 import { ITreeItem, TreeItemCollapsibleState } from '@/vs/workbench/common/views.js';

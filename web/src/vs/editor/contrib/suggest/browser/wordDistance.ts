@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { binarySearch, isFalsyOrEmpty } from '@vswork/core/common/arrays.js';
+import { binarySearch, isFalsyOrEmpty } from '@/vs/base/common/arrays.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';

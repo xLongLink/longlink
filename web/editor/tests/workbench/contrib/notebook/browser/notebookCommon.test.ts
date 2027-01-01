@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Mimes } from '@vswork/core/common/mime.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Mimes } from '@/vs/base/common/mime.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import {
     CellKind,

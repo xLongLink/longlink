@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { stripIcons } from '@vswork/core/common/iconLabels.js';
-import { ILink, LinkedText } from '@vswork/core/common/linkedText.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { stripIcons } from '@/vs/base/common/iconLabels.js';
+import { ILink, LinkedText } from '@/vs/base/common/linkedText.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import {
     INotificationHandle,

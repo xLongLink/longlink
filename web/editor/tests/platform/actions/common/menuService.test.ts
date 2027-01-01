@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { Separator } from '@vswork/core/common/actions.js';
-import { Event } from '@vswork/core/common/event.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { Separator } from '@/vs/base/common/actions.js';
+import { Event } from '@/vs/base/common/event.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import sinon from 'sinon';
 
 import {

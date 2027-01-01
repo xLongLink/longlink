@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { IDiffChange } from '@vswork/core/common/diff/diff.js';
-import { Mimes } from '@vswork/core/common/mime.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { IDiffChange } from '@/vs/base/common/diff/diff.js';
+import { Mimes } from '@/vs/base/common/mime.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import {
     CellKind,

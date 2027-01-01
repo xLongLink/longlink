@@ -3,31 +3,31 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getWindow, WindowIdleValue } from '@vswork/core/browser/dom.js';
-import { alert } from '@vswork/ui/base/aria/aria.js';
-import { isNonEmptyArray } from '@vswork/core/common/arrays.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError, onUnexpectedExternalError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { hash } from '@vswork/core/common/hash.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
+import { getWindow, WindowIdleValue } from '@/vs/base/browser/dom.js';
+import { alert } from '@/ui/base/aria/aria.js';
+import { isNonEmptyArray } from '@/vs/base/common/arrays.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError, onUnexpectedExternalError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { hash } from '@/vs/base/common/hash.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
 import {
     DisposableStore,
     dispose,
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { basename, extname } from '@vswork/core/common/resources.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import { assertType, isObject } from '@vswork/core/common/types.js';
-import * as nls from '@vswork/core/nls.js';
-import { CommandsRegistry, ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { ContextKeyExpr, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+} from '@/vs/base/common/lifecycle.js';
+import { basename, extname } from '@/vs/base/common/resources.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { assertType, isObject } from '@/vs/base/common/types.js';
+import * as nls from '@/vs/nls.js';
+import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { ContextKeyExpr, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {

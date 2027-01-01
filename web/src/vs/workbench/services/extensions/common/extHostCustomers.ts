@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { IObservable } from '@vswork/core/common/observable.js';
-import { OperatingSystem } from '@vswork/core/common/platform.js';
-import { BrandedService, IConstructorSignature } from '@vswork/platform/instantiation/common/instantiation.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { IObservable } from '@/vs/base/common/observable.js';
+import { OperatingSystem } from '@/vs/base/common/platform.js';
+import { BrandedService, IConstructorSignature } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { ExtensionHostKind } from '@/vs/workbench/services/extensions/common/extensionHostKind.js';
 import { IExtensionHostProxy } from '@/vs/workbench/services/extensions/common/extensionHostProxy.js';

@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { DisposableStore, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { localize2 } from '@vswork/core/nls.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { localize2 } from '@/vs/nls.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 import type { Terminal as RawXtermTerminal } from '@xterm/xterm';
 
 import { ITerminalContribution, ITerminalInstance, IXtermTerminal } from '@/vs/workbench/contrib/terminal/browser/terminal.js';

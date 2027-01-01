@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI } from '@vswork/core/common/uri.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { Selection } from '@vswork/editor/common/core/selection.js';
-import { IResourceUndoRedoElement, UndoRedoElementType } from '@vswork/platform/undoRedo/common/undoRedo.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { IResourceUndoRedoElement, UndoRedoElementType } from '@/vs/platform/undoRedo/common/undoRedo.js';
 
 import { ITextCellEditingDelegate } from '@/vs/workbench/contrib/notebook/common/model/cellEdit.js';
 import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';

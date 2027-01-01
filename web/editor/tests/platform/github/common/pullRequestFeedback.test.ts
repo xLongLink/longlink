@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { GitHubActor } from '@/vs/platform/github/common/githubPullRequestService.js';
 import { isCopilotReviewAuthor, isPullRequestFeedbackAuthor } from '@/vs/platform/github/common/pullRequestFeedback.js';

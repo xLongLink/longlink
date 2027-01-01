@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { matchesScheme } from '@vswork/core/common/network.js';
-import { escapeRegExpCharacters } from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { TerminalSettingId } from '@vswork/platform/terminal/common/terminal.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { matchesScheme } from '@/vs/base/common/network.js';
+import { escapeRegExpCharacters } from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
 import type { IBufferLine, Terminal } from '@xterm/xterm';
 
 import { ITerminalConfiguration, TERMINAL_CONFIG_SECTION } from '@/vs/workbench/contrib/terminal/common/terminal.js';

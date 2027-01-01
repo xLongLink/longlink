@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { Event } from '@vswork/core/common/event.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock, upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { LineRange } from '@vswork/editor/common/core/ranges/lineRange.js';
-import { DetailedLineRangeMapping } from '@vswork/editor/common/diff/rangeMapping.js';
+import { Event } from '@/vs/base/common/event.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock, upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { DetailedLineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
 
 import { MainThreadQuickDiff } from '@/vs/workbench/api/browser/mainThreadQuickDiff.js';
 import { ExtHostQuickDiffShape, ITextEditorDiffInformation } from '@/vs/workbench/api/common/extHost.protocol.js';

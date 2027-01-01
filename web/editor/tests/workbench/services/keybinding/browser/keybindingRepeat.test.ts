@@ -5,27 +5,27 @@
 
 import assert from 'assert';
 
-import { addDisposableListener, EventType } from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { Event } from '@vswork/core/common/event.js';
-import { decodeKeybinding, KeyCodeChord } from '@vswork/core/common/keybindings.js';
-import { EVENT_KEY_CODE_MAP, KeyChord, KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { OperatingSystem, OS } from '@vswork/core/common/platform.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { ContextKeyService } from '@vswork/platform/contextkey/browser/contextKeyService.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
+import { addDisposableListener, EventType } from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Event } from '@/vs/base/common/event.js';
+import { decodeKeybinding, KeyCodeChord } from '@/vs/base/common/keybindings.js';
+import { EVENT_KEY_CODE_MAP, KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { OperatingSystem, OS } from '@/vs/base/common/platform.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import {
     Extensions as JSONExtensions,
     IJSONContributionRegistry
-} from '@vswork/platform/jsonschemas/common/jsonContributionRegistry.js';
-import { IKeyboardLayoutService } from '@vswork/platform/keyboardLayout/common/keyboardLayout.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+} from '@/vs/platform/jsonschemas/common/jsonContributionRegistry.js';
+import { IKeyboardLayoutService } from '@/vs/platform/keyboardLayout/common/keyboardLayout.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 import {
     FocusLeftGroup,

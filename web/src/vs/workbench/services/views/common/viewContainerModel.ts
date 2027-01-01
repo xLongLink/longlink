@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesce, move } from '@vswork/core/common/arrays.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Lazy } from '@vswork/core/common/lazy.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { CounterSet } from '@vswork/core/common/map.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isUndefined, isUndefinedOrNull } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogger, ILoggerService } from '@vswork/platform/log/common/log.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+import { coalesce, move } from '@/vs/base/common/arrays.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { CounterSet } from '@/vs/base/common/map.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isUndefined, isUndefinedOrNull } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogger, ILoggerService } from '@/vs/platform/log/common/log.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import {
     defaultViewIcon,

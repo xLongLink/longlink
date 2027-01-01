@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { DisposableStore, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { ILanguageExtensionPoint, ILanguageService } from '@/vs/editor/common/languages/language.js';
 import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';

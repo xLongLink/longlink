@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { computeLevenshteinDistance } from '@vswork/core/common/diff/diff.js';
+import { computeLevenshteinDistance } from '@/vs/base/common/diff/diff.js';
 
 import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 

@@ -3,24 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { isMacintosh, isWindows } from '@vswork/core/common/platform.js';
-import * as nls from '@vswork/core/nls.js';
-import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { isMacintosh, isWindows } from '@/vs/base/common/platform.js';
+import * as nls from '@/vs/nls.js';
+import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 import {
     areKeyboardLayoutsEqual,
     getKeyboardLayoutId,
     IKeyboardLayoutInfo,
     IKeyboardLayoutService,
     parseKeyboardLayoutDescription
-} from '@vswork/platform/keyboardLayout/common/keyboardLayout.js';
-import { IQuickInputService, IQuickPickItem, QuickPickInput } from '@vswork/platform/quickinput/common/quickInput.js';
+} from '@/vs/platform/keyboardLayout/common/keyboardLayout.js';
+import { IQuickInputService, IQuickPickItem, QuickPickInput } from '@/vs/platform/quickinput/common/quickInput.js';
 
 import {
     IWorkbenchContribution,

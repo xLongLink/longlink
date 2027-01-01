@@ -8,19 +8,19 @@ import {
     compareBy,
     compareUndefinedSmallest,
     numberComparator
-} from '@vswork/core/common/arrays.js';
-import { findLastMax } from '@vswork/core/common/arraysFind.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { equalsIfDefined, thisEqualsC } from '@vswork/core/common/equals.js';
+} from '@/vs/base/common/arrays.js';
+import { findLastMax } from '@/vs/base/common/arraysFind.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { equalsIfDefined, thisEqualsC } from '@/vs/base/common/equals.js';
 import {
     Disposable,
     DisposableStore,
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { cloneAndChange } from '@vswork/core/common/objects.js';
+} from '@/vs/base/common/lifecycle.js';
+import { cloneAndChange } from '@/vs/base/common/objects.js';
 import {
     derived,
     IObservable,
@@ -30,19 +30,19 @@ import {
     recordChangesLazy,
     runOnChange,
     transaction
-} from '@vswork/core/common/observable.js';
-import { observableReducerSettable } from '@vswork/core/common/observableInternal/experimental/reducer.js';
-import { isDefined, isObject } from '@vswork/core/common/types.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
+} from '@/vs/base/common/observable.js';
+import { observableReducerSettable } from '@/vs/base/common/observableInternal/experimental/reducer.js';
+import { isDefined, isObject } from '@/vs/base/common/types.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import {
     DataChannelForwardingTelemetryService,
     forwardToChannelIf,
     isCopilotLikeExtension
-} from '@vswork/platform/dataChannel/browser/forwardingTelemetryService.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { observableConfigValue } from '@vswork/platform/observable/common/platformObservableUtils.js';
+} from '@/vs/platform/dataChannel/browser/forwardingTelemetryService.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { observableConfigValue } from '@/vs/platform/observable/common/platformObservableUtils.js';
 
 import { StringEdit } from '@/vs/editor/common/core/edits/stringEdit.js';
 import { Position } from '@/vs/editor/common/core/position.js';

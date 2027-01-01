@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ServicesAccessor } from '@vswork/editor/browser/editorExtensions.js';
-import { TokenizationRegistry } from '@vswork/editor/common/languages.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { TokenizationRegistry } from '@/vs/editor/common/languages.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
 
 import {
     IWorkbenchContribution,

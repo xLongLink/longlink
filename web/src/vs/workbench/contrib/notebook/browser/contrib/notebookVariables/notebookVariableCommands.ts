@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { INotebookKernelService, VariablesResult } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
 import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';

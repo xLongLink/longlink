@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as nls from '@vswork/core/nls.js';
+import * as nls from '@/vs/nls.js';
 import {
     getTokenClassificationRegistry,
     ITokenClassificationRegistry,
     typeAndModifierIdPattern
-} from '@vswork/platform/theme/common/tokenClassificationRegistry.js';
+} from '@/vs/platform/theme/common/tokenClassificationRegistry.js';
 
 import { ExtensionMessageCollector, ExtensionsRegistry } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
 

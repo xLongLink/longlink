@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as arrays from '@vswork/core/common/arrays.js';
-import { AutoOpenBarrier } from '@vswork/core/common/async.js';
-import { throttle } from '@vswork/core/common/decorators.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import * as objects from '@vswork/core/common/objects.js';
-import { isMacintosh, isWeb, isWindows, OperatingSystem, OS } from '@vswork/core/common/platform.js';
-import { hasKey, isString } from '@vswork/core/common/types.js';
-import { ConfigurationTarget, IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
+import * as arrays from '@/vs/base/common/arrays.js';
+import { AutoOpenBarrier } from '@/vs/base/common/async.js';
+import { throttle } from '@/vs/base/common/decorators.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import * as objects from '@/vs/base/common/objects.js';
+import { isMacintosh, isWeb, isWindows, OperatingSystem, OS } from '@/vs/base/common/platform.js';
+import { hasKey, isString } from '@/vs/base/common/types.js';
+import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import {
     IExtensionTerminalProfile,
     IShellLaunchConfig,
@@ -22,9 +22,9 @@ import {
     ITerminalProfileObject,
     TerminalSettingId,
     TerminalSettingPrefix
-} from '@vswork/platform/terminal/common/terminal.js';
-import { registerTerminalDefaultProfileConfiguration } from '@vswork/platform/terminal/common/terminalPlatformConfiguration.js';
-import { terminalIconsEqual, terminalProfileArgsMatch } from '@vswork/platform/terminal/common/terminalProfiles.js';
+} from '@/vs/platform/terminal/common/terminal.js';
+import { registerTerminalDefaultProfileConfiguration } from '@/vs/platform/terminal/common/terminalPlatformConfiguration.js';
+import { terminalIconsEqual, terminalProfileArgsMatch } from '@/vs/platform/terminal/common/terminalProfiles.js';
 
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';

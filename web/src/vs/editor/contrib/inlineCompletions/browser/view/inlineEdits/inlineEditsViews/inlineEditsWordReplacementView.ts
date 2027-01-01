@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, n, ObserverNodeWithElement } from '@vswork/core/browser/dom.js';
-import { renderIcon } from '@vswork/ui/base/iconLabel/iconLabels.js';
+import { $, n, ObserverNodeWithElement } from '@/vs/base/browser/dom.js';
+import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
 import {
     KeybindingLabel,
     unthemedKeybindingLabelOptions
-} from '@vswork/ui/base/keybindingLabel/keybindingLabel.js';
-import { IEquatable } from '@vswork/core/common/equals.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+} from '@/ui/base/keybindingLabel/keybindingLabel.js';
+import { IEquatable } from '@/vs/base/common/equals.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 import {
     constObservable,
     derived,
@@ -19,17 +19,17 @@ import {
     observableFromEvent,
     observableFromPromise,
     observableValue
-} from '@vswork/core/common/observable.js';
-import { OS } from '@vswork/core/common/platform.js';
-import { localize } from '@vswork/core/nls.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { editorHoverForeground } from '@vswork/platform/theme/common/colorRegistry.js';
-import { contrastBorder } from '@vswork/platform/theme/common/colors/baseColors.js';
-import { asCssVariable } from '@vswork/platform/theme/common/colorUtils.js';
-import { ColorScheme } from '@vswork/platform/theme/common/theme.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { IUserInteractionService } from '@vswork/platform/userInteraction/browser/userInteractionService.js';
+} from '@/vs/base/common/observable.js';
+import { OS } from '@/vs/base/common/platform.js';
+import { localize } from '@/vs/nls.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { editorHoverForeground } from '@/vs/platform/theme/common/colorRegistry.js';
+import { contrastBorder } from '@/vs/platform/theme/common/colors/baseColors.js';
+import { asCssVariable } from '@/vs/platform/theme/common/colorUtils.js';
+import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IUserInteractionService } from '@/vs/platform/userInteraction/browser/userInteractionService.js';
 
 import { ObservableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
 import {

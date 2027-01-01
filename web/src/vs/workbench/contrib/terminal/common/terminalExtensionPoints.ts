@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { isObject, isString } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { isObject, isString } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import {
     IExtensionTerminalProfile,
     ITerminalCompletionProviderContribution,
     ITerminalContributions,
     ITerminalProfileContribution
-} from '@vswork/platform/terminal/common/terminal.js';
+} from '@/vs/platform/terminal/common/terminal.js';
 
 import { isProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
 import * as extensionsRegistry from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';

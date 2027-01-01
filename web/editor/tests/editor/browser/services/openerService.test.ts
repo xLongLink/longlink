@@ -4,16 +4,16 @@ import assert from 'assert';
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { asPromise } from '@vswork/core/common/async.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { matchesScheme, matchesSomeScheme } from '@vswork/core/common/network.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { CommandsRegistry, ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { ITextEditorOptions, ViewColumn } from '@vswork/platform/editor/common/editor.js';
-import { defaultExternalUriOpenerId, IExternalOpener } from '@vswork/platform/opener/common/opener.js';
-import { NullCommandService } from '@vswork/platform/tests/commands/common/nullCommandService.js';
-import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { matchesScheme, matchesSomeScheme } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { ITextEditorOptions, ViewColumn } from '@/vs/platform/editor/common/editor.js';
+import { defaultExternalUriOpenerId, IExternalOpener } from '@/vs/platform/opener/common/opener.js';
+import { NullCommandService } from '@web/editor/tests/platform/commands/common/nullCommandService.js';
+import { TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
 
 import { OpenerService } from '@/vs/editor/browser/services/openerService.js';
 import { TestCodeEditorService } from '@web/editor/tests/editor/browser/editorTestServices.js';

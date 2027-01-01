@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { DeepPartial } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IDimension } from '@vswork/editor/common/core/2d/dimension.js';
-import { IMenuChangeEvent, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyValue, IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
+import { Event } from '@/vs/base/common/event.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { DeepPartial } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IDimension } from '@/vs/editor/common/core/2d/dimension.js';
+import { IMenuChangeEvent, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyValue, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
 import {
     IEditorOptions,
     IModalEditorNavigation,
     IModalEditorPartOptions
-} from '@vswork/platform/editor/common/editor.js';
-import { createDecorator, IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { IRectangle } from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/editor/common/editor.js';
+import { createDecorator, IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { IRectangle } from '@/vs/platform/window/common/window.js';
 
 import {
     CloseDirection,

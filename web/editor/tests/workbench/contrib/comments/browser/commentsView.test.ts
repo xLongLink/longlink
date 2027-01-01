@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IRange, Range } from '@vswork/editor/common/core/range.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
 import {
     Comment,
     CommentInput,
@@ -19,15 +19,15 @@ import {
     CommentThread,
     CommentThreadCollapsibleState,
     CommentThreadState
-} from '@vswork/editor/common/languages.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextViewService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { NullHoverService } from '@vswork/platform/tests/hover/browser/nullHoverService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+} from '@/vs/editor/common/languages.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { NullHoverService } from '@web/editor/tests/platform/hover/browser/nullHoverService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import {
     IViewContainerModel,

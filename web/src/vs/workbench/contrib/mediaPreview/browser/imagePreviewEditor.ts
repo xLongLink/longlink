@@ -4,23 +4,23 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/workbench/contrib/mediaPreview/browser/media/imagePreviewEditor.css';
-import { $, append, Dimension } from '@vswork/core/browser/dom.js';
-import { Button } from '@vswork/ui/base/button/button.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { DisposableStore, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { getMediaMime } from '@vswork/core/common/mime.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { localize } from '@vswork/core/nls.js';
-import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { FileChangesEvent, FileChangeType, IFileContent, IFileService } from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { defaultButtonStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { $, append, Dimension } from '@/vs/base/browser/dom.js';
+import { Button } from '@/ui/base/button/button.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { getMediaMime } from '@/vs/base/common/mime.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { localize } from '@/vs/nls.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { FileChangesEvent, FileChangeType, IFileContent, IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { defaultButtonStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
 import { IEditorMemento, IEditorOpenContext } from '@/vs/workbench/common/editor.js';

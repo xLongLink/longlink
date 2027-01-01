@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { Platform } from '@vswork/core/common/platform.js';
-import { TerminateResponse } from '@vswork/core/common/processes.js';
-import Severity from '@vswork/core/common/severity.js';
-import type { SingleOrMany } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ConfigurationTarget } from '@vswork/platform/configuration/common/configuration.js';
-import { IMarkerData } from '@vswork/platform/markers/common/markers.js';
-import { IShellLaunchConfig } from '@vswork/platform/terminal/common/terminal.js';
-import { IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
-import { IWorkspaceTrustManagementService } from '@vswork/platform/workspace/common/workspaceTrust.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Platform } from '@/vs/base/common/platform.js';
+import { TerminateResponse } from '@/vs/base/common/processes.js';
+import Severity from '@/vs/base/common/severity.js';
+import type { SingleOrMany } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
+import { IMarkerData } from '@/vs/platform/markers/common/markers.js';
+import { IShellLaunchConfig } from '@/vs/platform/terminal/common/terminal.js';
+import { IWorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
+import { IWorkspaceTrustManagementService } from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import { ITaskEvent, KeyedTaskIdentifier, Task } from '@/vs/workbench/contrib/tasks/common/tasks.js';
 

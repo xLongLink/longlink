@@ -3,29 +3,29 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { IMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { ActionBar, ActionsOrientation, IActionBarOptions } from '@vswork/ui/base/actionbar/actionbar.js';
-import { Action } from '@vswork/core/common/actions.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Color } from '@vswork/core/common/color.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import * as objects from '@vswork/core/common/objects.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { IMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { ActionBar, ActionsOrientation, IActionBarOptions } from '@/ui/base/actionbar/actionbar.js';
+import { Action } from '@/vs/base/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Color } from '@/vs/base/common/color.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import * as objects from '@/vs/base/common/objects.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
 import '@/vs/editor/contrib/peekView/browser/media/peekViewWidget.css';
-import * as nls from '@vswork/core/nls.js';
-import { createActionViewItem } from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { createDecorator, IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import * as nls from '@/vs/nls.js';
+import { createActionViewItem } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { createDecorator, IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import {
     activeContrastBorder,
     contrastBorder,
     editorForeground,
     editorInfoForeground,
     registerColor
-} from '@vswork/platform/theme/common/colorRegistry.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorContributionInstantiation, registerEditorContribution } from '@/vs/editor/browser/editorExtensions.js';

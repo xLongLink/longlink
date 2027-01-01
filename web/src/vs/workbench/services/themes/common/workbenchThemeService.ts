@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Color } from '@vswork/core/common/color.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { isBoolean, isObject, isString } from '@vswork/core/common/types.js';
-import { ConfigurationTarget } from '@vswork/platform/configuration/common/configuration.js';
-import { refineServiceDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IconContribution, IconDefinition } from '@vswork/platform/theme/common/iconRegistry.js';
-import { ColorScheme, ThemeTypeSelector } from '@vswork/platform/theme/common/theme.js';
+import { Color } from '@/vs/base/common/color.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { isBoolean, isObject, isString } from '@/vs/base/common/types.js';
+import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
+import { refineServiceDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IconContribution, IconDefinition } from '@/vs/platform/theme/common/iconRegistry.js';
+import { ColorScheme, ThemeTypeSelector } from '@/vs/platform/theme/common/theme.js';
 import {
     IColorTheme,
     IFileIconTheme,
     IProductIconTheme,
     IThemeService
-} from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/theme/common/themeService.js';
 
 export const IWorkbenchThemeService = refineServiceDecorator<IThemeService, IWorkbenchThemeService>(IThemeService);
 

@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isHTMLElement } from '@vswork/core/browser/dom.js';
-import { status } from '@vswork/ui/base/aria/aria.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { Categories } from '@vswork/platform/action/common/actionCommonCategories.js';
-import { Action2 } from '@vswork/platform/actions/common/actions.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
+import { isHTMLElement } from '@/vs/base/browser/dom.js';
+import { status } from '@/ui/base/aria/aria.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
+import { Action2 } from '@/vs/platform/actions/common/actions.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IQuickInputService, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
 
 import { ActiveEditorGroupEmptyContext, IsSessionsWindowContext } from '@/vs/workbench/common/contextkeys.js';
 import { EditorsOrder } from '@/vs/workbench/common/editor.js';

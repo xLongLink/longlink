@@ -3,26 +3,26 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { disposableWindowInterval } from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { combinedDisposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { equalsIgnoreCase } from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { Action2, MenuId, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IsWebContext } from '@vswork/platform/contextkey/common/contextkeys.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { createDecorator, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { IOpenURLOptions, IURLHandler, IURLService } from '@vswork/platform/url/common/url.js';
+import { disposableWindowInterval } from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { combinedDisposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { equalsIgnoreCase } from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IsWebContext } from '@/vs/platform/contextkey/common/contextkeys.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { createDecorator, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IQuickInputService, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { IOpenURLOptions, IURLHandler, IURLService } from '@/vs/platform/url/common/url.js';
 
 import {
     IWorkbenchContribution,

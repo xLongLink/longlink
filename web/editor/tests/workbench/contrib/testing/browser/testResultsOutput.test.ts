@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { importAMDNodeModule } from '@vswork/core/amdX.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { DeferredPromise } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { mock, upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetryUtils.js';
-import { TerminalCapability } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import { ShellIntegrationAddon } from '@vswork/platform/terminal/common/xterm/shellIntegrationAddon.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestXtermLogger } from '@vswork/platform/tests/terminal/common/terminalTestHelpers.js';
-import { TestColorTheme } from '@vswork/platform/tests/theme/common/testThemeService.js';
-import { testIWorkspace } from '@vswork/platform/tests/workspace/common/testWorkspace.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+import { importAMDNodeModule } from '@/vs/amdX.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { DeferredPromise } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { mock, upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { ShellIntegrationAddon } from '@/vs/platform/terminal/common/xterm/shellIntegrationAddon.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestXtermLogger } from '@web/editor/tests/platform/terminal/common/terminalTestHelpers.js';
+import { TestColorTheme } from '@web/editor/tests/platform/theme/common/testThemeService.js';
+import { testIWorkspace } from '@web/editor/tests/platform/workspace/common/testWorkspace.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 import type { Terminal } from '@xterm/xterm';
 import * as sinon from 'sinon';
 

@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { isCancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { IRange } from '@vswork/editor/common/core/range.js';
-import { ISelection } from '@vswork/editor/common/core/selection.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { ISelection } from '@/vs/editor/common/core/selection.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 import { ICustomTextEditorNavigation } from '@/vs/workbench/contrib/customEditor/common/customTextEditorNavigation.js';
 import { ExtHostCustomEditorsShape, WebviewHandle } from '@/vs/workbench/api/common/extHost.protocol.js';

@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IAction } from '@vswork/core/common/actions.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 import {
     getActionBarActions,
     PrimaryAndSecondaryActions
-} from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { IMenu, IMenuActionOptions, IMenuService, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
+} from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { IMenu, IMenuActionOptions, IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 
 import { IViewDescriptorService, ViewContainer, ViewContainerLocationToString } from '@/vs/workbench/common/views.js';
 

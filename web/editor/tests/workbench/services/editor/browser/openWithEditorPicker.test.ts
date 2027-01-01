@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { extname } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock, upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { extname } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock, upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
 import {
     IQuickInputHideEvent,
     IQuickInputService,
@@ -22,8 +22,8 @@ import {
     IQuickPickItemButtonEvent,
     IQuickPickSeparator,
     QuickInputHideReason
-} from '@vswork/platform/quickinput/common/quickInput.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 import { EditorPart } from '@/vs/workbench/browser/parts/editor/editorPart.js';
 import { DEFAULT_EDITOR_ASSOCIATION, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';

@@ -5,20 +5,20 @@
 
 import assert from 'assert';
 
-import { $, append, Dimension, hide } from '@vswork/core/browser/dom.js';
-import { Grid, ISerializableView } from '@vswork/ui/base/grid/grid.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Event } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { isEmptyObject } from '@vswork/core/common/types.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
+import { $, append, Dimension, hide } from '@/vs/base/browser/dom.js';
+import { Grid, ISerializableView } from '@/ui/base/grid/grid.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Event } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { isEmptyObject } from '@/vs/base/common/types.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
 
 import { Part, relayoutWorkbenchParts, updateSashEndpoints } from '@/vs/workbench/browser/part.js';
 import { TestStorageService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 import { TestLayoutService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
-import '@vswork/ui/base/sash/sash.css';
+import '@/ui/base/sash/sash.css';
 
 suite('Workbench parts', () => {
     const disposables = new DisposableStore();

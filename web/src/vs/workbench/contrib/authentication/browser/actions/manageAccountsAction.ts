@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { handleAsync } from '@vswork/core/common/errors.js';
-import { Lazy } from '@vswork/core/common/lazy.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { Action2 } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
-import { ISecretStorageService } from '@vswork/platform/secrets/common/secrets.js';
+import { handleAsync } from '@/vs/base/common/errors.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { Action2 } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IQuickInputService, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import { ISecretStorageService } from '@/vs/platform/secrets/common/secrets.js';
 
 import {
     AuthenticationSessionInfo,

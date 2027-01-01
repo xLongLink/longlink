@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ActionViewItem, IActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { Action, IAction } from '@vswork/core/common/actions.js';
-import { Event } from '@vswork/core/common/event.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { Action2, MenuId, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { ContextKeyExpr, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+import { ActionViewItem, IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
+import { Action, IAction } from '@/vs/base/common/actions.js';
+import { Event } from '@/vs/base/common/event.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { ContextKeyExpr, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';

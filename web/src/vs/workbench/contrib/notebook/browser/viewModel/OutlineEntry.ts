@@ -2,11 +2,11 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { IRange } from '@vswork/editor/common/core/range.js';
-import { SymbolKind, SymbolKinds } from '@vswork/editor/common/languages.js';
-import { IMarkerService, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { SymbolKind, SymbolKinds } from '@/vs/editor/common/languages.js';
+import { IMarkerService, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
 
 import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import { ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';

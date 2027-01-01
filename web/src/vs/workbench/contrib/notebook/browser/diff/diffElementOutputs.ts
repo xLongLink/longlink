@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { handleAsync } from '@vswork/core/common/errors.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import * as nls from '@vswork/core/nls.js';
-import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { handleAsync } from '@/vs/base/common/errors.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import * as nls from '@/vs/nls.js';
+import { IQuickInputService, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
 
 import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import { NotebookCellOutputsSplice } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';

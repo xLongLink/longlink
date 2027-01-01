@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable, dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import * as nls from '@vswork/core/nls.js';
-import { ConfigurationTarget, IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { Disposable, dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import * as nls from '@/vs/nls.js';
+import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ConfigurationScope,
     Extensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IWorkspaceContextService, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
 
 import { workbenchConfigurationNodeBase } from '@/vs/workbench/common/configuration.js';
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';

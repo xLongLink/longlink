@@ -5,13 +5,13 @@
 
 import { deepStrictEqual } from 'assert';
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
 
 import { EditorCloseContext, IEditorCloseEvent } from '@/vs/workbench/common/editor.js';
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';

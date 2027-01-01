@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { merge } from '@/vs/platform/userDataSync/common/keybindingsMerge.js';
 import { TestUserDataSyncUtilService } from '@web/editor/tests/platform/userDataSync/common/userDataSyncClient.js';

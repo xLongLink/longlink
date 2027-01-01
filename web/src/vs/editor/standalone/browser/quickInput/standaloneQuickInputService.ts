@@ -4,17 +4,17 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/editor/standalone/browser/quickInput/standaloneQuickInput.css';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 import {
     IQuickInputControllerHost,
     QuickInputController
-} from '@vswork/platform/quickinput/browser/quickInputController.js';
-import { QuickInputService } from '@vswork/platform/quickinput/browser/quickInputService.js';
+} from '@/vs/platform/quickinput/browser/quickInputController.js';
+import { QuickInputService } from '@/vs/platform/quickinput/browser/quickInputService.js';
 import {
     IInputBox,
     IInputOptions,
@@ -28,8 +28,8 @@ import {
     IQuickTreeItem,
     IQuickWidget,
     QuickPickInput
-} from '@vswork/platform/quickinput/common/quickInput.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { ICodeEditor, IOverlayWidget, IOverlayWidgetPosition } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorContributionInstantiation, registerEditorContribution } from '@/vs/editor/browser/editorExtensions.js';

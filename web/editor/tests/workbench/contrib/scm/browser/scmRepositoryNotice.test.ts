@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { constObservable, observableValue } from '@vswork/core/common/observable.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { constObservable, observableValue } from '@/vs/base/common/observable.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 import { SCMTreeDataSource, SCMTreeSorter } from '@/vs/workbench/contrib/scm/browser/scmViewPane.js';
 import {

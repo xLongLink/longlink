@@ -3,31 +3,31 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { timeout } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { IRelativePattern, match } from '@vswork/core/common/glob.js';
-import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { basename } from '@vswork/core/common/path.js';
-import type { IProcessEnvironment } from '@vswork/core/common/platform.js';
-import { env as processEnv } from '@vswork/core/common/process.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { isString } from '@vswork/core/common/types.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { FileSystemProviderCapabilities, IFileService } from '@vswork/platform/files/common/files.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { IRelativePattern, match } from '@/vs/base/common/glob.js';
+import { Disposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { basename } from '@/vs/base/common/path.js';
+import type { IProcessEnvironment } from '@/vs/base/common/platform.js';
+import { env as processEnv } from '@/vs/base/common/process.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { isString } from '@/vs/base/common/types.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { FileSystemProviderCapabilities, IFileService } from '@/vs/platform/files/common/files.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
 import {
     type ITerminalCapabilityStore,
     TerminalCapability
-} from '@vswork/platform/terminal/common/capabilities/capabilities.js';
+} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
 import {
     GeneralShellType,
     ITerminalLogService,
     TerminalShellType,
     WindowsShellType
-} from '@vswork/platform/terminal/common/terminal.js';
+} from '@/vs/platform/terminal/common/terminal.js';
 
 import { TerminalSuggestSettingId } from '@/vs/workbench/contrib/terminalContrib/suggest/common/terminalSuggestConfiguration.js';
 import { type ITerminalCompletion, TerminalCompletionItemKind } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionItem.js';

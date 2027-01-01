@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Orientation } from '@vswork/ui/base/sash/sash.js';
-import { asArray } from '@vswork/core/common/arrays.js';
-import { asPromise, timeout } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import type { SingleOrMany } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
-import { IShellLaunchConfig } from '@vswork/platform/terminal/common/terminal.js';
+import { Orientation } from '@/ui/base/sash/sash.js';
+import { asArray } from '@/vs/base/common/arrays.js';
+import { asPromise, timeout } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import type { SingleOrMany } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IShellLaunchConfig } from '@/vs/platform/terminal/common/terminal.js';
 
 import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';

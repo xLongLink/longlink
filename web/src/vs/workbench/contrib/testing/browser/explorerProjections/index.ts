@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IIdentityProvider } from '@vswork/ui/base/list/list.js';
-import { ObjectTree } from '@vswork/ui/base/tree/objectTree.js';
-import { IObjectTreeElement, ObjectTreeElementCollapseState } from '@vswork/ui/base/tree/tree.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { FuzzyScore } from '@vswork/core/common/filters.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { MarshalledId } from '@vswork/core/common/marshallingIds.js';
+import { IIdentityProvider } from '@/ui/base/list/list.js';
+import { ObjectTree } from '@/ui/base/tree/objectTree.js';
+import { IObjectTreeElement, ObjectTreeElementCollapseState } from '@/ui/base/tree/tree.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { FuzzyScore } from '@/vs/base/common/filters.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
 
 import { InternalTestItem, ITestItemContext, TestItemExpandState, TestResultState } from '@/vs/workbench/contrib/testing/common/testTypes.js';
 import { isCollapsedInSerializedTestTree, ISerializedTestTreeCollapseState } from '@/vs/workbench/contrib/testing/browser/explorerProjections/testingViewState.js';

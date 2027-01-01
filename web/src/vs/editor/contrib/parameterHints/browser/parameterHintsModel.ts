@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancelablePromise, createCancelablePromise, Delayer } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
+import { CancelablePromise, createCancelablePromise, Delayer } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';

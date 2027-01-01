@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { toError } from '@vswork/core/common/errors.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { RemoteAuthorities } from '@vswork/core/common/network.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { format2 } from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { toError } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { RemoteAuthorities } from '@/vs/base/common/network.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { format2 } from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';

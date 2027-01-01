@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { ILocalizedString } from '@vswork/platform/action/common/action.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { ILocalizedString } from '@/vs/platform/action/common/action.js';
 import {
     Action2,
     IMenu,
@@ -17,17 +17,17 @@ import {
     MenuItemAction,
     MenuRegistry,
     registerAction2
-} from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
+} from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 import {
     IQuickInputService,
     IQuickPickItem,
     IQuickPickSeparator
-} from '@vswork/platform/quickinput/common/quickInput.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
 
 import { IsSessionsWindowContext } from '@/vs/workbench/common/contextkeys.js';
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';

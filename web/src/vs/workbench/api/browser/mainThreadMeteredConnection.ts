@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { IMeteredConnectionService } from '@vswork/platform/meteredConnection/common/meteredConnection.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { IMeteredConnectionService } from '@/vs/platform/meteredConnection/common/meteredConnection.js';
 
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {

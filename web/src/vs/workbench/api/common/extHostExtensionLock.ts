@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DeferredPromise } from '@vswork/core/common/async.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { DeferredPromise } from '@/vs/base/common/async.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import type * as vscode from 'vscode';
 
 import { MainThreadExtensionServiceShape } from '@/vs/workbench/api/common/extHost.protocol.js';

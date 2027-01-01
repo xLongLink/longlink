@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as nls from '@vswork/core/nls.js';
-import { IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
+import * as nls from '@/vs/nls.js';
+import { IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
 
 export interface ITaskEntry extends IQuickPickItem {
     sort?: string;

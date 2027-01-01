@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/browser/parts/activitybar/media/activitybarpart.css';
 import '@/vs/workbench/browser/parts/activitybar/media/activityaction.css';
-import { onDidChangeFullscreen } from '@vswork/core/browser/browser.js';
+import { onDidChangeFullscreen } from '@/vs/base/browser/browser.js';
 import {
     $,
     addDisposableListener,
@@ -16,33 +16,33 @@ import {
     Dimension,
     EventType,
     isAncestor
-} from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { GestureEvent } from '@vswork/core/browser/touch.js';
-import { ActionsOrientation } from '@vswork/ui/base/actionbar/actionbar.js';
-import { HoverPosition } from '@vswork/ui/base/hover/hoverWidget.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { IAction, Separator, SubmenuAction, toAction } from '@vswork/core/common/actions.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { DisposableStore, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { Categories } from '@vswork/platform/action/common/actionCommonCategories.js';
-import { getContextMenuActions } from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
+} from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { GestureEvent } from '@/vs/base/browser/touch.js';
+import { ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
+import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { IAction, Separator, SubmenuAction, toAction } from '@/vs/base/common/actions.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
+import { getContextMenuActions } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
 import {
     Action2,
     IMenuService,
     MenuId,
     MenuRegistry,
     registerAction2
-} from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpr, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { activeContrastBorder, contrastBorder, focusBorder } from '@vswork/platform/theme/common/colorRegistry.js';
-import { IColorTheme, IThemeService, registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
-import { getMenuBarVisibility, MenuSettings, TitleBarSetting } from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { activeContrastBorder, contrastBorder, focusBorder } from '@/vs/platform/theme/common/colorRegistry.js';
+import { IColorTheme, IThemeService, registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
+import { getMenuBarVisibility, MenuSettings, TitleBarSetting } from '@/vs/platform/window/common/window.js';
 
 import { IsSessionsWindowContext } from '@/vs/workbench/common/contextkeys.js';
 import {

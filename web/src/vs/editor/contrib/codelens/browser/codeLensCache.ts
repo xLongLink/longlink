@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { runWhenWindowIdle } from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Event } from '@vswork/core/common/event.js';
-import { LRUCache } from '@vswork/core/common/map.js';
-import { isArrayOf, isNumber } from '@vswork/core/common/types.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { runWhenWindowIdle } from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Event } from '@/vs/base/common/event.js';
+import { LRUCache } from '@/vs/base/common/map.js';
+import { isArrayOf, isNumber } from '@/vs/base/common/types.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import {
     IStorageService,
     StorageScope,
     StorageTarget,
     WillSaveStateReason
-} from '@vswork/platform/storage/common/storage.js';
+} from '@/vs/platform/storage/common/storage.js';
 
 import { Range } from '@/vs/editor/common/core/range.js';
 import { CodeLens, CodeLensList, CodeLensProvider } from '@/vs/editor/common/languages.js';

@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DeferredPromise } from '@vswork/core/common/async.js';
-import { getErrorMessage, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { revive } from '@vswork/core/common/marshalling.js';
-import { mark, PerformanceMark } from '@vswork/core/common/performance.js';
-import { IProcessEnvironment, OperatingSystem } from '@vswork/core/common/platform.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IRemoteAuthorityResolverService } from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
-import { getRemoteName } from '@vswork/platform/remote/common/remoteHosts.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { ISerializedTerminalCommand } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
+import { DeferredPromise } from '@/vs/base/common/async.js';
+import { getErrorMessage, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { revive } from '@/vs/base/common/marshalling.js';
+import { mark, PerformanceMark } from '@/vs/base/common/performance.js';
+import { IProcessEnvironment, OperatingSystem } from '@/vs/base/common/platform.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IRemoteAuthorityResolverService } from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
+import { getRemoteName } from '@/vs/platform/remote/common/remoteHosts.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ISerializedTerminalCommand } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
 import {
     type IProcessPropertyMap,
     IPtyHostLatencyMeasurement,
@@ -37,9 +37,9 @@ import {
     TerminalIcon,
     TerminalSettingId,
     TitleEventSource
-} from '@vswork/platform/terminal/common/terminal.js';
-import { IProcessDetails } from '@vswork/platform/terminal/common/terminalProcess.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/terminal/common/terminal.js';
+import { IProcessDetails } from '@/vs/platform/terminal/common/terminalProcess.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { IConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';

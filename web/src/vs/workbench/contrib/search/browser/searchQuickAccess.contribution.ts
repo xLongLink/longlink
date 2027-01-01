@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as nls from '@vswork/core/nls.js';
-import { AbstractGotoLineQuickAccessProvider } from '@vswork/editor/contrib/quickAccess/browser/gotoLineQuickAccess.js';
+import * as nls from '@/vs/nls.js';
+import { AbstractGotoLineQuickAccessProvider } from '@/vs/editor/contrib/quickAccess/browser/gotoLineQuickAccess.js';
 import {
     Extensions as QuickAccessExtensions,
     IQuickAccessRegistry
-} from '@vswork/platform/quickinput/common/quickAccess.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/quickinput/common/quickAccess.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { defaultQuickAccessContextKeyValue } from '@/vs/workbench/browser/quickaccess.js';
 import { GotoSymbolQuickAccessProvider } from '@/vs/workbench/contrib/codeEditor/browser/quickaccess/gotoSymbolQuickAccess.js';

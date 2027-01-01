@@ -5,21 +5,21 @@
 
 import { deepStrictEqual, rejects, strictEqual } from 'assert';
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { joinPath } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IStorageChangeEvent, Storage } from '@vswork/core/parts/storage/common/storage.js';
-import { flakySuite } from '@vswork/core/tests/common/testUtils.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { FileService } from '@vswork/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '@vswork/platform/files/common/inMemoryFilesystemProvider.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { createSuite } from '@vswork/platform/tests/storage/common/storageService.test.js';
-import { IUserDataProfile } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { joinPath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IStorageChangeEvent, Storage } from '@/vs/base/parts/storage/common/storage.js';
+import { flakySuite } from '@web/editor/tests/core/common/testUtils.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { FileService } from '@/vs/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { createSuite } from '@web/editor/tests/platform/storage/common/storageService.test.js';
+import { IUserDataProfile } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 
 import {
     BrowserStorageService,

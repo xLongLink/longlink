@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { isURLDomainTrusted } from '@vswork/platform/url/common/trustedDomains.js';
+import { Event } from '@/vs/base/common/event.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { isURLDomainTrusted } from '@/vs/platform/url/common/trustedDomains.js';
 
 import { ITrustedDomainService } from '@/vs/workbench/contrib/url/common/trustedDomainService.js';
 

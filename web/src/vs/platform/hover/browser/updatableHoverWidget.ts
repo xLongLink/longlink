@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isHTMLElement } from '@vswork/core/browser/dom.js';
+import { isHTMLElement } from '@/vs/base/browser/dom.js';
 import {
     type IHoverWidget,
     type IManagedHoverContent,
     type IManagedHoverOptions,
     isManagedHoverTooltipHTMLElement,
     isManagedHoverTooltipMarkdownString
-} from '@vswork/ui/base/hover/hover.js';
+} from '@/ui/base/hover/hover.js';
 import type {
     IHoverDelegate,
     IHoverDelegateOptions,
     IHoverDelegateTarget
-} from '@vswork/ui/base/hover/hoverDelegate.js';
-import { HoverPosition } from '@vswork/ui/base/hover/hoverWidget.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { type IMarkdownString, isMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { isFunction, isString } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
+} from '@/ui/base/hover/hoverDelegate.js';
+import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { type IMarkdownString, isMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { isFunction, isString } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
 
 type IManagedHoverResolvedContent = IMarkdownString | string | HTMLElement | undefined;
 

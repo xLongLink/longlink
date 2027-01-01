@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 import {
     AccessibleViewProviderId,
     AccessibleViewType,
     IAccessibleViewContentProvider
-} from '@vswork/platform/accessibility/browser/accessibleView.js';
-import { IAccessibleViewImplementation } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/platform/accessibility/browser/accessibleView.js';
+import { IAccessibleViewImplementation } from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';

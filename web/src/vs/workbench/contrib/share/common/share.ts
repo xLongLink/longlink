@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { Selection } from '@vswork/editor/common/core/selection.js';
-import { LanguageSelector } from '@vswork/editor/common/languageSelector.js';
-import { ISubmenuItem } from '@vswork/platform/actions/common/actions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { LanguageSelector } from '@/vs/editor/common/languageSelector.js';
+import { ISubmenuItem } from '@/vs/platform/actions/common/actions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export interface IShareableItem {
     resourceUri: URI;

@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addDisposableListener, EventType } from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IStorageService, WillSaveStateReason } from '@vswork/platform/storage/common/storage.js';
+import { addDisposableListener, EventType } from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IStorageService, WillSaveStateReason } from '@/vs/platform/storage/common/storage.js';
 
 import { ILifecycleService, ShutdownReason, StartupKind } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
 import { AbstractLifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycleService.js';

@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { IDisposable, IReference } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IResolvableEditorModel } from '@vswork/platform/editor/common/editor.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { IDisposable, IReference } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IResolvableEditorModel } from '@/vs/platform/editor/common/editor.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { ILanguageSelection } from '@/vs/editor/common/languages/language.js';
 import { ITextBufferFactory, ITextModel, ITextSnapshot } from '@/vs/editor/common/model.js';

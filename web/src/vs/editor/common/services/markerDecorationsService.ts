@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { diffSets } from '@vswork/core/common/collections.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { BidirectionalMap, ResourceMap } from '@vswork/core/common/map.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { ThemeColor } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IMarker, IMarkerService, MarkerSeverity, MarkerTag } from '@vswork/platform/markers/common/markers.js';
-import { minimapError, minimapInfo, minimapWarning } from '@vswork/platform/theme/common/colorRegistry.js';
-import { themeColorFromId } from '@vswork/platform/theme/common/themeService.js';
+import { diffSets } from '@/vs/base/common/collections.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { Disposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { BidirectionalMap, ResourceMap } from '@/vs/base/common/map.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { ThemeColor } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IMarker, IMarkerService, MarkerSeverity, MarkerTag } from '@/vs/platform/markers/common/markers.js';
+import { minimapError, minimapInfo, minimapWarning } from '@/vs/platform/theme/common/colorRegistry.js';
+import { themeColorFromId } from '@/vs/platform/theme/common/themeService.js';
 
 import { overviewRulerError, overviewRulerInfo, overviewRulerWarning } from '@/vs/editor/common/core/editorColorRegistry.js';
 import { Range } from '@/vs/editor/common/core/range.js';

@@ -1,8 +1,8 @@
-import { CancellationError } from '@vswork/core/common/errors.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { isRecord, lsp } from '@vswork/core/common/webLanguages.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IJSONContributionRegistry, normalizeId } from '@vswork/platform/jsonschemas/common/jsonContributionRegistry.js';
+import { CancellationError } from '@/vs/base/common/errors.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isRecord, lsp } from '@/vs/base/common/webLanguages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IJSONContributionRegistry, normalizeId } from '@/vs/platform/jsonschemas/common/jsonContributionRegistry.js';
 import type { LanguageRequest } from '@/protocol.js';
 import type { IWorkbenchConstructionOptions } from '@/vs/workbench/browser/web.api.js';
 

@@ -14,32 +14,32 @@ import {
     hide,
     reset,
     show
-} from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { ActionViewItem, IActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { IAction, toAction } from '@vswork/core/common/actions.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { toErrorMessage } from '@vswork/core/common/errorMessage.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { DisposableStore, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { getExtensionForMimeType, getMediaMime } from '@vswork/core/common/mime.js';
-import { extname } from '@vswork/core/common/path.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { localize } from '@vswork/core/nls.js';
-import { WorkbenchToolBar } from '@vswork/platform/actions/browser/toolbar.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ConfirmResult, IFileDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { ISharedWebContentExtractorService } from '@vswork/platform/webContentExtractor/common/webContentExtractor.js';
+} from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { ActionViewItem, IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
+import { IAction, toAction } from '@/vs/base/common/actions.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { getExtensionForMimeType, getMediaMime } from '@/vs/base/common/mime.js';
+import { extname } from '@/vs/base/common/path.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { localize } from '@/vs/nls.js';
+import { WorkbenchToolBar } from '@/vs/platform/actions/browser/toolbar.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ConfirmResult, IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { ISharedWebContentExtractorService } from '@/vs/platform/webContentExtractor/common/webContentExtractor.js';
 
 import { downloadFile } from '@/vs/workbench/browser/download.js';
 import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';

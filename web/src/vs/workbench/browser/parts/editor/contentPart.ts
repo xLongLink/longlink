@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { localize } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { GroupIdentifier } from '@/vs/workbench/common/editor.js';
 import {

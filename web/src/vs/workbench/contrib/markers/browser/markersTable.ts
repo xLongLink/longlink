@@ -3,34 +3,34 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { DomEmitter } from '@vswork/core/browser/event.js';
-import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
-import { HighlightedLabel } from '@vswork/ui/base/highlightedlabel/highlightedLabel.js';
-import { IListElementRenderDetails } from '@vswork/ui/base/list/list.js';
-import { SeverityIcon } from '@vswork/ui/base/severityIcon/severityIcon.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { DomEmitter } from '@/vs/base/browser/event.js';
+import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
+import { HighlightedLabel } from '@/ui/base/highlightedlabel/highlightedLabel.js';
+import { IListElementRenderDetails } from '@/ui/base/list/list.js';
+import { SeverityIcon } from '@/ui/base/severityIcon/severityIcon.js';
 import {
     ITableContextMenuEvent,
     ITableEvent,
     ITableRenderer,
     ITableVirtualDelegate
-} from '@vswork/ui/base/table/table.js';
-import { IAction } from '@vswork/core/common/actions.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import Severity from '@vswork/core/common/severity.js';
-import { isUndefinedOrNull } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { IOpenEvent, IWorkbenchTableOptions, WorkbenchTable } from '@vswork/platform/list/browser/listService.js';
-import { MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
-import { unsupportedSchemas } from '@vswork/platform/markers/common/markerService.js';
-import { Link } from '@vswork/platform/opener/browser/link.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
+} from '@/ui/base/table/table.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import Severity from '@/vs/base/common/severity.js';
+import { isUndefinedOrNull } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { IOpenEvent, IWorkbenchTableOptions, WorkbenchTable } from '@/vs/platform/list/browser/listService.js';
+import { MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
+import { unsupportedSchemas } from '@/vs/platform/markers/common/markerService.js';
+import { Link } from '@/vs/platform/opener/browser/link.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 
 import { FilterOptions } from '@/vs/workbench/contrib/markers/browser/markersFilterOptions.js';
 import { compareMarkersByUri, Marker, MarkerTableItem, ResourceMarkers } from '@/vs/workbench/contrib/markers/browser/markersModel.js';

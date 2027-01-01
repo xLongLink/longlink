@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDimension } from '@vswork/core/browser/dom.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { Disposable, DisposableStore, IDisposable, IReference, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { IDimension } from '@/vs/base/browser/dom.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { Disposable, DisposableStore, IDisposable, IReference, toDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     autorunHandleChanges,
@@ -16,7 +16,7 @@ import {
     ISettableObservable,
     observableValue,
     transaction
-} from '@vswork/core/common/observable.js';
+} from '@/vs/base/common/observable.js';
 
 import { Position } from '@/vs/editor/common/core/position.js';
 import { Range } from '@/vs/editor/common/core/range.js';

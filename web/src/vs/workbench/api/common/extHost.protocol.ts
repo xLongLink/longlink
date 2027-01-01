@@ -3,58 +3,58 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { IRemoteConsoleLog } from '@vswork/core/common/console.js';
-import { SerializedError } from '@vswork/core/common/errors.js';
-import { IRelativePattern } from '@vswork/core/common/glob.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { IRemoteConsoleLog } from '@/vs/base/common/console.js';
+import { SerializedError } from '@/vs/base/common/errors.js';
+import { IRelativePattern } from '@/vs/base/common/glob.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     IAuthorizationProtectedResourceMetadata,
     IAuthorizationServerMetadata,
     IAuthorizationTokenResponse
-} from '@vswork/core/common/oauth.js';
-import * as performance from '@vswork/core/common/performance.js';
-import Severity from '@vswork/core/common/severity.js';
-import { ThemeColor, ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI, UriComponents, UriDto } from '@vswork/core/common/uri.js';
-import { RenderLineNumbersType, TextEditorCursorStyle } from '@vswork/editor/common/config/editorOptions.js';
-import { ISingleEditOperation } from '@vswork/editor/common/core/editOperation.js';
-import { IPosition } from '@vswork/editor/common/core/position.js';
-import { IRange } from '@vswork/editor/common/core/range.js';
-import { ISelection, Selection } from '@vswork/editor/common/core/selection.js';
-import { IChange } from '@vswork/editor/common/diff/legacyLinesDiffComputer.js';
-import * as editorCommon from '@vswork/editor/common/editorCommon.js';
-import { StandardTokenType } from '@vswork/editor/common/encodedTokenAttributes.js';
-import * as languages from '@vswork/editor/common/languages.js';
-import { CompletionItemLabel } from '@vswork/editor/common/languages.js';
-import { CharacterPair, CommentRule, EnterAction } from '@vswork/editor/common/languages/languageConfiguration.js';
-import { EndOfLineSequence } from '@vswork/editor/common/model.js';
-import { EditSuggestionId } from '@vswork/editor/common/textModelEditSource.js';
-import { ISerializedModelContentChangedEvent } from '@vswork/editor/common/textModelEvents.js';
-import { IAccessibilityInformation } from '@vswork/platform/accessibility/common/accessibility.js';
-import { ILocalizedString } from '@vswork/platform/action/common/action.js';
-import { CDPEvent, CDPRequest, CDPResponse } from '@vswork/platform/browserView/common/cdp/types.js';
+} from '@/vs/base/common/oauth.js';
+import * as performance from '@/vs/base/common/performance.js';
+import Severity from '@/vs/base/common/severity.js';
+import { ThemeColor, ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI, UriComponents, UriDto } from '@/vs/base/common/uri.js';
+import { RenderLineNumbersType, TextEditorCursorStyle } from '@/vs/editor/common/config/editorOptions.js';
+import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { ISelection, Selection } from '@/vs/editor/common/core/selection.js';
+import { IChange } from '@/vs/editor/common/diff/legacyLinesDiffComputer.js';
+import * as editorCommon from '@/vs/editor/common/editorCommon.js';
+import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { CompletionItemLabel } from '@/vs/editor/common/languages.js';
+import { CharacterPair, CommentRule, EnterAction } from '@/vs/editor/common/languages/languageConfiguration.js';
+import { EndOfLineSequence } from '@/vs/editor/common/model.js';
+import { EditSuggestionId } from '@/vs/editor/common/textModelEditSource.js';
+import { ISerializedModelContentChangedEvent } from '@/vs/editor/common/textModelEvents.js';
+import { IAccessibilityInformation } from '@/vs/platform/accessibility/common/accessibility.js';
+import { ILocalizedString } from '@/vs/platform/action/common/action.js';
+import { CDPEvent, CDPRequest, CDPResponse } from '@/vs/platform/browserView/common/cdp/types.js';
 import {
     ConfigurationTarget,
     IConfigurationChange,
     IConfigurationData,
     IConfigurationOverrides
-} from '@vswork/platform/configuration/common/configuration.js';
-import { ConfigurationScope } from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { LinkPresentationKind } from '@vswork/platform/dataChannel/common/dataChannel.js';
-import { IEditorOptions, ViewColumn } from '@vswork/platform/editor/common/editor.js';
-import { IExtensionIdWithVersion } from '@vswork/platform/extensionManagement/common/extensionStorage.js';
-import { ExtensionIdentifier, IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import * as files from '@vswork/platform/files/common/files.js';
-import { PageOptions, RepositoryRef } from '@vswork/platform/github/common/client/types.js';
-import { Connection } from '@vswork/platform/github/common/core/core.js';
+} from '@/vs/platform/configuration/common/configuration.js';
+import { ConfigurationScope } from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { LinkPresentationKind } from '@/vs/platform/dataChannel/common/dataChannel.js';
+import { IEditorOptions, ViewColumn } from '@/vs/platform/editor/common/editor.js';
+import { IExtensionIdWithVersion } from '@/vs/platform/extensionManagement/common/extensionStorage.js';
+import { ExtensionIdentifier, IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import * as files from '@/vs/platform/files/common/files.js';
+import { PageOptions, RepositoryRef } from '@/vs/platform/github/common/client/types.js';
+import { Connection } from '@/vs/platform/github/common/core/core.js';
 import {
     CreatePullRequestRequest,
     ListPullRequestsOptions,
     PullRequestSummary
-} from '@vswork/platform/github/common/core/pullRequests.js';
+} from '@/vs/platform/github/common/core/pullRequests.js';
 import {
     Branch,
     CreateRepositoryRequest,
@@ -64,28 +64,28 @@ import {
     RepositoryCommitAuthor,
     RepositoryRulesetNode,
     RepositoryViewerInfo
-} from '@vswork/platform/github/common/core/repositories.js';
-import { RepositorySearchItem } from '@vswork/platform/github/common/core/search.js';
-import { User } from '@vswork/platform/github/common/core/users.js';
-import { ResourceLabelFormatter } from '@vswork/platform/label/common/label.js';
-import { ILoggerOptions, ILoggerResource, LogLevel } from '@vswork/platform/log/common/log.js';
-import { IMarkerData } from '@vswork/platform/markers/common/markers.js';
-import { NotificationTelemetryId } from '@vswork/platform/notification/common/notificationTelemetry.js';
-import { IProgressOptions, IProgressStep } from '@vswork/platform/progress/common/progress.js';
-import * as quickInput from '@vswork/platform/quickinput/common/quickInput.js';
-import { IRemoteConnectionData, TunnelDescription } from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
-import { AuthInfo, Credentials } from '@vswork/platform/request/common/request.js';
+} from '@/vs/platform/github/common/core/repositories.js';
+import { RepositorySearchItem } from '@/vs/platform/github/common/core/search.js';
+import { User } from '@/vs/platform/github/common/core/users.js';
+import { ResourceLabelFormatter } from '@/vs/platform/label/common/label.js';
+import { ILoggerOptions, ILoggerResource, LogLevel } from '@/vs/platform/log/common/log.js';
+import { IMarkerData } from '@/vs/platform/markers/common/markers.js';
+import { NotificationTelemetryId } from '@/vs/platform/notification/common/notificationTelemetry.js';
+import { IProgressOptions, IProgressStep } from '@/vs/platform/progress/common/progress.js';
+import * as quickInput from '@/vs/platform/quickinput/common/quickInput.js';
+import { IRemoteConnectionData, TunnelDescription } from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
+import { AuthInfo, Credentials } from '@/vs/platform/request/common/request.js';
 import {
     ClassifiedEvent,
     IGDPRProperty,
     OmitMetadata,
     StrictPropertyCheck
-} from '@vswork/platform/telemetry/common/gdprTypings.js';
-import { TelemetryLevel } from '@vswork/platform/telemetry/common/telemetry.js';
+} from '@/vs/platform/telemetry/common/gdprTypings.js';
+import { TelemetryLevel } from '@/vs/platform/telemetry/common/telemetry.js';
 import {
     ISerializableEnvironmentDescriptionMap,
     ISerializableEnvironmentVariableCollection
-} from '@vswork/platform/terminal/common/environmentVariable.js';
+} from '@/vs/platform/terminal/common/environmentVariable.js';
 import {
     ICreateContributedTerminalProfileOptions,
     IProcessProperty,
@@ -98,17 +98,17 @@ import {
     TerminalExitReason,
     TerminalLocation,
     TerminalShellType
-} from '@vswork/platform/terminal/common/terminal.js';
+} from '@/vs/platform/terminal/common/terminal.js';
 import {
     ProvidedPortAttributes,
     TunnelCreationOptions,
     TunnelOptions,
     TunnelProviderFeatures
-} from '@vswork/platform/tunnel/common/tunnel.js';
-import { ITunnelProxyInfo } from '@vswork/platform/tunnel/common/tunnelProxy.js';
-import { EditSessionIdentityMatch } from '@vswork/platform/workspace/common/editSessions.js';
-import { WorkbenchMode } from '@vswork/platform/workspace/common/workspace.js';
-import { WorkspaceTrustRequestOptions } from '@vswork/platform/workspace/common/workspaceTrust.js';
+} from '@/vs/platform/tunnel/common/tunnel.js';
+import { ITunnelProxyInfo } from '@/vs/platform/tunnel/common/tunnelProxy.js';
+import { EditSessionIdentityMatch } from '@/vs/platform/workspace/common/editSessions.js';
+import { WorkbenchMode } from '@/vs/platform/workspace/common/workspace.js';
+import { WorkspaceTrustRequestOptions } from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import { SaveReason } from '@/vs/workbench/common/editor.js';
 import { IRevealOptions, ITreeItem, IViewBadge } from '@/vs/workbench/common/views.js';

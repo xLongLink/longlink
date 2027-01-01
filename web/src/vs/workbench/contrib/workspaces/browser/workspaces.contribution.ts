@@ -3,32 +3,32 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { isEqual, joinPath } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { ServicesAccessor } from '@vswork/editor/browser/editorExtensions.js';
-import { Action2, MenuId, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { isEqual, joinPath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
 import {
     INeverShowAgainOptions,
     INotificationService,
     NeverShowAgainScope,
     NotificationPriority,
     Severity
-} from '@vswork/platform/notification/common/notification.js';
-import { NotificationText } from '@vswork/platform/notification/common/notificationMessage.js';
-import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
-import { IStorageService, StorageScope } from '@vswork/platform/storage/common/storage.js';
-import { isVirtualWorkspace } from '@vswork/platform/workspace/common/virtualWorkspace.js';
+} from '@/vs/platform/notification/common/notification.js';
+import { NotificationText } from '@/vs/platform/notification/common/notificationMessage.js';
+import { IQuickInputService, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IStorageService, StorageScope } from '@/vs/platform/storage/common/storage.js';
+import { isVirtualWorkspace } from '@/vs/platform/workspace/common/virtualWorkspace.js';
 import {
     hasWorkspaceFileExtension,
     IWorkspaceContextService,
     WorkbenchState,
     WORKSPACE_SUFFIX
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 
 import {
     ActiveEditorContext,

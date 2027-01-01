@@ -3,27 +3,27 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { debounce } from '@vswork/core/common/decorators.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { hash } from '@vswork/core/common/hash.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { deepClone } from '@vswork/core/common/objects.js';
-import { isNumber, isObject, isString } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { ConfigurationTarget, IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IAddressProvider } from '@vswork/platform/remote/common/remoteAgentConnection.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { debounce } from '@/vs/base/common/decorators.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { hash } from '@/vs/base/common/hash.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { deepClone } from '@/vs/base/common/objects.js';
+import { isNumber, isObject, isString } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IAddressProvider } from '@/vs/platform/remote/common/remoteAgentConnection.js';
 import {
     IRemoteAuthorityResolverService,
     TunnelDescription
-} from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+} from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 import {
     ALL_INTERFACES_ADDRESSES,
     isAllInterfaces,
@@ -36,8 +36,8 @@ import {
     RemoteTunnel,
     TunnelPrivacyId,
     TunnelProtocol
-} from '@vswork/platform/tunnel/common/tunnel.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/tunnel/common/tunnel.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';

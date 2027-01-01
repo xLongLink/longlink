@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { PixelRatio } from '@vswork/core/browser/pixelRatio.js';
-import { CodeWindow } from '@vswork/core/browser/window.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { observableValue } from '@vswork/core/common/observable.js';
-import { isObject } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { FontMeasurements } from '@vswork/editor/browser/config/fontMeasurements.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { IEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
-import { createBareFontInfoFromRawSettings } from '@vswork/editor/common/config/fontInfoFromSettings.js';
+import { PixelRatio } from '@/vs/base/browser/pixelRatio.js';
+import { CodeWindow } from '@/vs/base/browser/window.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { observableValue } from '@/vs/base/common/observable.js';
+import { isObject } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { FontMeasurements } from '@/vs/editor/browser/config/fontMeasurements.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { createBareFontInfoFromRawSettings } from '@/vs/editor/common/config/fontInfoFromSettings.js';
 import {
     ConfigurationTarget,
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@vswork/platform/configuration/common/configuration.js';
+} from '@/vs/platform/configuration/common/configuration.js';
 
 import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {

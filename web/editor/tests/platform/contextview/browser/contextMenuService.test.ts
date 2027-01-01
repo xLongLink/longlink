@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Action } from '@vswork/core/common/actions.js';
-import { mock, upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Action } from '@/vs/base/common/actions.js';
+import { mock, upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { IMenuService } from '@/vs/platform/actions/common/actions.js';
 import { ContextMenuService } from '@/vs/platform/contextview/browser/contextMenuService.js';

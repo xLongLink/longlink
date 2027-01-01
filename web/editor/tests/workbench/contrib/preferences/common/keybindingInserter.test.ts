@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { createTextModel } from '@vswork/editor/tests/common/testTextModel.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
 
 import { KeybindingInserter } from '@/vs/workbench/contrib/preferences/common/keybindingInserter.js';
 

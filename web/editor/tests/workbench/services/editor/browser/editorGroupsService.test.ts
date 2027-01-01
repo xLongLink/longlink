@@ -5,23 +5,23 @@
 
 import assert from 'assert';
 
-import { Action } from '@vswork/core/common/actions.js';
-import { DeferredPromise } from '@vswork/core/common/async.js';
-import { errorHandler, setUnexpectedErrorHandler } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IMenu, IMenuService, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ConfirmResult } from '@vswork/platform/dialogs/common/dialogs.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { MockScopableContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
+import { Action } from '@/vs/base/common/actions.js';
+import { DeferredPromise } from '@/vs/base/common/async.js';
+import { errorHandler, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IMenu, IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ConfirmResult } from '@/vs/platform/dialogs/common/dialogs.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { MockScopableContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 import { createSandbox } from 'sinon';
 
 import { CloseAllEditorGroupsAction } from '@/vs/workbench/browser/parts/editor/editorActions.js';

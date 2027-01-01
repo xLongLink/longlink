@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancelablePromise, createCancelablePromise, RunOnceScheduler } from '@vswork/core/common/async.js';
-import { Disposable, dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { CancelablePromise, createCancelablePromise, RunOnceScheduler } from '@/vs/base/common/async.js';
+import { Disposable, dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorContributionInstantiation, registerEditorContribution } from '@/vs/editor/browser/editorExtensions.js';

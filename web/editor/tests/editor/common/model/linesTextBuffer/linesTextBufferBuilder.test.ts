@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import * as strings from '@vswork/core/common/strings.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import * as strings from '@/vs/base/common/strings.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { DefaultEndOfLine } from '@/vs/editor/common/model.js';
 import { createTextBufferFactory } from '@/vs/editor/common/model/textModel.js';

@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { Event } from '@vswork/core/common/event.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { ILayoutOffsetInfo, ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { Event } from '@/vs/base/common/event.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ILayoutOffsetInfo, ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
 
 import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
 

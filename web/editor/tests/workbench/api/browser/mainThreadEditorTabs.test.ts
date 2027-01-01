@@ -5,21 +5,21 @@
 
 import assert from 'assert';
 
-import { registerWindow } from '@vswork/core/browser/dom.js';
-import { ensureCodeWindow, mainWindow } from '@vswork/core/browser/window.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { observableValue, ValueWithChangeEventFromObservable } from '@vswork/core/common/observable.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { createCodeEditorServices } from '@vswork/editor/tests/browser/testCodeEditor.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { MockScopableContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
+import { registerWindow } from '@/vs/base/browser/dom.js';
+import { ensureCodeWindow, mainWindow } from '@/vs/base/browser/window.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { observableValue, ValueWithChangeEventFromObservable } from '@/vs/base/common/observable.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { createCodeEditorServices } from '@web/editor/tests/editor/browser/testCodeEditor.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { MockScopableContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 
 import { MainThreadEditorTabs } from '@/vs/workbench/api/browser/mainThreadEditorTabs.js';
 import {

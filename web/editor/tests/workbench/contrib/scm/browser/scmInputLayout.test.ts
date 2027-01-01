@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { $, append } from '@vswork/core/browser/dom.js';
-import { IListVirtualDelegate } from '@vswork/ui/base/list/list.js';
-import { ObjectTree } from '@vswork/ui/base/tree/objectTree.js';
-import { ITreeNode, ITreeRenderer } from '@vswork/ui/base/tree/tree.js';
-import { retry } from '@vswork/core/common/async.js';
-import { Event } from '@vswork/core/common/event.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { constObservable } from '@vswork/core/common/observable.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+import { $, append } from '@/vs/base/browser/dom.js';
+import { IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { ObjectTree } from '@/ui/base/tree/objectTree.js';
+import { ITreeNode, ITreeRenderer } from '@/ui/base/tree/tree.js';
+import { retry } from '@/vs/base/common/async.js';
+import { Event } from '@/vs/base/common/event.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { constObservable } from '@/vs/base/common/observable.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 import {
     IUserInteractionService,
     MockUserInteractionService
-} from '@vswork/platform/userInteraction/browser/userInteractionService.js';
+} from '@/vs/platform/userInteraction/browser/userInteractionService.js';
 
 import { SCMInputWidget } from '@/vs/workbench/contrib/scm/browser/scmInput.js';
 import { ISCMInput, ISCMProvider, ISCMRepository, ISCMViewService } from '@/vs/workbench/contrib/scm/common/scm.js';

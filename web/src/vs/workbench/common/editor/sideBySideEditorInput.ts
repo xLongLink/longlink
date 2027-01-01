@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {

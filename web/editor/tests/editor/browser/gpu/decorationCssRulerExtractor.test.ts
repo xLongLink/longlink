@@ -5,9 +5,9 @@
 
 import { deepStrictEqual } from 'assert';
 
-import { $, getActiveDocument } from '@vswork/core/browser/dom.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { $, getActiveDocument } from '@/vs/base/browser/dom.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { DecorationCssRuleExtractor } from '@/vs/editor/browser/gpu/css/decorationCssRuleExtractor.js';
 

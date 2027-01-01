@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { timeout } from '@vswork/core/common/async.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IMarkerData } from '@vswork/platform/markers/common/markers.js';
-import { MarkerService } from '@vswork/platform/markers/common/markerService.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IMarkerData } from '@/vs/platform/markers/common/markers.js';
+import { MarkerService } from '@/vs/platform/markers/common/markerService.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { MainThreadDiagnostics } from '@/vs/workbench/api/browser/mainThreadDiagnostics.js';
 import { mock } from '@web/editor/tests/workbench/common/workbenchTestServices.js';

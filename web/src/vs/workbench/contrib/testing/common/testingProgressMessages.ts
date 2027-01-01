@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { localize } from '@vswork/core/nls.js';
+import { localize } from '@/vs/nls.js';
 
 import { ITestResult } from '@/vs/workbench/contrib/testing/common/testResult.js';
 import { TestResultState } from '@/vs/workbench/contrib/testing/common/testTypes.js';

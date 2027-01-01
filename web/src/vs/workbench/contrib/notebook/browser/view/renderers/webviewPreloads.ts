@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type { Event } from '@vswork/core/common/event.js';
-import type { IDisposable } from '@vswork/core/common/lifecycle.js';
-import type { NotebookCellOutputTransferData } from '@vswork/platform/dnd/browser/dnd.js';
+import type { Event } from '@/vs/base/common/event.js';
+import type { IDisposable } from '@/vs/base/common/lifecycle.js';
+import type { NotebookCellOutputTransferData } from '@/vs/platform/dnd/browser/dnd.js';
 import type * as rendererApi from 'vscode-notebook-renderer';
 
 import type { NotebookCellMetadata } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';

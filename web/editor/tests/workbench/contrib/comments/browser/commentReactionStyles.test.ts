@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { IContextMenuDelegate } from '@vswork/core/browser/contextmenu.js';
-import * as dom from '@vswork/core/browser/dom.js';
-import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
-import { DropdownMenuActionViewItem } from '@vswork/ui/base/dropdown/dropdownActionViewItem.js';
-import { ToolBar } from '@vswork/ui/base/toolbar/toolbar.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Action } from '@vswork/core/common/actions.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { IContextMenuDelegate } from '@/vs/base/browser/contextmenu.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
+import { DropdownMenuActionViewItem } from '@/ui/base/dropdown/dropdownActionViewItem.js';
+import { ToolBar } from '@/ui/base/toolbar/toolbar.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Action } from '@/vs/base/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import {
     ReactionAction,

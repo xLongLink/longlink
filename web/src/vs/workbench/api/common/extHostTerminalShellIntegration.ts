@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { type AsyncIterableEmitter, AsyncIterableObject, Barrier } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, type Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { type AsyncIterableEmitter, AsyncIterableObject, Barrier } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, type Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import type * as vscode from 'vscode';
 
 import {

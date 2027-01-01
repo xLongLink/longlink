@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IPolicyData } from '@vswork/core/common/defaultAccount.js';
-import { IProductConfiguration } from '@vswork/core/common/product.js';
-import { isString } from '@vswork/core/common/types.js';
+import { IPolicyData } from '@/vs/base/common/defaultAccount.js';
+import { IProductConfiguration } from '@/vs/base/common/product.js';
+import { isString } from '@/vs/base/common/types.js';
 import {
     IManagedSettingsCompatibilityError,
     MANAGED_SETTINGS_UPDATE_REQUIRED_ERROR_CODE
-} from '@vswork/platform/defaultAccount/common/defaultAccount.js';
+} from '@/vs/platform/defaultAccount/common/defaultAccount.js';
 import {
     hasRawManagedSettings,
     normalizeManagedSettings
-} from '@vswork/platform/policy/common/copilotManagedSettings.js';
+} from '@/vs/platform/policy/common/copilotManagedSettings.js';
 
 /**
  * Client identity VS Code reports to the managed settings service. It names this codebase's own

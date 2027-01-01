@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { IObservable, keepObserved } from '@vswork/core/common/observable.js';
-import { LanguageId } from '@vswork/editor/common/encodedTokenAttributes.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { IObservable, keepObserved } from '@/vs/base/common/observable.js';
+import { LanguageId } from '@/vs/editor/common/encodedTokenAttributes.js';
 import {
     EncodedTokenizationResult,
     IBackgroundTokenizationStore,
@@ -13,9 +13,9 @@ import {
     IState,
     ITokenizationSupport,
     TokenizationResult
-} from '@vswork/editor/common/languages.js';
-import { nullTokenizeEncoded } from '@vswork/editor/common/languages/nullTokenize.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
+} from '@/vs/editor/common/languages.js';
+import { nullTokenizeEncoded } from '@/vs/editor/common/languages/nullTokenize.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 export class TokenizationSupportWithLineLimit extends Disposable implements ITokenizationSupport {
     get backgroundTokenizerShouldOnlyVerifyTokens(): boolean | undefined {

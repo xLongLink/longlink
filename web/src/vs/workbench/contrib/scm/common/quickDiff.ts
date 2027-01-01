@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Color } from '@vswork/core/common/color.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { IChange } from '@vswork/editor/common/diff/legacyLinesDiffComputer.js';
-import { LineRangeMapping } from '@vswork/editor/common/diff/rangeMapping.js';
-import { LanguageSelector } from '@vswork/editor/common/languageSelector.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { Color } from '@/vs/base/common/color.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { IChange } from '@/vs/editor/common/diff/legacyLinesDiffComputer.js';
+import { LineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { LanguageSelector } from '@/vs/editor/common/languageSelector.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import {
     darken,
     editorBackground,
@@ -22,8 +22,8 @@ import {
     opaque,
     registerColor,
     transparent
-} from '@vswork/platform/theme/common/colorRegistry.js';
-import { IColorTheme } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { IColorTheme } from '@/vs/platform/theme/common/themeService.js';
 
 export const IQuickDiffService = createDecorator<IQuickDiffService>('quickDiff');
 

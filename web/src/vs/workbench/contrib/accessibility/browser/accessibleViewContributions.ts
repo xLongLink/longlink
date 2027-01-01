@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 import {
     AccessibleContentProvider,
     AccessibleViewType,
     ExtensionContentProvider,
     IAccessibleViewService
-} from '@vswork/platform/accessibility/browser/accessibleView.js';
-import { AccessibleViewRegistry } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/platform/accessibility/browser/accessibleView.js';
+import { AccessibleViewRegistry } from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { accessibleViewIsShown } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 import { AccessibilityHelpAction, AccessibleViewAction } from '@/vs/workbench/contrib/accessibility/browser/accessibleViewActions.js';

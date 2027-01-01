@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
 import { AgentNetworkFilterService } from '@/vs/platform/networkFilter/common/networkFilterService.js';

@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable, dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { IRange } from '@vswork/editor/common/core/range.js';
-import { CommentThread, CommentThreadCollapsibleState } from '@vswork/editor/common/languages.js';
-import { IModelDeltaDecoration } from '@vswork/editor/common/model.js';
-import { ModelDecorationOptions } from '@vswork/editor/common/model/textModel.js';
+import { Disposable, dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { CommentThread, CommentThreadCollapsibleState } from '@/vs/editor/common/languages.js';
+import { IModelDeltaDecoration } from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
 
 import { ICommentInfo, ICommentService } from '@/vs/workbench/contrib/comments/browser/commentService.js';
 

@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
 
 import { ExtHostDocumentsAndEditors } from '@/vs/workbench/api/common/extHostDocumentsAndEditors.js';
 import { TestRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';

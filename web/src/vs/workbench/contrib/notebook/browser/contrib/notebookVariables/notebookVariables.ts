@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { Extensions, IViewDescriptorService, IViewsRegistry } from '@/vs/workbench/common/views.js';

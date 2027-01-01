@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { Event } from '@vswork/core/common/event.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { Event } from '@/vs/base/common/event.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { IViewBadge, IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import { IWebviewService } from '@/vs/workbench/contrib/webview/browser/webview.js';

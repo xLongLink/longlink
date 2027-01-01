@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI } from '@vswork/core/common/uri.js';
-import { IEditorConstructionOptions } from '@vswork/editor/browser/config/editorConfiguration.js';
-import { CodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { Selection } from '@vswork/editor/common/core/selection.js';
-import { IModelDeltaDecoration, ITextModel } from '@vswork/editor/common/model.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IEditorConstructionOptions } from '@/vs/editor/browser/config/editorConfiguration.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { IModelDeltaDecoration, ITextModel } from '@/vs/editor/common/model.js';
 
 import {
     ComponentFixtureContext,

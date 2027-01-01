@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableMap } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { extUriBiasedIgnorePathCase } from '@vswork/core/common/resources.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableMap } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { extUriBiasedIgnorePathCase } from '@/vs/base/common/resources.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import type * as vscode from 'vscode';
 
 import {

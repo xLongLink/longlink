@@ -3,37 +3,37 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { createStyleSheet } from '@vswork/core/browser/domStylesheets.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { toAction } from '@vswork/core/common/actions.js';
-import { RunOnceScheduler, Sequencer } from '@vswork/core/common/async.js';
-import * as errors from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import * as resources from '@vswork/core/common/resources.js';
-import * as types from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { ConfigurationTarget, IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IExtensionResourceLoaderService } from '@vswork/platform/extensionResourceLoader/common/extensionResourceLoader.js';
-import { FileChangeType, IFileService } from '@vswork/platform/files/common/files.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { getRemoteAuthority } from '@vswork/platform/remote/common/remoteHosts.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { getIconsStyleSheet } from '@vswork/platform/theme/browser/iconsStyleSheet.js';
-import { ISizeService } from '@vswork/platform/theme/common/sizeService.js';
-import { ColorScheme, ThemeTypeSelector } from '@vswork/platform/theme/common/theme.js';
+import { createStyleSheet } from '@/vs/base/browser/domStylesheets.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { toAction } from '@/vs/base/common/actions.js';
+import { RunOnceScheduler, Sequencer } from '@/vs/base/common/async.js';
+import * as errors from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import * as resources from '@/vs/base/common/resources.js';
+import * as types from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IExtensionResourceLoaderService } from '@/vs/platform/extensionResourceLoader/common/extensionResourceLoader.js';
+import { FileChangeType, IFileService } from '@/vs/platform/files/common/files.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { getRemoteAuthority } from '@/vs/platform/remote/common/remoteHosts.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { getIconsStyleSheet } from '@/vs/platform/theme/browser/iconsStyleSheet.js';
+import { ISizeService } from '@/vs/platform/theme/common/sizeService.js';
+import { ColorScheme, ThemeTypeSelector } from '@/vs/platform/theme/common/theme.js';
 import {
     Extensions as ThemingExtensions,
     IColorTheme,
     IThemingRegistry
-} from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/theme/common/themeService.js';
 
 import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';

@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { equals, sortedDiff } from '@vswork/core/common/arrays.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { comparePaths } from '@vswork/core/common/comparers.js';
-import { debounce } from '@vswork/core/common/decorators.js';
-import { structuralEquals } from '@vswork/core/common/equals.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { DisposableMap, DisposableStore, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { MarshalledId } from '@vswork/core/common/marshallingIds.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isLinux } from '@vswork/core/common/platform.js';
-import { ISplice } from '@vswork/core/common/sequence.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { ExtensionIdentifierMap, IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { equals, sortedDiff } from '@/vs/base/common/arrays.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { comparePaths } from '@/vs/base/common/comparers.js';
+import { debounce } from '@/vs/base/common/decorators.js';
+import { structuralEquals } from '@/vs/base/common/equals.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { DisposableMap, DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isLinux } from '@/vs/base/common/platform.js';
+import { ISplice } from '@/vs/base/common/sequence.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { ExtensionIdentifierMap, IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
 import { checkProposedApiEnabled, isProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';

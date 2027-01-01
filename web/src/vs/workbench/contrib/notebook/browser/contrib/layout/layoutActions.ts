@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { localize2 } from '@vswork/core/nls.js';
-import { Action2, MenuId, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+import { localize2 } from '@/vs/nls.js';
+import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import { INotebookActionContext, NOTEBOOK_ACTIONS_CATEGORY } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';

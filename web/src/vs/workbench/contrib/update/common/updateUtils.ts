@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { localize } from '@vswork/core/nls.js';
-import { Downloading } from '@vswork/platform/update/common/update.js';
+import { localize } from '@/vs/nls.js';
+import { Downloading } from '@/vs/platform/update/common/update.js';
 
 /**
  * Returns the progress percentage based on the current and maximum progress values.

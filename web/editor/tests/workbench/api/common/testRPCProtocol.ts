@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
 
 import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
 import { ExtensionHostKind } from '@/vs/workbench/services/extensions/common/extensionHostKind.js';

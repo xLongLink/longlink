@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ServicesAccessor } from '@vswork/editor/browser/editorExtensions.js';
+import { ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
 import {
     AccessibleContentProvider,
     AccessibleViewProviderId,
     AccessibleViewType
-} from '@vswork/platform/accessibility/browser/accessibleView.js';
-import { IAccessibleViewImplementation } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
+} from '@/vs/platform/accessibility/browser/accessibleView.js';
+import { IAccessibleViewImplementation } from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';

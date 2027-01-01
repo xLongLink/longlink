@@ -3,26 +3,26 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { handleAsync } from '@vswork/core/common/errors.js';
+import { handleAsync } from '@/vs/base/common/errors.js';
 import '@/vs/editor/browser/controller/editContext/native/nativeEditContext.css';
-import { isFirefox } from '@vswork/core/browser/browser.js';
+import { isFirefox } from '@/vs/base/browser/browser.js';
 import {
     addDisposableListener,
     getActiveElement,
     getShadowRoot,
     getWindow,
     getWindowId
-} from '@vswork/core/browser/dom.js';
-import { FastDomNode } from '@vswork/core/browser/fastDomNode.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { inputLatency } from '@vswork/core/browser/performance.js';
-import { asPromise, disposableTimeout } from '@vswork/core/common/async.js';
-import { IME } from '@vswork/core/common/ime.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { isHighSurrogate, isLowSurrogate } from '@vswork/core/common/strings.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+} from '@/vs/base/browser/dom.js';
+import { FastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { inputLatency } from '@/vs/base/browser/performance.js';
+import { asPromise, disposableTimeout } from '@/vs/base/common/async.js';
+import { IME } from '@/vs/base/common/ime.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { isHighSurrogate, isLowSurrogate } from '@/vs/base/common/strings.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { Position } from '@/vs/editor/common/core/position.js';

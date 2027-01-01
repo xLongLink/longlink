@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Action, IAction, Separator, SubmenuAction } from '@vswork/core/common/actions.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { IMenu, MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
+import { Action, IAction, Separator, SubmenuAction } from '@/vs/base/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { IMenu, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
 import {
     IExtensionTerminalProfile,
     ITerminalProfile,
     TerminalLocation,
     TerminalSettingId
-} from '@vswork/platform/terminal/common/terminal.js';
+} from '@/vs/platform/terminal/common/terminal.js';
 
 import { LayoutModeContext, ResourceContextKey } from '@/vs/workbench/common/contextkeys.js';
 import { ACTIVE_GROUP, AUX_WINDOW_GROUP, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';

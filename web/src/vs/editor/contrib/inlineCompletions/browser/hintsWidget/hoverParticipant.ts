@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { autorun, autorunWithStore, constObservable } from '@vswork/core/common/observable.js';
-import * as nls from '@vswork/core/nls.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IMarkdownRendererService } from '@vswork/platform/markdown/browser/markdownRenderer.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { autorun, autorunWithStore, constObservable } from '@/vs/base/common/observable.js';
+import * as nls from '@/vs/nls.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import { ICodeEditor, IEditorMouseEvent, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';

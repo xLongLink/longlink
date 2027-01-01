@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable, markAsSingleton, toDisposable } from '@vswork/core/common/lifecycle.js';
-import * as strings from '@vswork/core/common/strings.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable, markAsSingleton, toDisposable } from '@/vs/base/common/lifecycle.js';
+import * as strings from '@/vs/base/common/strings.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { EditorAutoIndentStrategy } from '@/vs/editor/common/config/editorOptions.js';
 import { DEFAULT_WORD_REGEXP, ensureValidWordDefinition } from '@/vs/editor/common/core/wordHelper.js';

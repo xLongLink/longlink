@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { SeverityIcon } from '@vswork/ui/base/severityIcon/severityIcon.js';
-import { isNonEmptyArray } from '@vswork/core/common/arrays.js';
-import { CancelablePromise, createCancelablePromise, disposableTimeout } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { basename } from '@vswork/core/common/resources.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import * as nls from '@vswork/core/nls.js';
-import { IMenuService, MenuId, MenuItemAction } from '@vswork/platform/actions/common/actions.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ITextEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { IMarker, IMarkerData, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { Progress } from '@vswork/platform/progress/common/progress.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { SeverityIcon } from '@/ui/base/severityIcon/severityIcon.js';
+import { isNonEmptyArray } from '@/vs/base/common/arrays.js';
+import { CancelablePromise, createCancelablePromise, disposableTimeout } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { basename } from '@/vs/base/common/resources.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import * as nls from '@/vs/nls.js';
+import { IMenuService, MenuId, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ITextEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { IMarker, IMarkerData, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { Progress } from '@/vs/platform/progress/common/progress.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';

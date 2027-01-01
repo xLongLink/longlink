@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Color } from '@vswork/core/common/color.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Color } from '@/vs/base/common/color.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 
 import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';

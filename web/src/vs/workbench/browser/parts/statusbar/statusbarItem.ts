@@ -12,29 +12,29 @@ import {
     hide,
     isPointerEvent,
     show
-} from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { EventType as TouchEventType, Gesture } from '@vswork/core/browser/touch.js';
-import { IManagedHover, IManagedHoverOptions } from '@vswork/ui/base/hover/hover.js';
-import { IHoverDelegate } from '@vswork/ui/base/hover/hoverDelegate.js';
-import { renderIcon, renderLabelWithIcons } from '@vswork/ui/base/iconLabel/iconLabels.js';
-import { SimpleIconLabel } from '@vswork/ui/base/iconLabel/simpleIconLabel.js';
-import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@vswork/core/common/actions.js';
-import { toErrorMessage } from '@vswork/core/common/errorMessage.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { isMarkdownString, markdownStringEqual } from '@vswork/core/common/htmlContent.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeColor } from '@vswork/core/common/themables.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { isThemeColor } from '@vswork/editor/common/editorCommon.js';
-import { Command } from '@vswork/editor/common/languages.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { spinningLoading, syncing } from '@vswork/platform/theme/common/iconRegistry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { EventType as TouchEventType, Gesture } from '@/vs/base/browser/touch.js';
+import { IManagedHover, IManagedHoverOptions } from '@/ui/base/hover/hover.js';
+import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
+import { renderIcon, renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
+import { SimpleIconLabel } from '@/ui/base/iconLabel/simpleIconLabel.js';
+import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@/vs/base/common/actions.js';
+import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { isMarkdownString, markdownStringEqual } from '@/vs/base/common/htmlContent.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeColor } from '@/vs/base/common/themables.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { isThemeColor } from '@/vs/editor/common/editorCommon.js';
+import { Command } from '@/vs/editor/common/languages.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { spinningLoading, syncing } from '@/vs/platform/theme/common/iconRegistry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import {
     IStatusbarEntry,

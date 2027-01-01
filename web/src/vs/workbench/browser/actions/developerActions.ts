@@ -12,15 +12,15 @@ import {
     getDomNodePagePosition,
     getWindows,
     onDidRegisterWindow
-} from '@vswork/core/browser/dom.js';
-import { createCSSRule, createStyleSheet } from '@vswork/core/browser/domStylesheets.js';
-import { DomEmitter } from '@vswork/core/browser/event.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { Color } from '@vswork/core/common/color.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
+} from '@/vs/base/browser/dom.js';
+import { createCSSRule, createStyleSheet } from '@/vs/base/browser/domStylesheets.js';
+import { DomEmitter } from '@/vs/base/browser/event.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { Color } from '@/vs/base/common/color.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
 import {
     DisposableInfo,
     DisposableStore,
@@ -29,31 +29,31 @@ import {
     IDisposable,
     setDisposableTracker,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { clamp } from '@vswork/core/common/numbers.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { Categories } from '@vswork/platform/action/common/actionCommonCategories.js';
-import { Action2, MenuRegistry, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+} from '@/vs/base/common/lifecycle.js';
+import { clamp } from '@/vs/base/common/numbers.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
+import { Action2, MenuRegistry, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { Context } from '@vswork/platform/contextkey/browser/contextKeyService.js';
-import { ContextKeyExpr, IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { ByteSize } from '@vswork/platform/files/common/files.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ResolutionResult, ResultKind } from '@vswork/platform/keybinding/common/keybindingResolver.js';
-import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import product from '@vswork/platform/product/common/product.js';
-import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { Context } from '@/vs/platform/contextkey/browser/contextKeyService.js';
+import { ContextKeyExpr, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { ByteSize } from '@/vs/platform/files/common/files.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ResolutionResult, ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import product from '@/vs/platform/product/common/product.js';
+import { IQuickInputService, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { windowLogId } from '@/vs/workbench/services/log/common/logConstants.js';

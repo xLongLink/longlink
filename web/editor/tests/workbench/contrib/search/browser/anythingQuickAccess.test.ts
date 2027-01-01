@@ -5,27 +5,27 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { OperatingSystem, OS } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { OpenerService } from '@vswork/editor/browser/services/openerService.js';
-import { IOutlineModelService } from '@vswork/editor/contrib/documentSymbols/browser/outlineModel.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ViewColumn } from '@vswork/platform/editor/common/editor.js';
-import { INotificationService, NotificationMessage } from '@vswork/platform/notification/common/notification.js';
-import { IOpenerService, OpenOptions } from '@vswork/platform/opener/common/opener.js';
-import { TriggerAction } from '@vswork/platform/quickinput/browser/pickerQuickAccess.js';
-import { IQuickInputService, IQuickPickSeparator, NO_KEY_MODS } from '@vswork/platform/quickinput/common/quickInput.js';
-import { NullCommandService } from '@vswork/platform/tests/commands/common/nullCommandService.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { OperatingSystem, OS } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { OpenerService } from '@/vs/editor/browser/services/openerService.js';
+import { IOutlineModelService } from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ViewColumn } from '@/vs/platform/editor/common/editor.js';
+import { INotificationService, NotificationMessage } from '@/vs/platform/notification/common/notification.js';
+import { IOpenerService, OpenOptions } from '@/vs/platform/opener/common/opener.js';
+import { TriggerAction } from '@/vs/platform/quickinput/browser/pickerQuickAccess.js';
+import { IQuickInputService, IQuickPickSeparator, NO_KEY_MODS } from '@/vs/platform/quickinput/common/quickInput.js';
+import { NullCommandService } from '@web/editor/tests/platform/commands/common/nullCommandService.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import {
     IExternalUriOpenerService,

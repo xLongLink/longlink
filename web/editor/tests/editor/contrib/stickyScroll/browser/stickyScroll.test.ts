@@ -4,16 +4,16 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { ILogService, NullLogService } from '@vswork/platform/log/common/log.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
 
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { DocumentSymbol, SymbolKind } from '@/vs/editor/common/languages.js';

@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { FileType } from '@vswork/platform/files/common/files.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { FileType } from '@/vs/platform/files/common/files.js';
 import type * as vscode from 'vscode';
 
 import { MainThreadFileSystemShape } from '@/vs/workbench/api/common/extHost.protocol.js';

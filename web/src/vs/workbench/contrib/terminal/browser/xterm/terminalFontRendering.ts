@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isMacintosh } from '@vswork/core/common/platform.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
 import type { Terminal } from '@xterm/xterm';
 
 import type { ITerminalConfiguration } from '@/vs/workbench/contrib/terminal/common/terminal.js';

@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getWindow } from '@vswork/core/browser/dom.js';
+import { getWindow } from '@/vs/base/browser/dom.js';
 import {
     DEFAULT_SCROLLBAR_SIZE,
     setGlobalDefaultScrollbarSize
-} from '@vswork/ui/base/scrollbar/scrollableElement.js';
-import { DEFAULT_PANE_HEADER_SIZE, setGlobalPaneHeaderSize } from '@vswork/ui/base/splitview/paneview.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
-import { MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
+} from '@/ui/base/scrollbar/scrollableElement.js';
+import { DEFAULT_PANE_HEADER_SIZE, setGlobalPaneHeaderSize } from '@/ui/base/splitview/paneview.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
+import { MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
 
 import { LayoutDensityMenu } from '@/vs/workbench/browser/actions/layoutDensityActions.js';
 import { CONNECTED_EDITOR_TABS_CLASS } from '@/vs/workbench/browser/parts/editor/editor.js';

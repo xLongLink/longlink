@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { IMouseWheelEvent } from '@vswork/core/browser/mouseEvent.js';
-import * as platform from '@vswork/core/common/platform.js';
-import { containsRTL } from '@vswork/core/common/strings.js';
+import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
+import * as platform from '@/vs/base/common/platform.js';
+import { containsRTL } from '@/vs/base/common/strings.js';
 
 import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';

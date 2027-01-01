@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { raceCancellation } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { IDiffResult } from '@vswork/core/common/diff/diff.js';
-import { Emitter, type IValueWithChangeEvent } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, dispose } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import type { URI } from '@vswork/core/common/uri.js';
-import { FontInfo } from '@vswork/editor/common/config/fontInfo.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import type { ContextKeyValue } from '@vswork/platform/contextkey/common/contextkey.js';
+import { raceCancellation } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { IDiffResult } from '@/vs/base/common/diff/diff.js';
+import { Emitter, type IValueWithChangeEvent } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, dispose } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import type { URI } from '@/vs/base/common/uri.js';
+import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import type { ContextKeyValue } from '@/vs/platform/contextkey/common/contextkey.js';
 
 import { MultiDiffEditorItem } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffSourceResolverService.js';
 import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';

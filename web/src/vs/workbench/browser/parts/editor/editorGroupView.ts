@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError, toError } from '@vswork/core/common/errors.js';
+import { onUnexpectedError, toError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/browser/parts/editor/media/editorgroupview.css';
 import {
     $,
@@ -21,48 +21,48 @@ import {
     isMouseEvent,
     show,
     trackFocus
-} from '@vswork/core/browser/dom.js';
-import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { EventType as TouchEventType, GestureEvent } from '@vswork/core/browser/touch.js';
-import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
-import { ProgressBar } from '@vswork/ui/base/progressbar/progressbar.js';
-import { IBoundarySashes } from '@vswork/ui/base/sash/sash.js';
-import { Separator, SubmenuAction } from '@vswork/core/common/actions.js';
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { DeferredPromise, Promises, RunOnceWorker } from '@vswork/core/common/async.js';
-import { Emitter, Event, Relay } from '@vswork/core/common/event.js';
-import { hash } from '@vswork/core/common/hash.js';
-import { DisposableStore, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isLinux, isMacintosh, isNative, isWindows } from '@vswork/core/common/platform.js';
-import { extname, isEqual } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { getMimeTypes } from '@vswork/editor/common/services/languagesAssociations.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
+} from '@/vs/base/browser/dom.js';
+import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { EventType as TouchEventType, GestureEvent } from '@/vs/base/browser/touch.js';
+import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
+import { ProgressBar } from '@/ui/base/progressbar/progressbar.js';
+import { IBoundarySashes } from '@/ui/base/sash/sash.js';
+import { Separator, SubmenuAction } from '@/vs/base/common/actions.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { DeferredPromise, Promises, RunOnceWorker } from '@/vs/base/common/async.js';
+import { Emitter, Event, Relay } from '@/vs/base/common/event.js';
+import { hash } from '@/vs/base/common/hash.js';
+import { DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isLinux, isMacintosh, isNative, isWindows } from '@/vs/base/common/platform.js';
+import { extname, isEqual } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { getMimeTypes } from '@/vs/editor/common/services/languagesAssociations.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
 import {
     getActionBarActions,
     PrimaryAndSecondaryActions
-} from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { IMenuChangeEvent, IMenuService, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { ConfirmResult, IDialogService, IFileDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { EditorActivation, IEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { FileSystemProviderCapabilities, IFileService } from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IEditorProgressService } from '@vswork/platform/progress/common/progress.js';
-import { ITelemetryData, ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { TelemetryTrustedValue } from '@vswork/platform/telemetry/common/telemetryUtils.js';
-import { defaultProgressBarStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
-import { contrastBorder, editorBackground } from '@vswork/platform/theme/common/colorRegistry.js';
-import { IThemeService, Themable } from '@vswork/platform/theme/common/themeService.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { IMenuChangeEvent, IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { ConfirmResult, IDialogService, IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { EditorActivation, IEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { FileSystemProviderCapabilities, IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IEditorProgressService } from '@/vs/platform/progress/common/progress.js';
+import { ITelemetryData, ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { TelemetryTrustedValue } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { defaultProgressBarStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { contrastBorder, editorBackground } from '@/vs/platform/theme/common/colorRegistry.js';
+import { IThemeService, Themable } from '@/vs/platform/theme/common/themeService.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import {
     ActiveCompareEditorCanSwapContext,

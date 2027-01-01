@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { Dimension, getWindow } from '@vswork/core/browser/dom.js';
-import { Event } from '@vswork/core/common/event.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ConfigurationTarget, IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { Severity } from '@vswork/platform/notification/common/notification.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+import { Dimension, getWindow } from '@/vs/base/browser/dom.js';
+import { Event } from '@/vs/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { Severity } from '@/vs/platform/notification/common/notification.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 import { NotificationsToasts } from '@/vs/workbench/browser/parts/notifications/notificationsToasts.js';
 import {

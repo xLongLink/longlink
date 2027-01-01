@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { MockContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 
 import { TimelineProvidersChangeEvent } from '@/vs/workbench/contrib/timeline/common/timeline.js';
 import { TimelineService } from '@/vs/workbench/contrib/timeline/common/timelineService.js';

@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IMenuService } from '@vswork/platform/actions/common/actions.js';
-import { IMarker, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IMenuService } from '@/vs/platform/actions/common/actions.js';
+import { IMarker, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
 
 import { Range } from '@/vs/editor/common/core/range.js';
 import { IMarkerDecorationsService } from '@/vs/editor/common/services/markerDecorations.js';

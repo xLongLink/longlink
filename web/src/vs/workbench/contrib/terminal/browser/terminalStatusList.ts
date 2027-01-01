@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import Severity from '@vswork/core/common/severity.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isString } from '@vswork/core/common/types.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { TerminalSettingId } from '@vswork/platform/terminal/common/terminal.js';
-import { listErrorForeground, listWarningForeground } from '@vswork/platform/theme/common/colorRegistry.js';
-import { spinningLoading } from '@vswork/platform/theme/common/iconRegistry.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import Severity from '@/vs/base/common/severity.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isString } from '@/vs/base/common/types.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
+import { listErrorForeground, listWarningForeground } from '@/vs/platform/theme/common/colorRegistry.js';
+import { spinningLoading } from '@/vs/platform/theme/common/iconRegistry.js';
 
 import { ITerminalStatus } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 

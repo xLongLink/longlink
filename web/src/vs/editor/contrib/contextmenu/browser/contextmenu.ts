@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { IKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { IMouseEvent, IMouseWheelEvent } from '@vswork/core/browser/mouseEvent.js';
-import { ActionViewItem } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { IAnchor } from '@vswork/ui/base/contextview/contextview.js';
-import { IAction, Separator, SubmenuAction } from '@vswork/core/common/actions.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { isIOS } from '@vswork/core/common/platform.js';
-import * as nls from '@vswork/core/nls.js';
-import { IMenuService, MenuId, SubmenuItemAction } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService, IContextViewService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { isStandaloneEditorWorkspace, IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { IMouseEvent, IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
+import { ActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
+import { IAnchor } from '@/ui/base/contextview/contextview.js';
+import { IAction, Separator, SubmenuAction } from '@/vs/base/common/actions.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { isIOS } from '@/vs/base/common/platform.js';
+import * as nls from '@/vs/nls.js';
+import { IMenuService, MenuId, SubmenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { isStandaloneEditorWorkspace, IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { ICodeEditor, IEditorMouseEvent, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
 import {

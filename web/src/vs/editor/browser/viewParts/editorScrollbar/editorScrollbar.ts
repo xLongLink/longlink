@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
-import { IMouseWheelEvent } from '@vswork/core/browser/mouseEvent.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
 import {
     IOverviewRulerLayoutInfo,
     SmoothScrollableElement
-} from '@vswork/ui/base/scrollbar/scrollableElement.js';
+} from '@/ui/base/scrollbar/scrollableElement.js';
 import {
     ScrollableElementChangeOptions,
     ScrollableElementCreationOptions
-} from '@vswork/ui/base/scrollbar/scrollableElementOptions.js';
-import { getThemeTypeSelector } from '@vswork/platform/theme/common/themeService.js';
+} from '@/ui/base/scrollbar/scrollableElementOptions.js';
+import { getThemeTypeSelector } from '@/vs/platform/theme/common/themeService.js';
 
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { INewScrollPosition, ScrollType } from '@/vs/editor/common/editorCommon.js';

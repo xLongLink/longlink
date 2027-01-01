@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { isNumber } from '@vswork/core/common/types.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isNumber } from '@/vs/base/common/types.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {

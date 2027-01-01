@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { revive } from '@vswork/core/common/marshalling.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IChannel } from '@vswork/core/parts/ipc/common/ipc.js';
-import { ProtocolConstants } from '@vswork/core/parts/ipc/common/ipc.net.js';
-import { IDiagnosticInfo, IDiagnosticInfoOptions } from '@vswork/platform/diagnostics/common/diagnostics.js';
+import { revive } from '@/vs/base/common/marshalling.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IChannel } from '@/vs/base/parts/ipc/common/ipc.js';
+import { ProtocolConstants } from '@/vs/base/parts/ipc/common/ipc.net.js';
+import { IDiagnosticInfo, IDiagnosticInfoOptions } from '@/vs/platform/diagnostics/common/diagnostics.js';
 import type {
     IExtensionHostExitInfo,
     IGetEnvironmentDataArguments,
     IGetExtensionHostExitInfoArguments,
     IRemoteAgentEnvironment,
     IRemoteAgentEnvironmentDTO
-} from '@vswork/platform/remote/common/remoteAgentEnvironment.js';
+} from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
 
 export type { IGetEnvironmentDataArguments, IGetExtensionHostExitInfoArguments, IRemoteAgentEnvironmentDTO };
 

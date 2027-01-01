@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { ExtHostSecretStateShape, MainContext, MainThreadSecretStateShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';

@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { TerminalDataBufferer } from '@vswork/platform/terminal/common/terminalDataBuffering.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { TerminalDataBufferer } from '@/vs/platform/terminal/common/terminalDataBuffering.js';
 
 const wait = (ms: number) =>
     new Promise((resolve) => {

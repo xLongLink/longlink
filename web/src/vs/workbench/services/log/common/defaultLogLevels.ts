@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError, toError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { parse } from '@vswork/core/common/json.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { equals } from '@vswork/core/common/objects.js';
-import { isString, isUndefined } from '@vswork/core/common/types.js';
-import { EXTENSION_IDENTIFIER_WITH_LOG_REGEX } from '@vswork/platform/environment/common/environmentService.js';
-import { FileOperationResult, IFileService, toFileOperationResult } from '@vswork/platform/files/common/files.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { onUnexpectedError, toError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { parse } from '@/vs/base/common/json.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { equals } from '@/vs/base/common/objects.js';
+import { isString, isUndefined } from '@/vs/base/common/types.js';
+import { EXTENSION_IDENTIFIER_WITH_LOG_REGEX } from '@/vs/platform/environment/common/environmentService.js';
+import { FileOperationResult, IFileService, toFileOperationResult } from '@/vs/platform/files/common/files.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import {
     getLogLevel,
     ILoggerService,
@@ -20,7 +20,7 @@ import {
     LogLevel,
     LogLevelToString,
     parseLogLevel
-} from '@vswork/platform/log/common/log.js';
+} from '@/vs/platform/log/common/log.js';
 
 import { IJSONEditingService } from '@/vs/workbench/services/configuration/common/jsonEditing.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';

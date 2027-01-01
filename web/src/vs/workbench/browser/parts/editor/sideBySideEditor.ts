@@ -4,28 +4,28 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/workbench/browser/parts/editor/media/sidebysideeditor.css';
-import { $, clearNode, Dimension } from '@vswork/core/browser/dom.js';
-import { IBoundarySashes } from '@vswork/ui/base/sash/sash.js';
-import { Orientation, Sizing, SplitView } from '@vswork/ui/base/splitview/splitview.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Emitter, Event, Relay } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { multibyteAwareBtoa } from '@vswork/core/common/strings.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
+import { $, clearNode, Dimension } from '@/vs/base/browser/dom.js';
+import { IBoundarySashes } from '@/ui/base/sash/sash.js';
+import { Orientation, Sizing, SplitView } from '@/ui/base/splitview/splitview.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Emitter, Event, Relay } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { multibyteAwareBtoa } from '@/vs/base/common/strings.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@vswork/platform/configuration/common/configuration.js';
-import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/configuration/common/configuration.js';
+import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import {
     EditorExtensions,

@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ConfigurationTarget } from '@vswork/platform/configuration/common/configuration.js';
-import { ITerminalBackend } from '@vswork/platform/terminal/common/terminal.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
+import { ITerminalBackend } from '@/vs/platform/terminal/common/terminal.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 import { ITerminalInstanceService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import { TerminalAutoRepliesContribution } from '@/vs/workbench/contrib/terminalContrib/autoReplies/browser/terminal.autoReplies.contribution.js';

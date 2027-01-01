@@ -1,28 +1,28 @@
-import { Sequencer } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
+import { Sequencer } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
 /*---------------------------------------------------------------------------------------------
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IMatch } from '@vswork/core/common/filters.js';
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceSet } from '@vswork/core/common/map.js';
-import { basenameOrAuthority, dirname } from '@vswork/core/common/resources.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { IRange } from '@vswork/editor/common/core/range.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ITextEditorSelection } from '@vswork/platform/editor/common/editor.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IMatch } from '@/vs/base/common/filters.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceSet } from '@/vs/base/common/map.js';
+import { basenameOrAuthority, dirname } from '@/vs/base/common/resources.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ITextEditorSelection } from '@/vs/platform/editor/common/editor.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
 import {
     getSelectionKeyboardEvent,
     WorkbenchCompressibleAsyncDataTree
-} from '@vswork/platform/list/browser/listService.js';
+} from '@/vs/platform/list/browser/listService.js';
 import {
     FastAndSlowPicks,
     IPickerQuickAccessItem,
@@ -30,19 +30,19 @@ import {
     PickerQuickAccessProvider,
     Picks,
     TriggerAction
-} from '@vswork/platform/quickinput/browser/pickerQuickAccess.js';
+} from '@/vs/platform/quickinput/browser/pickerQuickAccess.js';
 import {
     DefaultQuickAccessFilterValue,
     IQuickAccessProviderRunOptions
-} from '@vswork/platform/quickinput/common/quickAccess.js';
+} from '@/vs/platform/quickinput/common/quickAccess.js';
 import {
     IKeyMods,
     IQuickPick,
     IQuickPickItem,
     QuickInputButtonLocation,
     QuickInputHideReason
-} from '@vswork/platform/quickinput/common/quickInput.js';
-import { IWorkspaceContextService, IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { IWorkspaceContextService, IWorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
 
 import { PickerEditorState } from '@/vs/workbench/browser/quickaccess.js';
 import { IWorkbenchEditorConfiguration } from '@/vs/workbench/common/editor.js';

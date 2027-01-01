@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { observableFromEvent } from '@vswork/core/common/observable.js';
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IConfigurationNode } from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+import { observableFromEvent } from '@/vs/base/common/observable.js';
+import { localize } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IConfigurationNode } from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import {
     ConfigurationKeyValuePairs,

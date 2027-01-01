@@ -3,33 +3,33 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append } from '@vswork/core/browser/dom.js';
+import { $, append } from '@/vs/base/browser/dom.js';
 import {
     IconLabel,
     IIconLabelCreationOptions,
     IIconLabelValueOptions
-} from '@vswork/ui/base/iconLabel/iconLabel.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { normalizeDriveLetter } from '@vswork/core/common/labels.js';
-import { Disposable, dispose, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { basenameOrAuthority, dirname, isEqual } from '@vswork/core/common/resources.js';
-import { containsRTL, prevCharLength } from '@vswork/core/common/strings.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { IRange } from '@vswork/editor/common/core/range.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { getIconClasses } from '@vswork/editor/common/services/getIconClasses.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { FileKind, FILES_ASSOCIATIONS_CONFIG } from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { asCssVariable } from '@vswork/platform/theme/common/colorUtils.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/ui/base/iconLabel/iconLabel.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { normalizeDriveLetter } from '@/vs/base/common/labels.js';
+import { Disposable, dispose, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { basenameOrAuthority, dirname, isEqual } from '@/vs/base/common/resources.js';
+import { containsRTL, prevCharLength } from '@/vs/base/common/strings.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { getIconClasses } from '@/vs/editor/common/services/getIconClasses.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { FileKind, FILES_ASSOCIATIONS_CONFIG } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { asCssVariable } from '@/vs/platform/theme/common/colorUtils.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import {
     DECORATION_BADGE_CLASS,

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getContextMenuAutoSelectItem, IContextMenuDelegate } from '@vswork/core/browser/contextmenu.js';
+import { getContextMenuAutoSelectItem, IContextMenuDelegate } from '@/vs/base/browser/contextmenu.js';
 import {
     $,
     addDisposableListener,
@@ -12,18 +12,18 @@ import {
     getWindow,
     isAncestor,
     isHTMLElement
-} from '@vswork/core/browser/dom.js';
-import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { isPopoverDOMPosition } from '@vswork/ui/base/contextview/contextview.js';
-import { Menu } from '@vswork/ui/base/menu/menu.js';
+} from '@/vs/base/browser/dom.js';
+import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { isPopoverDOMPosition } from '@/ui/base/contextview/contextview.js';
+import { Menu } from '@/ui/base/menu/menu.js';
 import {
     ActionRunner,
     IRunEvent,
     WorkbenchActionExecutedClassification,
     WorkbenchActionExecutedEvent
-} from '@vswork/core/common/actions.js';
-import { isCancellationError } from '@vswork/core/common/errors.js';
-import { combinedDisposable, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
+} from '@/vs/base/common/actions.js';
+import { isCancellationError } from '@/vs/base/common/errors.js';
+import { combinedDisposable, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
 
 import { getMenuActionGroupTitle } from '@/vs/platform/actions/common/actions.js';
 import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';

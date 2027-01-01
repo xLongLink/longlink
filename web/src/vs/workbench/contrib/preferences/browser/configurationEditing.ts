@@ -1,15 +1,15 @@
 /* SPDX-License-Identifier: MIT */
 
-import { findNodeAtLocation, getLocation, parseTree } from '@vswork/core/common/json.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { basename } from '@vswork/core/common/resources.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { CompletionItemKind, SymbolKind } from '@vswork/editor/common/languages.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { Extensions, IJSONContributionRegistry } from '@vswork/platform/jsonschemas/common/jsonContributionRegistry.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+import { findNodeAtLocation, getLocation, parseTree } from '@/vs/base/common/json.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { basename } from '@/vs/base/common/resources.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { CompletionItemKind, SymbolKind } from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { Extensions, IJSONContributionRegistry } from '@/vs/platform/jsonschemas/common/jsonContributionRegistry.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';

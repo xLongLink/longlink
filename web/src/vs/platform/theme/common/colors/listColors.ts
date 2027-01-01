@@ -4,8 +4,8 @@
  *--------------------------------------------------------------------------------------------*/
 
 // Import the effects we need
-import { Color } from '@vswork/core/common/color.js';
-import * as nls from '@vswork/core/nls.js';
+import { Color } from '@/vs/base/common/color.js';
+import * as nls from '@/vs/nls.js';
 
 import { darken, ifDefinedThenElse, lighten, registerColor, transparent } from '@/vs/platform/theme/common/colorUtils.js';
 // Import the colors we need

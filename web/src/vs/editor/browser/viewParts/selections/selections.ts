@@ -4,8 +4,8 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/editor/browser/viewParts/selections/selections.css';
-import { editorSelectionForeground } from '@vswork/platform/theme/common/colorRegistry.js';
-import { registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
+import { editorSelectionForeground } from '@/vs/platform/theme/common/colorRegistry.js';
+import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
 
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { Range } from '@/vs/editor/common/core/range.js';

@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ConfigurationTarget, IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ConfigurationScope,
     Extensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { IWorkspaceContextService, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
 import * as sinon from 'sinon';
 
 import { MainThreadConfiguration } from '@/vs/workbench/api/browser/mainThreadConfiguration.js';

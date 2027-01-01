@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { matchesFuzzy } from '@vswork/core/common/filters.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { isString } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { matchesFuzzy } from '@/vs/base/common/filters.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { isString } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
 import {
     IPickerQuickAccessItem,
     PickerQuickAccessProvider,
     TriggerAction
-} from '@vswork/platform/quickinput/browser/pickerQuickAccess.js';
-import { IQuickInputService, IQuickPickSeparator } from '@vswork/platform/quickinput/common/quickInput.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/quickinput/browser/pickerQuickAccess.js';
+import { IQuickInputService, IQuickPickSeparator } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { ConfiguringTask, ContributedTask, CustomTask } from '@/vs/workbench/contrib/tasks/common/tasks.js';

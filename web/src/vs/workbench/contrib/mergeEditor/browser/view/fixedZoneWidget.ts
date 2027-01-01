@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { h } from '@vswork/core/browser/dom.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { ICodeEditor, IOverlayWidget, IViewZoneChangeAccessor } from '@vswork/editor/browser/editorBrowser.js';
+import { h } from '@/vs/base/browser/dom.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { ICodeEditor, IOverlayWidget, IViewZoneChangeAccessor } from '@/vs/editor/browser/editorBrowser.js';
 
 export abstract class FixedZoneWidget extends Disposable {
     private static counter = 0;

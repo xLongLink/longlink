@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { LinkedTextNode } from '@vswork/core/common/linkedText.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IDialogService, IPrompt, IPromptButton } from '@vswork/platform/dialogs/common/dialogs.js';
-import { ExtensionIdentifier, IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { LinkedTextNode } from '@/vs/base/common/linkedText.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IDialogService, IPrompt, IPromptButton } from '@/vs/platform/dialogs/common/dialogs.js';
+import { ExtensionIdentifier, IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
 import {
     INotification,
     INotificationHandle,
@@ -27,9 +27,9 @@ import {
     NoOpNotification,
     NotificationsFilter,
     Severity
-} from '@vswork/platform/notification/common/notification.js';
-import { InMemoryStorageService } from '@vswork/platform/storage/common/storage.js';
-import { TestDialogService } from '@vswork/platform/tests/dialogs/common/testDialogService.js';
+} from '@/vs/platform/notification/common/notification.js';
+import { InMemoryStorageService } from '@/vs/platform/storage/common/storage.js';
+import { TestDialogService } from '@web/editor/tests/platform/dialogs/common/testDialogService.js';
 
 import { MainThreadMessageService } from '@/vs/workbench/api/browser/mainThreadMessageService.js';
 import { MainThreadMessageServiceShape } from '@/vs/workbench/api/common/extHost.protocol.js';

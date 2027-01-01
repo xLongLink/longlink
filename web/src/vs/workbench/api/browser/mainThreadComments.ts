@@ -3,30 +3,30 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
 import {
     Disposable,
     DisposableMap,
     DisposableStore,
     IDisposable,
     MutableDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { MarshalledId } from '@vswork/core/common/marshallingIds.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { IRange, Range } from '@vswork/editor/common/core/range.js';
-import * as languages from '@vswork/editor/common/languages.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/base/common/lifecycle.js';
+import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
 import { MarshalledCommentThread } from '@/vs/workbench/common/comments.js';

@@ -3,36 +3,36 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise, Queue } from '@vswork/core/common/async.js';
-import { ErrorNoTelemetry, onUnexpectedError } from '@vswork/core/common/errors.js';
-import * as json from '@vswork/core/common/json.js';
-import { setProperty } from '@vswork/core/common/jsonEdit.js';
-import { Edit, FormattingOptions } from '@vswork/core/common/jsonFormatter.js';
-import { IDisposable, IReference } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { EditOperation } from '@vswork/editor/common/core/editOperation.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { Selection } from '@vswork/editor/common/core/selection.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IResolvedTextEditorModel, ITextModelService } from '@vswork/editor/common/services/resolverService.js';
+import { asPromise, Queue } from '@/vs/base/common/async.js';
+import { ErrorNoTelemetry, onUnexpectedError } from '@/vs/base/common/errors.js';
+import * as json from '@/vs/base/common/json.js';
+import { setProperty } from '@/vs/base/common/jsonEdit.js';
+import { Edit, FormattingOptions } from '@/vs/base/common/jsonFormatter.js';
+import { IDisposable, IReference } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { EditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
 import {
     IConfigurationUpdateOptions,
     IConfigurationUpdateOverrides
-} from '@vswork/platform/configuration/common/configuration.js';
+} from '@/vs/platform/configuration/common/configuration.js';
 import {
     ConfigurationScope,
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry,
     keyFromOverrideIdentifiers,
     OVERRIDE_PROPERTY_REGEX
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { FileOperationError, FileOperationResult, IFileService } from '@vswork/platform/files/common/files.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { IUserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
-import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { FileOperationError, FileOperationResult, IFileService } from '@/vs/platform/files/common/files.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { IWorkspaceContextService, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';

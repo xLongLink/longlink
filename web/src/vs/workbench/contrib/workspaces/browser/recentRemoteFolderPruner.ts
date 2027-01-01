@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isCancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { FileOperationResult, IFileService, toFileOperationResult } from '@vswork/platform/files/common/files.js';
-import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
-import { IWorkspacesService } from '@vswork/platform/workspaces/common/workspaces.js';
+import { isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { FileOperationResult, IFileService, toFileOperationResult } from '@/vs/platform/files/common/files.js';
+import { IWorkspaceContextService, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
+import { IWorkspacesService } from '@/vs/platform/workspaces/common/workspaces.js';
 
 import {
     IWorkbenchContribution,

@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as cssJs from '@vswork/core/browser/cssValue.js';
-import * as dom from '@vswork/core/browser/dom.js';
-import { ActionViewItem } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { Action, IAction } from '@vswork/core/common/actions.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
+import * as cssJs from '@/vs/base/browser/cssValue.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { ActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
+import { Action, IAction } from '@/vs/base/common/actions.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
 
 export class ToggleReactionsAction extends Action {
     static readonly ID = 'toolbar.toggle.pickReactions';

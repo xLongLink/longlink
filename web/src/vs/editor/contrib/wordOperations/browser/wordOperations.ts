@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import * as nls from '@vswork/core/nls.js';
-import { CONTEXT_ACCESSIBILITY_MODE_ENABLED } from '@vswork/platform/accessibility/common/accessibility.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IsWindowsContext } from '@vswork/platform/contextkey/common/contextkeys.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import * as nls from '@/vs/nls.js';
+import { CONTEXT_ACCESSIBILITY_MODE_ENABLED } from '@/vs/platform/accessibility/common/accessibility.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IsWindowsContext } from '@/vs/platform/contextkey/common/contextkeys.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {

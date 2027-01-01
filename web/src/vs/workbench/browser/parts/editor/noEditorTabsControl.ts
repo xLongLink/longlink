@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/workbench/browser/parts/editor/media/singleeditortabscontrol.css';
-import { Dimension } from '@vswork/core/browser/dom.js';
+import { Dimension } from '@/vs/base/browser/dom.js';
 
 import { IToolbarActions } from '@/vs/workbench/common/editor.js';
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';

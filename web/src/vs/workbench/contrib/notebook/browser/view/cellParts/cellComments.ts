@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { DisposableMap, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import * as languages from '@vswork/editor/common/languages.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { DisposableMap, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { ICommentService, INotebookCommentInfo } from '@/vs/workbench/contrib/comments/browser/commentService.js';
 import { CommentThreadWidget } from '@/vs/workbench/contrib/comments/browser/commentThreadWidget.js';

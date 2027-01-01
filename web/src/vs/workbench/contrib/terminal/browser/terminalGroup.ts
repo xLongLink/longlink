@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getWindow } from '@vswork/core/browser/dom.js';
-import { IView, Orientation, Sizing, SplitView } from '@vswork/ui/base/splitview/splitview.js';
-import { asArray } from '@vswork/core/common/arrays.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { hasKey, isNumber, type SingleOrMany } from '@vswork/core/common/types.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { getWindow } from '@/vs/base/browser/dom.js';
+import { IView, Orientation, Sizing, SplitView } from '@/ui/base/splitview/splitview.js';
+import { asArray } from '@/vs/base/common/arrays.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { hasKey, isNumber, type SingleOrMany } from '@/vs/base/common/types.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import {
     IShellLaunchConfig,
     ITerminalTabLayoutInfoById,
     TerminalLocation
-} from '@vswork/platform/terminal/common/terminal.js';
+} from '@/vs/platform/terminal/common/terminal.js';
 
 import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import { isHorizontal, IWorkbenchLayoutService, Position } from '@/vs/workbench/services/layout/browser/layoutService.js';

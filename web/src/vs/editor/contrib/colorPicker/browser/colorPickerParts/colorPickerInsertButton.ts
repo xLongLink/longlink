@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 import '@/vs/editor/contrib/colorPicker/browser/colorPicker.css';
-import * as dom from '@vswork/core/browser/dom.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 
 export class InsertButton extends Disposable {
     private _button: HTMLElement;

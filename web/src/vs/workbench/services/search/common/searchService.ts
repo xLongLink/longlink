@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as arrays from '@vswork/core/common/arrays.js';
-import { DeferredPromise, raceCancellationError } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { CancellationError } from '@vswork/core/common/errors.js';
-import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap, ResourceSet } from '@vswork/core/common/map.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { randomChance } from '@vswork/core/common/numbers.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import { isNumber } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+import * as arrays from '@/vs/base/common/arrays.js';
+import { DeferredPromise, raceCancellationError } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { CancellationError } from '@/vs/base/common/errors.js';
+import { Disposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap, ResourceSet } from '@/vs/base/common/map.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { randomChance } from '@/vs/base/common/numbers.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { isNumber } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { EditorResourceAccessor, SideBySideEditor } from '@/vs/workbench/common/editor.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';

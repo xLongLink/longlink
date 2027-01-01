@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { URI, UriComponents, UriDto } from '@vswork/core/common/uri.js';
-import { ExtensionIdentifier, IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { ILoggerResource, LogLevel } from '@vswork/platform/log/common/log.js';
-import { IRemoteConnectionData } from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
-import { WorkbenchMode } from '@vswork/platform/workspace/common/workspace.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { URI, UriComponents, UriDto } from '@/vs/base/common/uri.js';
+import { ExtensionIdentifier, IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { ILoggerResource, LogLevel } from '@/vs/platform/log/common/log.js';
+import { IRemoteConnectionData } from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
+import { WorkbenchMode } from '@/vs/platform/workspace/common/workspace.js';
 
 export interface IExtensionDescriptionSnapshot {
     readonly versionId: number;
@@ -121,7 +121,7 @@ export type {
     IExtHostReadyMessage,
     IExtHostReduceGraceTimeMessage,
     IExtHostSocketMessage
-} from '@vswork/platform/extensions/common/extensionHostEnv.js';
+} from '@/vs/platform/extensions/common/extensionHostEnv.js';
 
 export const enum MessageType {
     Initialized,

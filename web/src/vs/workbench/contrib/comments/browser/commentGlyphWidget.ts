@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Color } from '@vswork/core/common/color.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import * as nls from '@vswork/core/nls.js';
+import { Color } from '@/vs/base/common/color.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import * as nls from '@/vs/nls.js';
 import {
     ContentWidgetPositionPreference,
     ICodeEditor,
     IContentWidgetPosition
-} from '@vswork/editor/browser/editorBrowser.js';
-import { IEditorDecorationsCollection } from '@vswork/editor/common/editorCommon.js';
-import { CommentThreadState } from '@vswork/editor/common/languages.js';
-import { IModelDecorationOptions, OverviewRulerLane } from '@vswork/editor/common/model.js';
-import { ModelDecorationOptions } from '@vswork/editor/common/model/textModel.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { IEditorDecorationsCollection } from '@/vs/editor/common/editorCommon.js';
+import { CommentThreadState } from '@/vs/editor/common/languages.js';
+import { IModelDecorationOptions, OverviewRulerLane } from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
 import {
     darken,
     editorBackground,
@@ -23,8 +23,8 @@ import {
     listInactiveSelectionBackground,
     opaque,
     registerColor
-} from '@vswork/platform/theme/common/colorRegistry.js';
-import { themeColorFromId } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { themeColorFromId } from '@/vs/platform/theme/common/themeService.js';
 
 export const overviewRulerCommentingRangeForeground = registerColor(
     'editorGutter.commentRangeForeground',

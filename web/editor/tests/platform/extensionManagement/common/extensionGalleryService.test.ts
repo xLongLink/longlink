@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { bufferToStream, VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Event } from '@vswork/core/common/event.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { IDefaultChatAgent } from '@vswork/core/common/product.js';
-import { joinPath } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { isUUID } from '@vswork/core/common/uuid.js';
-import { IRequestContext, IRequestOptions } from '@vswork/core/parts/request/common/request.js';
-import { mock, upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { bufferToStream, VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Event } from '@/vs/base/common/event.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { IDefaultChatAgent } from '@/vs/base/common/product.js';
+import { joinPath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { isUUID } from '@/vs/base/common/uuid.js';
+import { IRequestContext, IRequestOptions } from '@/vs/base/parts/request/common/request.js';
+import { mock, upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';

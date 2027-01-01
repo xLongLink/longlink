@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import * as UUID from '@vswork/core/common/uuid.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import * as editorCommon from '@vswork/editor/common/editorCommon.js';
-import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import * as UUID from '@/vs/base/common/uuid.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import * as editorCommon from '@/vs/editor/common/editorCommon.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IUndoRedoService } from '@/vs/platform/undoRedo/common/undoRedo.js';
 
 import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
 import { CellKind, INotebookFindOptions } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';

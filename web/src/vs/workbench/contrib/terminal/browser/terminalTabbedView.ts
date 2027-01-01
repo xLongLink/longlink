@@ -3,24 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { LayoutPriority, Orientation, Sizing, SplitView } from '@vswork/ui/base/splitview/splitview.js';
-import { Action, IAction, Separator } from '@vswork/core/common/actions.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { isLinux } from '@vswork/core/common/platform.js';
-import { localize } from '@vswork/core/nls.js';
-import { IMenu, IMenuService, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { containsDragType } from '@vswork/platform/dnd/browser/dnd.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { TerminalSettingId } from '@vswork/platform/terminal/common/terminal.js';
-import type { IProcessDetails } from '@vswork/platform/terminal/common/terminalProcess.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { LayoutPriority, Orientation, Sizing, SplitView } from '@/ui/base/splitview/splitview.js';
+import { Action, IAction, Separator } from '@/vs/base/common/actions.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { isLinux } from '@/vs/base/common/platform.js';
+import { localize } from '@/vs/nls.js';
+import { IMenu, IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { containsDragType } from '@/vs/platform/dnd/browser/dnd.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
+import type { IProcessDetails } from '@/vs/platform/terminal/common/terminalProcess.js';
 
 import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
 import { TerminalStorageKeys } from '@/vs/workbench/contrib/terminal/common/terminalStorageKeys.js';

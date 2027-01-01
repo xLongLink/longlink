@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, dispose, type IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { LinkedList } from '@vswork/core/common/linkedList.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, dispose, type IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { LinkedList } from '@/vs/base/common/linkedList.js';
 
 import { BufferDirtyTracker, type IBufferDirtyTrackerReader } from '@/vs/editor/browser/gpu/bufferDirtyTracker.js';
 

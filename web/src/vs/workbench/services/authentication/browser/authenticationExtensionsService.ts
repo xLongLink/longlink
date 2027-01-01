@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { SequencerByKey } from '@vswork/core/common/async.js';
-import { CancellationError, isCancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, dispose, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { scopesMatch } from '@vswork/core/common/oauth.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import * as nls from '@vswork/core/nls.js';
-import { MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { Severity } from '@vswork/platform/notification/common/notification.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+import { SequencerByKey } from '@/vs/base/common/async.js';
+import { CancellationError, isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, dispose, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { scopesMatch } from '@/vs/base/common/oauth.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import * as nls from '@/vs/nls.js';
+import { MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { Severity } from '@/vs/platform/notification/common/notification.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import { IActivityService, NumberBadge } from '@/vs/workbench/services/activity/common/activity.js';
 import {

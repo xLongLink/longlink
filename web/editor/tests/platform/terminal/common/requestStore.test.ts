@@ -5,7 +5,7 @@
 
 import { fail, strictEqual } from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { ConsoleLogger, ILogService } from '@/vs/platform/log/common/log.js';
 import { LogService } from '@/vs/platform/log/common/logService.js';

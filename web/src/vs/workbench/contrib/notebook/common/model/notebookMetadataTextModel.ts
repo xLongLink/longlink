@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { StringSHA1 } from '@vswork/core/common/hash.js';
-import { toFormattedString } from '@vswork/core/common/jsonFormatter.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { DefaultEndOfLine, EndOfLinePreference, ITextBuffer } from '@vswork/editor/common/model.js';
-import { createTextBuffer } from '@vswork/editor/common/model/textModel.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { StringSHA1 } from '@/vs/base/common/hash.js';
+import { toFormattedString } from '@/vs/base/common/jsonFormatter.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { DefaultEndOfLine, EndOfLinePreference, ITextBuffer } from '@/vs/editor/common/model.js';
+import { createTextBuffer } from '@/vs/editor/common/model/textModel.js';
 
 import {
     INotebookDocumentMetadataTextModel,

@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
 import { Range } from '@/vs/editor/common/core/range.js';

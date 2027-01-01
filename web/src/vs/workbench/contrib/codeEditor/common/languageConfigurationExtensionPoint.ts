@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { hash } from '@vswork/core/common/hash.js';
-import { getNodeType, parse, ParseError } from '@vswork/core/common/json.js';
-import { getParseErrorMessage } from '@vswork/core/common/jsonErrorMessages.js';
-import { IJSONSchema } from '@vswork/core/common/jsonSchema.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import * as types from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { hash } from '@/vs/base/common/hash.js';
+import { getNodeType, parse, ParseError } from '@/vs/base/common/json.js';
+import { getParseErrorMessage } from '@/vs/base/common/jsonErrorMessages.js';
+import { IJSONSchema } from '@/vs/base/common/jsonSchema.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import * as types from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
 import {
     CharacterPair,
     CommentRule,
@@ -25,11 +25,11 @@ import {
     IndentAction,
     IndentationRule,
     OnEnterRule
-} from '@vswork/editor/common/languages/languageConfiguration.js';
-import { ILanguageConfigurationService } from '@vswork/editor/common/languages/languageConfigurationRegistry.js';
-import { IExtensionResourceLoaderService } from '@vswork/platform/extensionResourceLoader/common/extensionResourceLoader.js';
-import { Extensions, IJSONContributionRegistry } from '@vswork/platform/jsonschemas/common/jsonContributionRegistry.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/editor/common/languages/languageConfiguration.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { IExtensionResourceLoaderService } from '@/vs/platform/extensionResourceLoader/common/extensionResourceLoader.js';
+import { Extensions, IJSONContributionRegistry } from '@/vs/platform/jsonschemas/common/jsonContributionRegistry.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 interface IRegExp {
     pattern: string;

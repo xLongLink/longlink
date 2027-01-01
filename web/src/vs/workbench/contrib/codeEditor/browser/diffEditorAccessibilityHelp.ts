@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { localize } from '@vswork/core/nls.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
+import { localize } from '@/vs/nls.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
 import {
     AccessibleDiffViewerNext,
     AccessibleDiffViewerPrev
-} from '@vswork/editor/browser/widget/diffEditor/commands.js';
-import { DiffEditorWidget } from '@vswork/editor/browser/widget/diffEditor/diffEditorWidget.js';
+} from '@/vs/editor/browser/widget/diffEditor/commands.js';
+import { DiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
 import {
     AccessibleContentProvider,
     AccessibleViewProviderId,
     AccessibleViewType
-} from '@vswork/platform/accessibility/browser/accessibleView.js';
-import { IAccessibleViewImplementation } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
-import { ContextKeyEqualsExpr, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
+} from '@/vs/platform/accessibility/browser/accessibleView.js';
+import { IAccessibleViewImplementation } from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
+import { ContextKeyEqualsExpr, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';

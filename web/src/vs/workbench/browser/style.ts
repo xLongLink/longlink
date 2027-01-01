@@ -4,12 +4,12 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/workbench/browser/media/style.css';
-import { isSafari, isStandalone } from '@vswork/core/browser/browser.js';
-import { createMetaElement } from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { isIOS, isWeb } from '@vswork/core/common/platform.js';
-import { selectionBackground } from '@vswork/platform/theme/common/colorRegistry.js';
-import { registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
+import { isSafari, isStandalone } from '@/vs/base/browser/browser.js';
+import { createMetaElement } from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { isIOS, isWeb } from '@/vs/base/common/platform.js';
+import { selectionBackground } from '@/vs/platform/theme/common/colorRegistry.js';
+import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
 
 import { TITLE_BAR_ACTIVE_BACKGROUND, WORKBENCH_BACKGROUND } from '@/vs/workbench/common/theme.js';
 

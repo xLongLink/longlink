@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { findFirstIdxMonotonousOrArrLen } from '@vswork/core/common/arraysFind.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { createSingleCallFunction } from '@vswork/core/common/functional.js';
-import { Disposable, DisposableMap, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { hasKey } from '@vswork/core/common/types.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+import { findFirstIdxMonotonousOrArrLen } from '@/vs/base/common/arraysFind.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { createSingleCallFunction } from '@/vs/base/common/functional.js';
+import { Disposable, DisposableMap, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { hasKey } from '@/vs/base/common/types.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import { TestingContextKeys } from '@/vs/workbench/contrib/testing/common/testingContextKeys.js';
 import { ITestProfileService } from '@/vs/workbench/contrib/testing/common/testProfileService.js';

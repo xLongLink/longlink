@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addMatchMediaChangeListener } from '@vswork/core/browser/browser.js';
-import * as dom from '@vswork/core/browser/dom.js';
-import * as domStylesheetsJs from '@vswork/core/browser/domStylesheets.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Color } from '@vswork/core/common/color.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { getIconsStyleSheet, UnthemedProductIconTheme } from '@vswork/platform/theme/browser/iconsStyleSheet.js';
+import { addMatchMediaChangeListener } from '@/vs/base/browser/browser.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import * as domStylesheetsJs from '@/vs/base/browser/domStylesheets.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Color } from '@/vs/base/common/color.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { getIconsStyleSheet, UnthemedProductIconTheme } from '@/vs/platform/theme/browser/iconsStyleSheet.js';
 import {
     asCssVariableName,
     ColorIdentifier,
     Extensions,
     IColorRegistry
-} from '@vswork/platform/theme/common/colorRegistry.js';
-import { ColorScheme, isDark, isHighContrast } from '@vswork/platform/theme/common/theme.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { ColorScheme, isDark, isHighContrast } from '@/vs/platform/theme/common/theme.js';
 import {
     Extensions as ThemingExtensions,
     ICssStyleCollector,
@@ -28,7 +28,7 @@ import {
     IProductIconTheme,
     IThemingRegistry,
     ITokenStyle
-} from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/theme/common/themeService.js';
 
 import { FontStyle, TokenMetadata } from '@/vs/editor/common/encodedTokenAttributes.js';
 import { TokenizationRegistry } from '@/vs/editor/common/languages.js';

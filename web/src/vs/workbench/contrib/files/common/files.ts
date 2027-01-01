@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IExpression } from '@vswork/core/common/glob.js';
-import { Disposable, DisposableStore, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { IEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
-import { ILanguageSelection, ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ITextModelContentProvider } from '@vswork/editor/common/services/resolverService.js';
-import { ContextKeyExpr, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { InputFocusedContextKey } from '@vswork/platform/contextkey/common/contextkeys.js';
-import { ITextEditorOptions } from '@vswork/platform/editor/common/editor.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IExpression } from '@/vs/base/common/glob.js';
+import { Disposable, DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { ILanguageSelection, ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ITextModelContentProvider } from '@/vs/editor/common/services/resolverService.js';
+import { ContextKeyExpr, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { InputFocusedContextKey } from '@/vs/platform/contextkey/common/contextkeys.js';
+import { ITextEditorOptions } from '@/vs/platform/editor/common/editor.js';
 import {
     FileChangeType,
     IFilesConfiguration as PlatformIFilesConfiguration,
     IFileService
-} from '@vswork/platform/files/common/files.js';
+} from '@/vs/platform/files/common/files.js';
 
 import {
     EditorResourceAccessor,

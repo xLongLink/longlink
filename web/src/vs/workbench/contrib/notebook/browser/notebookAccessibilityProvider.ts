@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { alert } from '@vswork/ui/base/aria/aria.js';
-import { IListAccessibilityProvider } from '@vswork/ui/base/list/listWidget.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { observableFromEvent } from '@vswork/core/common/observable.js';
-import * as nls from '@vswork/core/nls.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
+import { alert } from '@/ui/base/aria/aria.js';
+import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { observableFromEvent } from '@/vs/base/common/observable.js';
+import * as nls from '@/vs/nls.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 
 import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 import { AccessibilityCommandId } from '@/vs/workbench/contrib/accessibility/common/accessibilityCommands.js';

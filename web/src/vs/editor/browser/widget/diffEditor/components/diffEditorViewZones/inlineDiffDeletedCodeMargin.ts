@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addStandardDisposableListener, getDomNodePagePosition } from '@vswork/core/browser/dom.js';
-import { Action } from '@vswork/core/common/actions.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { isIOS } from '@vswork/core/common/platform.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
+import { addStandardDisposableListener, getDomNodePagePosition } from '@/vs/base/browser/dom.js';
+import { Action } from '@/vs/base/common/actions.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { isIOS } from '@/vs/base/common/platform.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
 
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { DetailedLineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';

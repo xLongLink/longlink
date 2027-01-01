@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { join } from '@vswork/core/common/path.js';
-import { isLinux, isWindows } from '@vswork/core/common/platform.js';
-import { extUriBiasedIgnorePathCase } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { join } from '@/vs/base/common/path.js';
+import { isLinux, isWindows } from '@/vs/base/common/platform.js';
+import { extUriBiasedIgnorePathCase } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import {
     getWorkspaceScope,

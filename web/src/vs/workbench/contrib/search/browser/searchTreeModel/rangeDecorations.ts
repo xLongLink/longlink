@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { ITextModel, TrackedRangeStickiness } from '@vswork/editor/common/model.js';
-import { ModelDecorationOptions } from '@vswork/editor/common/model/textModel.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ITextModel, TrackedRangeStickiness } from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
 
 /**
  * Can add a range highlight decoration to a model.

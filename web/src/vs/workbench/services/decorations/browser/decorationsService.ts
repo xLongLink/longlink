@@ -3,34 +3,34 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as cssValue from '@vswork/core/browser/cssValue.js';
+import * as cssValue from '@/vs/base/browser/cssValue.js';
 import {
     createCSSRule,
     createStyleSheet,
     removeCSSRulesContainingSelector
-} from '@vswork/core/browser/domStylesheets.js';
-import { asArray, distinct } from '@vswork/core/common/arrays.js';
-import { isThenable } from '@vswork/core/common/async.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { isCancellationError } from '@vswork/core/common/errors.js';
-import { DebounceEmitter, Emitter, Event } from '@vswork/core/common/event.js';
-import { hash } from '@vswork/core/common/hash.js';
-import { DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { LinkedList } from '@vswork/core/common/linkedList.js';
-import { isFalsyOrWhitespace } from '@vswork/core/common/strings.js';
-import { TernarySearchTree } from '@vswork/core/common/ternarySearchTree.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
+} from '@/vs/base/browser/domStylesheets.js';
+import { asArray, distinct } from '@/vs/base/common/arrays.js';
+import { isThenable } from '@/vs/base/common/async.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { isCancellationError } from '@/vs/base/common/errors.js';
+import { DebounceEmitter, Emitter, Event } from '@/vs/base/common/event.js';
+import { hash } from '@/vs/base/common/hash.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { LinkedList } from '@/vs/base/common/linkedList.js';
+import { isFalsyOrWhitespace } from '@/vs/base/common/strings.js';
+import { TernarySearchTree } from '@/vs/base/common/ternarySearchTree.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
 import {
     asCssVariable,
     asCssVariableWithDefault,
     ColorIdentifier
-} from '@vswork/platform/theme/common/colorRegistry.js';
-import { getIconRegistry } from '@vswork/platform/theme/common/iconRegistry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { getIconRegistry } from '@/vs/platform/theme/common/iconRegistry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import {
     IDecoration,

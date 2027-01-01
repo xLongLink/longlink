@@ -3,24 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IManagedHoverTooltipMarkdownString } from '@vswork/ui/base/hover/hover.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { hash } from '@vswork/core/common/hash.js';
-import { IMarkdownString, isMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { getCodiconAriaLabel } from '@vswork/core/common/iconLabels.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { IJSONSchema, TypeFromJsonSchema } from '@vswork/core/common/jsonSchema.js';
-import { DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeColor } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
-import { Command } from '@vswork/editor/common/languages.js';
+import { IManagedHoverTooltipMarkdownString } from '@/ui/base/hover/hover.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { hash } from '@/vs/base/common/hash.js';
+import { IMarkdownString, isMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { getCodiconAriaLabel } from '@/vs/base/common/iconLabels.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { IJSONSchema, TypeFromJsonSchema } from '@/vs/base/common/jsonSchema.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeColor } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
+import { Command } from '@/vs/editor/common/languages.js';
 import {
     IAccessibilityInformation,
     isAccessibilityInformation
-} from '@vswork/platform/accessibility/common/accessibility.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/platform/accessibility/common/accessibility.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { STATUS_BAR_ERROR_ITEM_BACKGROUND, STATUS_BAR_WARNING_ITEM_BACKGROUND } from '@/vs/workbench/common/theme.js';
 import { isProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';

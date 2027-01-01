@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesceInPlace } from '@vswork/core/common/arrays.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { coalesceInPlace } from '@/vs/base/common/arrays.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { URI } from '@/vs/base/common/uri.js';
 import type * as vscode from 'vscode';
 
 import {

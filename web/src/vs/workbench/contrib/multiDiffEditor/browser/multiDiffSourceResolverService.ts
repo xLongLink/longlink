@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
-import { IValueWithChangeEvent } from '@vswork/core/common/event.js';
-import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ContextKeyValue } from '@vswork/platform/contextkey/common/contextkey.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
+import { IValueWithChangeEvent } from '@/vs/base/common/event.js';
+import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ContextKeyValue } from '@/vs/platform/contextkey/common/contextkey.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export const IMultiDiffSourceResolverService = createDecorator<IMultiDiffSourceResolverService>(
     'multiDiffSourceResolverService'

@@ -3,38 +3,38 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise, raceTimeout, Sequencer } from '@vswork/core/common/async.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError, toError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { LinkedList } from '@vswork/core/common/linkedList.js';
-import { ResourceMap, ResourceSet } from '@vswork/core/common/map.js';
-import { matchesSomeScheme, Schemas } from '@vswork/core/common/network.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { isEqualAuthority } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { AGENT_HOST_SCHEME, isAgentHostFileUri } from '@vswork/platform/agentHost/common/agentHostUri.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
+import { asPromise, raceTimeout, Sequencer } from '@/vs/base/common/async.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError, toError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { LinkedList } from '@/vs/base/common/linkedList.js';
+import { ResourceMap, ResourceSet } from '@/vs/base/common/map.js';
+import { matchesSomeScheme, Schemas } from '@/vs/base/common/network.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { isEqualAuthority } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { AGENT_HOST_SCHEME, isAgentHostFileUri } from '@/vs/platform/agentHost/common/agentHostUri.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
 import {
     IRemoteAuthorityResolverService,
     ResolverResult
-} from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
-import { getRemoteAuthority } from '@vswork/platform/remote/common/remoteHosts.js';
+} from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
+import { getRemoteAuthority } from '@/vs/platform/remote/common/remoteHosts.js';
 import {
     canonicalizeSSHRemoteAuthority,
     getAlternateSSHRemoteAuthority
-} from '@vswork/platform/remote/common/sshAuthority.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { IPath } from '@vswork/platform/window/common/window.js';
-import { ICanonicalUriService } from '@vswork/platform/workspace/common/canonicalUri.js';
-import { isVirtualResource } from '@vswork/platform/workspace/common/virtualWorkspace.js';
+} from '@/vs/platform/remote/common/sshAuthority.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IPath } from '@/vs/platform/window/common/window.js';
+import { ICanonicalUriService } from '@/vs/platform/workspace/common/canonicalUri.js';
+import { isVirtualResource } from '@/vs/platform/workspace/common/virtualWorkspace.js';
 import {
     ISingleFolderWorkspaceIdentifier,
     isSavedWorkspace,
@@ -45,7 +45,7 @@ import {
     IWorkspaceFolder,
     toWorkspaceIdentifier,
     WorkbenchState
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 import {
     IWorkspaceTrustAuthorityMapping,
     IWorkspaceTrustEnablementService,
@@ -57,7 +57,7 @@ import {
     ResourceTrustRequestOptions,
     WorkspaceTrustRequestOptions,
     WorkspaceTrustUriResponse
-} from '@vswork/platform/workspace/common/workspaceTrust.js';
+} from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import { Memento } from '@/vs/workbench/common/memento.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';

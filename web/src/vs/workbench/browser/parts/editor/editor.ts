@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dimension } from '@vswork/core/browser/dom.js';
-import { ISerializableView } from '@vswork/ui/base/grid/grid.js';
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { isObject } from '@vswork/core/common/types.js';
+import { Dimension } from '@/vs/base/browser/dom.js';
+import { ISerializableView } from '@/ui/base/grid/grid.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { isObject } from '@/vs/base/common/types.js';
 import {
     BooleanVerifier,
     EnumVerifier,
@@ -16,21 +16,21 @@ import {
     ObjectVerifier,
     SetVerifier,
     verifyObject
-} from '@vswork/core/common/verifier.js';
-import { IMenuActionOptions, MenuId } from '@vswork/platform/actions/common/actions.js';
+} from '@/vs/base/common/verifier.js';
+import { IMenuActionOptions, MenuId } from '@/vs/platform/actions/common/actions.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@vswork/platform/configuration/common/configuration.js';
+} from '@/vs/platform/configuration/common/configuration.js';
 import {
     ContextKeyValue,
     IContextKey,
     IContextKeyService,
     RawContextKey
-} from '@vswork/platform/contextkey/common/contextkey.js';
-import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { IWindowsConfiguration } from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IWindowsConfiguration } from '@/vs/platform/window/common/window.js';
 
 import {
     EditorCloseContext,

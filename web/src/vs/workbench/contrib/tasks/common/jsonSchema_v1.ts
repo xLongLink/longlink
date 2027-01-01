@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { IJSONSchema } from '@vswork/core/common/jsonSchema.js';
-import * as Objects from '@vswork/core/common/objects.js';
-import * as nls from '@vswork/core/nls.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IJSONSchema } from '@/vs/base/common/jsonSchema.js';
+import * as Objects from '@/vs/base/common/objects.js';
+import * as nls from '@/vs/nls.js';
 
 import commonSchema from '@/vs/workbench/contrib/tasks/common/jsonSchemaCommon.js';
 import { ProblemMatcherRegistry } from '@/vs/workbench/contrib/tasks/common/problemMatcher.js';

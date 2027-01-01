@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { merge, removeFromValueTree, toValuesTree } from '@/vs/platform/configuration/common/configuration.js';
 import { mergeChanges } from '@/vs/platform/configuration/common/configurationModels.js';

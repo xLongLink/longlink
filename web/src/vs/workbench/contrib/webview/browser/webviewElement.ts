@@ -3,42 +3,42 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isFirefox } from '@vswork/core/browser/browser.js';
-import { addDisposableListener, EventType, getWindow, getWindowById } from '@vswork/core/browser/dom.js';
-import { parentOriginHash } from '@vswork/core/browser/iframe.js';
-import { IMouseWheelEvent } from '@vswork/core/browser/mouseEvent.js';
-import { CodeWindow } from '@vswork/core/browser/window.js';
-import { ThrottledDelayer } from '@vswork/core/common/async.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Lazy } from '@vswork/core/common/lazy.js';
+import { isFirefox } from '@/vs/base/browser/browser.js';
+import { addDisposableListener, EventType, getWindow, getWindowById } from '@/vs/base/browser/dom.js';
+import { parentOriginHash } from '@/vs/base/browser/iframe.js';
+import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
+import { CodeWindow } from '@/vs/base/browser/window.js';
+import { ThrottledDelayer } from '@/vs/base/common/async.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
 import {
     Disposable,
     DisposableStore,
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { COI, Schemas } from '@vswork/core/common/network.js';
-import { observableValue } from '@vswork/core/common/observable.js';
-import { isEqualAuthority } from '@vswork/core/common/resources.js';
-import { listenStream } from '@vswork/core/common/stream.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { localize } from '@vswork/core/nls.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { IRemoteAuthorityResolverService } from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
-import { ITunnelService } from '@vswork/platform/tunnel/common/tunnel.js';
-import { WebviewPortMappingManager } from '@vswork/platform/webview/common/webviewPortMapping.js';
+} from '@/vs/base/common/lifecycle.js';
+import { COI, Schemas } from '@/vs/base/common/network.js';
+import { observableValue } from '@/vs/base/common/observable.js';
+import { isEqualAuthority } from '@/vs/base/common/resources.js';
+import { listenStream } from '@/vs/base/common/stream.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { localize } from '@/vs/nls.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IRemoteAuthorityResolverService } from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
+import { ITunnelService } from '@/vs/platform/tunnel/common/tunnel.js';
+import { WebviewPortMappingManager } from '@/vs/platform/webview/common/webviewPortMapping.js';
 
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';

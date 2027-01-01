@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { equals } from '@vswork/core/common/arrays.js';
-import { assertFn } from '@vswork/core/common/assert.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { assertFn } from '@/vs/base/common/assert.js';
 
 import { Position } from '@/vs/editor/common/core/position.js';
 import { Range } from '@/vs/editor/common/core/range.js';

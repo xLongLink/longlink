@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { AsyncIterableProducer } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { AsyncIterableProducer } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
 
 import { IActiveCodeEditor, ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { IModelDecoration } from '@/vs/editor/common/model.js';

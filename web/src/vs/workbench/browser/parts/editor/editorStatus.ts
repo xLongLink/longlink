@@ -3,33 +3,33 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/browser/parts/editor/media/editorstatus.css';
-import { getWindowById, runAtThisOrScheduleAtNextAnimationFrame } from '@vswork/core/browser/dom.js';
-import { Promises, timeout } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { KeyChord, KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { deepClone } from '@vswork/core/common/objects.js';
-import { Language } from '@vswork/core/common/platform.js';
-import { basename, extname, isEqual } from '@vswork/core/common/resources.js';
-import { compare, format, splitLines } from '@vswork/core/common/strings.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { TabFocus } from '@vswork/editor/browser/config/tabFocus.js';
-import { getCodeEditor, ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { ServicesAccessor } from '@vswork/editor/browser/editorExtensions.js';
-import { ConfigurationChangedEvent, EditorOption } from '@vswork/editor/common/config/editorOptions.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { Selection } from '@vswork/editor/common/core/selection.js';
-import { IEditorAction } from '@vswork/editor/common/editorCommon.js';
-import { InputMode } from '@vswork/editor/common/inputMode.js';
-import { ILanguageSelection, ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { EndOfLineSequence } from '@vswork/editor/common/model.js';
-import { getIconClassesForLanguageId } from '@vswork/editor/common/services/getIconClasses.js';
-import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
+import { getWindowById, runAtThisOrScheduleAtNextAnimationFrame } from '@/vs/base/browser/dom.js';
+import { Promises, timeout } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { deepClone } from '@/vs/base/common/objects.js';
+import { Language } from '@/vs/base/common/platform.js';
+import { basename, extname, isEqual } from '@/vs/base/common/resources.js';
+import { compare, format, splitLines } from '@/vs/base/common/strings.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { TabFocus } from '@/vs/editor/browser/config/tabFocus.js';
+import { getCodeEditor, ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { ConfigurationChangedEvent, EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { IEditorAction } from '@/vs/editor/common/editorCommon.js';
+import { InputMode } from '@/vs/editor/common/inputMode.js';
+import { ILanguageSelection, ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { EndOfLineSequence } from '@/vs/editor/common/model.js';
+import { getIconClassesForLanguageId } from '@/vs/editor/common/services/getIconClasses.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
 import {
     ChangeTabDisplaySize,
     DetectIndentation,
@@ -37,19 +37,19 @@ import {
     IndentationToTabsAction,
     IndentUsingSpaces,
     IndentUsingTabs
-} from '@vswork/editor/contrib/indentation/browser/indentation.js';
-import { TrimTrailingWhitespaceAction } from '@vswork/editor/contrib/linesOperations/browser/linesOperations.js';
-import { Action2 } from '@vswork/platform/actions/common/actions.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { ConfigurationTarget, IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { FILES_ASSOCIATIONS_CONFIG, IFileService } from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { IMarker, IMarkerData, IMarkerService, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
-import { IQuickInputService, IQuickPickItem, QuickPickInput } from '@vswork/platform/quickinput/common/quickInput.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+} from '@/vs/editor/contrib/indentation/browser/indentation.js';
+import { TrimTrailingWhitespaceAction } from '@/vs/editor/contrib/linesOperations/browser/linesOperations.js';
+import { Action2 } from '@/vs/platform/actions/common/actions.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { FILES_ASSOCIATIONS_CONFIG, IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { IMarker, IMarkerData, IMarkerService, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
+import { IQuickInputService, IQuickPickItem, QuickPickInput } from '@/vs/platform/quickinput/common/quickInput.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { EditorResourceAccessor, IEditorPane, IFileEditorInput, SideBySideEditor } from '@/vs/workbench/common/editor.js';

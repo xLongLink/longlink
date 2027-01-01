@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as glob from '@vswork/core/common/glob.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
+import * as glob from '@/vs/base/common/glob.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
 
 import {
     isDocumentExcludePattern,

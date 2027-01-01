@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as cssJs from '@vswork/core/browser/cssValue.js';
-import * as dom from '@vswork/core/browser/dom.js';
-import * as domStylesheetsJs from '@vswork/core/browser/domStylesheets.js';
-import { IActionViewItem } from '@vswork/ui/base/actionbar/actionbar.js';
+import * as cssJs from '@/vs/base/browser/cssValue.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import * as domStylesheetsJs from '@/vs/base/browser/domStylesheets.js';
+import { IActionViewItem } from '@/ui/base/actionbar/actionbar.js';
 import {
     ActionViewItem,
     IBaseActionViewItemOptions,
     SelectActionViewItem
-} from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { IHoverDelegate, IHoverDelegateOptions } from '@vswork/ui/base/hover/hoverDelegate.js';
-import { renderLabelWithIcons } from '@vswork/ui/base/iconLabel/iconLabels.js';
-import { ISelectOptionItem, SeparatorSelectOption } from '@vswork/ui/base/selectBox/selectBox.js';
-import { Action, IAction } from '@vswork/core/common/actions.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
+} from '@/ui/base/actionbar/actionViewItems.js';
+import { IHoverDelegate, IHoverDelegateOptions } from '@/ui/base/hover/hoverDelegate.js';
+import { renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
+import { ISelectOptionItem, SeparatorSelectOption } from '@/ui/base/selectBox/selectBox.js';
+import { Action, IAction } from '@/vs/base/common/actions.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
 import {
     DisposableMap,
     DisposableStore,
@@ -25,37 +25,37 @@ import {
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { MicrotaskDelay } from '@vswork/core/common/symbols.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { hasKey } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { ServicesAccessor } from '@vswork/editor/browser/editorExtensions.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { DropdownWithPrimaryActionViewItem } from '@vswork/platform/actions/browser/dropdownWithPrimaryActionViewItem.js';
+} from '@/vs/base/common/lifecycle.js';
+import { MicrotaskDelay } from '@/vs/base/common/symbols.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { hasKey } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { DropdownWithPrimaryActionViewItem } from '@/vs/platform/actions/browser/dropdownWithPrimaryActionViewItem.js';
 import {
     getFlatContextMenuActions,
     MenuEntryActionViewItem
-} from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { IMenu, IMenuService, MenuId, MenuItemAction } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService, IContextViewService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { INotificationService, IPromptChoice, Severity } from '@vswork/platform/notification/common/notification.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { TerminalCapability } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import { ITerminalProfile, TerminalLocation, TerminalSettingId } from '@vswork/platform/terminal/common/terminal.js';
-import { defaultSelectBoxStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
-import { asCssVariable, selectBorder } from '@vswork/platform/theme/common/colorRegistry.js';
-import { isDark } from '@vswork/platform/theme/common/theme.js';
-import { IThemeService, Themable } from '@vswork/platform/theme/common/themeService.js';
-import { hasNativeContextMenu } from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { IMenu, IMenuService, MenuId, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { INotificationService, IPromptChoice, Severity } from '@/vs/platform/notification/common/notification.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { ITerminalProfile, TerminalLocation, TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
+import { defaultSelectBoxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { asCssVariable, selectBorder } from '@/vs/platform/theme/common/colorRegistry.js';
+import { isDark } from '@/vs/platform/theme/common/theme.js';
+import { IThemeService, Themable } from '@/vs/platform/theme/common/themeService.js';
+import { hasNativeContextMenu } from '@/vs/platform/window/common/window.js';
 
 import { IViewPaneOptions, ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';
 import { IViewDescriptorService } from '@/vs/workbench/common/views.js';

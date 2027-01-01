@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { SequencerByKey } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { getComparisonKey } from '@vswork/core/common/resources.js';
-import { splitLines } from '@vswork/core/common/strings.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { SequencerByKey } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { getComparisonKey } from '@/vs/base/common/resources.js';
+import { splitLines } from '@/vs/base/common/strings.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
 import {

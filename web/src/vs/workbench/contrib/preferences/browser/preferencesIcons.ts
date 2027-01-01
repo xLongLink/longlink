@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { localize } from '@vswork/core/nls.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { localize } from '@/vs/nls.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
 
 export const settingsScopeDropDownIcon = registerIcon(
     'settings-folder-dropdown',

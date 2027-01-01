@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, dispose, IDisposable, IReference, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { Mimes } from '@vswork/core/common/mime.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { IEditorCommentsOptions } from '@vswork/editor/common/config/editorOptions.js';
-import { IPosition } from '@vswork/editor/common/core/position.js';
-import { IRange, Range } from '@vswork/editor/common/core/range.js';
-import { Selection } from '@vswork/editor/common/core/selection.js';
-import * as editorCommon from '@vswork/editor/common/editorCommon.js';
-import * as model from '@vswork/editor/common/model.js';
-import { SearchParams } from '@vswork/editor/common/model/textModelSearch.js';
-import { IResolvedTextEditorModel, ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, dispose, IDisposable, IReference, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { Mimes } from '@/vs/base/common/mime.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { IEditorCommentsOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import * as editorCommon from '@/vs/editor/common/editorCommon.js';
+import * as model from '@/vs/editor/common/model.js';
+import { SearchParams } from '@/vs/editor/common/model/textModelSearch.js';
+import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IUndoRedoService } from '@/vs/platform/undoRedo/common/undoRedo.js';
 
 import {
     IWordWrapTransientState,

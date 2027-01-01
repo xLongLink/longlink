@@ -3,28 +3,28 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { EditorAction, registerEditorAction } from '@vswork/editor/browser/editorExtensions.js';
-import { IBulkEditService, ResourceTextEdit } from '@vswork/editor/browser/services/bulkEditService.js';
-import { EditorContextKeys } from '@vswork/editor/common/editorContextKeys.js';
-import { IEditorWorkerService } from '@vswork/editor/common/services/editorWorker.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorAction, registerEditorAction } from '@/vs/editor/browser/editorExtensions.js';
+import { IBulkEditService, ResourceTextEdit } from '@/vs/editor/browser/services/bulkEditService.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
 import {
     formatDocumentWithSelectedProvider,
     FormattingMode,
     getDocumentFormattingEditsWithSelectedProvider
-} from '@vswork/editor/contrib/format/browser/format.js';
-import { Action2, MenuId, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { Progress } from '@vswork/platform/progress/common/progress.js';
+} from '@/vs/editor/contrib/format/browser/format.js';
+import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { Progress } from '@/vs/platform/progress/common/progress.js';
 
 import {
     IWorkbenchContribution,

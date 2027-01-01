@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { getErrorMessage } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { equals } from '@vswork/core/common/objects.js';
-import { IChannel, IServerChannel } from '@vswork/core/parts/ipc/common/ipc.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { getErrorMessage } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { equals } from '@/vs/base/common/objects.js';
+import { IChannel, IServerChannel } from '@/vs/base/parts/ipc/common/ipc.js';
 
 import { ILogService } from '@/vs/platform/log/common/log.js';
 import { INativeManagedSettingsService, ManagedSettingsData } from '@/vs/platform/policy/common/copilotManagedSettings.js';

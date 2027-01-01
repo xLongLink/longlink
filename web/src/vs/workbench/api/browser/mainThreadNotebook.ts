@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { IRelativePattern } from '@vswork/core/common/glob.js';
-import { DisposableStore, dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { revive } from '@vswork/core/common/marshalling.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import { assertType } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { FileOperationError } from '@vswork/platform/files/common/files.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { IRelativePattern } from '@/vs/base/common/glob.js';
+import { DisposableStore, dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { revive } from '@/vs/base/common/marshalling.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { assertType } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { FileOperationError } from '@/vs/platform/files/common/files.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 import { INotebookCellStatusBarService } from '@/vs/workbench/contrib/notebook/common/notebookCellStatusBarService.js';
 import {

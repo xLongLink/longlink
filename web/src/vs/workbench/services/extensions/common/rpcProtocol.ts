@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise, RunOnceScheduler } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import * as errors from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { MarshalledId } from '@vswork/core/common/marshallingIds.js';
-import { isUriComponents } from '@vswork/core/common/uri.js';
-import { IURITransformer, transformIncomingURIs } from '@vswork/core/common/uriIpc.js';
-import { IMessagePassingProtocol } from '@vswork/core/parts/ipc/common/ipc.js';
+import { asPromise, RunOnceScheduler } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import * as errors from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
+import { isUriComponents } from '@/vs/base/common/uri.js';
+import { IURITransformer, transformIncomingURIs } from '@/vs/base/common/uriIpc.js';
+import { IMessagePassingProtocol } from '@/vs/base/parts/ipc/common/ipc.js';
 
 import { CanceledLazyPromise, LazyPromise } from '@/vs/workbench/services/extensions/common/lazyPromise.js';
 import {

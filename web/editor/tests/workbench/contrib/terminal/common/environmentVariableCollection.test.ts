@@ -5,15 +5,15 @@
 
 import { deepStrictEqual, strictEqual } from 'assert';
 
-import { IProcessEnvironment, isWindows } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { EnvironmentVariableMutatorType } from '@vswork/platform/terminal/common/environmentVariable.js';
-import { MergedEnvironmentVariableCollection } from '@vswork/platform/terminal/common/environmentVariableCollection.js';
+import { IProcessEnvironment, isWindows } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { EnvironmentVariableMutatorType } from '@/vs/platform/terminal/common/environmentVariable.js';
+import { MergedEnvironmentVariableCollection } from '@/vs/platform/terminal/common/environmentVariableCollection.js';
 import {
     deserializeEnvironmentDescriptionMap,
     deserializeEnvironmentVariableCollection
-} from '@vswork/platform/terminal/common/environmentVariableShared.js';
+} from '@/vs/platform/terminal/common/environmentVariableShared.js';
 
 suite('EnvironmentVariable - MergedEnvironmentVariableCollection', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

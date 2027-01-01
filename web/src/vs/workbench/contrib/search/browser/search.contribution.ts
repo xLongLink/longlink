@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import * as platform from '@vswork/core/common/platform.js';
-import { assertType } from '@vswork/core/common/types.js';
-import * as nls from '@vswork/core/nls.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import * as platform from '@/vs/base/common/platform.js';
+import { assertType } from '@/vs/base/common/types.js';
+import * as nls from '@/vs/nls.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
 import {
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
 import {
     Extensions as QuickAccessExtensions,
     IQuickAccessRegistry
-} from '@vswork/platform/quickinput/common/quickAccess.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/quickinput/common/quickAccess.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
 import {
@@ -32,9 +32,9 @@ import {
 import { VIEW_ID, VIEWLET_ID, ViewMode } from '@/vs/workbench/services/search/common/search.js';
 import * as Constants from '@/vs/workbench/contrib/search/common/constants.js';
 import { getWorkspaceSymbols, IWorkspaceSymbol, searchConfigurationNode, WorkspaceSymbolProviderRegistry } from '@/vs/workbench/contrib/search/common/search.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { SymbolKind } from '@vswork/editor/common/languages.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { SymbolKind } from '@/vs/editor/common/languages.js';
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
 import { searchViewIcon } from '@/vs/workbench/contrib/search/browser/searchIcons.js';
@@ -51,7 +51,7 @@ import '@/vs/workbench/contrib/search/browser/searchActionsTopBar.js';
 import '@/vs/workbench/contrib/search/browser/searchActionsTextQuickAccess.js';
 import '@/vs/workbench/contrib/search/browser/searchQuickAccess.contribution.js';
 import '@/vs/workbench/contrib/search/browser/search.common.contribution.js';
-import { AccessibleViewRegistry } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
+import { AccessibleViewRegistry } from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
 
 import { Extensions, IConfigurationMigrationRegistry } from '@/vs/workbench/common/configuration.js';
 import { TEXT_SEARCH_QUICK_ACCESS_PREFIX, TextSearchQuickAccess } from '@/vs/workbench/contrib/search/browser/quickTextSearch/textSearchQuickAccess.js';

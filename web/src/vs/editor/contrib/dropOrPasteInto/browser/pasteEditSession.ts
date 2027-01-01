@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
+import { Disposable, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
 
 import { DocumentPasteEdit } from '@/vs/editor/common/languages.js';
 

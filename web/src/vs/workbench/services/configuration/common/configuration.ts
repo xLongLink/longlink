@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { Event } from '@vswork/core/common/event.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IConfigurationService, IConfigurationValue } from '@vswork/platform/configuration/common/configuration.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { Event } from '@/vs/base/common/event.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IConfigurationService, IConfigurationValue } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ConfigurationScope,
     Extensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { refineServiceDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IAnyWorkspaceIdentifier } from '@vswork/platform/workspace/common/workspace.js';
-import { IWorkspaceFolderCreationData } from '@vswork/platform/workspaces/common/workspaces.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { refineServiceDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IAnyWorkspaceIdentifier } from '@/vs/platform/workspace/common/workspace.js';
+import { IWorkspaceFolderCreationData } from '@/vs/platform/workspaces/common/workspaces.js';
 
 import { IWorkbenchWorkspaceContextService } from '@/vs/workbench/services/workspaces/common/workbenchWorkspaceContextService.js';
 

@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { findFirstIdxMonotonousOrArrLen } from '@vswork/core/common/arraysFind.js';
-import { CancelablePromise, createCancelablePromise, Delayer } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { hasKey } from '@vswork/core/common/types.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { FindMatch } from '@vswork/editor/common/model.js';
-import { PrefixSumComputer } from '@vswork/editor/common/model/prefixSumComputer.js';
-import { FindReplaceState, FindReplaceStateChangedEvent } from '@vswork/editor/contrib/find/browser/findState.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { findFirstIdxMonotonousOrArrLen } from '@/vs/base/common/arraysFind.js';
+import { CancelablePromise, createCancelablePromise, Delayer } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { hasKey } from '@/vs/base/common/types.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { FindMatch } from '@/vs/editor/common/model.js';
+import { PrefixSumComputer } from '@/vs/editor/common/model/prefixSumComputer.js';
+import { FindReplaceState, FindReplaceStateChangedEvent } from '@/vs/editor/contrib/find/browser/findState.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 
 import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import { CellKind, INotebookFindOptions, NotebookCellsChangeType } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';

@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { IAction, Separator } from '@vswork/core/common/actions.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { IAction, Separator } from '@/vs/base/common/actions.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
 import {
     Disposable,
     DisposableMap,
@@ -15,24 +15,24 @@ import {
     dispose,
     IDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isString } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
+} from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isString } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
 import {
     AccessibilitySignal,
     IAccessibilitySignalService
-} from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
+} from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IQuickInputService, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
 import {
     CommandInvalidationReason,
     ICommandDetectionCapability,
@@ -40,9 +40,9 @@ import {
     ITerminalCapabilityStore,
     ITerminalCommand,
     TerminalCapability
-} from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import { type IDecorationAddon, TerminalSettingId } from '@vswork/platform/terminal/common/terminal.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { type IDecorationAddon, TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 import type { IDecoration, ITerminalAddon, Terminal } from '@xterm/xterm';
 
 import {

@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { Color } from '@vswork/core/common/color.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { Color } from '@/vs/base/common/color.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { Registry } from '@/vs/platform/registry/common/platform.js';
 import {

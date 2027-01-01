@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { LinkedList } from '@vswork/core/common/linkedList.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { FileOperation } from '@vswork/platform/files/common/files.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Disposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { LinkedList } from '@/vs/base/common/linkedList.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { FileOperation } from '@/vs/platform/files/common/files.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 import {
     IFileOperationUndoRedoInfo,

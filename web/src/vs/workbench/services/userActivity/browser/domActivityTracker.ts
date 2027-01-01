@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
 
 import { IUserActivityService } from '@/vs/workbench/services/userActivity/common/userActivityService.js';
 

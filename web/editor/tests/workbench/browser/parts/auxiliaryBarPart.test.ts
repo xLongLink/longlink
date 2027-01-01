@@ -5,30 +5,30 @@
 
 import assert from 'assert';
 
-import { $, append, getWindow } from '@vswork/core/browser/dom.js';
-import { ActionViewItem } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { ToggleMenuAction } from '@vswork/ui/base/toolbar/toolbar.js';
-import { Separator } from '@vswork/core/common/actions.js';
-import { timeout } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/virtualScheduling/index.js';
-import { isIMenuItem, MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
+import { $, append, getWindow } from '@/vs/base/browser/dom.js';
+import { ActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
+import { ToggleMenuAction } from '@/ui/base/toolbar/toolbar.js';
+import { Separator } from '@/vs/base/common/actions.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/virtualScheduling/index.js';
+import { isIMenuItem, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
 
 import { AuxiliaryBarMaximizedContext, AuxiliaryBarMaximizeHiddenContext } from '@/vs/workbench/common/contextkeys.js';
 import { createTestAuxiliaryBarPart, testAuxiliaryBarGlobalActionsMenu } from '@web/editor/tests/workbench/browser/parts/auxiliaryBarTestUtils.js';
 import '@/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarActions.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { localize2 } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyService } from '@vswork/platform/contextkey/browser/contextKeyService.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { localize2 } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 import { AuxiliaryBarPart } from '@/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarPart.js';
 import {

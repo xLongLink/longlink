@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { Color } from '@vswork/core/common/color.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { IJSONSchema, IJSONSchemaMap } from '@vswork/core/common/jsonSchema.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import * as nls from '@vswork/core/nls.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { Color } from '@/vs/base/common/color.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { IJSONSchema, IJSONSchemaMap } from '@/vs/base/common/jsonSchema.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import * as nls from '@/vs/nls.js';
 
 import {
     Extensions as JSONExtensions,

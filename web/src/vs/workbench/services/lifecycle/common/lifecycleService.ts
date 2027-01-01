@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Barrier } from '@vswork/core/common/async.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { mark } from '@vswork/core/common/performance.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { Barrier } from '@/vs/base/common/async.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { mark } from '@/vs/base/common/performance.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import {
     IStorageService,
     StorageScope,
     StorageTarget,
     WillSaveStateReason
-} from '@vswork/platform/storage/common/storage.js';
+} from '@/vs/platform/storage/common/storage.js';
 
 import {
     BeforeShutdownErrorEvent,

@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { HierarchicalKind } from '@vswork/core/common/hierarchicalKind.js';
-import { ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
-import { Lazy } from '@vswork/core/common/lazy.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
+import { HierarchicalKind } from '@/vs/base/common/hierarchicalKind.js';
+import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 
 import { CodeAction } from '@/vs/editor/common/languages.js';
 import { CodeActionAutoApply, CodeActionCommandArgs, CodeActionKind } from '@/vs/editor/contrib/codeAction/common/types.js';

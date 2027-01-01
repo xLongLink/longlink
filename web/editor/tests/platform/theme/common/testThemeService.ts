@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Color } from '@vswork/core/common/color.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
+import { Color } from '@/vs/base/common/color.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
 
 import { IconContribution } from '@/vs/platform/theme/common/iconRegistry.js';
 import { ColorScheme } from '@/vs/platform/theme/common/theme.js';

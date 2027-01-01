@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { BugIndicatingError, isCancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableMap, IDisposable } from '@vswork/core/common/lifecycle.js';
-import Severity from '@vswork/core/common/severity.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { BugIndicatingError, isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableMap, IDisposable } from '@/vs/base/common/lifecycle.js';
+import Severity from '@/vs/base/common/severity.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
 import {
     InputBox,
     InputBoxOptions,

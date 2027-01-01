@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as arrays from '@vswork/core/common/arrays.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedExternalError } from '@vswork/core/common/errors.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { assertType, isArrayOf } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
+import * as arrays from '@/vs/base/common/arrays.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedExternalError } from '@/vs/base/common/errors.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { assertType, isArrayOf } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {

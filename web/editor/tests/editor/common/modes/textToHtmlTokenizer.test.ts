@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import { ColorId, FontStyle, MetadataConsts } from '@/vs/editor/common/encodedTokenAttributes.js';
 import { EncodedTokenizationResult, IState, TokenizationRegistry } from '@/vs/editor/common/languages.js';

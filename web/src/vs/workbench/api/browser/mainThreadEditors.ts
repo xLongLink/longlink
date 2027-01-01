@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { equals } from '@vswork/core/common/arrays.js';
-import { illegalArgument } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { DisposableStore, dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { equals as objectEquals } from '@vswork/core/common/objects.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { illegalArgument } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { DisposableStore, dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { equals as objectEquals } from '@/vs/base/common/objects.js';
 import {
     autorun,
     constObservable,
@@ -15,20 +15,20 @@ import {
     derivedOpts,
     IObservable,
     observableFromEvent
-} from '@vswork/core/common/observable.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { getCodeEditor, ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { ISingleEditOperation } from '@vswork/editor/common/core/editOperation.js';
-import { IRange } from '@vswork/editor/common/core/range.js';
-import { ISelection } from '@vswork/editor/common/core/selection.js';
-import { IChange } from '@vswork/editor/common/diff/legacyLinesDiffComputer.js';
-import { LineRangeMapping } from '@vswork/editor/common/diff/rangeMapping.js';
-import { IDecorationOptions, IDecorationRenderOptions } from '@vswork/editor/common/editorCommon.js';
-import { isITextModel } from '@vswork/editor/common/model.js';
-import { DiffAlgorithmName } from '@vswork/editor/common/services/editorWorker.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+} from '@/vs/base/common/observable.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { getCodeEditor, ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { ISelection } from '@/vs/editor/common/core/selection.js';
+import { IChange } from '@/vs/editor/common/diff/legacyLinesDiffComputer.js';
+import { LineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { IDecorationOptions, IDecorationRenderOptions } from '@/vs/editor/common/editorCommon.js';
+import { isITextModel } from '@/vs/editor/common/model.js';
+import { DiffAlgorithmName } from '@/vs/editor/common/services/editorWorker.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     EditorActivation,
     EditorResolution,
@@ -37,11 +37,11 @@ import {
     ITextEditorChange,
     ITextEditorDiffInformation,
     ITextEditorOptions
-} from '@vswork/platform/editor/common/editor.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/platform/editor/common/editor.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { IEditorControl } from '@/vs/workbench/common/editor.js';
 import { IQuickDiffModelService } from '@/vs/workbench/contrib/scm/browser/quickDiffModel.js';

@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { importAMDNodeModule } from '@vswork/core/amdX.js';
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { VSBuffer, VSBufferReadable, VSBufferReadableStream } from '@vswork/core/common/buffer.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { handleAsync } from '@vswork/core/common/errors.js';
-import { listenStream, newWriteableStream, Readable, ReadableStream } from '@vswork/core/common/stream.js';
+import { importAMDNodeModule } from '@/vs/amdX.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { VSBuffer, VSBufferReadable, VSBufferReadableStream } from '@/vs/base/common/buffer.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { handleAsync } from '@/vs/base/common/errors.js';
+import { listenStream, newWriteableStream, Readable, ReadableStream } from '@/vs/base/common/stream.js';
 
 export const UTF8 = 'utf8';
 export const UTF8_with_bom = 'utf8bom';

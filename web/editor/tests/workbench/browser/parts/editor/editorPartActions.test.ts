@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { MockScopableContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { IQuickInputService, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { MockScopableContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 
 import { MoveEditorToPartAction } from '@/vs/workbench/browser/parts/editor/editorPartActions.js';
 import { EditorExtensions, IEditorFactoryRegistry } from '@/vs/workbench/common/editor.js';

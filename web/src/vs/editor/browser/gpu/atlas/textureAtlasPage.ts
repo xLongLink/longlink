@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { NKeyMap } from '@vswork/core/common/map.js';
-import { ILogService, LogLevel } from '@vswork/platform/log/common/log.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { NKeyMap } from '@/vs/base/common/map.js';
+import { ILogService, LogLevel } from '@/vs/platform/log/common/log.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import type { IBoundingBox, IGlyphRasterizer } from '@/vs/editor/browser/gpu/raster/raster.js';
 import type { GlyphMap, IReadableTextureAtlasPage, ITextureAtlasAllocator, ITextureAtlasPageGlyph } from '@/vs/editor/browser/gpu/atlas/atlas.js';

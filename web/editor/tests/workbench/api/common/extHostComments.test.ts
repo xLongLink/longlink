@@ -5,10 +5,10 @@
 
 import * as assert from 'assert';
 
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
 
 import { MainContext, MainThreadCommentsShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 import { ArgumentProcessor, ExtHostCommands } from '@/vs/workbench/api/common/extHostCommands.js';

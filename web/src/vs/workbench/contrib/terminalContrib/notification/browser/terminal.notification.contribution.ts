@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { ITerminalLogService } from '@vswork/platform/terminal/common/terminal.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { ITerminalLogService } from '@/vs/platform/terminal/common/terminal.js';
 import type { Terminal as RawXtermTerminal } from '@xterm/xterm';
 
 import type { ITerminalContribution, ITerminalInstance, IXtermTerminal } from '@/vs/workbench/contrib/terminal/browser/terminal.js';

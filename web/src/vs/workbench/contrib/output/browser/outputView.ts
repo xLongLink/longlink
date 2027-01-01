@@ -2,46 +2,46 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/contrib/output/browser/output.css';
-import { Dimension } from '@vswork/core/browser/dom.js';
-import { pushMany } from '@vswork/core/common/arrays.js';
-import { asPromise, CancelablePromise, createCancelablePromise } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { escapeRegExpCharacters } from '@vswork/core/common/strings.js';
-import * as nls from '@vswork/core/nls.js';
-import { localize } from '@vswork/core/nls.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
+import { Dimension } from '@/vs/base/browser/dom.js';
+import { pushMany } from '@/vs/base/common/arrays.js';
+import { asPromise, CancelablePromise, createCancelablePromise } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { escapeRegExpCharacters } from '@/vs/base/common/strings.js';
+import * as nls from '@/vs/nls.js';
+import { localize } from '@/vs/nls.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorContributionCtor,
     EditorContributionInstantiation,
     EditorExtensionsRegistry,
     IEditorContributionDescription
-} from '@vswork/editor/browser/editorExtensions.js';
-import { ICodeEditorWidgetOptions } from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { IEditorOptions as ICodeEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { CursorChangeReason } from '@vswork/editor/common/cursorEvents.js';
-import { IEditorContribution, IEditorDecorationsCollection } from '@vswork/editor/common/editorCommon.js';
-import { IModelDeltaDecoration, ITextModel } from '@vswork/editor/common/model.js';
-import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { FindDecorations } from '@vswork/editor/contrib/find/browser/findDecorations.js';
-import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpr, IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { ITextEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { LogLevel } from '@vswork/platform/log/common/log.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { ICodeEditorWidgetOptions } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { IEditorOptions as ICodeEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { CursorChangeReason } from '@/vs/editor/common/cursorEvents.js';
+import { IEditorContribution, IEditorDecorationsCollection } from '@/vs/editor/common/editorCommon.js';
+import { IModelDeltaDecoration, ITextModel } from '@/vs/editor/common/model.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { FindDecorations } from '@/vs/editor/contrib/find/browser/findDecorations.js';
+import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr, IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { ITextEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { LogLevel } from '@/vs/platform/log/common/log.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { computeEditorAriaLabel } from '@/vs/workbench/browser/editor.js';
 import { IEditorConfiguration } from '@/vs/workbench/browser/parts/editor/textEditor.js';

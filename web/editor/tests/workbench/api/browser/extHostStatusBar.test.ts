@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { timeout } from '@vswork/core/common/async.js';
-import { Event } from '@vswork/core/common/event.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { Command } from '@vswork/editor/common/languages.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { Event } from '@/vs/base/common/event.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { Command } from '@/vs/editor/common/languages.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
 import sinon from 'sinon';
 
 import { MainThreadStatusBar } from '@/vs/workbench/api/browser/mainThreadStatusBar.js';

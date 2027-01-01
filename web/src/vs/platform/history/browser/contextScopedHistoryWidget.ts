@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isActiveElement } from '@vswork/core/browser/dom.js';
-import { IHistoryNavigationWidget } from '@vswork/core/browser/history.js';
-import { IContextViewProvider } from '@vswork/ui/base/contextview/contextview.js';
-import { FindInput, IFindInputOptions } from '@vswork/ui/base/findinput/findInput.js';
-import { IReplaceInputOptions, ReplaceInput } from '@vswork/ui/base/findinput/replaceInput.js';
-import { HistoryInputBox, IHistoryInputOptions } from '@vswork/ui/base/inputbox/inputBox.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
+import { isActiveElement } from '@/vs/base/browser/dom.js';
+import { IHistoryNavigationWidget } from '@/vs/base/browser/history.js';
+import { IContextViewProvider } from '@/ui/base/contextview/contextview.js';
+import { FindInput, IFindInputOptions } from '@/ui/base/findinput/findInput.js';
+import { IReplaceInputOptions, ReplaceInput } from '@/ui/base/findinput/replaceInput.js';
+import { HistoryInputBox, IHistoryInputOptions } from '@/ui/base/inputbox/inputBox.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
 
 import { ContextKeyExpr, IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
 import { KeybindingsRegistry, KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';

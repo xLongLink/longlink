@@ -3,42 +3,42 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { distinct } from '@vswork/core/common/arrays.js';
-import { Promises } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { getErrorMessage } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
+import { distinct } from '@/vs/base/common/arrays.js';
+import { Promises } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { getErrorMessage } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
 import {
     basename,
     isEqual,
     isEqualAuthority,
     joinPath,
     removeTrailingPathSeparator
-} from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
+} from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 import {
     ConfigurationScope,
     Extensions as ConfigurationExtensions,
     IConfigurationPropertySchema,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { IDialogService, IFileDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { IUserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IDialogService, IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 import {
     FolderLocationChangeReason,
     IResolvedFolderLocation,
     IWorkspaceFolderLocationService
-} from '@vswork/platform/workspace/common/folderLocations.js';
+} from '@/vs/platform/workspace/common/folderLocations.js';
 import {
     hasWorkspaceFileExtension,
     IAnyWorkspaceIdentifier,
@@ -51,18 +51,18 @@ import {
     WorkbenchState,
     WORKSPACE_EXTENSION,
     WORKSPACE_FILTER
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 import {
     IWorkspaceTrustEnablementService,
     IWorkspaceTrustManagementService
-} from '@vswork/platform/workspace/common/workspaceTrust.js';
+} from '@/vs/platform/workspace/common/workspaceTrust.js';
 import {
     IEnterWorkspaceResult,
     IStoredWorkspace,
     IWorkspaceFolderCreationData,
     IWorkspacesService,
     rewriteWorkspaceFileForNewLocation
-} from '@vswork/platform/workspaces/common/workspaces.js';
+} from '@/vs/platform/workspaces/common/workspaces.js';
 
 import { SaveReason } from '@/vs/workbench/common/editor.js';
 import {

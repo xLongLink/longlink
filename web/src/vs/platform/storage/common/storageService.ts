@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Promises } from '@vswork/core/common/async.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { joinPath } from '@vswork/core/common/resources.js';
-import { IStorage, Storage } from '@vswork/core/parts/storage/common/storage.js';
+import { Promises } from '@/vs/base/common/async.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { joinPath } from '@/vs/base/common/resources.js';
+import { IStorage, Storage } from '@/vs/base/parts/storage/common/storage.js';
 
 import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
 import { IRemoteService } from '@/vs/platform/ipc/common/services.js';

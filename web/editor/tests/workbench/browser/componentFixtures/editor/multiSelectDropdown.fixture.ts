@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { Button } from '@vswork/ui/base/button/button.js';
-import { Event } from '@vswork/core/common/event.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ActionWidgetService, IActionWidgetService } from '@vswork/platform/actionWidget/browser/actionWidget.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { Button } from '@/ui/base/button/button.js';
+import { Event } from '@/vs/base/common/event.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ActionWidgetService, IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
 import {
     IMultiSelectDropdownSection,
     MultiSelectDropdown
-} from '@vswork/platform/actionWidget/browser/multiSelectDropdown.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextViewService } from '@vswork/platform/contextview/browser/contextView.js';
-import { ContextViewService } from '@vswork/platform/contextview/browser/contextViewService.js';
-import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
-import { registerActionWidgetTestKeybindings } from '@vswork/platform/tests/actionWidget/browser/actionWidgetTestUtils.js';
-import { defaultButtonStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
+} from '@/vs/platform/actionWidget/browser/multiSelectDropdown.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { ContextViewService } from '@/vs/platform/contextview/browser/contextViewService.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { registerActionWidgetTestKeybindings } from '@web/editor/tests/platform/actionWidget/browser/actionWidgetTestUtils.js';
+import { defaultButtonStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 
 import {
     ComponentFixtureContext,

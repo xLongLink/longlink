@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Schemas } from '@vswork/core/common/network.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
 
 /**
  * Editor resolver id of the image preview. Kept identical to the view type of the image preview

@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Action, IAction, IActionRunner, Separator, SubmenuAction } from '@vswork/core/common/actions.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { EventMultiplexer } from '@vswork/core/common/event.js';
-import { ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
-import { Disposable, DisposableMap, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { IContextMenuProvider } from '@vswork/core/browser/contextmenu.js';
-import * as DOM from '@vswork/core/browser/dom.js';
+import { Action, IAction, IActionRunner, Separator, SubmenuAction } from '@/vs/base/common/actions.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { EventMultiplexer } from '@/vs/base/common/event.js';
+import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
+import { Disposable, DisposableMap, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { IContextMenuProvider } from '@/vs/base/browser/contextmenu.js';
+import * as DOM from '@/vs/base/browser/dom.js';
 import { ActionBar, ActionsOrientation, IActionViewItem, IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
 import { BaseActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
 import { AnchorAlignment, IContextViewCloseAnimation } from '@/ui/base/contextview/contextview.js';
 import { DropdownMenuActionViewItem } from '@/ui/base/dropdown/dropdownActionViewItem.js';
 import '@/ui/base/toolbar/toolbar.css';
-import * as nls from '@vswork/core/nls.js';
+import * as nls from '@/vs/nls.js';
 import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
 import { createInstantHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
 

@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { IListView } from '@vswork/ui/base/list/listView.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { ScrollEvent } from '@vswork/core/common/scrollable.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+import { IListView } from '@/ui/base/list/listView.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { ScrollEvent } from '@/vs/base/common/scrollable.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 import { CellFocusMode } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { NotebookCellAnchor } from '@/vs/workbench/contrib/notebook/browser/view/notebookCellAnchor.js';

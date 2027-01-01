@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
 import {
     AccessibleViewProviderId,
     AccessibleViewType,
     IAccessibleViewContentProvider,
     IAccessibleViewOptions
-} from '@vswork/platform/accessibility/browser/accessibleView.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpr, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
+} from '@/vs/platform/accessibility/browser/accessibleView.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import {
     ShellIntegrationStatus,
     TerminalSettingId,
     WindowsShellType
-} from '@vswork/platform/terminal/common/terminal.js';
+} from '@/vs/platform/terminal/common/terminal.js';
 import type { Terminal } from '@xterm/xterm';
 
 import { AppearanceCustomizationSettings } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';

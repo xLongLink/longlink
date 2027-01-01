@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
 
 import { RequestQueue } from '@/vs/platform/github/common/requestQueue.js';
 import { IRequestScheduler, schedulerDelay } from '@/vs/platform/github/common/scheduler.js';

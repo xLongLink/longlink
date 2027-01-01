@@ -17,12 +17,12 @@ import {
     onDidRegisterWindow,
     onDidUnregisterWindow,
     show
-} from '@vswork/core/browser/dom.js';
-import { Direction } from '@vswork/ui/base/grid/grid.js';
-import { CodeWindow } from '@vswork/core/browser/window.js';
-import { Disposable, DisposableMap, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { isMacintosh } from '@vswork/core/common/platform.js';
-import { LocalSelectionTransfer } from '@vswork/platform/dnd/browser/dnd.js';
+} from '@/vs/base/browser/dom.js';
+import { Direction } from '@/ui/base/grid/grid.js';
+import { CodeWindow } from '@/vs/base/browser/window.js';
+import { Disposable, DisposableMap, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
+import { LocalSelectionTransfer } from '@/vs/platform/dnd/browser/dnd.js';
 
 import { EditorInputCapabilities, IEditorIdentifier } from '@/vs/workbench/common/editor.js';
 import { DraggedEditorIdentifier } from '@/vs/workbench/browser/dnd.js';

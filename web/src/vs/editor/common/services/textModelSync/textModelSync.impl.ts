@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IntervalTimer } from '@vswork/core/common/async.js';
-import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IWebWorkerClient, IWebWorkerServer } from '@vswork/core/common/worker/webWorker.js';
+import { IntervalTimer } from '@/vs/base/common/async.js';
+import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IWebWorkerClient, IWebWorkerServer } from '@/vs/base/common/worker/webWorker.js';
 
 import { IPosition, Position } from '@/vs/editor/common/core/position.js';
 import { IRange, Range } from '@/vs/editor/common/core/range.js';

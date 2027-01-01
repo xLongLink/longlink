@@ -5,22 +5,22 @@
 
 import '@/vs/workbench/contrib/imageCarousel/browser/media/imageCarousel.css';
 import '@/vs/workbench/contrib/imageCarousel/common/imageCarouselConfiguration.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { ResourceSet } from '@vswork/core/common/map.js';
-import { getMediaMime } from '@vswork/core/common/mime.js';
-import { basename, dirname, extname } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { Action2, MenuId, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { ResourceSet } from '@/vs/base/common/map.js';
+import { getMediaMime } from '@/vs/base/common/mime.js';
+import { basename, dirname, extname } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
 import { ResourceContextKey } from '@/vs/workbench/common/contextkeys.js';

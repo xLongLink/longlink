@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { Dimension } from '@vswork/core/browser/dom.js';
-import { IBoundarySashes } from '@vswork/ui/base/sash/sash.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IConstructorSignature, IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetryUtils.js';
-import { NullHoverService } from '@vswork/platform/tests/hover/browser/nullHoverService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { MockKeybindingService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
-import { TestNotificationService } from '@vswork/platform/tests/notification/common/testNotificationService.js';
-import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { Dimension } from '@/vs/base/browser/dom.js';
+import { IBoundarySashes } from '@/ui/base/sash/sash.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IConstructorSignature, IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { NullHoverService } from '@web/editor/tests/platform/hover/browser/nullHoverService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { MockKeybindingService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
+import { TestNotificationService } from '@web/editor/tests/platform/notification/common/testNotificationService.js';
+import { TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { Composite, CompositeDescriptor, CompositeRegistry } from '@/vs/workbench/browser/composite.js';
 import { CompositePart } from '@/vs/workbench/browser/parts/compositePart.js';

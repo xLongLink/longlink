@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { assertNever } from '@vswork/core/common/assert.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { Event } from '@vswork/core/common/event.js';
-import * as json from '@vswork/core/common/json.js';
-import * as types from '@vswork/core/common/types.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
+import { assertNever } from '@/vs/base/common/assert.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { Event } from '@/vs/base/common/event.js';
+import * as json from '@/vs/base/common/json.js';
+import * as types from '@/vs/base/common/types.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
 
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import { IWorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';

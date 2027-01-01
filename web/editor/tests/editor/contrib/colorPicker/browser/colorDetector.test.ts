@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { Event } from '@vswork/core/common/event.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { Event } from '@/vs/base/common/event.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { Range } from '@/vs/editor/common/core/range.js';
 import { DocumentColorProvider } from '@/vs/editor/common/languages.js';

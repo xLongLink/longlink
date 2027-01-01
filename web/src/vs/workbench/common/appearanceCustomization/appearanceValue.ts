@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { localize } from '@vswork/core/nls.js';
-import { getIconRegistry } from '@vswork/platform/theme/common/iconRegistry.js';
+import { localize } from '@/vs/nls.js';
+import { getIconRegistry } from '@/vs/platform/theme/common/iconRegistry.js';
 
 export type AppearanceIconKind = 'default' | 'codicon' | 'emoji' | 'other';
 export type AppearanceColorKind = 'default' | 'ansi' | 'hex' | 'other';

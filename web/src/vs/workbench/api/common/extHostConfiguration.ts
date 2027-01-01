@@ -3,27 +3,27 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Barrier } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { deepClone, mixin } from '@vswork/core/common/objects.js';
-import { isObject } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { Barrier } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { deepClone, mixin } from '@/vs/base/common/objects.js';
+import { isObject } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
 import {
     ConfigurationTarget,
     IConfigurationChange,
     IConfigurationData,
     IConfigurationOverrides
-} from '@vswork/platform/configuration/common/configuration.js';
-import { Configuration, ConfigurationChangeEvent } from '@vswork/platform/configuration/common/configurationModels.js';
+} from '@/vs/platform/configuration/common/configuration.js';
+import { Configuration, ConfigurationChangeEvent } from '@/vs/platform/configuration/common/configurationModels.js';
 import {
     ConfigurationScope,
     OVERRIDE_PROPERTY_REGEX
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { ExtensionIdentifier, IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { Workspace } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { ExtensionIdentifier, IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { Workspace } from '@/vs/platform/workspace/common/workspace.js';
 import type * as vscode from 'vscode';
 
 import {

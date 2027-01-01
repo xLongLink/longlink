@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { Action2 } from '@vswork/platform/actions/common/actions.js';
-import { ContextKeyExpression, ContextKeyValue, IContext } from '@vswork/platform/contextkey/common/contextkey.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { Action2 } from '@/vs/platform/actions/common/actions.js';
+import { ContextKeyExpression, ContextKeyValue, IContext } from '@/vs/platform/contextkey/common/contextkey.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import { NEW_TAB_BUTTON_SETTING } from '@/vs/workbench/browser/parts/editor/newTabButton.js';
 import { IEditorCommandsContext } from '@/vs/workbench/common/editor.js';

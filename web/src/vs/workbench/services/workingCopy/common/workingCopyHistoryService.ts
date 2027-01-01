@@ -3,30 +3,30 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { distinct } from '@vswork/core/common/arrays.js';
-import { DeferredPromise, Limiter, RunOnceScheduler } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { indexOfPath, randomPath } from '@vswork/core/common/extpath.js';
-import { hash } from '@vswork/core/common/hash.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { dirname, extname, isEqual, joinPath } from '@vswork/core/common/resources.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { distinct } from '@/vs/base/common/arrays.js';
+import { DeferredPromise, Limiter, RunOnceScheduler } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { indexOfPath, randomPath } from '@/vs/base/common/extpath.js';
+import { hash } from '@/vs/base/common/hash.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { dirname, extname, isEqual, joinPath } from '@/vs/base/common/resources.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     FileOperationError,
     FileOperationResult,
     IFileService,
     IFileStatWithMetadata
-} from '@vswork/platform/files/common/files.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/platform/files/common/files.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import { SaveSource, SaveSourceRegistry } from '@/vs/workbench/common/editor.js';

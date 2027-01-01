@@ -13,8 +13,8 @@ import {
     getWindow,
     isAncestorOfActiveElement,
     isHTMLElement
-} from '@vswork/core/browser/dom.js';
-import { CenteredViewLayout, CenteredViewState } from '@vswork/ui/base/centered/centeredViewLayout.js';
+} from '@/vs/base/browser/dom.js';
+import { CenteredViewLayout, CenteredViewState } from '@/ui/base/centered/centeredViewLayout.js';
 import {
     createSerializedGrid,
     Direction,
@@ -31,32 +31,32 @@ import {
     orthogonal,
     SerializableGrid,
     Sizing
-} from '@vswork/ui/base/grid/grid.js';
-import { IBoundarySashes } from '@vswork/ui/base/sash/sash.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { coalesce, distinct } from '@vswork/core/common/arrays.js';
-import { asPromise, DeferredPromise, Promises } from '@vswork/core/common/async.js';
-import { Color } from '@vswork/core/common/color.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event, PauseableEmitter, Relay } from '@vswork/core/common/event.js';
-import { DisposableStore, dispose, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { assertType, DeepPartial } from '@vswork/core/common/types.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
+} from '@/ui/base/grid/grid.js';
+import { IBoundarySashes } from '@/ui/base/sash/sash.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { coalesce, distinct } from '@/vs/base/common/arrays.js';
+import { asPromise, DeferredPromise, Promises } from '@/vs/base/common/async.js';
+import { Color } from '@/vs/base/common/color.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event, PauseableEmitter, Relay } from '@/vs/base/common/event.js';
+import { DisposableStore, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { assertType, DeepPartial } from '@/vs/base/common/types.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
+} from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
 import {
     IStorageService,
     IStorageValueChangeEvent,
     StorageScope,
     StorageTarget
-} from '@vswork/platform/storage/common/storage.js';
-import { contrastBorder, editorBackground } from '@vswork/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/storage/common/storage.js';
+import { contrastBorder, editorBackground } from '@/vs/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import {
     EditorAreaFocusContext,

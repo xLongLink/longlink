@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { UriComponents } from '@vswork/core/common/uri.js';
+import { UriComponents } from '@/vs/base/common/uri.js';
 
 import {
     ISerializableEnvironmentVariableCollection,

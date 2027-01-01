@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $ } from '@vswork/core/browser/dom.js';
-import { CompareResult } from '@vswork/core/common/arrays.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { IObservable, IReader } from '@vswork/core/common/observable.js';
-import { ICodeEditor, IViewZoneChangeAccessor } from '@vswork/editor/browser/editorBrowser.js';
+import { $ } from '@/vs/base/browser/dom.js';
+import { CompareResult } from '@/vs/base/common/arrays.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { IObservable, IReader } from '@/vs/base/common/observable.js';
+import { ICodeEditor, IViewZoneChangeAccessor } from '@/vs/editor/browser/editorBrowser.js';
 
 import { MergeEditorLineRange } from '@/vs/workbench/contrib/mergeEditor/browser/model/lineRange.js';
 import { DetailedLineRangeMapping } from '@/vs/workbench/contrib/mergeEditor/browser/model/mapping.js';

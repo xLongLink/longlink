@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { IContextMenuDelegate } from '@vswork/core/browser/contextmenu.js';
-import { $, append, ModifierKeyEmitter } from '@vswork/core/browser/dom.js';
-import { Menu, unthemedMenuStyles } from '@vswork/ui/base/menu/menu.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Separator, toAction } from '@vswork/core/common/actions.js';
-import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { Event } from '@vswork/core/common/event.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { isLinux, isWindows } from '@vswork/core/common/platform.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { IContextMenuDelegate } from '@/vs/base/browser/contextmenu.js';
+import { $, append, ModifierKeyEmitter } from '@/vs/base/browser/dom.js';
+import { Menu, unthemedMenuStyles } from '@/ui/base/menu/menu.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Separator, toAction } from '@/vs/base/common/actions.js';
+import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { Event } from '@/vs/base/common/event.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isLinux, isWindows } from '@/vs/base/common/platform.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
 import {

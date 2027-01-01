@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ThrottledDelayer } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { getCodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { ServicesAccessor } from '@vswork/editor/browser/editorExtensions.js';
-import { EditorContextKeys } from '@vswork/editor/common/editorContextKeys.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
+import { ThrottledDelayer } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { getCodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
 
 import {
     IWorkbenchContribution,

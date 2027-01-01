@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { $, append, getWindow } from '@vswork/core/browser/dom.js';
-import { cloneGlobalStylesheets, createStyleSheet } from '@vswork/core/browser/domStylesheets.js';
-import { timeout } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { ISizeService } from '@vswork/platform/theme/common/sizeService.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { $, append, getWindow } from '@/vs/base/browser/dom.js';
+import { cloneGlobalStylesheets, createStyleSheet } from '@/vs/base/browser/domStylesheets.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { ISizeService } from '@/vs/platform/theme/common/sizeService.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { OverlayWebview } from '@/vs/workbench/contrib/webview/browser/overlayWebview.js';
 import { IWebviewService } from '@/vs/workbench/contrib/webview/browser/webview.js';
@@ -22,7 +22,7 @@ import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/
 import '@/vs/workbench/browser/media/style.css';
 import '@/vs/workbench/browser/media/floatingPanels.css';
 import '@/vs/workbench/contrib/modernUI/browser/media/editorBorder.css';
-import { registerTestIframe } from '@vswork/core/tests/browser/testWindow.js';
+import { registerTestIframe } from '@web/editor/tests/core/browser/testWindow.js';
 
 suite('OverlayWebview', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

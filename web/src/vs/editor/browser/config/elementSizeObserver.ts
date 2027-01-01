@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getWindow, scheduleAtNextAnimationFrame } from '@vswork/core/browser/dom.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { getWindow, scheduleAtNextAnimationFrame } from '@/vs/base/browser/dom.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 
 import { IDimension } from '@/vs/editor/common/core/2d/dimension.js';
 

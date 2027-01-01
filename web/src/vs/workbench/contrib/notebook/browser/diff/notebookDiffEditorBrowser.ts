@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IMouseWheelEvent } from '@vswork/core/browser/mouseEvent.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Event } from '@vswork/core/common/event.js';
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { IObservable } from '@vswork/core/common/observable.js';
-import { localize } from '@vswork/core/nls.js';
-import { CodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { DiffEditorWidget } from '@vswork/editor/browser/widget/diffEditor/diffEditorWidget.js';
-import { BareFontInfo } from '@vswork/editor/common/config/fontInfo.js';
-import { WorkbenchToolBar } from '@vswork/platform/actions/browser/toolbar.js';
-import { RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
+import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Event } from '@/vs/base/common/event.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { IObservable } from '@/vs/base/common/observable.js';
+import { localize } from '@/vs/nls.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { DiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
+import { BareFontInfo } from '@/vs/editor/common/config/fontInfo.js';
+import { WorkbenchToolBar } from '@/vs/platform/actions/browser/toolbar.js';
+import { RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
 
 import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {

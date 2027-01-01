@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
 
 import { CursorColumns } from '@/vs/editor/common/core/cursorColumns.js';
 import { BracketKind } from '@/vs/editor/common/languages/supports/languageBracketsConfiguration.js';

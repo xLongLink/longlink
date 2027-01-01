@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asArray } from '@vswork/core/common/arrays.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { illegalArgument } from '@vswork/core/common/errors.js';
-import { IRelativePattern } from '@vswork/core/common/glob.js';
-import { nextCharLength } from '@vswork/core/common/strings.js';
-import { hasKey, isNumber, isObject, isString, isStringArray } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { TextEditorSelectionSource } from '@vswork/platform/editor/common/editor.js';
-import { ExtensionIdentifier, IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { FileSystemProviderErrorCode, markAsFileSystemProviderError } from '@vswork/platform/files/common/files.js';
-import { RemoteAuthorityResolverErrorCode } from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
+import { asArray } from '@/vs/base/common/arrays.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { illegalArgument } from '@/vs/base/common/errors.js';
+import { IRelativePattern } from '@/vs/base/common/glob.js';
+import { nextCharLength } from '@/vs/base/common/strings.js';
+import { hasKey, isNumber, isObject, isString, isStringArray } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { TextEditorSelectionSource } from '@/vs/platform/editor/common/editor.js';
+import { ExtensionIdentifier, IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { FileSystemProviderErrorCode, markAsFileSystemProviderError } from '@/vs/platform/files/common/files.js';
+import { RemoteAuthorityResolverErrorCode } from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
 import type * as vscode from 'vscode';
 
 import { IRelativePatternDto } from '@/vs/workbench/api/common/extHost.protocol.js';
@@ -30,7 +30,7 @@ import { TextEdit } from '@/vs/workbench/api/common/extHostTypes/textEdit.js';
 import { WorkspaceEdit } from '@/vs/workbench/api/common/extHostTypes/workspaceEdit.js';
 
 export { CodeActionKind } from '@/vs/workbench/api/common/extHostTypes/codeActionKind.js';
-export { ViewColumn } from '@vswork/platform/editor/common/editor.js';
+export { ViewColumn } from '@/vs/platform/editor/common/editor.js';
 export {
     Diagnostic,
     DiagnosticRelatedInformation,

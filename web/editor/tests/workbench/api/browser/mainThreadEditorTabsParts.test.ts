@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { registerWindow } from '@vswork/core/browser/dom.js';
-import { ensureCodeWindow, mainWindow } from '@vswork/core/browser/window.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { MockScopableContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
+import { registerWindow } from '@/vs/base/browser/dom.js';
+import { ensureCodeWindow, mainWindow } from '@/vs/base/browser/window.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { MockScopableContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 
 import { MainThreadEditorTabs } from '@/vs/workbench/api/browser/mainThreadEditorTabs.js';
 import { IEditorTabGroupDto, TabOperation } from '@/vs/workbench/api/common/extHost.protocol.js';

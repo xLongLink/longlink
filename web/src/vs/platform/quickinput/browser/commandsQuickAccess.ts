@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@vswork/core/common/actions.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { toErrorMessage } from '@vswork/core/common/errorMessage.js';
-import { isCancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { IMatch, matchesBaseContiguousSubString, matchesWords, or } from '@vswork/core/common/filters.js';
-import { createSingleCallFunction } from '@vswork/core/common/functional.js';
-import { Disposable, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { LRUCache } from '@vswork/core/common/map.js';
+import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@/vs/base/common/actions.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
+import { isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IMatch, matchesBaseContiguousSubString, matchesWords, or } from '@/vs/base/common/filters.js';
+import { createSingleCallFunction } from '@/vs/base/common/functional.js';
+import { Disposable, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { LRUCache } from '@/vs/base/common/map.js';
 import {
     NormalizedTfIdfScore,
     normalizeTfIdfScores,
     TfIdfCalculator,
     TfIdfDocument
-} from '@vswork/core/common/tfIdf.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
+} from '@/vs/base/common/tfIdf.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
 
 import { ILocalizedString } from '@/vs/platform/action/common/action.js';
 import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';

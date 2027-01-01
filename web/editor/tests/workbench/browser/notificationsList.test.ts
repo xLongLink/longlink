@@ -5,21 +5,21 @@
 
 import assert from 'assert';
 
-import { Dimension, getWindow } from '@vswork/core/browser/dom.js';
-import { Action, ActionRunner } from '@vswork/core/common/actions.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ConfigurationTarget, IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { NotificationsFilter, Severity } from '@vswork/platform/notification/common/notification.js';
-import { legacyExtensionLinkParsing } from '@vswork/platform/notification/common/notificationLegacy.js';
-import { NotificationText } from '@vswork/platform/notification/common/notificationMessage.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { MockKeybindingService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
+import { Dimension, getWindow } from '@/vs/base/browser/dom.js';
+import { Action, ActionRunner } from '@/vs/base/common/actions.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { NotificationsFilter, Severity } from '@/vs/platform/notification/common/notification.js';
+import { legacyExtensionLinkParsing } from '@/vs/platform/notification/common/notificationLegacy.js';
+import { NotificationText } from '@/vs/platform/notification/common/notificationMessage.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { MockKeybindingService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 
 import { ConfigureNotificationsPositionAction } from '@/vs/workbench/browser/parts/notifications/notificationsActions.js';
 import { NotificationsCenter } from '@/vs/workbench/browser/parts/notifications/notificationsCenter.js';

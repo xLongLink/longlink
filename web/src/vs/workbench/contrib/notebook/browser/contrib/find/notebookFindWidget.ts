@@ -3,28 +3,28 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { IKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { alert as alertFn } from '@vswork/ui/base/aria/aria.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Lazy } from '@vswork/core/common/lazy.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import * as strings from '@vswork/core/common/strings.js';
-import { localize } from '@vswork/core/nls.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { FindMatch } from '@vswork/editor/common/model.js';
-import { CONTEXT_FIND_WIDGET_VISIBLE, MATCHES_LIMIT } from '@vswork/editor/contrib/find/browser/findModel.js';
-import { FindReplaceState } from '@vswork/editor/contrib/find/browser/findState.js';
-import { NLS_MATCHES_LOCATION, NLS_NO_RESULTS } from '@vswork/editor/contrib/find/browser/findWidget.js';
-import { FindWidgetSearchHistory } from '@vswork/editor/contrib/find/browser/findWidgetSearchHistory.js';
-import { ReplaceWidgetHistory } from '@vswork/editor/contrib/find/browser/replaceWidgetHistory.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService, IContextViewService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { alert as alertFn } from '@/ui/base/aria/aria.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import * as strings from '@/vs/base/common/strings.js';
+import { localize } from '@/vs/nls.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { FindMatch } from '@/vs/editor/common/model.js';
+import { CONTEXT_FIND_WIDGET_VISIBLE, MATCHES_LIMIT } from '@/vs/editor/contrib/find/browser/findModel.js';
+import { FindReplaceState } from '@/vs/editor/contrib/find/browser/findState.js';
+import { NLS_MATCHES_LOCATION, NLS_NO_RESULTS } from '@/vs/editor/contrib/find/browser/findWidget.js';
+import { FindWidgetSearchHistory } from '@/vs/editor/contrib/find/browser/findWidgetSearchHistory.js';
+import { ReplaceWidgetHistory } from '@/vs/editor/contrib/find/browser/replaceWidgetHistory.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
 
 import { INotebookFindScope } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import { KEYBINDING_CONTEXT_NOTEBOOK_FIND_WIDGET_FOCUSED } from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';

@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { IURITransformer } from '@vswork/core/common/uriIpc.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { IURITransformer } from '@/vs/base/common/uriIpc.js';
 import type * as vscode from 'vscode';
 
 import {

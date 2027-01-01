@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { localize } from '@vswork/core/nls.js';
-import { IBulkEditService, ResourceEdit, ResourceTextEdit } from '@vswork/editor/browser/services/bulkEditService.js';
-import { IPosition, Position } from '@vswork/editor/common/core/position.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { PLAINTEXT_LANGUAGE_ID } from '@vswork/editor/common/languages/modesRegistry.js';
-import { EndOfLinePreference, IReadonlyTextBuffer } from '@vswork/editor/common/model.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
+import { localize } from '@/vs/nls.js';
+import { IBulkEditService, ResourceEdit, ResourceTextEdit } from '@/vs/editor/browser/services/bulkEditService.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
+import { EndOfLinePreference, IReadonlyTextBuffer } from '@/vs/editor/common/model.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
 
 import { ResourceNotebookCellEdit } from '@/vs/workbench/contrib/bulkEdit/browser/bulkCellEdits.js';
 import { cloneNotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';

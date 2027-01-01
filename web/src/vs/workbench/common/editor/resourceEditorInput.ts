@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { dirname, isEqual } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { isConfigured } from '@vswork/platform/configuration/common/configuration.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { dirname, isEqual } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { isConfigured } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ByteSize,
     getLargeFileConfirmationLimit,
     IFileReadLimits,
     IFileService
-} from '@vswork/platform/files/common/files.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
+} from '@/vs/platform/files/common/files.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
 
 import { ICustomEditorLabelService } from '@/vs/workbench/services/editor/common/customEditorLabelService.js';
 import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';

@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as cssJs from '@vswork/core/browser/cssValue.js';
-import * as dom from '@vswork/core/browser/dom.js';
-import * as domStylesheetsJs from '@vswork/core/browser/domStylesheets.js';
-import { DomEmitter } from '@vswork/core/browser/event.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { EventType as GestureEventType, Gesture } from '@vswork/core/browser/touch.js';
-import { renderLabelWithIcons } from '@vswork/ui/base/iconLabel/iconLabels.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IdGenerator } from '@vswork/core/common/idGenerator.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { parseLinkedText } from '@vswork/core/common/linkedText.js';
-import { URI } from '@vswork/core/common/uri.js';
+import * as cssJs from '@/vs/base/browser/cssValue.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import * as domStylesheetsJs from '@/vs/base/browser/domStylesheets.js';
+import { DomEmitter } from '@/vs/base/browser/event.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { EventType as GestureEventType, Gesture } from '@/vs/base/browser/touch.js';
+import { renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IdGenerator } from '@/vs/base/common/idGenerator.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { parseLinkedText } from '@/vs/base/common/linkedText.js';
+import { URI } from '@/vs/base/common/uri.js';
 import '@/vs/platform/quickinput/browser/media/quickInput.css';
-import { IAction } from '@vswork/core/common/actions.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
 
 import { IQuickInputButton } from '@/vs/platform/quickinput/common/quickInput.js';
 

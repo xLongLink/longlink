@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
 
 import { ApiPaginationOptions, ApiRequestOptions } from '@/vs/platform/github/common/client/request.js';
 import { numberSegment, repositoryPath, withQuery } from '@/vs/platform/github/common/client/routing.js';

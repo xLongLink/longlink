@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { isWindows } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ModelService } from '@vswork/editor/common/services/modelService.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
-import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ModelService } from '@/vs/editor/common/services/modelService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { MockContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
+import { TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
 import { NotebookEditorWidgetService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorServiceImpl.js';

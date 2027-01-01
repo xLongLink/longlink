@@ -5,20 +5,20 @@
 
 import assert from 'assert';
 
-import { timeout } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { autorun } from '@vswork/core/common/observable.js';
-import { isEqualOrParent } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock, upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IConfigurationChangeEvent } from '@vswork/platform/configuration/common/configuration.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { StorageScope, StorageTarget, WillSaveStateReason } from '@vswork/platform/storage/common/storage.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { autorun } from '@/vs/base/common/observable.js';
+import { isEqualOrParent } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock, upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IConfigurationChangeEvent } from '@/vs/platform/configuration/common/configuration.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { StorageScope, StorageTarget, WillSaveStateReason } from '@/vs/platform/storage/common/storage.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { MockContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { SCMMenus } from '@/vs/workbench/contrib/scm/browser/menus.js';
 import { SCMViewService } from '@/vs/workbench/contrib/scm/browser/scmViewService.js';

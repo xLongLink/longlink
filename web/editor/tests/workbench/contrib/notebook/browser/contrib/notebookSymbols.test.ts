@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { IReference } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IResolvedTextEditorModel, ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { IOutlineModelService, OutlineModel } from '@vswork/editor/contrib/documentSymbols/browser/outlineModel.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { IReference } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { IOutlineModelService, OutlineModel } from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
 
 import { ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { NotebookOutlineEntryFactory } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineEntryFactory.js';

@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getActiveElement } from '@vswork/core/browser/dom.js';
-import { List } from '@vswork/ui/base/list/listWidget.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IListService } from '@vswork/platform/list/browser/listService.js';
+import { getActiveElement } from '@/vs/base/browser/dom.js';
+import { List } from '@/ui/base/list/listWidget.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IListService } from '@/vs/platform/list/browser/listService.js';
 
 import {
     IEditorCommandsContext,

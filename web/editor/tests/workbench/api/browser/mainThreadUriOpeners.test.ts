@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock, upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { TestNotificationService } from '@vswork/platform/tests/notification/common/testNotificationService.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock, upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { TestNotificationService } from '@web/editor/tests/platform/notification/common/testNotificationService.js';
 
 import { MainThreadUriOpeners } from '@/vs/workbench/api/browser/mainThreadUriOpeners.js';
 import { ExtHostUriOpenersShape } from '@/vs/workbench/api/common/extHost.protocol.js';

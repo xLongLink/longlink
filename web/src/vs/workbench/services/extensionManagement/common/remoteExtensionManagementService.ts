@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI } from '@vswork/core/common/uri.js';
-import { IChannel } from '@vswork/core/parts/ipc/common/ipc.js';
-import { IAllowedExtensionsService } from '@vswork/platform/extensionManagement/common/extensionManagement.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { IUserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IChannel } from '@/vs/base/parts/ipc/common/ipc.js';
+import { IAllowedExtensionsService } from '@/vs/platform/extensionManagement/common/extensionManagement.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 
 import { IRemoteUserDataProfilesService } from '@/vs/workbench/services/userDataProfile/common/remoteUserDataProfiles.js';
 import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';

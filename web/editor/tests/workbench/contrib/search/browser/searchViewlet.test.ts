@@ -4,19 +4,19 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ILanguageConfigurationService } from '@vswork/editor/common/languages/languageConfigurationRegistry.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { TestLanguageConfigurationService } from '@vswork/editor/tests/common/modes/testLanguageConfigurationService.js';
-import { FileService } from '@vswork/platform/files/common/fileService.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { ILogService, NullLogService } from '@vswork/platform/log/common/log.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { TestWorkspace } from '@vswork/platform/tests/workspace/common/testWorkspace.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentityService.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { TestLanguageConfigurationService } from '@web/editor/tests/editor/common/modes/testLanguageConfigurationService.js';
+import { FileService } from '@/vs/platform/files/common/fileService.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { TestWorkspace } from '@web/editor/tests/platform/workspace/common/testWorkspace.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
 import { NotebookCompatibleFileMatch } from '@/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModel.js';

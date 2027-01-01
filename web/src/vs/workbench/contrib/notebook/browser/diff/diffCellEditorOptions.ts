@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDiffEditorConstructionOptions } from '@vswork/editor/browser/editorBrowser.js';
-import { IEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
+import { IDiffEditorConstructionOptions } from '@/vs/editor/browser/editorBrowser.js';
+import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
 
 /**
  * Do not leave at 12, when at 12 and we have whitespace and only one line,

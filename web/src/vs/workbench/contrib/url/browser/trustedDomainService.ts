@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { WindowIdleValue } from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IStorageService, StorageScope } from '@vswork/platform/storage/common/storage.js';
-import { isURLDomainTrusted } from '@vswork/platform/url/common/trustedDomains.js';
+import { WindowIdleValue } from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IStorageService, StorageScope } from '@/vs/platform/storage/common/storage.js';
+import { isURLDomainTrusted } from '@/vs/platform/url/common/trustedDomains.js';
 
 import { ITrustedDomainService } from '@/vs/workbench/contrib/url/common/trustedDomainService.js';
 import { readStaticTrustedDomains, TRUSTED_DOMAINS_STORAGE_KEY } from '@/vs/workbench/contrib/url/browser/trustedDomains.js';

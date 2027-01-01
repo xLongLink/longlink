@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { CharCode } from '@vswork/core/common/charCode.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import * as platform from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import * as platform from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import { EditOperation } from '@/vs/editor/common/core/editOperation.js';
 import { Range } from '@/vs/editor/common/core/range.js';

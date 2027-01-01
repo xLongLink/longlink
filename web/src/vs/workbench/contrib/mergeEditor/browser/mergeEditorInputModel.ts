@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { assertFn } from '@vswork/core/common/assert.js';
-import { BugIndicatingError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { DisposableStore, IDisposable, IReference } from '@vswork/core/common/lifecycle.js';
-import { derived, IObservable, observableFromEvent, observableValue } from '@vswork/core/common/observable.js';
-import { basename } from '@vswork/core/common/resources.js';
-import Severity from '@vswork/core/common/severity.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { IResolvedTextEditorModel, ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { ConfirmResult, IDialogService, IPromptButton } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+import { assertFn } from '@/vs/base/common/assert.js';
+import { BugIndicatingError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { DisposableStore, IDisposable, IReference } from '@/vs/base/common/lifecycle.js';
+import { derived, IObservable, observableFromEvent, observableValue } from '@/vs/base/common/observable.js';
+import { basename } from '@/vs/base/common/resources.js';
+import Severity from '@/vs/base/common/severity.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { ConfirmResult, IDialogService, IPromptButton } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import { IRevertOptions, SaveSourceRegistry } from '@/vs/workbench/common/editor.js';
 import { EditorModel } from '@/vs/workbench/common/editor/editorModel.js';

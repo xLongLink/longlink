@@ -10,16 +10,16 @@ import {
     isEditableElement,
     onDidRegisterWindow,
     trackFocus
-} from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Emitter, Event, PauseableEmitter } from '@vswork/core/common/event.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { MarshalledId } from '@vswork/core/common/marshallingIds.js';
-import { cloneAndChange, equals } from '@vswork/core/common/objects.js';
-import { TernarySearchTree } from '@vswork/core/common/ternarySearchTree.js';
-import { isUriComponents, URI, UriComponents } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
+} from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Emitter, Event, PauseableEmitter } from '@/vs/base/common/event.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
+import { cloneAndChange, equals } from '@/vs/base/common/objects.js';
+import { TernarySearchTree } from '@/vs/base/common/ternarySearchTree.js';
+import { isUriComponents, URI, UriComponents } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
 
 import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
 import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';

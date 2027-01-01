@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { bufferToStream, VSBuffer } from '@vswork/core/common/buffer.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { AsyncReferenceCollection, IReference, ReferenceCollection } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { createDecorator, IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { bufferToStream, VSBuffer } from '@/vs/base/common/buffer.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { AsyncReferenceCollection, IReference, ReferenceCollection } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { createDecorator, IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';

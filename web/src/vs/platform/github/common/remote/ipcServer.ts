@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { CancellationError, isCancellationError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { CancellationError, isCancellationError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
 import {
     Disposable,
     DisposableMap,
@@ -14,8 +14,8 @@ import {
     IReference,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { ChannelServer, IChannel, IPCServer, IServerChannel } from '@vswork/core/parts/ipc/common/ipc.js';
+} from '@/vs/base/common/lifecycle.js';
+import { ChannelServer, IChannel, IPCServer, IServerChannel } from '@/vs/base/parts/ipc/common/ipc.js';
 
 import { parse, SchemaError } from '@/vs/platform/github/common/client/schema.js';
 import { withGitHubCredentialDeadline } from '@/vs/platform/github/common/githubCredentialService.js';

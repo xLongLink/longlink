@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancelablePromise, createCancelablePromise, TimeoutTimer } from '@vswork/core/common/async.js';
-import { RGBA } from '@vswork/core/common/color.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import { noBreakWhitespace } from '@vswork/core/common/strings.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { CancelablePromise, createCancelablePromise, TimeoutTimer } from '@/vs/base/common/async.js';
+import { RGBA } from '@/vs/base/common/color.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { noBreakWhitespace } from '@/vs/base/common/strings.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { DynamicCssRules } from '@/vs/editor/browser/editorDom.js';

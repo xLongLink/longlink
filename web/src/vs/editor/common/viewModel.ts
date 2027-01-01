@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as arrays from '@vswork/core/common/arrays.js';
-import { IScrollPosition, Scrollable } from '@vswork/core/common/scrollable.js';
-import * as strings from '@vswork/core/common/strings.js';
+import * as arrays from '@/vs/base/common/arrays.js';
+import { IScrollPosition, Scrollable } from '@/vs/base/common/scrollable.js';
+import * as strings from '@/vs/base/common/strings.js';
 
 import { EditorOption, FindComputedEditorOptionValueById } from '@/vs/editor/common/config/editorOptions.js';
 import { ICoordinatesConverter } from '@/vs/editor/common/coordinatesConverter.js';

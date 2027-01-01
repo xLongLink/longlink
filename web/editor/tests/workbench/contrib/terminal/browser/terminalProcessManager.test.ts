@@ -5,25 +5,25 @@
 
 import { deepStrictEqual, ok, strictEqual } from 'assert';
 
-import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { encodeHex, VSBuffer } from '@vswork/core/common/buffer.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { getCaseInsensitive } from '@vswork/core/common/objects.js';
-import { type IProcessEnvironment, isWindows, OperatingSystem } from '@vswork/core/common/platform.js';
-import { hasKey } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock, upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { encodeHex, VSBuffer } from '@/vs/base/common/buffer.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { getCaseInsensitive } from '@/vs/base/common/objects.js';
+import { type IProcessEnvironment, isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
+import { hasKey } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock, upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     type IConfigurationChangeEvent,
     IConfigurationService
-} from '@vswork/platform/configuration/common/configuration.js';
-import { IRemoteAgentEnvironment } from '@vswork/platform/remote/common/remoteAgentEnvironment.js';
+} from '@/vs/platform/configuration/common/configuration.js';
+import { IRemoteAgentEnvironment } from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
 import {
     EnvironmentVariableMutatorType,
     type IEnvironmentVariableCollection
-} from '@vswork/platform/terminal/common/environmentVariable.js';
+} from '@/vs/platform/terminal/common/environmentVariable.js';
 import {
     type IProcessPropertyMap,
     type IProcessReadyEvent,
@@ -33,9 +33,9 @@ import {
     type ITerminalProcessOptions,
     ProcessPropertyType,
     TitleEventSource
-} from '@vswork/platform/terminal/common/terminal.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { IWorkspaceTrustManagementService } from '@vswork/platform/workspace/common/workspaceTrust.js';
+} from '@/vs/platform/terminal/common/terminal.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { IWorkspaceTrustManagementService } from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import { RemotePty } from '@/vs/workbench/contrib/terminal/browser/remotePty.js';
 import { ITerminalInstanceService, ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';

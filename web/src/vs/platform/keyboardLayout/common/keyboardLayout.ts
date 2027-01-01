@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { ScanCode, ScanCodeUtils } from '@vswork/core/common/keyCodes.js';
+import { Event } from '@/vs/base/common/event.js';
+import { ScanCode, ScanCodeUtils } from '@/vs/base/common/keyCodes.js';
 
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import { IKeyboardEvent } from '@/vs/platform/keybinding/common/keybinding.js';

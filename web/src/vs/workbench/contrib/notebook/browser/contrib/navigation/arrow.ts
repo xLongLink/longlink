@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { timeout } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { EditorExtensionsRegistry } from '@vswork/editor/browser/editorExtensions.js';
-import { EditorContextKeys } from '@vswork/editor/common/editorContextKeys.js';
-import { CONTEXT_ACCESSIBILITY_MODE_ENABLED } from '@vswork/platform/accessibility/common/accessibility.js';
-import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { EditorExtensionsRegistry } from '@/vs/editor/browser/editorExtensions.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { CONTEXT_ACCESSIBILITY_MODE_ENABLED } from '@/vs/platform/accessibility/common/accessibility.js';
+import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
 import {
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { InputFocusedContextKey, IsWindowsContext } from '@vswork/platform/contextkey/common/contextkeys.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { InputFocusedContextKey, IsWindowsContext } from '@/vs/platform/contextkey/common/contextkeys.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import {
     CellKind,

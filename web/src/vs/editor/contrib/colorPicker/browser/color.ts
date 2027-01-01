@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { illegalArgument, onUnexpectedExternalError } from '@vswork/core/common/errors.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { illegalArgument, onUnexpectedExternalError } from '@/vs/base/common/errors.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 
 import { ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
 import { IRange } from '@/vs/editor/common/core/range.js';

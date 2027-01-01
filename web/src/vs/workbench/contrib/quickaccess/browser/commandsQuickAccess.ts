@@ -3,37 +3,37 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isFirefox } from '@vswork/core/browser/browser.js';
-import { asPromise, raceTimeout } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { stripIcons } from '@vswork/core/common/iconLabels.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Language } from '@vswork/core/common/platform.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { IEditor } from '@vswork/editor/common/editorCommon.js';
-import { AbstractEditorCommandsQuickAccessProvider } from '@vswork/editor/contrib/quickAccess/browser/commandsQuickAccess.js';
-import { isLocalizedString } from '@vswork/platform/action/common/action.js';
-import { Action2, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { getEnabledMenuItems } from '@vswork/platform/actions/common/menuService.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
+import { isFirefox } from '@/vs/base/browser/browser.js';
+import { asPromise, raceTimeout } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { stripIcons } from '@/vs/base/common/iconLabels.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Language } from '@/vs/base/common/platform.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { IEditor } from '@/vs/editor/common/editorCommon.js';
+import { AbstractEditorCommandsQuickAccessProvider } from '@/vs/editor/contrib/quickAccess/browser/commandsQuickAccess.js';
+import { isLocalizedString } from '@/vs/platform/action/common/action.js';
+import { Action2, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { getEnabledMenuItems } from '@/vs/platform/actions/common/menuService.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@vswork/platform/configuration/common/configuration.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { CommandsHistory, ICommandQuickPick } from '@vswork/platform/quickinput/browser/commandsQuickAccess.js';
-import { TriggerAction } from '@vswork/platform/quickinput/browser/pickerQuickAccess.js';
-import { DefaultQuickAccessFilterValue } from '@vswork/platform/quickinput/common/quickAccess.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+} from '@/vs/platform/configuration/common/configuration.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { CommandsHistory, ICommandQuickPick } from '@/vs/platform/quickinput/browser/commandsQuickAccess.js';
+import { TriggerAction } from '@/vs/platform/quickinput/browser/pickerQuickAccess.js';
+import { DefaultQuickAccessFilterValue } from '@/vs/platform/quickinput/common/quickAccess.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import { IWorkbenchQuickAccessConfiguration } from '@/vs/workbench/browser/quickaccess.js';
 import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';

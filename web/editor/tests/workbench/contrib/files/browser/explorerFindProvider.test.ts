@@ -9,25 +9,25 @@ import {
     IIdentityProvider,
     IKeyboardNavigationLabelProvider,
     IListVirtualDelegate
-} from '@vswork/ui/base/list/list.js';
-import { IListAccessibilityProvider } from '@vswork/ui/base/list/listWidget.js';
-import { TreeFindMatchType, TreeFindMode } from '@vswork/ui/base/tree/abstractTree.js';
-import { ITreeCompressionDelegate } from '@vswork/ui/base/tree/asyncDataTree.js';
-import { ICompressedTreeNode } from '@vswork/ui/base/tree/compressedObjectTreeModel.js';
-import { ICompressibleTreeRenderer } from '@vswork/ui/base/tree/objectTree.js';
-import { IAsyncDataSource, ITreeFilter, ITreeNode, TreeFilterResult } from '@vswork/ui/base/tree/tree.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { FuzzyScore } from '@vswork/core/common/filters.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { basename } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+} from '@/ui/base/list/list.js';
+import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
+import { TreeFindMatchType, TreeFindMode } from '@/ui/base/tree/abstractTree.js';
+import { ITreeCompressionDelegate } from '@/ui/base/tree/asyncDataTree.js';
+import { ICompressedTreeNode } from '@/ui/base/tree/compressedObjectTreeModel.js';
+import { ICompressibleTreeRenderer } from '@/ui/base/tree/objectTree.js';
+import { IAsyncDataSource, ITreeFilter, ITreeNode, TreeFilterResult } from '@/ui/base/tree/tree.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { FuzzyScore } from '@/vs/base/common/filters.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { basename } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     IWorkbenchCompressibleAsyncDataTreeOptions,
     WorkbenchCompressibleAsyncDataTree
-} from '@vswork/platform/list/browser/listService.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+} from '@/vs/platform/list/browser/listService.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
 import { ExplorerFindProvider, FilesFilter } from '@/vs/workbench/contrib/files/browser/views/explorerViewer.js';

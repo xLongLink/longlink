@@ -5,8 +5,8 @@
 
 import { strictEqual } from 'assert';
 
-import { OperatingSystem, OS } from '@vswork/core/common/platform.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { OperatingSystem, OS } from '@/vs/base/common/platform.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { GeneralShellType, PosixShellType, WindowsShellType } from '@/vs/platform/terminal/common/terminal.js';
 import {

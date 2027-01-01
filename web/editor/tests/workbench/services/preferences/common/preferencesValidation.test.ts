@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IConfigurationPropertySchema } from '@vswork/platform/configuration/common/configurationRegistry.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IConfigurationPropertySchema } from '@/vs/platform/configuration/common/configurationRegistry.js';
 
 import {
     createValidator,

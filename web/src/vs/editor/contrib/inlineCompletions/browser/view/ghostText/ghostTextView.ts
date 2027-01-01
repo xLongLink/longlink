@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addDisposableListener, getWindow, isHTMLElement, n } from '@vswork/core/browser/dom.js';
-import { createTrustedTypesPolicy } from '@vswork/core/browser/trustedTypes.js';
-import { renderIcon } from '@vswork/ui/base/iconLabel/iconLabels.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { addDisposableListener, getWindow, isHTMLElement, n } from '@/vs/base/browser/dom.js';
+import { createTrustedTypesPolicy } from '@/vs/base/browser/trustedTypes.js';
+import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     autorunWithStore,
@@ -18,8 +18,8 @@ import {
     IObservable,
     observableSignalFromEvent,
     observableValue
-} from '@vswork/core/common/observable.js';
-import * as strings from '@vswork/core/common/strings.js';
+} from '@/vs/base/common/observable.js';
+import * as strings from '@/vs/base/common/strings.js';
 
 import { applyFontInfo } from '@/vs/editor/browser/config/domFontInfo.js';
 import {
@@ -54,9 +54,9 @@ import { LineDecoration } from '@/vs/editor/common/viewLayout/lineDecorations.js
 import { RenderLineInput, renderViewLine } from '@/vs/editor/common/viewLayout/viewLineRenderer.js';
 import { GhostText, GhostTextReplacement, IGhostTextLine } from '@/vs/editor/contrib/inlineCompletions/browser/model/ghostText.js';
 import '@/vs/editor/contrib/inlineCompletions/browser/view/ghostText/ghostTextView.css';
-import { IMouseEvent, StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { equals, sum } from '@vswork/core/common/arrays.js';
-import { equalsIfDefinedC, IEquatable, thisEqualsC } from '@vswork/core/common/equals.js';
+import { IMouseEvent, StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { equals, sum } from '@/vs/base/common/arrays.js';
+import { equalsIfDefinedC, IEquatable, thisEqualsC } from '@/vs/base/common/equals.js';
 
 import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
 import { TokenWithTextArray } from '@/vs/editor/common/tokens/tokenWithTextArray.js';

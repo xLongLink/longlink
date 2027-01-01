@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { pushToEnd, pushToStart, range } from '@vswork/core/common/arrays.js';
-import { Color } from '@vswork/core/common/color.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { combinedDisposable, Disposable, dispose, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { clamp } from '@vswork/core/common/numbers.js';
-import { Scrollable, ScrollbarVisibility, ScrollEvent } from '@vswork/core/common/scrollable.js';
-import * as types from '@vswork/core/common/types.js';
-import { $, addDisposableListener, append, getWindow, scheduleAtNextAnimationFrame } from '@vswork/core/browser/dom.js';
-import { DomEmitter } from '@vswork/core/browser/event.js';
+import { pushToEnd, pushToStart, range } from '@/vs/base/common/arrays.js';
+import { Color } from '@/vs/base/common/color.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { combinedDisposable, Disposable, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { clamp } from '@/vs/base/common/numbers.js';
+import { Scrollable, ScrollbarVisibility, ScrollEvent } from '@/vs/base/common/scrollable.js';
+import * as types from '@/vs/base/common/types.js';
+import { $, addDisposableListener, append, getWindow, scheduleAtNextAnimationFrame } from '@/vs/base/browser/dom.js';
+import { DomEmitter } from '@/vs/base/browser/event.js';
 import { ISashEvent as IBaseSashEvent, Orientation, Sash, SashState } from '@/ui/base/sash/sash.js';
 import { SmoothScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
 import '@/ui/base/splitview/splitview.css';

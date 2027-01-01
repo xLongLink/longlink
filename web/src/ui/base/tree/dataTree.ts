@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Iterable } from '@vswork/core/common/iterator.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
 import { IIdentityProvider, IListVirtualDelegate } from '@/ui/base/list/list.js';
 import { AbstractTree, AbstractTreeViewState, IAbstractTreeOptions } from '@/ui/base/tree/abstractTree.js';
 import { ObjectTreeModel } from '@/ui/base/tree/objectTreeModel.js';

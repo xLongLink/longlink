@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { illegalArgument } from '@vswork/core/common/errors.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { illegalArgument } from '@/vs/base/common/errors.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
 
 import {
     EditorContributionInstantiation,

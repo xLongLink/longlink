@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { dirname, joinPath } from '@vswork/core/common/resources.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { dirname, joinPath } from '@/vs/base/common/resources.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
 import { IFileService } from '@/vs/platform/files/common/files.js';

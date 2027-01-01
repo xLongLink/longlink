@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { localize } from '@vswork/core/nls.js';
-import { EventHelper } from '@vswork/core/browser/dom.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { localize } from '@/vs/nls.js';
+import { EventHelper } from '@/vs/base/browser/dom.js';
 import { Button, IButtonOptions } from '@/ui/base/button/button.js';
 import { CopyFeedback } from '@/ui/base/button/copyFeedback.js';
 

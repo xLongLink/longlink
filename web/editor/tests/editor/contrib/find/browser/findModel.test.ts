@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { CoreNavigationCommands } from '@/vs/editor/browser/coreCommands.js';
 import { IActiveCodeEditor, ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';

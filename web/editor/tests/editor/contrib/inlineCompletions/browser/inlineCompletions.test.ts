@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { observableValue } from '@vswork/core/common/observable.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IDataChannelService } from '@vswork/platform/dataChannel/common/dataChannel.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { observableValue } from '@/vs/base/common/observable.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IDataChannelService } from '@/vs/platform/dataChannel/common/dataChannel.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 import { Range } from '@/vs/editor/common/core/range.js';
 import { Selection } from '@/vs/editor/common/core/selection.js';

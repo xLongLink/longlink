@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isEqual } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import { REOPEN_ACTIVE_EDITOR_WITH_COMMAND_ID } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
 import { DEFAULT_EDITOR_ASSOCIATION, IEditorCommandsContext } from '@/vs/workbench/common/editor.js';

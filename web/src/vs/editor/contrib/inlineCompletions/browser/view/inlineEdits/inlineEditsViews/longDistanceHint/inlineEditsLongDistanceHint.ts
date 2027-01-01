@@ -1,8 +1,8 @@
-import { ChildNode, n, ObserverNode, ObserverNodeWithElement } from '@vswork/core/browser/dom.js';
-import { renderIcon } from '@vswork/ui/base/iconLabel/iconLabels.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { ChildNode, n, ObserverNode, ObserverNodeWithElement } from '@/vs/base/browser/dom.js';
+import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     constObservable,
@@ -12,23 +12,23 @@ import {
     IObservable,
     IReader,
     observableFromEvent
-} from '@vswork/core/common/observable.js';
-import { basename } from '@vswork/core/common/resources.js';
-import { FileKind } from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
+} from '@/vs/base/common/observable.js';
+import { basename } from '@/vs/base/common/resources.js';
+import { FileKind } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 import {
     asCssVariable,
     descriptionForeground,
     editorWidgetBackground
-} from '@vswork/platform/theme/common/colorRegistry.js';
-import { editorWidgetBorder } from '@vswork/platform/theme/common/colors/editorColors.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { editorWidgetBorder } from '@/vs/platform/theme/common/colors/editorColors.js';
 /*---------------------------------------------------------------------------------------------
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { ColorScheme } from '@vswork/platform/theme/common/theme.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';

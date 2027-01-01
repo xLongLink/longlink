@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IWebWorkerServerRequestHandler } from '@vswork/core/common/worker/webWorker.js';
+import { IWebWorkerServerRequestHandler } from '@/vs/base/common/worker/webWorker.js';
 
 /**
  * Encodes images to PNG off the main thread. On the main thread, Chromium encodes canvases using

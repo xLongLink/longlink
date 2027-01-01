@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon, getAllCodicons } from '@vswork/core/common/codicons.js';
-import { IJSONSchema, IJSONSchemaMap } from '@vswork/core/common/jsonSchema.js';
-import { OperatingSystem, Platform, PlatformToString } from '@vswork/core/common/platform.js';
-import { localize } from '@vswork/core/nls.js';
+import { Codicon, getAllCodicons } from '@/vs/base/common/codicons.js';
+import { IJSONSchema, IJSONSchemaMap } from '@/vs/base/common/jsonSchema.js';
+import { OperatingSystem, Platform, PlatformToString } from '@/vs/base/common/platform.js';
+import { localize } from '@/vs/nls.js';
 
 import {
     ConfigurationScope,

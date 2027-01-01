@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { isWeb } from '@vswork/core/common/platform.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { isWeb } from '@/vs/base/common/platform.js';
 import {
     IExtensionIdWithVersion,
     IExtensionStorageService
-} from '@vswork/platform/extensionManagement/common/extensionStorage.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IStorageService, StorageScope } from '@vswork/platform/storage/common/storage.js';
+} from '@/vs/platform/extensionManagement/common/extensionStorage.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IStorageService, StorageScope } from '@/vs/platform/storage/common/storage.js';
 
 import { migrateExtensionStorage } from '@/vs/workbench/services/extensions/common/extensionStorageMigration.js';
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';

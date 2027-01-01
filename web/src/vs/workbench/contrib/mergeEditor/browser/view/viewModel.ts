@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 import {
     derived,
     derivedObservableWithWritableCache,
@@ -12,14 +12,14 @@ import {
     ITransaction,
     observableValue,
     transaction
-} from '@vswork/core/common/observable.js';
-import { localize } from '@vswork/core/nls.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { ScrollType } from '@vswork/editor/common/editorCommon.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { observableConfigValue } from '@vswork/platform/observable/common/platformObservableUtils.js';
+} from '@/vs/base/common/observable.js';
+import { localize } from '@/vs/nls.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { observableConfigValue } from '@/vs/platform/observable/common/platformObservableUtils.js';
 
 import { MergeEditorLineRange } from '@/vs/workbench/contrib/mergeEditor/browser/model/lineRange.js';
 import { MergeEditorModel } from '@/vs/workbench/contrib/mergeEditor/browser/model/mergeEditorModel.js';

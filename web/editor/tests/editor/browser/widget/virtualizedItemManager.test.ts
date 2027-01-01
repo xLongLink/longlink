@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { timeout } from '@vswork/core/common/async.js';
-import { errorHandler, setUnexpectedErrorHandler } from '@vswork/core/common/errors.js';
-import { autorun, constObservable, IObservable, observableValue } from '@vswork/core/common/observable.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { errorHandler, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
+import { autorun, constObservable, IObservable, observableValue } from '@/vs/base/common/observable.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { ICompressedVirtualizedScrollViewContext } from '@/vs/editor/browser/widget/multiDiffEditor/compressedVirtualizedScrollView.js';
 import {

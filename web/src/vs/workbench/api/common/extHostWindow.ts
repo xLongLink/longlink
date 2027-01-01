@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { decodeBase64 } from '@vswork/core/common/buffer.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isFalsyOrWhitespace } from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { decodeBase64 } from '@/vs/base/common/buffer.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isFalsyOrWhitespace } from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import { WindowState } from 'vscode';
 
 import { ExtHostWindowShape, IOpenUriOptions, MainContext, MainThreadWindowShape } from '@/vs/workbench/api/common/extHost.protocol.js';

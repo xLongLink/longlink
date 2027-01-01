@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { basename } from '@vswork/core/common/resources.js';
-import * as nls from '@vswork/core/nls.js';
-import { ILocalizedString } from '@vswork/platform/action/common/action.js';
-import { IRelatedInformation, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
+import { basename } from '@/vs/base/common/resources.js';
+import * as nls from '@/vs/nls.js';
+import { ILocalizedString } from '@/vs/platform/action/common/action.js';
+import { IRelatedInformation, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
 
 import { Marker } from '@/vs/workbench/contrib/markers/browser/markersModel.js';
 

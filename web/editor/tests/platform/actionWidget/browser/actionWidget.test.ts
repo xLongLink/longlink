@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { IAction, toAction } from '@vswork/core/common/actions.js';
-import { timeout } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { AnchorPosition } from '@vswork/core/common/layout.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { mock, upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { IAction, toAction } from '@/vs/base/common/actions.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { AnchorPosition } from '@/vs/base/common/layout.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { mock, upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import sinon from 'sinon';
 
 import { ActionListItemKind, IActionListItem } from '@/vs/platform/actionWidget/browser/actionList.js';

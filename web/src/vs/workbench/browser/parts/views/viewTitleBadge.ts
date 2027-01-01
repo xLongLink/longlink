@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/browser/parts/views/media/viewTitleBadge.css';
-import { $, append } from '@vswork/core/browser/dom.js';
-import type { IManagedHover } from '@vswork/ui/base/hover/hover.js';
-import { getDefaultHoverDelegate } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
+import { $, append } from '@/vs/base/browser/dom.js';
+import type { IManagedHover } from '@/ui/base/hover/hover.js';
+import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
 
 import { IActivityService, IViewTitleBadge } from '@/vs/workbench/services/activity/common/activity.js';
 

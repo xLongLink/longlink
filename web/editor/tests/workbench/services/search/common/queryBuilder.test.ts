@@ -4,12 +4,12 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import * as glob from '@vswork/core/common/glob.js';
-import { isWindows } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { testWorkspace } from '@vswork/platform/tests/workspace/common/testWorkspace.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+import * as glob from '@/vs/base/common/glob.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { testWorkspace } from '@web/editor/tests/platform/workspace/common/testWorkspace.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import {
     escapeGlobPattern,

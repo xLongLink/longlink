@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
 import {
     Disposable,
     DisposableStore,
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { ISettableObservable, observableValue, transaction } from '@vswork/core/common/observable.js';
-import { WellDefinedPrefixTree } from '@vswork/core/common/prefixTree.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/base/common/lifecycle.js';
+import { ISettableObservable, observableValue, transaction } from '@/vs/base/common/observable.js';
+import { WellDefinedPrefixTree } from '@/vs/base/common/prefixTree.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { TestCoverage } from '@/vs/workbench/contrib/testing/common/testCoverage.js';
 import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';

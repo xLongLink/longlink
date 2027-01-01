@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type { CancellationToken } from '@vswork/core/common/cancellation.js';
-import type { Event } from '@vswork/core/common/event.js';
-import type { PerformanceMark } from '@vswork/core/common/performance.js';
-import type { IProductConfiguration } from '@vswork/core/common/product.js';
-import type { URI, UriComponents } from '@vswork/core/common/uri.js';
-import type { ITextEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import type { IFileSystemProvider } from '@vswork/platform/files/common/files.js';
-import type { LogLevel } from '@vswork/platform/log/common/log.js';
+import type { CancellationToken } from '@/vs/base/common/cancellation.js';
+import type { Event } from '@/vs/base/common/event.js';
+import type { PerformanceMark } from '@/vs/base/common/performance.js';
+import type { IProductConfiguration } from '@/vs/base/common/product.js';
+import type { URI, UriComponents } from '@/vs/base/common/uri.js';
+import type { ITextEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import type { IFileSystemProvider } from '@/vs/platform/files/common/files.js';
+import type { LogLevel } from '@/vs/platform/log/common/log.js';
 import type {
     IProgress,
     IProgressCompositeOptions,
@@ -19,12 +19,12 @@ import type {
     IProgressOptions,
     IProgressStep,
     IProgressWindowOptions
-} from '@vswork/platform/progress/common/progress.js';
-import type { IWebSocketFactory } from '@vswork/platform/remote/browser/browserSocketFactory.js';
-import type { ISecretStorageProvider } from '@vswork/platform/secrets/common/secrets.js';
-import type { IShellLaunchConfig } from '@vswork/platform/terminal/common/terminal.js';
-import type { TunnelProviderFeatures } from '@vswork/platform/tunnel/common/tunnel.js';
-import type { IFolderToOpen, IWorkspaceToOpen } from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/progress/common/progress.js';
+import type { IWebSocketFactory } from '@/vs/platform/remote/browser/browserSocketFactory.js';
+import type { ISecretStorageProvider } from '@/vs/platform/secrets/common/secrets.js';
+import type { IShellLaunchConfig } from '@/vs/platform/terminal/common/terminal.js';
+import type { TunnelProviderFeatures } from '@/vs/platform/tunnel/common/tunnel.js';
+import type { IFolderToOpen, IWorkspaceToOpen } from '@/vs/platform/window/common/window.js';
 
 import type { ChatRequest, GitRequest, GitStatus, ProcessRequest, ProcessResult, WorkspaceChat, WorkspaceProcess } from '@/protocol.js';
 import type { IAuthenticationProvider } from '@/vs/workbench/services/authentication/common/authentication.js';

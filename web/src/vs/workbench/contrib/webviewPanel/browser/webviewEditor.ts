@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { isHTMLElement } from '@vswork/core/browser/dom.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import * as nls from '@vswork/core/nls.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { isHTMLElement } from '@/vs/base/browser/dom.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import * as nls from '@/vs/nls.js';
 import {
     IContextKeyService,
     IScopedContextKeyService,
     RawContextKey
-} from '@vswork/platform/contextkey/common/contextkey.js';
-import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { Part } from '@/vs/workbench/browser/part.js';
 import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';

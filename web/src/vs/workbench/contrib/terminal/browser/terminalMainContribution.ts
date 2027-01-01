@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { TerminalLocation } from '@vswork/platform/terminal/common/terminal.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { TerminalLocation } from '@/vs/platform/terminal/common/terminal.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import {

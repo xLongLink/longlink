@@ -5,10 +5,10 @@
 
 import * as assert from 'assert';
 
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { getSingletonServiceDescriptors } from '@vswork/platform/instantiation/common/extensions.js';
-import { IOpenURLOptions, IURLHandler } from '@vswork/platform/url/common/url.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { getSingletonServiceDescriptors } from '@/vs/platform/instantiation/common/extensions.js';
+import { IOpenURLOptions, IURLHandler } from '@/vs/platform/url/common/url.js';
 import * as sinon from 'sinon';
 
 import {

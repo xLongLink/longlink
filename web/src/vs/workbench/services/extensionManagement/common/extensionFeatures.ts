@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { Color } from '@vswork/core/common/color.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import Severity from '@vswork/core/common/severity.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { ExtensionIdentifier, IExtensionManifest } from '@vswork/platform/extensions/common/extensions.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { Color } from '@/vs/base/common/color.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import Severity from '@/vs/base/common/severity.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { ExtensionIdentifier, IExtensionManifest } from '@/vs/platform/extensions/common/extensions.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 export const Extensions = { ExtensionFeaturesRegistry: 'workbench.registry.extensionFeatures' } as const;
 

@@ -5,8 +5,8 @@
 
 import * as assert from 'assert';
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { Range } from '@/vs/editor/common/core/range.js';
 import { IColorInformation } from '@/vs/editor/common/languages.js';

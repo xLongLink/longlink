@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { UntitledTextEditorInput } from '@/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
 import { TestServiceAccessor, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';

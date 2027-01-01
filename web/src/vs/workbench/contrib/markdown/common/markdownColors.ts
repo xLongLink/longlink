@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { localize } from '@vswork/core/nls.js';
+import { localize } from '@/vs/nls.js';
 import {
     editorErrorForeground,
     editorInfoForeground,
     editorWarningForeground,
     registerColor
-} from '@vswork/platform/theme/common/colorRegistry.js';
-import { chartsGreen, chartsPurple } from '@vswork/platform/theme/common/colors/chartsColors.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { chartsGreen, chartsPurple } from '@/vs/platform/theme/common/colors/chartsColors.js';
 
 /*
  * Markdown alert colors for GitHub-style alert syntax.

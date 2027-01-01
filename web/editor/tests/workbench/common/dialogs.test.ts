@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { OperatingSystem } from '@vswork/core/common/platform.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/virtualScheduling/runWithFakedTimers.js';
-import { IDialogHandler } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IRemoteAgentEnvironment } from '@vswork/platform/remote/common/remoteAgentEnvironment.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { OperatingSystem } from '@/vs/base/common/platform.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/virtualScheduling/runWithFakedTimers.js';
+import { IDialogHandler } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IRemoteAgentEnvironment } from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
 
 import { showAboutDialog } from '@/vs/workbench/common/dialogs.js';
 import { IRemoteAgentConnection, IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';

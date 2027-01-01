@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { createCommandUri, IMarkdownString, MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { isBoolean, isObject, isUndefined } from '@vswork/core/common/types.js';
-import * as nls from '@vswork/core/nls.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { createCommandUri, IMarkdownString, MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { isBoolean, isObject, isUndefined } from '@/vs/base/common/types.js';
+import * as nls from '@/vs/nls.js';
 
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { ExtensionType, IExtension, TargetPlatform } from '@/vs/platform/extensions/common/extensions.js';

@@ -3,36 +3,36 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ThrottledDelayer } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { autorunWithStore, derived, observableFromEvent } from '@vswork/core/common/observable.js';
-import { themeColorFromId } from '@vswork/core/common/themables.js';
-import { ICodeEditor, IViewZone } from '@vswork/editor/browser/editorBrowser.js';
+import { ThrottledDelayer } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { autorunWithStore, derived, observableFromEvent } from '@/vs/base/common/observable.js';
+import { themeColorFromId } from '@/vs/base/common/themables.js';
+import { ICodeEditor, IViewZone } from '@/vs/editor/browser/editorBrowser.js';
 import {
     LineSource,
     renderLines,
     RenderOptions
-} from '@vswork/editor/browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
+} from '@/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
 import {
     diffAddDecoration,
     diffDeleteDecoration,
     diffWholeLineAddDecoration
-} from '@vswork/editor/browser/widget/diffEditor/registrations.contribution.js';
-import { EditorOption } from '@vswork/editor/common/config/editorOptions.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { IDocumentDiff } from '@vswork/editor/common/diff/documentDiffProvider.js';
-import { DetailedLineRangeMapping } from '@vswork/editor/common/diff/rangeMapping.js';
+} from '@/vs/editor/browser/widget/diffEditor/registrations.contribution.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IDocumentDiff } from '@/vs/editor/common/diff/documentDiffProvider.js';
+import { DetailedLineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
 import {
     IModelDeltaDecoration,
     ITextModel,
     MinimapPosition,
     OverviewRulerLane,
     TrackedRangeStickiness
-} from '@vswork/editor/common/model.js';
-import { ModelDecorationOptions } from '@vswork/editor/common/model/textModel.js';
-import { IEditorWorkerService } from '@vswork/editor/common/services/editorWorker.js';
-import { InlineDecoration, InlineDecorationType } from '@vswork/editor/common/viewModel/inlineDecorations.js';
+} from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { InlineDecoration, InlineDecorationType } from '@/vs/editor/common/viewModel/inlineDecorations.js';
 
 import {
     minimapGutterAddedBackground,

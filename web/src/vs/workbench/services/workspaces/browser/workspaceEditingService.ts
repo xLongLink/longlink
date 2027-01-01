@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI } from '@vswork/core/common/uri.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IDialogService, IFileDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { IUserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
-import { IWorkspaceFolderLocationService } from '@vswork/platform/workspace/common/folderLocations.js';
-import { IWorkspaceContextService, toWorkspaceIdentifier } from '@vswork/platform/workspace/common/workspace.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IDialogService, IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { IWorkspaceFolderLocationService } from '@/vs/platform/workspace/common/folderLocations.js';
+import { IWorkspaceContextService, toWorkspaceIdentifier } from '@/vs/platform/workspace/common/workspace.js';
 import {
     IWorkspaceTrustEnablementService,
     IWorkspaceTrustManagementService
-} from '@vswork/platform/workspace/common/workspaceTrust.js';
-import { IWorkspacesService } from '@vswork/platform/workspaces/common/workspaces.js';
+} from '@/vs/platform/workspace/common/workspaceTrust.js';
+import { IWorkspacesService } from '@/vs/platform/workspaces/common/workspaces.js';
 
 import {
     IEditableWorkspaceContextService,

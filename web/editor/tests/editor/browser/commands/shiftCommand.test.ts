@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { ShiftCommand } from '@/vs/editor/common/commands/shiftCommand.js';
 import { EditorAutoIndentStrategy } from '@/vs/editor/common/config/editorOptions.js';

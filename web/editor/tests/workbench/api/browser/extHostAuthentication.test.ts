@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { encodeBase64, VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { CancellationError, isCancellationError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { IAuthorizationServerMetadata } from '@vswork/core/common/oauth.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ILogger, ILoggerService, NullLogger } from '@vswork/platform/log/common/log.js';
-import { INotificationSource } from '@vswork/platform/notification/common/notification.js';
-import { Progress } from '@vswork/platform/progress/common/progress.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { encodeBase64, VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { CancellationError, isCancellationError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { IAuthorizationServerMetadata } from '@/vs/base/common/oauth.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ILogger, ILoggerService, NullLogger } from '@/vs/platform/log/common/log.js';
+import { INotificationSource } from '@/vs/platform/notification/common/notification.js';
+import { Progress } from '@/vs/platform/progress/common/progress.js';
 import type { ProgressOptions } from 'vscode';
 
 import { IProgressStepDto, MainThreadAuthenticationShape } from '@/vs/workbench/api/common/extHost.protocol.js';

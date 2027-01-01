@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { getSizeRegistry, SizeIdentifier, SizeValue } from '@vswork/platform/theme/common/sizeRegistry.js';
-import { ISizeService, SIZE_CUSTOMIZATIONS_SETTING } from '@vswork/platform/theme/common/sizeService.js';
-import { IColorTheme } from '@vswork/platform/theme/common/themeService.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { getSizeRegistry, SizeIdentifier, SizeValue } from '@/vs/platform/theme/common/sizeRegistry.js';
+import { ISizeService, SIZE_CUSTOMIZATIONS_SETTING } from '@/vs/platform/theme/common/sizeService.js';
+import { IColorTheme } from '@/vs/platform/theme/common/themeService.js';
 
 export class WorkbenchSizeService extends Disposable implements ISizeService {
     declare readonly _serviceBrand: undefined;

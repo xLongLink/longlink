@@ -2,31 +2,31 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { asPromise, Queue } from '@vswork/core/common/async.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { LRUCache } from '@vswork/core/common/map.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { IProcessEnvironment } from '@vswork/core/common/platform.js';
-import * as Types from '@vswork/core/common/types.js';
-import { URI as uri } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ICodeEditor, isCodeEditor, isDiffEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
+import { asPromise, Queue } from '@/vs/base/common/async.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { LRUCache } from '@/vs/base/common/map.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { IProcessEnvironment } from '@/vs/base/common/platform.js';
+import * as Types from '@/vs/base/common/types.js';
+import { URI as uri } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ICodeEditor, isCodeEditor, isDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 import {
     ConfigurationTarget,
     IConfigurationOverrides,
     IConfigurationService
-} from '@vswork/platform/configuration/common/configuration.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
+} from '@/vs/platform/configuration/common/configuration.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
 import {
     IInputOptions,
     IPickOptions,
     IQuickInputService,
     IQuickPickItem
-} from '@vswork/platform/quickinput/common/quickInput.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { IWorkspaceContextService, IWorkspaceFolderData } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { IWorkspaceContextService, IWorkspaceFolderData } from '@/vs/platform/workspace/common/workspace.js';
 
 import { EditorResourceAccessor, SideBySideEditor } from '@/vs/workbench/common/editor.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';

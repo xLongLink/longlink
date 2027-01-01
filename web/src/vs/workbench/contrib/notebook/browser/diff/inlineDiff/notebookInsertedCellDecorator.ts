@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
 
 import { overviewRulerAddedForeground } from '@/vs/workbench/contrib/scm/common/quickDiff.js';
 import { INotebookEditor, NotebookOverviewRulerLane } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';

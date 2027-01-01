@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DeferredPromise, RunOnceScheduler } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
+import { DeferredPromise, RunOnceScheduler } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
 import type * as vscode from 'vscode';
 
 import { ExtHostStorage } from '@/vs/workbench/api/common/extHostStorage.js';

@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { Action, IAction, Separator } from '@vswork/core/common/actions.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { isIMenuItem, MenuId, MenuItemAction, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { Action, IAction, Separator } from '@/vs/base/common/actions.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { isIMenuItem, MenuId, MenuItemAction, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
 
 import { IActiveCodeEditor, ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';

@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { cloneAndChange } from '@vswork/core/common/objects.js';
-import { language } from '@vswork/core/common/platform.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { DefaultURITransformer, IURITransformer, transformAndReviveIncomingURIs } from '@vswork/core/common/uriIpc.js';
-import { IChannel, IServerChannel } from '@vswork/core/parts/ipc/common/ipc.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { cloneAndChange } from '@/vs/base/common/objects.js';
+import { language } from '@/vs/base/common/platform.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { DefaultURITransformer, IURITransformer, transformAndReviveIncomingURIs } from '@/vs/base/common/uriIpc.js';
+import { IChannel, IServerChannel } from '@/vs/base/parts/ipc/common/ipc.js';
 
 import { ExtensionType, IExtensionManifest, TargetPlatform } from '@/vs/platform/extensions/common/extensions.js';
 import { IProductService } from '@/vs/platform/product/common/productService.js';

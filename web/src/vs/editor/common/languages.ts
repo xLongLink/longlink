@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Color } from '@vswork/core/common/color.js';
-import { IReadonlyVSDataTransfer } from '@vswork/core/common/dataTransfer.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { HierarchicalKind } from '@vswork/core/common/hierarchicalKind.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { IMarkerData } from '@vswork/platform/markers/common/markers.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Color } from '@/vs/base/common/color.js';
+import { IReadonlyVSDataTransfer } from '@/vs/base/common/dataTransfer.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { HierarchicalKind } from '@/vs/base/common/hierarchicalKind.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { IMarkerData } from '@/vs/platform/markers/common/markers.js';
 
 import { EditOperation, ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
 import { IPosition, Position } from '@/vs/editor/common/core/position.js';

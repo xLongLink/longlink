@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import type { IManagedHover } from '@vswork/ui/base/hover/hover.js';
-import { getDefaultHoverDelegate } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
-import { fromNow } from '@vswork/core/common/date.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { language } from '@vswork/core/common/platform.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import type { IHoverService } from '@vswork/platform/hover/browser/hover.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import type { IManagedHover } from '@/ui/base/hover/hover.js';
+import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { fromNow } from '@/vs/base/common/date.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { language } from '@/vs/base/common/platform.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import type { IHoverService } from '@/vs/platform/hover/browser/hover.js';
 
 import { COMMENTS_SECTION, ICommentsConfiguration } from '@/vs/workbench/contrib/comments/common/commentsConfiguration.js';
 

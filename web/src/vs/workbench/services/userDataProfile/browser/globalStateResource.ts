@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import {
     IStorageEntry,
     IStorageService,
     StorageScope,
     StorageTarget
-} from '@vswork/platform/storage/common/storage.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { IUserDataProfile, ProfileResourceType } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
-import { IUserDataProfileStorageService } from '@vswork/platform/userDataProfile/common/userDataProfileStorageService.js';
+} from '@/vs/platform/storage/common/storage.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUserDataProfile, ProfileResourceType } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { IUserDataProfileStorageService } from '@/vs/platform/userDataProfile/common/userDataProfileStorageService.js';
 
 import { API_OPEN_EDITOR_COMMAND_ID } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
 import { ITreeItemCheckboxState, TreeItemCollapsibleState } from '@/vs/workbench/common/views.js';

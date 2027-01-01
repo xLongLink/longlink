@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as nls from '@vswork/core/nls.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+import * as nls from '@/vs/nls.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 import '@/vs/workbench/contrib/comments/browser/commentsEditorContribution.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Disposable, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { CommentThreadState } from '@vswork/editor/common/languages.js';
-import { AccessibleViewProviderId } from '@vswork/platform/accessibility/browser/accessibleView.js';
-import { AccessibleViewRegistry } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
-import { Action2, MenuId, registerAction2 } from '@vswork/platform/actions/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Disposable, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { CommentThreadState } from '@/vs/editor/common/languages.js';
+import { AccessibleViewProviderId } from '@/vs/platform/accessibility/browser/accessibleView.js';
+import { AccessibleViewRegistry } from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
+import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
 import {
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { ViewAction } from '@/vs/workbench/browser/parts/views/viewPane.js';
 import { MarshalledCommentThreadInternal } from '@/vs/workbench/common/comments.js';

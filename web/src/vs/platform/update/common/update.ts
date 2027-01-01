@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { upcast } from '@vswork/core/common/types.js';
+import { Event } from '@/vs/base/common/event.js';
+import { upcast } from '@/vs/base/common/types.js';
 
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 

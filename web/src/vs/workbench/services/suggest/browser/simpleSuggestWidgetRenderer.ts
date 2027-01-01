@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append, show } from '@vswork/core/browser/dom.js';
-import { IconLabel, IIconLabelValueOptions } from '@vswork/ui/base/iconLabel/iconLabel.js';
-import { IListRenderer } from '@vswork/ui/base/list/list.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { createMatches } from '@vswork/core/common/filters.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { getIconClasses } from '@vswork/editor/common/services/getIconClasses.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { FileKind } from '@vswork/platform/files/common/files.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { $, append, show } from '@/vs/base/browser/dom.js';
+import { IconLabel, IIconLabelValueOptions } from '@/ui/base/iconLabel/iconLabel.js';
+import { IListRenderer } from '@/ui/base/list/list.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { createMatches } from '@/vs/base/common/filters.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { getIconClasses } from '@/vs/editor/common/services/getIconClasses.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { FileKind } from '@/vs/platform/files/common/files.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { SimpleCompletionItem } from '@/vs/workbench/services/suggest/browser/simpleCompletionItem.js';
 

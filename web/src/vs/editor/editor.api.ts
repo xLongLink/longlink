@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getMonacoEnvironment } from '@vswork/core/browser/browser.js';
+import { getMonacoEnvironment } from '@/vs/base/browser/browser.js';
 
 import { EditorAutoIndentStrategy, EditorOptions, WrappingIndent } from '@/vs/editor/common/config/editorOptions.js';
 import { createMonacoBaseAPI } from '@/vs/editor/common/services/editorBaseApi.js';

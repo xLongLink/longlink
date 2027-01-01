@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { INumberDictionary, IStringDictionary } from '@vswork/core/common/collections.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { isWindows } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IMarker, IMarkerData, IMarkerService, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
+import { INumberDictionary, IStringDictionary } from '@/vs/base/common/collections.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IMarker, IMarkerData, IMarkerService, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
 
 import {
     ApplyToKind,

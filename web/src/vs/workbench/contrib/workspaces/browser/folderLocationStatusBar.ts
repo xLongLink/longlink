@@ -3,31 +3,31 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { runWhenWindowIdle } from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { toAction } from '@vswork/core/common/actions.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { isCancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { AnchorPosition } from '@vswork/core/common/layout.js';
-import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { basename } from '@vswork/core/common/resources.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { ActionListItemKind, IActionListItem } from '@vswork/platform/actionWidget/browser/actionList.js';
-import { IActionWidgetService } from '@vswork/platform/actionWidget/browser/actionWidget.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+import { runWhenWindowIdle } from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { toAction } from '@/vs/base/common/actions.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { AnchorPosition } from '@/vs/base/common/layout.js';
+import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { basename } from '@/vs/base/common/resources.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { ActionListItemKind, IActionListItem } from '@/vs/platform/actionWidget/browser/actionList.js';
+import { IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { IQuickInputService, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 import {
     IFolderLocation,
     IFolderLocationGroup,
     IWorkspaceFolderLocationService
-} from '@vswork/platform/workspace/common/folderLocations.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/folderLocations.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import {

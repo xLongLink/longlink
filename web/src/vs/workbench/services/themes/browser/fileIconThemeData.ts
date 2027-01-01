@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as css from '@vswork/core/browser/cssValue.js';
-import * as Json from '@vswork/core/common/json.js';
-import { getParseErrorMessage } from '@vswork/core/common/jsonErrorMessages.js';
-import * as paths from '@vswork/core/common/path.js';
-import * as resources from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { fileIconSelectorEscape } from '@vswork/editor/common/services/getIconClasses.js';
-import { IExtensionResourceLoaderService } from '@vswork/platform/extensionResourceLoader/common/extensionResourceLoader.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { fontColorRegex, fontSizeRegex } from '@vswork/platform/theme/common/iconRegistry.js';
+import * as css from '@/vs/base/browser/cssValue.js';
+import * as Json from '@/vs/base/common/json.js';
+import { getParseErrorMessage } from '@/vs/base/common/jsonErrorMessages.js';
+import * as paths from '@/vs/base/common/path.js';
+import * as resources from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { fileIconSelectorEscape } from '@/vs/editor/common/services/getIconClasses.js';
+import { IExtensionResourceLoaderService } from '@/vs/platform/extensionResourceLoader/common/extensionResourceLoader.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { fontColorRegex, fontSizeRegex } from '@/vs/platform/theme/common/iconRegistry.js';
 
 import {
     ExtensionData,

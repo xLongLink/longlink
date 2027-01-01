@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { toErrorMessage } from '@vswork/core/common/errorMessage.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { hash } from '@vswork/core/common/hash.js';
-import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { isWindows } from '@vswork/core/common/platform.js';
-import { joinPath } from '@vswork/core/common/resources.js';
-import { isNumber, isString, Mutable } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
+import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { hash } from '@/vs/base/common/hash.js';
+import { Disposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import { joinPath } from '@/vs/base/common/resources.js';
+import { isNumber, isString, Mutable } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
 
 import { ILocalizedString } from '@/vs/platform/action/common/action.js';
 import { RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';

@@ -5,9 +5,9 @@
 
 import { strictEqual } from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { TerminalCapability } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import { PromptTypeDetectionCapability } from '@vswork/platform/terminal/common/capabilities/promptTypeDetectionCapability.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { PromptTypeDetectionCapability } from '@/vs/platform/terminal/common/capabilities/promptTypeDetectionCapability.js';
 
 suite('PromptTypeDetectionCapability', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

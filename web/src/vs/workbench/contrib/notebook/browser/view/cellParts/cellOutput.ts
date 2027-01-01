@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { FastDomNode } from '@vswork/core/browser/fastDomNode.js';
-import { renderMarkdown } from '@vswork/core/browser/markdownRenderer.js';
-import { Action } from '@vswork/core/common/actions.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { MarshalledId } from '@vswork/core/common/marshallingIds.js';
-import { isTextStreamMime } from '@vswork/core/common/mime.js';
-import { autorun, observableValue } from '@vswork/core/common/observable.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import * as nls from '@vswork/core/nls.js';
-import { getActionBarActions } from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { WorkbenchToolBar } from '@vswork/platform/actions/browser/toolbar.js';
-import { IMenuService, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { FastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import { renderMarkdown } from '@/vs/base/browser/markdownRenderer.js';
+import { Action } from '@/vs/base/common/actions.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
+import { isTextStreamMime } from '@/vs/base/common/mime.js';
+import { autorun, observableValue } from '@/vs/base/common/observable.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import * as nls from '@/vs/nls.js';
+import { getActionBarActions } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { WorkbenchToolBar } from '@/vs/platform/actions/browser/toolbar.js';
+import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IQuickInputService, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
 
 import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {

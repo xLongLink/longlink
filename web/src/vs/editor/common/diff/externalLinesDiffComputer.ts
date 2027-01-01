@@ -10,7 +10,7 @@ import type {
 // #if MONACO
 // import { createTsDiffComputer } from '@vscode/diff/core';
 // #endif
-import { resolveAmdNodeModulePath } from '@vswork/core/amdX.js';
+import { resolveAmdNodeModulePath } from '@/vs/amdX.js';
 
 import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
 import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';

@@ -3,31 +3,31 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/contrib/customEditor/browser/media/customEditor.css';
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { extname, isEqual } from '@vswork/core/common/resources.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { RedoCommand, UndoCommand } from '@vswork/editor/browser/editorExtensions.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { extname, isEqual } from '@/vs/base/common/resources.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { RedoCommand, UndoCommand } from '@/vs/editor/browser/editorExtensions.js';
 import {
     ITextResourceConfigurationChangeEvent,
     ITextResourceConfigurationService
-} from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { AccessibleViewType, ExtensionContentProvider } from '@vswork/platform/accessibility/browser/accessibleView.js';
-import { AccessibleViewRegistry } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IResourceEditorInput } from '@vswork/platform/editor/common/editor.js';
-import { FileOperation, IFileService } from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { AccessibleViewType, ExtensionContentProvider } from '@/vs/platform/accessibility/browser/accessibleView.js';
+import { AccessibleViewRegistry } from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
+import { FileOperation, IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import {
     ActiveCustomEditorDiffCanToggleLayoutContext,

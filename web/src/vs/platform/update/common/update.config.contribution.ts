@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isWeb, isWindows } from '@vswork/core/common/platform.js';
-import { PolicyCategory } from '@vswork/core/common/policy.js';
-import { localize } from '@vswork/core/nls.js';
+import { isWeb, isWindows } from '@/vs/base/common/platform.js';
+import { PolicyCategory } from '@/vs/base/common/policy.js';
+import { localize } from '@/vs/nls.js';
 
 import {
     ConfigurationScope,

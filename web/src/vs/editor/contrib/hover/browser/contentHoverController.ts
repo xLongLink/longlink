@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ResultKind } from '@vswork/platform/keybinding/common/keybindingResolver.js';
+import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
 
 import { ICodeEditor, IEditorMouseEvent, IPartialEditorMouseEvent } from '@/vs/editor/browser/editorBrowser.js';
 import { ConfigurationChangedEvent, EditorOption } from '@/vs/editor/common/config/editorOptions.js';
@@ -26,10 +26,10 @@ import {
 import { HoverStartMode, HoverStartSource } from '@/vs/editor/contrib/hover/browser/hoverOperation.js';
 import { isMousePositionWithinElement, isTriggerModifierPressed, shouldShowHover } from '@/vs/editor/contrib/hover/browser/hoverUtils.js';
 import '@/vs/editor/contrib/hover/browser/hover.css';
-import { isHTMLElement } from '@vswork/core/browser/dom.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { isModifierKey, KeyCode } from '@vswork/core/common/keyCodes.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
+import { isHTMLElement } from '@/vs/base/browser/dom.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { isModifierKey, KeyCode } from '@/vs/base/common/keyCodes.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
 
 import {
     isOnColorDecorator,

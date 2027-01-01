@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ArrayQueue } from '@vswork/core/common/arrays.js';
+import { ArrayQueue } from '@/vs/base/common/arrays.js';
 
 import { TextEditInfo } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/beforeEditPositionMapper.js';
 import {

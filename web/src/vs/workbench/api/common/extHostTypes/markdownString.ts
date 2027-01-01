@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { MarkdownString as BaseMarkdownString, MarkdownStringTrustedOptions } from '@vswork/core/common/htmlContent.js';
+import { MarkdownString as BaseMarkdownString, MarkdownStringTrustedOptions } from '@/vs/base/common/htmlContent.js';
 import type * as vscode from 'vscode';
 
 import { es5ClassCompat } from '@/vs/workbench/api/common/extHostTypes/es5ClassCompat.js';

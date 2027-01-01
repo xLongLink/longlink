@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { PastePayload } from '@vswork/editor/browser/editorBrowser.js';
-import { CursorsController } from '@vswork/editor/common/cursor/cursor.js';
-import { Handler, ITriggerEditorOperationEvent } from '@vswork/editor/common/editorCommon.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { PastePayload } from '@/vs/editor/browser/editorBrowser.js';
+import { CursorsController } from '@/vs/editor/common/cursor/cursor.js';
+import { Handler, ITriggerEditorOperationEvent } from '@/vs/editor/common/editorCommon.js';
 
 import { NotebookMultiCursorController } from '@/vs/workbench/contrib/notebook/browser/contrib/multicursor/notebookMulticursor.js';
 import { ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';

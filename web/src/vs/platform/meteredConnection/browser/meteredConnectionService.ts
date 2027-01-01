@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
 
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';

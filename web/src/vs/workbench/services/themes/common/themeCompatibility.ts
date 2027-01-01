@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Color } from '@vswork/core/common/color.js';
-import * as editorColorRegistry from '@vswork/editor/common/core/editorColorRegistry.js';
-import * as colorRegistry from '@vswork/platform/theme/common/colorRegistry.js';
+import { Color } from '@/vs/base/common/color.js';
+import * as editorColorRegistry from '@/vs/editor/common/core/editorColorRegistry.js';
+import * as colorRegistry from '@/vs/platform/theme/common/colorRegistry.js';
 
 import { IColorMap, ITextMateThemingRule } from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
 

@@ -5,32 +5,32 @@
 
 import assert from 'assert';
 
-import { setFullscreen } from '@vswork/core/browser/browser.js';
-import { Dimension } from '@vswork/core/browser/dom.js';
-import { ActionsOrientation } from '@vswork/ui/base/actionbar/actionbar.js';
-import { IViewSize } from '@vswork/ui/base/grid/grid.js';
-import { HoverPosition } from '@vswork/ui/base/hover/hoverWidget.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { timeout } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { isMacintosh, isWeb } from '@vswork/core/common/platform.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IMenu, IMenuService } from '@vswork/platform/actions/common/actions.js';
+import { setFullscreen } from '@/vs/base/browser/browser.js';
+import { Dimension } from '@/vs/base/browser/dom.js';
+import { ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
+import { IViewSize } from '@/ui/base/grid/grid.js';
+import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { isMacintosh, isWeb } from '@/vs/base/common/platform.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IMenu, IMenuService } from '@/vs/platform/actions/common/actions.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@vswork/platform/configuration/common/configuration.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { TestColorTheme, TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
-import { editorBackground } from '@vswork/platform/theme/common/colorRegistry.js';
-import { IUpdateService, StateType } from '@vswork/platform/update/common/update.js';
-import { getMenuBarVisibility, hasNativeMenu, hasNativeTitlebar } from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/configuration/common/configuration.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { TestColorTheme, TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
+import { editorBackground } from '@/vs/platform/theme/common/colorRegistry.js';
+import { IUpdateService, StateType } from '@/vs/platform/update/common/update.js';
+import { getMenuBarVisibility, hasNativeMenu, hasNativeTitlebar } from '@/vs/platform/window/common/window.js';
 
 import { Extensions, PaneCompositeDescriptor } from '@/vs/workbench/browser/panecomposite.js';
 import { ActivityBarCompositeBar, ActivitybarPart } from '@/vs/workbench/browser/parts/activitybar/activitybarPart.js';

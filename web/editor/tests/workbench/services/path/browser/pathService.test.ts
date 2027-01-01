@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { posix, win32 } from '@vswork/core/common/path.js';
-import { OperatingSystem } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import type { IRemoteAgentEnvironment } from '@vswork/platform/remote/common/remoteAgentEnvironment.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { posix, win32 } from '@/vs/base/common/path.js';
+import { OperatingSystem } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import type { IRemoteAgentEnvironment } from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
 
 import { AbstractPathService } from '@/vs/workbench/services/path/common/pathService.js';
 import type { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';

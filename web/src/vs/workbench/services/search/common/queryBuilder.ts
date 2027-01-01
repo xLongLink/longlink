@@ -3,29 +3,29 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as arrays from '@vswork/core/common/arrays.js';
-import { CachedFunction } from '@vswork/core/common/cache.js';
-import * as collections from '@vswork/core/common/collections.js';
-import * as glob from '@vswork/core/common/glob.js';
-import { untildify } from '@vswork/core/common/labels.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import * as path from '@vswork/core/common/path.js';
-import { basename, isAbsolutePath, isEqual, relativePath } from '@vswork/core/common/resources.js';
-import * as strings from '@vswork/core/common/strings.js';
-import { assertReturnsDefined, isDefined } from '@vswork/core/common/types.js';
-import { URI, URI as uri, UriComponents } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { isMultilineRegexSource } from '@vswork/editor/common/model/textModelSearch.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+import * as arrays from '@/vs/base/common/arrays.js';
+import { CachedFunction } from '@/vs/base/common/cache.js';
+import * as collections from '@/vs/base/common/collections.js';
+import * as glob from '@/vs/base/common/glob.js';
+import { untildify } from '@/vs/base/common/labels.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import * as path from '@/vs/base/common/path.js';
+import { basename, isAbsolutePath, isEqual, relativePath } from '@/vs/base/common/resources.js';
+import * as strings from '@/vs/base/common/strings.js';
+import { assertReturnsDefined, isDefined } from '@/vs/base/common/types.js';
+import { URI, URI as uri, UriComponents } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { isMultilineRegexSource } from '@/vs/editor/common/model/textModelSearch.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 import {
     IWorkspaceContextService,
     IWorkspaceFolderData,
     toWorkspaceFolder,
     WorkbenchState
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 
 import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';

@@ -3,35 +3,35 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getDomNodePagePosition } from '@vswork/core/browser/dom.js';
-import * as aria from '@vswork/ui/base/aria/aria.js';
-import { IAnchor } from '@vswork/ui/base/contextview/contextview.js';
-import { IAction } from '@vswork/core/common/actions.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Color } from '@vswork/core/common/color.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { HierarchicalKind } from '@vswork/core/common/hierarchicalKind.js';
-import { Lazy } from '@vswork/core/common/lazy.js';
-import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { derivedOpts, IObservable, observableValue } from '@vswork/core/common/observable.js';
-import { localize } from '@vswork/core/nls.js';
-import { IActionListDelegate } from '@vswork/platform/actionWidget/browser/actionList.js';
-import { IActionWidgetService } from '@vswork/platform/actionWidget/browser/actionWidget.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { IMarkerService } from '@vswork/platform/markers/common/markers.js';
-import { IEditorProgressService } from '@vswork/platform/progress/common/progress.js';
+import { getDomNodePagePosition } from '@/vs/base/browser/dom.js';
+import * as aria from '@/ui/base/aria/aria.js';
+import { IAnchor } from '@/ui/base/contextview/contextview.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Color } from '@/vs/base/common/color.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { HierarchicalKind } from '@/vs/base/common/hierarchicalKind.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
+import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { derivedOpts, IObservable, observableValue } from '@/vs/base/common/observable.js';
+import { localize } from '@/vs/nls.js';
+import { IActionListDelegate } from '@/vs/platform/actionWidget/browser/actionList.js';
+import { IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { IMarkerService } from '@/vs/platform/markers/common/markers.js';
+import { IEditorProgressService } from '@/vs/platform/progress/common/progress.js';
 import {
     editorFindMatchHighlight,
     editorFindMatchHighlightBorder,
     editorFindMatchHighlightForeground
-} from '@vswork/platform/theme/common/colorRegistry.js';
-import { isHighContrast } from '@vswork/platform/theme/common/theme.js';
-import { registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { isHighContrast } from '@/vs/platform/theme/common/theme.js';
+import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { IPosition, Position } from '@/vs/editor/common/core/position.js';

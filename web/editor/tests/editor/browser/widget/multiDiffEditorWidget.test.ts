@@ -5,33 +5,33 @@
 
 import assert from 'assert';
 
-import { Dimension, getWindow } from '@vswork/core/browser/dom.js';
-import { Button } from '@vswork/ui/base/button/button.js';
-import { DeferredPromise, installFakeRunWhenIdle, timeout } from '@vswork/core/common/async.js';
-import { Emitter, Event, ValueWithChangeEvent } from '@vswork/core/common/event.js';
-import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { autorun, constObservable, waitForState } from '@vswork/core/common/observable.js';
-import { BaseObservable } from '@vswork/core/common/observableInternal/observables/baseObservable.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/virtualScheduling/index.js';
-import { AccessibilitySupport } from '@vswork/platform/accessibility/common/accessibility.js';
-import { IAccessibilitySignalService } from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { Dimension, getWindow } from '@/vs/base/browser/dom.js';
+import { Button } from '@/ui/base/button/button.js';
+import { DeferredPromise, installFakeRunWhenIdle, timeout } from '@/vs/base/common/async.js';
+import { Emitter, Event, ValueWithChangeEvent } from '@/vs/base/common/event.js';
+import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { autorun, constObservable, waitForState } from '@/vs/base/common/observable.js';
+import { BaseObservable } from '@/vs/base/common/observableInternal/observables/baseObservable.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/virtualScheduling/index.js';
+import { AccessibilitySupport } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IAccessibilitySignalService } from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
 import {
     IActionViewItemService,
     NullActionViewItemService
-} from '@vswork/platform/actions/browser/actionViewItemService.js';
-import { IMenu, IMenuService } from '@vswork/platform/actions/common/actions.js';
-import { ConfigurationTarget, IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { emptyProgressRunner, IEditorProgressService } from '@vswork/platform/progress/common/progress.js';
-import { InMemoryStorageService, IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+} from '@/vs/platform/actions/browser/actionViewItemService.js';
+import { IMenu, IMenuService } from '@/vs/platform/actions/common/actions.js';
+import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { emptyProgressRunner, IEditorProgressService } from '@/vs/platform/progress/common/progress.js';
+import { InMemoryStorageService, IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 import {
     IUserInteractionService,
     MockUserInteractionService
-} from '@vswork/platform/userInteraction/browser/userInteractionService.js';
+} from '@/vs/platform/userInteraction/browser/userInteractionService.js';
 import sinon from 'sinon';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';

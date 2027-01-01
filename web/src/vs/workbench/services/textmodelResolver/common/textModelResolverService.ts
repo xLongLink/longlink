@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import {
     AsyncReferenceCollection,
     Disposable,
@@ -11,26 +11,26 @@ import {
     IReference,
     ReferenceCollection,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { ILanguageSelection } from '@vswork/editor/common/languages/language.js';
-import { ITextBufferFactory } from '@vswork/editor/common/model.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ModelUndoRedoParticipant } from '@vswork/editor/common/services/modelUndoRedoParticipant.js';
+} from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { ILanguageSelection } from '@/vs/editor/common/languages/language.js';
+import { ITextBufferFactory } from '@/vs/editor/common/model.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ModelUndoRedoParticipant } from '@/vs/editor/common/services/modelUndoRedoParticipant.js';
 import {
     IResolvedTextEditorModel,
     isResolvedTextEditorModel,
     ITextEditorModel,
     ITextModelContentProvider,
     ITextModelService
-} from '@vswork/editor/common/services/resolverService.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/editor/common/services/resolverService.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IUndoRedoService } from '@/vs/platform/undoRedo/common/undoRedo.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { TextResourceEditorModel } from '@/vs/workbench/common/editor/textResourceEditorModel.js';
 import { TextFileEditorModel } from '@/vs/workbench/services/textfile/common/textFileEditorModel.js';

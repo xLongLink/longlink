@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addStandardDisposableListener, isHTMLElement } from '@vswork/core/browser/dom.js';
+import { addStandardDisposableListener, isHTMLElement } from '@/vs/base/browser/dom.js';
 import type {
     IHoverDelegate2,
     IHoverOptions,
     IHoverWidget,
     IManagedHoverContentOrFactory
-} from '@vswork/ui/base/hover/hover.js';
-import { IHoverDelegate, IHoverDelegateOptions } from '@vswork/ui/base/hover/hoverDelegate.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
+} from '@/ui/base/hover/hover.js';
+import { IHoverDelegate, IHoverDelegateOptions } from '@/ui/base/hover/hoverDelegate.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
 
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';

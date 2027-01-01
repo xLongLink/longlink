@@ -3,28 +3,28 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IAction } from '@vswork/core/common/actions.js';
-import { groupBy } from '@vswork/core/common/arrays.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { MarshalledId } from '@vswork/core/common/marshallingIds.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { Command } from '@vswork/editor/common/languages.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { groupBy } from '@/vs/base/common/arrays.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { Command } from '@/vs/editor/common/languages.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 import {
     IQuickInputButton,
     IQuickInputService,
     IQuickPickItem,
     QuickPickInput
-} from '@vswork/platform/quickinput/common/quickInput.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
 
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';

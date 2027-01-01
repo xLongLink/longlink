@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as nls from '@vswork/core/nls.js';
+import * as nls from '@/vs/nls.js';
 
 import { registerColor } from '@/vs/platform/theme/common/colorUtils.js';
 import { chartsBlue, chartsGreen, chartsOrange, chartsPurple, chartsRed, chartsYellow } from '@/vs/platform/theme/common/colors/chartsColors.js';

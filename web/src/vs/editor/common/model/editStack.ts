@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as buffer from '@vswork/core/common/buffer.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { basename } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
+import * as buffer from '@/vs/base/common/buffer.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { basename } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
 import {
     IResourceUndoRedoElement,
     IUndoRedoService,
     IWorkspaceUndoRedoElement,
     UndoRedoElementType,
     UndoRedoGroup
-} from '@vswork/platform/undoRedo/common/undoRedo.js';
+} from '@/vs/platform/undoRedo/common/undoRedo.js';
 
 import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
 import { Selection } from '@/vs/editor/common/core/selection.js';

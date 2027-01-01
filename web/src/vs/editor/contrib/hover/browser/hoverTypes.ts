@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dimension } from '@vswork/core/browser/dom.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { BrandedService, IConstructorSignature } from '@vswork/platform/instantiation/common/instantiation.js';
+import { Dimension } from '@/vs/base/browser/dom.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { BrandedService, IConstructorSignature } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { ICodeEditor, IEditorMouseEvent } from '@/vs/editor/browser/editorBrowser.js';
 import { Position } from '@/vs/editor/common/core/position.js';

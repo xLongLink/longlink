@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { compareBy, concatArrays, equals, numberComparator, tieBreakComparators } from '@vswork/core/common/arrays.js';
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
-import { splitLines } from '@vswork/core/common/strings.js';
-import { Constants } from '@vswork/core/common/uint.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
+import { compareBy, concatArrays, equals, numberComparator, tieBreakComparators } from '@/vs/base/common/arrays.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
+import { splitLines } from '@/vs/base/common/strings.js';
+import { Constants } from '@/vs/base/common/uint.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 import { LineRangeEdit, RangeEdit } from '@/vs/workbench/contrib/mergeEditor/browser/model/editing.js';
 import { MergeEditorLineRange } from '@/vs/workbench/contrib/mergeEditor/browser/model/lineRange.js';

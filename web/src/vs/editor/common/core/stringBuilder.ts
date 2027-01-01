@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as buffer from '@vswork/core/common/buffer.js';
-import * as platform from '@vswork/core/common/platform.js';
-import * as strings from '@vswork/core/common/strings.js';
+import * as buffer from '@/vs/base/common/buffer.js';
+import * as platform from '@/vs/base/common/platform.js';
+import * as strings from '@/vs/base/common/strings.js';
 
 let _utf16LE_TextDecoder: TextDecoder | null;
 function getUTF16LE_TextDecoder(): TextDecoder {

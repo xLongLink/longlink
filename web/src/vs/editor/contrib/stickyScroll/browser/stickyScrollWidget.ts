@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { createTrustedTypesPolicy } from '@vswork/core/browser/trustedTypes.js';
-import { equals } from '@vswork/core/common/arrays.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { createTrustedTypesPolicy } from '@/vs/base/browser/trustedTypes.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
 import '@/vs/editor/contrib/stickyScroll/browser/stickyScroll.css';
-import { Emitter } from '@vswork/core/common/event.js';
+import { Emitter } from '@/vs/base/common/event.js';
 
 import {
     ICodeEditor,

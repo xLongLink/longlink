@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { debounce } from '@vswork/core/common/decorators.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, MandatoryMutableDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { isString } from '@vswork/core/common/types.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { debounce } from '@/vs/base/common/decorators.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, MandatoryMutableDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { isString } from '@/vs/base/common/types.js';
 import type { IBuffer, IDisposable, IMarker, Terminal } from '@xterm/headless';
 
 import { ILogService } from '@/vs/platform/log/common/log.js';

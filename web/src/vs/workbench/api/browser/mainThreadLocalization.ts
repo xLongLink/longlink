@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { ILanguagePackService } from '@vswork/platform/languagePacks/common/languagePacks.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { ILanguagePackService } from '@/vs/platform/languagePacks/common/languagePacks.js';
 
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import { MainContext, MainThreadLocalizationShape } from '@/vs/workbench/api/common/extHost.protocol.js';

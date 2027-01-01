@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getActiveWindow, runWhenWindowIdle } from '@vswork/core/browser/dom.js';
-import { IAction } from '@vswork/core/common/actions.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
+import { getActiveWindow, runWhenWindowIdle } from '@/vs/base/browser/dom.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
 import {
     Disposable,
     DisposableMap,
     DisposableStore,
     IDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { LRUCache, ResourceMap } from '@vswork/core/common/map.js';
-import { MarshalledId } from '@vswork/core/common/marshallingIds.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IMenu, IMenuService, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+} from '@/vs/base/common/lifecycle.js';
+import { LRUCache, ResourceMap } from '@/vs/base/common/map.js';
+import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IMenu, IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import { INotebookKernelSourceAction, INotebookTextModel } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {

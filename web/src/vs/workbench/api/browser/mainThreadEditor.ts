@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { equals } from '@vswork/core/common/arrays.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     cursorStyleToString,
     EditorOption,
     RenderLineNumbersType,
     TextEditorCursorStyle
-} from '@vswork/editor/common/config/editorOptions.js';
-import { ISingleEditOperation } from '@vswork/editor/common/core/editOperation.js';
-import { IRange, Range } from '@vswork/editor/common/core/range.js';
-import { ISelection, Selection } from '@vswork/editor/common/core/selection.js';
-import { IDecorationOptions, ScrollType } from '@vswork/editor/common/editorCommon.js';
-import { ITextModel, ITextModelUpdateOptions } from '@vswork/editor/common/model.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
+} from '@/vs/editor/common/config/editorOptions.js';
+import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { ISelection, Selection } from '@/vs/editor/common/core/selection.js';
+import { IDecorationOptions, ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { ITextModel, ITextModelUpdateOptions } from '@/vs/editor/common/model.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
 
 import { IEditorPane } from '@/vs/workbench/common/editor.js';
 import {

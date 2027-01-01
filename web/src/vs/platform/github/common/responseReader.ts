@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { raceCancellationError } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { isSafari } from '@vswork/core/common/platform.js';
+import { raceCancellationError } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { isSafari } from '@/vs/base/common/platform.js';
 
 import { ILogService } from '@/vs/platform/log/common/log.js';
 

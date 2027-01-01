@@ -5,28 +5,28 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
+import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
 import {
     IDefaultAccount,
     IDefaultAccountAuthenticationProvider,
     IPolicyData
-} from '@vswork/core/common/defaultAccount.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { ManagedSettingsData, PolicyCategory } from '@vswork/core/common/policy.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+} from '@/vs/base/common/defaultAccount.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { ManagedSettingsData, PolicyCategory } from '@/vs/base/common/policy.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     Extensions,
     IConfigurationNode,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { DefaultConfiguration, PolicyConfiguration } from '@vswork/platform/configuration/common/configurations.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { DefaultConfiguration, PolicyConfiguration } from '@/vs/platform/configuration/common/configurations.js';
 import {
     IDefaultAccountProvider,
     IDefaultAccountService,
     MANAGED_SETTINGS_FRESHNESS_NOT_REQUIRED
-} from '@vswork/platform/defaultAccount/common/defaultAccount.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
+} from '@/vs/platform/defaultAccount/common/defaultAccount.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
 import {
     COPILOT_ALLOWED_HARNESSES_KEY,
     COPILOT_AUTO_TIER_KEY,
@@ -51,21 +51,21 @@ import {
     requiresCopilotAgentHost,
     TemporaryDefaultToLocalHarnessSettingId,
     thirdPartyAgentEnabledValue
-} from '@vswork/platform/policy/common/copilotManagedSettings.js';
+} from '@/vs/platform/policy/common/copilotManagedSettings.js';
 import {
     IManagedSettingsFreshness,
     ManagedSettingsFreshnessFailure,
     ManagedSettingsFreshnessState
-} from '@vswork/platform/policy/common/managedSettingsFreshness.js';
+} from '@/vs/platform/policy/common/managedSettingsFreshness.js';
 import {
     AbstractPolicyService,
     IPolicyService,
     PolicyDefinition,
     PolicyValue,
     PolicyValueSource
-} from '@vswork/platform/policy/common/policy.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+} from '@/vs/platform/policy/common/policy.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 import { DefaultAccountService } from '@/vs/workbench/services/accounts/browser/defaultAccount.js';
 import { adaptManagedSettings } from '@/vs/workbench/services/accounts/browser/managedSettings.js';

@@ -5,20 +5,20 @@
 
 import { deepStrictEqual } from 'assert';
 
-import { Event } from '@vswork/core/common/event.js';
-import { OperatingSystem } from '@vswork/core/common/platform.js';
-import { IChannel } from '@vswork/core/parts/ipc/common/ipc.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { IRemoteAuthorityResolverService } from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
+import { Event } from '@/vs/base/common/event.js';
+import { OperatingSystem } from '@/vs/base/common/platform.js';
+import { IChannel } from '@/vs/base/parts/ipc/common/ipc.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { IRemoteAuthorityResolverService } from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
 import {
     EnvironmentVariableMutatorType,
     type IEnvironmentVariableCollection
-} from '@vswork/platform/terminal/common/environmentVariable.js';
-import { ITerminalLogService, type ITerminalProcessOptions } from '@vswork/platform/terminal/common/terminal.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/terminal/common/environmentVariable.js';
+import { ITerminalLogService, type ITerminalProcessOptions } from '@/vs/platform/terminal/common/terminal.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IEnvironmentVariableService } from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';
 import { EnvironmentVariableService } from '@/vs/workbench/contrib/terminal/common/environmentVariableService.js';

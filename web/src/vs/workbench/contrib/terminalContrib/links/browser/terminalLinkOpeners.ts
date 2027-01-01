@@ -3,27 +3,27 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isWindows, OperatingSystem } from '@vswork/core/common/platform.js';
-import { toLocalResource } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ITextEditorSelection } from '@vswork/platform/editor/common/editor.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { extractSelection, IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
-import { getRemoteName } from '@vswork/platform/remote/common/remoteHosts.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
+import { toLocalResource } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ITextEditorSelection } from '@/vs/platform/editor/common/editor.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { extractSelection, IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
+import { getRemoteName } from '@/vs/platform/remote/common/remoteHosts.js';
 import {
     ITerminalCapabilityStore,
     TerminalCapability
-} from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import { IShellLaunchConfig, ITerminalLogService } from '@vswork/platform/terminal/common/terminal.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { IShellLaunchConfig, ITerminalLogService } from '@/vs/platform/terminal/common/terminal.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import {
     getWindowMainPart,

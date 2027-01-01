@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { fromNow, getDurationString } from '@vswork/core/common/date.js';
-import type { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isNumber } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import type { ITerminalCommand } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import { TerminalSettingId } from '@vswork/platform/terminal/common/terminal.js';
+import { fromNow, getDurationString } from '@/vs/base/common/date.js';
+import type { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isNumber } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import type { ITerminalCommand } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
 
 import { terminalDecorationError, terminalDecorationIncomplete, terminalDecorationSuccess } from '@/vs/workbench/contrib/terminal/browser/terminalIcons.js';
 

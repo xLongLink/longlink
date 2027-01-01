@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append, getWindow } from '@vswork/core/browser/dom.js';
-import { findOverlayAnchors, hideOverlaysIn } from '@vswork/core/browser/overlayLayoutElement.js';
+import { $, append, getWindow } from '@/vs/base/browser/dom.js';
+import { findOverlayAnchors, hideOverlaysIn } from '@/vs/base/browser/overlayLayoutElement.js';
 import {
     Disposable,
     DisposableStore,
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
+} from '@/vs/base/common/lifecycle.js';
 
 import type { IPartGridRect } from '@/vs/workbench/browser/parts/partGrid/partGrid.js';
 

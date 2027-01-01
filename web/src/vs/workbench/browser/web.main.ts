@@ -3,98 +3,98 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { setFullscreen } from '@vswork/core/browser/browser.js';
-import { detectFullscreen, domContentLoaded, getCookieValue, getWindow } from '@vswork/core/browser/dom.js';
-import { IndexedDB } from '@vswork/core/browser/indexedDB.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { toLocalISOString } from '@vswork/core/common/date.js';
-import { ErrorNoTelemetry, onUnexpectedError, toError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { connectionTokenCookieName, Schemas } from '@vswork/core/common/network.js';
-import { mixin, safeStringify } from '@vswork/core/common/objects.js';
-import { mark } from '@vswork/core/common/performance.js';
-import { dirname, joinPath } from '@vswork/core/common/resources.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { IEditorWorkerService } from '@vswork/editor/common/services/editorWorker.js';
-import { Categories } from '@vswork/platform/action/common/actionCommonCategories.js';
-import { Action2, MenuId, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IDefaultAccountService } from '@vswork/platform/defaultAccount/common/defaultAccount.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IEncryptionService } from '@vswork/platform/encryption/common/encryptionService.js';
+import { setFullscreen } from '@/vs/base/browser/browser.js';
+import { detectFullscreen, domContentLoaded, getCookieValue, getWindow } from '@/vs/base/browser/dom.js';
+import { IndexedDB } from '@/vs/base/browser/indexedDB.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { toLocalISOString } from '@/vs/base/common/date.js';
+import { ErrorNoTelemetry, onUnexpectedError, toError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { connectionTokenCookieName, Schemas } from '@/vs/base/common/network.js';
+import { mixin, safeStringify } from '@/vs/base/common/objects.js';
+import { mark } from '@/vs/base/common/performance.js';
+import { dirname, joinPath } from '@/vs/base/common/resources.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
+import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IDefaultAccountService } from '@/vs/platform/defaultAccount/common/defaultAccount.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IEncryptionService } from '@/vs/platform/encryption/common/encryptionService.js';
 import {
     BrowserResourceService,
     IBrowserResourceService
-} from '@vswork/platform/files/browser/browserResourceService.js';
-import { IndexedDBFileSystemProvider } from '@vswork/platform/files/browser/indexedDBFileSystemProvider.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { FileService } from '@vswork/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '@vswork/platform/files/common/inMemoryFilesystemProvider.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { ConsoleLogInAutomationLogger } from '@vswork/platform/log/browser/log.js';
-import { BufferLogger } from '@vswork/platform/log/common/bufferLog.js';
-import { FileLoggerService } from '@vswork/platform/log/common/fileLog.js';
-import { ConsoleLogger, getLogLevel, ILogger, ILoggerService, ILogService } from '@vswork/platform/log/common/log.js';
-import { LogService } from '@vswork/platform/log/common/logService.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
+} from '@/vs/platform/files/browser/browserResourceService.js';
+import { IndexedDBFileSystemProvider } from '@/vs/platform/files/browser/indexedDBFileSystemProvider.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { FileService } from '@/vs/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { ConsoleLogInAutomationLogger } from '@/vs/platform/log/browser/log.js';
+import { BufferLogger } from '@/vs/platform/log/common/bufferLog.js';
+import { FileLoggerService } from '@/vs/platform/log/common/fileLog.js';
+import { ConsoleLogger, getLogLevel, ILogger, ILoggerService, ILogService } from '@/vs/platform/log/common/log.js';
+import { LogService } from '@/vs/platform/log/common/logService.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 import {
     IFileManagedSettingsService,
     IManagedSettingsService,
     INativeManagedSettingsService,
     NullFileManagedSettingsService,
     NullNativeManagedSettingsService
-} from '@vswork/platform/policy/common/copilotManagedSettings.js';
-import { IPolicyService } from '@vswork/platform/policy/common/policy.js';
-import product from '@vswork/platform/product/common/product.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { IProgressService } from '@vswork/platform/progress/common/progress.js';
-import { BrowserSocketFactory } from '@vswork/platform/remote/browser/browserSocketFactory.js';
-import { RemoteAuthorityResolverService } from '@vswork/platform/remote/browser/remoteAuthorityResolverService.js';
+} from '@/vs/platform/policy/common/copilotManagedSettings.js';
+import { IPolicyService } from '@/vs/platform/policy/common/policy.js';
+import product from '@/vs/platform/product/common/product.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IProgressService } from '@/vs/platform/progress/common/progress.js';
+import { BrowserSocketFactory } from '@/vs/platform/remote/browser/browserSocketFactory.js';
+import { RemoteAuthorityResolverService } from '@/vs/platform/remote/browser/remoteAuthorityResolverService.js';
 import {
     IRemoteAuthorityResolverService,
     RemoteConnectionType
-} from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
+} from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
 import {
     IRemoteSocketFactoryService,
     RemoteSocketFactoryService
-} from '@vswork/platform/remote/common/remoteSocketFactoryService.js';
-import { IRequestService } from '@vswork/platform/request/common/request.js';
-import { ISecretStorageService } from '@vswork/platform/secrets/common/secrets.js';
-import { SignService } from '@vswork/platform/sign/browser/signService.js';
-import { ISignService } from '@vswork/platform/sign/common/sign.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { DisposableTunnel, TunnelProtocol } from '@vswork/platform/tunnel/common/tunnel.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentityService.js';
-import { BrowserUserDataProfilesService } from '@vswork/platform/userDataProfile/browser/userDataProfile.js';
-import { IUserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
-import { IUserDataSyncStoreManagementService } from '@vswork/platform/userDataSync/common/userDataSync.js';
-import { UserDataSyncStoreManagementService } from '@vswork/platform/userDataSync/common/userDataSyncStoreService.js';
-import { isFolderToOpen, isWorkspaceToOpen } from '@vswork/platform/window/common/window.js';
-import { ICanonicalUriService } from '@vswork/platform/workspace/common/canonicalUri.js';
+} from '@/vs/platform/remote/common/remoteSocketFactoryService.js';
+import { IRequestService } from '@/vs/platform/request/common/request.js';
+import { ISecretStorageService } from '@/vs/platform/secrets/common/secrets.js';
+import { SignService } from '@/vs/platform/sign/browser/signService.js';
+import { ISignService } from '@/vs/platform/sign/common/sign.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { DisposableTunnel, TunnelProtocol } from '@/vs/platform/tunnel/common/tunnel.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
+import { BrowserUserDataProfilesService } from '@/vs/platform/userDataProfile/browser/userDataProfile.js';
+import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { IUserDataSyncStoreManagementService } from '@/vs/platform/userDataSync/common/userDataSync.js';
+import { UserDataSyncStoreManagementService } from '@/vs/platform/userDataSync/common/userDataSyncStoreService.js';
+import { isFolderToOpen, isWorkspaceToOpen } from '@/vs/platform/window/common/window.js';
+import { ICanonicalUriService } from '@/vs/platform/workspace/common/canonicalUri.js';
 import {
     IAnyWorkspaceIdentifier,
     isTemporaryWorkspace,
     isWorkspaceIdentifier,
     IWorkspaceContextService,
     UNKNOWN_EMPTY_WINDOW_WORKSPACE
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 import {
     IWorkspaceTrustEnablementService,
     IWorkspaceTrustManagementService
-} from '@vswork/platform/workspace/common/workspaceTrust.js';
+} from '@/vs/platform/workspace/common/workspaceTrust.js';
 import {
     getSingleFolderWorkspaceIdentifier,
     getWorkspaceIdentifier
-} from '@vswork/platform/workspaces/common/workspaceIdentifier.js';
-import { IStoredWorkspace } from '@vswork/platform/workspaces/common/workspaces.js';
+} from '@/vs/platform/workspaces/common/workspaceIdentifier.js';
+import { IStoredWorkspace } from '@/vs/platform/workspaces/common/workspaces.js';
 
 import { DefaultAccountService } from '@/vs/workbench/services/accounts/browser/defaultAccount.js';
 import { WorkspaceService } from '@/vs/workbench/services/configuration/browser/configurationService.js';

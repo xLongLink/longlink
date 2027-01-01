@@ -3,39 +3,39 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { alert } from '@vswork/ui/base/aria/aria.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { CancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { isLinux, isMacintosh, isNative, isWeb, isWindows } from '@vswork/core/common/platform.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { ILocalizedString, localize, localize2 } from '@vswork/core/nls.js';
-import { ICommandActionTitle } from '@vswork/platform/action/common/action.js';
-import { Categories } from '@vswork/platform/action/common/actionCommonCategories.js';
-import { Action2, MenuId, MenuRegistry, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { alert } from '@/ui/base/aria/aria.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { CancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { isLinux, isMacintosh, isNative, isWeb, isWindows } from '@/vs/base/common/platform.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { ILocalizedString, localize, localize2 } from '@/vs/nls.js';
+import { ICommandActionTitle } from '@/vs/platform/action/common/action.js';
+import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
+import { Action2, MenuId, MenuRegistry, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ContextKeyExpr,
     ContextKeyExpression,
     IContextKeyService
-} from '@vswork/platform/contextkey/common/contextkey.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { QuickInputAlignmentContextKey } from '@vswork/platform/quickinput/browser/quickInput.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { QuickInputAlignmentContextKey } from '@/vs/platform/quickinput/browser/quickInput.js';
 import {
     IQuickInputService,
     IQuickPick,
     IQuickPickItem,
     IQuickPickSeparator,
     QuickPickItem
-} from '@vswork/platform/quickinput/common/quickInput.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
-import { TitlebarStyle } from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
+import { TitlebarStyle } from '@/vs/platform/window/common/window.js';
 
 import {
     AuxiliaryBarVisibleContext,

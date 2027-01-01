@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { isObject } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IProgress, IProgressStep } from '@vswork/platform/progress/common/progress.js';
-import { UndoRedoSource } from '@vswork/platform/undoRedo/common/undoRedo.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { isObject } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IProgress, IProgressStep } from '@/vs/platform/progress/common/progress.js';
+import { UndoRedoSource } from '@/vs/platform/undoRedo/common/undoRedo.js';
 
 import {
     IWorkspaceFileEdit,

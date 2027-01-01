@@ -5,23 +5,23 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IBulkEditService } from '@vswork/editor/browser/services/bulkEditService.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { TrackedRangeStickiness } from '@vswork/editor/common/model.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IBulkEditService } from '@/vs/editor/browser/services/bulkEditService.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { TrackedRangeStickiness } from '@/vs/editor/common/model.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IUndoRedoService } from '@/vs/platform/undoRedo/common/undoRedo.js';
 
 import {
     insertCellAtIndex,

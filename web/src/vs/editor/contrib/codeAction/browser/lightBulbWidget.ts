@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { IMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { Gesture } from '@vswork/core/browser/touch.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { autorun, derived, IObservable, observableValue } from '@vswork/core/common/observable.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { IMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { Gesture } from '@/vs/base/browser/touch.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { autorun, derived, IObservable, observableValue } from '@/vs/base/common/observable.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
 import '@/vs/editor/contrib/codeAction/browser/lightBulbWidget.css';
-import * as nls from '@vswork/core/nls.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
+import * as nls from '@/vs/nls.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
 
 import {
     ContentWidgetPositionPreference,

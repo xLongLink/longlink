@@ -5,27 +5,27 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise, timeout } from '@vswork/core/common/async.js';
-import { Event } from '@vswork/core/common/event.js';
-import { OperatingSystem } from '@vswork/core/common/platform.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IConfigurationChangeEvent } from '@vswork/platform/configuration/common/configuration.js';
-import { TerminalCapability } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import { CwdDetectionCapability } from '@vswork/platform/terminal/common/capabilities/cwdDetectionCapability.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise, timeout } from '@/vs/base/common/async.js';
+import { Event } from '@/vs/base/common/event.js';
+import { OperatingSystem } from '@/vs/base/common/platform.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IConfigurationChangeEvent } from '@/vs/platform/configuration/common/configuration.js';
+import { TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { CwdDetectionCapability } from '@/vs/platform/terminal/common/capabilities/cwdDetectionCapability.js';
 import {
     TerminalCapabilityStore,
     TerminalCapabilityStoreMultiplexer
-} from '@vswork/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+} from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
 import {
     EnvironmentVariableMutatorType,
     IEnvironmentVariableMutator,
     ISerializableEnvironmentVariableCollection
-} from '@vswork/platform/terminal/common/environmentVariable.js';
-import { TerminalLocation, TerminalLocationConfigValue } from '@vswork/platform/terminal/common/terminal.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+} from '@/vs/platform/terminal/common/environmentVariable.js';
+import { TerminalLocation, TerminalLocationConfigValue } from '@/vs/platform/terminal/common/terminal.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import { MainThreadTerminalService } from '@/vs/workbench/api/browser/mainThreadTerminalService.js';
 import { ExtHostTerminalServiceShape } from '@/vs/workbench/api/common/extHost.protocol.js';

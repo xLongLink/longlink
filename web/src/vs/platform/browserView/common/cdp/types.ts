@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type { Event } from '@vswork/core/common/event.js';
-import type { IDisposable } from '@vswork/core/common/lifecycle.js';
+import type { Event } from '@/vs/base/common/event.js';
+import type { IDisposable } from '@/vs/base/common/lifecycle.js';
 
 /**
  * CDP error codes following JSON-RPC 2.0 conventions

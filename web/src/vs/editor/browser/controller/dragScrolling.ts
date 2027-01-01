@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
 
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { Position } from '@/vs/editor/common/core/position.js';

@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { deepClone } from '@vswork/core/common/objects.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ConfigurationModel } from '@vswork/platform/configuration/common/configurationModels.js';
-import { Extensions, IConfigurationRegistry } from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+import { deepClone } from '@/vs/base/common/objects.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ConfigurationModel } from '@/vs/platform/configuration/common/configurationModels.js';
+import { Extensions, IConfigurationRegistry } from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { QueryBuilder } from '@/vs/workbench/services/search/common/queryBuilder.js';
 import {

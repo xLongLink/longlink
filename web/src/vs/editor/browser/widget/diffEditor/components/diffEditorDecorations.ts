@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { derived, IObservable } from '@vswork/core/common/observable.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { derived, IObservable } from '@/vs/base/common/observable.js';
 
 import { IModelDeltaDecoration } from '@/vs/editor/common/model.js';
 import { DiffEditorOptions } from '@/vs/editor/browser/widget/diffEditor/diffEditorOptions.js';

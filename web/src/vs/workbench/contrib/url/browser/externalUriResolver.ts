@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';

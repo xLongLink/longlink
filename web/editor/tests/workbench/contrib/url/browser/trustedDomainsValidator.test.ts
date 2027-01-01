@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     IBaseDialogOptions,
     IPrompt,
@@ -15,14 +15,14 @@ import {
     IPromptResultWithCancel,
     IPromptWithCustomCancel,
     IPromptWithDefaultCancel
-} from '@vswork/platform/dialogs/common/dialogs.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { TestDialogService } from '@vswork/platform/tests/dialogs/common/testDialogService.js';
-import { NullOpenerService } from '@vswork/platform/tests/opener/common/nullOpenerService.js';
+} from '@/vs/platform/dialogs/common/dialogs.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { TestDialogService } from '@web/editor/tests/platform/dialogs/common/testDialogService.js';
+import { NullOpenerService } from '@web/editor/tests/platform/opener/common/nullOpenerService.js';
 import {
     IWorkspaceTrustManagementService,
     IWorkspaceTrustRequestService
-} from '@vswork/platform/workspace/common/workspaceTrust.js';
+} from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import { OpenerValidatorContributions } from '@/vs/workbench/contrib/url/browser/trustedDomainsValidator.js';
 import { MockTrustedDomainService } from '@web/editor/tests/workbench/contrib/url/browser/mockTrustedDomainService.js';

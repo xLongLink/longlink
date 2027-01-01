@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { asPromise, timeout } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { basename } from '@vswork/core/common/path.js';
-import { isLinux, isWindows } from '@vswork/core/common/platform.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { FileSystemProviderCapabilities } from '@vswork/platform/files/common/files.js';
-import { ILogService, NullLogService } from '@vswork/platform/log/common/log.js';
-import { IWorkspaceFolderData, WorkbenchMode } from '@vswork/platform/workspace/common/workspace.js';
+import { asPromise, timeout } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { basename } from '@/vs/base/common/path.js';
+import { isLinux, isWindows } from '@/vs/base/common/platform.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { FileSystemProviderCapabilities } from '@/vs/platform/files/common/files.js';
+import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
+import { IWorkspaceFolderData, WorkbenchMode } from '@/vs/platform/workspace/common/workspace.js';
 import type * as vscode from 'vscode';
 
 import { MainThreadWorkspace } from '@/vs/workbench/api/browser/mainThreadWorkspace.js';

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as platform from '@vswork/core/common/platform.js';
+import * as platform from '@/vs/base/common/platform.js';
 
 import { EditorOption, FindComputedEditorOptionValueById } from '@/vs/editor/common/config/editorOptions.js';
 import { EditorZoom } from '@/vs/editor/common/config/editorZoom.js';

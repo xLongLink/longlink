@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { createTrustedTypesPolicy } from '@vswork/core/browser/trustedTypes.js';
+import { createTrustedTypesPolicy } from '@/vs/base/browser/trustedTypes.js';
 
 import {
     EditorFontLigatures,

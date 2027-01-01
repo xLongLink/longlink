@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { IJSONSchema } from '@vswork/core/common/jsonSchema.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import * as resources from '@vswork/core/common/resources.js';
-import { isFalsyOrWhitespace } from '@vswork/core/common/strings.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { IJSONSchema } from '@/vs/base/common/jsonSchema.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import * as resources from '@/vs/base/common/resources.js';
+import { isFalsyOrWhitespace } from '@/vs/base/common/strings.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
 import {
     ExtensionIdentifier,
     ExtensionIdentifierSet,
     IExtensionDescription,
     IExtensionManifest
-} from '@vswork/platform/extensions/common/extensions.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/extensions/common/extensions.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { Extensions as ViewletExtensions, PaneCompositeRegistry } from '@/vs/workbench/browser/panecomposite.js';
 import { CustomTreeView, TreeViewPane } from '@/vs/workbench/browser/parts/views/treeView.js';

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type { IDisposable } from '@vswork/core/common/lifecycle.js';
+import type { IDisposable } from '@/vs/base/common/lifecycle.js';
 
 import type {
     ViewConfigurationChangedEvent,

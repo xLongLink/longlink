@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IContextMenuDelegate } from '@vswork/core/browser/contextmenu.js';
+import { IContextMenuDelegate } from '@/vs/base/browser/contextmenu.js';
 import {
     AnchorAlignment,
     IContextViewProvider,
     IContextViewRenderContext,
     IDelegate
-} from '@vswork/ui/base/contextview/contextview.js';
-import { IAction } from '@vswork/core/common/actions.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
+} from '@/ui/base/contextview/contextview.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
 
 import { IMenuActionOptions, MenuId } from '@/vs/platform/actions/common/actions.js';
 import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';

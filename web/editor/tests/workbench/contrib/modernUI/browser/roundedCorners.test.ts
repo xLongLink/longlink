@@ -5,21 +5,21 @@
 
 import assert from 'assert';
 
-import { $, append, getWindow } from '@vswork/core/browser/dom.js';
-import { Dialog } from '@vswork/ui/base/dialog/dialog.js';
-import { List } from '@vswork/ui/base/list/listWidget.js';
-import { ResizableHTMLElement } from '@vswork/ui/base/resizable/resizable.js';
-import { range } from '@vswork/core/common/arrays.js';
-import { asPromise, retry } from '@vswork/core/common/async.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { $, append, getWindow } from '@/vs/base/browser/dom.js';
+import { Dialog } from '@/ui/base/dialog/dialog.js';
+import { List } from '@/ui/base/list/listWidget.js';
+import { ResizableHTMLElement } from '@/ui/base/resizable/resizable.js';
+import { range } from '@/vs/base/common/arrays.js';
+import { asPromise, retry } from '@/vs/base/common/async.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     defaultButtonStyles,
     defaultCheckboxStyles,
     defaultDialogStyles,
     defaultInputBoxStyles
-} from '@vswork/platform/theme/browser/defaultStyles.js';
-import '@vswork/editor/contrib/suggest/browser/media/suggest.css';
+} from '@/vs/platform/theme/browser/defaultStyles.js';
+import '@/vs/editor/contrib/suggest/browser/media/suggest.css';
 import '@/vs/workbench/services/suggest/browser/media/suggest.css';
 import '@/vs/workbench/contrib/modernUI/browser/media/roundedCorners.css';
 import '@/vs/workbench/contrib/modernUI/browser/media/frostedGlass.css';

@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CharCode } from '@vswork/core/common/charCode.js';
-import { safeIntl } from '@vswork/core/common/date.js';
-import { Lazy } from '@vswork/core/common/lazy.js';
-import { LRUCache } from '@vswork/core/common/map.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
+import { safeIntl } from '@/vs/base/common/date.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
+import { LRUCache } from '@/vs/base/common/map.js';
 
 import { CharacterClassifier } from '@/vs/editor/common/core/characterClassifier.js';
 

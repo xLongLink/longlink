@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { throttle } from '@vswork/core/common/decorators.js';
-import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
+import { throttle } from '@/vs/base/common/decorators.js';
+import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
 
 import { IUserActivityService } from '@/vs/workbench/services/userActivity/common/userActivityService.js';
 import { NotebookCellExecutionState } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';

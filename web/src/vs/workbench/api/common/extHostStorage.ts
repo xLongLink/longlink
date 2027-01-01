@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { IExtensionIdWithVersion } from '@vswork/platform/extensionManagement/common/extensionStorage.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { IExtensionIdWithVersion } from '@/vs/platform/extensionManagement/common/extensionStorage.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 import { ExtHostStorageShape, MainContext, MainThreadStorageShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';

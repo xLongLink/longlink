@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
-import { equals } from '@vswork/core/common/arrays.js';
-import { Color } from '@vswork/core/common/color.js';
-import type { Event } from '@vswork/core/common/event.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
+import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { Color } from '@/vs/base/common/color.js';
+import type { Event } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
 
 import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';

@@ -1,21 +1,21 @@
-import { IBreadcrumbsWidgetStyles } from '@vswork/ui/base/breadcrumbs/breadcrumbsWidget.js';
+import { IBreadcrumbsWidgetStyles } from '@/ui/base/breadcrumbs/breadcrumbsWidget.js';
 /*---------------------------------------------------------------------------------------------
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { IButtonStyles } from '@vswork/ui/base/button/button.js';
-import { ICountBadgeStyles } from '@vswork/ui/base/countBadge/countBadge.js';
-import { IDialogStyles } from '@vswork/ui/base/dialog/dialog.js';
-import { IInputBoxStyles } from '@vswork/ui/base/inputbox/inputBox.js';
-import { IKeybindingLabelStyles } from '@vswork/ui/base/keybindingLabel/keybindingLabel.js';
-import { IListStyles } from '@vswork/ui/base/list/listWidget.js';
-import { IMenuStyles } from '@vswork/ui/base/menu/menu.js';
-import { IProgressBarStyles } from '@vswork/ui/base/progressbar/progressbar.js';
-import { IRadioStyles } from '@vswork/ui/base/radio/radio.js';
-import { ISelectBoxStyles } from '@vswork/ui/base/selectBox/selectBox.js';
-import { ICheckboxStyles, IToggleStyles } from '@vswork/ui/base/toggle/toggle.js';
-import { IFindWidgetStyles } from '@vswork/ui/base/tree/abstractTree.js';
-import { Color } from '@vswork/core/common/color.js';
+import { IButtonStyles } from '@/ui/base/button/button.js';
+import { ICountBadgeStyles } from '@/ui/base/countBadge/countBadge.js';
+import { IDialogStyles } from '@/ui/base/dialog/dialog.js';
+import { IInputBoxStyles } from '@/ui/base/inputbox/inputBox.js';
+import { IKeybindingLabelStyles } from '@/ui/base/keybindingLabel/keybindingLabel.js';
+import { IListStyles } from '@/ui/base/list/listWidget.js';
+import { IMenuStyles } from '@/ui/base/menu/menu.js';
+import { IProgressBarStyles } from '@/ui/base/progressbar/progressbar.js';
+import { IRadioStyles } from '@/ui/base/radio/radio.js';
+import { ISelectBoxStyles } from '@/ui/base/selectBox/selectBox.js';
+import { ICheckboxStyles, IToggleStyles } from '@/ui/base/toggle/toggle.js';
+import { IFindWidgetStyles } from '@/ui/base/tree/abstractTree.js';
+import { Color } from '@/vs/base/common/color.js';
 
 import {
     activeContrastBorder,

@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { $, append, getWindow, registerWindow, trackAttributes } from '@vswork/core/browser/dom.js';
-import { ensureCodeWindow } from '@vswork/core/browser/window.js';
-import { timeout } from '@vswork/core/common/async.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/virtualScheduling/index.js';
-import { ConfigurationTarget, IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { Extensions, IConfigurationRegistry } from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+import { $, append, getWindow, registerWindow, trackAttributes } from '@/vs/base/browser/dom.js';
+import { ensureCodeWindow } from '@/vs/base/browser/window.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/virtualScheduling/index.js';
+import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { Extensions, IConfigurationRegistry } from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 import { SASH_GRIPPERS_HIDDEN_ATTRIBUTE, SashGrippersController } from '@/vs/workbench/contrib/sash/browser/sash.js';
 import { webviewMouseActivityEvent } from '@/vs/workbench/contrib/webview/common/webview.js';

@@ -3,29 +3,29 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { TaskSequentializer, timeout } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { isCancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { basename } from '@vswork/core/common/path.js';
-import { mark } from '@vswork/core/common/performance.js';
-import { extUri } from '@vswork/core/common/resources.js';
-import { stripUTF8BOM } from '@vswork/core/common/strings.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { StringEdit } from '@vswork/editor/common/core/edits/stringEdit.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { PLAINTEXT_LANGUAGE_ID } from '@vswork/editor/common/languages/modesRegistry.js';
-import { ITextBufferFactory, ITextModel } from '@vswork/editor/common/model.js';
-import { createTextBufferFactoryFromStream } from '@vswork/editor/common/model/textModel.js';
-import { offsetEditToEditOperations } from '@vswork/editor/common/model/textModelStringEdit.js';
-import { IEditorWorkerService } from '@vswork/editor/common/services/editorWorker.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { EditSources, TextModelEditSource } from '@vswork/editor/common/textModelEditSource.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
+import { TaskSequentializer, timeout } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { basename } from '@/vs/base/common/path.js';
+import { mark } from '@/vs/base/common/performance.js';
+import { extUri } from '@/vs/base/common/resources.js';
+import { stripUTF8BOM } from '@/vs/base/common/strings.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { StringEdit } from '@/vs/editor/common/core/edits/stringEdit.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
+import { ITextBufferFactory, ITextModel } from '@/vs/editor/common/model.js';
+import { createTextBufferFactoryFromStream } from '@/vs/editor/common/model/textModel.js';
+import { offsetEditToEditOperations } from '@/vs/editor/common/model/textModelStringEdit.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { EditSources, TextModelEditSource } from '@/vs/editor/common/textModelEditSource.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
 import {
     ETAG_DISABLED,
     FileChangesEvent,
@@ -35,15 +35,15 @@ import {
     IFileService,
     IFileStatWithMetadata,
     NotModifiedSinceFileOperationError
-} from '@vswork/platform/files/common/files.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+} from '@/vs/platform/files/common/files.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import {
     IProgress,
     IProgressService,
     IProgressStep,
     ProgressLocation
-} from '@vswork/platform/progress/common/progress.js';
+} from '@/vs/platform/progress/common/progress.js';
 
 import { IRevertOptions, SaveReason, SaveSourceRegistry } from '@/vs/workbench/common/editor.js';
 import { BaseTextEditorModel } from '@/vs/workbench/common/editor/textEditorModel.js';

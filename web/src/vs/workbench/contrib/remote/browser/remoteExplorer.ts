@@ -1,39 +1,39 @@
-import { toAction } from '@vswork/core/common/actions.js';
+import { toAction } from '@/vs/base/common/actions.js';
 /*---------------------------------------------------------------------------------------------
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { isWeb, OperatingSystem } from '@vswork/core/common/platform.js';
-import Severity from '@vswork/core/common/severity.js';
-import * as nls from '@vswork/core/nls.js';
-import { ConfigurationTarget, IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { isWeb, OperatingSystem } from '@/vs/base/common/platform.js';
+import Severity from '@/vs/base/common/severity.js';
+import * as nls from '@/vs/nls.js';
+import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import {
     INotificationHandle,
     INotificationService,
     IPromptChoice
-} from '@vswork/platform/notification/common/notification.js';
-import { NotificationText } from '@vswork/platform/notification/common/notificationMessage.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IRemoteAgentEnvironment } from '@vswork/platform/remote/common/remoteAgentEnvironment.js';
-import { IStorageService, StorageScope } from '@vswork/platform/storage/common/storage.js';
+} from '@/vs/platform/notification/common/notification.js';
+import { NotificationText } from '@/vs/platform/notification/common/notificationMessage.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IRemoteAgentEnvironment } from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
+import { IStorageService, StorageScope } from '@/vs/platform/storage/common/storage.js';
 import {
     isAllInterfaces,
     isLocalhost,
     ITunnelService,
     RemoteTunnel,
     TunnelPrivacyId
-} from '@vswork/platform/tunnel/common/tunnel.js';
+} from '@/vs/platform/tunnel/common/tunnel.js';
 
 import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';

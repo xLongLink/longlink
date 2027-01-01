@@ -5,27 +5,27 @@
 
 import assert from 'assert';
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IDiffEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { EditorType } from '@vswork/editor/common/editorCommon.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IMarkerDecorationsService } from '@vswork/editor/common/services/markerDecorations.js';
-import { MarkerDecorationsService } from '@vswork/editor/common/services/markerDecorationsService.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ColorDetector, DecoratorLimitReporter } from '@vswork/editor/contrib/colorPicker/browser/colorDetector.js';
-import { FoldingController, RangesLimitReporter } from '@vswork/editor/contrib/folding/browser/folding.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorType } from '@/vs/editor/common/editorCommon.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IMarkerDecorationsService } from '@/vs/editor/common/services/markerDecorations.js';
+import { MarkerDecorationsService } from '@/vs/editor/common/services/markerDecorationsService.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ColorDetector, DecoratorLimitReporter } from '@/vs/editor/contrib/colorPicker/browser/colorDetector.js';
+import { FoldingController, RangesLimitReporter } from '@/vs/editor/contrib/folding/browser/folding.js';
 import {
     createCodeEditorServices,
     instantiateTestCodeEditor,
     ITestCodeEditor
-} from '@vswork/editor/tests/browser/testCodeEditor.js';
-import { MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
-import { MarkerService } from '@vswork/platform/markers/common/markerService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+} from '@web/editor/tests/editor/browser/testCodeEditor.js';
+import { MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
+import { MarkerService } from '@/vs/platform/markers/common/markerService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import {
     DiagnosticDecorationLimitReporter,

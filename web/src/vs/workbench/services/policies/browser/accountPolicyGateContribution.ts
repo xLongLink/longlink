@@ -3,30 +3,30 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { disposableTimeout } from '@vswork/core/common/async.js';
-import { asShownAccount } from '@vswork/core/common/defaultAccount.js';
-import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IDefaultAccountService } from '@vswork/platform/defaultAccount/common/defaultAccount.js';
-import { IDialogService, IPromptButton } from '@vswork/platform/dialogs/common/dialogs.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
+import { disposableTimeout } from '@/vs/base/common/async.js';
+import { asShownAccount } from '@/vs/base/common/defaultAccount.js';
+import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IDefaultAccountService } from '@/vs/platform/defaultAccount/common/defaultAccount.js';
+import { IDialogService, IPromptButton } from '@/vs/platform/dialogs/common/dialogs.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 import {
     getManagedSupportUrl,
     IManagedSettingsService
-} from '@vswork/platform/policy/common/copilotManagedSettings.js';
+} from '@/vs/platform/policy/common/copilotManagedSettings.js';
 import {
     IManagedSettingsFreshness,
     ManagedSettingsFreshnessFailure,
     ManagedSettingsFreshnessState
-} from '@vswork/platform/policy/common/managedSettingsFreshness.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { IStorageService, StorageScope } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+} from '@/vs/platform/policy/common/managedSettingsFreshness.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IStorageService, StorageScope } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { DEFAULT_ACCOUNT_SIGN_IN_COMMAND } from '@/vs/workbench/services/accounts/browser/defaultAccount.js';

@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { timeout } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, DisposableStore, dispose, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, DisposableStore, dispose, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ITerminalCapabilityStore,
     ITerminalCommand,
     TerminalCapability
-} from '@vswork/platform/terminal/common/capabilities/capabilities.js';
+} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
 import {
     ICurrentPartialCommand,
     isFullTerminalCommand
-} from '@vswork/platform/terminal/common/capabilities/commandDetection/terminalCommand.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/terminal/common/capabilities/commandDetection/terminalCommand.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 import type { IBufferRange, IDecoration, IMarker, ITerminalAddon, Terminal } from '@xterm/xterm';
 
 import { TERMINAL_OVERVIEW_RULER_CURSOR_FOREGROUND_COLOR } from '@/vs/workbench/contrib/terminal/common/terminalColorRegistry.js';

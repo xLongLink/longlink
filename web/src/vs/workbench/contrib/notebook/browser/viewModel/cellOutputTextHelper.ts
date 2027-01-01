@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isTextStreamMime } from '@vswork/core/common/mime.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { isTextStreamMime } from '@/vs/base/common/mime.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import { IOutputItemDto } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';

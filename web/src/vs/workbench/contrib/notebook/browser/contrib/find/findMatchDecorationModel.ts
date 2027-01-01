@@ -2,16 +2,16 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { IModelDeltaDecoration } from '@vswork/editor/common/model.js';
-import { ModelDecorationOptions } from '@vswork/editor/common/model/textModel.js';
-import { FindDecorations } from '@vswork/editor/contrib/find/browser/findDecorations.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IModelDeltaDecoration } from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
+import { FindDecorations } from '@/vs/editor/contrib/find/browser/findDecorations.js';
 import {
     overviewRulerFindMatchForeground,
     overviewRulerSelectionHighlightForeground
-} from '@vswork/platform/theme/common/colorRegistry.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
 
 import {
     CellFindMatchWithIndex,

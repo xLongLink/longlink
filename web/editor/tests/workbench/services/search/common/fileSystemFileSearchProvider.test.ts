@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { DeferredPromise } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { CancellationError } from '@vswork/core/common/errors.js';
-import { dirname, joinPath } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { AGENT_HOST_SCHEME, fromAgentHostUri, toAgentHostUri } from '@vswork/platform/agentHost/common/agentHostUri.js';
+import { DeferredPromise } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { CancellationError } from '@/vs/base/common/errors.js';
+import { dirname, joinPath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { AGENT_HOST_SCHEME, fromAgentHostUri, toAgentHostUri } from '@/vs/platform/agentHost/common/agentHostUri.js';
 import {
     createFileSystemProviderError,
     FileSystemProviderErrorCode,
     FileType
-} from '@vswork/platform/files/common/files.js';
-import { FileService } from '@vswork/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '@vswork/platform/files/common/inMemoryFilesystemProvider.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
+} from '@/vs/platform/files/common/files.js';
+import { FileService } from '@/vs/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
 
 import { FileSystemFileSearchProvider } from '@/vs/workbench/services/search/common/fileSystemFileSearchProvider.js';
 import { IFileQuery, QueryType } from '@/vs/workbench/services/search/common/search.js';

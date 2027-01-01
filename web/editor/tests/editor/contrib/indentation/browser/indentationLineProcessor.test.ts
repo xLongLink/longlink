@@ -4,8 +4,8 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
 
 import { Range } from '@/vs/editor/common/core/range.js';
 import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';

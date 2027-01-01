@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { handleAsync, onUnexpectedError, toError } from '@vswork/core/common/errors.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { handleAsync, onUnexpectedError, toError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/browser/parts/media/globalCompositeBar.css';
 import {
     $,
@@ -17,39 +17,39 @@ import {
     hide,
     runWhenWindowIdle,
     show
-} from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { EventType as TouchEventType, GestureEvent } from '@vswork/core/browser/touch.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { ActionBar, ActionsOrientation } from '@vswork/ui/base/actionbar/actionbar.js';
-import { IBaseActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { AnchorAlignment, AnchorAxisAlignment } from '@vswork/ui/base/contextview/contextview.js';
-import { Action, IAction, Separator, SubmenuAction, toAction } from '@vswork/core/common/actions.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { Lazy } from '@vswork/core/common/lazy.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { FileAccess } from '@vswork/core/common/network.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isString } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { getActionBarActions } from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { IMenu, IMenuService, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IDefaultAccountService } from '@vswork/platform/defaultAccount/common/defaultAccount.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { ISecretStorageService } from '@vswork/platform/secrets/common/secrets.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
-import { IColorTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { EventType as TouchEventType, GestureEvent } from '@/vs/base/browser/touch.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { ActionBar, ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
+import { IBaseActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
+import { AnchorAlignment, AnchorAxisAlignment } from '@/ui/base/contextview/contextview.js';
+import { Action, IAction, Separator, SubmenuAction, toAction } from '@/vs/base/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { FileAccess } from '@/vs/base/common/network.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isString } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { getActionBarActions } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { IMenu, IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IDefaultAccountService } from '@/vs/platform/defaultAccount/common/defaultAccount.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { ISecretStorageService } from '@/vs/platform/secrets/common/secrets.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
+import { IColorTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { ACCOUNTS_ACTIVITY_ID, ACCOUNTS_SHARED_SIGN_IN_GROUP } from '@/vs/workbench/common/activity.js';
 import { ACTIVITY_BAR_BADGE_BACKGROUND, ACTIVITY_BAR_BADGE_FOREGROUND } from '@/vs/workbench/common/theme.js';

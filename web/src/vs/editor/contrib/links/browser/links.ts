@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancelablePromise, createCancelablePromise, RunOnceScheduler } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { escapeMarkdownLinkText, MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import * as platform from '@vswork/core/common/platform.js';
-import * as resources from '@vswork/core/common/resources.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { CancelablePromise, createCancelablePromise, RunOnceScheduler } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { escapeMarkdownLinkText, MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import * as platform from '@/vs/base/common/platform.js';
+import * as resources from '@/vs/base/common/resources.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { URI } from '@/vs/base/common/uri.js';
 import '@/vs/editor/contrib/links/browser/links.css';
-import * as nls from '@vswork/core/nls.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
+import * as nls from '@/vs/nls.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 
 import { ICodeEditor, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
 import {

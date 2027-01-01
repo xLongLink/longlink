@@ -3,33 +3,33 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asArray, coalesce, isFalsyOrEmpty, isNonEmptyArray } from '@vswork/core/common/arrays.js';
-import { asPromise, raceCancellationError } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
+import { asArray, coalesce, isFalsyOrEmpty, isNonEmptyArray } from '@/vs/base/common/arrays.js';
+import { asPromise, raceCancellationError } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
 import {
     CancellationError,
     isCancellationError,
     NotImplementedError,
     onUnexpectedError
-} from '@vswork/core/common/errors.js';
-import { IdGenerator } from '@vswork/core/common/idGenerator.js';
-import { Disposable as CoreDisposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { equals, mixin } from '@vswork/core/common/objects.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import { regExpLeadsToEndlessLoop } from '@vswork/core/common/strings.js';
-import { assertType, isObject } from '@vswork/core/common/types.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { IURITransformer } from '@vswork/core/common/uriIpc.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { localize } from '@vswork/core/nls.js';
-import { IPosition } from '@vswork/editor/common/core/position.js';
-import { IRange, Range as EditorRange } from '@vswork/editor/common/core/range.js';
-import { ISelection, Selection } from '@vswork/editor/common/core/selection.js';
-import * as languages from '@vswork/editor/common/languages.js';
-import { encodeSemanticTokensDto } from '@vswork/editor/common/services/semanticTokensDto.js';
-import { ExtensionIdentifier, IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+} from '@/vs/base/common/errors.js';
+import { IdGenerator } from '@/vs/base/common/idGenerator.js';
+import { Disposable as CoreDisposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { equals, mixin } from '@/vs/base/common/objects.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { regExpLeadsToEndlessLoop } from '@/vs/base/common/strings.js';
+import { assertType, isObject } from '@/vs/base/common/types.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { IURITransformer } from '@/vs/base/common/uriIpc.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { localize } from '@/vs/nls.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { IRange, Range as EditorRange } from '@/vs/editor/common/core/range.js';
+import { ISelection, Selection } from '@/vs/editor/common/core/selection.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { encodeSemanticTokensDto } from '@/vs/editor/common/services/semanticTokensDto.js';
+import { ExtensionIdentifier, IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
 import { checkProposedApiEnabled, isProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';

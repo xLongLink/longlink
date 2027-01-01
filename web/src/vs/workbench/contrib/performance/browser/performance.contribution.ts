@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { EventProfiling } from '@vswork/core/common/event.js';
-import { GCBasedDisposableTracker, setDisposableTracker } from '@vswork/core/common/lifecycle.js';
-import { env } from '@vswork/core/common/process.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { Categories } from '@vswork/platform/action/common/actionCommonCategories.js';
-import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
+import { EventProfiling } from '@/vs/base/common/event.js';
+import { GCBasedDisposableTracker, setDisposableTracker } from '@/vs/base/common/lifecycle.js';
+import { env } from '@/vs/base/common/process.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
+import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
 import {
     Extensions as ConfigExt,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { InstantiationService, Trace } from '@vswork/platform/instantiation/common/instantiationService.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { InstantiationService, Trace } from '@/vs/platform/instantiation/common/instantiationService.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import { EditorExtensions, IEditorFactoryRegistry, IEditorSerializer } from '@/vs/workbench/common/editor.js';

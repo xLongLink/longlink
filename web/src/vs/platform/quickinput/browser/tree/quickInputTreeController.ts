@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { IHoverDelegate } from '@vswork/ui/base/hover/hoverDelegate.js';
-import { IIdentityProvider } from '@vswork/ui/base/list/list.js';
-import { Checkbox } from '@vswork/ui/base/toggle/toggle.js';
-import { RenderIndentGuides } from '@vswork/ui/base/tree/abstractTree.js';
-import { IObjectTreeElement, ObjectTreeElementCollapseState } from '@vswork/ui/base/tree/tree.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
+import { IIdentityProvider } from '@/ui/base/list/list.js';
+import { Checkbox } from '@/ui/base/toggle/toggle.js';
+import { RenderIndentGuides } from '@/ui/base/tree/abstractTree.js';
+import { IObjectTreeElement, ObjectTreeElementCollapseState } from '@/ui/base/tree/tree.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 
 import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import { WorkbenchObjectTree } from '@/vs/platform/list/browser/listService.js';

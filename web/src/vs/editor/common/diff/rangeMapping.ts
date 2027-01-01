@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { groupAdjacentBy } from '@vswork/core/common/arrays.js';
-import { assertFn, checkAdjacentItems } from '@vswork/core/common/assert.js';
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
+import { groupAdjacentBy } from '@/vs/base/common/arrays.js';
+import { assertFn, checkAdjacentItems } from '@/vs/base/common/assert.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
 
 import { TextEdit, TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
 import { Position } from '@/vs/editor/common/core/position.js';

@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { IMatch } from '@vswork/core/common/filters.js';
-import { defaultGenerator } from '@vswork/core/common/idGenerator.js';
-import { dispose, IDisposable, IReference } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { basename, extUri } from '@vswork/core/common/resources.js';
-import * as strings from '@vswork/core/common/strings.js';
-import { Constants } from '@vswork/core/common/uint.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { IMatch } from '@/vs/base/common/filters.js';
+import { defaultGenerator } from '@/vs/base/common/idGenerator.js';
+import { dispose, IDisposable, IReference } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { basename, extUri } from '@/vs/base/common/resources.js';
+import * as strings from '@/vs/base/common/strings.js';
+import { Constants } from '@/vs/base/common/uint.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
 
 import { Position } from '@/vs/editor/common/core/position.js';
 import { IRange, Range } from '@/vs/editor/common/core/range.js';

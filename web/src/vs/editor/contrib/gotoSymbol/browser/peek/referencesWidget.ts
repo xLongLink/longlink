@@ -3,29 +3,29 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { IMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { Orientation } from '@vswork/ui/base/sash/sash.js';
-import { Sizing, SplitView } from '@vswork/ui/base/splitview/splitview.js';
-import { Color } from '@vswork/core/common/color.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { FuzzyScore } from '@vswork/core/common/filters.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { DisposableStore, dispose, IDisposable, IReference } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { basenameOrAuthority, dirname } from '@vswork/core/common/resources.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { IMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { Orientation } from '@/ui/base/sash/sash.js';
+import { Sizing, SplitView } from '@/ui/base/splitview/splitview.js';
+import { Color } from '@/vs/base/common/color.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { FuzzyScore } from '@/vs/base/common/filters.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { DisposableStore, dispose, IDisposable, IReference } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { basenameOrAuthority, dirname } from '@/vs/base/common/resources.js';
 import '@/vs/editor/contrib/gotoSymbol/browser/peek/referencesWidget.css';
-import { DataTransfers, IDragAndDropData } from '@vswork/core/browser/dnd.js';
-import { ElementsDragAndDropData } from '@vswork/ui/base/list/listView.js';
-import { ITreeDragAndDrop, ITreeDragOverReaction } from '@vswork/ui/base/tree/tree.js';
-import * as nls from '@vswork/core/nls.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { IWorkbenchAsyncDataTreeOptions, WorkbenchAsyncDataTree } from '@vswork/platform/list/browser/listService.js';
-import { withSelection } from '@vswork/platform/opener/common/opener.js';
-import { IColorTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { DataTransfers, IDragAndDropData } from '@/vs/base/browser/dnd.js';
+import { ElementsDragAndDropData } from '@/ui/base/list/listView.js';
+import { ITreeDragAndDrop, ITreeDragOverReaction } from '@/ui/base/tree/tree.js';
+import * as nls from '@/vs/nls.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { IWorkbenchAsyncDataTreeOptions, WorkbenchAsyncDataTree } from '@/vs/platform/list/browser/listService.js';
+import { withSelection } from '@/vs/platform/opener/common/opener.js';
+import { IColorTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { EmbeddedCodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';

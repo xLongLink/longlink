@@ -5,24 +5,24 @@
 
 import assert from 'assert';
 
-import { asPromise, Promises, timeout } from '@vswork/core/common/async.js';
+import { asPromise, Promises, timeout } from '@/vs/base/common/async.js';
 import {
     bufferToStream,
     newWriteableBufferStream,
     streamToBuffer,
     VSBuffer,
     VSBufferReadableStream
-} from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { basename } from '@vswork/core/common/resources.js';
-import { consumeReadable, consumeStream, isReadableStream } from '@vswork/core/common/stream.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+} from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { basename } from '@/vs/base/common/resources.js';
+import { consumeReadable, consumeStream, isReadableStream } from '@/vs/base/common/stream.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     FileChangesEvent,
     FileChangeType,
@@ -31,8 +31,8 @@ import {
     IFileStatWithMetadata,
     IWriteFileOptions,
     NotModifiedSinceFileOperationError
-} from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { SaveReason, SaveSourceRegistry } from '@/vs/workbench/common/editor.js';
 import { SnapshotContext } from '@/vs/workbench/services/workingCopy/common/fileWorkingCopy.js';

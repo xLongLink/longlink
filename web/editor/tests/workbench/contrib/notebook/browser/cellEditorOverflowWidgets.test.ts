@@ -5,48 +5,48 @@
 
 import assert from 'assert';
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Event } from '@vswork/core/common/event.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { EditorContributionCtor, EditorContributionInstantiation } from '@vswork/editor/browser/editorExtensions.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { EditorContextKeys } from '@vswork/editor/common/editorContextKeys.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Event } from '@/vs/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorContributionCtor, EditorContributionInstantiation } from '@/vs/editor/browser/editorExtensions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
 import {
     CompletionItemKind,
     Hover,
     SignatureHelpResult,
     SignatureHelpTriggerKind
-} from '@vswork/editor/common/languages.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ContentHoverController } from '@vswork/editor/contrib/hover/browser/contentHoverController.js';
-import { HoverStartMode, HoverStartSource } from '@vswork/editor/contrib/hover/browser/hoverOperation.js';
-import { HoverParticipantRegistry } from '@vswork/editor/contrib/hover/browser/hoverTypes.js';
-import { MarkdownHoverParticipant } from '@vswork/editor/contrib/hover/browser/markdownHoverParticipant.js';
-import { InlineSuggestionHintsContentWidget } from '@vswork/editor/contrib/inlineCompletions/browser/hintsWidget/inlineCompletionsHintsWidget.js';
-import { ParameterHintsController } from '@vswork/editor/contrib/parameterHints/browser/parameterHints.js';
-import { SuggestController } from '@vswork/editor/contrib/suggest/browser/suggestController.js';
-import { ISuggestMemoryService } from '@vswork/editor/contrib/suggest/browser/suggestMemory.js';
-import { createCodeEditorServices } from '@vswork/editor/tests/browser/testCodeEditor.js';
-import { IMenuService, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { ContextKeyService } from '@vswork/platform/contextkey/browser/contextKeyService.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
+} from '@/vs/editor/common/languages.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ContentHoverController } from '@/vs/editor/contrib/hover/browser/contentHoverController.js';
+import { HoverStartMode, HoverStartSource } from '@/vs/editor/contrib/hover/browser/hoverOperation.js';
+import { HoverParticipantRegistry } from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
+import { MarkdownHoverParticipant } from '@/vs/editor/contrib/hover/browser/markdownHoverParticipant.js';
+import { InlineSuggestionHintsContentWidget } from '@/vs/editor/contrib/inlineCompletions/browser/hintsWidget/inlineCompletionsHintsWidget.js';
+import { ParameterHintsController } from '@/vs/editor/contrib/parameterHints/browser/parameterHints.js';
+import { SuggestController } from '@/vs/editor/contrib/suggest/browser/suggestController.js';
+import { ISuggestMemoryService } from '@/vs/editor/contrib/suggest/browser/suggestMemory.js';
+import { createCodeEditorServices } from '@web/editor/tests/editor/browser/testCodeEditor.js';
+import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
 import {
     IMarkdownRendererService,
     MarkdownRendererService
-} from '@vswork/platform/markdown/browser/markdownRenderer.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { IUserInteractionService } from '@vswork/platform/userInteraction/browser/userInteractionService.js';
-import { UserInteractionService } from '@vswork/platform/userInteraction/browser/userInteractionServiceImpl.js';
+} from '@/vs/platform/markdown/browser/markdownRenderer.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { IUserInteractionService } from '@/vs/platform/userInteraction/browser/userInteractionService.js';
+import { UserInteractionService } from '@/vs/platform/userInteraction/browser/userInteractionServiceImpl.js';
 import * as sinon from 'sinon';
 
 import {

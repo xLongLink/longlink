@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { splitLines } from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { splitLines } from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
 import '@/vs/editor/standalone/browser/standalone-tokens.css';
-import { IMenuItem, MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { CommandsRegistry, ICommandHandler } from '@vswork/platform/commands/common/commands.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ITextResourceEditorInput } from '@vswork/platform/editor/common/editor.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { IMarker, IMarkerData, IMarkerService } from '@vswork/platform/markers/common/markers.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { IWebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerService.js';
+import { IMenuItem, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { CommandsRegistry, ICommandHandler } from '@/vs/platform/commands/common/commands.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ITextResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { IMarker, IMarkerData, IMarkerService } from '@/vs/platform/markers/common/markers.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IWebWorkerService } from '@/vs/platform/webWorker/browser/webWorkerService.js';
 
 import { FontMeasurements } from '@/vs/editor/browser/config/fontMeasurements.js';
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';

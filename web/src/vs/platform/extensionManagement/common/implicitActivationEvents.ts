@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { isStringArray } from '@vswork/core/common/types.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { isStringArray } from '@/vs/base/common/types.js';
 
 import { ExtensionIdentifier, IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
 import { emptyExtensionMap } from '@/vs/platform/extensionManagement/common/extensionManagementUtil.js';

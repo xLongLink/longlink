@@ -3,45 +3,45 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { IJSONSchema } from '@vswork/core/common/jsonSchema.js';
-import { KeyChord, KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { matchesScheme, Schemas } from '@vswork/core/common/network.js';
-import { extname, isEqual } from '@vswork/core/common/resources.js';
-import { isNumber, isObject, isString, isUndefined } from '@vswork/core/common/types.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { IRange } from '@vswork/editor/common/core/range.js';
-import { EditorContextKeys } from '@vswork/editor/common/editorContextKeys.js';
-import { IMultiDiffEditorOptions } from '@vswork/editor/common/multiDiffEditor.js';
-import { Categories } from '@vswork/platform/action/common/actionCommonCategories.js';
-import { Action2, MenuId, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { CommandsRegistry, ICommandHandler, ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IJSONSchema } from '@/vs/base/common/jsonSchema.js';
+import { KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { matchesScheme, Schemas } from '@/vs/base/common/network.js';
+import { extname, isEqual } from '@/vs/base/common/resources.js';
+import { isNumber, isObject, isString, isUndefined } from '@/vs/base/common/types.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { IMultiDiffEditorOptions } from '@/vs/editor/common/multiDiffEditor.js';
+import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
+import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { CommandsRegistry, ICommandHandler, ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
 import {
     canMoveModalEditorToEditorArea,
     IEditorOptions,
     IResourceEditorInput,
     ITextEditorOptions
-} from '@vswork/platform/editor/common/editor.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingsRegistry, KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
+} from '@/vs/platform/editor/common/editor.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingsRegistry, KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 import {
     IListService,
     IOpenEvent,
     RawWorkbenchListFocusContextKey,
     WorkbenchTreeFindOpen,
     WorkbenchTreeStickyScrollFocused
-} from '@vswork/platform/list/browser/listService.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { inQuickInputContext } from '@vswork/platform/quickinput/browser/quickInput.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+} from '@/vs/platform/list/browser/listService.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { inQuickInputContext } from '@/vs/platform/quickinput/browser/quickInput.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import {
     ActiveEditorCanSplitInGroupContext,

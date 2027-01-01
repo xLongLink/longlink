@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { localize } from '@vswork/core/nls.js';
-import { ContextKeyExpr, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { Event } from '@/vs/base/common/event.js';
+import { localize } from '@/vs/nls.js';
+import { ContextKeyExpr, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { LayoutSettings } from '@/vs/workbench/services/layout/browser/layoutService.js';
 

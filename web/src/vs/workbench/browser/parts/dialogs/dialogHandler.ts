@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dialog, DialogContentsAlignment, IDialogResult } from '@vswork/ui/base/dialog/dialog.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import Severity from '@vswork/core/common/severity.js';
-import { localize } from '@vswork/core/nls.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
+import { Dialog, DialogContentsAlignment, IDialogResult } from '@/ui/base/dialog/dialog.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import Severity from '@/vs/base/common/severity.js';
+import { localize } from '@/vs/nls.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
 import {
     AbstractDialogHandler,
     DialogType,
@@ -23,13 +23,13 @@ import {
     IInputElement,
     IInputResult,
     IPrompt
-} from '@vswork/platform/dialogs/common/dialogs.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IMarkdownRendererService, openLinkFromMarkdown } from '@vswork/platform/markdown/browser/markdownRenderer.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
+} from '@/vs/platform/dialogs/common/dialogs.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IMarkdownRendererService, openLinkFromMarkdown } from '@/vs/platform/markdown/browser/markdownRenderer.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import { createWorkbenchDialogOptions } from '@/vs/workbench/browser/parts/dialogs/dialog.js';

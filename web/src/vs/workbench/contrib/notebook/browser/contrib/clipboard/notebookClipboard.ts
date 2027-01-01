@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getActiveElement, getWindow, isEditableElement, isHTMLElement } from '@vswork/core/browser/dom.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import * as platform from '@vswork/core/common/platform.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { RedoCommand, UndoCommand } from '@vswork/editor/browser/editorExtensions.js';
-import { CopyAction, CutAction, PasteAction } from '@vswork/editor/contrib/clipboard/browser/clipboard.js';
-import { Categories } from '@vswork/platform/action/common/actionCommonCategories.js';
-import { Action2, MenuId, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { InputFocusedContextKey } from '@vswork/platform/contextkey/common/contextkeys.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { getActiveElement, getWindow, isEditableElement, isHTMLElement } from '@/vs/base/browser/dom.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import * as platform from '@/vs/base/common/platform.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { RedoCommand, UndoCommand } from '@/vs/editor/browser/editorExtensions.js';
+import { CopyAction, CutAction, PasteAction } from '@/vs/editor/contrib/clipboard/browser/clipboard.js';
+import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
+import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { InputFocusedContextKey } from '@/vs/platform/contextkey/common/contextkeys.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';

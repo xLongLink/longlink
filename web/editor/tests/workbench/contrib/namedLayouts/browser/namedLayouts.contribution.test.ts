@@ -5,24 +5,24 @@
 
 import assert from 'assert';
 
-import { Menu, unthemedMenuStyles } from '@vswork/ui/base/menu/menu.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { TestCommandService } from '@vswork/editor/tests/browser/editorTestServices.js';
-import { MenuId, MenuItemAction, SubmenuItemAction } from '@vswork/platform/actions/common/actions.js';
-import { MenuService } from '@vswork/platform/actions/common/menuService.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyService } from '@vswork/platform/contextkey/browser/contextKeyService.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { InMemoryStorageService } from '@vswork/platform/storage/common/storage.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { MockKeybindingService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
+import { Menu, unthemedMenuStyles } from '@/ui/base/menu/menu.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { TestCommandService } from '@web/editor/tests/editor/browser/editorTestServices.js';
+import { MenuId, MenuItemAction, SubmenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { MenuService } from '@/vs/platform/actions/common/menuService.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { InMemoryStorageService } from '@/vs/platform/storage/common/storage.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { MockKeybindingService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 
 import {
     IsAuxiliaryWindowContext,

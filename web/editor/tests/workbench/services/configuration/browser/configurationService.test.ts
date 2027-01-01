@@ -5,53 +5,53 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { errorHandler, onUnexpectedError, setUnexpectedErrorHandler } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { hash } from '@vswork/core/common/hash.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isLinux, isMacintosh } from '@vswork/core/common/platform.js';
-import { PolicyCategory } from '@vswork/core/common/policy.js';
-import { basename, dirname, joinPath } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
+import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { errorHandler, onUnexpectedError, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { hash } from '@/vs/base/common/hash.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isLinux, isMacintosh } from '@/vs/base/common/platform.js';
+import { PolicyCategory } from '@/vs/base/common/policy.js';
+import { basename, dirname, joinPath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
 import {
     ConfigurationTarget,
     IConfigurationChangeEvent,
     IConfigurationService,
     IConfigurationUpdateOptions
-} from '@vswork/platform/configuration/common/configuration.js';
+} from '@/vs/platform/configuration/common/configuration.js';
 import {
     ConfigurationScope,
     Extensions as ConfigurationExtensions,
     IConfigurationNode,
     IConfigurationRegistry,
     keyFromOverrideIdentifiers
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { FileService } from '@vswork/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '@vswork/platform/files/common/inMemoryFilesystemProvider.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { FilePolicyService } from '@vswork/platform/policy/common/filePolicyService.js';
-import { NullPolicyService } from '@vswork/platform/policy/common/policy.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { RemoteAuthorityResolverService } from '@vswork/platform/remote/browser/remoteAuthorityResolverService.js';
-import { IRemoteAgentEnvironment } from '@vswork/platform/remote/common/remoteAgentEnvironment.js';
-import { RemoteSocketFactoryService } from '@vswork/platform/remote/common/remoteSocketFactoryService.js';
-import { SignService } from '@vswork/platform/sign/browser/signService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentityService.js';
-import { FileUserDataProvider } from '@vswork/platform/userData/common/fileUserDataProvider.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { FileService } from '@/vs/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { FilePolicyService } from '@/vs/platform/policy/common/filePolicyService.js';
+import { NullPolicyService } from '@/vs/platform/policy/common/policy.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { RemoteAuthorityResolverService } from '@/vs/platform/remote/browser/remoteAuthorityResolverService.js';
+import { IRemoteAgentEnvironment } from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
+import { RemoteSocketFactoryService } from '@/vs/platform/remote/common/remoteSocketFactoryService.js';
+import { SignService } from '@/vs/platform/sign/browser/signService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
+import { FileUserDataProvider } from '@/vs/platform/userData/common/fileUserDataProvider.js';
 import {
     IUserDataProfilesService,
     toUserDataProfile,
     UserDataProfilesService
-} from '@vswork/platform/userDataProfile/common/userDataProfile.js';
+} from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 import {
     IAnyWorkspaceIdentifier,
     ISingleFolderWorkspaceIdentifier,
@@ -60,7 +60,7 @@ import {
     IWorkspaceIdentifier,
     WorkbenchMode,
     WorkbenchState
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 import * as sinon from 'sinon';
 
 import { TasksSchemaProperties } from '@/vs/workbench/contrib/tasks/common/tasks.js';

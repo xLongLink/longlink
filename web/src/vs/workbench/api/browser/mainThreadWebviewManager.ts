@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { extHostCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import * as extHostProtocol from '@/vs/workbench/api/common/extHost.protocol.js';

@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { MenuRegistry } from '@/vs/platform/actions/common/actions.js';
 import { menuChangeListenerDetector } from '@web/editor/tests/platform/actions/common/menuChangeListenerDetector.js';

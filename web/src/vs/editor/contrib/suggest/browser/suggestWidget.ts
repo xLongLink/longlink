@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { IKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import '@vswork/ui/base/codicons/codiconStyles.js'; // The codicon symbol styles are defined here and must be loaded
-import { IListEvent, IListGestureEvent, IListMouseEvent } from '@vswork/ui/base/list/list.js';
-import { List } from '@vswork/ui/base/list/listWidget.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import '@/ui/base/codicons/codiconStyles.js'; // The codicon symbol styles are defined here and must be loaded
+import { IListEvent, IListGestureEvent, IListMouseEvent } from '@/ui/base/list/list.js';
+import { List } from '@/ui/base/list/listWidget.js';
 import {
     CancelablePromise,
     createCancelablePromise,
     disposableTimeout,
     TimeoutTimer
-} from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event, PauseableEmitter } from '@vswork/core/common/event.js';
-import { DisposableStore, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { clamp } from '@vswork/core/common/numbers.js';
-import * as strings from '@vswork/core/common/strings.js';
+} from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event, PauseableEmitter } from '@/vs/base/common/event.js';
+import { DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { clamp } from '@/vs/base/common/numbers.js';
+import * as strings from '@/vs/base/common/strings.js';
 import '@/vs/editor/contrib/suggest/browser/media/suggest.css';
 import {
     ContentWidgetPositionPreference,
@@ -32,14 +32,14 @@ import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { IPosition } from '@/vs/editor/common/core/position.js';
 import { SuggestWidgetStatus } from '@/vs/editor/contrib/suggest/browser/suggestWidgetStatus.js';
 import '@/vs/editor/contrib/symbolIcons/browser/symbolIcons.js'; // The codicon symbol colors are defined here and must be loaded to get colors
-import { status } from '@vswork/ui/base/aria/aria.js';
-import { ResizableHTMLElement } from '@vswork/ui/base/resizable/resizable.js';
-import { isWindows } from '@vswork/core/common/platform.js';
-import * as nls from '@vswork/core/nls.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { getListStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
+import { status } from '@/ui/base/aria/aria.js';
+import { ResizableHTMLElement } from '@/ui/base/resizable/resizable.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import * as nls from '@/vs/nls.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { getListStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 import {
     activeContrastBorder,
     editorForeground,
@@ -54,8 +54,8 @@ import {
     quickInputListFocusIconForeground,
     registerColor,
     transparent
-} from '@vswork/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { CompletionItemKinds } from '@/vs/editor/common/languages.js';
 import { CompletionModel } from '@/vs/editor/contrib/suggest/browser/completionModel.js';

@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { themeColorFromId, ThemeIcon } from '@vswork/core/common/themables.js';
-import type { GitHubIssue } from '@vswork/platform/github/common/githubQueryService.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { themeColorFromId, ThemeIcon } from '@/vs/base/common/themables.js';
+import type { GitHubIssue } from '@/vs/platform/github/common/githubQueryService.js';
 
 /** Computes the shared issue glyph and state color used by chat/session pills. */
 export function computeIssueIcon(state: GitHubIssue['state'], stateReason: GitHubIssue['stateReason']): ThemeIcon {

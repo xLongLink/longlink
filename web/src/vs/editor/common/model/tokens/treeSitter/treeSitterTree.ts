@@ -1,15 +1,15 @@
 import type * as TreeSitter from '@vscode/tree-sitter-wasm';
-import { TaskQueue } from '@vswork/core/common/async.js';
+import { TaskQueue } from '@/vs/base/common/async.js';
 /*---------------------------------------------------------------------------------------------
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { IObservable, IObservableWithChange, observableValue, transaction } from '@vswork/core/common/observable.js';
-import { setTimeout0 } from '@vswork/core/common/platform.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { IObservable, IObservableWithChange, observableValue, transaction } from '@/vs/base/common/observable.js';
+import { setTimeout0 } from '@/vs/base/common/platform.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import { Range } from '@/vs/editor/common/core/range.js';
 import { TextLength } from '@/vs/editor/common/core/text/textLength.js';

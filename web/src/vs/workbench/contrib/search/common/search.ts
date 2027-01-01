@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { groupBy } from '@vswork/core/common/arrays.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedExternalError } from '@vswork/core/common/errors.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { compare } from '@vswork/core/common/strings.js';
-import { isNumber } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { IRange, Range } from '@vswork/editor/common/core/range.js';
-import { Location, ProviderResult, SymbolKind, SymbolTag } from '@vswork/editor/common/languages.js';
-import { IMenuService, MenuId, MenuItemAction } from '@vswork/platform/actions/common/actions.js';
-import type { IConfigurationNode } from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { AnythingQuickAccessProviderRunOptions } from '@vswork/platform/quickinput/common/quickAccess.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+import { groupBy } from '@/vs/base/common/arrays.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedExternalError } from '@/vs/base/common/errors.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { compare } from '@/vs/base/common/strings.js';
+import { isNumber } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { Location, ProviderResult, SymbolKind, SymbolTag } from '@/vs/editor/common/languages.js';
+import { IMenuService, MenuId, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import type { IConfigurationNode } from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { AnythingQuickAccessProviderRunOptions } from '@/vs/platform/quickinput/common/quickAccess.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { EditorResourceAccessor, SideBySideEditor } from '@/vs/workbench/common/editor.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';

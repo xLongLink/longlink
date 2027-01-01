@@ -5,7 +5,7 @@ import { expect, test } from 'bun:test';
 import * as onig from 'vscode-oniguruma';
 import * as textmate from 'vscode-textmate';
 
-import { URI } from '@vswork/core/common/uri.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { builtinLanguages } from '@/vs/workbench/services/language/common/builtinLanguages.js';
 import { TMGrammarFactory } from '@/vs/workbench/services/textMate/common/TMGrammarFactory.js';

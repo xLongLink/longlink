@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addDisposableListener } from '@vswork/core/browser/dom.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
+import { addDisposableListener } from '@/vs/base/browser/dom.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
 
 import { Range } from '@/vs/editor/common/core/range.js';
 import { DetailedLineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';

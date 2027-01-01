@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { assertNever } from '@vswork/core/common/assert.js';
-import * as strings from '@vswork/core/common/strings.js';
+import { assertNever } from '@/vs/base/common/assert.js';
+import * as strings from '@/vs/base/common/strings.js';
 
 import { IRange, Range } from '@/vs/editor/common/core/range.js';
 import { DEFAULT_WORD_REGEXP, getWordAtText } from '@/vs/editor/common/core/wordHelper.js';

@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Schemas } from '@vswork/core/common/network.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { localize } from '@vswork/core/nls.js';
-import { IChannel } from '@vswork/core/parts/ipc/common/ipc.js';
-import { IExtension } from '@vswork/platform/extensions/common/extensions.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { localize } from '@/vs/nls.js';
+import { IChannel } from '@/vs/base/parts/ipc/common/ipc.js';
+import { IExtension } from '@/vs/platform/extensions/common/extensions.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
 
 import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import {

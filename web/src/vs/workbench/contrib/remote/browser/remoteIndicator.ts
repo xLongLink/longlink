@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DomEmitter } from '@vswork/core/browser/event.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@vswork/core/common/actions.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IMarkdownString, MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { getCodiconAriaLabel } from '@vswork/core/common/iconLabels.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { truncate } from '@vswork/core/common/strings.js';
-import * as nls from '@vswork/core/nls.js';
+import { DomEmitter } from '@/vs/base/browser/event.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@/vs/base/common/actions.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IMarkdownString, MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { getCodiconAriaLabel } from '@/vs/base/common/iconLabels.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { truncate } from '@/vs/base/common/strings.js';
+import * as nls from '@/vs/nls.js';
 import {
     Action2,
     IMenu,
@@ -26,24 +26,24 @@ import {
     MenuRegistry,
     registerAction2,
     SubmenuItemAction
-} from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
+} from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 import {
     ContextKeyExpr,
     IContextKey,
     IContextKeyService,
     RawContextKey
-} from '@vswork/platform/contextkey/common/contextkey.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IQuickInputService, QuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
-import { PersistentConnectionEventType } from '@vswork/platform/remote/common/remoteAgentConnection.js';
-import { IRemoteAuthorityResolverService } from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
-import { getRemoteName } from '@vswork/platform/remote/common/remoteHosts.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { getVirtualWorkspaceLocation } from '@vswork/platform/workspace/common/virtualWorkspace.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IQuickInputService, QuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import { PersistentConnectionEventType } from '@/vs/platform/remote/common/remoteAgentConnection.js';
+import { IRemoteAuthorityResolverService } from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
+import { getRemoteName } from '@/vs/platform/remote/common/remoteHosts.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { getVirtualWorkspaceLocation } from '@/vs/platform/workspace/common/virtualWorkspace.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { ReloadWindowAction } from '@/vs/workbench/browser/actions/windowActions.js';
 import { IsSessionsWindowContext, RemoteNameContext, VirtualWorkspaceContext } from '@/vs/workbench/common/contextkeys.js';

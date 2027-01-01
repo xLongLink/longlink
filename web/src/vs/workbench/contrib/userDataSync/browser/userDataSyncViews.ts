@@ -3,29 +3,29 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { toAction } from '@vswork/core/common/actions.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { fromNow } from '@vswork/core/common/date.js';
-import { toError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { basename } from '@vswork/core/common/resources.js';
-import { URI, UriDto } from '@vswork/core/common/uri.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { Action2, MenuId, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IDialogService, IFileDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { FolderThemeIcon } from '@vswork/platform/theme/common/themeService.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { IUserDataProfile, IUserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
+import { toAction } from '@/vs/base/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { fromNow } from '@/vs/base/common/date.js';
+import { toError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { basename } from '@/vs/base/common/resources.js';
+import { URI, UriDto } from '@/vs/base/common/uri.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IDialogService, IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { FolderThemeIcon } from '@/vs/platform/theme/common/themeService.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUserDataProfile, IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 import {
     ALL_SYNC_RESOURCES,
     getLastSyncResourceUri,
@@ -39,12 +39,12 @@ import {
     SyncStatus,
     UserDataSyncError,
     UserDataSyncErrorCode
-} from '@vswork/platform/userDataSync/common/userDataSync.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
 import {
     isWebPlatform,
     IUserDataSyncMachine,
     IUserDataSyncMachinesService
-} from '@vswork/platform/userDataSync/common/userDataSyncMachines.js';
+} from '@/vs/platform/userDataSync/common/userDataSyncMachines.js';
 
 import {
     API_OPEN_DIFF_EDITOR_COMMAND_ID,

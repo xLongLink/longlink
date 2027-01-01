@@ -3,24 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/contrib/codeEditor/browser/accessibility/accessibility.css';
-import { alert } from '@vswork/ui/base/aria/aria.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import * as nls from '@vswork/core/nls.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { CursorColumns } from '@vswork/editor/common/core/cursorColumns.js';
-import { EditorContextKeys } from '@vswork/editor/common/editorContextKeys.js';
-import { AccessibilityHelpNLS } from '@vswork/editor/common/standaloneStrings.js';
+import { alert } from '@/ui/base/aria/aria.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import * as nls from '@/vs/nls.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { CursorColumns } from '@/vs/editor/common/core/cursorColumns.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { AccessibilityHelpNLS } from '@/vs/editor/common/standaloneStrings.js';
 import {
     CONTEXT_ACCESSIBILITY_MODE_ENABLED,
     IAccessibilityService
-} from '@vswork/platform/accessibility/common/accessibility.js';
-import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { ConfigurationTarget, IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
+} from '@/vs/platform/accessibility/common/accessibility.js';
+import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 
 import { accessibilityHelpIsShown } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 

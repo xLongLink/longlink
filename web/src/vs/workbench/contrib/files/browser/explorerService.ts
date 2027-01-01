@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Promises, RunOnceScheduler } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError, toError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IExpression } from '@vswork/core/common/glob.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { basename, dirname } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IBulkEditService, ResourceFileEdit } from '@vswork/editor/browser/services/bulkEditService.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
+import { Promises, RunOnceScheduler } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError, toError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IExpression } from '@/vs/base/common/glob.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { basename, dirname } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IBulkEditService, ResourceFileEdit } from '@/vs/editor/browser/services/bulkEditService.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@vswork/platform/configuration/common/configuration.js';
+} from '@/vs/platform/configuration/common/configuration.js';
 import {
     FileChangesEvent,
     FileChangeType,
@@ -26,16 +26,16 @@ import {
     FileSystemProviderCapabilities,
     IFileService,
     IResolveFileOptions
-} from '@vswork/platform/files/common/files.js';
+} from '@/vs/platform/files/common/files.js';
 import {
     IProgressCompositeOptions,
     IProgressOptions,
     IProgressService,
     ProgressLocation
-} from '@vswork/platform/progress/common/progress.js';
-import { UndoRedoSource } from '@vswork/platform/undoRedo/common/undoRedo.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/progress/common/progress.js';
+import { UndoRedoSource } from '@/vs/platform/undoRedo/common/undoRedo.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { ResourceGlobMatcher } from '@/vs/workbench/common/resources.js';
 import { IEditableData } from '@/vs/workbench/common/views.js';

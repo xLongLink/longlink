@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
 import type * as vscode from 'vscode';
 
 import { ExtHostSpeechShape, IMainContext, MainContext, MainThreadSpeechShape } from '@/vs/workbench/api/common/extHost.protocol.js';

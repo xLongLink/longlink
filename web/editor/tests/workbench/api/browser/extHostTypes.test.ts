@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { CancellationError } from '@vswork/core/common/errors.js';
-import { MarshalledId } from '@vswork/core/common/marshallingIds.js';
-import { Mimes } from '@vswork/core/common/mime.js';
-import { isWindows } from '@vswork/core/common/platform.js';
-import { assertType } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { CancellationError } from '@/vs/base/common/errors.js';
+import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
+import { Mimes } from '@/vs/base/common/mime.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import { assertType } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import * as types from '@/vs/workbench/api/common/extHostTypes.js';
 

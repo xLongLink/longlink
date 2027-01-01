@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IContextViewProvider } from '@vswork/ui/base/contextview/contextview.js';
-import { IFindInputOptions } from '@vswork/ui/base/findinput/findInput.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import * as nls from '@vswork/core/nls.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { ContextScopedFindInput } from '@vswork/platform/history/browser/contextScopedHistoryWidget.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { IContextViewProvider } from '@/ui/base/contextview/contextview.js';
+import { IFindInputOptions } from '@/ui/base/findinput/findInput.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import * as nls from '@/vs/nls.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { ContextScopedFindInput } from '@/vs/platform/history/browser/contextScopedHistoryWidget.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { NotebookFindFilters } from '@/vs/workbench/contrib/notebook/browser/contrib/find/findFilters.js';
 import { NotebookFindInputFilterButton } from '@/vs/workbench/contrib/notebook/browser/contrib/find/notebookFindReplaceWidget.js';

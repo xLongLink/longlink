@@ -3,26 +3,26 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedExternalError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import * as strings from '@vswork/core/common/strings.js';
-import { format } from '@vswork/core/common/strings.js';
-import { Constants } from '@vswork/core/common/uint.js';
-import { localize } from '@vswork/core/nls.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { StandardTokenType } from '@vswork/editor/common/encodedTokenAttributes.js';
-import { InlineValueContext } from '@vswork/editor/common/languages.js';
-import { IModelDeltaDecoration, InjectedTextCursorStops, ITextModel } from '@vswork/editor/common/model.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedExternalError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import * as strings from '@/vs/base/common/strings.js';
+import { format } from '@/vs/base/common/strings.js';
+import { Constants } from '@/vs/base/common/uint.js';
+import { localize } from '@/vs/nls.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { InlineValueContext } from '@/vs/editor/common/languages.js';
+import { IModelDeltaDecoration, InjectedTextCursorStops, ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {

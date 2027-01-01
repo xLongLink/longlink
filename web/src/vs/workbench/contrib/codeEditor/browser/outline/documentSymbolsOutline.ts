@@ -3,24 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDataSource } from '@vswork/ui/base/tree/tree.js';
-import { Barrier, raceCancellation, timeout, TimeoutTimer } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ICodeEditor, isCodeEditor, isDiffEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { IPosition } from '@vswork/editor/common/core/position.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { IMarkerDecorationsService } from '@vswork/editor/common/services/markerDecorations.js';
-import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { IModelContentChangedEvent } from '@vswork/editor/common/textModelEvents.js';
+import { IDataSource } from '@/ui/base/tree/tree.js';
+import { Barrier, raceCancellation, timeout, TimeoutTimer } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ICodeEditor, isCodeEditor, isDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { IMarkerDecorationsService } from '@/vs/editor/common/services/markerDecorations.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { IModelContentChangedEvent } from '@/vs/editor/common/textModelEvents.js';
 import {
     IOutlineMarker,
     IOutlineModelService,
@@ -28,11 +28,11 @@ import {
     OutlineGroup,
     OutlineModel,
     TreeElement
-} from '@vswork/editor/contrib/documentSymbols/browser/outlineModel.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
+} from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
 
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import { IEditorPane } from '@/vs/workbench/common/editor.js';

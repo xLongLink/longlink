@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { Event } from '@vswork/core/common/event.js';
-import { matchesSomeScheme, Schemas } from '@vswork/core/common/network.js';
-import { extUri, extUriBiasedIgnorePathCase, extUriIgnorePathCase, IExtUri } from '@vswork/core/common/resources.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { Event } from '@/vs/base/common/event.js';
+import { matchesSomeScheme, Schemas } from '@/vs/base/common/network.js';
+import { extUri, extUriBiasedIgnorePathCase, extUriIgnorePathCase, IExtUri } from '@/vs/base/common/resources.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
 
 import { AGENT_HOST_SCHEME, fromAgentHostUri, toAgentHostUri } from '@/vs/platform/agentHost/common/agentHostUri.js';
 import { ISandboxNetworkRestrictions } from '@/vs/platform/sandbox/common/sandboxSettingsResolutionHelper.js';

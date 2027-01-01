@@ -3,32 +3,32 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DataTransfers, IDragAndDropData } from '@vswork/core/browser/dnd.js';
-import * as DOM from '@vswork/core/browser/dom.js';
-import { IKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { CountBadge } from '@vswork/ui/base/countBadge/countBadge.js';
+import { DataTransfers, IDragAndDropData } from '@/vs/base/browser/dnd.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { CountBadge } from '@/ui/base/countBadge/countBadge.js';
 import {
     IListVirtualDelegate,
     ListDragOverEffectPosition,
     ListDragOverEffectType
-} from '@vswork/ui/base/list/list.js';
+} from '@/ui/base/list/list.js';
 import {
     ElementsDragAndDropData,
     ExternalElementsDragAndDropData,
     ListViewTargetSector,
     NativeDragAndDropData
-} from '@vswork/ui/base/list/listView.js';
-import { IListAccessibilityProvider } from '@vswork/ui/base/list/listWidget.js';
-import { TreeFindMatchType, TreeFindMode } from '@vswork/ui/base/tree/abstractTree.js';
+} from '@/ui/base/list/listView.js';
+import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
+import { TreeFindMatchType, TreeFindMode } from '@/ui/base/tree/abstractTree.js';
 import {
     IAsyncDataTreeViewState,
     IAsyncFindProvider,
     IAsyncFindResult,
     IAsyncFindToggles,
     ITreeCompressionDelegate
-} from '@vswork/ui/base/tree/asyncDataTree.js';
-import { ICompressedTreeNode } from '@vswork/ui/base/tree/compressedObjectTreeModel.js';
-import { ICompressibleTreeRenderer } from '@vswork/ui/base/tree/objectTree.js';
+} from '@/ui/base/tree/asyncDataTree.js';
+import { ICompressedTreeNode } from '@/ui/base/tree/compressedObjectTreeModel.js';
+import { ICompressibleTreeRenderer } from '@/ui/base/tree/objectTree.js';
 import {
     IAsyncDataSource,
     ITreeDragAndDrop,
@@ -38,9 +38,9 @@ import {
     ITreeSorter,
     TreeDragOverBubble,
     TreeVisibility
-} from '@vswork/ui/base/tree/tree.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
+} from '@/ui/base/tree/tree.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
 import {
     compareFileExtensionsDefault,
     compareFileExtensionsLower,
@@ -50,33 +50,33 @@ import {
     compareFileNamesLower,
     compareFileNamesUnicode,
     compareFileNamesUpper
-} from '@vswork/core/common/comparers.js';
-import { toErrorMessage } from '@vswork/core/common/errorMessage.js';
-import { isCancellationError, onUnexpectedError, toError } from '@vswork/core/common/errors.js';
-import { Emitter, Event, EventMultiplexer } from '@vswork/core/common/event.js';
-import { createMatches, FuzzyScore } from '@vswork/core/common/filters.js';
-import * as glob from '@vswork/core/common/glob.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap, ResourceSet } from '@vswork/core/common/map.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { deepClone, equals } from '@vswork/core/common/objects.js';
-import { posix, relative, sep } from '@vswork/core/common/path.js';
-import { isMacintosh, isWeb } from '@vswork/core/common/platform.js';
-import { dirname, distinctParents, joinPath, relativePath } from '@vswork/core/common/resources.js';
-import { TernarySearchTree } from '@vswork/core/common/ternarySearchTree.js';
-import { isNumber } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ResourceFileEdit } from '@vswork/editor/browser/services/bulkEditService.js';
+} from '@/vs/base/common/comparers.js';
+import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
+import { isCancellationError, onUnexpectedError, toError } from '@/vs/base/common/errors.js';
+import { Emitter, Event, EventMultiplexer } from '@/vs/base/common/event.js';
+import { createMatches, FuzzyScore } from '@/vs/base/common/filters.js';
+import * as glob from '@/vs/base/common/glob.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap, ResourceSet } from '@/vs/base/common/map.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { deepClone, equals } from '@/vs/base/common/objects.js';
+import { posix, relative, sep } from '@/vs/base/common/path.js';
+import { isMacintosh, isWeb } from '@/vs/base/common/platform.js';
+import { dirname, distinctParents, joinPath, relativePath } from '@/vs/base/common/resources.js';
+import { TernarySearchTree } from '@/vs/base/common/ternarySearchTree.js';
+import { isNumber } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ResourceFileEdit } from '@/vs/editor/browser/services/bulkEditService.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { getFileNamesMessage, IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { CodeDataTransfers, containsDragType } from '@vswork/platform/dnd/browser/dnd.js';
-import { WebFileSystemAccess } from '@vswork/platform/files/browser/webFileSystemAccess.js';
+} from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { getFileNamesMessage, IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { CodeDataTransfers, containsDragType } from '@/vs/platform/dnd/browser/dnd.js';
+import { WebFileSystemAccess } from '@/vs/platform/files/browser/webFileSystemAccess.js';
 import {
     FileChangesEvent,
     FileChangeType,
@@ -85,26 +85,26 @@ import {
     FileOperationResult,
     FileSystemProviderCapabilities,
     IFileService
-} from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { WorkbenchCompressibleAsyncDataTree } from '@vswork/platform/list/browser/listService.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { IProgressService, ProgressLocation } from '@vswork/platform/progress/common/progress.js';
-import { defaultCountBadgeStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
+} from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { WorkbenchCompressibleAsyncDataTree } from '@/vs/platform/list/browser/listService.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IProgressService, ProgressLocation } from '@/vs/platform/progress/common/progress.js';
+import { defaultCountBadgeStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 import {
     listFilterMatchHighlight,
     listFilterMatchHighlightBorder
-} from '@vswork/platform/theme/common/colorRegistry.js';
-import { asCssVariable } from '@vswork/platform/theme/common/colorUtils.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { asCssVariable } from '@/vs/platform/theme/common/colorUtils.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 import {
     isTemporaryWorkspace,
     IWorkspaceContextService,
     WorkbenchState
-} from '@vswork/platform/workspace/common/workspace.js';
-import { IWorkspaceFolderCreationData } from '@vswork/platform/workspaces/common/workspaces.js';
+} from '@/vs/platform/workspace/common/workspace.js';
+import { IWorkspaceFolderCreationData } from '@/vs/platform/workspaces/common/workspaces.js';
 
 import { fillEditorsDragData } from '@/vs/workbench/browser/dnd.js';
 import { IFileLabelOptions, IResourceLabel, ResourceLabels } from '@/vs/workbench/browser/labels.js';

@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer, VSBufferReadable, VSBufferReadableStream } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ReadableStream } from '@vswork/core/common/stream.js';
-import { isUndefinedOrNull } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ITextBufferFactory, ITextModel, ITextSnapshot } from '@vswork/editor/common/model.js';
-import { ITextEditorModel } from '@vswork/editor/common/services/resolverService.js';
+import { VSBuffer, VSBufferReadable, VSBufferReadableStream } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ReadableStream } from '@/vs/base/common/stream.js';
+import { isUndefinedOrNull } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ITextBufferFactory, ITextModel, ITextSnapshot } from '@/vs/editor/common/model.js';
+import { ITextEditorModel } from '@/vs/editor/common/services/resolverService.js';
 import {
     FileOperationError,
     FileOperationResult,
@@ -20,9 +20,9 @@ import {
     IFileStatWithMetadata,
     IReadFileStreamOptions,
     IWriteFileOptions
-} from '@vswork/platform/files/common/files.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IProgress, IProgressStep } from '@vswork/platform/progress/common/progress.js';
+} from '@/vs/platform/files/common/files.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IProgress, IProgressStep } from '@/vs/platform/progress/common/progress.js';
 
 import { IRevertOptions, ISaveOptions, SaveReason } from '@/vs/workbench/common/editor.js';
 import { IUntitledTextEditorModelManager } from '@/vs/workbench/services/untitled/common/untitledTextEditorService.js';

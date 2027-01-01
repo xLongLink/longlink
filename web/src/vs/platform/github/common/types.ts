@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { CancellableFetch } from '@vswork/core/parts/request/common/fetch.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { CancellableFetch } from '@/vs/base/parts/request/common/fetch.js';
 
 /** Host-supplied fetch implementation for one request attempt and its response body. */
 export type RequestFetch = CancellableFetch;

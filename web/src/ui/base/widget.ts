@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import * as dom from '@vswork/core/browser/dom.js';
-import { IKeyboardEvent, StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { IMouseEvent, StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { Gesture } from '@vswork/core/browser/touch.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { IKeyboardEvent, StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { IMouseEvent, StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { Gesture } from '@/vs/base/browser/touch.js';
 
 export abstract class Widget extends Disposable {
     protected onclick(domNode: HTMLElement, listener: (e: IMouseEvent) => void): void {

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDiffChange } from '@vswork/core/common/diff/diff.js';
+import { IDiffChange } from '@/vs/base/common/diff/diff.js';
 
 import { CellKind, INotebookDiffResult } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 

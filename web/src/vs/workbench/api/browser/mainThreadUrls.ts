@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { IOpenURLOptions, IURLService } from '@vswork/platform/url/common/url.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { IOpenURLOptions, IURLService } from '@/vs/platform/url/common/url.js';
 
 import { ITrustedDomainService } from '@/vs/workbench/contrib/url/browser/trustedDomainService.js';
 import {

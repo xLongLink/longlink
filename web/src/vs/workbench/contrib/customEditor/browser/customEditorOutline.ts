@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append } from '@vswork/core/browser/dom.js';
-import { IconLabel } from '@vswork/ui/base/iconLabel/iconLabel.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { createMatches } from '@vswork/core/common/filters.js';
-import { escapeIcons } from '@vswork/core/common/iconLabels.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { SymbolKinds } from '@vswork/editor/common/languages.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
+import { $, append } from '@/vs/base/browser/dom.js';
+import { IconLabel } from '@/ui/base/iconLabel/iconLabel.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { createMatches } from '@/vs/base/common/filters.js';
+import { escapeIcons } from '@/vs/base/common/iconLabels.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { SymbolKinds } from '@/vs/editor/common/languages.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { IEditorPane } from '@/vs/workbench/common/editor.js';

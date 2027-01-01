@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';

@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isIOS, isMacintosh, isWindows } from '@vswork/core/common/platform.js';
-import { isObject, isString } from '@vswork/core/common/types.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { CONTEXT_ACCESSIBILITY_MODE_ENABLED } from '@vswork/platform/accessibility/common/accessibility.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { ContextKeyExpr, type ContextKeyExpression } from '@vswork/platform/contextkey/common/contextkey.js';
-import type { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isIOS, isMacintosh, isWindows } from '@/vs/base/common/platform.js';
+import { isObject, isString } from '@/vs/base/common/types.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { CONTEXT_ACCESSIBILITY_MODE_ENABLED } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { ContextKeyExpr, type ContextKeyExpression } from '@/vs/platform/contextkey/common/contextkey.js';
+import type { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 import {
     type IKeybindings,
     KeybindingsRegistry,
     KeybindingWeight
-} from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
-import { GeneralShellType, TerminalSettingId, WindowsShellType } from '@vswork/platform/terminal/common/terminal.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
+import { GeneralShellType, TerminalSettingId, WindowsShellType } from '@/vs/platform/terminal/common/terminal.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';
 import { IHistoryService } from '@/vs/workbench/services/history/common/history.js';

@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as nls from '@vswork/core/nls.js';
-import { AccessibilitySupport } from '@vswork/platform/accessibility/common/accessibility.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
+import * as nls from '@/vs/nls.js';
+import { AccessibilitySupport } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 
 import { EditorOption, IComputedEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
 import { Position } from '@/vs/editor/common/core/position.js';

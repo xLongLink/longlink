@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IContextMenuDelegate } from '@vswork/core/browser/contextmenu.js';
+import { IContextMenuDelegate } from '@/vs/base/browser/contextmenu.js';
 import {
     CONTEXT_VIEW_MENU_MOTION_ANCESTOR_CLASSES,
     CONTEXT_VIEW_MENU_MOTION_CLASS,
     CONTEXT_VIEW_MENU_MOTION_CLOSE_ANIMATION_DURATION,
     CONTEXT_VIEW_MENU_MOTION_CLOSING_CLASS,
     contextViewMenuCloseAnimation
-} from '@vswork/ui/base/contextview/contextview.js';
+} from '@/ui/base/contextview/contextview.js';
 
 export const WORKBENCH_MENU_MOTION_CLASS = CONTEXT_VIEW_MENU_MOTION_CLASS;
 export const WORKBENCH_MENU_MOTION_CLOSING_CLASS = CONTEXT_VIEW_MENU_MOTION_CLOSING_CLASS;

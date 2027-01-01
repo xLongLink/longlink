@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { arrayInsert } from '@vswork/core/common/arrays.js';
-import { toUint32 } from '@vswork/core/common/uint.js';
+import { arrayInsert } from '@/vs/base/common/arrays.js';
+import { toUint32 } from '@/vs/base/common/uint.js';
 
 export class PrefixSumComputer {
     /**

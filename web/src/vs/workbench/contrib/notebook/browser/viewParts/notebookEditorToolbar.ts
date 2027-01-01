@@ -3,39 +3,39 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { IActionViewItem, IActionViewItemProvider } from '@vswork/ui/base/actionbar/actionbar.js';
-import { IActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { DomScrollableElement } from '@vswork/ui/base/scrollbar/scrollableElement.js';
-import { ToolBar } from '@vswork/ui/base/toolbar/toolbar.js';
-import { IAction, Separator } from '@vswork/core/common/actions.js';
-import { disposableTimeout } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ScrollbarVisibility } from '@vswork/core/common/scrollable.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { IActionViewItem, IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
+import { IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
+import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
+import { ToolBar } from '@/ui/base/toolbar/toolbar.js';
+import { IAction, Separator } from '@/vs/base/common/actions.js';
+import { disposableTimeout } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
 import {
     MenuEntryActionViewItem,
     SubmenuEntryActionViewItem
-} from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
+} from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
 import {
     HiddenItemStrategy,
     IWorkbenchToolBarOptions,
     WorkbenchToolBar
-} from '@vswork/platform/actions/browser/toolbar.js';
+} from '@/vs/platform/actions/browser/toolbar.js';
 import {
     IMenu,
     IMenuService,
     MenuId,
     MenuItemAction,
     SubmenuItemAction
-} from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { WorkbenchHoverDelegate } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
+} from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { WorkbenchHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { NOTEBOOK_EDITOR_ID, NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';

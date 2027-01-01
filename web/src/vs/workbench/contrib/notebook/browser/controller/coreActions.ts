@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@vswork/core/common/actions.js';
-import { IJSONSchema } from '@vswork/core/common/jsonSchema.js';
-import { MarshalledId } from '@vswork/core/common/marshallingIds.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { TypeConstraint } from '@vswork/core/common/types.js';
-import { isUriComponents, URI, UriComponents } from '@vswork/core/common/uri.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { Action2, IAction2Options, MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@/vs/base/common/actions.js';
+import { IJSONSchema } from '@/vs/base/common/jsonSchema.js';
+import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { TypeConstraint } from '@/vs/base/common/types.js';
+import { isUriComponents, URI, UriComponents } from '@/vs/base/common/uri.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { Action2, IAction2Options, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import { isEditorCommandsContext } from '@/vs/workbench/common/editor.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';

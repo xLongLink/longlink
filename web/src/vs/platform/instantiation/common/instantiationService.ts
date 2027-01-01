@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { GlobalIdleValue } from '@vswork/core/common/async.js';
-import { illegalState } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { DisposableStore, dispose, IDisposable, isDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { LinkedList } from '@vswork/core/common/linkedList.js';
+import { GlobalIdleValue } from '@/vs/base/common/async.js';
+import { illegalState } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { DisposableStore, dispose, IDisposable, isDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { LinkedList } from '@/vs/base/common/linkedList.js';
 
 import { SyncDescriptor, SyncDescriptor0 } from '@/vs/platform/instantiation/common/descriptors.js';
 import { Graph } from '@/vs/platform/instantiation/common/graph.js';

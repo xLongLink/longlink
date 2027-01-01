@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ICodeEditor, IDiffEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { EditorType } from '@vswork/editor/common/editorCommon.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ICodeEditor, IDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorType } from '@/vs/editor/common/editorCommon.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 
 import {
     DiffEditorCommandsService,

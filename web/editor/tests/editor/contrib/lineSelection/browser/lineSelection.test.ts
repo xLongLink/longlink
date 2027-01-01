@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import type { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorAction } from '@/vs/editor/browser/editorExtensions.js';

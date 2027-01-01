@@ -3,28 +3,28 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesce, equals, isNonEmptyArray } from '@vswork/core/common/arrays.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
+import { coalesce, equals, isNonEmptyArray } from '@/vs/base/common/arrays.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
 import {
     handleAsync,
     illegalArgument,
     isCancellationError,
     onUnexpectedError,
     onUnexpectedExternalError
-} from '@vswork/core/common/errors.js';
-import { HierarchicalKind } from '@vswork/core/common/hierarchicalKind.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
+} from '@/vs/base/common/errors.js';
+import { HierarchicalKind } from '@/vs/base/common/hierarchicalKind.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
 import {
     AccessibilitySignal,
     IAccessibilitySignalService
-} from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { CommandsRegistry, ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { IProgress, Progress } from '@vswork/platform/progress/common/progress.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+} from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IProgress, Progress } from '@/vs/platform/progress/common/progress.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { IBulkEditService } from '@/vs/editor/browser/services/bulkEditService.js';

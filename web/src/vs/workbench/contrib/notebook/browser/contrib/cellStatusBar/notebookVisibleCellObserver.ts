@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { diffSets } from '@vswork/core/common/collections.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { isDefined } from '@vswork/core/common/types.js';
+import { diffSets } from '@/vs/base/common/collections.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { isDefined } from '@/vs/base/common/types.js';
 
 import { cellRangesToIndexes } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
 import { ICellViewModel, INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';

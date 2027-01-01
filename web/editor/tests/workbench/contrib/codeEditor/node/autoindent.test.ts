@@ -7,34 +7,34 @@ import assert from 'assert';
 import { execSync } from 'child_process';
 import * as fs from 'fs';
 
-import { parse } from '@vswork/core/common/json.js';
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { FileAccess } from '@vswork/core/common/network.js';
-import { extname, join } from '@vswork/core/common/path.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { trimTrailingWhitespace } from '@vswork/editor/common/commands/trimTrailingWhitespaceCommand.js';
-import { EditorAutoIndentStrategy } from '@vswork/editor/common/config/editorOptions.js';
-import { ISingleEditOperation } from '@vswork/editor/common/core/editOperation.js';
-import { IRange, Range } from '@vswork/editor/common/core/range.js';
-import { MetadataConsts, StandardTokenType } from '@vswork/editor/common/encodedTokenAttributes.js';
+import { parse } from '@/vs/base/common/json.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { FileAccess } from '@/vs/base/common/network.js';
+import { extname, join } from '@/vs/base/common/path.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { trimTrailingWhitespace } from '@/vs/editor/common/commands/trimTrailingWhitespaceCommand.js';
+import { EditorAutoIndentStrategy } from '@/vs/editor/common/config/editorOptions.js';
+import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { MetadataConsts, StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
 import {
     EncodedTokenizationResult,
     IState,
     ITokenizationSupport,
     TokenizationRegistry
-} from '@vswork/editor/common/languages.js';
-import { getIndentForEnter } from '@vswork/editor/common/languages/autoIndent.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '@vswork/editor/common/languages/languageConfigurationRegistry.js';
-import { NullState } from '@vswork/editor/common/languages/nullTokenize.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { getReindentEditOperations } from '@vswork/editor/contrib/indentation/common/indentation.js';
+} from '@/vs/editor/common/languages.js';
+import { getIndentForEnter } from '@/vs/editor/common/languages/autoIndent.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { NullState } from '@/vs/editor/common/languages/nullTokenize.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { getReindentEditOperations } from '@/vs/editor/contrib/indentation/common/indentation.js';
 import {
     createModelServices,
     instantiateTextModel,
     IRelaxedTextModelCreationOptions
-} from '@vswork/editor/tests/common/testTextModel.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+} from '@web/editor/tests/editor/common/testTextModel.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import {
     ILanguageConfiguration,

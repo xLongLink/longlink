@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dimension } from '@vswork/core/browser/dom.js';
-import { Event } from '@vswork/core/common/event.js';
-import { readHotReloadableExport } from '@vswork/core/common/hotReloadHelpers.js';
-import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
+import { Dimension } from '@/vs/base/browser/dom.js';
+import { Event } from '@/vs/base/common/event.js';
+import { readHotReloadableExport } from '@/vs/base/common/hotReloadHelpers.js';
+import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     derived,
@@ -14,10 +14,10 @@ import {
     ISettableObservable,
     observableValue,
     transaction
-} from '@vswork/core/common/observable.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/base/common/observable.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { DiffEditorViewMode, IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
 import { Range } from '@/vs/editor/common/core/range.js';

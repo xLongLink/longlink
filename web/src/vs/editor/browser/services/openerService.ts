@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { LinkedList } from '@vswork/core/common/linkedList.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { parseCommandArguments } from '@vswork/core/common/marshalling.js';
-import { matchesScheme, matchesSomeScheme, Schemas } from '@vswork/core/common/network.js';
-import { normalizePath } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { EditorOpenSource, ViewColumn } from '@vswork/platform/editor/common/editor.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { LinkedList } from '@/vs/base/common/linkedList.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { parseCommandArguments } from '@/vs/base/common/marshalling.js';
+import { matchesScheme, matchesSomeScheme, Schemas } from '@/vs/base/common/network.js';
+import { normalizePath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { EditorOpenSource, ViewColumn } from '@/vs/platform/editor/common/editor.js';
 import {
     defaultExternalUriOpenerId,
     extractSelection,
@@ -27,7 +27,7 @@ import {
     IValidator,
     OpenOptions,
     ResolveExternalUriOptions
-} from '@vswork/platform/opener/common/opener.js';
+} from '@/vs/platform/opener/common/opener.js';
 
 import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
 

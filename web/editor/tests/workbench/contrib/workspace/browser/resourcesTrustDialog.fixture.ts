@@ -3,28 +3,28 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dialog } from '@vswork/ui/base/dialog/dialog.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IDialogService, IPrompt } from '@vswork/platform/dialogs/common/dialogs.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
+import { Dialog } from '@/ui/base/dialog/dialog.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IDialogService, IPrompt } from '@/vs/platform/dialogs/common/dialogs.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
 import {
     IMarkdownRendererService,
     MarkdownRendererService
-} from '@vswork/platform/markdown/browser/markdownRenderer.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
+} from '@/vs/platform/markdown/browser/markdownRenderer.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
 import {
     defaultButtonStyles,
     defaultCheckboxStyles,
     defaultDialogStyles,
     defaultInputBoxStyles
-} from '@vswork/platform/theme/browser/defaultStyles.js';
+} from '@/vs/platform/theme/browser/defaultStyles.js';
 import {
     IWorkspaceTrustRequestService,
     ResourceTrustRequestOptions
-} from '@vswork/platform/workspace/common/workspaceTrust.js';
+} from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import { WorkspaceTrustRequestHandler } from '@/vs/workbench/contrib/workspace/browser/workspace.contribution.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';

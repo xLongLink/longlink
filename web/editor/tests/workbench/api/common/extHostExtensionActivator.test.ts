@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { timeout } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Mutable } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Mutable } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     ExtensionIdentifier,
     IExtensionDescription,
     TargetPlatform
-} from '@vswork/platform/extensions/common/extensions.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
+} from '@/vs/platform/extensions/common/extensions.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
 
 import {
     ActivatedExtension,

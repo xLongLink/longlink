@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addDisposableListener, EventType, getWindow, onDidUnregisterWindow } from '@vswork/core/browser/dom.js';
-import { createStyleSheet } from '@vswork/core/browser/domStylesheets.js';
-import { setGlobalHoverDelay, setGlobalSashSize } from '@vswork/ui/base/sash/sash.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableMap, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { clamp } from '@vswork/core/common/numbers.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
+import { addDisposableListener, EventType, getWindow, onDidUnregisterWindow } from '@/vs/base/browser/dom.js';
+import { createStyleSheet } from '@/vs/base/browser/domStylesheets.js';
+import { setGlobalHoverDelay, setGlobalSashSize } from '@/ui/base/sash/sash.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableMap, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { clamp } from '@/vs/base/common/numbers.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { WebviewMouseActivity, webviewMouseActivityEvent } from '@/vs/workbench/contrib/webview/common/webview.js';

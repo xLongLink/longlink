@@ -5,16 +5,16 @@
 
 import * as assert from 'assert';
 
-import type { IHoverWidget } from '@vswork/ui/base/hover/hover.js';
-import { HoverPosition } from '@vswork/ui/base/hover/hoverWidget.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise, timeout } from '@vswork/core/common/async.js';
-import type { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Event } from '@vswork/core/common/event.js';
-import { AnchorAlignment, AnchorPosition } from '@vswork/core/common/layout.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import type { IHoverWidget } from '@/ui/base/hover/hover.js';
+import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise, timeout } from '@/vs/base/common/async.js';
+import type { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Event } from '@/vs/base/common/event.js';
+import { AnchorAlignment, AnchorPosition } from '@/vs/base/common/layout.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import * as sinon from 'sinon';
 
 import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';

@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { assert } from '@vswork/core/common/assert.js';
-import { DeferredPromise, raceCancellationError } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { CancellationError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { LinkedList } from '@vswork/core/common/linkedList.js';
-import { MarshalledId } from '@vswork/core/common/marshallingIds.js';
-import { IObservable } from '@vswork/core/common/observable.js';
-import { IPrefixTreeNode, WellDefinedPrefixTree } from '@vswork/core/common/prefixTree.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { Location } from '@vswork/editor/common/languages.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+import { assert } from '@/vs/base/common/assert.js';
+import { DeferredPromise, raceCancellationError } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { CancellationError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { LinkedList } from '@/vs/base/common/linkedList.js';
+import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
+import { IObservable } from '@/vs/base/common/observable.js';
+import { IPrefixTreeNode, WellDefinedPrefixTree } from '@/vs/base/common/prefixTree.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Location } from '@/vs/editor/common/languages.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { MutableObservableValue } from '@/vs/workbench/contrib/testing/common/observableValue.js';
 import { TestExclusions } from '@/vs/workbench/contrib/testing/common/testExclusions.js';

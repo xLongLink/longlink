@@ -7,14 +7,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ChildNode, LiveElement, n } from '@vswork/core/browser/dom.js';
-import { ActionBar, IActionBarOptions } from '@vswork/ui/base/actionbar/actionbar.js';
-import { renderIcon } from '@vswork/ui/base/iconLabel/iconLabels.js';
-import { KeybindingLabel } from '@vswork/ui/base/keybindingLabel/keybindingLabel.js';
-import { IAction } from '@vswork/core/common/actions.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
+import { ChildNode, LiveElement, n } from '@/vs/base/browser/dom.js';
+import { ActionBar, IActionBarOptions } from '@/ui/base/actionbar/actionbar.js';
+import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
+import { KeybindingLabel } from '@/ui/base/keybindingLabel/keybindingLabel.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
 import {
     autorun,
     constObservable,
@@ -22,21 +22,21 @@ import {
     IObservable,
     observableFromEvent,
     observableValue
-} from '@vswork/core/common/observable.js';
-import { OS } from '@vswork/core/common/platform.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { nativeHoverDelegate } from '@vswork/platform/hover/browser/hover.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { defaultKeybindingLabelStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
+} from '@/vs/base/common/observable.js';
+import { OS } from '@/vs/base/common/platform.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { nativeHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { defaultKeybindingLabelStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 import {
     asCssVariable,
     descriptionForeground,
     editorActionListForeground,
     editorHoverBorder
-} from '@vswork/platform/theme/common/colorRegistry.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
 
 import { ObservableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';

@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { IReadonlyVSDataTransfer, UriList } from '@vswork/core/common/dataTransfer.js';
-import { HierarchicalKind } from '@vswork/core/common/hierarchicalKind.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { Mimes } from '@vswork/core/common/mime.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { relativePath } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { IReadonlyVSDataTransfer, UriList } from '@/vs/base/common/dataTransfer.js';
+import { HierarchicalKind } from '@/vs/base/common/hierarchicalKind.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Mimes } from '@/vs/base/common/mime.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { relativePath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IPosition } from '@/vs/editor/common/core/position.js';
 import { IRange } from '@/vs/editor/common/core/range.js';

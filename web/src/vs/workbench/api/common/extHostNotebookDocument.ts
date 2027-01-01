@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isTextStreamMime } from '@vswork/core/common/mime.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { isTextStreamMime } from '@/vs/base/common/mime.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
 import * as vscode from 'vscode';
 
 import * as notebookCommon from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';

@@ -44,7 +44,7 @@ import '@/vs/workbench/services/workspaces/browser/workspacesService.js';
 import '@/vs/workbench/services/workspaces/browser/workspaceEditingService.js';
 import '@/vs/workbench/services/dialogs/browser/fileDialogService.js';
 import '@/vs/workbench/services/host/browser/browserHostService.js';
-import '@vswork/platform/meteredConnection/browser/meteredConnectionService.js';
+import '@/vs/platform/meteredConnection/browser/meteredConnectionService.js';
 import '@/vs/workbench/services/lifecycle/browser/lifecycleService.js';
 import '@/vs/workbench/services/clipboard/browser/clipboardService.js';
 import '@/vs/workbench/services/localization/browser/localeService.js';
@@ -60,51 +60,51 @@ import '@/vs/workbench/services/workingCopy/browser/workingCopyHistoryService.js
 import '@/vs/workbench/services/userDataSync/browser/webUserDataSyncEnablementService.js';
 import '@/vs/workbench/services/userDataProfile/browser/userDataProfileStorageService.js';
 import '@/vs/workbench/services/configurationResolver/browser/configurationResolverService.js';
-import '@vswork/platform/extensionResourceLoader/browser/extensionResourceLoaderService.js';
+import '@/vs/platform/extensionResourceLoader/browser/extensionResourceLoaderService.js';
 import '@/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
 import '@/vs/workbench/services/power/browser/powerService.js';
 
-import { AccessibilityService } from '@vswork/platform/accessibility/browser/accessibilityService.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { ContextMenuService } from '@vswork/platform/contextview/browser/contextMenuService.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IDiagnosticsService, NullDiagnosticsService } from '@vswork/platform/diagnostics/common/diagnostics.js';
-import { IExtensionTipsService } from '@vswork/platform/extensionManagement/common/extensionManagement.js';
-import { ExtensionTipsService } from '@vswork/platform/extensionManagement/common/extensionTipsService.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { WebLanguagePacksService } from '@vswork/platform/languagePacks/browser/languagePacks.js';
-import { ILanguagePackService } from '@vswork/platform/languagePacks/common/languagePacks.js';
-import { ICustomEndpointTelemetryService, ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+import { AccessibilityService } from '@/vs/platform/accessibility/browser/accessibilityService.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { ContextMenuService } from '@/vs/platform/contextview/browser/contextMenuService.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IDiagnosticsService, NullDiagnosticsService } from '@/vs/platform/diagnostics/common/diagnostics.js';
+import { IExtensionTipsService } from '@/vs/platform/extensionManagement/common/extensionManagement.js';
+import { ExtensionTipsService } from '@/vs/platform/extensionManagement/common/extensionTipsService.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { WebLanguagePacksService } from '@/vs/platform/languagePacks/browser/languagePacks.js';
+import { ILanguagePackService } from '@/vs/platform/languagePacks/common/languagePacks.js';
+import { ICustomEndpointTelemetryService, ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 import {
     NullEndpointTelemetryService,
     NullTelemetryServiceShape
-} from '@vswork/platform/telemetry/common/telemetryUtils.js';
-import { UserDataAutoSyncService } from '@vswork/platform/userDataSync/common/userDataAutoSyncService.js';
+} from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { UserDataAutoSyncService } from '@/vs/platform/userDataSync/common/userDataAutoSyncService.js';
 import {
     IUserDataAutoSyncService,
     IUserDataSyncLocalStoreService,
     IUserDataSyncResourceProviderService,
     IUserDataSyncService,
     IUserDataSyncStoreService
-} from '@vswork/platform/userDataSync/common/userDataSync.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
 import {
     IUserDataSyncAccountService,
     UserDataSyncAccountService
-} from '@vswork/platform/userDataSync/common/userDataSyncAccount.js';
-import { UserDataSyncLocalStoreService } from '@vswork/platform/userDataSync/common/userDataSyncLocalStoreService.js';
+} from '@/vs/platform/userDataSync/common/userDataSyncAccount.js';
+import { UserDataSyncLocalStoreService } from '@/vs/platform/userDataSync/common/userDataSyncLocalStoreService.js';
 import {
     IUserDataSyncMachinesService,
     UserDataSyncMachinesService
-} from '@vswork/platform/userDataSync/common/userDataSyncMachines.js';
-import { UserDataSyncResourceProviderService } from '@vswork/platform/userDataSync/common/userDataSyncResourceProvider.js';
-import { UserDataSyncService } from '@vswork/platform/userDataSync/common/userDataSyncService.js';
-import { UserDataSyncStoreService } from '@vswork/platform/userDataSync/common/userDataSyncStoreService.js';
+} from '@/vs/platform/userDataSync/common/userDataSyncMachines.js';
+import { UserDataSyncResourceProviderService } from '@/vs/platform/userDataSync/common/userDataSyncResourceProvider.js';
+import { UserDataSyncService } from '@/vs/platform/userDataSync/common/userDataSyncService.js';
+import { UserDataSyncStoreService } from '@/vs/platform/userDataSync/common/userDataSyncStoreService.js';
 import {
     ISharedWebContentExtractorService,
     IWebContentExtractorService,
     NullSharedWebContentExtractorService,
     NullWebContentExtractorService
-} from '@vswork/platform/webContentExtractor/common/webContentExtractor.js';
+} from '@/vs/platform/webContentExtractor/common/webContentExtractor.js';
 
 import { BrowserTitleService } from '@/vs/workbench/browser/parts/titlebar/titlebarPart.js';
 import { IWorkbenchExtensionManagementService } from '@/vs/workbench/services/extensionManagement/common/extensionManagement.js';

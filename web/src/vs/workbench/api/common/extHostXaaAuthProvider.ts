@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { stringHash } from '@vswork/core/common/hash.js';
+import { stringHash } from '@/vs/base/common/hash.js';
 import {
     buildIdJagExchangeBody,
     buildResourceRedemptionBody,
@@ -12,7 +12,7 @@ import {
     IAuthorizationJWTClaims,
     IAuthorizationTokenResponse,
     isAuthorizationTokenResponse
-} from '@vswork/core/common/oauth.js';
+} from '@/vs/base/common/oauth.js';
 import type * as vscode from 'vscode';
 
 import { DynamicAuthProvider } from '@/vs/workbench/api/common/extHostAuthentication.js';

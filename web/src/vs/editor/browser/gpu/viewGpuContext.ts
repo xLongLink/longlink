@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addDisposableListener, getActiveWindow } from '@vswork/core/browser/dom.js';
-import { createFastDomNode, type FastDomNode } from '@vswork/core/browser/fastDomNode.js';
-import { Color } from '@vswork/core/common/color.js';
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { type IObservable, observableValue, runOnChange } from '@vswork/core/common/observable.js';
-import * as strings from '@vswork/core/common/strings.js';
-import * as nls from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { INotificationService, IPromptChoice, Severity } from '@vswork/platform/notification/common/notification.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { addDisposableListener, getActiveWindow } from '@/vs/base/browser/dom.js';
+import { createFastDomNode, type FastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import { Color } from '@/vs/base/common/color.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { type IObservable, observableValue, runOnChange } from '@/vs/base/common/observable.js';
+import * as strings from '@/vs/base/common/strings.js';
+import * as nls from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { INotificationService, IPromptChoice, Severity } from '@/vs/platform/notification/common/notification.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { EditorOption, type IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
 import type { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';

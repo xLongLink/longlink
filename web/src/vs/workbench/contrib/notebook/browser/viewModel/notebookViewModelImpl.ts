@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { groupBy } from '@vswork/core/common/collections.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { clamp } from '@vswork/core/common/numbers.js';
-import * as strings from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IBulkEditService, ResourceTextEdit } from '@vswork/editor/browser/services/bulkEditService.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import * as editorCommon from '@vswork/editor/common/editorCommon.js';
-import { IWorkspaceTextEdit } from '@vswork/editor/common/languages.js';
-import { IModelDecorationOptions, IModelDeltaDecoration, TrackedRangeStickiness } from '@vswork/editor/common/model.js';
-import { MultiModelEditStackElement, SingleModelEditStackElement } from '@vswork/editor/common/model/editStack.js';
-import { IntervalNode, IntervalTree } from '@vswork/editor/common/model/intervalTree.js';
-import { ModelDecorationOptions } from '@vswork/editor/common/model/textModel.js';
-import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { FoldingRegions } from '@vswork/editor/contrib/folding/browser/foldingRanges.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
+import { groupBy } from '@/vs/base/common/collections.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { clamp } from '@/vs/base/common/numbers.js';
+import * as strings from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IBulkEditService, ResourceTextEdit } from '@/vs/editor/browser/services/bulkEditService.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import * as editorCommon from '@/vs/editor/common/editorCommon.js';
+import { IWorkspaceTextEdit } from '@/vs/editor/common/languages.js';
+import { IModelDecorationOptions, IModelDeltaDecoration, TrackedRangeStickiness } from '@/vs/editor/common/model.js';
+import { MultiModelEditStackElement, SingleModelEditStackElement } from '@/vs/editor/common/model/editStack.js';
+import { IntervalNode, IntervalTree } from '@/vs/editor/common/model/intervalTree.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { FoldingRegions } from '@/vs/editor/contrib/folding/browser/foldingRanges.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IUndoRedoService } from '@/vs/platform/undoRedo/common/undoRedo.js';
 
 import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
 import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';

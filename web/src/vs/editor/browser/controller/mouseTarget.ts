@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { Lazy } from '@vswork/core/common/lazy.js';
-import { Mutable } from '@vswork/core/common/types.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
+import { Mutable } from '@/vs/base/common/types.js';
 
 import { EditorLayoutInfo, EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { CursorColumns } from '@/vs/editor/common/core/cursorColumns.js';

@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { FastDomNode } from '@vswork/core/browser/fastDomNode.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { FastDomNode } from '@/vs/base/browser/fastDomNode.js';
 
 import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import { CodeCellLayoutInfo, ICellViewModel, INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';

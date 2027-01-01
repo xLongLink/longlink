@@ -3,33 +3,33 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { isCancellationError } from '@vswork/core/common/errors.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { LinkedList } from '@vswork/core/common/linkedList.js';
-import { matchesSomeScheme, Schemas } from '@vswork/core/common/network.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { hasKey } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import * as languages from '@vswork/editor/common/languages.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ViewColumn } from '@vswork/platform/editor/common/editor.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { isCancellationError } from '@/vs/base/common/errors.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { LinkedList } from '@/vs/base/common/linkedList.js';
+import { matchesSomeScheme, Schemas } from '@/vs/base/common/network.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { hasKey } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ViewColumn } from '@/vs/platform/editor/common/editor.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import {
     IExternalOpener,
     IExternalUriOpenContext,
     IOpenerService,
     OpenInternalOptions
-} from '@vswork/platform/opener/common/opener.js';
+} from '@/vs/platform/opener/common/opener.js';
 import {
     IQuickInputService,
     IQuickPickItem,
     IQuickPickSeparator
-} from '@vswork/platform/quickinput/common/quickInput.js';
-import { testUrlMatchesGlob } from '@vswork/platform/url/common/urlGlob.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { testUrlMatchesGlob } from '@/vs/platform/url/common/urlGlob.js';
 
 import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
 import {

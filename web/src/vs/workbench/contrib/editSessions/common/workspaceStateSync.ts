@@ -3,31 +3,31 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { parse, stringify } from '@vswork/core/common/marshalling.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { parse, stringify } from '@/vs/base/common/marshalling.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
 import {
     IStorageEntry,
     IStorageService,
     StorageScope,
     StorageTarget
-} from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { IUserDataProfile } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
+} from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUserDataProfile } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 import {
     AbstractSynchroniser,
     IAcceptResult,
     IMergeResult,
     IResourcePreview,
     ISyncResourcePreview
-} from '@vswork/platform/userDataSync/common/abstractSynchronizer.js';
+} from '@/vs/platform/userDataSync/common/abstractSynchronizer.js';
 import {
     IRemoteUserData,
     IResourceRefHandle,
@@ -40,7 +40,7 @@ import {
     IUserDataSyncStoreService,
     IWorkspaceState,
     SyncResource
-} from '@vswork/platform/userDataSync/common/userDataSync.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 import { IWorkspaceIdentityService } from '@/vs/workbench/services/workspaces/common/workspaceIdentityService.js';
 import { EditSession, IEditSessionsStorageService } from '@/vs/workbench/contrib/editSessions/common/editSessions.js';

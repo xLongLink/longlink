@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { importAMDNodeModule } from '@vswork/core/amdX.js';
-import { isFirefox } from '@vswork/core/browser/browser.js';
-import { BrowserFeatures } from '@vswork/core/browser/canIUse.js';
-import { DataTransfers } from '@vswork/core/browser/dnd.js';
-import * as dom from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { Orientation } from '@vswork/ui/base/sash/sash.js';
-import { DomScrollableElement } from '@vswork/ui/base/scrollbar/scrollableElement.js';
-import { asPromise, AutoOpenBarrier, disposableTimeout, Promises, timeout } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Color } from '@vswork/core/common/color.js';
-import { debounce } from '@vswork/core/common/decorators.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { ISeparator, normalizeDriveLetter, template, tildify } from '@vswork/core/common/labels.js';
+import { importAMDNodeModule } from '@/vs/amdX.js';
+import { isFirefox } from '@/vs/base/browser/browser.js';
+import { BrowserFeatures } from '@/vs/base/browser/canIUse.js';
+import { DataTransfers } from '@/vs/base/browser/dnd.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { Orientation } from '@/ui/base/sash/sash.js';
+import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
+import { asPromise, AutoOpenBarrier, disposableTimeout, Promises, timeout } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Color } from '@/vs/base/common/color.js';
+import { debounce } from '@/vs/base/common/decorators.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { ISeparator, normalizeDriveLetter, template, tildify } from '@/vs/base/common/labels.js';
 import {
     Disposable,
     DisposableMap,
@@ -29,50 +29,50 @@ import {
     type IReference,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import * as path from '@vswork/core/common/path.js';
-import { isLinux, isMacintosh, isWindows, OperatingSystem, OS } from '@vswork/core/common/platform.js';
-import { ScrollbarVisibility } from '@vswork/core/common/scrollable.js';
-import { hasKey, isNumber, isString } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import * as nls from '@vswork/core/nls.js';
-import { TabFocus } from '@vswork/editor/browser/config/tabFocus.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
+} from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import * as path from '@/vs/base/common/path.js';
+import { isLinux, isMacintosh, isWindows, OperatingSystem, OS } from '@/vs/base/common/platform.js';
+import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
+import { hasKey, isNumber, isString } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import * as nls from '@/vs/nls.js';
+import { TabFocus } from '@/vs/editor/browser/config/tabFocus.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
 import {
     AccessibilitySignal,
     IAccessibilitySignalService
-} from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import type { IMenu } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { CodeDataTransfers, containsDragType } from '@vswork/platform/dnd/browser/dnd.js';
-import { FileSystemProviderCapabilities, IFileService } from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ResultKind } from '@vswork/platform/keybinding/common/keybindingResolver.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { IQuickInputService, IQuickPickItem, QuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+} from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import type { IMenu } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { CodeDataTransfers, containsDragType } from '@/vs/platform/dnd/browser/dnd.js';
+import { FileSystemProviderCapabilities, IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IQuickInputService, IQuickPickItem, QuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 import {
     type ICommandDetectionCapability,
     IMarkProperties,
     TerminalCapability
-} from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import { PromptInputState } from '@vswork/platform/terminal/common/capabilities/commandDetection/promptInputModel.js';
-import { TerminalCapabilityStoreMultiplexer } from '@vswork/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { PromptInputState } from '@/vs/platform/terminal/common/capabilities/commandDetection/promptInputModel.js';
+import { TerminalCapabilityStoreMultiplexer } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
 import {
     IEnvironmentVariableCollection,
     IMergedEnvironmentVariableCollection
-} from '@vswork/platform/terminal/common/environmentVariable.js';
-import { deserializeEnvironmentVariableCollections } from '@vswork/platform/terminal/common/environmentVariableShared.js';
+} from '@/vs/platform/terminal/common/environmentVariable.js';
+import { deserializeEnvironmentVariableCollections } from '@/vs/platform/terminal/common/environmentVariableShared.js';
 import {
     GeneralShellType,
     IProcessDataEvent,
@@ -94,13 +94,13 @@ import {
     TerminalShellType,
     TitleEventSource,
     WindowsShellType
-} from '@vswork/platform/terminal/common/terminal.js';
-import { formatMessageForTerminal } from '@vswork/platform/terminal/common/terminalStrings.js';
-import { editorBackground } from '@vswork/platform/theme/common/colorRegistry.js';
-import { getIconRegistry } from '@vswork/platform/theme/common/iconRegistry.js';
-import { IColorTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { IWorkspaceContextService, IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
-import { IWorkspaceTrustRequestService } from '@vswork/platform/workspace/common/workspaceTrust.js';
+} from '@/vs/platform/terminal/common/terminal.js';
+import { formatMessageForTerminal } from '@/vs/platform/terminal/common/terminalStrings.js';
+import { editorBackground } from '@/vs/platform/theme/common/colorRegistry.js';
+import { getIconRegistry } from '@/vs/platform/theme/common/iconRegistry.js';
+import { IColorTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IWorkspaceContextService, IWorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
+import { IWorkspaceTrustRequestService } from '@/vs/platform/workspace/common/workspaceTrust.js';
 import type { IProgressState } from '@xterm/addon-progress';
 import type { IMarker, Terminal as XTermTerminal } from '@xterm/xterm';
 

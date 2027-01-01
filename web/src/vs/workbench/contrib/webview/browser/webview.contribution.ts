@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getActiveElement } from '@vswork/core/browser/dom.js';
-import * as nls from '@vswork/core/nls.js';
-import { MultiCommand, RedoCommand, SelectAllCommand, UndoCommand } from '@vswork/editor/browser/editorExtensions.js';
-import { CopyAction, CutAction, PasteAction } from '@vswork/editor/contrib/clipboard/browser/clipboard.js';
-import { AccessibleViewRegistry } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
-import { MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
+import { getActiveElement } from '@/vs/base/browser/dom.js';
+import * as nls from '@/vs/nls.js';
+import { MultiCommand, RedoCommand, SelectAllCommand, UndoCommand } from '@/vs/editor/browser/editorExtensions.js';
+import { CopyAction, CutAction, PasteAction } from '@/vs/editor/contrib/clipboard/browser/clipboard.js';
+import { AccessibleViewRegistry } from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
+import { MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { WebviewInput } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';

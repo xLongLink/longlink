@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, addDisposableListener } from '@vswork/core/browser/dom.js';
-import { ArrayQueue } from '@vswork/core/common/arrays.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { autorun, derived, IObservable, observableFromEvent, observableValue } from '@vswork/core/common/observable.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
+import { $, addDisposableListener } from '@/vs/base/browser/dom.js';
+import { ArrayQueue } from '@/vs/base/common/arrays.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { autorun, derived, IObservable, observableFromEvent, observableValue } from '@/vs/base/common/observable.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
 
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { Position } from '@/vs/editor/common/core/position.js';

@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type { IReference } from '@vswork/core/common/lifecycle.js';
-import { isFunction } from '@vswork/core/common/types.js';
+import type { IReference } from '@/vs/base/common/lifecycle.js';
+import { isFunction } from '@/vs/base/common/types.js';
 
 export const GPULifecycle = {
     async requestDevice(fallback?: (message: string) => void): Promise<IReference<GPUDevice>> {

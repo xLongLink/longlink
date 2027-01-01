@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
 
 import { ITelemetryService, TelemetryLevel } from '@/vs/platform/telemetry/common/telemetry.js';
 import { NullTelemetryServiceShape } from '@/vs/platform/telemetry/common/telemetryUtils.js';

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError, SerializedError, transformErrorFromSerialization } from '@vswork/core/common/errors.js';
+import { onUnexpectedError, SerializedError, transformErrorFromSerialization } from '@/vs/base/common/errors.js';
 
 import { extHostNamedCustomer } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import { MainContext, MainThreadErrorsShape } from '@/vs/workbench/api/common/extHost.protocol.js';

@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { Event, Relay } from '@vswork/core/common/event.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { LanguageService } from '@vswork/editor/common/services/languageService.js';
-import { IMarkerData, IMarkerService, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
-import { MarkerService } from '@vswork/platform/markers/common/markerService.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+import { Event, Relay } from '@/vs/base/common/event.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { LanguageService } from '@/vs/editor/common/services/languageService.js';
+import { IMarkerData, IMarkerService, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
+import { MarkerService } from '@/vs/platform/markers/common/markerService.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 import { spy } from 'sinon';
 
 import { ResourceLabels } from '@/vs/workbench/browser/labels.js';

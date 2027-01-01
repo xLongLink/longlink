@@ -3,30 +3,30 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getActiveDocument } from '@vswork/core/browser/dom.js';
-import { Action } from '@vswork/core/common/actions.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError, toError } from '@vswork/core/common/errors.js';
-import { KeyChord, KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { isLinux, isNative, isWindows } from '@vswork/core/common/platform.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { ICommandActionTitle } from '@vswork/platform/action/common/action.js';
-import { Categories } from '@vswork/platform/action/common/actionCommonCategories.js';
-import { Action2, IAction2Options, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ConfirmResult, IDialogService, IFileDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { IKeybindingRule, KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { IListService } from '@vswork/platform/list/browser/listService.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IProgressService, ProgressLocation } from '@vswork/platform/progress/common/progress.js';
-import { IQuickInputService, ItemActivation } from '@vswork/platform/quickinput/common/quickInput.js';
-import { IWorkspacesService } from '@vswork/platform/workspaces/common/workspaces.js';
+import { getActiveDocument } from '@/vs/base/browser/dom.js';
+import { Action } from '@/vs/base/common/actions.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError, toError } from '@/vs/base/common/errors.js';
+import { KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { isLinux, isNative, isWindows } from '@/vs/base/common/platform.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { ICommandActionTitle } from '@/vs/platform/action/common/action.js';
+import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
+import { Action2, IAction2Options, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ConfirmResult, IDialogService, IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { IKeybindingRule, KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { IListService } from '@/vs/platform/list/browser/listService.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IProgressService, ProgressLocation } from '@/vs/platform/progress/common/progress.js';
+import { IQuickInputService, ItemActivation } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IWorkspacesService } from '@/vs/platform/workspaces/common/workspaces.js';
 
 import {
     ActiveEditorAvailableEditorIdsContext,

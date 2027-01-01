@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { FastDomNode } from '@vswork/core/browser/fastDomNode.js';
-import { IMouseWheelEvent } from '@vswork/core/browser/mouseEvent.js';
-import { createTrustedTypesPolicy } from '@vswork/core/browser/trustedTypes.js';
-import { IListContextMenuEvent, IListEvent, IListMouseEvent } from '@vswork/ui/base/list/list.js';
-import { IListStyles } from '@vswork/ui/base/list/listWidget.js';
-import { Event } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ScrollEvent } from '@vswork/core/common/scrollable.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { Selection } from '@vswork/editor/common/core/selection.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IWorkbenchListOptionsUpdate } from '@vswork/platform/list/browser/listService.js';
+import { FastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
+import { createTrustedTypesPolicy } from '@/vs/base/browser/trustedTypes.js';
+import { IListContextMenuEvent, IListEvent, IListMouseEvent } from '@/ui/base/list/list.js';
+import { IListStyles } from '@/ui/base/list/listWidget.js';
+import { Event } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ScrollEvent } from '@/vs/base/common/scrollable.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IWorkbenchListOptionsUpdate } from '@/vs/platform/list/browser/listService.js';
 
 import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
 import {

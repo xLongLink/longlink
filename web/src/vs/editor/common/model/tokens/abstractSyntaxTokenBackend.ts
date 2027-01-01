@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { equals } from '@vswork/core/common/arrays.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { arrayEqualsC, equalsIfDefinedC, thisEqualsC } from '@vswork/core/common/equals.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { arrayEqualsC, equalsIfDefinedC, thisEqualsC } from '@/vs/base/common/equals.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     derivedOpts,
     IObservable,
     ISettableObservable,
     observableSignal,
     observableValueOpts
-} from '@vswork/core/common/observable.js';
+} from '@/vs/base/common/observable.js';
 
 import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
 import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';

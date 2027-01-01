@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { registerTestIframe } from '@vswork/core/tests/browser/testWindow.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { registerTestIframe } from '@web/editor/tests/core/browser/testWindow.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
 
 import { FocusTracker } from '@/vs/editor/browser/controller/editContext/native/nativeEditContextUtils.js';
 

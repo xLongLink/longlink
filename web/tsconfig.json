@@ -1,21 +1,6 @@
 {
     "compilerOptions": {
-        "paths": {
-            "@/*": ["./src/*"],
-            "@web/*": ["./*"],
-            "@ide/protocol.json": ["../ide/protocol.json"],
-            "@vswork/ui/*": ["./src/ui/*"],
-            "@vswork/core/nls.js": ["./src/vs/nls.ts"],
-            "@vswork/core/amdX.js": ["./src/vs/amdX.ts"],
-            "@vswork/core/*": ["./src/vs/base/*"],
-            "@vswork/platform/*": ["./src/vs/platform/*"],
-            "@vswork/editor/*": ["./src/vs/editor/*"],
-            "@vswork/workbench/*": ["./src/vs/workbench/*"],
-            "@vswork/core/tests/*": ["./editor/tests/core/*"],
-            "@vswork/platform/tests/*": ["./editor/tests/platform/*"],
-            "@vswork/editor/tests/*": ["./editor/tests/editor/*"],
-            "@vswork/workbench/tests/*": ["./editor/tests/workbench/*"]
-        },
+        "paths": { "@/*": ["./src/*"], "@web/*": ["./*"], "@ide/protocol.json": ["../ide/protocol.json"] },
         "target": "ES2023",
         "lib": ["ES2023", "ES2024.Promise", "DOM", "DOM.Iterable", "ESNext.Disposable"],
         "module": "ESNext",

@@ -3,34 +3,34 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getActiveElement } from '@vswork/core/browser/dom.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { assertType } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { Action2, MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { CommandsRegistry, ICommandMetadata } from '@vswork/platform/commands/common/commands.js';
+import { getActiveElement } from '@/vs/base/browser/dom.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { assertType } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { Action2, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { CommandsRegistry, ICommandMetadata } from '@/vs/platform/commands/common/commands.js';
 import {
     ContextKeyExpr,
     ContextKeyExpression,
     IContextKeyService
-} from '@vswork/platform/contextkey/common/contextkey.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
 import {
     BrandedService,
     IConstructorSignature,
     IInstantiationService,
     ServicesAccessor as InstantiationServicesAccessor
-} from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/platform/instantiation/common/instantiation.js';
 import {
     IKeybindings,
     KeybindingsRegistry,
     KeybindingWeight
-} from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+} from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import { Position } from '@/vs/editor/common/core/position.js';
 import { IDiffEditorContribution, IEditorContribution } from '@/vs/editor/common/editorCommon.js';

@@ -3,28 +3,28 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { IJSONSchema } from '@vswork/core/common/jsonSchema.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { isString } from '@vswork/core/common/types.js';
-import * as nls from '@vswork/core/nls.js';
-import { ServicesAccessor } from '@vswork/editor/browser/editorExtensions.js';
-import { Action2, MenuId, MenuRegistry, registerAction2 } from '@vswork/platform/actions/common/actions.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IJSONSchema } from '@/vs/base/common/jsonSchema.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { isString } from '@/vs/base/common/types.js';
+import * as nls from '@/vs/nls.js';
+import { ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { Action2, MenuId, MenuRegistry, registerAction2 } from '@/vs/platform/actions/common/actions.js';
 import {
     ConfigurationScope,
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import * as jsonContributionRegistry from '@vswork/platform/jsonschemas/common/jsonContributionRegistry.js';
-import { KeybindingsRegistry, KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { IProgressService, ProgressLocation } from '@vswork/platform/progress/common/progress.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import * as jsonContributionRegistry from '@/vs/platform/jsonschemas/common/jsonContributionRegistry.js';
+import { KeybindingsRegistry, KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { IProgressService, ProgressLocation } from '@/vs/platform/progress/common/progress.js';
 import {
     Extensions as QuickAccessExtensions,
     IQuickAccessRegistry
-} from '@vswork/platform/quickinput/common/quickAccess.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/quickinput/common/quickAccess.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { WorkbenchStateContext } from '@/vs/workbench/common/contextkeys.js';
 import {

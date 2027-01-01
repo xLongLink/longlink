@@ -1,9 +1,9 @@
-import { VSDataTransfer } from '@vswork/core/common/dataTransfer.js';
-import { Mimes } from '@vswork/core/common/mime.js';
-import { isWindows } from '@vswork/core/common/platform.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { getPathForFile } from '@vswork/platform/dnd/browser/dnd.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { VSDataTransfer } from '@/vs/base/common/dataTransfer.js';
+import { Mimes } from '@/vs/base/common/mime.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { getPathForFile } from '@/vs/platform/dnd/browser/dnd.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { Range } from '@/vs/editor/common/core/range.js';

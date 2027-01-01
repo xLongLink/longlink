@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { localize } from '@vswork/core/nls.js';
-import { RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
+import { localize } from '@/vs/nls.js';
+import { RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
 
 /**
  * Trust Context Keys

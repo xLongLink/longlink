@@ -1,9 +1,9 @@
 /* SPDX-License-Identifier: MIT */
 
-import { getWindow } from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { FileAccess } from '@vswork/core/common/network.js';
+import { getWindow } from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { FileAccess } from '@/vs/base/common/network.js';
 
 import { type AppId, apps } from '@/vs/workbench/contrib/artcraft/browser/registry.js';
 

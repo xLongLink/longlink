@@ -206,7 +206,7 @@ suite('Actionbar', () => {
         });
 
         test('quick input button with toggle property creates action with checked state', async function () {
-            const { quickInputButtonToAction } = await import('@vswork/platform/quickinput/browser/quickInputUtils.js');
+            const { quickInputButtonToAction } = await import('@/vs/platform/quickinput/browser/quickInputUtils.js');
 
             // Create a button with toggle property
             const toggleButton = { iconClass: 'test-icon', tooltip: 'Toggle Button', toggle: { checked: true } };

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IAction } from '@vswork/core/common/actions.js';
+import { IAction } from '@/vs/base/common/actions.js';
 
 import { EXTENSION_IDENTIFIER_REGEX } from '@/vs/platform/extensionManagement/common/extensionManagement.js';
 

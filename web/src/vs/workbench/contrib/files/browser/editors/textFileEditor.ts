@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IAction, toAction } from '@vswork/core/common/actions.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError, toError } from '@vswork/core/common/errors.js';
-import { mark } from '@vswork/core/common/performance.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { IEditorOptions as ICodeEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
-import { ICodeEditorViewState, ScrollType } from '@vswork/editor/common/editorCommon.js';
-import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { EditorActivation, ITextEditorOptions } from '@vswork/platform/editor/common/editor.js';
+import { IAction, toAction } from '@/vs/base/common/actions.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError, toError } from '@/vs/base/common/errors.js';
+import { mark } from '@/vs/base/common/performance.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { IEditorOptions as ICodeEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { ICodeEditorViewState, ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { EditorActivation, ITextEditorOptions } from '@/vs/platform/editor/common/editor.js';
 import {
     ByteSize,
     FileChangesEvent,
@@ -23,13 +23,13 @@ import {
     FileOperationResult,
     IFileService,
     TooLargeFileOperationError
-} from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { AbstractTextCodeEditor } from '@/vs/workbench/browser/parts/editor/textCodeEditor.js';
 import {

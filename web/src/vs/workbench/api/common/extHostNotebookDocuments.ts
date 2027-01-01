@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
 import type * as vscode from 'vscode';
 
 import { NotebookDocumentMetadata } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';

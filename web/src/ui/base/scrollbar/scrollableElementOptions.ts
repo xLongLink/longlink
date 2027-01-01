@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ScrollbarVisibility } from '@vswork/core/common/scrollable.js';
+import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
 
 export interface ScrollableElementCreationOptions {
     /**

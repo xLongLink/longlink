@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
 import '@/vs/workbench/contrib/searchEditor/browser/media/searchEditor.css';
-import { ICodeEditor, isDiffEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { IEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+import { ICodeEditor, isDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { EditorsOrder } from '@/vs/workbench/common/editor.js';
 import { IConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';

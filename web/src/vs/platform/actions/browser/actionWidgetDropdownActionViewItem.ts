@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append } from '@vswork/core/browser/dom.js';
-import { BaseActionViewItem } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { ILabelRenderer } from '@vswork/ui/base/dropdown/dropdown.js';
-import { getBaseLayerHoverDelegate } from '@vswork/ui/base/hover/hoverDelegate2.js';
-import { getDefaultHoverDelegate } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
-import { IAction } from '@vswork/core/common/actions.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
+import { $, append } from '@/vs/base/browser/dom.js';
+import { BaseActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
+import { ILabelRenderer } from '@/ui/base/dropdown/dropdown.js';
+import { getBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
+import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
 
 import { IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
 import { ActionWidgetDropdown, IActionWidgetDropdownOptions } from '@/vs/platform/actionWidget/browser/actionWidgetDropdown.js';

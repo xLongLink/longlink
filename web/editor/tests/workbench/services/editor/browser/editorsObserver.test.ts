@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { timeout } from '@vswork/core/common/async.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { EditorActivation } from '@vswork/platform/editor/common/editor.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { WillSaveStateReason } from '@vswork/platform/storage/common/storage.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { EditorActivation } from '@/vs/platform/editor/common/editor.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { WillSaveStateReason } from '@/vs/platform/storage/common/storage.js';
 
 import { EditorPart } from '@/vs/workbench/browser/parts/editor/editorPart.js';
 import { EditorsObserver } from '@/vs/workbench/browser/parts/editor/editorsObserver.js';

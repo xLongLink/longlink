@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, DisposableMap, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import Severity from '@vswork/core/common/severity.js';
-import * as nls from '@vswork/core/nls.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, DisposableMap, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import Severity from '@/vs/base/common/severity.js';
+import * as nls from '@/vs/nls.js';
 import {
     AccessibilitySignal,
     IAccessibilitySignalService
-} from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
-import { spinningLoading } from '@vswork/platform/theme/common/iconRegistry.js';
+} from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
+import { spinningLoading } from '@/vs/platform/theme/common/iconRegistry.js';
 import type { IMarker } from '@xterm/xterm';
 
 import { ITerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminal.js';

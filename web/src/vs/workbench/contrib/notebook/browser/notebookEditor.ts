@@ -3,41 +3,41 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { IActionViewItem } from '@vswork/ui/base/actionbar/actionbar.js';
-import { IActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { IAction, toAction } from '@vswork/core/common/actions.js';
-import { timeout } from '@vswork/core/common/async.js';
-import { streamToBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { extname, isEqual } from '@vswork/core/common/resources.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { localize } from '@vswork/core/nls.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { Selection } from '@vswork/editor/common/core/selection.js';
-import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { IActionViewItem } from '@/ui/base/actionbar/actionbar.js';
+import { IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
+import { IAction, toAction } from '@/vs/base/common/actions.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { streamToBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { extname, isEqual } from '@/vs/base/common/resources.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { localize } from '@/vs/nls.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
 import {
     ByteSize,
     FileOperationError,
     FileOperationResult,
     IFileService,
     TooLargeFileOperationError
-} from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IEditorProgressService } from '@vswork/platform/progress/common/progress.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IEditorProgressService } from '@/vs/platform/progress/common/progress.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
 import {

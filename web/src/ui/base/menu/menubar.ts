@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ActionRunner, IAction, IActionRunner, Separator, SubmenuAction } from '@vswork/core/common/actions.js';
-import { asArray } from '@vswork/core/common/arrays.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
-import { KeyCode, KeyMod, ScanCode, ScanCodeUtils } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore, dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { isMacintosh } from '@vswork/core/common/platform.js';
-import * as strings from '@vswork/core/common/strings.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import * as browser from '@vswork/core/browser/browser.js';
-import * as DOM from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { EventType, Gesture, GestureEvent } from '@vswork/core/browser/touch.js';
+import { ActionRunner, IAction, IActionRunner, Separator, SubmenuAction } from '@/vs/base/common/actions.js';
+import { asArray } from '@/vs/base/common/arrays.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
+import { KeyCode, KeyMod, ScanCode, ScanCodeUtils } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore, dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
+import * as strings from '@/vs/base/common/strings.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import * as browser from '@/vs/base/browser/browser.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { EventType, Gesture, GestureEvent } from '@/vs/base/browser/touch.js';
 import {
     cleanMnemonic,
     HorizontalDirection,
@@ -31,8 +31,8 @@ import {
     VerticalDirection
 } from '@/ui/base/menu/menu.js';
 import '@/ui/base/menu/menubar.css';
-import * as nls from '@vswork/core/nls.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
+import * as nls from '@/vs/nls.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
 
 const $ = DOM.$;
 

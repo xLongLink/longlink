@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { createStyleSheet } from '@vswork/core/browser/domStylesheets.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { clamp } from '@vswork/core/common/numbers.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { createStyleSheet } from '@/vs/base/browser/domStylesheets.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { clamp } from '@/vs/base/common/numbers.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { AccessibilityWorkbenchSettingId, ViewDimUnfocusedOpacityProperties } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';

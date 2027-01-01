@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { forEachWithNeighbors } from '@vswork/core/common/arrays.js';
+import { forEachWithNeighbors } from '@/vs/base/common/arrays.js';
 
 import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
 import { ISequence, OffsetPair, SequenceDiff } from '@/vs/editor/common/diff/defaultLinesDiffComputer/algorithms/diffAlgorithm.js';

@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI } from '@vswork/core/common/uri.js';
-import { getRemotes } from '@vswork/platform/extensionManagement/common/configRemotes.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IWorkspace, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { getRemotes } from '@/vs/platform/extensionManagement/common/configRemotes.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IWorkspace, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
 
 export type Tags = { [index: string]: boolean | number | string | undefined };
 

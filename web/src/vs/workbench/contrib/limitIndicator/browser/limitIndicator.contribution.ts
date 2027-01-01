@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import Severity from '@vswork/core/common/severity.js';
-import * as nls from '@vswork/core/nls.js';
-import { getCodeEditor, ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import Severity from '@/vs/base/common/severity.js';
+import * as nls from '@/vs/nls.js';
+import { getCodeEditor, ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorContributionInstantiation,
     registerEditorContribution
-} from '@vswork/editor/browser/editorExtensions.js';
-import { EditorOption, filterValidationDecorations } from '@vswork/editor/common/config/editorOptions.js';
-import { IEditorContribution } from '@vswork/editor/common/editorCommon.js';
-import { IMarkerDecorationsService } from '@vswork/editor/common/services/markerDecorations.js';
-import { ColorDetector } from '@vswork/editor/contrib/colorPicker/browser/colorDetector.js';
-import { FoldingController } from '@vswork/editor/contrib/folding/browser/folding.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { EditorOption, filterValidationDecorations } from '@/vs/editor/common/config/editorOptions.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { IMarkerDecorationsService } from '@/vs/editor/common/services/markerDecorations.js';
+import { ColorDetector } from '@/vs/editor/contrib/colorPicker/browser/colorDetector.js';
+import { FoldingController } from '@/vs/editor/contrib/folding/browser/folding.js';
 
 import {
     IWorkbenchContribution,

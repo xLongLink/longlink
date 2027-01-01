@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { joinPath } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IFolderBackupInfo, IWorkspaceBackupInfo } from '@vswork/platform/backup/common/backup.js';
-import { FileOperationError, FileOperationResult, IFileService } from '@vswork/platform/files/common/files.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { joinPath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IFolderBackupInfo, IWorkspaceBackupInfo } from '@/vs/platform/backup/common/backup.js';
+import { FileOperationError, FileOperationResult, IFileService } from '@/vs/platform/files/common/files.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 import {
     isTemporaryWorkspace,
     IWorkspaceContextService,
@@ -24,8 +24,8 @@ import {
     IWorkspaceIdentifier,
     WorkbenchState,
     WORKSPACE_EXTENSION
-} from '@vswork/platform/workspace/common/workspace.js';
-import { getWorkspaceIdentifier } from '@vswork/platform/workspaces/common/workspaceIdentifier.js';
+} from '@/vs/platform/workspace/common/workspace.js';
+import { getWorkspaceIdentifier } from '@/vs/platform/workspaces/common/workspaceIdentifier.js';
 import {
     getStoredWorkspaceFolder,
     IEnterWorkspaceResult,
@@ -40,7 +40,7 @@ import {
     IWorkspacesService,
     restoreRecentlyOpened,
     toStoreData
-} from '@vswork/platform/workspaces/common/workspaces.js';
+} from '@/vs/platform/workspaces/common/workspaces.js';
 
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 

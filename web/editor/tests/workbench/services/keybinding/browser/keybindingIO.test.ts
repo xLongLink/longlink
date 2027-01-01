@@ -4,13 +4,13 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { KeybindingParser } from '@vswork/core/common/keybindingParser.js';
-import { decodeKeybinding, Keybinding, KeyCodeChord, ScanCodeChord } from '@vswork/core/common/keybindings.js';
-import { KeyChord, KeyCode, KeyMod, ScanCode } from '@vswork/core/common/keyCodes.js';
-import { OperatingSystem } from '@vswork/core/common/platform.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ResolvedKeybindingItem } from '@vswork/platform/keybinding/common/resolvedKeybindingItem.js';
-import { createUSLayoutResolvedKeybinding } from '@vswork/platform/tests/keybinding/common/keybindingsTestUtils.js';
+import { KeybindingParser } from '@/vs/base/common/keybindingParser.js';
+import { decodeKeybinding, Keybinding, KeyCodeChord, ScanCodeChord } from '@/vs/base/common/keybindings.js';
+import { KeyChord, KeyCode, KeyMod, ScanCode } from '@/vs/base/common/keyCodes.js';
+import { OperatingSystem } from '@/vs/base/common/platform.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ResolvedKeybindingItem } from '@/vs/platform/keybinding/common/resolvedKeybindingItem.js';
+import { createUSLayoutResolvedKeybinding } from '@web/editor/tests/platform/keybinding/common/keybindingsTestUtils.js';
 
 import { KeybindingIO, OutputBuilder } from '@/vs/workbench/services/keybinding/common/keybindingIO.js';
 

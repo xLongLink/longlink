@@ -5,9 +5,9 @@
 
 import * as assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { FoldingRangeKind } from '@vswork/editor/common/languages.js';
-import { createTextModel } from '@vswork/editor/tests/common/testTextModel.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { FoldingRangeKind } from '@/vs/editor/common/languages.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
 
 import { getGitCommitFoldingRanges } from '@/vs/workbench/contrib/scm/common/gitCommitFolding.js';
 

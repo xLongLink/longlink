@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { Action2, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILanguagePackService } from '@vswork/platform/languagePacks/common/languagePacks.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { Action2, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILanguagePackService } from '@/vs/platform/languagePacks/common/languagePacks.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
 
 import { ILocaleService } from '@/vs/workbench/services/localization/common/locale.js';
 

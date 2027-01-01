@@ -5,11 +5,11 @@
 
 import { deepEqual, deepStrictEqual, strictEqual } from 'assert';
 
-import { importAMDNodeModule } from '@vswork/core/amdX.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { PartialCommandDetectionCapability } from '@vswork/platform/terminal/common/capabilities/partialCommandDetectionCapability.js';
-import { TestXtermLogger } from '@vswork/platform/tests/terminal/common/terminalTestHelpers.js';
+import { importAMDNodeModule } from '@/vs/amdX.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { PartialCommandDetectionCapability } from '@/vs/platform/terminal/common/capabilities/partialCommandDetectionCapability.js';
+import { TestXtermLogger } from '@web/editor/tests/platform/terminal/common/terminalTestHelpers.js';
 import type { IMarker, Terminal } from '@xterm/xterm';
 
 import { writeP } from '@/vs/workbench/contrib/terminal/browser/terminalTestHelpers.js';

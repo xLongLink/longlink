@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { disposableTimeout } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { noBreakWhitespace } from '@vswork/core/common/strings.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { disposableTimeout } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { noBreakWhitespace } from '@/vs/base/common/strings.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
 import '@/vs/editor/contrib/inlineProgress/browser/inlineProgressWidget.css';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import {
     ContentWidgetPositionPreference,

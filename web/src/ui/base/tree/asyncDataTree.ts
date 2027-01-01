@@ -3,26 +3,26 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { insertInto, splice } from '@vswork/core/common/arrays.js';
+import { insertInto, splice } from '@/vs/base/common/arrays.js';
 import {
     CancelablePromise,
     createCancelablePromise,
     Promises,
     ThrottledDelayer,
     timeout
-} from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { handleAsync, isCancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { FuzzyScore } from '@vswork/core/common/filters.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { DisposableStore, dispose, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ScrollEvent } from '@vswork/core/common/scrollable.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isIterable } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { IDragAndDropData } from '@vswork/core/browser/dnd.js';
+} from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { handleAsync, isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { FuzzyScore } from '@/vs/base/common/filters.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { DisposableStore, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ScrollEvent } from '@/vs/base/common/scrollable.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isIterable } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { IDragAndDropData } from '@/vs/base/browser/dnd.js';
 import { IContextViewProvider } from '@/ui/base/contextview/contextview.js';
 import {
     IIdentityProvider,

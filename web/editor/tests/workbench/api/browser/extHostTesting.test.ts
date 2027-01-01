@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { errorHandler } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock, mockObject } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import * as editorRange from '@vswork/editor/common/core/range.js';
-import { ExtensionIdentifier, IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetryUtils.js';
+import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { errorHandler } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock, mockObject } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import * as editorRange from '@/vs/editor/common/core/range.js';
+import { ExtensionIdentifier, IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
 import * as sinon from 'sinon';
 import type { TestController, TestItem, TestRun, TestRunProfile, TestRunRequest } from 'vscode';
 

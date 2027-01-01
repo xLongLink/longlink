@@ -2,7 +2,7 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { matchesSubString } from '@vswork/core/common/filters.js';
+import { matchesSubString } from '@/vs/base/common/filters.js';
 
 import { TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
 import { Position } from '@/vs/editor/common/core/position.js';

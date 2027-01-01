@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { localize } from '@vswork/core/nls.js';
-import { ILoggerService } from '@vswork/platform/log/common/log.js';
-import { LogService } from '@vswork/platform/log/common/logService.js';
+import { localize } from '@/vs/nls.js';
+import { ILoggerService } from '@/vs/platform/log/common/log.js';
+import { LogService } from '@/vs/platform/log/common/logService.js';
 
 import { IExtHostInitDataService } from '@/vs/workbench/api/common/extHostInitDataService.js';
 

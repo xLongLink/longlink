@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { JSONPath } from '@vswork/core/common/json.js';
-import { setProperty } from '@vswork/core/common/jsonEdit.js';
-import { FormattingOptions } from '@vswork/core/common/jsonFormatter.js';
+import { JSONPath } from '@/vs/base/common/json.js';
+import { setProperty } from '@/vs/base/common/jsonEdit.js';
+import { FormattingOptions } from '@/vs/base/common/jsonFormatter.js';
 
 export function edit(
     content: string,

@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { encodeBase64 } from '@vswork/core/common/buffer.js';
-import { canceled, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { FileAccess, Schemas } from '@vswork/core/common/network.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IWebWorkerClient, Proxied } from '@vswork/core/common/worker/webWorker.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { TextModel } from '@vswork/editor/common/model/textModel.js';
-import { IEditorWorkerService } from '@vswork/editor/common/services/editorWorker.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { WebWorkerDescriptor } from '@vswork/platform/webWorker/browser/webWorkerDescriptor.js';
-import { IWebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerService.js';
+import { encodeBase64 } from '@/vs/base/common/buffer.js';
+import { canceled, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { FileAccess, Schemas } from '@/vs/base/common/network.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IWebWorkerClient, Proxied } from '@/vs/base/common/worker/webWorker.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { TextModel } from '@/vs/editor/common/model/textModel.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { WebWorkerDescriptor } from '@/vs/platform/webWorker/browser/webWorkerDescriptor.js';
+import { IWebWorkerService } from '@/vs/platform/webWorker/browser/webWorkerService.js';
 
 import { SnapshotContext } from '@/vs/workbench/services/workingCopy/common/fileWorkingCopy.js';
 import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';

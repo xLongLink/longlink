@@ -4,36 +4,36 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/workbench/services/suggest/browser/media/suggest.css';
-import * as dom from '@vswork/core/browser/dom.js';
-import { status } from '@vswork/ui/base/aria/aria.js';
-import { IListEvent, IListGestureEvent, IListMouseEvent } from '@vswork/ui/base/list/list.js';
-import { IListStyles, List } from '@vswork/ui/base/list/listWidget.js';
-import { ResizableHTMLElement } from '@vswork/ui/base/resizable/resizable.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { status } from '@/ui/base/aria/aria.js';
+import { IListEvent, IListGestureEvent, IListMouseEvent } from '@/ui/base/list/list.js';
+import { IListStyles, List } from '@/ui/base/list/listWidget.js';
+import { ResizableHTMLElement } from '@/ui/base/resizable/resizable.js';
 import {
     CancelablePromise,
     createCancelablePromise,
     disposableTimeout,
     TimeoutTimer
-} from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event, PauseableEmitter } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { clamp } from '@vswork/core/common/numbers.js';
-import { isWindows } from '@vswork/core/common/platform.js';
-import * as strings from '@vswork/core/common/strings.js';
-import { localize } from '@vswork/core/nls.js';
+} from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event, PauseableEmitter } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { clamp } from '@/vs/base/common/numbers.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import * as strings from '@/vs/base/common/strings.js';
+import { localize } from '@/vs/nls.js';
 import {
     editorSuggestWidgetForeground,
     editorSuggestWidgetSelectedBackground
-} from '@vswork/editor/contrib/suggest/browser/suggestWidget.js';
-import { SuggestWidgetStatus } from '@vswork/editor/contrib/suggest/browser/suggestWidgetStatus.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { getListStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
-import { activeContrastBorder, focusBorder } from '@vswork/platform/theme/common/colorRegistry.js';
+} from '@/vs/editor/contrib/suggest/browser/suggestWidget.js';
+import { SuggestWidgetStatus } from '@/vs/editor/contrib/suggest/browser/suggestWidgetStatus.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { getListStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { activeContrastBorder, focusBorder } from '@/vs/platform/theme/common/colorRegistry.js';
 
 import { SimpleCompletionItem } from '@/vs/workbench/services/suggest/browser/simpleCompletionItem.js';
 import { LineContext, SimpleCompletionModel } from '@/vs/workbench/services/suggest/browser/simpleCompletionModel.js';

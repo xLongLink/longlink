@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { KeybindingParser } from '@vswork/core/common/keybindingParser.js';
+import { KeybindingParser } from '@/vs/base/common/keybindingParser.js';
 import {
     createSimpleKeybinding,
     decodeKeybinding,
     Keybinding,
     KeyCodeChord,
     ResolvedKeybinding
-} from '@vswork/core/common/keybindings.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { OperatingSystem, OS } from '@vswork/core/common/platform.js';
+} from '@/vs/base/common/keybindings.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { OperatingSystem, OS } from '@/vs/base/common/platform.js';
 
 import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';

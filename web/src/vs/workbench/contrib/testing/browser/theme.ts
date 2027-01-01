@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { localize } from '@vswork/core/nls.js';
+import { localize } from '@/vs/nls.js';
 import {
     activityErrorBadgeBackground,
     activityErrorBadgeForeground,
@@ -21,9 +21,9 @@ import {
     opaque,
     registerColor,
     transparent
-} from '@vswork/platform/theme/common/colorRegistry.js';
-import { listErrorForeground, listWarningForeground } from '@vswork/platform/theme/common/colors/listColors.js';
-import { registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { listErrorForeground, listWarningForeground } from '@/vs/platform/theme/common/colors/listColors.js';
+import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
 
 import { TestResultState } from '@/vs/workbench/contrib/testing/common/testTypes.js';
 

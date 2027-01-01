@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';

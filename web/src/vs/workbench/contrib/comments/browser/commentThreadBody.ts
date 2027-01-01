@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { DomScrollableElement } from '@vswork/ui/base/scrollbar/scrollableElement.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableMap, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ScrollbarVisibility } from '@vswork/core/common/scrollable.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { IRange } from '@vswork/editor/common/core/range.js';
-import * as languages from '@vswork/editor/common/languages.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IMarkdownRendererExtraOptions } from '@vswork/platform/markdown/browser/markdownRenderer.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableMap, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IMarkdownRendererExtraOptions } from '@/vs/platform/markdown/browser/markdownRenderer.js';
 
 import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
 import { ICommentThreadWidget } from '@/vs/workbench/contrib/comments/common/commentThreadWidget.js';

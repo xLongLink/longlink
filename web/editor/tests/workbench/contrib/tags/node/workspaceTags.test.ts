@@ -6,8 +6,8 @@
 import assert from 'assert';
 import * as crypto from 'crypto';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { getHashedRemotesFromConfig as baseGetHashedRemotesFromConfig } from '@/vs/workbench/contrib/tags/common/workspaceTags.js';
 

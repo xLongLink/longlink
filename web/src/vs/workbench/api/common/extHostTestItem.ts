@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI } from '@vswork/core/common/uri.js';
-import * as editorRange from '@vswork/editor/common/core/range.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as editorRange from '@/vs/editor/common/core/range.js';
 import type * as vscode from 'vscode';
 
 import { TestId, TestIdPathParts } from '@/vs/workbench/contrib/testing/common/testId.js';

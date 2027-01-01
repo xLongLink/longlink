@@ -5,21 +5,21 @@
 
 import assert from 'assert';
 
-import { $, addDisposableListener, append, EventType, isHTMLElement } from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { $, addDisposableListener, append, EventType, isHTMLElement } from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     IQuickInputHideEvent,
     IQuickInputService,
     IQuickWidget,
     QuickInputHideReason
-} from '@vswork/platform/quickinput/common/quickInput.js';
-import { defaultInputBoxStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
-import { getIconRegistry, IconContribution } from '@vswork/platform/theme/common/iconRegistry.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { defaultInputBoxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { getIconRegistry, IconContribution } from '@/vs/platform/theme/common/iconRegistry.js';
 
 import { TerminalIconPicker } from '@/vs/workbench/contrib/terminal/browser/terminalIconPicker.js';
 import { ProductIconThemeData } from '@/vs/workbench/services/themes/browser/productIconThemeData.js';
@@ -31,7 +31,7 @@ import {
 import { WorkbenchIconSelectBox } from '@/vs/workbench/services/userDataProfile/browser/iconSelectBox.js';
 import { DEFAULT_ICON } from '@/vs/workbench/services/userDataProfile/common/userDataProfileIcons.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
-import '@vswork/platform/quickinput/browser/media/quickInput.css';
+import '@/vs/platform/quickinput/browser/media/quickInput.css';
 
 suite('Shared IconPicker', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

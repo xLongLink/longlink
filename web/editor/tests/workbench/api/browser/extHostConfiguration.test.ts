@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { isLinux } from '@vswork/core/common/platform.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { isLinux } from '@/vs/base/common/platform.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     ConfigurationTarget,
     IConfigurationChange,
     IConfigurationModel
-} from '@vswork/platform/configuration/common/configuration.js';
+} from '@/vs/platform/configuration/common/configuration.js';
 import {
     ConfigurationModel,
     ConfigurationModelParser
-} from '@vswork/platform/configuration/common/configurationModels.js';
-import { FileSystemProviderCapabilities } from '@vswork/platform/files/common/files.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { IWorkspaceFolder, WorkbenchMode, WorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/configuration/common/configurationModels.js';
+import { FileSystemProviderCapabilities } from '@/vs/platform/files/common/files.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { IWorkspaceFolder, WorkbenchMode, WorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IConfigurationInitData, MainThreadConfigurationShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 import { ConfigurationInspect, ExtHostConfigProvider } from '@/vs/workbench/api/common/extHostConfiguration.js';

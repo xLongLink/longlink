@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addDisposableListener, onDidRegisterWindow } from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Event } from '@vswork/core/common/event.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import * as nls from '@vswork/core/nls.js';
-import { IActiveCodeEditor, ICodeEditor, IDiffEditor } from '@vswork/editor/browser/editorBrowser.js';
+import { addDisposableListener, onDidRegisterWindow } from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Event } from '@/vs/base/common/event.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import * as nls from '@/vs/nls.js';
+import { IActiveCodeEditor, ICodeEditor, IDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     EditorContributionInstantiation,
@@ -18,22 +18,22 @@ import {
     registerEditorAction,
     registerEditorContribution,
     ServicesAccessor
-} from '@vswork/editor/browser/editorExtensions.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { findDiffEditorContainingCodeEditor } from '@vswork/editor/browser/widget/diffEditor/commands.js';
-import { EditorOption } from '@vswork/editor/common/config/editorOptions.js';
-import { IDiffEditorContribution, IEditorContribution } from '@vswork/editor/common/editorCommon.js';
-import { EditorContextKeys } from '@vswork/editor/common/editorContextKeys.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { findDiffEditorContainingCodeEditor } from '@/vs/editor/browser/widget/diffEditor/commands.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { IDiffEditorContribution, IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
 import {
     ContextKeyExpr,
     IContextKey,
     IContextKeyService,
     RawContextKey
-} from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 
 import {
     IWorkbenchContribution,

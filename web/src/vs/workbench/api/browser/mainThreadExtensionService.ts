@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { SerializedError, transformErrorFromSerialization } from '@vswork/core/common/errors.js';
-import { FileAccess } from '@vswork/core/common/network.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { IExtensionLockService } from '@vswork/platform/extensions/common/extensionLock.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { SerializedError, transformErrorFromSerialization } from '@/vs/base/common/errors.js';
+import { FileAccess } from '@/vs/base/common/network.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { IExtensionLockService } from '@/vs/platform/extensions/common/extensionLock.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
 import {
     IRemoteConnectionData,
     ManagedRemoteConnection,
@@ -18,7 +18,7 @@ import {
     RemoteConnectionType,
     ResolvedAuthority,
     WebSocketRemoteConnection
-} from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
+} from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
 
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { ExtensionHostKind } from '@/vs/workbench/services/extensions/common/extensionHostKind.js';

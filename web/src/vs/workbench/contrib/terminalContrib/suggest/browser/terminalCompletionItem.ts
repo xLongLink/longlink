@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { basename } from '@vswork/core/common/path.js';
-import { CompletionItem, CompletionItemKind, CompletionItemProvider } from '@vswork/editor/common/languages.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { basename } from '@/vs/base/common/path.js';
+import { CompletionItem, CompletionItemKind, CompletionItemProvider } from '@/vs/editor/common/languages.js';
 
 import { ISimpleCompletion, SimpleCompletionItem } from '@/vs/workbench/services/suggest/browser/simpleCompletionItem.js';
 

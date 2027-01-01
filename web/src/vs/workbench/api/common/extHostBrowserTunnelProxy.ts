@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ITunnelProxyInfo } from '@vswork/platform/tunnel/common/tunnelProxy.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ITunnelProxyInfo } from '@/vs/platform/tunnel/common/tunnelProxy.js';
 
 import { ExtHostBrowserTunnelProxyShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 

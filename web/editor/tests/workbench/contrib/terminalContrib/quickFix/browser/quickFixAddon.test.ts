@@ -5,28 +5,28 @@
 
 import { strictEqual } from 'assert';
 
-import { importAMDNodeModule } from '@vswork/core/amdX.js';
-import { IAction } from '@vswork/core/common/actions.js';
-import { Event } from '@vswork/core/common/event.js';
-import { isWindows } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { TestCommandService } from '@vswork/editor/tests/browser/editorTestServices.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextMenuService } from '@vswork/platform/contextview/browser/contextMenuService.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { ILogService, NullLogService } from '@vswork/platform/log/common/log.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITerminalCommand, TerminalCapability } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import { CommandDetectionCapability } from '@vswork/platform/terminal/common/capabilities/commandDetectionCapability.js';
-import { TerminalCapabilityStore } from '@vswork/platform/terminal/common/capabilities/terminalCapabilityStore.js';
-import { ITerminalOutputMatcher } from '@vswork/platform/terminal/common/terminal.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { TestXtermLogger } from '@vswork/platform/tests/terminal/common/terminalTestHelpers.js';
+import { importAMDNodeModule } from '@/vs/amdX.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { Event } from '@/vs/base/common/event.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { TestCommandService } from '@web/editor/tests/editor/browser/editorTestServices.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextMenuService } from '@/vs/platform/contextview/browser/contextMenuService.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITerminalCommand, TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { CommandDetectionCapability } from '@/vs/platform/terminal/common/capabilities/commandDetectionCapability.js';
+import { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+import { ITerminalOutputMatcher } from '@/vs/platform/terminal/common/terminal.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { TestXtermLogger } from '@web/editor/tests/platform/terminal/common/terminalTestHelpers.js';
 import type { Terminal } from '@xterm/xterm';
 
 import {

@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import {
     Disposable,
     DisposableMap,
     DisposableStore,
     IDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { BrowserViewUri } from '@vswork/platform/browserView/common/browserViewUri.js';
-import { CDPRequest } from '@vswork/platform/browserView/common/cdp/types.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
+} from '@/vs/base/common/lifecycle.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { BrowserViewUri } from '@/vs/platform/browserView/common/browserViewUri.js';
+import { CDPRequest } from '@/vs/platform/browserView/common/cdp/types.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
 
 import { BrowserEditorInput } from '@/vs/workbench/contrib/browserView/common/browserEditorInput.js';
 import { IBrowserViewCDPService, IBrowserViewWorkbenchService } from '@/vs/workbench/contrib/browserView/common/browserView.js';

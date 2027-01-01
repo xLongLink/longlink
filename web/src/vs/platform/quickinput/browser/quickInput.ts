@@ -3,30 +3,30 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { Button, IButtonStyles } from '@vswork/ui/base/button/button.js';
-import { CountBadge, ICountBadgeStyles } from '@vswork/ui/base/countBadge/countBadge.js';
-import { IHoverDelegate, IHoverDelegateOptions } from '@vswork/ui/base/hover/hoverDelegate.js';
-import { IInputBoxStyles } from '@vswork/ui/base/inputbox/inputBox.js';
-import { IKeybindingLabelStyles } from '@vswork/ui/base/keybindingLabel/keybindingLabel.js';
-import { IListStyles } from '@vswork/ui/base/list/listWidget.js';
-import { IProgressBarStyles, ProgressBar } from '@vswork/ui/base/progressbar/progressbar.js';
-import { IToggleStyles, TriStateCheckbox } from '@vswork/ui/base/toggle/toggle.js';
-import { ToolBar } from '@vswork/ui/base/toolbar/toolbar.js';
-import { equals } from '@vswork/core/common/arrays.js';
-import { asPromise, TimeoutTimer } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter, Event, EventBufferer } from '@vswork/core/common/event.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { isIOS } from '@vswork/core/common/platform.js';
-import Severity from '@vswork/core/common/severity.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { Button, IButtonStyles } from '@/ui/base/button/button.js';
+import { CountBadge, ICountBadgeStyles } from '@/ui/base/countBadge/countBadge.js';
+import { IHoverDelegate, IHoverDelegateOptions } from '@/ui/base/hover/hoverDelegate.js';
+import { IInputBoxStyles } from '@/ui/base/inputbox/inputBox.js';
+import { IKeybindingLabelStyles } from '@/ui/base/keybindingLabel/keybindingLabel.js';
+import { IListStyles } from '@/ui/base/list/listWidget.js';
+import { IProgressBarStyles, ProgressBar } from '@/ui/base/progressbar/progressbar.js';
+import { IToggleStyles, TriStateCheckbox } from '@/ui/base/toggle/toggle.js';
+import { ToolBar } from '@/ui/base/toolbar/toolbar.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { asPromise, TimeoutTimer } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter, Event, EventBufferer } from '@/vs/base/common/event.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { isIOS } from '@/vs/base/common/platform.js';
+import Severity from '@/vs/base/common/severity.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
 import '@/vs/platform/quickinput/browser/media/quickInput.css';
-import type { IHoverOptions } from '@vswork/ui/base/hover/hover.js';
-import { observableValue } from '@vswork/core/common/observable.js';
-import { localize } from '@vswork/core/nls.js';
+import type { IHoverOptions } from '@/ui/base/hover/hover.js';
+import { observableValue } from '@/vs/base/common/observable.js';
+import { localize } from '@/vs/nls.js';
 
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { ContextKeyExpr, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';

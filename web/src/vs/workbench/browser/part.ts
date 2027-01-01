@@ -15,14 +15,14 @@ import {
     prepend,
     scheduleAtNextAnimationFrame,
     size
-} from '@vswork/core/browser/dom.js';
-import { Grid, GridNode, ISerializableView, isGridBranchNode, IViewSize } from '@vswork/ui/base/grid/grid.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ISizeService } from '@vswork/platform/theme/common/sizeService.js';
-import { IColorTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/base/browser/dom.js';
+import { Grid, GridNode, ISerializableView, isGridBranchNode, IViewSize } from '@/ui/base/grid/grid.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ISizeService } from '@/vs/platform/theme/common/sizeService.js';
+import { IColorTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { Component } from '@/vs/workbench/common/component.js';
 import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';

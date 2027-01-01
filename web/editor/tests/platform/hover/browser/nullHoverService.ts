@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type { IManagedHoverContent, IManagedHoverOptions } from '@vswork/ui/base/hover/hover.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import type { IManagedHoverContent, IManagedHoverOptions } from '@/ui/base/hover/hover.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 
 import type { IHoverService } from '@/vs/platform/hover/browser/hover.js';
 

@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { distinct } from '@vswork/core/common/arrays.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { basename, dirname } from '@vswork/core/common/path.js';
-import { isWindows } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { IMenuItem, MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
+import { distinct } from '@/vs/base/common/arrays.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { basename, dirname } from '@/vs/base/common/path.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { IMenuItem, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
 import {
     IExternalTerminalConfiguration,
     IExternalTerminalService
-} from '@vswork/platform/externalTerminal/common/externalTerminal.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { IListService } from '@vswork/platform/list/browser/listService.js';
-import { TerminalLocation } from '@vswork/platform/terminal/common/terminal.js';
+} from '@/vs/platform/externalTerminal/common/externalTerminal.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IListService } from '@/vs/platform/list/browser/listService.js';
+import { TerminalLocation } from '@/vs/platform/terminal/common/terminal.js';
 
 import { ResourceContextKey } from '@/vs/workbench/common/contextkeys.js';
 import {

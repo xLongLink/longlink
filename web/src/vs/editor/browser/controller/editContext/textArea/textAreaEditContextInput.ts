@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as browser from '@vswork/core/browser/browser.js';
-import * as dom from '@vswork/core/browser/dom.js';
-import { DomEmitter } from '@vswork/core/browser/event.js';
-import { IKeyboardEvent, StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { inputLatency } from '@vswork/core/browser/performance.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { Disposable, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { OperatingSystem } from '@vswork/core/common/platform.js';
-import * as strings from '@vswork/core/common/strings.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import * as browser from '@/vs/base/browser/browser.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { DomEmitter } from '@/vs/base/browser/event.js';
+import { IKeyboardEvent, StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { inputLatency } from '@/vs/base/browser/performance.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Disposable, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { OperatingSystem } from '@/vs/base/common/platform.js';
+import * as strings from '@/vs/base/common/strings.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 import { Position } from '@/vs/editor/common/core/position.js';
 import { Selection } from '@/vs/editor/common/core/selection.js';

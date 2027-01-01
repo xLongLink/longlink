@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IStackArgument } from '@vswork/core/common/console.js';
-import { safeStringify } from '@vswork/core/common/objects.js';
+import { IStackArgument } from '@/vs/base/common/console.js';
+import { safeStringify } from '@/vs/base/common/objects.js';
 
 import { MainContext, MainThreadConsoleShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 import { IExtHostInitDataService } from '@/vs/workbench/api/common/extHostInitDataService.js';

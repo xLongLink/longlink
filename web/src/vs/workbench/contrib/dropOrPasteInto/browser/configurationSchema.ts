@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { HierarchicalKind } from '@vswork/core/common/hierarchicalKind.js';
-import { IJSONSchema } from '@vswork/core/common/jsonSchema.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import * as nls from '@vswork/core/nls.js';
-import { editorConfigurationBaseNode } from '@vswork/editor/common/config/editorConfigurationSchema.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { pasteAsCommandId } from '@vswork/editor/contrib/dropOrPasteInto/browser/copyPasteContribution.js';
-import { pasteAsPreferenceConfig } from '@vswork/editor/contrib/dropOrPasteInto/browser/copyPasteController.js';
-import { dropAsPreferenceConfig } from '@vswork/editor/contrib/dropOrPasteInto/browser/dropIntoEditorController.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { HierarchicalKind } from '@/vs/base/common/hierarchicalKind.js';
+import { IJSONSchema } from '@/vs/base/common/jsonSchema.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import * as nls from '@/vs/nls.js';
+import { editorConfigurationBaseNode } from '@/vs/editor/common/config/editorConfigurationSchema.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { pasteAsCommandId } from '@/vs/editor/contrib/dropOrPasteInto/browser/copyPasteContribution.js';
+import { pasteAsPreferenceConfig } from '@/vs/editor/contrib/dropOrPasteInto/browser/copyPasteController.js';
+import { dropAsPreferenceConfig } from '@/vs/editor/contrib/dropOrPasteInto/browser/dropIntoEditorController.js';
 import {
     ConfigurationScope,
     Extensions,
     IConfigurationNode,
     IConfigurationPropertySchema,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 

@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/editor/browser/viewParts/rulers/rulers.css';
-import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
+import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
 
 import { EditorOption, IRulerOption } from '@/vs/editor/common/config/editorOptions.js';
 import * as viewEvents from '@/vs/editor/common/viewEvents.js';

@@ -5,20 +5,20 @@
 
 import assert from 'assert';
 
-import { IContextMenuDelegate } from '@vswork/core/browser/contextmenu.js';
-import { $ } from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ContextMenuHandler } from '@vswork/platform/contextview/browser/contextMenuHandler.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { ContextViewService } from '@vswork/platform/contextview/browser/contextViewService.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetryUtils.js';
-import { TestClipboardService } from '@vswork/platform/tests/clipboard/common/testClipboardService.js';
-import { MockKeybindingService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
-import { TestNotificationService } from '@vswork/platform/tests/notification/common/testNotificationService.js';
+import { IContextMenuDelegate } from '@/vs/base/browser/contextmenu.js';
+import { $ } from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ContextMenuHandler } from '@/vs/platform/contextview/browser/contextMenuHandler.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { ContextViewService } from '@/vs/platform/contextview/browser/contextViewService.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { TestClipboardService } from '@web/editor/tests/platform/clipboard/common/testClipboardService.js';
+import { MockKeybindingService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
+import { TestNotificationService } from '@web/editor/tests/platform/notification/common/testNotificationService.js';
 
 import { createTextInputActions, TextInputActionsProvider } from '@/vs/workbench/browser/actions/textInputActions.js';
 import { TestLayoutService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';

@@ -3,50 +3,50 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { IMouseWheelEvent, StandardWheelEvent } from '@vswork/core/browser/mouseEvent.js';
-import { MouseWheelClassifier } from '@vswork/ui/base/scrollbar/scrollableElement.js';
-import { debounce } from '@vswork/core/common/decorators.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { clamp } from '@vswork/core/common/numbers.js';
-import { equals } from '@vswork/core/common/objects.js';
-import { isNumber } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { IEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { IMouseWheelEvent, StandardWheelEvent } from '@/vs/base/browser/mouseEvent.js';
+import { MouseWheelClassifier } from '@/ui/base/scrollbar/scrollableElement.js';
+import { debounce } from '@/vs/base/common/decorators.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { clamp } from '@/vs/base/common/numbers.js';
+import { equals } from '@/vs/base/common/objects.js';
+import { isNumber } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
 import {
     AccessibilitySignal,
     IAccessibilitySignalService
-} from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
-import { LogLevel } from '@vswork/platform/log/common/log.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+} from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { LogLevel } from '@/vs/platform/log/common/log.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 import {
     ITerminalCapabilityStore,
     ITerminalCommand,
     TerminalCapability
-} from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import type { CommandDetectionCapability } from '@vswork/platform/terminal/common/capabilities/commandDetectionCapability.js';
+} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import type { CommandDetectionCapability } from '@/vs/platform/terminal/common/capabilities/commandDetectionCapability.js';
 import {
     type IDecorationAddon,
     IShellIntegration,
     ITerminalLogService,
     TerminalSettingId
-} from '@vswork/platform/terminal/common/terminal.js';
-import { ShellIntegrationAddon } from '@vswork/platform/terminal/common/xterm/shellIntegrationAddon.js';
+} from '@/vs/platform/terminal/common/terminal.js';
+import { ShellIntegrationAddon } from '@/vs/platform/terminal/common/xterm/shellIntegrationAddon.js';
 import {
     scrollbarSliderActiveBackground,
     scrollbarSliderBackground,
     scrollbarSliderHoverBackground
-} from '@vswork/platform/theme/common/colorRegistry.js';
-import { IColorTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { IColorTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
 import type { ClipboardAddon as ClipboardAddonType } from '@xterm/addon-clipboard';
 import type { ImageAddon as ImageAddonType } from '@xterm/addon-image';
 import type { ILigatureOptions, LigaturesAddon as LigaturesAddonType } from '@xterm/addon-ligatures';

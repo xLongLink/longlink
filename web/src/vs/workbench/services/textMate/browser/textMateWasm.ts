@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { importAMDNodeModule, resolveAmdNodeModulePath } from '@vswork/core/amdX.js';
-import { FileAccess, nodeModulesAsarUnpackedPath, nodeModulesPath } from '@vswork/core/common/network.js';
-import { isWeb } from '@vswork/core/common/platform.js';
+import { importAMDNodeModule, resolveAmdNodeModulePath } from '@/vs/amdX.js';
+import { FileAccess, nodeModulesAsarUnpackedPath, nodeModulesPath } from '@/vs/base/common/network.js';
+import { isWeb } from '@/vs/base/common/platform.js';
 import type * as vscodeTextmate from 'vscode-textmate';
 
 type VSCodeTextmate = typeof vscodeTextmate;

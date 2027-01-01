@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter } from '@vswork/core/common/event.js';
+import { Emitter } from '@/vs/base/common/event.js';
 
 import { ITerminalChildProcess } from '@/vs/platform/terminal/common/terminal.js';
 import { INaiveCwdDetectionCapability, TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';

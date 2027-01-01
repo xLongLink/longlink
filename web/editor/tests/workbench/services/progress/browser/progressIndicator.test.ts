@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { ProgressBar } from '@vswork/ui/base/progressbar/progressbar.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { ProgressBar } from '@/ui/base/progressbar/progressbar.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { IEditorGroupView } from '@/vs/workbench/browser/parts/editor/editor.js';
 import { GroupModelChangeKind } from '@/vs/workbench/common/editor.js';

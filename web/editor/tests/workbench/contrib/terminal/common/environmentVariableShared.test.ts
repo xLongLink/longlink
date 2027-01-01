@@ -5,15 +5,15 @@
 
 import { deepStrictEqual } from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     EnvironmentVariableMutatorType,
     IEnvironmentVariableMutator
-} from '@vswork/platform/terminal/common/environmentVariable.js';
+} from '@/vs/platform/terminal/common/environmentVariable.js';
 import {
     deserializeEnvironmentVariableCollection,
     serializeEnvironmentVariableCollection
-} from '@vswork/platform/terminal/common/environmentVariableShared.js';
+} from '@/vs/platform/terminal/common/environmentVariableShared.js';
 
 suite('EnvironmentVariable - deserializeEnvironmentVariableCollection', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

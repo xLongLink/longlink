@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { bufferToStream, readableToBuffer, VSBuffer, VSBufferReadable } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ResourceMap, ResourceSet } from '@vswork/core/common/map.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { join } from '@vswork/core/common/path.js';
-import { isLinux, isMacintosh } from '@vswork/core/common/platform.js';
-import { basename, isEqual, isEqualAuthority, isEqualOrParent } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ITextResourcePropertiesService } from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IResourceEditorInput } from '@vswork/platform/editor/common/editor.js';
+import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { bufferToStream, readableToBuffer, VSBuffer, VSBufferReadable } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { Disposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ResourceMap, ResourceSet } from '@/vs/base/common/map.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { join } from '@/vs/base/common/path.js';
+import { isLinux, isMacintosh } from '@/vs/base/common/platform.js';
+import { basename, isEqual, isEqualAuthority, isEqualOrParent } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ITextResourcePropertiesService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
 import {
     FileChangesEvent,
     FileOperationEvent,
@@ -43,8 +43,8 @@ import {
     IWatchOptions,
     IWatchOptionsWithCorrelation,
     IWriteFileOptions
-} from '@vswork/platform/files/common/files.js';
-import { AbstractLoggerService, ILogger, LogLevel, NullLogger } from '@vswork/platform/log/common/log.js';
+} from '@/vs/platform/files/common/files.js';
+import { AbstractLoggerService, ILogger, LogLevel, NullLogger } from '@/vs/platform/log/common/log.js';
 import {
     IMarker,
     IMarkerChangeOptions,
@@ -52,12 +52,12 @@ import {
     IMarkerService,
     IResourceMarker,
     MarkerStatistics
-} from '@vswork/platform/markers/common/markers.js';
-import product from '@vswork/platform/product/common/product.js';
-import { IProgress, IProgressStep } from '@vswork/platform/progress/common/progress.js';
-import { InMemoryStorageService, WillSaveStateReason } from '@vswork/platform/storage/common/storage.js';
-import { TestWorkspace } from '@vswork/platform/tests/workspace/common/testWorkspace.js';
-import { toUserDataProfile } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
+} from '@/vs/platform/markers/common/markers.js';
+import product from '@/vs/platform/product/common/product.js';
+import { IProgress, IProgressStep } from '@/vs/platform/progress/common/progress.js';
+import { InMemoryStorageService, WillSaveStateReason } from '@/vs/platform/storage/common/storage.js';
+import { TestWorkspace } from '@web/editor/tests/platform/workspace/common/testWorkspace.js';
+import { toUserDataProfile } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 import {
     getWorkspaceScope,
     ISingleFolderWorkspaceIdentifier,
@@ -70,7 +70,7 @@ import {
     WorkbenchMode,
     WorkbenchState,
     Workspace
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 import {
     IWorkspaceTrustAuthorityMapping,
     IWorkspaceTrustEnablementService,
@@ -81,7 +81,7 @@ import {
     ResourceTrustRequestOptions,
     WorkspaceTrustRequestOptions,
     WorkspaceTrustUriResponse
-} from '@vswork/platform/workspace/common/workspaceTrust.js';
+} from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import { GroupIdentifier, IRevertOptions, ISaveOptions, SaveReason } from '@/vs/workbench/common/editor.js';
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
@@ -473,7 +473,7 @@ export class TestWorkingCopyFileService implements IWorkingCopyFileService {
     }
 }
 
-export { mock, type Ctor } from '@vswork/core/tests/common/mock.js';
+export { mock, type Ctor } from '@web/editor/tests/core/common/mock.js';
 
 export class TestExtensionService extends NullExtensionService {}
 

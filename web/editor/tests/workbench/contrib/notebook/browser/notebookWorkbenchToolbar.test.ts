@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { Action, IAction, Separator } from '@vswork/core/common/actions.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { Action, IAction, Separator } from '@/vs/base/common/actions.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import {
     workbenchCalculateActions,

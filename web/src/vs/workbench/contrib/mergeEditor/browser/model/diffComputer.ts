@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { assertFn, checkAdjacentItems } from '@vswork/core/common/assert.js';
-import { IReader } from '@vswork/core/common/observable.js';
-import { LineRange } from '@vswork/editor/common/core/ranges/lineRange.js';
-import { RangeMapping as DiffRangeMapping } from '@vswork/editor/common/diff/rangeMapping.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IEditorWorkerService } from '@vswork/editor/common/services/editorWorker.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { observableConfigValue } from '@vswork/platform/observable/common/platformObservableUtils.js';
+import { assertFn, checkAdjacentItems } from '@/vs/base/common/assert.js';
+import { IReader } from '@/vs/base/common/observable.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { RangeMapping as DiffRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { observableConfigValue } from '@/vs/platform/observable/common/platformObservableUtils.js';
 
 import { MergeEditorLineRange } from '@/vs/workbench/contrib/mergeEditor/browser/model/lineRange.js';
 import { DetailedLineRangeMapping, RangeMapping } from '@/vs/workbench/contrib/mergeEditor/browser/model/mapping.js';

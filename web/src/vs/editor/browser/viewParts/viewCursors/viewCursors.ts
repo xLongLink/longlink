@@ -4,11 +4,11 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/editor/browser/viewParts/viewCursors/viewCursors.css';
-import { getWindow, WindowIntervalTimer } from '@vswork/core/browser/dom.js';
-import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
-import { IntervalTimer, TimeoutTimer } from '@vswork/core/common/async.js';
-import { isHighContrast } from '@vswork/platform/theme/common/theme.js';
-import { registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
+import { getWindow, WindowIntervalTimer } from '@/vs/base/browser/dom.js';
+import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import { IntervalTimer, TimeoutTimer } from '@/vs/base/common/async.js';
+import { isHighContrast } from '@/vs/platform/theme/common/theme.js';
+import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
 
 import {
     EditorOption,

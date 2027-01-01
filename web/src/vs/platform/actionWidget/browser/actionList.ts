@@ -1,46 +1,46 @@
-import * as dom from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { renderMarkdown } from '@vswork/core/browser/markdownRenderer.js';
-import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { EventType as TouchEventType } from '@vswork/core/browser/touch.js';
-import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
-import { ActionViewItem } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { getAnchorRect, IAnchor, IContextViewCloseAnimation } from '@vswork/ui/base/contextview/contextview.js';
-import { HoverStyle, IHoverAction } from '@vswork/ui/base/hover/hover.js';
-import { HoverAction } from '@vswork/ui/base/hover/hoverWidget.js';
-import { KeybindingLabel } from '@vswork/ui/base/keybindingLabel/keybindingLabel.js';
-import { IListEvent, IListMouseEvent, IListRenderer, IListVirtualDelegate } from '@vswork/ui/base/list/list.js';
-import { IListAccessibilityProvider, List } from '@vswork/ui/base/list/listWidget.js';
-import { DomScrollableElement } from '@vswork/ui/base/scrollbar/scrollableElement.js';
-import { Switch } from '@vswork/ui/base/toggle/switch.js';
-import { IAction, SubmenuAction, toAction } from '@vswork/core/common/actions.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { renderMarkdown } from '@/vs/base/browser/markdownRenderer.js';
+import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { EventType as TouchEventType } from '@/vs/base/browser/touch.js';
+import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
+import { ActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
+import { getAnchorRect, IAnchor, IContextViewCloseAnimation } from '@/ui/base/contextview/contextview.js';
+import { HoverStyle, IHoverAction } from '@/ui/base/hover/hover.js';
+import { HoverAction } from '@/ui/base/hover/hoverWidget.js';
+import { KeybindingLabel } from '@/ui/base/keybindingLabel/keybindingLabel.js';
+import { IListEvent, IListMouseEvent, IListRenderer, IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { IListAccessibilityProvider, List } from '@/ui/base/list/listWidget.js';
+import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
+import { Switch } from '@/ui/base/toggle/switch.js';
+import { IAction, SubmenuAction, toAction } from '@/vs/base/common/actions.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
 /*---------------------------------------------------------------------------------------------
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { IMarkdownString, isMarkdownString, MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { AnchorPosition, layout as layoutAlongAxis, LayoutAnchorPosition } from '@vswork/core/common/layout.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { IMarkdownString, isMarkdownString, MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { AnchorPosition, layout as layoutAlongAxis, LayoutAnchorPosition } from '@/vs/base/common/layout.js';
 import {
     Disposable,
     DisposableStore,
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { IObservable } from '@vswork/core/common/observable.js';
-import { OS } from '@vswork/core/common/platform.js';
-import { ScrollbarVisibility } from '@vswork/core/common/scrollable.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
+} from '@/vs/base/common/lifecycle.js';
+import { IObservable } from '@/vs/base/common/observable.js';
+import { OS } from '@/vs/base/common/platform.js';
+import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
 import '@/vs/platform/actionWidget/browser/actionWidget.css';
-import { localize } from '@vswork/core/nls.js';
+import { localize } from '@/vs/nls.js';
 
 import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
 import { IHoverService } from '@/vs/platform/hover/browser/hover.js';

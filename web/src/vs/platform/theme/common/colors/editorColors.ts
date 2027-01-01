@@ -4,8 +4,8 @@
  *--------------------------------------------------------------------------------------------*/
 
 // Import the effects we need
-import { Color, RGBA } from '@vswork/core/common/color.js';
-import * as nls from '@vswork/core/nls.js';
+import { Color, RGBA } from '@/vs/base/common/color.js';
+import * as nls from '@/vs/nls.js';
 
 import { darken, lessProminent, lighten, opaque, registerColor, transparent } from '@/vs/platform/theme/common/colorUtils.js';
 // Import the colors we need

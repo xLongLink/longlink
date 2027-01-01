@@ -3,29 +3,29 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ThrottledDelayer } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { IMatch } from '@vswork/core/common/filters.js';
-import { IPreparedQuery, pieceToQuery, prepareQuery, scoreFuzzy2 } from '@vswork/core/common/fuzzyScorer.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { SymbolKind, SymbolKinds, SymbolTag } from '@vswork/editor/common/languages.js';
-import { getSelectionSearchString } from '@vswork/editor/contrib/find/browser/findController.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
+import { ThrottledDelayer } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IMatch } from '@/vs/base/common/filters.js';
+import { IPreparedQuery, pieceToQuery, prepareQuery, scoreFuzzy2 } from '@/vs/base/common/fuzzyScorer.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { SymbolKind, SymbolKinds, SymbolTag } from '@/vs/editor/common/languages.js';
+import { getSelectionSearchString } from '@/vs/editor/contrib/find/browser/findController.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 import {
     IPickerQuickAccessItem,
     PickerQuickAccessProvider,
     TriggerAction
-} from '@vswork/platform/quickinput/browser/pickerQuickAccess.js';
-import { IKeyMods, IQuickPickItemWithResource } from '@vswork/platform/quickinput/common/quickInput.js';
+} from '@/vs/platform/quickinput/browser/pickerQuickAccess.js';
+import { IKeyMods, IQuickPickItemWithResource } from '@/vs/platform/quickinput/common/quickInput.js';
 
 import { IWorkbenchEditorConfiguration } from '@/vs/workbench/common/editor.js';
 import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';

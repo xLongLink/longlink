@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 import '@/vs/editor/contrib/bracketMatching/browser/bracketMatching.css';
-import * as nls from '@vswork/core/nls.js';
-import { MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { registerColor } from '@vswork/platform/theme/common/colorRegistry.js';
-import { registerThemingParticipant, themeColorFromId } from '@vswork/platform/theme/common/themeService.js';
+import * as nls from '@/vs/nls.js';
+import { MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { registerColor } from '@/vs/platform/theme/common/colorRegistry.js';
+import { registerThemingParticipant, themeColorFromId } from '@/vs/platform/theme/common/themeService.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {

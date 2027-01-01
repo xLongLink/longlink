@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isWindows } from '@vswork/core/common/platform.js';
-import { localize } from '@vswork/core/nls.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import { localize } from '@/vs/nls.js';
 
 import { ISetting, ISettingsGroup } from '@/vs/workbench/services/preferences/common/preferences.js';
 

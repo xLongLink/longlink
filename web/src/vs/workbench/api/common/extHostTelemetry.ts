@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { mixin } from '@vswork/core/common/objects.js';
-import { localize } from '@vswork/core/nls.js';
-import { ExtensionIdentifier, IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogger, ILoggerService } from '@vswork/platform/log/common/log.js';
-import { ICommonProperties, TelemetryLevel } from '@vswork/platform/telemetry/common/telemetry.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { mixin } from '@/vs/base/common/objects.js';
+import { localize } from '@/vs/nls.js';
+import { ExtensionIdentifier, IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogger, ILoggerService } from '@/vs/platform/log/common/log.js';
+import { ICommonProperties, TelemetryLevel } from '@/vs/platform/telemetry/common/telemetry.js';
 import {
     cleanData,
     cleanRemoteAuthority,
     TelemetryLogGroup
-} from '@vswork/platform/telemetry/common/telemetryUtils.js';
+} from '@/vs/platform/telemetry/common/telemetryUtils.js';
 import type * as vscode from 'vscode';
 
 import { UIKind } from '@/vs/workbench/services/extensions/common/extensionHostProtocol.js';

@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Table } from '@vswork/ui/base/table/tableWidget.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import Severity from '@vswork/core/common/severity.js';
-import { localize } from '@vswork/core/nls.js';
-import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
+import { Table } from '@/ui/base/table/tableWidget.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import Severity from '@/vs/base/common/severity.js';
+import { localize } from '@/vs/nls.js';
+import { IQuickInputService, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
 
 interface IColumnResizeQuickPickItem extends IQuickPickItem {
     index: number;

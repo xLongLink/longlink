@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { isLinux } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@vswork/core/tests/common/utils.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { NullFileSystemProvider } from '@vswork/platform/tests/files/common/nullFileSystemProvider.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { isLinux } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@web/editor/tests/core/common/utils.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { NullFileSystemProvider } from '@web/editor/tests/platform/files/common/nullFileSystemProvider.js';
 
 import {
     IResourceDiffEditorInput,

@@ -5,21 +5,21 @@
 
 import assert from 'assert';
 
-import { addDisposableListener, isActiveElement } from '@vswork/core/browser/dom.js';
-import { EventType as TouchEventType } from '@vswork/core/browser/touch.js';
-import { getBaseLayerHoverDelegate, setBaseLayerHoverDelegate } from '@vswork/ui/base/hover/hoverDelegate2.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { SubmenuAction, toAction } from '@vswork/core/common/actions.js';
-import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Event as CommonEvent } from '@vswork/core/common/event.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { AnchorPosition } from '@vswork/core/common/layout.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { addDisposableListener, isActiveElement } from '@/vs/base/browser/dom.js';
+import { EventType as TouchEventType } from '@/vs/base/browser/touch.js';
+import { getBaseLayerHoverDelegate, setBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { SubmenuAction, toAction } from '@/vs/base/common/actions.js';
+import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Event as CommonEvent } from '@/vs/base/common/event.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { AnchorPosition } from '@/vs/base/common/layout.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import { spy } from 'sinon';
 
 import {

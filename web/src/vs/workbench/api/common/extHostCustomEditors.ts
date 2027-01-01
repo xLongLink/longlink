@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { CancellationError, isCancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { joinPath } from '@vswork/core/common/resources.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { IRange } from '@vswork/editor/common/core/range.js';
-import { ISelection } from '@vswork/editor/common/core/selection.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { CancellationError, isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { joinPath } from '@/vs/base/common/resources.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { ISelection } from '@/vs/editor/common/core/selection.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
 import type * as vscode from 'vscode';
 
 import { ICustomEditorOutlineSymbol } from '@/vs/workbench/contrib/customEditor/common/customEditor.js';

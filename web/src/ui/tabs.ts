@@ -1,9 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 
-import { html, type TemplateResult } from '@vswork/core/browser/lit.js';
-
 import { EditorElement } from '@/ui/element.js';
 import { navigationIndex } from '@/ui/navigation.js';
+import { html, type TemplateResult } from '@/vs/base/browser/lit.js';
 
 export interface Tab {
     label: string;

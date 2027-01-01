@@ -5,8 +5,8 @@
 
 import { deepStrictEqual, strictEqual, throws } from 'assert';
 
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import type { ITextureAtlasAllocator } from '@/vs/editor/browser/gpu/atlas/atlas.js';
 import { TextureAtlasShelfAllocator } from '@/vs/editor/browser/gpu/atlas/textureAtlasShelfAllocator.js';

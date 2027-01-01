@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
-import { getIEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { ICodeEditorViewState, IDiffEditorViewState } from '@vswork/editor/common/editorCommon.js';
-import { ICommandHandler } from '@vswork/platform/commands/common/commands.js';
-import { ContextKeyExpr, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IResourceEditorInput, ITextResourceEditorInput } from '@vswork/platform/editor/common/editor.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
+import { getIEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditorViewState, IDiffEditorViewState } from '@/vs/editor/common/editorCommon.js';
+import { ICommandHandler } from '@/vs/platform/commands/common/commands.js';
+import { ContextKeyExpr, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IResourceEditorInput, ITextResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
 
 import { IEditorPane, IUntitledTextResourceEditorInput, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';

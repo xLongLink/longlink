@@ -5,54 +5,54 @@
 
 import assert from 'assert';
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { VSDataTransfer } from '@vswork/core/common/dataTransfer.js';
-import { errorHandler, setUnexpectedErrorHandler } from '@vswork/core/common/errors.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { Position as EditorPosition, Position } from '@vswork/editor/common/core/position.js';
-import { Range as EditorRange } from '@vswork/editor/common/core/range.js';
-import { Selection } from '@vswork/editor/common/core/selection.js';
-import * as languages from '@vswork/editor/common/languages.js';
-import { EndOfLineSequence, ITextModel } from '@vswork/editor/common/model.js';
-import { IEditorWorkerService } from '@vswork/editor/common/services/editorWorker.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { LanguageFeaturesService } from '@vswork/editor/common/services/languageFeaturesService.js';
-import { getCodeActions } from '@vswork/editor/contrib/codeAction/browser/codeAction.js';
-import { CodeActionTriggerSource } from '@vswork/editor/contrib/codeAction/common/types.js';
-import { getCodeLensModel } from '@vswork/editor/contrib/codelens/browser/codelens.js';
-import { getColors } from '@vswork/editor/contrib/colorPicker/browser/color.js';
-import { OutlineModel } from '@vswork/editor/contrib/documentSymbols/browser/outlineModel.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { VSDataTransfer } from '@/vs/base/common/dataTransfer.js';
+import { errorHandler, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { Position as EditorPosition, Position } from '@/vs/editor/common/core/position.js';
+import { Range as EditorRange } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { EndOfLineSequence, ITextModel } from '@/vs/editor/common/model.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFeaturesService.js';
+import { getCodeActions } from '@/vs/editor/contrib/codeAction/browser/codeAction.js';
+import { CodeActionTriggerSource } from '@/vs/editor/contrib/codeAction/common/types.js';
+import { getCodeLensModel } from '@/vs/editor/contrib/codelens/browser/codelens.js';
+import { getColors } from '@/vs/editor/contrib/colorPicker/browser/color.js';
+import { OutlineModel } from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
 import {
     getDocumentFormattingEditsUntilResult,
     getDocumentRangeFormattingEditsUntilResult,
     getOnTypeFormattingEdits
-} from '@vswork/editor/contrib/format/browser/format.js';
+} from '@/vs/editor/contrib/format/browser/format.js';
 import {
     getDeclarationsAtPosition,
     getDefinitionsAtPosition,
     getImplementationsAtPosition,
     getReferencesAtPosition,
     getTypeDefinitionsAtPosition
-} from '@vswork/editor/contrib/gotoSymbol/browser/goToSymbol.js';
-import { getHoversPromise } from '@vswork/editor/contrib/hover/browser/getHover.js';
-import { getLinks } from '@vswork/editor/contrib/links/browser/getLinks.js';
-import { provideSignatureHelp } from '@vswork/editor/contrib/parameterHints/browser/provideSignatureHelp.js';
-import { rename } from '@vswork/editor/contrib/rename/browser/rename.js';
-import { provideSelectionRanges } from '@vswork/editor/contrib/smartSelect/browser/smartSelect.js';
-import { CompletionOptions, provideSuggestionItems } from '@vswork/editor/contrib/suggest/browser/suggest.js';
-import { getOccurrencesAtPosition } from '@vswork/editor/contrib/wordHighlighter/browser/wordHighlighter.js';
-import { createTextModel } from '@vswork/editor/tests/common/testTextModel.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { IMarkerService } from '@vswork/platform/markers/common/markers.js';
-import { MarkerService } from '@vswork/platform/markers/common/markerService.js';
-import { Progress } from '@vswork/platform/progress/common/progress.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/editor/contrib/gotoSymbol/browser/goToSymbol.js';
+import { getHoversPromise } from '@/vs/editor/contrib/hover/browser/getHover.js';
+import { getLinks } from '@/vs/editor/contrib/links/browser/getLinks.js';
+import { provideSignatureHelp } from '@/vs/editor/contrib/parameterHints/browser/provideSignatureHelp.js';
+import { rename } from '@/vs/editor/contrib/rename/browser/rename.js';
+import { provideSelectionRanges } from '@/vs/editor/contrib/smartSelect/browser/smartSelect.js';
+import { CompletionOptions, provideSuggestionItems } from '@/vs/editor/contrib/suggest/browser/suggest.js';
+import { getOccurrencesAtPosition } from '@/vs/editor/contrib/wordHighlighter/browser/wordHighlighter.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { IMarkerService } from '@/vs/platform/markers/common/markers.js';
+import { MarkerService } from '@/vs/platform/markers/common/markerService.js';
+import { Progress } from '@/vs/platform/progress/common/progress.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 import * as sinon from 'sinon';
 import type * as vscode from 'vscode';
 

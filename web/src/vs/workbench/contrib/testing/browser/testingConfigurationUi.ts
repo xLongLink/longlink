@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { groupBy } from '@vswork/core/common/arrays.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isDefined } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { ServicesAccessor } from '@vswork/editor/browser/editorExtensions.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
+import { groupBy } from '@/vs/base/common/arrays.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isDefined } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
 import {
     IQuickInputService,
     IQuickPickItem,
     IQuickPickItemButtonEvent,
     QuickPickInput
-} from '@vswork/platform/quickinput/common/quickInput.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
 
 import { testConfigurationGroupNames } from '@/vs/workbench/contrib/testing/common/constants.js';
 import { canUseProfileWithTest, ITestProfileService } from '@/vs/workbench/contrib/testing/common/testProfileService.js';

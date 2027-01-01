@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBufferReadableStream } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { isUNC } from '@vswork/core/common/extpath.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { posix, win32 } from '@vswork/core/common/path.js';
-import { isWindows, OperatingSystem } from '@vswork/core/common/platform.js';
-import { originalFSPath } from '@vswork/core/common/resources.js';
-import { isDefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { VSBufferReadableStream } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { isUNC } from '@/vs/base/common/extpath.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { posix, win32 } from '@/vs/base/common/path.js';
+import { isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
+import { originalFSPath } from '@/vs/base/common/resources.js';
+import { isDefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
 import {
     FileOperationError,
     FileOperationResult,
@@ -21,11 +21,11 @@ import {
     IFileService,
     IWriteFileOptions,
     toFileSystemProviderErrorCode
-} from '@vswork/platform/files/common/files.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { getWebviewContentMimeType } from '@vswork/platform/webview/common/mimeTypes.js';
+} from '@/vs/platform/files/common/files.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { getWebviewContentMimeType } from '@/vs/platform/webview/common/mimeTypes.js';
 
 enum Type {
     Success,

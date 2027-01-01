@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { MutableDisposable } from '@vswork/core/common/lifecycle.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { MutableDisposable } from '@/vs/base/common/lifecycle.js';
 
 import { AbstractMessageLogger, DEFAULT_LOG_LEVEL, ILogger, log, LogLevel } from '@/vs/platform/log/common/log.js';
 

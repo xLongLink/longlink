@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { DisposableStore, dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { getOrSet } from '@vswork/core/common/map.js';
-import { revive } from '@vswork/core/common/marshalling.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ITelemetryData, ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { DisposableStore, dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { getOrSet } from '@/vs/base/common/map.js';
+import { revive } from '@/vs/base/common/marshalling.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ITelemetryData, ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {

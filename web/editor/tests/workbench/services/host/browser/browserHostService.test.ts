@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IResourceEditorInput, ITextEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
+import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IResourceEditorInput, ITextEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
 
 import { EditorCloseContext, IEditorCloseEvent, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
 import { BrowserHostService } from '@/vs/workbench/services/host/browser/browserHostService.js';

@@ -3,31 +3,31 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction2,
     EditorContributionInstantiation,
     registerEditorContribution
-} from '@vswork/editor/browser/editorExtensions.js';
-import { IEditorContribution } from '@vswork/editor/common/editorCommon.js';
-import { EditorContextKeys } from '@vswork/editor/common/editorContextKeys.js';
-import { asCommandLink, InlayHintItem } from '@vswork/editor/contrib/inlayHints/browser/inlayHints.js';
-import { InlayHintsController } from '@vswork/editor/contrib/inlayHints/browser/inlayHintsController.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { asCommandLink, InlayHintItem } from '@/vs/editor/contrib/inlayHints/browser/inlayHints.js';
+import { InlayHintsController } from '@/vs/editor/contrib/inlayHints/browser/inlayHintsController.js';
 import {
     AccessibilitySignal,
     IAccessibilitySignalService
-} from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { Link } from '@vswork/platform/opener/browser/link.js';
+} from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { Link } from '@/vs/platform/opener/browser/link.js';
 
 export class InlayHintsAccessibility implements IEditorContribution {
     static readonly IsReading = new RawContextKey<boolean>('isReadingLineWithInlayHints', false, {

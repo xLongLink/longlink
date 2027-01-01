@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IObservable, IReader } from '@vswork/core/common/observable.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { IObservable, IReader } from '@/vs/base/common/observable.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export const ITreeSitterThemeService = createDecorator<ITreeSitterThemeService>('treeSitterThemeService');
 

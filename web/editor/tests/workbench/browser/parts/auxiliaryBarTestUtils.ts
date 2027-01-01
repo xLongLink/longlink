@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IActionViewItem } from '@vswork/ui/base/actionbar/actionbar.js';
-import { IBaseActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { IToolBarResponsiveBehaviorOptions } from '@vswork/ui/base/toolbar/toolbar.js';
-import { Action, IAction } from '@vswork/core/common/actions.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Event } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
+import { IActionViewItem } from '@/ui/base/actionbar/actionbar.js';
+import { IBaseActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
+import { IToolBarResponsiveBehaviorOptions } from '@/ui/base/toolbar/toolbar.js';
+import { Action, IAction } from '@/vs/base/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Event } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
 import {
     IMenuCreateOptions,
     IMenuService,
@@ -17,12 +17,12 @@ import {
     MenuItemAction,
     MenuRegistry,
     SubmenuItemAction
-} from '@vswork/platform/actions/common/actions.js';
-import { MenuService } from '@vswork/platform/actions/common/menuService.js';
-import { ContextKeyService } from '@vswork/platform/contextkey/browser/contextKeyService.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { MockKeybindingService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
+} from '@/vs/platform/actions/common/actions.js';
+import { MenuService } from '@/vs/platform/actions/common/menuService.js';
+import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { MockKeybindingService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 
 import { AuxiliaryBarPart } from '@/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarPart.js';
 import { IComposite } from '@/vs/workbench/common/composite.js';

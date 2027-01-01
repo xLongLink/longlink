@@ -3,4 +3,4 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-export * from '@vswork/platform/terminal/common/remoteTerminal.js';
+export * from '@/vs/platform/terminal/common/remoteTerminal.js';

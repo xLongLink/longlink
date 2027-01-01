@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { defaultGenerator } from '@vswork/core/common/idGenerator.js';
-import { equals } from '@vswork/core/common/objects.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { defaultGenerator } from '@/vs/base/common/idGenerator.js';
+import { equals } from '@/vs/base/common/objects.js';
 
 import { IFileQuery } from '@/vs/workbench/services/search/common/search.js';
 

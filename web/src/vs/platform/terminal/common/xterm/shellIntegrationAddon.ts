@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, dispose, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { removeAnsiEscapeCodesFromPrompt } from '@vswork/core/common/strings.js';
-import { isObject } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { removeAnsiEscapeCodesFromPrompt } from '@/vs/base/common/strings.js';
+import { isObject } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
 import type { ITerminalAddon, Terminal } from '@xterm/headless';
 
 import { ILogService } from '@/vs/platform/log/common/log.js';

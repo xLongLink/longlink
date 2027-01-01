@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { Event } from '@vswork/core/common/event.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { Event } from '@/vs/base/common/event.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { ActionWidgetService, IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
 import {

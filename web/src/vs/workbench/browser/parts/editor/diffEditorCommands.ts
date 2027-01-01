@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { KeyChord, KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { DiffEditorViewMode } from '@vswork/editor/common/config/editorOptions.js';
-import { EditorContextKeys } from '@vswork/editor/common/editorContextKeys.js';
-import { MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { KeybindingsRegistry, KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
+import { KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { DiffEditorViewMode } from '@/vs/editor/common/config/editorOptions.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { KeybindingsRegistry, KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 
 import {
     ActiveCompareEditorCanSwapContext,

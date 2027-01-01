@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { binarySearch, equals } from '@vswork/core/common/arrays.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedExternalError } from '@vswork/core/common/errors.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { LRUCache } from '@vswork/core/common/map.js';
-import { commonPrefixLength } from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
+import { binarySearch, equals } from '@/vs/base/common/arrays.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedExternalError } from '@/vs/base/common/errors.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { LRUCache } from '@/vs/base/common/map.js';
+import { commonPrefixLength } from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
 
 import { IPosition, Position } from '@/vs/editor/common/core/position.js';
 import { IRange, Range } from '@/vs/editor/common/core/range.js';

@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { JSONVisitor, setObjectProperty, visit } from '@vswork/core/common/json.js';
-import { Disposable, IReference } from '@vswork/core/common/lifecycle.js';
-import { isString } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { ISingleEditOperation } from '@vswork/editor/common/core/editOperation.js';
-import { IRange, Range } from '@vswork/editor/common/core/range.js';
-import { Selection } from '@vswork/editor/common/core/selection.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { ITextEditorModel } from '@vswork/editor/common/services/resolverService.js';
-import { ConfigurationTarget, IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { JSONVisitor, setObjectProperty, visit } from '@/vs/base/common/json.js';
+import { Disposable, IReference } from '@/vs/base/common/lifecycle.js';
+import { isString } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ITextEditorModel } from '@/vs/editor/common/services/resolverService.js';
+import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ConfigurationDefaultValueSource,
     ConfigurationScope,
@@ -25,9 +25,9 @@ import {
     IConfigurationRegistry,
     IRegisteredConfigurationPropertySchema,
     OVERRIDE_PROPERTY_REGEX
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { EditorModel } from '@/vs/workbench/common/editor/editorModel.js';
 import { FOLDER_SCOPES, WORKSPACE_SCOPES } from '@/vs/workbench/services/configuration/common/configuration.js';

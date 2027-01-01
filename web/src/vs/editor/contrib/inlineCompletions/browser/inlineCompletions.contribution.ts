@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { AccessibleViewRegistry } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
-import { registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { wrapInHotClass1 } from '@vswork/platform/observable/common/wrapInHotClass.js';
+import { AccessibleViewRegistry } from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
+import { registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { wrapInHotClass1 } from '@/vs/platform/observable/common/wrapInHotClass.js';
 
 import {
     EditorContributionInstantiation,

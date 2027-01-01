@@ -3,28 +3,28 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { HierarchicalKind } from '@vswork/core/common/hierarchicalKind.js';
-import { IJSONSchema, IJSONSchemaMap } from '@vswork/core/common/jsonSchema.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import * as nls from '@vswork/core/nls.js';
-import { editorConfigurationBaseNode } from '@vswork/editor/common/config/editorConfigurationSchema.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { HierarchicalKind } from '@/vs/base/common/hierarchicalKind.js';
+import { IJSONSchema, IJSONSchemaMap } from '@/vs/base/common/jsonSchema.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import * as nls from '@/vs/nls.js';
+import { editorConfigurationBaseNode } from '@/vs/editor/common/config/editorConfigurationSchema.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
 import {
     codeActionCommandId,
     refactorCommandId,
     sourceActionCommandId
-} from '@vswork/editor/contrib/codeAction/browser/codeAction.js';
-import { CodeActionKind } from '@vswork/editor/contrib/codeAction/common/types.js';
+} from '@/vs/editor/contrib/codeAction/browser/codeAction.js';
+import { CodeActionKind } from '@/vs/editor/contrib/codeAction/common/types.js';
 import {
     ConfigurationScope,
     Extensions,
     IConfigurationNode,
     IConfigurationPropertySchema,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 

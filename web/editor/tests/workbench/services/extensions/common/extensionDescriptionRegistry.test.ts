@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     ExtensionIdentifier,
     IExtensionDescription,
     TargetPlatform
-} from '@vswork/platform/extensions/common/extensions.js';
+} from '@/vs/platform/extensions/common/extensions.js';
 
 import {
     ExtensionDescriptionRegistry,

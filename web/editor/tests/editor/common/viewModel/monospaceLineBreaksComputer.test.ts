@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { EditorOptions, WrappingIndent } from '@/vs/editor/common/config/editorOptions.js';
 import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';

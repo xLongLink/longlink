@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getWindow } from '@vswork/core/browser/dom.js';
+import { getWindow } from '@/vs/base/browser/dom.js';
 import {
     ContextView,
     ContextViewDOMPosition,
     IContextViewProvider
-} from '@vswork/ui/base/contextview/contextview.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+} from '@/ui/base/contextview/contextview.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 
 import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
 import { IContextViewDelegate, IContextViewService, IOpenContextView } from '@/vs/platform/contextview/browser/contextView.js';

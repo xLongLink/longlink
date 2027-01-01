@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
+import { Event } from '@/vs/base/common/event.js';
 
 import { IGitHubAnonymousClient } from '@/vs/platform/github/common/anonymous/anonymous.js';
 import { IActionsClient } from '@/vs/platform/github/common/core/actions.js';

@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { $ } from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import '@vswork/editor/browser/viewParts/currentLineHighlight/currentLineHighlight.js';
-import '@vswork/editor/browser/widget/codeEditor/editor.css';
-import { ThemeTypeSelector } from '@vswork/platform/theme/common/theme.js';
-import { registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
+import { $ } from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import '@/vs/editor/browser/viewParts/currentLineHighlight/currentLineHighlight.js';
+import '@/vs/editor/browser/widget/codeEditor/editor.css';
+import { ThemeTypeSelector } from '@/vs/platform/theme/common/theme.js';
+import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
 
 import { ColorThemeData } from '@/vs/workbench/services/themes/common/colorThemeData.js';
 import type { IColorCustomizations } from '@/vs/workbench/services/themes/common/workbenchThemeService.js';

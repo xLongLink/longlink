@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { DisposableStore, dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { DisposableStore, dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {

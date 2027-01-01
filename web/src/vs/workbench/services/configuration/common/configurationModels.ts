@@ -3,28 +3,28 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { distinct } from '@vswork/core/common/arrays.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { equals } from '@vswork/core/common/objects.js';
-import { isBoolean } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { distinct } from '@/vs/base/common/arrays.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { equals } from '@/vs/base/common/objects.js';
+import { isBoolean } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
 import {
     IConfigurationChange,
     IConfigurationModel,
     IConfigurationOverrides,
     IConfigurationValue,
     toValuesTree
-} from '@vswork/platform/configuration/common/configuration.js';
+} from '@/vs/platform/configuration/common/configuration.js';
 import {
     Configuration as BaseConfiguration,
     ConfigurationModel,
     ConfigurationModelParser,
     ConfigurationParseOptions
-} from '@vswork/platform/configuration/common/configurationModels.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { Workspace } from '@vswork/platform/workspace/common/workspace.js';
-import { IStoredWorkspaceFolder } from '@vswork/platform/workspaces/common/workspaces.js';
+} from '@/vs/platform/configuration/common/configurationModels.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { Workspace } from '@/vs/platform/workspace/common/workspace.js';
+import { IStoredWorkspaceFolder } from '@/vs/platform/workspaces/common/workspaces.js';
 
 import { isLayoutOverridableSetting } from '@/vs/workbench/services/configuration/common/configuration.js';
 

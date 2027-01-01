@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { equals } from '@vswork/core/common/arrays.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { IIdentifiedSingleEditOperation } from '@vswork/editor/common/model.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IIdentifiedSingleEditOperation } from '@/vs/editor/common/model.js';
 
 import { MergeEditorLineRange } from '@/vs/workbench/contrib/mergeEditor/browser/model/lineRange.js';
 

@@ -4,8 +4,8 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/workbench/contrib/localHistory/browser/localHistoryCommands.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
 
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import { LocalHistoryFileSystemProvider } from '@/vs/workbench/contrib/localHistory/browser/localHistoryFileSystemProvider.js';

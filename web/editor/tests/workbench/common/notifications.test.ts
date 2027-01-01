@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { Action } from '@vswork/core/common/actions.js';
-import { timeout } from '@vswork/core/common/async.js';
-import { createErrorWithActions } from '@vswork/core/common/errorMessage.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { Action } from '@/vs/base/common/actions.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { createErrorWithActions } from '@/vs/base/common/errorMessage.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     INotification,
     NotificationPriority,
     NotificationsFilter,
     Severity
-} from '@vswork/platform/notification/common/notification.js';
-import { legacyExtensionLinkParsing } from '@vswork/platform/notification/common/notificationLegacy.js';
-import { NotificationText } from '@vswork/platform/notification/common/notificationMessage.js';
+} from '@/vs/platform/notification/common/notification.js';
+import { legacyExtensionLinkParsing } from '@/vs/platform/notification/common/notificationLegacy.js';
+import { NotificationText } from '@/vs/platform/notification/common/notificationMessage.js';
 
 import {
     INotificationChangeEvent,

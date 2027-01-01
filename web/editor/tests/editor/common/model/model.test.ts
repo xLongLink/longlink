@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { Disposable, DisposableStore, dispose } from '@vswork/core/common/lifecycle.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { Disposable, DisposableStore, dispose } from '@/vs/base/common/lifecycle.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { EditOperation } from '@/vs/editor/common/core/editOperation.js';
 import { Position } from '@/vs/editor/common/core/position.js';

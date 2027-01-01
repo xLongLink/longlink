@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { waitForState } from '@vswork/core/common/observable.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { TokenizationTextModelPart } from '@vswork/editor/common/model/tokens/tokenizationTextModelPart.js';
-import { TreeSitterSyntaxTokenBackend } from '@vswork/editor/common/model/tokens/treeSitter/treeSitterSyntaxTokenBackend.js';
-import { ITreeSitterLibraryService } from '@vswork/editor/common/services/treeSitter/treeSitterLibraryService.js';
-import { ITreeSitterThemeService } from '@vswork/editor/common/services/treeSitter/treeSitterThemeService.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
+import { waitForState } from '@/vs/base/common/observable.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { TokenizationTextModelPart } from '@/vs/editor/common/model/tokens/tokenizationTextModelPart.js';
+import { TreeSitterSyntaxTokenBackend } from '@/vs/editor/common/model/tokens/treeSitter/treeSitterSyntaxTokenBackend.js';
+import { ITreeSitterLibraryService } from '@/vs/editor/common/services/treeSitter/treeSitterLibraryService.js';
+import { ITreeSitterThemeService } from '@/vs/editor/common/services/treeSitter/treeSitterThemeService.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
 
 import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import { TreeSitterLibraryService } from '@/vs/workbench/services/treeSitter/browser/treeSitterLibraryService.js';

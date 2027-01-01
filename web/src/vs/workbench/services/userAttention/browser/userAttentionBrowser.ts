@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { autorun, derived, IObservable, observableFromEvent, observableValue } from '@vswork/core/common/observable.js';
-import { TotalTrueTimeObservable, wasTrueRecently } from '@vswork/core/common/observableInternal/experimental/time.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService, LogLevel } from '@vswork/platform/log/common/log.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { autorun, derived, IObservable, observableFromEvent, observableValue } from '@/vs/base/common/observable.js';
+import { TotalTrueTimeObservable, wasTrueRecently } from '@/vs/base/common/observableInternal/experimental/time.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService, LogLevel } from '@/vs/platform/log/common/log.js';
 
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import { IUserAttentionService } from '@/vs/workbench/services/userAttention/common/userAttentionService.js';

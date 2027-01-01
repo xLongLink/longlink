@@ -5,23 +5,23 @@
 
 import assert from 'assert';
 
-import { getWindow } from '@vswork/core/browser/dom.js';
-import { Gesture } from '@vswork/core/browser/touch.js';
-import type { IManagedHoverOptions } from '@vswork/ui/base/hover/hover.js';
-import { getBaseLayerHoverDelegate, setBaseLayerHoverDelegate } from '@vswork/ui/base/hover/hoverDelegate2.js';
-import { ensureCodeWindow, mainWindow } from '@vswork/core/browser/window.js';
-import { Action } from '@vswork/core/common/actions.js';
-import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { decodeBase64, VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { Event } from '@vswork/core/common/event.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { constObservable, derived, observableValue } from '@vswork/core/common/observable.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { isLinuxWebKit } from '@vswork/core/tests/browser/linuxWebKit.js';
-import { mock, upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IFileContent, IFileService } from '@vswork/platform/files/common/files.js';
+import { getWindow } from '@/vs/base/browser/dom.js';
+import { Gesture } from '@/vs/base/browser/touch.js';
+import type { IManagedHoverOptions } from '@/ui/base/hover/hover.js';
+import { getBaseLayerHoverDelegate, setBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
+import { ensureCodeWindow, mainWindow } from '@/vs/base/browser/window.js';
+import { Action } from '@/vs/base/common/actions.js';
+import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { decodeBase64, VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { Event } from '@/vs/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { constObservable, derived, observableValue } from '@/vs/base/common/observable.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { isLinuxWebKit } from '@web/editor/tests/core/browser/linuxWebKit.js';
+import { mock, upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IFileContent, IFileService } from '@/vs/platform/files/common/files.js';
 import sinon from 'sinon';
 
 import { createChatImageHoverContent } from '@/vs/workbench/browser/chatImagePreview.js';

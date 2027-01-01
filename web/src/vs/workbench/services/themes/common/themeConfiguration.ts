@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IJSONSchema } from '@vswork/core/common/jsonSchema.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import * as types from '@vswork/core/common/types.js';
-import * as nls from '@vswork/core/nls.js';
-import { ConfigurationTarget, IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { IJSONSchema } from '@/vs/base/common/jsonSchema.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import * as types from '@/vs/base/common/types.js';
+import * as nls from '@/vs/nls.js';
+import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ConfigurationScope,
     Extensions as ConfigurationExtensions,
     IConfigurationNode,
     IConfigurationPropertySchema,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { workbenchColorsSchemaId } from '@vswork/platform/theme/common/colorRegistry.js';
-import { sizeCustomizationsSchemaId } from '@vswork/platform/theme/common/sizeRegistry.js';
-import { SIZE_CUSTOMIZATIONS_SETTING } from '@vswork/platform/theme/common/sizeService.js';
-import { ColorScheme } from '@vswork/platform/theme/common/theme.js';
-import { tokenStylingSchemaId } from '@vswork/platform/theme/common/tokenClassificationRegistry.js';
-import { IColorScheme } from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { workbenchColorsSchemaId } from '@/vs/platform/theme/common/colorRegistry.js';
+import { sizeCustomizationsSchemaId } from '@/vs/platform/theme/common/sizeRegistry.js';
+import { SIZE_CUSTOMIZATIONS_SETTING } from '@/vs/platform/theme/common/sizeService.js';
+import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
+import { tokenStylingSchemaId } from '@/vs/platform/theme/common/tokenClassificationRegistry.js';
+import { IColorScheme } from '@/vs/platform/window/common/window.js';
 
 import { textmateColorGroupSchemaId, textmateColorsSchemaId } from '@/vs/workbench/services/themes/common/colorThemeSchema.js';
 import { IHostColorSchemeService } from '@/vs/workbench/services/themes/common/hostColorSchemeService.js';

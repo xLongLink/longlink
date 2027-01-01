@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { FastDomNode } from '@vswork/core/browser/fastDomNode.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
+import { FastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
 
 import { Position } from '@/vs/editor/common/core/position.js';
 import { IEditorAriaOptions } from '@/vs/editor/browser/editorBrowser.js';

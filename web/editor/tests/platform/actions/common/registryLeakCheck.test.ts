@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { OperatingSystem, OS } from '@vswork/core/common/platform.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { OperatingSystem, OS } from '@/vs/base/common/platform.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { isIMenuItem, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
 import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';

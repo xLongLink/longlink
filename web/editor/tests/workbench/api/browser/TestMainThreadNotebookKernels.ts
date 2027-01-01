@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import { MainThreadNotebookKernels } from '@/vs/workbench/api/browser/mainThreadNotebookKernels.js';
 import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';

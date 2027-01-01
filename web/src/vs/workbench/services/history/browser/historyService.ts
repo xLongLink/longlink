@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addDisposableListener, EventHelper, EventType, WindowIdleValue } from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { indexOfPath } from '@vswork/core/common/extpath.js';
-import { Disposable, DisposableMap, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IEditorOptions, IResourceEditorInput } from '@vswork/platform/editor/common/editor.js';
+import { addDisposableListener, EventHelper, EventType, WindowIdleValue } from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { indexOfPath } from '@/vs/base/common/extpath.js';
+import { Disposable, DisposableMap, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IEditorOptions, IResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
 import {
     FileChangesEvent,
     FileChangeType,
@@ -23,19 +23,19 @@ import {
     FileOperationEvent,
     FILES_EXCLUDE_CONFIG,
     IFileService
-} from '@vswork/platform/files/common/files.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService, LogLevel } from '@vswork/platform/log/common/log.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { withoutTrailingSeparator } from '@vswork/platform/workspace/common/folderLocations.js';
+} from '@/vs/platform/files/common/files.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService, LogLevel } from '@/vs/platform/log/common/log.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { withoutTrailingSeparator } from '@/vs/platform/workspace/common/folderLocations.js';
 import {
     IWorkspaceContextService,
     IWorkspaceFoldersChangeEvent,
     WorkbenchState
-} from '@vswork/platform/workspace/common/workspace.js';
-import { IWorkspacesService } from '@vswork/platform/workspaces/common/workspaces.js';
+} from '@/vs/platform/workspace/common/workspace.js';
+import { IWorkspacesService } from '@/vs/platform/workspaces/common/workspaces.js';
 
 import { EditorServiceImpl } from '@/vs/workbench/browser/parts/editor/editor.js';
 import {

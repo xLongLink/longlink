@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { FoldingRegion } from '@vswork/editor/contrib/folding/browser/foldingRanges.js';
-import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { ICommandMetadata } from '@vswork/platform/commands/common/commands.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { InputFocusedContextKey } from '@vswork/platform/contextkey/common/contextkeys.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { FoldingRegion } from '@/vs/editor/contrib/folding/browser/foldingRanges.js';
+import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { ICommandMetadata } from '@/vs/platform/commands/common/commands.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { InputFocusedContextKey } from '@/vs/platform/contextkey/common/contextkeys.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';

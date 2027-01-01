@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { WindowIntervalTimer } from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { isNonEmptyArray } from '@vswork/core/common/arrays.js';
-import { RunOnceScheduler, timeout } from '@vswork/core/common/async.js';
-import { canceled, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { FileAccess } from '@vswork/core/common/network.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IWebWorkerClient, logOnceWebWorkerWarning, Proxied } from '@vswork/core/common/worker/webWorker.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { WebWorkerDescriptor } from '@vswork/platform/webWorker/browser/webWorkerDescriptor.js';
-import { IWebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerService.js';
+import { WindowIntervalTimer } from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { isNonEmptyArray } from '@/vs/base/common/arrays.js';
+import { RunOnceScheduler, timeout } from '@/vs/base/common/async.js';
+import { canceled, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { FileAccess } from '@/vs/base/common/network.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IWebWorkerClient, logOnceWebWorkerWarning, Proxied } from '@/vs/base/common/worker/webWorker.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { WebWorkerDescriptor } from '@/vs/platform/webWorker/browser/webWorkerDescriptor.js';
+import { IWebWorkerService } from '@/vs/platform/webWorker/browser/webWorkerService.js';
 
 import { StringEdit } from '@/vs/editor/common/core/edits/stringEdit.js';
 import { Position } from '@/vs/editor/common/core/position.js';

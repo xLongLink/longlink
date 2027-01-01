@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CharCode } from '@vswork/core/common/charCode.js';
-import { UILabelProvider } from '@vswork/core/common/keybindingLabels.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
+import { UILabelProvider } from '@/vs/base/common/keybindingLabels.js';
 import {
     Chord,
     Keybinding,
@@ -12,7 +12,7 @@ import {
     ResolvedKeybinding,
     ScanCodeChord,
     SingleModifierChord
-} from '@vswork/core/common/keybindings.js';
+} from '@/vs/base/common/keybindings.js';
 import {
     IMMUTABLE_CODE_TO_KEY_CODE,
     KeyCode,
@@ -20,13 +20,13 @@ import {
     NATIVE_WINDOWS_KEY_CODE_TO_KEY_CODE,
     ScanCode,
     ScanCodeUtils
-} from '@vswork/core/common/keyCodes.js';
-import { OperatingSystem } from '@vswork/core/common/platform.js';
-import { BaseResolvedKeybinding } from '@vswork/platform/keybinding/common/baseResolvedKeybinding.js';
-import { IKeyboardEvent } from '@vswork/platform/keybinding/common/keybinding.js';
-import { toEmptyArrayIfContainsNull } from '@vswork/platform/keybinding/common/resolvedKeybindingItem.js';
-import { IWindowsKeyboardMapping } from '@vswork/platform/keyboardLayout/common/keyboardLayout.js';
-import { IKeyboardMapper } from '@vswork/platform/keyboardLayout/common/keyboardMapper.js';
+} from '@/vs/base/common/keyCodes.js';
+import { OperatingSystem } from '@/vs/base/common/platform.js';
+import { BaseResolvedKeybinding } from '@/vs/platform/keybinding/common/baseResolvedKeybinding.js';
+import { IKeyboardEvent } from '@/vs/platform/keybinding/common/keybinding.js';
+import { toEmptyArrayIfContainsNull } from '@/vs/platform/keybinding/common/resolvedKeybindingItem.js';
+import { IWindowsKeyboardMapping } from '@/vs/platform/keyboardLayout/common/keyboardLayout.js';
+import { IKeyboardMapper } from '@/vs/platform/keyboardLayout/common/keyboardMapper.js';
 
 const LOG = false;
 function log(str: string): void {

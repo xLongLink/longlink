@@ -4,10 +4,10 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { createCodeEditorServices } from '@vswork/editor/tests/browser/testCodeEditor.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { createCodeEditorServices } from '@web/editor/tests/editor/browser/testCodeEditor.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import { renderMarkdownDocument } from '@/vs/workbench/contrib/markdown/browser/markdownDocumentRenderer.js';
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';

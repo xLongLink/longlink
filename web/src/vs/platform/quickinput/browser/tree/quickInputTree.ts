@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IObjectTreeElement, ITreeNode } from '@vswork/ui/base/tree/tree.js';
-import { IMatch } from '@vswork/core/common/filters.js';
+import { IObjectTreeElement, ITreeNode } from '@/ui/base/tree/tree.js';
+import { IMatch } from '@/vs/base/common/filters.js';
 
 import { IQuickTreeItem } from '@/vs/platform/quickinput/common/quickInput.js';
 

@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Mimes } from '@vswork/core/common/mime.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
+import { Mimes } from '@/vs/base/common/mime.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
 
 import { EditorModel } from '@/vs/workbench/common/editor/editorModel.js';
 

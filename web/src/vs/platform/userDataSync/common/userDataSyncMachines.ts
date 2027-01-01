@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 import {
     isAndroid,
     isChrome,
@@ -15,10 +15,10 @@ import {
     Platform,
     platform,
     PlatformToString
-} from '@vswork/core/common/platform.js';
-import { escapeRegExpCharacters } from '@vswork/core/common/strings.js';
-import { isArrayOf } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
+} from '@/vs/base/common/platform.js';
+import { escapeRegExpCharacters } from '@/vs/base/common/strings.js';
+import { isArrayOf } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
 
 import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
 import { getServiceMachineId } from '@/vs/platform/externalServices/common/serviceMachineId.js';

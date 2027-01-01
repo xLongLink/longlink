@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as path from '@vswork/core/common/path.js';
-import { IProcessEnvironment, isMacintosh, isWindows, language } from '@vswork/core/common/platform.js';
-import { sanitizeProcessEnvironment } from '@vswork/core/common/processes.js';
-import { isString } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
+import * as path from '@/vs/base/common/path.js';
+import { IProcessEnvironment, isMacintosh, isWindows, language } from '@/vs/base/common/platform.js';
+import { sanitizeProcessEnvironment } from '@/vs/base/common/processes.js';
+import { isString } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import type { IConfigurationResolverService } from '@/vs/platform/configuration/common/configurationResolver.js';
 import { ILogService } from '@/vs/platform/log/common/log.js';

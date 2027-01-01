@@ -13,36 +13,36 @@ import {
     isAncestor,
     isAncestorOfActiveElement,
     isHTMLElement
-} from '@vswork/core/browser/dom.js';
-import { ISerializedNode } from '@vswork/ui/base/grid/gridview.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { distinct } from '@vswork/core/common/arrays.js';
-import { DeferredPromise } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableMap, DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { deepClone } from '@vswork/core/common/objects.js';
-import { DeepPartial } from '@vswork/core/common/types.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { localize } from '@vswork/core/nls.js';
+} from '@/vs/base/browser/dom.js';
+import { ISerializedNode } from '@/ui/base/grid/gridview.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { distinct } from '@/vs/base/common/arrays.js';
+import { DeferredPromise } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableMap, DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { deepClone } from '@/vs/base/common/objects.js';
+import { DeepPartial } from '@/vs/base/common/types.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { localize } from '@/vs/nls.js';
 import {
     ContextKeyValue,
     IContextKey,
     IContextKeyService,
     RawContextKey
-} from '@vswork/platform/contextkey/common/contextkey.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IModalEditorPartOptions } from '@vswork/platform/editor/common/editor.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IModalEditorPartOptions } from '@/vs/platform/editor/common/editor.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
 import {
     IStorageService,
     IStorageValueChangeEvent,
     StorageScope,
     StorageTarget
-} from '@vswork/platform/storage/common/storage.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/storage/common/storage.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { EditorPartModalVisibleContext } from '@/vs/workbench/common/contextkeys.js';
 import { EditorCloseContext, EditorsOrder, GroupIdentifier, IEditorPartOptions } from '@/vs/workbench/common/editor.js';

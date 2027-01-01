@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IPartsSplash } from '@vswork/platform/theme/common/themeService.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IPartsSplash } from '@/vs/platform/theme/common/themeService.js';
 
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import { PartsSplash } from '@/vs/workbench/contrib/splash/browser/partsSplash.js';

@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { parentOriginHash } from '@vswork/core/browser/iframe.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { parentOriginHash } from '@/vs/base/browser/iframe.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('parentOriginHash', () => {
     test('localhost 1', async () => {

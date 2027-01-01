@@ -3,50 +3,50 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/contrib/preferences/browser/media/keybindingsEditor.css';
-import * as DOM from '@vswork/core/browser/dom.js';
-import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
-import { IActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { HighlightedLabel } from '@vswork/ui/base/highlightedlabel/highlightedLabel.js';
-import type { IManagedHover } from '@vswork/ui/base/hover/hover.js';
-import { getDefaultHoverDelegate } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
-import { KeybindingLabel } from '@vswork/ui/base/keybindingLabel/keybindingLabel.js';
-import { IListContextMenuEvent } from '@vswork/ui/base/list/list.js';
-import { IListAccessibilityProvider } from '@vswork/ui/base/list/listWidget.js';
-import { ITableRenderer, ITableVirtualDelegate } from '@vswork/ui/base/table/table.js';
-import { ToggleActionViewItem } from '@vswork/ui/base/toggle/toggle.js';
-import { ToolBar } from '@vswork/ui/base/toolbar/toolbar.js';
-import { Action, IAction, Separator } from '@vswork/core/common/actions.js';
-import { Delayer } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { isIOS, OS } from '@vswork/core/common/platform.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isString } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { EditorExtensionsRegistry } from '@vswork/editor/browser/editorExtensions.js';
-import { CompletionItemKind } from '@vswork/editor/common/languages.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { isIMenuItem, MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService, IUserFriendlyKeybinding } from '@vswork/platform/keybinding/common/keybinding.js';
-import { WorkbenchTable } from '@vswork/platform/list/browser/listService.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
+import { IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
+import { HighlightedLabel } from '@/ui/base/highlightedlabel/highlightedLabel.js';
+import type { IManagedHover } from '@/ui/base/hover/hover.js';
+import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { KeybindingLabel } from '@/ui/base/keybindingLabel/keybindingLabel.js';
+import { IListContextMenuEvent } from '@/ui/base/list/list.js';
+import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
+import { ITableRenderer, ITableVirtualDelegate } from '@/ui/base/table/table.js';
+import { ToggleActionViewItem } from '@/ui/base/toggle/toggle.js';
+import { ToolBar } from '@/ui/base/toolbar/toolbar.js';
+import { Action, IAction, Separator } from '@/vs/base/common/actions.js';
+import { Delayer } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isIOS, OS } from '@/vs/base/common/platform.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isString } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { EditorExtensionsRegistry } from '@/vs/editor/browser/editorExtensions.js';
+import { CompletionItemKind } from '@/vs/editor/common/languages.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { isIMenuItem, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService, IUserFriendlyKeybinding } from '@/vs/platform/keybinding/common/keybinding.js';
+import { WorkbenchTable } from '@/vs/platform/list/browser/listService.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 import {
     defaultKeybindingLabelStyles,
     defaultToggleStyles,
     getInputBoxStyle
-} from '@vswork/platform/theme/browser/defaultStyles.js';
+} from '@/vs/platform/theme/browser/defaultStyles.js';
 import {
     asCssVariable,
     badgeBackground,
@@ -64,13 +64,13 @@ import {
     listInactiveSelectionForeground,
     registerColor,
     tableOddRowsBackgroundColor
-} from '@vswork/platform/theme/common/colorRegistry.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
 import {
     IColorTheme,
     ICssStyleCollector,
     IThemeService,
     registerThemingParticipant
-} from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/theme/common/themeService.js';
 
 import { registerNavigableContainer } from '@/vs/workbench/browser/actions/widgetNavigationCommands.js';
 import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';

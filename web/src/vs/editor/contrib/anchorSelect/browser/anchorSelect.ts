@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { alert } from '@vswork/ui/base/aria/aria.js';
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { KeyChord, KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
+import { alert } from '@/ui/base/aria/aria.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
 import '@/vs/editor/contrib/anchorSelect/browser/anchorSelect.css';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {

@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { EventHelper } from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { IDialogOptions } from '@vswork/ui/base/dialog/dialog.js';
-import { fromNow } from '@vswork/core/common/date.js';
-import { handleAsync } from '@vswork/core/common/errors.js';
-import { localize } from '@vswork/core/nls.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ResultKind } from '@vswork/platform/keybinding/common/keybindingResolver.js';
-import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
+import { EventHelper } from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { IDialogOptions } from '@/ui/base/dialog/dialog.js';
+import { fromNow } from '@/vs/base/common/date.js';
+import { handleAsync } from '@/vs/base/common/errors.js';
+import { localize } from '@/vs/nls.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
 import {
     defaultButtonStyles,
     defaultCheckboxStyles,
     defaultDialogStyles,
     defaultInputBoxStyles
-} from '@vswork/platform/theme/browser/defaultStyles.js';
+} from '@/vs/platform/theme/browser/defaultStyles.js';
 
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 

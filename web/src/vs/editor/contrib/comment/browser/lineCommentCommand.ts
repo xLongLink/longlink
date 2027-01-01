@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as strings from '@vswork/core/common/strings.js';
-import { Constants } from '@vswork/core/common/uint.js';
+import * as strings from '@/vs/base/common/strings.js';
+import { Constants } from '@/vs/base/common/uint.js';
 
 import { EditOperation, ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
 import { Position } from '@/vs/editor/common/core/position.js';

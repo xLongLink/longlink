@@ -3,29 +3,29 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import * as Objects from '@vswork/core/common/objects.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import * as Types from '@vswork/core/common/types.js';
-import * as nls from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
-import { showWithPinnedItems } from '@vswork/platform/quickinput/browser/quickPickPin.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import * as Objects from '@/vs/base/common/objects.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import * as Types from '@/vs/base/common/types.js';
+import * as nls from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
+import { showWithPinnedItems } from '@/vs/platform/quickinput/browser/quickPickPin.js';
 import {
     IQuickInputButton,
     IQuickInputService,
     IQuickPick,
     IQuickPickItem,
     QuickPickInput
-} from '@vswork/platform/quickinput/common/quickInput.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { IWorkspace, IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IWorkspace, IWorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
 
 import { createColorStyleElement, getColorClass } from '@/vs/workbench/contrib/terminal/browser/terminalIcon.js';
 import {

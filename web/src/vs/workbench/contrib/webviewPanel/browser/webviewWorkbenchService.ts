@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancelablePromise, createCancelablePromise, DeferredPromise } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { isCancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { combinedDisposable, Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { EditorActivation } from '@vswork/platform/editor/common/editor.js';
-import { createDecorator, IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { CancelablePromise, createCancelablePromise, DeferredPromise } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { combinedDisposable, Disposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { EditorActivation } from '@/vs/platform/editor/common/editor.js';
+import { createDecorator, IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { GroupIdentifier } from '@/vs/workbench/common/editor.js';
 import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';

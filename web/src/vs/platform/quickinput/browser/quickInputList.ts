@@ -3,43 +3,43 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as cssJs from '@vswork/core/browser/cssValue.js';
-import * as dom from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { AriaRole } from '@vswork/ui/base/aria/aria.js';
-import type { IHoverWidget, IManagedHoverTooltipMarkdownString } from '@vswork/ui/base/hover/hover.js';
-import { IHoverDelegate } from '@vswork/ui/base/hover/hoverDelegate.js';
-import { HoverPosition } from '@vswork/ui/base/hover/hoverWidget.js';
-import { IconLabel, IIconLabelValueOptions } from '@vswork/ui/base/iconLabel/iconLabel.js';
-import { KeybindingLabel } from '@vswork/ui/base/keybindingLabel/keybindingLabel.js';
-import { IListVirtualDelegate } from '@vswork/ui/base/list/list.js';
-import { IListAccessibilityProvider, IListStyles } from '@vswork/ui/base/list/listWidget.js';
-import { Checkbox, createToggleActionViewItemProvider, IToggleStyles } from '@vswork/ui/base/toggle/toggle.js';
-import { ToolBar } from '@vswork/ui/base/toolbar/toolbar.js';
-import { RenderIndentGuides } from '@vswork/ui/base/tree/abstractTree.js';
-import { IObjectTreeElement, ITreeNode, ITreeRenderer, TreeVisibility } from '@vswork/ui/base/tree/tree.js';
-import { equals } from '@vswork/core/common/arrays.js';
-import { asPromise, disposableTimeout, ThrottledDelayer } from '@vswork/core/common/async.js';
-import { compareAnything } from '@vswork/core/common/comparers.js';
-import { memoize } from '@vswork/core/common/decorators.js';
-import { isCancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event, EventBufferer, IValueWithChangeEvent } from '@vswork/core/common/event.js';
-import { IMatch } from '@vswork/core/common/filters.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
+import * as cssJs from '@/vs/base/browser/cssValue.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { AriaRole } from '@/ui/base/aria/aria.js';
+import type { IHoverWidget, IManagedHoverTooltipMarkdownString } from '@/ui/base/hover/hover.js';
+import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
+import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
+import { IconLabel, IIconLabelValueOptions } from '@/ui/base/iconLabel/iconLabel.js';
+import { KeybindingLabel } from '@/ui/base/keybindingLabel/keybindingLabel.js';
+import { IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { IListAccessibilityProvider, IListStyles } from '@/ui/base/list/listWidget.js';
+import { Checkbox, createToggleActionViewItemProvider, IToggleStyles } from '@/ui/base/toggle/toggle.js';
+import { ToolBar } from '@/ui/base/toolbar/toolbar.js';
+import { RenderIndentGuides } from '@/ui/base/tree/abstractTree.js';
+import { IObjectTreeElement, ITreeNode, ITreeRenderer, TreeVisibility } from '@/ui/base/tree/tree.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { asPromise, disposableTimeout, ThrottledDelayer } from '@/vs/base/common/async.js';
+import { compareAnything } from '@/vs/base/common/comparers.js';
+import { memoize } from '@/vs/base/common/decorators.js';
+import { isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event, EventBufferer, IValueWithChangeEvent } from '@/vs/base/common/event.js';
+import { IMatch } from '@/vs/base/common/filters.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
 import {
     getCodiconAriaLabel,
     IParsedLabelWithIcons,
     matchesFuzzyIconAware,
     parseLabelWithIcons
-} from '@vswork/core/common/iconLabels.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { Lazy } from '@vswork/core/common/lazy.js';
-import { Disposable, DisposableStore, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { observableValue, observableValueOpts, transaction } from '@vswork/core/common/observable.js';
-import { OS } from '@vswork/core/common/platform.js';
-import { escape, ltrim } from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
+} from '@/vs/base/common/iconLabels.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
+import { Disposable, DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { observableValue, observableValueOpts, transaction } from '@/vs/base/common/observable.js';
+import { OS } from '@/vs/base/common/platform.js';
+import { escape, ltrim } from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
 
 import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
 import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';

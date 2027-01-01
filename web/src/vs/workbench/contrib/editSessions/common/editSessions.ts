@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { decodeBase64, VSBuffer } from '@vswork/core/common/buffer.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Event } from '@vswork/core/common/event.js';
-import { StringSHA1 } from '@vswork/core/common/hash.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { ILocalizedString } from '@vswork/platform/action/common/action.js';
-import { RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
-import { IResourceRefHandle } from '@vswork/platform/userDataSync/common/userDataSync.js';
+import { decodeBase64, VSBuffer } from '@/vs/base/common/buffer.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Event } from '@/vs/base/common/event.js';
+import { StringSHA1 } from '@/vs/base/common/hash.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { ILocalizedString } from '@/vs/platform/action/common/action.js';
+import { RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
+import { IResourceRefHandle } from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 import { EditSessionsStoreClient } from '@/vs/workbench/contrib/editSessions/common/editSessionsStorageClient.js';
 

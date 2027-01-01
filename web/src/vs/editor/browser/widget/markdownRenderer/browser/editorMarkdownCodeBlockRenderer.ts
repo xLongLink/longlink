@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isHTMLElement } from '@vswork/core/browser/dom.js';
-import { createTrustedTypesPolicy } from '@vswork/core/browser/trustedTypes.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { isHTMLElement } from '@/vs/base/browser/dom.js';
+import { createTrustedTypesPolicy } from '@/vs/base/browser/trustedTypes.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     IMarkdownCodeBlockRenderer,
     IMarkdownRendererExtraOptions
-} from '@vswork/platform/markdown/browser/markdownRenderer.js';
+} from '@/vs/platform/markdown/browser/markdownRenderer.js';
 
 import { EditorOption, IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
 import { BareFontInfo } from '@/vs/editor/common/config/fontInfo.js';

@@ -6,18 +6,18 @@
 import assert from 'assert';
 import * as fs from 'fs';
 
-import { importAMDNodeModule } from '@vswork/core/amdX.js';
-import { asPromise } from '@vswork/core/common/async.js';
+import { importAMDNodeModule } from '@/vs/amdX.js';
+import { asPromise } from '@/vs/base/common/async.js';
 import {
     newWriteableBufferStream,
     streamToBufferReadableStream,
     VSBuffer,
     VSBufferReadableStream
-} from '@vswork/core/common/buffer.js';
-import { FileAccess } from '@vswork/core/common/network.js';
-import * as streams from '@vswork/core/common/stream.js';
-import { splitLines } from '@vswork/core/common/strings.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+} from '@/vs/base/common/buffer.js';
+import { FileAccess } from '@/vs/base/common/network.js';
+import * as streams from '@/vs/base/common/stream.js';
+import { splitLines } from '@/vs/base/common/strings.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import * as encoding from '@/vs/workbench/services/textfile/common/encoding.js';
 

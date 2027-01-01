@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { h } from '@vswork/core/browser/dom.js';
-import type { IManagedHover, IManagedHoverTooltipMarkdownString } from '@vswork/ui/base/hover/hover.js';
-import { getDefaultHoverDelegate } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
-import { safeIntl } from '@vswork/core/common/date.js';
-import { handleAsync } from '@vswork/core/common/errors.js';
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { Lazy } from '@vswork/core/common/lazy.js';
-import { Disposable, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { autorun, ITransaction, observableValue } from '@vswork/core/common/observable.js';
-import { hasKey, isDefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+import { h } from '@/vs/base/browser/dom.js';
+import type { IManagedHover, IManagedHoverTooltipMarkdownString } from '@/ui/base/hover/hover.js';
+import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { safeIntl } from '@/vs/base/common/date.js';
+import { handleAsync } from '@/vs/base/common/errors.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
+import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { autorun, ITransaction, observableValue } from '@/vs/base/common/observable.js';
+import { hasKey, isDefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import {
     ExplorerExtensions,

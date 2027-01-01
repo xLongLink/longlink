@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise, timeout } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { extUri } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IResolvedFolderLocation } from '@vswork/platform/workspace/common/folderLocations.js';
-import { UNKNOWN_EMPTY_WINDOW_WORKSPACE, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
+import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { extUri } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IResolvedFolderLocation } from '@/vs/platform/workspace/common/folderLocations.js';
+import { UNKNOWN_EMPTY_WINDOW_WORKSPACE, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
 
 import { DidEnterWorkspaceEvent } from '@/vs/workbench/services/workspaces/browser/abstractWorkspaceEditingService.js';
 import { BrowserWorkspaceEditingService } from '@/vs/workbench/services/workspaces/browser/workspaceEditingService.js';

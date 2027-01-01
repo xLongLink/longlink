@@ -3,30 +3,30 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import * as aria from '@vswork/ui/base/aria/aria.js';
-import { getBaseLayerHoverDelegate } from '@vswork/ui/base/hover/hoverDelegate2.js';
-import { renderIcon } from '@vswork/ui/base/iconLabel/iconLabels.js';
-import { IListRenderer, IListVirtualDelegate } from '@vswork/ui/base/list/list.js';
-import { List } from '@vswork/ui/base/list/listWidget.js';
-import * as arrays from '@vswork/core/common/arrays.js';
-import { DeferredPromise, raceCancellation } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import { assertType, isDefined } from '@vswork/core/common/types.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import * as aria from '@/ui/base/aria/aria.js';
+import { getBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
+import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
+import { IListRenderer, IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { List } from '@/ui/base/list/listWidget.js';
+import * as arrays from '@/vs/base/common/arrays.js';
+import { DeferredPromise, raceCancellation } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { assertType, isDefined } from '@/vs/base/common/types.js';
 import '@/vs/editor/contrib/rename/browser/renameWidget.css';
-import { HoverStyle } from '@vswork/ui/base/hover/hover.js';
-import * as nls from '@vswork/core/nls.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { getListStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
+import { HoverStyle } from '@/ui/base/hover/hover.js';
+import * as nls from '@/vs/nls.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { getListStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 import {
     editorWidgetBackground,
     inputBackground,
@@ -36,8 +36,8 @@ import {
     quickInputListFocusForeground,
     widgetBorder,
     widgetShadow
-} from '@vswork/platform/theme/common/colorRegistry.js';
-import { IColorTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { IColorTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import * as domFontInfo from '@/vs/editor/browser/config/domFontInfo.js';
 import {

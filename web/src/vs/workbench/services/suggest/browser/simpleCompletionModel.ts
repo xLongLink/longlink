@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { quickSelect } from '@vswork/core/common/arrays.js';
-import { CharCode } from '@vswork/core/common/charCode.js';
+import { quickSelect } from '@/vs/base/common/arrays.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
 import {
     FuzzyScore,
     fuzzyScore,
     fuzzyScoreGracefulAggressive,
     FuzzyScoreOptions,
     FuzzyScorer
-} from '@vswork/core/common/filters.js';
+} from '@/vs/base/common/filters.js';
 
 import { SimpleCompletionItem } from '@/vs/workbench/services/suggest/browser/simpleCompletionItem.js';
 

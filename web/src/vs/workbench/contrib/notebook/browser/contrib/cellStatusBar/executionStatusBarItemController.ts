@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { disposableTimeout, RunOnceScheduler } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { Disposable, dispose, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { language } from '@vswork/core/common/platform.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { themeColorFromId } from '@vswork/platform/theme/common/themeService.js';
+import { disposableTimeout, RunOnceScheduler } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { Disposable, dispose, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { language } from '@/vs/base/common/platform.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { themeColorFromId } from '@/vs/platform/theme/common/themeService.js';
 
 import {
     CellStatusbarAlignment,

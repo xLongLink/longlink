@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { handleAsync } from '@vswork/core/common/errors.js';
-import Severity from '@vswork/core/common/severity.js';
-import { localize } from '@vswork/core/nls.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { handleAsync } from '@/vs/base/common/errors.js';
+import Severity from '@/vs/base/common/severity.js';
+import { localize } from '@/vs/nls.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 import {
     EnvironmentVariableScope,
     IExtensionOwnedEnvironmentVariableMutator,
     IMergedEnvironmentVariableCollection,
     IMergedEnvironmentVariableCollectionDiff
-} from '@vswork/platform/terminal/common/environmentVariable.js';
+} from '@/vs/platform/terminal/common/environmentVariable.js';
 
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { IEnvironmentVariableInfo } from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';

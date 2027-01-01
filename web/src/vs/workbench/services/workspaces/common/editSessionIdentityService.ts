@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { insert } from '@vswork/core/common/arrays.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { insert } from '@/vs/base/common/arrays.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import {
     EditSessionIdentityMatch,
     IEditSessionIdentityCreateParticipant,
     IEditSessionIdentityProvider,
     IEditSessionIdentityService
-} from '@vswork/platform/workspace/common/editSessions.js';
-import { IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/editSessions.js';
+import { IWorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 

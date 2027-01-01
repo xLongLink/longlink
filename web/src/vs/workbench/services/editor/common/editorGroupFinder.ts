@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { EditorActivation, resolveModalEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { EditorActivation, resolveModalEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import {
     EditorInputCapabilities,

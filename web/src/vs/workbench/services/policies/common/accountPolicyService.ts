@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { asGitHubAccount, IPolicyData } from '@vswork/core/common/defaultAccount.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { equals } from '@vswork/core/common/objects.js';
-import { ManagedSettingsData, ManagedSettingValue } from '@vswork/core/common/policy.js';
-import { localize } from '@vswork/core/nls.js';
-import { RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IDefaultAccountService } from '@vswork/platform/defaultAccount/common/defaultAccount.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { asGitHubAccount, IPolicyData } from '@/vs/base/common/defaultAccount.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { equals } from '@/vs/base/common/objects.js';
+import { ManagedSettingsData, ManagedSettingValue } from '@/vs/base/common/policy.js';
+import { localize } from '@/vs/nls.js';
+import { RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IDefaultAccountService } from '@/vs/platform/defaultAccount/common/defaultAccount.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import {
     collectManagedSettingsDefinitions,
     COPILOT_ALLOWED_HARNESSES_KEY,
@@ -29,12 +29,12 @@ import {
     parseAllowedHarnesses,
     pickManagedSettings,
     projectManagedSettings
-} from '@vswork/platform/policy/common/copilotManagedSettings.js';
+} from '@/vs/platform/policy/common/copilotManagedSettings.js';
 import {
     IManagedSettingsFreshness,
     isManagedSettingsFreshnessBlocking,
     ManagedSettingsFreshnessState
-} from '@vswork/platform/policy/common/managedSettingsFreshness.js';
+} from '@/vs/platform/policy/common/managedSettingsFreshness.js';
 import {
     AbstractPolicyService,
     getRestrictedPolicyValue,
@@ -42,7 +42,7 @@ import {
     PolicyDefinition,
     PolicyValue,
     PolicyValueSource
-} from '@vswork/platform/policy/common/policy.js';
+} from '@/vs/platform/policy/common/policy.js';
 
 /**
  * Policy name (declared by `chat.approvedAccountOrganizations`) holding the list of

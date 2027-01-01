@@ -4,32 +4,32 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/workbench/browser/parts/editor/media/editorquickaccess.css';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
 import {
     compareItemsByFuzzyScore,
     FuzzyScorerCache,
     prepareQuery,
     scoreItemFuzzy
-} from '@vswork/core/common/fuzzyScorer.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { getIconClasses } from '@vswork/editor/common/services/getIconClasses.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
+} from '@/vs/base/common/fuzzyScorer.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { getIconClasses } from '@/vs/editor/common/services/getIconClasses.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
 import {
     IPickerQuickAccessItem,
     PickerQuickAccessProvider,
     TriggerAction
-} from '@vswork/platform/quickinput/browser/pickerQuickAccess.js';
+} from '@/vs/platform/quickinput/browser/pickerQuickAccess.js';
 import {
     IQuickPick,
     IQuickPickItemWithResource,
     IQuickPickSeparator,
     quickPickItemScorerAccessor
-} from '@vswork/platform/quickinput/common/quickInput.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
 
 import {
     EditorResourceAccessor,

@@ -3,36 +3,36 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { isCancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, DisposableMap, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { revive } from '@vswork/core/common/marshalling.js';
-import { isNative } from '@vswork/core/common/platform.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { AuthInfo, Credentials, IRequestService } from '@vswork/platform/request/common/request.js';
-import { ICanonicalUriService } from '@vswork/platform/workspace/common/canonicalUri.js';
-import { IEditSessionIdentityService } from '@vswork/platform/workspace/common/editSessions.js';
-import { IWorkspaceFolderLocationService } from '@vswork/platform/workspace/common/folderLocations.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, DisposableMap, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { revive } from '@/vs/base/common/marshalling.js';
+import { isNative } from '@/vs/base/common/platform.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { AuthInfo, Credentials, IRequestService } from '@/vs/platform/request/common/request.js';
+import { ICanonicalUriService } from '@/vs/platform/workspace/common/canonicalUri.js';
+import { IEditSessionIdentityService } from '@/vs/platform/workspace/common/editSessions.js';
+import { IWorkspaceFolderLocationService } from '@/vs/platform/workspace/common/folderLocations.js';
 import {
     isUntitledWorkspace,
     IWorkspace,
     IWorkspaceContextService,
     WorkbenchMode,
     WorkspaceFolder
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 import {
     IWorkspaceTrustManagementService,
     IWorkspaceTrustRequestService,
     ResourceTrustRequestOptions,
     WorkspaceTrustRequestOptions
-} from '@vswork/platform/workspace/common/workspaceTrust.js';
+} from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import { EditorResourceAccessor, SaveReason, SideBySideEditor } from '@/vs/workbench/common/editor.js';
 import { IEditorService, ISaveEditorsResult } from '@/vs/workbench/services/editor/common/editorService.js';

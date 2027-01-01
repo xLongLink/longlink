@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Barrier } from '@vswork/core/common/async.js';
-import * as errors from '@vswork/core/common/errors.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ExtensionIdentifier, ExtensionIdentifierMap } from '@vswork/platform/extensions/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { Barrier } from '@/vs/base/common/async.js';
+import * as errors from '@/vs/base/common/errors.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ExtensionIdentifier, ExtensionIdentifierMap } from '@/vs/platform/extensions/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
 import { ExtensionDescriptionRegistry } from '@/vs/workbench/services/extensions/common/extensionDescriptionRegistry.js';

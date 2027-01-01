@@ -3,33 +3,33 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Promises } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import * as nls from '@vswork/core/nls.js';
-import { Action2, MenuId, MenuRegistry, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
+import { Promises } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import * as nls from '@/vs/nls.js';
+import { Action2, MenuId, MenuRegistry, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
 import {
     ContextKeyExpr,
     IContextKey,
     IContextKeyService,
     RawContextKey
-} from '@vswork/platform/contextkey/common/contextkey.js';
-import { IsWebContext } from '@vswork/platform/contextkey/common/contextkeys.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { IUpdateService, State as UpdateState, StateType } from '@vswork/platform/update/common/update.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { IsWebContext } from '@/vs/platform/contextkey/common/contextkeys.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { IUpdateService, State as UpdateState, StateType } from '@/vs/platform/update/common/update.js';
 import {
     IUserDataSyncEnablementService,
     IUserDataSyncService,
     IUserDataSyncStoreManagementService,
     SyncStatus,
     UserDataSyncStoreType
-} from '@vswork/platform/userDataSync/common/userDataSync.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { IActivityService, IBadge, NumberBadge, ProgressBadge } from '@/vs/workbench/services/activity/common/activity.js';

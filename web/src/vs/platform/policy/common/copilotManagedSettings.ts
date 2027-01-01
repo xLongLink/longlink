@@ -3,29 +3,29 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { IPolicyData } from '@vswork/core/common/defaultAccount.js';
-import { Event } from '@vswork/core/common/event.js';
-import { parse, ParseError } from '@vswork/core/common/json.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { IPolicyData } from '@/vs/base/common/defaultAccount.js';
+import { Event } from '@/vs/base/common/event.js';
+import { parse, ParseError } from '@/vs/base/common/json.js';
 import {
     ExtraKnownMarketplacesConfigDict,
     extraKnownMarketplacesToConfigDict,
     IExtraKnownMarketplaceEntry
-} from '@vswork/core/common/managedSettings.js';
+} from '@/vs/base/common/managedSettings.js';
 import {
     IManagedSettingPolicyDefinition,
     IManagedSettingsPolicyDefinitions,
     ManagedSettingsData,
     ManagedSettingValue
-} from '@vswork/core/common/policy.js';
-import { isEmptyObject, isObject, isString } from '@vswork/core/common/types.js';
+} from '@/vs/base/common/policy.js';
+import { isEmptyObject, isObject, isString } from '@/vs/base/common/types.js';
 
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import { PolicyDefinition } from '@/vs/platform/policy/common/policy.js';
 
-export type { ManagedSettingsData } from '@vswork/core/common/policy.js';
+export type { ManagedSettingsData } from '@/vs/base/common/policy.js';
 
 export type RawManagedSettingsData = Readonly<Record<string, unknown>>;
 

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as strings from '@vswork/core/common/strings.js';
+import * as strings from '@/vs/base/common/strings.js';
 
 import { Range } from '@/vs/editor/common/core/range.js';
 import * as stringBuilder from '@/vs/editor/common/core/stringBuilder.js';

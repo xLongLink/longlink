@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { localize } from '@vswork/core/nls.js';
-import { MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
-import { IsMacNativeContext } from '@vswork/platform/contextkey/common/contextkeys.js';
+import { localize } from '@/vs/nls.js';
+import { MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { IsMacNativeContext } from '@/vs/platform/contextkey/common/contextkeys.js';
 
 MenuRegistry.appendMenuItem(MenuId.MenubarMainMenu, {
     submenu: MenuId.MenubarFileMenu,

@@ -5,26 +5,26 @@
 
 import '@/vs/workbench/browser/parts/sidebar/media/sidebarpart.css';
 import '@/vs/workbench/browser/parts/sidebar/sidebarActions.js';
-import { ActionsOrientation } from '@vswork/ui/base/actionbar/actionbar.js';
-import { AnchorAlignment } from '@vswork/ui/base/contextview/contextview.js';
-import { LayoutPriority } from '@vswork/ui/base/grid/grid.js';
-import { HoverPosition } from '@vswork/ui/base/hover/hoverWidget.js';
-import { IBoundarySashes } from '@vswork/ui/base/sash/sash.js';
-import { Separator } from '@vswork/core/common/actions.js';
-import { MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { localize2 } from '@vswork/core/nls.js';
-import { Action2, IMenuService, MenuId, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { contrastBorder } from '@vswork/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
+import { AnchorAlignment } from '@/ui/base/contextview/contextview.js';
+import { LayoutPriority } from '@/ui/base/grid/grid.js';
+import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
+import { IBoundarySashes } from '@/ui/base/sash/sash.js';
+import { Separator } from '@/vs/base/common/actions.js';
+import { MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { localize2 } from '@/vs/nls.js';
+import { Action2, IMenuService, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { contrastBorder } from '@/vs/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { ActiveViewletContext, SidebarFocusContext } from '@/vs/workbench/common/contextkeys.js';
 import {

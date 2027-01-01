@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { IDiffEditorModel } from '@vswork/editor/common/editorCommon.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { IDiffEditorModel } from '@/vs/editor/common/editorCommon.js';
 
 import { DiffEditorModel } from '@/vs/workbench/common/editor/diffEditorModel.js';
 import { BaseTextEditorModel } from '@/vs/workbench/common/editor/textEditorModel.js';

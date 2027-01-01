@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { distinct } from '@vswork/core/common/arrays.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { equals } from '@vswork/core/common/objects.js';
-import Severity from '@vswork/core/common/severity.js';
-import { isBoolean, Mutable } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { IStorageChangeEvent } from '@vswork/core/parts/storage/common/storage.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+import { distinct } from '@/vs/base/common/arrays.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { equals } from '@/vs/base/common/objects.js';
+import Severity from '@/vs/base/common/severity.js';
+import { isBoolean, Mutable } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { IStorageChangeEvent } from '@/vs/base/parts/storage/common/storage.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {

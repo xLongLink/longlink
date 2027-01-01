@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { assertFn, checkAdjacentItems } from '@vswork/core/common/assert.js';
-import { CharCode } from '@vswork/core/common/charCode.js';
-import { IDiffChange, IDiffResult, ISequence, LcsDiff } from '@vswork/core/common/diff/diff.js';
-import * as strings from '@vswork/core/common/strings.js';
+import { assertFn, checkAdjacentItems } from '@/vs/base/common/assert.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
+import { IDiffChange, IDiffResult, ISequence, LcsDiff } from '@/vs/base/common/diff/diff.js';
+import * as strings from '@/vs/base/common/strings.js';
 
 import { Range } from '@/vs/editor/common/core/range.js';
 import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';

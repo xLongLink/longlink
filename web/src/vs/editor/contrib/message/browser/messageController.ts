@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { renderMarkdown } from '@vswork/core/browser/markdownRenderer.js';
-import { alert } from '@vswork/ui/base/aria/aria.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IMarkdownString, isMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { DisposableStore, IDisposable, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { renderMarkdown } from '@/vs/base/browser/markdownRenderer.js';
+import { alert } from '@/ui/base/aria/aria.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IMarkdownString, isMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { DisposableStore, IDisposable, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 import '@/vs/editor/contrib/message/browser/messageController.css';
-import * as dom from '@vswork/core/browser/dom.js';
-import * as nls from '@vswork/core/nls.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { openLinkFromMarkdown } from '@vswork/platform/markdown/browser/markdownRenderer.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import * as nls from '@/vs/nls.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { openLinkFromMarkdown } from '@/vs/platform/markdown/browser/markdownRenderer.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 
 import {
     ContentWidgetPositionPreference,

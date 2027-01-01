@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append, Dimension, reset } from '@vswork/core/browser/dom.js';
-import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
-import { MenuWorkbenchToolBar } from '@vswork/platform/actions/browser/toolbar.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { $, append, Dimension, reset } from '@/vs/base/browser/dom.js';
+import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
+import { MenuWorkbenchToolBar } from '@/vs/platform/actions/browser/toolbar.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { EditorResourceAccessor, IEditorCommandsContext, SideBySideEditor } from '@/vs/workbench/common/editor.js';
 import { BreadcrumbsControl, BreadcrumbsControlFactory } from '@/vs/workbench/browser/parts/editor/breadcrumbsControl.js';

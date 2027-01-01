@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getAllCodicons } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { IJSONSchema, IJSONSchemaMap } from '@vswork/core/common/jsonSchema.js';
-import * as Objects from '@vswork/core/common/objects.js';
-import * as nls from '@vswork/core/nls.js';
+import { getAllCodicons } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IJSONSchema, IJSONSchemaMap } from '@/vs/base/common/jsonSchema.js';
+import * as Objects from '@/vs/base/common/objects.js';
+import * as nls from '@/vs/nls.js';
 
 import { inputsSchema } from '@/vs/workbench/services/configurationResolver/common/configurationResolverSchema.js';
 import * as ConfigurationResolverUtils from '@/vs/workbench/services/configurationResolver/common/configurationResolverUtils.js';

@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { IContextMenuDelegate } from '@vswork/core/browser/contextmenu.js';
-import { $ } from '@vswork/core/browser/dom.js';
-import { ActionViewItem } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { IAction, Separator, toAction } from '@vswork/core/common/actions.js';
-import { Event } from '@vswork/core/common/event.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { IContextMenuDelegate } from '@/vs/base/browser/contextmenu.js';
+import { $ } from '@/vs/base/browser/dom.js';
+import { ActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
+import { IAction, Separator, toAction } from '@/vs/base/common/actions.js';
+import { Event } from '@/vs/base/common/event.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { IActionViewItemService } from '@/vs/platform/actions/browser/actionViewItemService.js';
 import {

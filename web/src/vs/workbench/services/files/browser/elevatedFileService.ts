@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer, VSBufferReadable, VSBufferReadableStream } from '@vswork/core/common/buffer.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IFileStatWithMetadata, IWriteFileOptions } from '@vswork/platform/files/common/files.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
+import { VSBuffer, VSBufferReadable, VSBufferReadableStream } from '@/vs/base/common/buffer.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IFileStatWithMetadata, IWriteFileOptions } from '@/vs/platform/files/common/files.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
 
 import { IElevatedFileService } from '@/vs/workbench/services/files/common/elevatedFileService.js';
 

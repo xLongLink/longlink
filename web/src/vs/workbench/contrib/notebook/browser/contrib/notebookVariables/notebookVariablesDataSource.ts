@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IAsyncDataSource } from '@vswork/ui/base/tree/tree.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { localize } from '@vswork/core/nls.js';
+import { IAsyncDataSource } from '@/ui/base/tree/tree.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { localize } from '@/vs/nls.js';
 
 import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {

@@ -5,20 +5,20 @@
 
 import assert from 'assert';
 
-import { IndexedDB } from '@vswork/core/browser/indexedDB.js';
+import { IndexedDB } from '@/vs/base/browser/indexedDB.js';
 import {
     bufferToReadable,
     bufferToStream,
     VSBuffer,
     VSBufferReadable,
     VSBufferReadableStream
-} from '@vswork/core/common/buffer.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { basename, joinPath } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { flakySuite } from '@vswork/core/tests/common/testUtils.js';
+} from '@/vs/base/common/buffer.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { basename, joinPath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { flakySuite } from '@web/editor/tests/core/common/testUtils.js';
 
 import { IndexedDBFileSystemProvider } from '@/vs/platform/files/browser/indexedDBFileSystemProvider.js';
 import {

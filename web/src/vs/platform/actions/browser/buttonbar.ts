@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $ } from '@vswork/core/browser/dom.js';
-import { ButtonBar, ButtonWithDropdown, IButton } from '@vswork/ui/base/button/button.js';
-import { createPixelSpinner } from '@vswork/ui/base/pixelSpinner/pixelSpinner.js';
-import { asPromise } from '@vswork/core/common/async.js';
+import { $ } from '@/vs/base/browser/dom.js';
+import { ButtonBar, ButtonWithDropdown, IButton } from '@/ui/base/button/button.js';
+import { createPixelSpinner } from '@/ui/base/pixelSpinner/pixelSpinner.js';
+import { asPromise } from '@/vs/base/common/async.js';
 import '@/vs/platform/actions/browser/buttonbar.css';
-import { renderAsPlaintext } from '@vswork/core/browser/markdownRenderer.js';
-import { createInstantHoverDelegate } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
+import { renderAsPlaintext } from '@/vs/base/browser/markdownRenderer.js';
+import { createInstantHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
 import {
     ActionRunner,
     IAction,
@@ -18,15 +18,15 @@ import {
     SubmenuAction,
     WorkbenchActionExecutedClassification,
     WorkbenchActionExecutedEvent
-} from '@vswork/core/common/actions.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { stripIcons } from '@vswork/core/common/iconLabels.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { autorun, IObservable } from '@vswork/core/common/observable.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
+} from '@/vs/base/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { stripIcons } from '@/vs/base/common/iconLabels.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { autorun, IObservable } from '@/vs/base/common/observable.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
 
 import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';

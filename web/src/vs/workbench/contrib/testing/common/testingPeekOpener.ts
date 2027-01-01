@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI } from '@vswork/core/common/uri.js';
-import { IEditor } from '@vswork/editor/common/editorCommon.js';
-import { ITextEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IEditor } from '@/vs/editor/common/editorCommon.js';
+import { ITextEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { MutableObservableValue } from '@/vs/workbench/contrib/testing/common/observableValue.js';
 import { ITestResult } from '@/vs/workbench/contrib/testing/common/testResult.js';

@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { Event } from '@vswork/core/common/event.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ConfigurationTarget } from '@vswork/platform/configuration/common/configuration.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { SIZE_CUSTOMIZATIONS_SETTING } from '@vswork/platform/theme/common/sizeService.js';
-import { ColorScheme } from '@vswork/platform/theme/common/theme.js';
+import { Event } from '@/vs/base/common/event.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { SIZE_CUSTOMIZATIONS_SETTING } from '@/vs/platform/theme/common/sizeService.js';
+import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
 
 import { WebviewThemeDataProvider } from '@/vs/workbench/contrib/webview/browser/themeing.js';
 import { WorkbenchSizeService } from '@/vs/workbench/services/themes/browser/workbenchSizeService.js';

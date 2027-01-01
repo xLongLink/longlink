@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { OperatingSystem, OS } from '@vswork/core/common/platform.js';
-import * as nls from '@vswork/core/nls.js';
+import { OperatingSystem, OS } from '@/vs/base/common/platform.js';
+import * as nls from '@/vs/nls.js';
 
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {

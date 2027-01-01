@@ -13,9 +13,9 @@ import {
     observableFromEvent,
     observableValue,
     transaction
-} from '@vswork/core/common/observable.js';
-import { Constants } from '@vswork/core/common/uint.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
+} from '@/vs/base/common/observable.js';
+import { Constants } from '@/vs/base/common/uint.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
 
 import { diffEditorDefaultOptions } from '@/vs/editor/common/config/diffEditor.js';
 import {

@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addDisposableListener, getActiveWindow, isHTMLElement } from '@vswork/core/browser/dom.js';
-import { FastDomNode } from '@vswork/core/browser/fastDomNode.js';
-import { createTrustedTypesPolicy } from '@vswork/core/browser/trustedTypes.js';
-import { IME } from '@vswork/core/common/ime.js';
-import { Disposable, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { AccessibilitySupport } from '@vswork/platform/accessibility/common/accessibility.js';
+import { addDisposableListener, getActiveWindow, isHTMLElement } from '@/vs/base/browser/dom.js';
+import { FastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import { createTrustedTypesPolicy } from '@/vs/base/browser/trustedTypes.js';
+import { IME } from '@/vs/base/common/ime.js';
+import { Disposable, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { AccessibilitySupport } from '@/vs/platform/accessibility/common/accessibility.js';
 
 import {
     EditorFontLigatures,

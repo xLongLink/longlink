@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise, RunOnceScheduler } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Lazy } from '@vswork/core/common/lazy.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { themeColorFromId } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { asPromise, RunOnceScheduler } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { themeColorFromId } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
 import {
     FindMatch,
     IModelDeltaDecoration,
@@ -16,12 +16,12 @@ import {
     MinimapPosition,
     OverviewRulerLane,
     TrackedRangeStickiness
-} from '@vswork/editor/common/model.js';
-import { ModelDecorationOptions } from '@vswork/editor/common/model/textModel.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { IFileService, IFileStatWithPartialMetadata } from '@vswork/platform/files/common/files.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { minimapFindMatch, overviewRulerFindMatchForeground } from '@vswork/platform/theme/common/colorRegistry.js';
+} from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { IFileService, IFileStatWithPartialMetadata } from '@/vs/platform/files/common/files.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { minimapFindMatch, overviewRulerFindMatchForeground } from '@/vs/platform/theme/common/colorRegistry.js';
 
 import {
     DEFAULT_MAX_SEARCH_RESULTS,

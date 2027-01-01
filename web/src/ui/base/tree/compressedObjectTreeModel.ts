@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { equals } from '@vswork/core/common/arrays.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
 import { IIdentityProvider, NotSelectableGroupIdType } from '@/ui/base/list/list.js';
 import { getVisibleState, IIndexTreeModelSpliceOptions, isFilterResult } from '@/ui/base/tree/indexTreeModel.js';
 import {

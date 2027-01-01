@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { Event } from '@vswork/core/common/event.js';
-import { joinPath } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IBulkEditService } from '@vswork/editor/browser/services/bulkEditService.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { FileOperationError, FileOperationResult, IFileService } from '@vswork/platform/files/common/files.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { TestClipboardService } from '@vswork/platform/tests/clipboard/common/testClipboardService.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Event } from '@/vs/base/common/event.js';
+import { joinPath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IBulkEditService } from '@/vs/editor/browser/services/bulkEditService.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { FileOperationError, FileOperationResult, IFileService } from '@/vs/platform/files/common/files.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { TestClipboardService } from '@web/editor/tests/platform/clipboard/common/testClipboardService.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 import { ExplorerService } from '@/vs/workbench/contrib/files/browser/explorerService.js';
 import {

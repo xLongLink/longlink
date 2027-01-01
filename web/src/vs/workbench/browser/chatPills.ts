@@ -11,41 +11,41 @@ import {
     EventType,
     isHTMLElement,
     reset
-} from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { EventType as TouchEventType, Gesture } from '@vswork/core/browser/touch.js';
-import { IActionViewItem } from '@vswork/ui/base/actionbar/actionbar.js';
-import { BaseActionViewItem, IActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { Button } from '@vswork/ui/base/button/button.js';
-import type { IManagedHoverContent, IManagedHoverOptions } from '@vswork/ui/base/hover/hover.js';
-import { getBaseLayerHoverDelegate } from '@vswork/ui/base/hover/hoverDelegate2.js';
-import { getDefaultHoverDelegate } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
-import { DomScrollableElement } from '@vswork/ui/base/scrollbar/scrollableElement.js';
-import { ToolBar } from '@vswork/ui/base/toolbar/toolbar.js';
-import { type CodeWindow, mainWindow } from '@vswork/core/browser/window.js';
-import { IAction, IActionRunner } from '@vswork/core/common/actions.js';
-import { disposableTimeout } from '@vswork/core/common/async.js';
-import { CancellationToken, cancelOnDispose } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { autorun, derived, IObservable } from '@vswork/core/common/observable.js';
-import { isMacintosh } from '@vswork/core/common/platform.js';
-import { ScrollbarVisibility } from '@vswork/core/common/scrollable.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import type { IActionListItemHover } from '@vswork/platform/actionWidget/browser/actionList.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import type { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { defaultButtonStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
+} from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { EventType as TouchEventType, Gesture } from '@/vs/base/browser/touch.js';
+import { IActionViewItem } from '@/ui/base/actionbar/actionbar.js';
+import { BaseActionViewItem, IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
+import { Button } from '@/ui/base/button/button.js';
+import type { IManagedHoverContent, IManagedHoverOptions } from '@/ui/base/hover/hover.js';
+import { getBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
+import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
+import { ToolBar } from '@/ui/base/toolbar/toolbar.js';
+import { type CodeWindow, mainWindow } from '@/vs/base/browser/window.js';
+import { IAction, IActionRunner } from '@/vs/base/common/actions.js';
+import { disposableTimeout } from '@/vs/base/common/async.js';
+import { CancellationToken, cancelOnDispose } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { autorun, derived, IObservable } from '@/vs/base/common/observable.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
+import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import type { IActionListItemHover } from '@/vs/platform/actionWidget/browser/actionList.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import type { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { defaultButtonStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 import {
     asCssVariable,
     asCssVariableWithDefault,
     buttonSecondaryBackground
-} from '@vswork/platform/theme/common/colorRegistry.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
 
 import { createChatImageHoverContent } from '@/vs/workbench/browser/chatImagePreview.js';
 import { createChatPillHoverElement } from '@/vs/workbench/browser/chatPillHover.js';

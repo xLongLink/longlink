@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { RGBA } from '@vswork/core/common/color.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { RGBA } from '@/vs/base/common/color.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { executeTransform, lighten, withOpacity } from '@/vs/platform/theme/common/colorUtils.js';
 import { TestColorTheme } from '@web/editor/tests/platform/theme/common/testThemeService.js';

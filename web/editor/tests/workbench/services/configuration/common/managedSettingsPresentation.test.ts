@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ManagedSettingValue } from '@vswork/core/common/policy.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ManagedSettingValue } from '@/vs/base/common/policy.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     Extensions,
     IConfigurationPropertySchema,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { IManagedSettingsService } from '@vswork/platform/policy/common/copilotManagedSettings.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IManagedSettingsService } from '@/vs/platform/policy/common/copilotManagedSettings.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { ManagedSettingsPresentationService } from '@/vs/workbench/services/configuration/common/managedSettingsPresentation.js';
 

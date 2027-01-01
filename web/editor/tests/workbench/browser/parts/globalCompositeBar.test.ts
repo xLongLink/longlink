@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { Action, IAction, Separator } from '@vswork/core/common/actions.js';
-import { IDefaultAccount } from '@vswork/core/common/defaultAccount.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { Action, IAction, Separator } from '@/vs/base/common/actions.js';
+import { IDefaultAccount } from '@/vs/base/common/defaultAccount.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { AccountsActivityActionViewItem } from '@/vs/workbench/browser/parts/globalCompositeBar.js';
 import { ACCOUNTS_SHARED_SIGN_IN_GROUP } from '@/vs/workbench/common/activity.js';

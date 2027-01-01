@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getMonacoEnvironment } from '@vswork/core/browser/browser.js';
-import { WebWorkerDescriptor } from '@vswork/platform/webWorker/browser/webWorkerDescriptor.js';
-import { WebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerServiceImpl.js';
+import { getMonacoEnvironment } from '@/vs/base/browser/browser.js';
+import { WebWorkerDescriptor } from '@/vs/platform/webWorker/browser/webWorkerDescriptor.js';
+import { WebWorkerService } from '@/vs/platform/webWorker/browser/webWorkerServiceImpl.js';
 
 export class StandaloneWebWorkerService extends WebWorkerService {
     protected override _createWorker(descriptor: WebWorkerDescriptor): Promise<Worker> {

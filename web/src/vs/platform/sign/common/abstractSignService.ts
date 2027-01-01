@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
+import { asPromise } from '@/vs/base/common/async.js';
 
 import { IMessage, ISignService } from '@/vs/platform/sign/common/sign.js';
 

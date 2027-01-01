@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { StringEdit } from '@/vs/editor/common/core/edits/stringEdit.js';
 import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';

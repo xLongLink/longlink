@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { ExtensionIdentifier, IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { isLegacyExtensionLinkParsing } from '@vswork/platform/notification/common/notificationLegacy.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { ExtensionIdentifier, IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { isLegacyExtensionLinkParsing } from '@/vs/platform/notification/common/notificationLegacy.js';
 import {
     getNotificationTelemetrySource,
     NotificationTelemetryId
-} from '@vswork/platform/notification/common/notificationTelemetry.js';
+} from '@/vs/platform/notification/common/notificationTelemetry.js';
 import {
     IProgress,
     IProgressOptions,
     IProgressService,
     IProgressStep,
     ProgressLocation
-} from '@vswork/platform/progress/common/progress.js';
+} from '@/vs/platform/progress/common/progress.js';
 
 import { MainThreadProgress } from '@/vs/workbench/api/browser/mainThreadProgress.js';
 import {

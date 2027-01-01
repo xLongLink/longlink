@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { asPromise, timeout } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Event } from '@vswork/core/common/event.js';
-import { ImmortalReference, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { constObservable } from '@vswork/core/common/observable.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { GitHubCommit } from '@vswork/platform/github/common/githubQueryService.js';
-import { IGitHubClient } from '@vswork/platform/github/common/githubService.js';
-import { ILogService, NullLogService } from '@vswork/platform/log/common/log.js';
+import { asPromise, timeout } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Event } from '@/vs/base/common/event.js';
+import { ImmortalReference, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { constObservable } from '@/vs/base/common/observable.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { GitHubCommit } from '@/vs/platform/github/common/githubQueryService.js';
+import { IGitHubClient } from '@/vs/platform/github/common/githubService.js';
+import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
 
 import { GitHubCommitResolver } from '@/vs/workbench/contrib/github/browser/githubCommitResolver.js';
 import { IWorkbenchGitHubService } from '@/vs/workbench/services/github/common/githubService.js';

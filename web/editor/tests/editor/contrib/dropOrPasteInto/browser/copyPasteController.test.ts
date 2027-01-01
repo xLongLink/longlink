@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise } from '@vswork/core/common/async.js';
-import { createStringDataTransferItem, VSDataTransfer } from '@vswork/core/common/dataTransfer.js';
-import { HierarchicalKind } from '@vswork/core/common/hierarchicalKind.js';
-import { Mimes } from '@vswork/core/common/mime.js';
-import { isLinux, isNative } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IActionWidgetService } from '@vswork/platform/actionWidget/browser/actionWidget.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IProgressService } from '@vswork/platform/progress/common/progress.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
+import { asPromise, DeferredPromise } from '@/vs/base/common/async.js';
+import { createStringDataTransferItem, VSDataTransfer } from '@/vs/base/common/dataTransfer.js';
+import { HierarchicalKind } from '@/vs/base/common/hierarchicalKind.js';
+import { Mimes } from '@/vs/base/common/mime.js';
+import { isLinux, isNative } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IProgressService } from '@/vs/platform/progress/common/progress.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
 import sinon from 'sinon';
 
 import { IBulkEditService, ResourceEdit, ResourceTextEdit } from '@/vs/editor/browser/services/bulkEditService.js';

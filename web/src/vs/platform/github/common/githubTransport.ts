@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { CancellationError } from '@vswork/core/common/errors.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { LRUCache } from '@vswork/core/common/map.js';
-import { hasKey } from '@vswork/core/common/types.js';
-import { createCancellableFetch } from '@vswork/core/parts/request/common/fetch.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { CancellationError } from '@/vs/base/common/errors.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { LRUCache } from '@/vs/base/common/map.js';
+import { hasKey } from '@/vs/base/common/types.js';
+import { createCancellableFetch } from '@/vs/base/parts/request/common/fetch.js';
 
 import { ILogService } from '@/vs/platform/log/common/log.js';
 import { GraphQLRequest, parseGraphQLRequest, parseGraphQLResponse } from '@/vs/platform/github/common/client/graphql.js';

@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
+import { Event } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
 import {
     IStorageService,
     IStorageValueChangeEvent,
     StorageScope,
     StorageTarget
-} from '@vswork/platform/storage/common/storage.js';
-import { IThemeService, Themable } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/storage/common/storage.js';
+import { IThemeService, Themable } from '@/vs/platform/theme/common/themeService.js';
 
 import { Memento } from '@/vs/workbench/common/memento.js';
 

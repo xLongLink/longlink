@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DEFAULT_FONT_FAMILY } from '@vswork/core/browser/fonts.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { EditorFontLigatures, IEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
-import { EDITOR_FONT_DEFAULTS } from '@vswork/editor/common/config/fontInfo.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import * as colorRegistry from '@vswork/platform/theme/common/colorRegistry.js';
-import { getSizeRegistry, sizeValueToCss } from '@vswork/platform/theme/common/sizeRegistry.js';
-import { ISizeService } from '@vswork/platform/theme/common/sizeService.js';
-import { ColorScheme } from '@vswork/platform/theme/common/theme.js';
+import { DEFAULT_FONT_FAMILY } from '@/vs/base/browser/fonts.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { EditorFontLigatures, IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { EDITOR_FONT_DEFAULTS } from '@/vs/editor/common/config/fontInfo.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import * as colorRegistry from '@/vs/platform/theme/common/colorRegistry.js';
+import { getSizeRegistry, sizeValueToCss } from '@/vs/platform/theme/common/sizeRegistry.js';
+import { ISizeService } from '@/vs/platform/theme/common/sizeService.js';
+import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
 
 import { IWorkbenchColorTheme, IWorkbenchThemeService } from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
 import { WebviewStyles } from '@/vs/workbench/contrib/webview/browser/webview.js';

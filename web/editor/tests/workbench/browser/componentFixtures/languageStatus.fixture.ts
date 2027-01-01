@@ -3,24 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { HoverPosition } from '@vswork/ui/base/hover/hoverWidget.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { LinkedText } from '@vswork/core/common/linkedText.js';
-import Severity from '@vswork/core/common/severity.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { IActiveCodeEditor, ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { EditorType } from '@vswork/editor/common/editorCommon.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { nativeHoverDelegate } from '@vswork/platform/hover/browser/hover.js';
-import { HoverWidget } from '@vswork/platform/hover/browser/hoverWidget.js';
-import { getSingletonServiceDescriptors } from '@vswork/platform/instantiation/common/extensions.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { LinkedText } from '@/vs/base/common/linkedText.js';
+import Severity from '@/vs/base/common/severity.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { IActiveCodeEditor, ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorType } from '@/vs/editor/common/editorCommon.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { nativeHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
+import { HoverWidget } from '@/vs/platform/hover/browser/hoverWidget.js';
+import { getSingletonServiceDescriptors } from '@/vs/platform/instantiation/common/extensions.js';
 import {
     IMarkdownRendererService,
     MarkdownRendererService
-} from '@vswork/platform/markdown/browser/markdownRenderer.js';
+} from '@/vs/platform/markdown/browser/markdownRenderer.js';
 
 import { StatusbarEntryItem } from '@/vs/workbench/browser/parts/statusbar/statusbarItem.js';
 import { LanguageStatusContribution } from '@/vs/workbench/contrib/languageStatus/browser/languageStatus.js';
@@ -45,8 +45,8 @@ import {
     waitForFixtureCondition
 } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
-import '@vswork/ui/base/hover/hoverWidget.css';
-import '@vswork/platform/hover/browser/hover.css';
+import '@/ui/base/hover/hoverWidget.css';
+import '@/vs/platform/hover/browser/hover.css';
 import '@/vs/workbench/browser/parts/statusbar/media/statusbarpart.css';
 
 const combinedEntryId = 'status.languageStatus';

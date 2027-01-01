@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { hash } from '@vswork/core/common/hash.js';
-import { posix } from '@vswork/core/common/path.js';
-import { isCodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IUpdateService } from '@vswork/platform/update/common/update.js';
-import { IWorkspaceTrustManagementService } from '@vswork/platform/workspace/common/workspaceTrust.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { hash } from '@/vs/base/common/hash.js';
+import { posix } from '@/vs/base/common/path.js';
+import { isCodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IUpdateService } from '@/vs/platform/update/common/update.js';
+import { IWorkspaceTrustManagementService } from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { ViewContainerLocation } from '@/vs/workbench/common/views.js';

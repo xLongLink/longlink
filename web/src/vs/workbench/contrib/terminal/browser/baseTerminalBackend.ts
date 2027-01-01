@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isNumber, isObject } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isNumber, isObject } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
 import {
     ICrossVersionSerializedTerminalState,
     IPtyHostController,
     ISerializedTerminalState,
     ITerminalLogService
-} from '@vswork/platform/terminal/common/terminal.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/terminal/common/terminal.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';
 import { IHistoryService } from '@/vs/workbench/services/history/common/history.js';

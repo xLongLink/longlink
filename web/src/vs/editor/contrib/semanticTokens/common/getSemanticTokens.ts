@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { toErrorMessage } from '@vswork/core/common/errorMessage.js';
-import { onUnexpectedExternalError } from '@vswork/core/common/errors.js';
-import { assertType } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { CommandsRegistry, ICommandService } from '@vswork/platform/commands/common/commands.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
+import { onUnexpectedExternalError } from '@/vs/base/common/errors.js';
+import { assertType } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
 
 import { Range } from '@/vs/editor/common/core/range.js';
 import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';

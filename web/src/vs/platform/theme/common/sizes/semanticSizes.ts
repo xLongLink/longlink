@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { localize } from '@vswork/core/nls.js';
+import { localize } from '@/vs/nls.js';
 
 import { registerSize } from '@/vs/platform/theme/common/sizeUtils.js';
 import { cornerRadiusLarge, spacingSize40 } from '@/vs/platform/theme/common/sizes/baseSizes.js';

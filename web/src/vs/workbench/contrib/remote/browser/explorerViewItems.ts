@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ISelectOptionItem } from '@vswork/ui/base/selectBox/selectBox.js';
-import { Disposable, DisposableMap } from '@vswork/core/common/lifecycle.js';
-import { isStringArray } from '@vswork/core/common/types.js';
-import * as nls from '@vswork/core/nls.js';
-import { Action2, MenuId, MenuRegistry, registerAction2 } from '@vswork/platform/actions/common/actions.js';
+import { ISelectOptionItem } from '@/ui/base/selectBox/selectBox.js';
+import { Disposable, DisposableMap } from '@/vs/base/common/lifecycle.js';
+import { isStringArray } from '@/vs/base/common/types.js';
+import * as nls from '@/vs/nls.js';
+import { Action2, MenuId, MenuRegistry, registerAction2 } from '@/vs/platform/actions/common/actions.js';
 import {
     ContextKeyExpr,
     IContextKey,
     IContextKeyService,
     RawContextKey
-} from '@vswork/platform/contextkey/common/contextkey.js';
-import { IStorageService, StorageScope } from '@vswork/platform/storage/common/storage.js';
-import { getVirtualWorkspaceLocation } from '@vswork/platform/workspace/common/virtualWorkspace.js';
-import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { IStorageService, StorageScope } from '@/vs/platform/storage/common/storage.js';
+import { getVirtualWorkspaceLocation } from '@/vs/platform/workspace/common/virtualWorkspace.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IViewDescriptor } from '@/vs/workbench/common/views.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';

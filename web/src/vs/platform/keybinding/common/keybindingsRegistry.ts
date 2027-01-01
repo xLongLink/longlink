@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { decodeKeybinding, Keybinding } from '@vswork/core/common/keybindings.js';
-import { combinedDisposable, DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { LinkedList } from '@vswork/core/common/linkedList.js';
-import { OperatingSystem, OS } from '@vswork/core/common/platform.js';
+import { decodeKeybinding, Keybinding } from '@/vs/base/common/keybindings.js';
+import { combinedDisposable, DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { LinkedList } from '@/vs/base/common/linkedList.js';
+import { OperatingSystem, OS } from '@/vs/base/common/platform.js';
 
 import { CommandsRegistry, ICommandHandler, ICommandMetadata } from '@/vs/platform/commands/common/commands.js';
 import { ContextKeyExpression } from '@/vs/platform/contextkey/common/contextkey.js';

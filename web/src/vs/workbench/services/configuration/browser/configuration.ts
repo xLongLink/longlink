@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import * as errors from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { hash } from '@vswork/core/common/hash.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import * as errors from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { hash } from '@/vs/base/common/hash.js';
 import {
     combinedDisposable,
     Disposable,
@@ -16,24 +16,24 @@ import {
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { equals } from '@vswork/core/common/objects.js';
-import { joinPath } from '@vswork/core/common/resources.js';
-import { isEmptyObject, isObject } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
+} from '@/vs/base/common/lifecycle.js';
+import { equals } from '@/vs/base/common/objects.js';
+import { joinPath } from '@/vs/base/common/resources.js';
+import { isEmptyObject, isObject } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
 import {
     ConfigurationModel,
     ConfigurationModelParser,
     ConfigurationParseOptions,
     UserSettings
-} from '@vswork/platform/configuration/common/configurationModels.js';
+} from '@/vs/platform/configuration/common/configurationModels.js';
 import {
     ConfigurationScope,
     Extensions,
     IConfigurationRegistry,
     OVERRIDE_PROPERTY_REGEX
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { DefaultConfiguration as BaseDefaultConfiguration } from '@vswork/platform/configuration/common/configurations.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { DefaultConfiguration as BaseDefaultConfiguration } from '@/vs/platform/configuration/common/configurations.js';
 import {
     FileChangesEvent,
     FileChangeType,
@@ -43,13 +43,13 @@ import {
     FileOperationResult,
     IFileService,
     whenProviderRegistered
-} from '@vswork/platform/files/common/files.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { IUserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
-import { IWorkspaceFolder, IWorkspaceIdentifier, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
-import { IStoredWorkspaceFolder } from '@vswork/platform/workspaces/common/workspaces.js';
+} from '@/vs/platform/files/common/files.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { IWorkspaceFolder, IWorkspaceIdentifier, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
+import { IStoredWorkspaceFolder } from '@/vs/platform/workspaces/common/workspaces.js';
 
 import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
 import type { IWorkbenchConstructionOptions } from '@/vs/workbench/browser/web.api.js';

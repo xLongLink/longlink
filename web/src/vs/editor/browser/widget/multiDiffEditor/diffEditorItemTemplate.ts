@@ -10,11 +10,11 @@ import {
     h,
     scheduleAtNextAnimationFrame,
     trackFocus
-} from '@vswork/core/browser/dom.js';
-import { Button } from '@vswork/ui/base/button/button.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
-import { DisposableStore, MutableDisposable } from '@vswork/core/common/lifecycle.js';
+} from '@/vs/base/browser/dom.js';
+import { Button } from '@/ui/base/button/button.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
+import { DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     derived,
@@ -22,15 +22,15 @@ import {
     IObservable,
     ISettableObservable,
     observableValue
-} from '@vswork/core/common/observable.js';
-import { localize } from '@vswork/core/nls.js';
-import { createActionViewItem } from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { MenuWorkbenchToolBar } from '@vswork/platform/actions/browser/toolbar.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IContextKeyService, type IScopedContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { defaultButtonStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
+} from '@/vs/base/common/observable.js';
+import { localize } from '@/vs/nls.js';
+import { createActionViewItem } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { MenuWorkbenchToolBar } from '@/vs/platform/actions/browser/toolbar.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IContextKeyService, type IScopedContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { defaultButtonStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 
 import { EditorOption, IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
 import { IPosition, Position } from '@/vs/editor/common/core/position.js';

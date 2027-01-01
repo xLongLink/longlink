@@ -3,30 +3,30 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import '@vswork/editor/contrib/codeAction/browser/codeAction.js';
-import '@vswork/editor/contrib/codelens/browser/codelens.js';
-import '@vswork/editor/contrib/colorPicker/browser/colorPickerContribution.js';
-import '@vswork/editor/contrib/format/browser/format.js';
-import '@vswork/editor/contrib/gotoSymbol/browser/goToCommands.js';
-import '@vswork/editor/contrib/documentSymbols/browser/documentSymbols.js';
-import '@vswork/editor/contrib/hover/browser/getHover.js';
-import '@vswork/editor/contrib/links/browser/getLinks.js';
-import '@vswork/editor/contrib/parameterHints/browser/provideSignatureHelp.js';
-import '@vswork/editor/contrib/smartSelect/browser/smartSelect.js';
-import '@vswork/editor/contrib/suggest/browser/suggest.js';
-import '@vswork/editor/contrib/rename/browser/rename.js';
-import '@vswork/editor/contrib/inlayHints/browser/inlayHintsController.js';
+import '@/vs/editor/contrib/codeAction/browser/codeAction.js';
+import '@/vs/editor/contrib/codelens/browser/codelens.js';
+import '@/vs/editor/contrib/colorPicker/browser/colorPickerContribution.js';
+import '@/vs/editor/contrib/format/browser/format.js';
+import '@/vs/editor/contrib/gotoSymbol/browser/goToCommands.js';
+import '@/vs/editor/contrib/documentSymbols/browser/documentSymbols.js';
+import '@/vs/editor/contrib/hover/browser/getHover.js';
+import '@/vs/editor/contrib/links/browser/getLinks.js';
+import '@/vs/editor/contrib/parameterHints/browser/provideSignatureHelp.js';
+import '@/vs/editor/contrib/smartSelect/browser/smartSelect.js';
+import '@/vs/editor/contrib/suggest/browser/suggest.js';
+import '@/vs/editor/contrib/rename/browser/rename.js';
+import '@/vs/editor/contrib/inlayHints/browser/inlayHintsController.js';
 
 import assert from 'assert';
 
-import { errorHandler, setUnexpectedErrorHandler } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { createTextModel } from '@vswork/editor/tests/common/testTextModel.js';
-import { CommandsRegistry, ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IMarkerService } from '@vswork/platform/markers/common/markers.js';
-import { MarkerService } from '@vswork/platform/markers/common/markerService.js';
+import { errorHandler, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
+import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IMarkerService } from '@/vs/platform/markers/common/markers.js';
+import { MarkerService } from '@/vs/platform/markers/common/markerService.js';
 import type * as vscode from 'vscode';
 
 import { MainThreadCommands } from '@/vs/workbench/api/browser/mainThreadCommands.js';
@@ -41,34 +41,34 @@ import { ExtHostLanguageFeatures } from '@/vs/workbench/api/common/extHostLangua
 import * as types from '@/vs/workbench/api/common/extHostTypes.js';
 import { TestRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 import '@/vs/workbench/contrib/search/browser/search.contribution.js';
-import { asPromise, timeout } from '@vswork/core/common/async.js';
-import { dispose, ImmortalReference } from '@vswork/core/common/lifecycle.js';
-import { assertType } from '@vswork/core/common/types.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { FormattingOptions } from '@vswork/editor/common/languages.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IEditorWorkerService } from '@vswork/editor/common/services/editorWorker.js';
+import { asPromise, timeout } from '@/vs/base/common/async.js';
+import { dispose, ImmortalReference } from '@/vs/base/common/lifecycle.js';
+import { assertType } from '@/vs/base/common/types.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { FormattingOptions } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
 import {
     ILanguageFeatureDebounceService,
     LanguageFeatureDebounceService
-} from '@vswork/editor/common/services/languageFeatureDebounce.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { LanguageFeaturesService } from '@vswork/editor/common/services/languageFeaturesService.js';
-import { IResolvedTextEditorModel, ITextModelService } from '@vswork/editor/common/services/resolverService.js';
+} from '@/vs/editor/common/services/languageFeatureDebounce.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFeaturesService.js';
+import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
 import {
     IOutlineModelService,
     OutlineModelService
-} from '@vswork/editor/contrib/documentSymbols/browser/outlineModel.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { ILogService, NullLogService } from '@vswork/platform/log/common/log.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { NullApiDeprecationService } from '@/vs/workbench/api/common/extHostApiDeprecationService.js';
 import { IExtHostFileSystemInfo } from '@/vs/workbench/api/common/extHostFileSystemInfo.js';

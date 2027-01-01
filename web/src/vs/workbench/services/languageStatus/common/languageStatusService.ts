@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { LinkedText } from '@vswork/core/common/linkedText.js';
-import Severity from '@vswork/core/common/severity.js';
-import { compare } from '@vswork/core/common/strings.js';
-import { LanguageFeatureRegistry } from '@vswork/editor/common/languageFeatureRegistry.js';
-import { Command } from '@vswork/editor/common/languages.js';
-import { LanguageSelector } from '@vswork/editor/common/languageSelector.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IAccessibilityInformation } from '@vswork/platform/accessibility/common/accessibility.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { LinkedText } from '@/vs/base/common/linkedText.js';
+import Severity from '@/vs/base/common/severity.js';
+import { compare } from '@/vs/base/common/strings.js';
+import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
+import { Command } from '@/vs/editor/common/languages.js';
+import { LanguageSelector } from '@/vs/editor/common/languageSelector.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IAccessibilityInformation } from '@/vs/platform/accessibility/common/accessibility.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export interface ILanguageStatus {
     readonly id: string;

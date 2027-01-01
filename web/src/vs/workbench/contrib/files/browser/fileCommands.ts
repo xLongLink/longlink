@@ -3,42 +3,42 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IAction, toAction } from '@vswork/core/common/actions.js';
-import { toErrorMessage } from '@vswork/core/common/errorMessage.js';
-import { isCancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { hash } from '@vswork/core/common/hash.js';
-import { KeyChord, KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isWeb, isWindows } from '@vswork/core/common/platform.js';
-import { basename, isEqual, joinPath } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { EmbeddedCodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
-import { EditorContextKeys } from '@vswork/editor/common/editorContextKeys.js';
-import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { CommandsRegistry, ICommandHandler, ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpr, IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IFileDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { EditorOpenSource } from '@vswork/platform/editor/common/editor.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingsRegistry, KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { IListService } from '@vswork/platform/list/browser/listService.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+import { IAction, toAction } from '@/vs/base/common/actions.js';
+import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
+import { isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { hash } from '@/vs/base/common/hash.js';
+import { KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isWeb, isWindows } from '@/vs/base/common/platform.js';
+import { basename, isEqual, joinPath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { EmbeddedCodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { CommandsRegistry, ICommandHandler, ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr, IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { EditorOpenSource } from '@/vs/platform/editor/common/editor.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingsRegistry, KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { IListService } from '@/vs/platform/list/browser/listService.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 import {
     IOpenEmptyWindowOptions,
     IOpenWindowOptions,
     isWorkspaceToOpen,
     IWindowOpenable
-} from '@vswork/platform/window/common/window.js';
-import { IWorkspaceContextService, UNTITLED_WORKSPACE_NAME } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/window/common/window.js';
+import { IWorkspaceContextService, UNTITLED_WORKSPACE_NAME } from '@/vs/platform/workspace/common/workspace.js';
 
 import { RemoveRootFolderAction } from '@/vs/workbench/browser/actions/workspaceActions.js';
 import { resolveCommandsContext } from '@/vs/workbench/browser/parts/editor/editorCommandsContext.js';

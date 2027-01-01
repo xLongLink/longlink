@@ -1,17 +1,17 @@
 /* SPDX-License-Identifier: MIT */
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { LocationLink } from '@vswork/editor/common/languages.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { LocationLink } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
 import {
     getImplementationsAtPosition,
     getReferencesAtPosition
-} from '@vswork/editor/contrib/gotoSymbol/browser/goToSymbol.js';
-import { ReferencesModel } from '@vswork/editor/contrib/gotoSymbol/browser/referencesModel.js';
+} from '@/vs/editor/contrib/gotoSymbol/browser/goToSymbol.js';
+import { ReferencesModel } from '@/vs/editor/contrib/gotoSymbol/browser/referencesModel.js';
 
 import { CallHierarchyDirection, CallHierarchyModel } from '@/vs/workbench/contrib/callHierarchy/common/callHierarchy.js';
 import { TypeHierarchyDirection, TypeHierarchyModel } from '@/vs/workbench/contrib/typeHierarchy/common/typeHierarchy.js';

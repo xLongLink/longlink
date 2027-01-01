@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { FindMatch, ITextModel } from '@vswork/editor/common/model.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { FindMatch, ITextModel } from '@/vs/editor/common/model.js';
 
 import {
     ISearchRange,

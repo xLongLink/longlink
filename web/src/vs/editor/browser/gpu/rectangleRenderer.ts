@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getActiveWindow } from '@vswork/core/browser/dom.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IReference, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import type { IObservable } from '@vswork/core/common/observable.js';
+import { getActiveWindow } from '@/vs/base/browser/dom.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IReference, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import type { IObservable } from '@/vs/base/common/observable.js';
 
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { ViewEventHandler } from '@/vs/editor/common/viewEventHandler.js';

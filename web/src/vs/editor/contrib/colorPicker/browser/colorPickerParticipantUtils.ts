@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Color, RGBA } from '@vswork/core/common/color.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Color, RGBA } from '@/vs/base/common/color.js';
 
 import { IActiveCodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';

@@ -5,22 +5,22 @@
 
 import { deepStrictEqual, ok, strictEqual } from 'assert';
 
-import { Dimension } from '@vswork/core/browser/dom.js';
-import { DomScrollableElement } from '@vswork/ui/base/scrollbar/scrollableElement.js';
-import { asPromise, AutoOpenBarrier, timeout } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { type IProcessEnvironment, isLinux, isWindows, OperatingSystem } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock, upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IMenu } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { CodeDataTransfers } from '@vswork/platform/dnd/browser/dnd.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ResultKind } from '@vswork/platform/keybinding/common/keybindingResolver.js';
+import { Dimension } from '@/vs/base/browser/dom.js';
+import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
+import { asPromise, AutoOpenBarrier, timeout } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { type IProcessEnvironment, isLinux, isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock, upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IMenu } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { CodeDataTransfers } from '@/vs/platform/dnd/browser/dnd.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
 import {
     IQuickInputHideEvent,
     IQuickInputService,
@@ -28,13 +28,13 @@ import {
     IQuickPickDidAcceptEvent,
     IQuickPickItem,
     QuickInputHideReason
-} from '@vswork/platform/quickinput/common/quickInput.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
 import {
     type ICwdDetectionCapability,
     TerminalCapability
-} from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import { PromptInputState } from '@vswork/platform/terminal/common/capabilities/commandDetection/promptInputModel.js';
-import { TerminalCapabilityStore } from '@vswork/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { PromptInputState } from '@/vs/platform/terminal/common/capabilities/commandDetection/promptInputModel.js';
+import { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
 import {
     GeneralShellType,
     type IProcessProperty,
@@ -47,12 +47,12 @@ import {
     ProcessPropertyType,
     remoteResolverTerminal,
     TitleEventSource
-} from '@vswork/platform/terminal/common/terminal.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { Workspace } from '@vswork/platform/tests/workspace/common/testWorkspace.js';
-import { IWorkspaceContextService, IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
-import { IWorkspaceTrustRequestService } from '@vswork/platform/workspace/common/workspaceTrust.js';
+} from '@/vs/platform/terminal/common/terminal.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { Workspace } from '@web/editor/tests/platform/workspace/common/testWorkspace.js';
+import { IWorkspaceContextService, IWorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
+import { IWorkspaceTrustRequestService } from '@/vs/platform/workspace/common/workspaceTrust.js';
 import { createSandbox } from 'sinon';
 
 import { IViewDescriptorService } from '@/vs/workbench/common/views.js';

@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 import {
     AccessibilitySignal,
     IAccessibilitySignalService
-} from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+} from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { SaveReason } from '@/vs/workbench/common/editor.js';

@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { isDefined } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { AccessibilitySignal } from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { isDefined } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { AccessibilitySignal } from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
 import {
     ConfigurationScope,
     Extensions,
     IConfigurationNode,
     IConfigurationPropertySchema,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import {
     ConfigurationKeyValuePairs,

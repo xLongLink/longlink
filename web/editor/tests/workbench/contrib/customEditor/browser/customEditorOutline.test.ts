@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { TreeVisibility } from '@vswork/ui/base/tree/tree.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { SymbolKind } from '@vswork/editor/common/languages.js';
-import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+import { TreeVisibility } from '@/ui/base/tree/tree.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { SymbolKind } from '@/vs/editor/common/languages.js';
+import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 import {
     CustomEditorOutline,

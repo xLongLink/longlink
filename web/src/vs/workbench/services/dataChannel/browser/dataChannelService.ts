@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { disposableTimeout } from '@vswork/core/common/async.js';
-import { Emitter } from '@vswork/core/common/event.js';
+import { disposableTimeout } from '@/vs/base/common/async.js';
+import { Emitter } from '@/vs/base/common/event.js';
 import {
     Disposable,
     DisposableMap,
@@ -12,11 +12,11 @@ import {
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { autorun, ISettableObservable, observableValue } from '@vswork/core/common/observable.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+} from '@/vs/base/common/lifecycle.js';
+import { autorun, ISettableObservable, observableValue } from '@/vs/base/common/observable.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     CoreDataChannel,
     IDataChannelEvent,
@@ -29,11 +29,11 @@ import {
     ILinkPresentationWatcher,
     LinkPresentationKind,
     parseLinkPresentation
-} from '@vswork/platform/dataChannel/common/dataChannel.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+} from '@/vs/platform/dataChannel/common/dataChannel.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { ExtensionsRegistry } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';

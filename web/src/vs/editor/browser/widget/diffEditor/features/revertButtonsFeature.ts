@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addDisposableListener, EventType, h } from '@vswork/core/browser/dom.js';
-import { renderIcon } from '@vswork/ui/base/iconLabel/iconLabels.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { autorunWithStore, derived, IObservable } from '@vswork/core/common/observable.js';
-import { localize } from '@vswork/core/nls.js';
+import { addDisposableListener, EventType, h } from '@/vs/base/browser/dom.js';
+import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { autorunWithStore, derived, IObservable } from '@/vs/base/common/observable.js';
+import { localize } from '@/vs/nls.js';
 
 import { Range } from '@/vs/editor/common/core/range.js';
 import { LineRange, LineRangeSet } from '@/vs/editor/common/core/ranges/lineRange.js';

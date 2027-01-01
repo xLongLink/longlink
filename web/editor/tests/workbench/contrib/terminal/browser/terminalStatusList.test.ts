@@ -5,11 +5,11 @@
 
 import { deepStrictEqual, strictEqual } from 'assert';
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import Severity from '@vswork/core/common/severity.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { spinningLoading } from '@vswork/platform/theme/common/iconRegistry.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import Severity from '@/vs/base/common/severity.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { spinningLoading } from '@/vs/platform/theme/common/iconRegistry.js';
 
 import { TerminalStatusList } from '@/vs/workbench/contrib/terminal/browser/terminalStatusList.js';
 import { ITerminalStatus } from '@/vs/workbench/contrib/terminal/common/terminal.js';

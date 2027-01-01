@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import * as vscode from 'vscode';
 
 import { ExtHostManagedSocketsShape, MainContext, MainThreadManagedSocketsShape } from '@/vs/workbench/api/common/extHost.protocol.js';

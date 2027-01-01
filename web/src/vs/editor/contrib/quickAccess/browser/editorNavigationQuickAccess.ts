@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { status } from '@vswork/ui/base/aria/aria.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Event } from '@vswork/core/common/event.js';
-import { createSingleCallFunction } from '@vswork/core/common/functional.js';
-import { DisposableStore, IDisposable, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
-import { TextEditorSelectionSource } from '@vswork/platform/editor/common/editor.js';
+import { status } from '@/ui/base/aria/aria.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Event } from '@/vs/base/common/event.js';
+import { createSingleCallFunction } from '@/vs/base/common/functional.js';
+import { DisposableStore, IDisposable, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
+import { TextEditorSelectionSource } from '@/vs/platform/editor/common/editor.js';
 import {
     IQuickAccessProvider,
     IQuickAccessProviderRunOptions
-} from '@vswork/platform/quickinput/common/quickAccess.js';
-import { IKeyMods, IQuickPick, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
-import { themeColorFromId } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/quickinput/common/quickAccess.js';
+import { IKeyMods, IQuickPick, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import { themeColorFromId } from '@/vs/platform/theme/common/themeService.js';
 
 import { getCodeEditor, isDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { overviewRulerRangeHighlight } from '@/vs/editor/common/core/editorColorRegistry.js';

@@ -4,8 +4,8 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { CharCode } from '@vswork/core/common/charCode.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { CharacterClassifier } from '@/vs/editor/common/core/characterClassifier.js';
 

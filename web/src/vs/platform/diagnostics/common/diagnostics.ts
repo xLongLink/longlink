@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { ProcessItem } from '@vswork/core/common/processes.js';
-import { UriComponents } from '@vswork/core/common/uri.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { ProcessItem } from '@/vs/base/common/processes.js';
+import { UriComponents } from '@/vs/base/common/uri.js';
 
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import { IWorkspace } from '@/vs/platform/workspace/common/workspace.js';

@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { Event } from '@vswork/core/common/event.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { joinPath } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IFileService, IFileStatWithMetadata } from '@vswork/platform/files/common/files.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
-import { InMemoryStorageService } from '@vswork/platform/storage/common/storage.js';
-import { testWorkspace } from '@vswork/platform/tests/workspace/common/testWorkspace.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Event } from '@/vs/base/common/event.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { joinPath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IFileService, IFileStatWithMetadata } from '@/vs/platform/files/common/files.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
+import { InMemoryStorageService } from '@/vs/platform/storage/common/storage.js';
+import { testWorkspace } from '@web/editor/tests/platform/workspace/common/testWorkspace.js';
 
 import { WorkspacesFinderContribution } from '@/vs/workbench/contrib/workspaces/browser/workspaces.contribution.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';

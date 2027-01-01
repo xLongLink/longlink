@@ -6,9 +6,9 @@
 import type * as http from 'http';
 import type * as net from 'net';
 
-import { DeferredPromise } from '@vswork/core/common/async.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { DeferredPromise } from '@/vs/base/common/async.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 
 import type { IGitHubEndpointProvider } from '@/vs/platform/github/common/githubTypes.js';
 

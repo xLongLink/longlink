@@ -5,25 +5,25 @@
 
 import assert from 'assert';
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ManagedSettingValue } from '@vswork/core/common/policy.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ManagedSettingValue } from '@/vs/base/common/policy.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
 import {
     ConfigurationTarget,
     IConfigurationOverrides,
     IConfigurationValue
-} from '@vswork/platform/configuration/common/configuration.js';
+} from '@/vs/platform/configuration/common/configuration.js';
 import {
     ConfigurationScope,
     Extensions,
     IConfigurationNode,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { AgentNetworkDomainSettingId } from '@vswork/platform/networkFilter/common/settings.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { AgentNetworkDomainSettingId } from '@/vs/platform/networkFilter/common/settings.js';
 import {
     COPILOT_SANDBOX_ALLOW_BYPASS_KEY,
     COPILOT_SANDBOX_ALLOW_DEV_TOOL_ACCESS_KEY,
@@ -38,13 +38,13 @@ import {
     IManagedSettingsService,
     ManagedSettingsData,
     NullManagedSettingsService
-} from '@vswork/platform/policy/common/copilotManagedSettings.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { AgentSandboxEnabledValue, AgentSandboxSettingId } from '@vswork/platform/sandbox/common/settings.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { IUserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
+} from '@/vs/platform/policy/common/copilotManagedSettings.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { AgentSandboxEnabledValue, AgentSandboxSettingId } from '@/vs/platform/sandbox/common/settings.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 import { stub } from 'sinon';
 
 import { SettingMatches } from '@/vs/workbench/contrib/preferences/browser/preferencesSearch.js';

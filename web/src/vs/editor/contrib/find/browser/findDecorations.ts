@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { minimapFindMatch, overviewRulerFindMatchForeground } from '@vswork/platform/theme/common/colorRegistry.js';
-import { themeColorFromId } from '@vswork/platform/theme/common/themeService.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { minimapFindMatch, overviewRulerFindMatchForeground } from '@/vs/platform/theme/common/colorRegistry.js';
+import { themeColorFromId } from '@/vs/platform/theme/common/themeService.js';
 
 import { IActiveCodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { Position } from '@/vs/editor/common/core/position.js';

@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { groupAdjacentBy } from '@vswork/core/common/arrays.js';
-import { softAssert } from '@vswork/core/common/assert.js';
-import { rejectIfNotCanceled, RunOnceScheduler } from '@vswork/core/common/async.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { handleAsync } from '@vswork/core/common/errors.js';
-import { readHotReloadableExport } from '@vswork/core/common/hotReloadHelpers.js';
-import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { groupAdjacentBy } from '@/vs/base/common/arrays.js';
+import { softAssert } from '@/vs/base/common/assert.js';
+import { rejectIfNotCanceled, RunOnceScheduler } from '@/vs/base/common/async.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { handleAsync } from '@/vs/base/common/errors.js';
+import { readHotReloadableExport } from '@/vs/base/common/hotReloadHelpers.js';
+import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     derived,
@@ -22,8 +22,8 @@ import {
     observableValue,
     transaction,
     waitForState
-} from '@vswork/core/common/observable.js';
-import { isDefined } from '@vswork/core/common/types.js';
+} from '@/vs/base/common/observable.js';
+import { isDefined } from '@/vs/base/common/types.js';
 
 import { ISerializedLineRange, LineRange, LineRangeSet } from '@/vs/editor/common/core/ranges/lineRange.js';
 import { DefaultLinesDiffComputer } from '@/vs/editor/common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.js';

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IProcessEnvironment } from '@vswork/core/common/platform.js';
+import { IProcessEnvironment } from '@/vs/base/common/platform.js';
 
 export const enum ExtHostConnectionType {
     IPC = 1,

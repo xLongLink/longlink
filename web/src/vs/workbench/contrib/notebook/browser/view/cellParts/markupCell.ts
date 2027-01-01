@@ -3,30 +3,30 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import * as domSanitize from '@vswork/core/browser/domSanitize.js';
-import { renderIcon } from '@vswork/ui/base/iconLabel/iconLabels.js';
-import { disposableTimeout, raceCancellation } from '@vswork/core/common/async.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { CodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { IEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
-import { EditorContextKeys } from '@vswork/editor/common/editorContextKeys.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { tokenizeToStringSync } from '@vswork/editor/common/languages/textToHtmlTokenizer.js';
-import { IReadonlyTextBuffer } from '@vswork/editor/common/model.js';
-import { WordHighlighterContribution } from '@vswork/editor/contrib/wordHighlighter/browser/wordHighlighter.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import * as domSanitize from '@/vs/base/browser/domSanitize.js';
+import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
+import { disposableTimeout, raceCancellation } from '@/vs/base/common/async.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { tokenizeToStringSync } from '@/vs/editor/common/languages/textToHtmlTokenizer.js';
+import { IReadonlyTextBuffer } from '@/vs/editor/common/model.js';
+import { WordHighlighterContribution } from '@/vs/editor/contrib/wordHighlighter/browser/wordHighlighter.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 
 import {
     CellEditState,

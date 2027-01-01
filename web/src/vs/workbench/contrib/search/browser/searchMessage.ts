@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { SeverityIcon } from '@vswork/ui/base/severityIcon/severityIcon.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { parseLinkedText } from '@vswork/core/common/linkedText.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import Severity from '@vswork/core/common/severity.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { Link } from '@vswork/platform/opener/browser/link.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { SeverityIcon } from '@/ui/base/severityIcon/severityIcon.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { parseLinkedText } from '@/vs/base/common/linkedText.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import Severity from '@/vs/base/common/severity.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { Link } from '@/vs/platform/opener/browser/link.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 
 import {
     TextSearchCompleteMessage,

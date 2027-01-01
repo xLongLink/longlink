@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { importAMDNodeModule } from '@vswork/core/amdX.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { TestXtermLogger } from '@vswork/platform/tests/terminal/common/terminalTestHelpers.js';
+import { importAMDNodeModule } from '@/vs/amdX.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { TestXtermLogger } from '@web/editor/tests/platform/terminal/common/terminalTestHelpers.js';
 import type { Terminal } from '@xterm/xterm';
 import * as sinon from 'sinon';
 

@@ -5,26 +5,26 @@
 
 import assert from 'assert';
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { joinPath } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { joinPath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
 import {
     ExtensionStorageService,
     IExtensionStorageService
-} from '@vswork/platform/extensionManagement/common/extensionStorage.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { IStorageService, StorageScope } from '@vswork/platform/storage/common/storage.js';
-import { createInMemoryFileService } from '@vswork/platform/tests/files/common/inMemoryFileService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { TestWorkspace } from '@vswork/platform/tests/workspace/common/testWorkspace.js';
-import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentityService.js';
+} from '@/vs/platform/extensionManagement/common/extensionStorage.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { IStorageService, StorageScope } from '@/vs/platform/storage/common/storage.js';
+import { createInMemoryFileService } from '@web/editor/tests/platform/files/common/inMemoryFileService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { TestWorkspace } from '@web/editor/tests/platform/workspace/common/testWorkspace.js';
+import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
 import {
     IUserDataProfilesService,
     UserDataProfilesService
-} from '@vswork/platform/userDataProfile/common/userDataProfile.js';
+} from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 
 import { migrateExtensionStorage } from '@/vs/workbench/services/extensions/common/extensionStorageMigration.js';
 import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';

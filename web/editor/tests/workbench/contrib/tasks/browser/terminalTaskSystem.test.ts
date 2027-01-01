@@ -5,20 +5,20 @@
 
 import * as assert from 'assert';
 
-import { importAMDNodeModule } from '@vswork/core/amdX.js';
-import { asPromise, DeferredPromise, Sequencer, timeout } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { MarkerService } from '@vswork/platform/markers/common/markerService.js';
-import { TerminalCapability } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import { IShellLaunchConfig } from '@vswork/platform/terminal/common/terminal.js';
-import { ShellIntegrationAddon } from '@vswork/platform/terminal/common/xterm/shellIntegrationAddon.js';
-import { TestXtermLogger } from '@vswork/platform/tests/terminal/common/terminalTestHelpers.js';
-import { WorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
+import { importAMDNodeModule } from '@/vs/amdX.js';
+import { asPromise, DeferredPromise, Sequencer, timeout } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { MarkerService } from '@/vs/platform/markers/common/markerService.js';
+import { TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { IShellLaunchConfig } from '@/vs/platform/terminal/common/terminal.js';
+import { ShellIntegrationAddon } from '@/vs/platform/terminal/common/xterm/shellIntegrationAddon.js';
+import { TestXtermLogger } from '@web/editor/tests/platform/terminal/common/terminalTestHelpers.js';
+import { WorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
 
 import { TerminalTaskSystem } from '@/vs/workbench/contrib/tasks/browser/terminalTaskSystem.js';
 import { ApplyToKind, FileLocationKind, ProblemMatcher } from '@/vs/workbench/contrib/tasks/common/problemMatcher.js';

@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { $, append } from '@vswork/core/browser/dom.js';
-import { HoverPosition } from '@vswork/ui/base/hover/hoverWidget.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { spinningLoading } from '@vswork/platform/theme/common/iconRegistry.js';
+import { $, append } from '@/vs/base/browser/dom.js';
+import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { spinningLoading } from '@/vs/platform/theme/common/iconRegistry.js';
 
 import { CompositeBarAction, CompositeBarActionViewItem } from '@/vs/workbench/browser/parts/compositeBarActions.js';
 import { IconBadge, NumberBadge } from '@/vs/workbench/services/activity/common/activity.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
-import '@vswork/ui/base/codicons/codiconStyles.js';
+import '@/ui/base/codicons/codiconStyles.js';
 import '@/vs/workbench/browser/parts/activitybar/media/activityaction.css';
 import '@/vs/workbench/browser/parts/media/paneCompositePart.css';
 

@@ -4,9 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/workbench/contrib/terminalContrib/resizeDimensionsOverlay/browser/media/terminalResizeDimensionsOverlay.css';
-import { $ } from '@vswork/core/browser/dom.js';
-import { disposableTimeout } from '@vswork/core/common/async.js';
-import { Disposable, type IDisposable, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { $ } from '@/vs/base/browser/dom.js';
+import { disposableTimeout } from '@/vs/base/common/async.js';
+import { Disposable, type IDisposable, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 
 import type { IXtermTerminal } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import type { XtermTerminal } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal.js';

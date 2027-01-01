@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise, raceCancellationError, timeout } from '@vswork/core/common/async.js';
-import { bufferToReadable, bufferToStream, VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { CancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { consumeStream, newWriteableStream, ReadableStreamEvents } from '@vswork/core/common/stream.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { asPromise, DeferredPromise, raceCancellationError, timeout } from '@/vs/base/common/async.js';
+import { bufferToReadable, bufferToStream, VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { CancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { consumeStream, newWriteableStream, ReadableStreamEvents } from '@/vs/base/common/stream.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import {
     createFileSystemProviderError,

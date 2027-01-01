@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { commonPrefixLength } from '@vswork/core/common/strings.js';
+import { commonPrefixLength } from '@/vs/base/common/strings.js';
 
 import { TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
 import { Range } from '@/vs/editor/common/core/range.js';

@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { n } from '@vswork/core/browser/dom.js';
-import { renderIcon } from '@vswork/ui/base/iconLabel/iconLabels.js';
-import { assertNever } from '@vswork/core/common/assert.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { BugIndicatingError, handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { n } from '@/vs/base/browser/dom.js';
+import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
+import { assertNever } from '@/vs/base/common/assert.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { BugIndicatingError, handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     constObservable,
@@ -20,17 +20,17 @@ import {
     observableFromEvent,
     observableValue,
     runOnChange
-} from '@vswork/core/common/observable.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { HoverService } from '@vswork/platform/hover/browser/hoverService.js';
-import { HoverWidget } from '@vswork/platform/hover/browser/hoverWidget.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { asCssVariable } from '@vswork/platform/theme/common/colorUtils.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { IUserInteractionService } from '@vswork/platform/userInteraction/browser/userInteractionService.js';
+} from '@/vs/base/common/observable.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { HoverService } from '@/vs/platform/hover/browser/hoverService.js';
+import { HoverWidget } from '@/vs/platform/hover/browser/hoverWidget.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { asCssVariable } from '@/vs/platform/theme/common/colorUtils.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IUserInteractionService } from '@/vs/platform/userInteraction/browser/userInteractionService.js';
 
 import { ObservableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
 import { EditorOption, RenderLineNumbersType } from '@/vs/editor/common/config/editorOptions.js';

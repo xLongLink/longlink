@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { h } from '@vswork/core/browser/dom.js';
-import { ISerializableView, IViewSize } from '@vswork/ui/base/grid/grid.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { autorun, derived, IObservable, observableFromEvent } from '@vswork/core/common/observable.js';
-import { EditorExtensionsRegistry, IEditorContributionDescription } from '@vswork/editor/browser/editorExtensions.js';
-import { CodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { IEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { Selection } from '@vswork/editor/common/core/selection.js';
-import { CodeLensContribution } from '@vswork/editor/contrib/codelens/browser/codelensController.js';
-import { FoldingController } from '@vswork/editor/contrib/folding/browser/folding.js';
-import { MenuWorkbenchToolBar } from '@vswork/platform/actions/browser/toolbar.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { observableConfigValue } from '@vswork/platform/observable/common/platformObservableUtils.js';
+import { h } from '@/vs/base/browser/dom.js';
+import { ISerializableView, IViewSize } from '@/ui/base/grid/grid.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { autorun, derived, IObservable, observableFromEvent } from '@/vs/base/common/observable.js';
+import { EditorExtensionsRegistry, IEditorContributionDescription } from '@/vs/editor/browser/editorExtensions.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { CodeLensContribution } from '@/vs/editor/contrib/codelens/browser/codelensController.js';
+import { FoldingController } from '@/vs/editor/contrib/folding/browser/folding.js';
+import { MenuWorkbenchToolBar } from '@/vs/platform/actions/browser/toolbar.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { observableConfigValue } from '@/vs/platform/observable/common/platformObservableUtils.js';
 
 import {
     DEFAULT_EDITOR_MAX_DIMENSIONS,

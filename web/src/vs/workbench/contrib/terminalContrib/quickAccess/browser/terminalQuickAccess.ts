@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { matchesFuzzyIconAware, parseLabelWithIcons } from '@vswork/core/common/iconLabels.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { matchesFuzzyIconAware, parseLabelWithIcons } from '@/vs/base/common/iconLabels.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import {
     IPickerQuickAccessItem,
     PickerQuickAccessProvider,
     TriggerAction
-} from '@vswork/platform/quickinput/browser/pickerQuickAccess.js';
-import { IQuickPickSeparator } from '@vswork/platform/quickinput/common/quickInput.js';
-import { TerminalLocation } from '@vswork/platform/terminal/common/terminal.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/quickinput/browser/pickerQuickAccess.js';
+import { IQuickPickSeparator } from '@/vs/platform/quickinput/common/quickInput.js';
+import { TerminalLocation } from '@/vs/platform/terminal/common/terminal.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {

@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Color, RGBA } from '@vswork/core/common/color.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ScrollEvent } from '@vswork/core/common/scrollable.js';
-import { isFirefox } from '@vswork/core/browser/browser.js';
-import { DataTransfers } from '@vswork/core/browser/dnd.js';
+import { Color, RGBA } from '@/vs/base/common/color.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ScrollEvent } from '@/vs/base/common/scrollable.js';
+import { isFirefox } from '@/vs/base/browser/browser.js';
+import { DataTransfers } from '@/vs/base/browser/dnd.js';
 import {
     $,
     addDisposableListener,
@@ -20,13 +20,13 @@ import {
     getWindow,
     isHTMLElement,
     trackFocus
-} from '@vswork/core/browser/dom.js';
-import { DomEmitter } from '@vswork/core/browser/event.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { EventType as TouchEventType, Gesture } from '@vswork/core/browser/touch.js';
+} from '@/vs/base/browser/dom.js';
+import { DomEmitter } from '@/vs/base/browser/event.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { EventType as TouchEventType, Gesture } from '@/vs/base/browser/touch.js';
 import { IBoundarySashes, Orientation } from '@/ui/base/sash/sash.js';
 import '@/ui/base/splitview/paneview.css';
-import { localize } from '@vswork/core/nls.js';
+import { localize } from '@/vs/nls.js';
 import { applyDragImage } from '@/ui/base/dnd/dnd.js';
 import { IView, Sizing, SplitView } from '@/ui/base/splitview/splitview.js';
 

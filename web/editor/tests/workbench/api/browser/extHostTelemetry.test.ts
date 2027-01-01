@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     ExtensionIdentifier,
     IExtensionDescription,
     TargetPlatform
-} from '@vswork/platform/extensions/common/extensions.js';
-import { DEFAULT_LOG_LEVEL, LogLevel } from '@vswork/platform/log/common/log.js';
-import { TelemetryLevel } from '@vswork/platform/telemetry/common/telemetry.js';
-import { TestTelemetryLoggerService } from '@vswork/platform/tests/telemetry/common/testTelemetryLoggerService.js';
+} from '@/vs/platform/extensions/common/extensions.js';
+import { DEFAULT_LOG_LEVEL, LogLevel } from '@/vs/platform/log/common/log.js';
+import { TelemetryLevel } from '@/vs/platform/telemetry/common/telemetry.js';
+import { TestTelemetryLoggerService } from '@web/editor/tests/platform/telemetry/common/testTelemetryLoggerService.js';
 import type { TelemetryLogger, TelemetryLoggerOptions, TelemetrySender } from 'vscode';
 
 import { IExtHostInitDataService } from '@/vs/workbench/api/common/extHostInitDataService.js';

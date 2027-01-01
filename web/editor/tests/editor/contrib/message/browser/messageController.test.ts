@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 
 import { MessageController } from '@/vs/editor/contrib/message/browser/messageController.js';
 import { withTestCodeEditor } from '@web/editor/tests/editor/browser/testCodeEditor.js';

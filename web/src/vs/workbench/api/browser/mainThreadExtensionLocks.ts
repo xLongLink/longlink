@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DeferredPromise, raceTimeout } from '@vswork/core/common/async.js';
-import { CancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { Lazy } from '@vswork/core/common/lazy.js';
+import { DeferredPromise, raceTimeout } from '@/vs/base/common/async.js';
+import { CancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
 import {
     Disposable,
     DisposableMap,
     DisposableStore,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { autorun, IObservable } from '@vswork/core/common/observable.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { IExtensionLockService } from '@vswork/platform/extensions/common/extensionLock.js';
+} from '@/vs/base/common/lifecycle.js';
+import { autorun, IObservable } from '@/vs/base/common/observable.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { IExtensionLockService } from '@/vs/platform/extensions/common/extensionLock.js';
 
 import { extensionHostTerminationBudgetMs } from '@/vs/workbench/services/extensions/common/extensionHostProtocol.js';
 import { ExtHostExtensionServiceShape } from '@/vs/workbench/api/common/extHost.protocol.js';

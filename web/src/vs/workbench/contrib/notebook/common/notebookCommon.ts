@@ -3,28 +3,28 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { IDiffResult } from '@vswork/core/common/diff/diff.js';
-import { Event } from '@vswork/core/common/event.js';
-import * as glob from '@vswork/core/common/glob.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { Mimes } from '@vswork/core/common/mime.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isWindows } from '@vswork/core/common/platform.js';
-import { ISplice } from '@vswork/core/common/sequence.js';
-import { ThemeColor } from '@vswork/core/common/themables.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { Command, WorkspaceEditMetadata } from '@vswork/editor/common/languages.js';
-import { IReadonlyTextBuffer, ITextModel } from '@vswork/editor/common/model.js';
-import { IAccessibilityInformation } from '@vswork/platform/accessibility/common/accessibility.js';
-import { RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { IFileReadLimits } from '@vswork/platform/files/common/files.js';
-import { UndoRedoGroup } from '@vswork/platform/undoRedo/common/undoRedo.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { IDiffResult } from '@/vs/base/common/diff/diff.js';
+import { Event } from '@/vs/base/common/event.js';
+import * as glob from '@/vs/base/common/glob.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { Mimes } from '@/vs/base/common/mime.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import { ISplice } from '@/vs/base/common/sequence.js';
+import { ThemeColor } from '@/vs/base/common/themables.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Command, WorkspaceEditMetadata } from '@/vs/editor/common/languages.js';
+import { IReadonlyTextBuffer, ITextModel } from '@/vs/editor/common/model.js';
+import { IAccessibilityInformation } from '@/vs/platform/accessibility/common/accessibility.js';
+import { RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { IFileReadLimits } from '@/vs/platform/files/common/files.js';
+import { UndoRedoGroup } from '@/vs/platform/undoRedo/common/undoRedo.js';
 
 import { IRevertOptions, ISaveOptions, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
 import { RegisteredEditorPriority } from '@/vs/workbench/services/editor/common/editorResolverService.js';

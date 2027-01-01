@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
+import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
 
 import { getModernSideBarBackground, MODERN_SIDE_BAR_BORDER } from '@/vs/workbench/common/theme.js';
 import '@/vs/workbench/contrib/modernUI/browser/media/sidebarColors.css';

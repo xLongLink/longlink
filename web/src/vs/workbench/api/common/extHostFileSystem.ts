@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CharCode } from '@vswork/core/common/charCode.js';
-import { IMarkdownString, isMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { commonPrefixLength } from '@vswork/core/common/strings.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { Edge, LinkComputer, State, StateMachine } from '@vswork/editor/common/languages/linkComputer.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import * as files from '@vswork/platform/files/common/files.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
+import { IMarkdownString, isMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { commonPrefixLength } from '@/vs/base/common/strings.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { Edge, LinkComputer, State, StateMachine } from '@/vs/editor/common/languages/linkComputer.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import * as files from '@/vs/platform/files/common/files.js';
 import type * as vscode from 'vscode';
 
 import { checkProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';

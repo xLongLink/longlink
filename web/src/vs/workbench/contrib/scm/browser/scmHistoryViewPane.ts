@@ -4,24 +4,24 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/workbench/contrib/scm/browser/media/scm.css';
-import { IDragAndDropData } from '@vswork/core/browser/dnd.js';
-import { $, append, h, reset } from '@vswork/core/browser/dom.js';
-import { IActionViewItem } from '@vswork/ui/base/actionbar/actionbar.js';
-import { ActionViewItem } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { IDropdownMenuActionViewItemOptions } from '@vswork/ui/base/dropdown/dropdownActionViewItem.js';
-import { HoverStyle, IDelayedHoverOptions, IHoverLifecycleOptions } from '@vswork/ui/base/hover/hover.js';
-import { HoverPosition } from '@vswork/ui/base/hover/hoverWidget.js';
-import { IconLabel } from '@vswork/ui/base/iconLabel/iconLabel.js';
-import { IIdentityProvider, IListVirtualDelegate } from '@vswork/ui/base/list/list.js';
-import { ElementsDragAndDropData, ListViewTargetSector } from '@vswork/ui/base/list/listView.js';
-import { IListAccessibilityProvider } from '@vswork/ui/base/list/listWidget.js';
-import { LabelFuzzyScore } from '@vswork/ui/base/tree/abstractTree.js';
-import { ITreeCompressionDelegate } from '@vswork/ui/base/tree/asyncDataTree.js';
-import { ICompressedTreeNode } from '@vswork/ui/base/tree/compressedObjectTreeModel.js';
+import { IDragAndDropData } from '@/vs/base/browser/dnd.js';
+import { $, append, h, reset } from '@/vs/base/browser/dom.js';
+import { IActionViewItem } from '@/ui/base/actionbar/actionbar.js';
+import { ActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
+import { IDropdownMenuActionViewItemOptions } from '@/ui/base/dropdown/dropdownActionViewItem.js';
+import { HoverStyle, IDelayedHoverOptions, IHoverLifecycleOptions } from '@/ui/base/hover/hover.js';
+import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
+import { IconLabel } from '@/ui/base/iconLabel/iconLabel.js';
+import { IIdentityProvider, IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { ElementsDragAndDropData, ListViewTargetSector } from '@/ui/base/list/listView.js';
+import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
+import { LabelFuzzyScore } from '@/ui/base/tree/abstractTree.js';
+import { ITreeCompressionDelegate } from '@/ui/base/tree/asyncDataTree.js';
+import { ICompressedTreeNode } from '@/ui/base/tree/compressedObjectTreeModel.js';
 import {
     ICompressibleKeyboardNavigationLabelProvider,
     ICompressibleTreeRenderer
-} from '@vswork/ui/base/tree/objectTree.js';
+} from '@/ui/base/tree/objectTree.js';
 import {
     IAsyncDataSource,
     ITreeContextMenuEvent,
@@ -29,20 +29,20 @@ import {
     ITreeElementRenderDetails,
     ITreeNode,
     ITreeSorter
-} from '@vswork/ui/base/tree/tree.js';
-import { ActionRunner, IAction, IActionRunner } from '@vswork/core/common/actions.js';
-import { delta, groupBy } from '@vswork/core/common/arrays.js';
-import { Sequencer, Throttler } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { groupBy as groupBy2 } from '@vswork/core/common/collections.js';
-import { compareFileNames, comparePaths } from '@vswork/core/common/comparers.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { createMatches, FuzzyScore, IMatch } from '@vswork/core/common/filters.js';
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { stripIcons } from '@vswork/core/common/iconLabels.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
+} from '@/ui/base/tree/tree.js';
+import { ActionRunner, IAction, IActionRunner } from '@/vs/base/common/actions.js';
+import { delta, groupBy } from '@/vs/base/common/arrays.js';
+import { Sequencer, Throttler } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { groupBy as groupBy2 } from '@/vs/base/common/collections.js';
+import { compareFileNames, comparePaths } from '@/vs/base/common/comparers.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { createMatches, FuzzyScore, IMatch } from '@/vs/base/common/filters.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { stripIcons } from '@/vs/base/common/iconLabels.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
 import {
     combinedDisposable,
     Disposable,
@@ -50,8 +50,8 @@ import {
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { clamp } from '@vswork/core/common/numbers.js';
+} from '@/vs/base/common/lifecycle.js';
+import { clamp } from '@/vs/base/common/numbers.js';
 import {
     autorun,
     constObservable,
@@ -64,20 +64,20 @@ import {
     observableValue,
     runOnChange,
     waitForState
-} from '@vswork/core/common/observable.js';
-import { basename } from '@vswork/core/common/path.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { IResourceNode, ResourceTree } from '@vswork/core/common/resourceTree.js';
-import { compare } from '@vswork/core/common/strings.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { Mutable } from '@vswork/core/common/types.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
+} from '@/vs/base/common/observable.js';
+import { basename } from '@/vs/base/common/path.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { IResourceNode, ResourceTree } from '@/vs/base/common/resourceTree.js';
+import { compare } from '@/vs/base/common/strings.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { Mutable } from '@/vs/base/common/types.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
 import {
     getActionBarActions,
     getFlatContextMenuActions
-} from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { WorkbenchToolBar } from '@vswork/platform/actions/browser/toolbar.js';
+} from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { WorkbenchToolBar } from '@/vs/platform/actions/browser/toolbar.js';
 import {
     Action2,
     IMenuService,
@@ -85,32 +85,32 @@ import {
     MenuId,
     MenuRegistry,
     registerAction2
-} from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpr, IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { CodeDataTransfers } from '@vswork/platform/dnd/browser/dnd.js';
-import { IResourceEditorInput } from '@vswork/platform/editor/common/editor.js';
-import { FileKind } from '@vswork/platform/files/common/files.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { IOpenEvent, WorkbenchCompressibleAsyncDataTree } from '@vswork/platform/list/browser/listService.js';
-import { IMarkdownRendererService } from '@vswork/platform/markdown/browser/markdownRenderer.js';
-import { observableConfigValue } from '@vswork/platform/observable/common/platformObservableUtils.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { IProgressService } from '@vswork/platform/progress/common/progress.js';
+} from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr, IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { CodeDataTransfers } from '@/vs/platform/dnd/browser/dnd.js';
+import { IResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
+import { FileKind } from '@/vs/platform/files/common/files.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { IOpenEvent, WorkbenchCompressibleAsyncDataTree } from '@/vs/platform/list/browser/listService.js';
+import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
+import { observableConfigValue } from '@/vs/platform/observable/common/platformObservableUtils.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IProgressService } from '@/vs/platform/progress/common/progress.js';
 import {
     IQuickInputService,
     IQuickPickItem,
     IQuickPickSeparator
-} from '@vswork/platform/quickinput/common/quickInput.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { asCssVariable, ColorIdentifier } from '@vswork/platform/theme/common/colorRegistry.js';
-import { IFileIconTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { asCssVariable, ColorIdentifier } from '@/vs/platform/theme/common/colorRegistry.js';
+import { IFileIconTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { IResourceLabel, ResourceLabels } from '@/vs/workbench/browser/labels.js';
 import { IViewPaneOptions, ViewAction, ViewPane, ViewPaneShowActions } from '@/vs/workbench/browser/parts/views/viewPane.js';

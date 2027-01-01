@@ -7,10 +7,10 @@ import assert from 'assert';
 import { createHash } from 'crypto';
 import { readFileSync } from 'fs';
 
-import { FileAccess } from '@vswork/core/common/network.js';
-import { join } from '@vswork/core/common/path.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { FileAccess } from '@/vs/base/common/network.js';
+import { join } from '@/vs/base/common/path.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { WebviewMouseActivity } from '@/vs/workbench/contrib/webview/common/webview.js';
 import { runWebviewScript as runShell } from '@web/editor/tests/workbench/contrib/webview/node/webviewScript.js';

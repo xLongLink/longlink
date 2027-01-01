@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { toError } from '@vswork/core/common/errors.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { toError } from '@/vs/base/common/errors.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { IExtensionGalleryService } from '@/vs/platform/extensionManagement/common/extensionManagement.js';
 import { IExtensionResourceLoaderService } from '@/vs/platform/extensionResourceLoader/common/extensionResourceLoader.js';

@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { deepFreeze } from '@vswork/core/common/objects.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { ISerializedModelContentChangedEvent } from '@vswork/editor/common/textModelEvents.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { deepFreeze } from '@/vs/base/common/objects.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { ISerializedModelContentChangedEvent } from '@/vs/editor/common/textModelEvents.js';
 import type * as vscode from 'vscode';
 
 import { ExtHostDocumentsShape, IMainContext, MainContext, MainThreadDocumentsShape } from '@/vs/workbench/api/common/extHost.protocol.js';

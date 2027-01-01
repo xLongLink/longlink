@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { IListRenderer, IListVirtualDelegate } from '@vswork/ui/base/list/list.js';
-import { List } from '@vswork/ui/base/list/listWidget.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { IListRenderer, IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { List } from '@/ui/base/list/listWidget.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { findFirstDirtyEditor } from '@/vs/workbench/contrib/files/browser/views/openEditorsView.js';
 import { OpenEditor } from '@/vs/workbench/contrib/files/common/files.js';

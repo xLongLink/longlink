@@ -3,29 +3,29 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDimension } from '@vswork/core/browser/dom.js';
-import { Orientation } from '@vswork/ui/base/splitview/splitview.js';
-import type { MaybePromise } from '@vswork/core/common/async.js';
-import { Color } from '@vswork/core/common/color.js';
-import { type DynamicListEventMultiplexer, Event, IDynamicListEventMultiplexer } from '@vswork/core/common/event.js';
-import { DisposableStore, IDisposable, type IReference } from '@vswork/core/common/lifecycle.js';
-import { OperatingSystem } from '@vswork/core/common/platform.js';
-import { isNumber, type SingleOrMany } from '@vswork/core/common/types.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import type { IMenu } from '@vswork/platform/actions/common/actions.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import type { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeyMods } from '@vswork/platform/quickinput/common/quickInput.js';
+import { IDimension } from '@/vs/base/browser/dom.js';
+import { Orientation } from '@/ui/base/splitview/splitview.js';
+import type { MaybePromise } from '@/vs/base/common/async.js';
+import { Color } from '@/vs/base/common/color.js';
+import { type DynamicListEventMultiplexer, Event, IDynamicListEventMultiplexer } from '@/vs/base/common/event.js';
+import { DisposableStore, IDisposable, type IReference } from '@/vs/base/common/lifecycle.js';
+import { OperatingSystem } from '@/vs/base/common/platform.js';
+import { isNumber, type SingleOrMany } from '@/vs/base/common/types.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import type { IMenu } from '@/vs/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import type { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeyMods } from '@/vs/platform/quickinput/common/quickInput.js';
 import {
     IMarkProperties,
     ITerminalCapabilityImplMap,
     ITerminalCapabilityStore,
     ITerminalCommand,
     TerminalCapability
-} from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import type { ICurrentPartialCommand } from '@vswork/platform/terminal/common/capabilities/commandDetection/terminalCommand.js';
-import { IMergedEnvironmentVariableCollection } from '@vswork/platform/terminal/common/environmentVariable.js';
+} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import type { ICurrentPartialCommand } from '@/vs/platform/terminal/common/capabilities/commandDetection/terminalCommand.js';
+import { IMergedEnvironmentVariableCollection } from '@/vs/platform/terminal/common/environmentVariable.js';
 import {
     type IDecorationAddon,
     IExtensionTerminalProfile,
@@ -45,9 +45,9 @@ import {
     TerminalType,
     TitleEventSource,
     WaitOnExitValue
-} from '@vswork/platform/terminal/common/terminal.js';
-import { IColorTheme } from '@vswork/platform/theme/common/themeService.js';
-import { IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/terminal/common/terminal.js';
+import { IColorTheme } from '@/vs/platform/theme/common/themeService.js';
+import { IWorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
 import type { IProgressState } from '@xterm/addon-progress';
 import type {
     IBufferRange,

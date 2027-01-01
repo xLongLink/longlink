@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Color, RGBA } from '@vswork/core/common/color.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Color, RGBA } from '@/vs/base/common/color.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 
 import { DocumentColorProvider, IColor, IColorInformation, IColorPresentation } from '@/vs/editor/common/languages.js';
 import { ITextModel } from '@/vs/editor/common/model.js';

@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IAction } from '@vswork/core/common/actions.js';
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { CancelablePromise, createCancelablePromise, raceCancellation } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { VSDataTransfer } from '@vswork/core/common/dataTransfer.js';
-import { isCancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { HierarchicalKind } from '@vswork/core/common/hierarchicalKind.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { localize } from '@vswork/core/nls.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { LocalSelectionTransfer } from '@vswork/platform/dnd/browser/dnd.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { CancelablePromise, createCancelablePromise, raceCancellation } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { VSDataTransfer } from '@/vs/base/common/dataTransfer.js';
+import { isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { HierarchicalKind } from '@/vs/base/common/hierarchicalKind.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { localize } from '@/vs/nls.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { LocalSelectionTransfer } from '@/vs/platform/dnd/browser/dnd.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { toExternalVSDataTransfer } from '@/vs/editor/browser/dataTransfer.js';
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';

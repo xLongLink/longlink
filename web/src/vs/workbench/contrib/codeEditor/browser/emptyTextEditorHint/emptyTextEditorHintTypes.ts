@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IEditorContribution } from '@vswork/editor/common/editorCommon.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
 
 export const EmptyTextEditorHintContributionId = 'editor.contrib.emptyTextEditorHint';
 

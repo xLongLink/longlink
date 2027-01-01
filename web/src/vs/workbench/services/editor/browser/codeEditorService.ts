@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { isEqual } from '@vswork/core/common/resources.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { isEqual } from '@/vs/base/common/resources.js';
 import {
     getCodeEditor,
     ICodeEditor,
     isCodeEditor,
     isCompositeEditor,
     isDiffEditor
-} from '@vswork/editor/browser/editorBrowser.js';
-import { AbstractCodeEditorService } from '@vswork/editor/browser/services/abstractCodeEditorService.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { ScrollType } from '@vswork/editor/common/editorCommon.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IResourceEditorInput } from '@vswork/platform/editor/common/editor.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { AbstractCodeEditorService } from '@/vs/editor/browser/services/abstractCodeEditorService.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { IWorkbenchEditorConfiguration } from '@/vs/workbench/common/editor.js';
 import { applyTextEditorOptions } from '@/vs/workbench/common/editor/editorOptions.js';

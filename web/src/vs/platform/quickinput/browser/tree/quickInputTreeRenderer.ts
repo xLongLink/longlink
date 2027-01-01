@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as cssJs from '@vswork/core/browser/cssValue.js';
-import * as dom from '@vswork/core/browser/dom.js';
-import { IManagedHoverTooltipMarkdownString } from '@vswork/ui/base/hover/hover.js';
-import { IHoverDelegate } from '@vswork/ui/base/hover/hoverDelegate.js';
-import { IconLabel } from '@vswork/ui/base/iconLabel/iconLabel.js';
+import * as cssJs from '@/vs/base/browser/cssValue.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { IManagedHoverTooltipMarkdownString } from '@/ui/base/hover/hover.js';
+import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
+import { IconLabel } from '@/ui/base/iconLabel/iconLabel.js';
 import {
     createToggleActionViewItemProvider,
     IToggleStyles,
     TriStateCheckbox
-} from '@vswork/ui/base/toggle/toggle.js';
-import { ToolBar } from '@vswork/ui/base/toolbar/toolbar.js';
-import { ITreeElementRenderDetails, ITreeNode, ITreeRenderer } from '@vswork/ui/base/tree/tree.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { escape } from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
+} from '@/ui/base/toggle/toggle.js';
+import { ToolBar } from '@/ui/base/toolbar/toolbar.js';
+import { ITreeElementRenderDetails, ITreeNode, ITreeRenderer } from '@/ui/base/tree/tree.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { escape } from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
 import { defaultCheckboxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';

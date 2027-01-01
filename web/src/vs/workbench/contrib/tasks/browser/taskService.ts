@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as nls from '@vswork/core/nls.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
+import * as nls from '@/vs/nls.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IWorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
 
 import { ExecutionEngine } from '@/vs/workbench/contrib/tasks/common/tasks.js';
 import { ITaskFilter, ITaskService } from '@/vs/workbench/contrib/tasks/common/taskService.js';

@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { $, append, getWindow } from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
-import { UnthemedProductIconTheme } from '@vswork/platform/theme/browser/iconsStyleSheet.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { $, append, getWindow } from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
+import { UnthemedProductIconTheme } from '@/vs/platform/theme/browser/iconsStyleSheet.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '@/vs/workbench/browser/labels.js';
 import { DecorationsService } from '@/vs/workbench/services/decorations/browser/decorationsService.js';

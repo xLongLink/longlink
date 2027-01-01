@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append, clearNode } from '@vswork/core/browser/dom.js';
-import { Widget } from '@vswork/ui/base/widget.js';
-import { IAction } from '@vswork/core/common/actions.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { $, append, clearNode } from '@/vs/base/browser/dom.js';
+import { Widget } from '@/ui/base/widget.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
 
 import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';

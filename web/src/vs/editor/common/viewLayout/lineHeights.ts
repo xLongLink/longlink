@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { binarySearch2 } from '@vswork/core/common/arrays.js';
-import { intersection } from '@vswork/core/common/collections.js';
+import { binarySearch2 } from '@/vs/base/common/arrays.js';
+import { intersection } from '@/vs/base/common/collections.js';
 
 import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';

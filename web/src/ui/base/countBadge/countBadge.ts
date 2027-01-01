@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { format } from '@vswork/core/common/strings.js';
-import { $, append } from '@vswork/core/browser/dom.js';
+import { format } from '@/vs/base/common/strings.js';
+import { $, append } from '@/vs/base/browser/dom.js';
 import '@/ui/base/countBadge/countBadge.css';
-import { Disposable, IDisposable, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { Disposable, IDisposable, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 import { getBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
 
 export interface ICountBadgeOptions {

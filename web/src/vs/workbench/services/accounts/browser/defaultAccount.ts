@@ -8,26 +8,26 @@ import {
     IDefaultAccount,
     IDefaultAccountAuthenticationProvider,
     IPolicyData
-} from '@vswork/core/common/defaultAccount.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { equals } from '@vswork/core/common/objects.js';
-import { localize2 } from '@vswork/core/nls.js';
-import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
+} from '@/vs/base/common/defaultAccount.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { equals } from '@/vs/base/common/objects.js';
+import { localize2 } from '@/vs/nls.js';
+import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
 import {
     IDefaultAccountProvider,
     IDefaultAccountRefreshOptions,
     IDefaultAccountService,
     IManagedSettingsCompatibilityError,
     ManagedSettingsFetchStatus
-} from '@vswork/platform/defaultAccount/common/defaultAccount.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
+} from '@/vs/platform/defaultAccount/common/defaultAccount.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 import {
     IManagedSettingsFreshness,
     MANAGED_SETTINGS_FRESHNESS_NOT_REQUIRED,
     ManagedSettingsFreshnessState
-} from '@vswork/platform/policy/common/managedSettingsFreshness.js';
+} from '@/vs/platform/policy/common/managedSettingsFreshness.js';
 
 export const DEFAULT_ACCOUNT_SIGN_IN_COMMAND = 'workbench.actions.accounts.signIn';
 

@@ -3,27 +3,27 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import Severity from '@vswork/core/common/severity.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { IBulkEditService, ResourceEdit } from '@vswork/editor/browser/services/bulkEditService.js';
-import { Action2, MenuId, registerAction2 } from '@vswork/platform/actions/common/actions.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import Severity from '@/vs/base/common/severity.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { IBulkEditService, ResourceEdit } from '@/vs/editor/browser/services/bulkEditService.js';
+import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
 import {
     ContextKeyExpr,
     IContextKey,
     IContextKeyService,
     RawContextKey
-} from '@vswork/platform/contextkey/common/contextkey.js';
-import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import type { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { WorkbenchListFocusContextKey } from '@vswork/platform/list/browser/listService.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import type { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { WorkbenchListFocusContextKey } from '@/vs/platform/list/browser/listService.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
 
 import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
 import { FocusedViewContext } from '@/vs/workbench/common/contextkeys.js';

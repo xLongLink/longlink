@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { timeout } from '@vswork/core/common/async.js';
-import { toErrorMessage } from '@vswork/core/common/errorMessage.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/virtualScheduling/runWithFakedTimers.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/virtualScheduling/runWithFakedTimers.js';
 
 import {
     AbstractMessageLogger,

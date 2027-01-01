@@ -5,15 +5,15 @@
 
 // Common search service registrations shared between the main workbench and the Agents window.
 
-import { EXCLUDE_EXCEPTION_KEY_PATTERN } from '@vswork/core/common/glob.js';
-import * as nls from '@vswork/core/nls.js';
+import { EXCLUDE_EXCEPTION_KEY_PATTERN } from '@/vs/base/common/glob.js';
+import * as nls from '@/vs/nls.js';
 import {
     ConfigurationScope,
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import {
     DEFAULT_MAX_SEARCH_RESULTS,

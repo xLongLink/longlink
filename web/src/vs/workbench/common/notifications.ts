@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Action } from '@vswork/core/common/actions.js';
-import { equals } from '@vswork/core/common/arrays.js';
-import { isErrorWithActions, toErrorMessage } from '@vswork/core/common/errorMessage.js';
-import { isCancellationError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { LinkedText, LinkedTextNode, parseLinkedText } from '@vswork/core/common/linkedText.js';
-import { mapsStrictEqualIgnoreOrder } from '@vswork/core/common/map.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { Action } from '@/vs/base/common/actions.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { isErrorWithActions, toErrorMessage } from '@/vs/base/common/errorMessage.js';
+import { isCancellationError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { LinkedText, LinkedTextNode, parseLinkedText } from '@/vs/base/common/linkedText.js';
+import { mapsStrictEqualIgnoreOrder } from '@/vs/base/common/map.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     INotification,
     INotificationActions,
@@ -29,14 +29,14 @@ import {
     NotificationPriority,
     NotificationsFilter,
     Severity
-} from '@vswork/platform/notification/common/notification.js';
-import { isLegacyExtensionLinkParsing } from '@vswork/platform/notification/common/notificationLegacy.js';
-import { NotificationText } from '@vswork/platform/notification/common/notificationMessage.js';
+} from '@/vs/platform/notification/common/notification.js';
+import { isLegacyExtensionLinkParsing } from '@/vs/platform/notification/common/notificationLegacy.js';
+import { NotificationText } from '@/vs/platform/notification/common/notificationMessage.js';
 import {
     getNotificationTelemetrySource,
     INotificationTelemetrySource,
     withNotificationActionTelemetry
-} from '@vswork/platform/notification/common/notificationTelemetry.js';
+} from '@/vs/platform/notification/common/notificationTelemetry.js';
 
 import { inheritNotificationTelemetry } from '@/vs/workbench/common/notificationTelemetry.js';
 

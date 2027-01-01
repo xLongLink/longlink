@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { autorun, derived, IObservable, observableValue } from '@vswork/core/common/observable.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { observableCodeEditor } from '@vswork/editor/browser/observableCodeEditor.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { autorun, derived, IObservable, observableValue } from '@/vs/base/common/observable.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
 import {
     IRenameSymbolTrackerService,
     type ITrackedWord
-} from '@vswork/editor/browser/services/renameSymbolTrackerService.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { StandardTokenType } from '@vswork/editor/common/encodedTokenAttributes.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { TextModelEditSource } from '@vswork/editor/common/textModelEditSource.js';
-import { IModelContentChangedEvent } from '@vswork/editor/common/textModelEvents.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
+} from '@/vs/editor/browser/services/renameSymbolTrackerService.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { TextModelEditSource } from '@/vs/editor/common/textModelEditSource.js';
+import { IModelContentChangedEvent } from '@/vs/editor/common/textModelEvents.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
 
 /**
  * Checks if a model content change event was caused only by typing or pasting.

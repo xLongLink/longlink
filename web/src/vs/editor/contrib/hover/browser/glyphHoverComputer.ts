@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asArray } from '@vswork/core/common/arrays.js';
-import { IMarkdownString, isEmptyMarkdownString } from '@vswork/core/common/htmlContent.js';
+import { asArray } from '@/vs/base/common/arrays.js';
+import { IMarkdownString, isEmptyMarkdownString } from '@/vs/base/common/htmlContent.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { GlyphMarginLane } from '@/vs/editor/common/model.js';

@@ -5,24 +5,24 @@
 
 import assert from 'assert';
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
 import {
     IFolderLocationChangeEvent,
     IResolvedFolderLocation,
     IWorkspaceFolderLocationService
-} from '@vswork/platform/workspace/common/folderLocations.js';
+} from '@/vs/platform/workspace/common/folderLocations.js';
 import {
     IWorkspaceContextService,
     IWorkspaceFolder,
     IWorkspaceFoldersChangeEvent,
     WorkbenchState
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 
 import { SESSIONS_FILES_VIEW_ID, VIEW_ID } from '@/vs/workbench/contrib/files/common/files.js';
 import { FolderLocationTitleBadgeContribution } from '@/vs/workbench/contrib/workspaces/browser/folderLocationTitleBadge.js';

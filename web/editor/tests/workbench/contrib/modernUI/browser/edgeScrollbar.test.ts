@@ -5,27 +5,27 @@
 
 import assert from 'assert';
 
-import { $, append, Dimension } from '@vswork/core/browser/dom.js';
-import { registerOverlayAnchor } from '@vswork/core/browser/overlayLayoutElement.js';
-import { ScrollableElement } from '@vswork/ui/base/scrollbar/scrollableElement.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { timeout } from '@vswork/core/common/async.js';
-import { Event } from '@vswork/core/common/event.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ScrollbarVisibility } from '@vswork/core/common/scrollable.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { CodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { DiffEditorWidget } from '@vswork/editor/browser/widget/diffEditor/diffEditorWidget.js';
-import { IDiffProviderFactoryService } from '@vswork/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
-import { RefCounted } from '@vswork/editor/browser/widget/diffEditor/utils.js';
-import { TestDiffProviderFactoryService } from '@vswork/editor/tests/browser/diff/testDiffProviderFactoryService.js';
-import { createCodeEditorServices } from '@vswork/editor/tests/browser/testCodeEditor.js';
-import { createTextModel, instantiateTextModel } from '@vswork/editor/tests/common/testTextModel.js';
-import { IAccessibilitySignalService } from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { emptyProgressRunner, IEditorProgressService } from '@vswork/platform/progress/common/progress.js';
-import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
+import { $, append, Dimension } from '@/vs/base/browser/dom.js';
+import { registerOverlayAnchor } from '@/vs/base/browser/overlayLayoutElement.js';
+import { ScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { Event } from '@/vs/base/common/event.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { DiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
+import { IDiffProviderFactoryService } from '@/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
+import { RefCounted } from '@/vs/editor/browser/widget/diffEditor/utils.js';
+import { TestDiffProviderFactoryService } from '@web/editor/tests/editor/browser/diff/testDiffProviderFactoryService.js';
+import { createCodeEditorServices } from '@web/editor/tests/editor/browser/testCodeEditor.js';
+import { createTextModel, instantiateTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
+import { IAccessibilitySignalService } from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { emptyProgressRunner, IEditorProgressService } from '@/vs/platform/progress/common/progress.js';
+import { TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
 import * as sinon from 'sinon';
 
 import { registerEdgeScrollbar } from '@/vs/workbench/contrib/modernUI/browser/edgeScrollbar.js';

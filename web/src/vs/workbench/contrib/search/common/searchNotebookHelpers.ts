@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { FindMatch, IReadonlyTextBuffer } from '@vswork/editor/common/model.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { FindMatch, IReadonlyTextBuffer } from '@/vs/editor/common/model.js';
 
 import { IFileMatch, ITextSearchMatch, TextSearchMatch } from '@/vs/workbench/services/search/common/search.js';
 

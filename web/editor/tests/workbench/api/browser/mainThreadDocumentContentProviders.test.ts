@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { TextEdit } from '@vswork/editor/common/languages.js';
-import { IEditorWorkerService } from '@vswork/editor/common/services/editorWorker.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { createTextModel } from '@vswork/editor/tests/common/testTextModel.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { TextEdit } from '@/vs/editor/common/languages.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
 
 import { MainThreadDocumentContentProviders } from '@/vs/workbench/api/browser/mainThreadDocumentContentProviders.js';
 import { TestRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';

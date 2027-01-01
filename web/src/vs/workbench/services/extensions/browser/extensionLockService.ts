@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise, DeferredPromise } from '@vswork/core/common/async.js';
-import { abortOnDispose } from '@vswork/core/common/cancellation.js';
-import { Disposable, DisposableMap, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ExtensionLockQueue, IExtensionLockService } from '@vswork/platform/extensions/common/extensionLock.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise, DeferredPromise } from '@/vs/base/common/async.js';
+import { abortOnDispose } from '@/vs/base/common/cancellation.js';
+import { Disposable, DisposableMap, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ExtensionLockQueue, IExtensionLockService } from '@/vs/platform/extensions/common/extensionLock.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 /**
  * The web has no process that outlives its windows. Web Locks do that job: they are exclusive

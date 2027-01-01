@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addDisposableListener, EventType, h, reset } from '@vswork/core/browser/dom.js';
-import { renderLabelWithIcons } from '@vswork/ui/base/iconLabel/iconLabels.js';
-import { Toggle } from '@vswork/ui/base/toggle/toggle.js';
-import { Action, IAction, Separator } from '@vswork/core/common/actions.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { clamp } from '@vswork/core/common/numbers.js';
+import { addDisposableListener, EventType, h, reset } from '@/vs/base/browser/dom.js';
+import { renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
+import { Toggle } from '@/ui/base/toggle/toggle.js';
+import { Action, IAction, Separator } from '@/vs/base/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { clamp } from '@/vs/base/common/numbers.js';
 import {
     autorun,
     autorunOpts,
@@ -20,17 +20,17 @@ import {
     ITransaction,
     observableValue,
     transaction
-} from '@vswork/core/common/observable.js';
-import { noBreakWhitespace } from '@vswork/core/common/strings.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isDefined } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { IModelDeltaDecoration, MinimapPosition, OverviewRulerLane } from '@vswork/editor/common/model.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { defaultToggleStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
+} from '@/vs/base/common/observable.js';
+import { noBreakWhitespace } from '@/vs/base/common/strings.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isDefined } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { IModelDeltaDecoration, MinimapPosition, OverviewRulerLane } from '@/vs/editor/common/model.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { defaultToggleStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 
 import { InputState, ModifiedBaseRange, ModifiedBaseRangeState } from '@/vs/workbench/contrib/mergeEditor/browser/model/modifiedBaseRange.js';
 import { applyObservableDecorations, setFields } from '@/vs/workbench/contrib/mergeEditor/browser/utils.js';

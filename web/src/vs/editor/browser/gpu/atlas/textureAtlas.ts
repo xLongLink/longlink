@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getActiveWindow } from '@vswork/core/browser/dom.js';
-import { CharCode } from '@vswork/core/common/charCode.js';
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, dispose, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { NKeyMap } from '@vswork/core/common/map.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { getActiveWindow } from '@/vs/base/browser/dom.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, dispose, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { NKeyMap } from '@/vs/base/common/map.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { MetadataConsts } from '@/vs/editor/common/encodedTokenAttributes.js';
 import type { DecorationStyleCache } from '@/vs/editor/browser/gpu/css/decorationStyleCache.js';

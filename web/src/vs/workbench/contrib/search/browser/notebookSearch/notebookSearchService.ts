@@ -1,16 +1,16 @@
-import * as arrays from '@vswork/core/common/arrays.js';
+import * as arrays from '@/vs/base/common/arrays.js';
 /*---------------------------------------------------------------------------------------------
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { ResourceMap, ResourceSet } from '@vswork/core/common/map.js';
-import { isNumber } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { ResourceMap, ResourceSet } from '@/vs/base/common/map.js';
+import { isNumber } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { IEditorResolverService } from '@/vs/workbench/services/editor/common/editorResolverService.js';
 import { QueryBuilder } from '@/vs/workbench/services/search/common/queryBuilder.js';

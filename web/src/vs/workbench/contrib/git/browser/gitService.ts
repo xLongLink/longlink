@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { AutoOpenBarrier } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { structuralEquals } from '@vswork/core/common/equals.js';
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
-import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ISettableObservable, observableValueOpts } from '@vswork/core/common/observable.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { AutoOpenBarrier } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { structuralEquals } from '@/vs/base/common/equals.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
+import { Disposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ISettableObservable, observableValueOpts } from '@/vs/base/common/observable.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 import {
     GitCommitOptions,

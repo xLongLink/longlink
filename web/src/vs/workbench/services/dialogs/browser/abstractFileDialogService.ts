@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesce, distinct } from '@vswork/core/common/arrays.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isAbsolute as localPathIsAbsolute, normalize as localPathNormalize } from '@vswork/core/common/path.js';
-import * as resources from '@vswork/core/common/resources.js';
-import Severity from '@vswork/core/common/severity.js';
-import { format, trim } from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { PLAINTEXT_EXTENSION } from '@vswork/editor/common/languages/modesRegistry.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { coalesce, distinct } from '@/vs/base/common/arrays.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isAbsolute as localPathIsAbsolute, normalize as localPathNormalize } from '@/vs/base/common/path.js';
+import * as resources from '@/vs/base/common/resources.js';
+import Severity from '@/vs/base/common/severity.js';
+import { format, trim } from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { PLAINTEXT_EXTENSION } from '@/vs/editor/common/languages/modesRegistry.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ConfirmResult,
     FileFilter,
@@ -26,22 +26,22 @@ import {
     IOpenDialogOptions,
     IPickAndOpenOptions,
     ISaveDialogOptions
-} from '@vswork/platform/dialogs/common/dialogs.js';
-import { EditorOpenSource } from '@vswork/platform/editor/common/editor.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { isFileToOpen, isWorkspaceToOpen, IWindowOpenable } from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/dialogs/common/dialogs.js';
+import { EditorOpenSource } from '@/vs/platform/editor/common/editor.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { isFileToOpen, isWorkspaceToOpen, IWindowOpenable } from '@/vs/platform/window/common/window.js';
 import {
     isSavedWorkspace,
     isTemporaryWorkspace,
     IWorkspaceContextService,
     WorkbenchState,
     WORKSPACE_EXTENSION
-} from '@vswork/platform/workspace/common/workspace.js';
-import { IWorkspacesService } from '@vswork/platform/workspaces/common/workspaces.js';
+} from '@/vs/platform/workspace/common/workspace.js';
+import { IWorkspacesService } from '@/vs/platform/workspaces/common/workspaces.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';

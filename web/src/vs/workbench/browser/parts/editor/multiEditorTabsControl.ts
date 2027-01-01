@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/workbench/browser/parts/editor/media/multieditortabscontrol.css';
-import { isSafari } from '@vswork/core/browser/browser.js';
+import { isSafari } from '@/vs/base/browser/browser.js';
 import {
     $,
     addDisposableListener,
@@ -21,19 +21,19 @@ import {
     isMouseEvent,
     ModifierKeyEmitter,
     scheduleAtNextAnimationFrame
-} from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { EventType as TouchEventType, Gesture, GestureEvent } from '@vswork/core/browser/touch.js';
-import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
-import { applyDragImage } from '@vswork/ui/base/dnd/dnd.js';
-import { ScrollableElement } from '@vswork/ui/base/scrollbar/scrollableElement.js';
-import { coalesce, insert } from '@vswork/core/common/arrays.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { Color } from '@vswork/core/common/color.js';
-import { BugIndicatingError, handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { shorten } from '@vswork/core/common/labels.js';
+} from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { EventType as TouchEventType, Gesture, GestureEvent } from '@/vs/base/browser/touch.js';
+import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
+import { applyDragImage } from '@/ui/base/dnd/dnd.js';
+import { ScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
+import { coalesce, insert } from '@/vs/base/common/arrays.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { Color } from '@/vs/base/common/color.js';
+import { BugIndicatingError, handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { shorten } from '@/vs/base/common/labels.js';
 import {
     combinedDisposable,
     DisposableStore,
@@ -41,29 +41,29 @@ import {
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { getOrSet } from '@vswork/core/common/map.js';
-import { equals } from '@vswork/core/common/objects.js';
-import { IPath, posix, win32 } from '@vswork/core/common/path.js';
-import { isLinux, isMacintosh, isWindows } from '@vswork/core/common/platform.js';
-import { basenameOrAuthority } from '@vswork/core/common/resources.js';
-import { ScrollbarVisibility } from '@vswork/core/common/scrollable.js';
-import { assertReturnsAllDefined, assertReturnsDefined } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { DraggedTreeItemsIdentifier } from '@vswork/editor/common/services/treeViewsDnd.js';
-import { ITreeViewsDnDService } from '@vswork/editor/common/services/treeViewsDndService.js';
-import { IMenuService, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { EditorActivation, IEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
-import { activeContrastBorder, contrastBorder, editorBackground } from '@vswork/platform/theme/common/colorRegistry.js';
-import { isHighContrast } from '@vswork/platform/theme/common/theme.js';
-import { IThemeService, registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/base/common/lifecycle.js';
+import { getOrSet } from '@/vs/base/common/map.js';
+import { equals } from '@/vs/base/common/objects.js';
+import { IPath, posix, win32 } from '@/vs/base/common/path.js';
+import { isLinux, isMacintosh, isWindows } from '@/vs/base/common/platform.js';
+import { basenameOrAuthority } from '@/vs/base/common/resources.js';
+import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
+import { assertReturnsAllDefined, assertReturnsDefined } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { DraggedTreeItemsIdentifier } from '@/vs/editor/common/services/treeViewsDnd.js';
+import { ITreeViewsDnDService } from '@/vs/editor/common/services/treeViewsDndService.js';
+import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { EditorActivation, IEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
+import { activeContrastBorder, contrastBorder, editorBackground } from '@/vs/platform/theme/common/colorRegistry.js';
+import { isHighContrast } from '@/vs/platform/theme/common/theme.js';
+import { IThemeService, registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
 
 import {
     DEFAULT_EDITOR_ASSOCIATION,

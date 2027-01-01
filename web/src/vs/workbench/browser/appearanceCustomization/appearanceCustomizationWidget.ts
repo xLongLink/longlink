@@ -3,31 +3,31 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { PixelRatio } from '@vswork/core/browser/pixelRatio.js';
-import { status } from '@vswork/ui/base/aria/aria.js';
-import { HoverStyle } from '@vswork/ui/base/hover/hover.js';
-import { renderIcon } from '@vswork/ui/base/iconLabel/iconLabels.js';
-import { IconSelectBox, IIconSelectBoxOptions } from '@vswork/ui/base/icons/iconSelectBox.js';
-import { InputBox } from '@vswork/ui/base/inputbox/inputBox.js';
-import { IMenuContent, IMenuContentDelegate } from '@vswork/ui/base/menu/menu.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Color, HSVA } from '@vswork/core/common/color.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { localize } from '@vswork/core/nls.js';
-import { ColorPickerModel } from '@vswork/editor/contrib/colorPicker/browser/colorPickerModel.js';
-import { ColorPickerWidgetType } from '@vswork/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
-import { ColorPickerWidget } from '@vswork/editor/contrib/colorPicker/browser/colorPickerWidget.js';
-import { AccessibleViewType } from '@vswork/platform/accessibility/browser/accessibleView.js';
-import { IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { KeybindingsRegistry, KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { defaultInputBoxStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
-import { asCssVariable } from '@vswork/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { PixelRatio } from '@/vs/base/browser/pixelRatio.js';
+import { status } from '@/ui/base/aria/aria.js';
+import { HoverStyle } from '@/ui/base/hover/hover.js';
+import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
+import { IconSelectBox, IIconSelectBoxOptions } from '@/ui/base/icons/iconSelectBox.js';
+import { InputBox } from '@/ui/base/inputbox/inputBox.js';
+import { IMenuContent, IMenuContentDelegate } from '@/ui/base/menu/menu.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Color, HSVA } from '@/vs/base/common/color.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { localize } from '@/vs/nls.js';
+import { ColorPickerModel } from '@/vs/editor/contrib/colorPicker/browser/colorPickerModel.js';
+import { ColorPickerWidgetType } from '@/vs/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
+import { ColorPickerWidget } from '@/vs/editor/contrib/colorPicker/browser/colorPickerWidget.js';
+import { AccessibleViewType } from '@/vs/platform/accessibility/browser/accessibleView.js';
+import { IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { KeybindingsRegistry, KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { defaultInputBoxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { asCssVariable } from '@/vs/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import {
     getAppearanceIconKind,

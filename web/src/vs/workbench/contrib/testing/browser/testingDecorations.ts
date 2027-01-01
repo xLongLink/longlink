@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { renderAsPlaintext } from '@vswork/core/browser/markdownRenderer.js';
-import { Action, IAction, Separator, SubmenuAction } from '@vswork/core/common/actions.js';
-import { equals } from '@vswork/core/common/arrays.js';
-import { mapFindFirst } from '@vswork/core/common/arraysFind.js';
-import { RunOnceScheduler, Throttler, timeout } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { IMarkdownString, MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { stripIcons } from '@vswork/core/common/iconLabels.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { renderAsPlaintext } from '@/vs/base/browser/markdownRenderer.js';
+import { Action, IAction, Separator, SubmenuAction } from '@/vs/base/common/actions.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { mapFindFirst } from '@/vs/base/common/arraysFind.js';
+import { RunOnceScheduler, Throttler, timeout } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { IMarkdownString, MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { stripIcons } from '@/vs/base/common/iconLabels.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
 import {
     Disposable,
     DisposableMap,
@@ -21,17 +21,17 @@ import {
     IReference,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { ResourceMap } from '@vswork/core/common/map.js';
-import { clamp } from '@vswork/core/common/numbers.js';
-import { autorun } from '@vswork/core/common/observable.js';
-import { isMacintosh } from '@vswork/core/common/platform.js';
-import { count, truncateMiddle } from '@vswork/core/common/strings.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { Constants } from '@vswork/core/common/uint.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { localize } from '@vswork/core/nls.js';
+} from '@/vs/base/common/lifecycle.js';
+import { ResourceMap } from '@/vs/base/common/map.js';
+import { clamp } from '@/vs/base/common/numbers.js';
+import { autorun } from '@/vs/base/common/observable.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
+import { count, truncateMiddle } from '@/vs/base/common/strings.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { Constants } from '@/vs/base/common/uint.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { localize } from '@/vs/nls.js';
 import {
     ContentWidgetPositionPreference,
     ICodeEditor,
@@ -40,13 +40,13 @@ import {
     IContentWidgetRenderedCoordinate,
     IEditorMouseEvent,
     MouseTargetType
-} from '@vswork/editor/browser/editorBrowser.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { EditorOption } from '@vswork/editor/common/config/editorOptions.js';
-import { overviewRulerError, overviewRulerInfo } from '@vswork/editor/common/core/editorColorRegistry.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { IRange } from '@vswork/editor/common/core/range.js';
-import { IEditorContribution } from '@vswork/editor/common/editorCommon.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { overviewRulerError, overviewRulerInfo } from '@/vs/editor/common/core/editorColorRegistry.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
 import {
     GlyphMarginLane,
     IModelDecorationOptions,
@@ -55,18 +55,18 @@ import {
     ITextModel,
     OverviewRulerLane,
     TrackedRangeStickiness
-} from '@vswork/editor/common/model.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { getFlatContextMenuActions } from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { IMenuService, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
-import { themeColorFromId } from '@vswork/platform/theme/common/themeService.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/editor/common/model.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { getFlatContextMenuActions } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IQuickInputService, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import { themeColorFromId } from '@/vs/platform/theme/common/themeService.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { EditorLineNumberContextMenu, GutterActionsRegistry } from '@/vs/workbench/contrib/codeEditor/browser/editorLineNumberMenu.js';
 import { DefaultGutterClickAction, getTestingConfiguration, TestingConfigKeys } from '@/vs/workbench/contrib/testing/common/configuration.js';

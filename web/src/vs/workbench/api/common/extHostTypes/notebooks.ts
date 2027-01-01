@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { illegalArgument } from '@vswork/core/common/errors.js';
-import { isTextStreamMime, Mimes, normalizeMimeType } from '@vswork/core/common/mime.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
+import { illegalArgument } from '@/vs/base/common/errors.js';
+import { isTextStreamMime, Mimes, normalizeMimeType } from '@/vs/base/common/mime.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
 import type * as vscode from 'vscode';
 
 import { es5ClassCompat } from '@/vs/workbench/api/common/extHostTypes/es5ClassCompat.js';

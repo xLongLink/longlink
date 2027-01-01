@@ -4,8 +4,8 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/editor/browser/viewParts/whitespace/whitespace.css';
-import { CharCode } from '@vswork/core/common/charCode.js';
-import * as strings from '@vswork/core/common/strings.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
+import * as strings from '@/vs/base/common/strings.js';
 
 import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';

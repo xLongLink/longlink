@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { ILanguageService } from '@/vs/editor/common/languages/language.js';
 import { DocumentTokensProvider } from '@/vs/editor/common/services/model.js';

@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { joinPath } from '@vswork/core/common/resources.js';
-import { localize } from '@vswork/core/nls.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { AbstractLogger, ILogger, ILoggerService } from '@vswork/platform/log/common/log.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { joinPath } from '@/vs/base/common/resources.js';
+import { localize } from '@/vs/nls.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { AbstractLogger, ILogger, ILoggerService } from '@/vs/platform/log/common/log.js';
 
 import { windowLogGroup } from '@/vs/workbench/services/log/common/logConstants.js';
 import { editSessionsLogId, IEditSessionsLogService } from '@/vs/workbench/contrib/editSessions/common/editSessions.js';

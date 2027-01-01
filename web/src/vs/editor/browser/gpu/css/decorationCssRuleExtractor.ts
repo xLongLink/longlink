@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, getActiveDocument, getActiveWindow } from '@vswork/core/browser/dom.js';
-import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { $, getActiveDocument, getActiveWindow } from '@/vs/base/browser/dom.js';
+import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 import '@/vs/editor/browser/gpu/css/media/decorationCssRuleExtractor.css';
 
 /**

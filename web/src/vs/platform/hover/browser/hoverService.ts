@@ -12,9 +12,9 @@ import {
     isAncestorOfActiveElement,
     isEditableElement,
     isHTMLElement
-} from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { ContextView, ContextViewDOMPosition, IDelegate } from '@vswork/ui/base/contextview/contextview.js';
+} from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { ContextView, ContextViewDOMPosition, IDelegate } from '@/ui/base/contextview/contextview.js';
 import {
     HoverStyle,
     type IHoverLifecycleOptions,
@@ -25,16 +25,16 @@ import {
     type IManagedHoverContentOrFactory,
     type IManagedHoverOptions,
     isManagedHoverTooltipMarkdownString
-} from '@vswork/ui/base/hover/hover.js';
-import type { IHoverDelegate, IHoverDelegateTarget } from '@vswork/ui/base/hover/hoverDelegate.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { timeout, TimeoutTimer } from '@vswork/core/common/async.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { stripIcons } from '@vswork/core/common/iconLabels.js';
-import { KeyChord, KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { isNumber, isString } from '@vswork/core/common/types.js';
+} from '@/ui/base/hover/hover.js';
+import type { IHoverDelegate, IHoverDelegateTarget } from '@/ui/base/hover/hoverDelegate.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { timeout, TimeoutTimer } from '@/vs/base/common/async.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { stripIcons } from '@/vs/base/common/iconLabels.js';
+import { KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isNumber, isString } from '@/vs/base/common/types.js';
 
 import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';

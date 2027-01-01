@@ -3,31 +3,31 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesce, distinct, isNonEmptyArray } from '@vswork/core/common/arrays.js';
-import { asPromise, Promises } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { CancellationError, getErrorMessage, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event, EventMultiplexer } from '@vswork/core/common/event.js';
+import { coalesce, distinct, isNonEmptyArray } from '@/vs/base/common/arrays.js';
+import { asPromise, Promises } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { CancellationError, getErrorMessage, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event, EventMultiplexer } from '@/vs/base/common/event.js';
 import {
     createCommandUri,
     escapeMarkdownSyntaxTokens,
     IMarkdownString,
     MarkdownString
-} from '@vswork/core/common/htmlContent.js';
-import { escapeIcons } from '@vswork/core/common/iconLabels.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import Severity from '@vswork/core/common/severity.js';
-import { isString, isUndefined } from '@vswork/core/common/types.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IDialogService, IPromptButton } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IDownloadService } from '@vswork/platform/download/common/download.js';
-import { CommontExtensionManagementService } from '@vswork/platform/extensionManagement/common/abstractExtensionManagementService.js';
+} from '@/vs/base/common/htmlContent.js';
+import { escapeIcons } from '@/vs/base/common/iconLabels.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import Severity from '@/vs/base/common/severity.js';
+import { isString, isUndefined } from '@/vs/base/common/types.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IDialogService, IPromptButton } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IDownloadService } from '@/vs/platform/download/common/download.js';
+import { CommontExtensionManagementService } from '@/vs/platform/extensionManagement/common/abstractExtensionManagementService.js';
 import {
     DidUpdateExtensionMetadata,
     EXTENSION_INSTALL_SKIP_PUBLISHER_TRUST_CONTEXT,
@@ -49,36 +49,36 @@ import {
     Metadata,
     UninstallExtensionInfo,
     UninstallOptions
-} from '@vswork/platform/extensionManagement/common/extensionManagement.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
 import {
     areSameExtensions,
     computeTargetPlatform
-} from '@vswork/platform/extensionManagement/common/extensionManagementUtil.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagementUtil.js';
 import {
     IExtensionsScannerService,
     IScannedExtension
-} from '@vswork/platform/extensionManagement/common/extensionsScannerService.js';
+} from '@/vs/platform/extensionManagement/common/extensionsScannerService.js';
 import {
     ExtensionType,
     getWorkspaceSupportTypeMessage,
     IExtensionManifest,
     isLanguagePackExtension,
     TargetPlatform
-} from '@vswork/platform/extensions/common/extensions.js';
-import { FileChangesEvent, IFileService } from '@vswork/platform/files/common/files.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { IUserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
-import { IUserDataSyncEnablementService, SyncResource } from '@vswork/platform/userDataSync/common/userDataSync.js';
-import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/extensions/common/extensions.js';
+import { FileChangesEvent, IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { IUserDataSyncEnablementService, SyncResource } from '@/vs/platform/userDataSync/common/userDataSync.js';
+import { IWorkspaceContextService, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
 import {
     IWorkspaceTrustRequestService,
     WorkspaceTrustRequestButton
-} from '@vswork/platform/workspace/common/workspaceTrust.js';
+} from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import { IExtensionManifestPropertiesService } from '@/vs/workbench/services/extensions/common/extensionManifestPropertiesService.js';
 import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';

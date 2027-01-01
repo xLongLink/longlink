@@ -3,72 +3,72 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IContextMenuDelegate } from '@vswork/core/browser/contextmenu.js';
-import { IDimension } from '@vswork/core/browser/dom.js';
-import { Direction, IViewSize } from '@vswork/ui/base/grid/grid.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise, timeout } from '@vswork/core/common/async.js';
-import { VSBuffer, VSBufferReadable, VSBufferReadableStream } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError, toError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { isValidBasename } from '@vswork/core/common/extpath.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { Disposable, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { observableValue } from '@vswork/core/common/observable.js';
-import { posix, win32 } from '@vswork/core/common/path.js';
-import { IProcessEnvironment, isWindows, OperatingSystem } from '@vswork/core/common/platform.js';
-import { env } from '@vswork/core/common/process.js';
-import { basename, isEqual } from '@vswork/core/common/resources.js';
-import { newWriteableStream, ReadableStreamEvents } from '@vswork/core/common/stream.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { assertReturnsDefined, upcast } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock, upcastDeepPartial, upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { IEditorOptions as ICodeEditorOptions } from '@vswork/editor/common/config/editorOptions.js';
-import { IPosition, Position as EditorPosition } from '@vswork/editor/common/core/position.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { Selection } from '@vswork/editor/common/core/selection.js';
-import { IDiffEditor, IEditor } from '@vswork/editor/common/editorCommon.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '@vswork/editor/common/languages/languageConfigurationRegistry.js';
+import { IContextMenuDelegate } from '@/vs/base/browser/contextmenu.js';
+import { IDimension } from '@/vs/base/browser/dom.js';
+import { Direction, IViewSize } from '@/ui/base/grid/grid.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise, timeout } from '@/vs/base/common/async.js';
+import { VSBuffer, VSBufferReadable, VSBufferReadableStream } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError, toError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { isValidBasename } from '@/vs/base/common/extpath.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { Disposable, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { observableValue } from '@/vs/base/common/observable.js';
+import { posix, win32 } from '@/vs/base/common/path.js';
+import { IProcessEnvironment, isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
+import { env } from '@/vs/base/common/process.js';
+import { basename, isEqual } from '@/vs/base/common/resources.js';
+import { newWriteableStream, ReadableStreamEvents } from '@/vs/base/common/stream.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { assertReturnsDefined, upcast } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock, upcastDeepPartial, upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { IEditorOptions as ICodeEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { IPosition, Position as EditorPosition } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { IDiffEditor, IEditor } from '@/vs/editor/common/editorCommon.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
 import {
     DefaultEndOfLine,
     EndOfLinePreference,
     ITextBufferFactory,
     ITextSnapshot
-} from '@vswork/editor/common/model.js';
-import { createTextBufferFactoryFromStream } from '@vswork/editor/common/model/textModel.js';
-import { IEditorWorkerService } from '@vswork/editor/common/services/editorWorker.js';
+} from '@/vs/editor/common/model.js';
+import { createTextBufferFactoryFromStream } from '@/vs/editor/common/model/textModel.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
 import {
     ILanguageFeatureDebounceService,
     LanguageFeatureDebounceService
-} from '@vswork/editor/common/services/languageFeatureDebounce.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { LanguageFeaturesService } from '@vswork/editor/common/services/languageFeaturesService.js';
-import { LanguageService } from '@vswork/editor/common/services/languageService.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ModelService } from '@vswork/editor/common/services/modelService.js';
-import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
+} from '@/vs/editor/common/services/languageFeatureDebounce.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFeaturesService.js';
+import { LanguageService } from '@/vs/editor/common/services/languageService.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ModelService } from '@/vs/editor/common/services/modelService.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
 import {
     ITextResourceConfigurationService,
     ITextResourcePropertiesService
-} from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { ITreeSitterLibraryService } from '@vswork/editor/common/services/treeSitter/treeSitterLibraryService.js';
-import { TestCodeEditor } from '@vswork/editor/tests/browser/testCodeEditor.js';
-import { TestLanguageConfigurationService } from '@vswork/editor/tests/common/modes/testLanguageConfigurationService.js';
-import { TestEditorWorkerService } from '@vswork/editor/tests/common/services/testEditorWorkerService.js';
-import { TestTreeSitterLibraryService } from '@vswork/editor/tests/common/services/testTreeSitterLibraryService.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { IAccessibilitySignalService } from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+} from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { ITreeSitterLibraryService } from '@/vs/editor/common/services/treeSitter/treeSitterLibraryService.js';
+import { TestCodeEditor } from '@web/editor/tests/editor/browser/testCodeEditor.js';
+import { TestLanguageConfigurationService } from '@web/editor/tests/editor/common/modes/testLanguageConfigurationService.js';
+import { TestEditorWorkerService } from '@web/editor/tests/editor/common/services/testEditorWorkerService.js';
+import { TestTreeSitterLibraryService } from '@web/editor/tests/editor/common/services/testTreeSitterLibraryService.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IAccessibilitySignalService } from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
 import {
     IActionViewItemService,
     NullActionViewItemService
-} from '@vswork/platform/actions/browser/actionViewItemService.js';
+} from '@/vs/platform/actions/browser/actionViewItemService.js';
 import {
     IMenu,
     IMenuActionOptions,
@@ -77,23 +77,23 @@ import {
     MenuId,
     MenuItemAction,
     SubmenuItemAction
-} from '@vswork/platform/actions/common/actions.js';
-import { IFolderBackupInfo, IWorkspaceBackupInfo } from '@vswork/platform/backup/common/backup.js';
+} from '@/vs/platform/actions/common/actions.js';
+import { IFolderBackupInfo, IWorkspaceBackupInfo } from '@/vs/platform/backup/common/backup.js';
 import {
     ConfigurationTarget,
     IConfigurationService,
     IConfigurationValue
-} from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyValue, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ContextMenuService } from '@vswork/platform/contextview/browser/contextMenuService.js';
+} from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyValue, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ContextMenuService } from '@/vs/platform/contextview/browser/contextMenuService.js';
 import {
     IContextMenuMenuDelegate,
     IContextMenuService,
     IContextViewService
-} from '@vswork/platform/contextview/browser/contextView.js';
-import { ContextViewService } from '@vswork/platform/contextview/browser/contextViewService.js';
-import { IDefaultAccountService } from '@vswork/platform/defaultAccount/common/defaultAccount.js';
-import { IDiagnosticInfo, IDiagnosticInfoOptions } from '@vswork/platform/diagnostics/common/diagnostics.js';
+} from '@/vs/platform/contextview/browser/contextView.js';
+import { ContextViewService } from '@/vs/platform/contextview/browser/contextViewService.js';
+import { IDefaultAccountService } from '@/vs/platform/defaultAccount/common/defaultAccount.js';
+import { IDiagnosticInfo, IDiagnosticInfoOptions } from '@/vs/platform/diagnostics/common/diagnostics.js';
 import {
     ConfirmResult,
     IDialogService,
@@ -101,15 +101,15 @@ import {
     IOpenDialogOptions,
     IPickAndOpenOptions,
     ISaveDialogOptions
-} from '@vswork/platform/dialogs/common/dialogs.js';
+} from '@/vs/platform/dialogs/common/dialogs.js';
 import {
     IEditorOptions,
     IResourceEditorInput,
     IResourceEditorInputIdentifier,
     ITextEditorOptions,
     ITextResourceEditorInput
-} from '@vswork/platform/editor/common/editor.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
+} from '@/vs/platform/editor/common/editor.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
 import {
     IExtensionManagementParticipant,
     IExtensionsControlManifest,
@@ -121,13 +121,13 @@ import {
     Metadata,
     UninstallExtensionInfo,
     UninstallOptions
-} from '@vswork/platform/extensionManagement/common/extensionManagement.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
 import {
     ExtensionType,
     IExtension,
     IRelaxedExtensionManifest,
     TargetPlatform
-} from '@vswork/platform/extensions/common/extensions.js';
+} from '@/vs/platform/extensions/common/extensions.js';
 import {
     FileOperationError,
     FileSystemProviderCapabilities,
@@ -145,30 +145,30 @@ import {
     IFileWriteOptions,
     IStat,
     IWatchOptions
-} from '@vswork/platform/files/common/files.js';
-import { FileService } from '@vswork/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '@vswork/platform/files/common/inMemoryFilesystemProvider.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { IInstantiationService, ServiceIdentifier } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { ILayoutOffsetInfo } from '@vswork/platform/layout/browser/layoutService.js';
-import { IListService } from '@vswork/platform/list/browser/listService.js';
-import { ILoggerService, ILogService, NullLogService } from '@vswork/platform/log/common/log.js';
+} from '@/vs/platform/files/common/files.js';
+import { FileService } from '@/vs/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { IInstantiationService, ServiceIdentifier } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { ILayoutOffsetInfo } from '@/vs/platform/layout/browser/layoutService.js';
+import { IListService } from '@/vs/platform/list/browser/listService.js';
+import { ILoggerService, ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
 import {
     IMarkdownRendererService,
     MarkdownRendererService
-} from '@vswork/platform/markdown/browser/markdownRenderer.js';
-import { IMarkerService } from '@vswork/platform/markers/common/markers.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
+} from '@/vs/platform/markdown/browser/markdownRenderer.js';
+import { IMarkerService } from '@/vs/platform/markers/common/markers.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
 import {
     IManagedSettingsService,
     NullManagedSettingsService
-} from '@vswork/platform/policy/common/copilotManagedSettings.js';
-import product from '@vswork/platform/product/common/product.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
+} from '@/vs/platform/policy/common/copilotManagedSettings.js';
+import product from '@/vs/platform/product/common/product.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
 import {
     IProgress,
     IProgressCompositeOptions,
@@ -180,7 +180,7 @@ import {
     IProgressStep,
     IProgressWindowOptions,
     Progress
-} from '@vswork/platform/progress/common/progress.js';
+} from '@/vs/platform/progress/common/progress.js';
 import {
     IInputBox,
     IInputOptions,
@@ -196,16 +196,16 @@ import {
     IQuickWidget,
     QuickInputAlignment,
     QuickPickInput
-} from '@vswork/platform/quickinput/common/quickInput.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IRemoteAgentEnvironment } from '@vswork/platform/remote/common/remoteAgentEnvironment.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IRemoteAgentEnvironment } from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
 import {
     IRemoteSocketFactoryService,
     RemoteSocketFactoryService
-} from '@vswork/platform/remote/common/remoteSocketFactoryService.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetryUtils.js';
+} from '@/vs/platform/remote/common/remoteSocketFactoryService.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
 import {
     IExtensionTerminalProfile,
     IShellLaunchConfig,
@@ -215,51 +215,51 @@ import {
     TerminalIcon,
     TerminalLocation,
     TerminalShellType
-} from '@vswork/platform/terminal/common/terminal.js';
-import { TerminalLogService } from '@vswork/platform/terminal/common/terminalLogService.js';
-import { TestAccessibilityService } from '@vswork/platform/tests/accessibility/common/testAccessibilityService.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestDialogService } from '@vswork/platform/tests/dialogs/common/testDialogService.js';
-import { NullHoverService } from '@vswork/platform/tests/hover/browser/nullHoverService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
+} from '@/vs/platform/terminal/common/terminal.js';
+import { TerminalLogService } from '@/vs/platform/terminal/common/terminalLogService.js';
+import { TestAccessibilityService } from '@web/editor/tests/platform/accessibility/common/testAccessibilityService.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestDialogService } from '@web/editor/tests/platform/dialogs/common/testDialogService.js';
+import { NullHoverService } from '@web/editor/tests/platform/hover/browser/nullHoverService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 import {
     MockContextKeyService,
     MockKeybindingService
-} from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
-import { TestNotificationService } from '@vswork/platform/tests/notification/common/testNotificationService.js';
-import { NullOpenerService } from '@vswork/platform/tests/opener/common/nullOpenerService.js';
-import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
-import { TestWorkspace } from '@vswork/platform/tests/workspace/common/testWorkspace.js';
-import { ColorScheme } from '@vswork/platform/theme/common/theme.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
-import { UndoRedoService } from '@vswork/platform/undoRedo/common/undoRedoService.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentityService.js';
+} from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
+import { TestNotificationService } from '@web/editor/tests/platform/notification/common/testNotificationService.js';
+import { NullOpenerService } from '@web/editor/tests/platform/opener/common/nullOpenerService.js';
+import { TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
+import { TestWorkspace } from '@web/editor/tests/platform/workspace/common/testWorkspace.js';
+import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IUndoRedoService } from '@/vs/platform/undoRedo/common/undoRedo.js';
+import { UndoRedoService } from '@/vs/platform/undoRedo/common/undoRedoService.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
 import {
     IUserDataProfile,
     IUserDataProfilesService,
     UserDataProfilesService
-} from '@vswork/platform/userDataProfile/common/userDataProfile.js';
+} from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 import {
     IOpenEmptyWindowOptions,
     IOpenWindowOptions,
     IRectangle,
     IWindowOpenable,
     MenuBarVisibility
-} from '@vswork/platform/window/common/window.js';
-import { IWorkspaceContextService, IWorkspaceIdentifier } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/window/common/window.js';
+import { IWorkspaceContextService, IWorkspaceIdentifier } from '@/vs/platform/workspace/common/workspace.js';
 import {
     IWorkspaceTrustManagementService,
     IWorkspaceTrustRequestService
-} from '@vswork/platform/workspace/common/workspaceTrust.js';
+} from '@/vs/platform/workspace/common/workspaceTrust.js';
 import {
     IEnterWorkspaceResult,
     IRecent,
     IRecentlyOpened,
     IWorkspaceFolderCreationData,
     IWorkspacesService
-} from '@vswork/platform/workspaces/common/workspaces.js';
+} from '@/vs/platform/workspaces/common/workspaces.js';
 
 import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
 import {

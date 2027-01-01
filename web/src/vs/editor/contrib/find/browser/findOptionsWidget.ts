@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
+import * as dom from '@/vs/base/browser/dom.js';
 import '@/vs/editor/contrib/find/browser/findOptionsWidget.css';
 import {
     CaseSensitiveToggle,
     RegexToggle,
     WholeWordsToggle
-} from '@vswork/ui/base/findinput/findInputToggles.js';
-import type { IHoverLifecycleOptions } from '@vswork/ui/base/hover/hover.js';
-import { Widget } from '@vswork/ui/base/widget.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
+} from '@/ui/base/findinput/findInputToggles.js';
+import type { IHoverLifecycleOptions } from '@/ui/base/hover/hover.js';
+import { Widget } from '@/ui/base/widget.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 import {
     asCssVariable,
     inputActiveOptionBackground,
     inputActiveOptionBorder,
     inputActiveOptionForeground
-} from '@vswork/platform/theme/common/colorRegistry.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
 
 import {
     ICodeEditor,

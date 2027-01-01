@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type { IStringDictionary } from '@vswork/core/common/collections.js';
-import { localize } from '@vswork/core/nls.js';
-import type { IConfigurationPropertySchema } from '@vswork/platform/configuration/common/configurationRegistry.js';
+import type { IStringDictionary } from '@/vs/base/common/collections.js';
+import { localize } from '@/vs/nls.js';
+import type { IConfigurationPropertySchema } from '@/vs/platform/configuration/common/configurationRegistry.js';
 
 export const enum TerminalHistoryCommandId {
     ClearPreviousSessionHistory = 'workbench.action.terminal.clearPreviousSessionHistory',

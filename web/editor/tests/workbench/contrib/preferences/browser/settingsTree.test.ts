@@ -5,26 +5,26 @@
 
 import assert from 'assert';
 
-import { ToolBar } from '@vswork/ui/base/toolbar/toolbar.js';
-import { ITreeNode } from '@vswork/ui/base/tree/tree.js';
-import { IAction } from '@vswork/core/common/actions.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { ToolBar } from '@/ui/base/toolbar/toolbar.js';
+import { ITreeNode } from '@/ui/base/tree/tree.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     ConfigurationTarget,
     IConfigurationOverrides,
     IConfigurationValue
-} from '@vswork/platform/configuration/common/configuration.js';
+} from '@/vs/platform/configuration/common/configuration.js';
 import {
     ConfigurationScope,
     Extensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { AgentNetworkDomainSettingId } from '@vswork/platform/networkFilter/common/settings.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { AgentNetworkDomainSettingId } from '@/vs/platform/networkFilter/common/settings.js';
 import {
     COPILOT_SANDBOX_ALLOW_BYPASS_KEY,
     COPILOT_SANDBOX_ALLOW_DEV_TOOL_ACCESS_KEY,
@@ -36,11 +36,11 @@ import {
     COPILOT_SANDBOX_MCP_SERVERS_KEY,
     IManagedSettingsService,
     NullManagedSettingsService
-} from '@vswork/platform/policy/common/copilotManagedSettings.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { AgentSandboxSettingId } from '@vswork/platform/sandbox/common/settings.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { IUserDataSyncEnablementService } from '@vswork/platform/userDataSync/common/userDataSync.js';
+} from '@/vs/platform/policy/common/copilotManagedSettings.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { AgentSandboxSettingId } from '@/vs/platform/sandbox/common/settings.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { IUserDataSyncEnablementService } from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 import { SettingsTarget } from '@/vs/workbench/contrib/preferences/browser/preferencesWidgets.js';
 import {

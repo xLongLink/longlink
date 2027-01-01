@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { stringDiff } from '@vswork/core/common/diff/diff.js';
-import { BugIndicatingError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import { isHighSurrogate } from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IWebWorkerServerRequestHandler } from '@vswork/core/common/worker/webWorker.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { stringDiff } from '@/vs/base/common/diff/diff.js';
+import { BugIndicatingError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { isHighSurrogate } from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IWebWorkerServerRequestHandler } from '@/vs/base/common/worker/webWorker.js';
 
 import { ISerializedStringEdit, StringEdit } from '@/vs/editor/common/core/edits/stringEdit.js';
 import { TextEdit as CoreTextEdit } from '@/vs/editor/common/core/edits/textEdit.js';

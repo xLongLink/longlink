@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, n } from '@vswork/core/browser/dom.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { autorunDelta, constObservable, derived, IObservable } from '@vswork/core/common/observable.js';
-import { scrollbarShadow } from '@vswork/platform/theme/common/colorRegistry.js';
-import { asCssVariable } from '@vswork/platform/theme/common/colorUtils.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { $, n } from '@/vs/base/browser/dom.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { autorunDelta, constObservable, derived, IObservable } from '@/vs/base/common/observable.js';
+import { scrollbarShadow } from '@/vs/platform/theme/common/colorRegistry.js';
+import { asCssVariable } from '@/vs/platform/theme/common/colorUtils.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { IEditorMouseEvent, IViewZoneChangeAccessor } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorMouseEvent } from '@/vs/editor/browser/editorDom.js';

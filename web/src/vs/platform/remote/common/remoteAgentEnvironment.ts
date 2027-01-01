@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as performance from '@vswork/core/common/performance.js';
-import { OperatingSystem } from '@vswork/core/common/platform.js';
-import { URI, UriDto } from '@vswork/core/common/uri.js';
+import * as performance from '@/vs/base/common/performance.js';
+import { OperatingSystem } from '@/vs/base/common/platform.js';
+import { URI, UriDto } from '@/vs/base/common/uri.js';
 
 import { IUserDataProfile } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 

@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IAction } from '@vswork/core/common/actions.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { isEqual } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { isEqual } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
 import {
     ICodeEditor,
     IOverlayWidget,
@@ -15,19 +15,19 @@ import {
     isCodeEditor,
     isCompositeEditor,
     OverlayWidgetPositionPreference
-} from '@vswork/editor/browser/editorBrowser.js';
-import { EmbeddedCodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
-import { EditorOption } from '@vswork/editor/common/config/editorOptions.js';
-import { IRange } from '@vswork/editor/common/core/range.js';
-import { CursorChangeReason, ICursorPositionChangedEvent } from '@vswork/editor/common/cursorEvents.js';
-import { IEditorContribution } from '@vswork/editor/common/editorCommon.js';
-import { IModelDecorationsChangeAccessor, TrackedRangeStickiness } from '@vswork/editor/common/model.js';
-import { ModelDecorationOptions } from '@vswork/editor/common/model/textModel.js';
-import { AbstractFloatingClickMenu, FloatingClickWidget } from '@vswork/platform/actions/browser/floatingMenu.js';
-import { IMenuService, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { EmbeddedCodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { CursorChangeReason, ICursorPositionChangedEvent } from '@/vs/editor/common/cursorEvents.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { IModelDecorationsChangeAccessor, TrackedRangeStickiness } from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
+import { AbstractFloatingClickMenu, FloatingClickWidget } from '@/vs/platform/actions/browser/floatingMenu.js';
+import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 

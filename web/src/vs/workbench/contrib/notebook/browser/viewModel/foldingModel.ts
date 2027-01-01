@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { renderAsPlaintext } from '@vswork/core/browser/markdownRenderer.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { marked } from '@vswork/core/common/marked/marked.js';
-import { TrackedRangeStickiness } from '@vswork/editor/common/model.js';
-import { FoldingLimitReporter } from '@vswork/editor/contrib/folding/browser/folding.js';
-import { FoldingRegion, FoldingRegions } from '@vswork/editor/contrib/folding/browser/foldingRanges.js';
-import { IFoldingRangeData, sanitizeRanges } from '@vswork/editor/contrib/folding/browser/syntaxRangeProvider.js';
+import { renderAsPlaintext } from '@/vs/base/browser/markdownRenderer.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { marked } from '@/vs/base/common/marked/marked.js';
+import { TrackedRangeStickiness } from '@/vs/editor/common/model.js';
+import { FoldingLimitReporter } from '@/vs/editor/contrib/folding/browser/folding.js';
+import { FoldingRegion, FoldingRegions } from '@/vs/editor/contrib/folding/browser/foldingRanges.js';
+import { IFoldingRangeData, sanitizeRanges } from '@/vs/editor/contrib/folding/browser/syntaxRangeProvider.js';
 
 import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import { cellRangesToIndexes, ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';

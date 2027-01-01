@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { ExtUri } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { FileKind } from '@vswork/platform/files/common/files.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { Workspace } from '@vswork/platform/tests/workspace/common/testWorkspace.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { IWorkspaceFoldersChangeEvent, WorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { ExtUri } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { FileKind } from '@/vs/platform/files/common/files.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { Workspace } from '@web/editor/tests/platform/workspace/common/testWorkspace.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IWorkspaceFoldersChangeEvent, WorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
 
 import { BreadcrumbsModel, FileElement } from '@/vs/workbench/browser/parts/editor/breadcrumbsModel.js';
 import { IOutlineService } from '@/vs/workbench/services/outline/browser/outline.js';

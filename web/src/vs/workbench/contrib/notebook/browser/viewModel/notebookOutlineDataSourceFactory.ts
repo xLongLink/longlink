@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { type IReference, ReferenceCollection } from '@vswork/core/common/lifecycle.js';
-import { createDecorator, IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { type IReference, ReferenceCollection } from '@/vs/base/common/lifecycle.js';
+import { createDecorator, IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import type { INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { NotebookCellOutlineDataSource } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineDataSource.js';

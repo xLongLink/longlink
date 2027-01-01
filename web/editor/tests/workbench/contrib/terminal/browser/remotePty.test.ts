@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { timeout } from '@vswork/core/common/async.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import type { ITerminalLogService } from '@vswork/platform/terminal/common/terminal.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import type { ITerminalLogService } from '@/vs/platform/terminal/common/terminal.js';
 
 import { RemotePty } from '@/vs/workbench/contrib/terminal/browser/remotePty.js';
 import type { RemoteTerminalChannelClient } from '@/vs/workbench/contrib/terminal/common/remote/remoteTerminalChannel.js';

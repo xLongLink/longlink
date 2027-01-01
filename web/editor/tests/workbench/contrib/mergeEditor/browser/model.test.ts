@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { IReader, transaction } from '@vswork/core/common/observable.js';
-import { isDefined } from '@vswork/core/common/types.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { linesDiffComputers } from '@vswork/editor/common/diff/linesDiffComputers.js';
-import { EndOfLinePreference, ITextModel } from '@vswork/editor/common/model.js';
-import { createModelServices, createTextModel } from '@vswork/editor/tests/common/testTextModel.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetryUtils.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { IReader, transaction } from '@/vs/base/common/observable.js';
+import { isDefined } from '@/vs/base/common/types.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { linesDiffComputers } from '@/vs/editor/common/diff/linesDiffComputers.js';
+import { EndOfLinePreference, ITextModel } from '@/vs/editor/common/model.js';
+import { createModelServices, createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
 
 import {
     IMergeDiffComputer,

@@ -3,24 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { memoize } from '@vswork/core/common/decorators.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { parseLineAndColumnAware } from '@vswork/core/common/extpath.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { joinPath } from '@vswork/core/common/resources.js';
-import { isUndefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ITextEditorOptions } from '@vswork/platform/editor/common/editor.js';
+import { memoize } from '@/vs/base/common/decorators.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { parseLineAndColumnAware } from '@/vs/base/common/extpath.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { joinPath } from '@/vs/base/common/resources.js';
+import { isUndefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ITextEditorOptions } from '@/vs/platform/editor/common/editor.js';
 import {
     ExtensionKind,
     IEnvironmentService,
     IExtensionHostDebugParams
-} from '@vswork/platform/environment/common/environment.js';
-import { EXTENSION_IDENTIFIER_WITH_LOG_REGEX } from '@vswork/platform/environment/common/environmentService.js';
-import { refineServiceDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { LogLevelToString } from '@vswork/platform/log/common/log.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { IPath } from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/environment/common/environment.js';
+import { EXTENSION_IDENTIFIER_WITH_LOG_REGEX } from '@/vs/platform/environment/common/environmentService.js';
+import { refineServiceDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { LogLevelToString } from '@/vs/platform/log/common/log.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IPath } from '@/vs/platform/window/common/window.js';
 
 import { IWorkbenchConstructionOptions } from '@/vs/workbench/browser/web.api.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';

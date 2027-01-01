@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { HoverPosition } from '@vswork/ui/base/hover/hoverWidget.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
 import {
     ActionListItemKind,
     ActionListWidget,
     IActionListDelegate,
     IActionListItem
-} from '@vswork/platform/actionWidget/browser/actionList.js';
-import { HoverWidget } from '@vswork/platform/hover/browser/hoverWidget.js';
+} from '@/vs/platform/actionWidget/browser/actionList.js';
+import { HoverWidget } from '@/vs/platform/hover/browser/hoverWidget.js';
 import {
     IMarkdownRendererService,
     MarkdownRendererService
-} from '@vswork/platform/markdown/browser/markdownRenderer.js';
+} from '@/vs/platform/markdown/browser/markdownRenderer.js';
 
 import {
     ComponentFixtureContext,
@@ -27,9 +27,9 @@ import {
     registerWorkbenchServices
 } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
-import '@vswork/ui/base/hover/hoverWidget.css';
-import '@vswork/platform/actionWidget/browser/actionWidget.css';
-import '@vswork/platform/hover/browser/hover.css';
+import '@/ui/base/hover/hoverWidget.css';
+import '@/vs/platform/actionWidget/browser/actionWidget.css';
+import '@/vs/platform/hover/browser/hover.css';
 
 function renderHoverFooterComparison({ container, disposableStore, theme }: ComponentFixtureContext): void {
     container.style.width = '960px';

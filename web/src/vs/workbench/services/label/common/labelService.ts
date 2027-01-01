@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { match } from '@vswork/core/common/glob.js';
-import { getPathLabel, tildify } from '@vswork/core/common/labels.js';
-import { Disposable, dispose, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { posix, sep, win32 } from '@vswork/core/common/path.js';
-import { OperatingSystem, OS } from '@vswork/core/common/platform.js';
-import { basename, basenameOrAuthority, dirname, joinPath } from '@vswork/core/common/resources.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { match } from '@/vs/base/common/glob.js';
+import { getPathLabel, tildify } from '@/vs/base/common/labels.js';
+import { Disposable, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { posix, sep, win32 } from '@/vs/base/common/path.js';
+import { OperatingSystem, OS } from '@/vs/base/common/platform.js';
+import { basename, basenameOrAuthority, dirname, joinPath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
 import {
     IFormatterChangeEvent,
     ILabelService,
@@ -23,9 +23,9 @@ import {
     ResourceLabelFormatting,
     ResourceLabelTemplateFormatter,
     Verbosity
-} from '@vswork/platform/label/common/label.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/platform/label/common/label.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 import {
     ISingleFolderWorkspaceIdentifier,
     isSingleFolderWorkspaceIdentifier,
@@ -39,7 +39,7 @@ import {
     toWorkspaceIdentifier,
     WorkbenchMode,
     WORKSPACE_EXTENSION
-} from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 
 import {
     IWorkbenchContribution,

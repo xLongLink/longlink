@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
 
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import { IAccountPolicyGateService, whenAccountPolicySettled } from '@/vs/workbench/services/policies/common/accountPolicyService.js';

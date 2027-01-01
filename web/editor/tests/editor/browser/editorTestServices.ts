@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { CommandsRegistry, ICommandEvent, ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IResourceEditorInput } from '@vswork/platform/editor/common/editor.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { CommandsRegistry, ICommandEvent, ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { AbstractCodeEditorService, GlobalStyleSheet } from '@/vs/editor/browser/services/abstractCodeEditorService.js';

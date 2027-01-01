@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     INewScrollPosition,
     IScrollPosition,
     Scrollable,
     ScrollbarVisibility,
     ScrollEvent
-} from '@vswork/core/common/scrollable.js';
+} from '@/vs/base/common/scrollable.js';
 
 import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
 import { ConfigurationChangedEvent, EditorOption } from '@/vs/editor/common/config/editorOptions.js';

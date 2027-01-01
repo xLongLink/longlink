@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer, VSBufferReadable, VSBufferReadableStream } from '@vswork/core/common/buffer.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IFileStatWithMetadata, IWriteFileOptions } from '@vswork/platform/files/common/files.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { VSBuffer, VSBufferReadable, VSBufferReadableStream } from '@/vs/base/common/buffer.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IFileStatWithMetadata, IWriteFileOptions } from '@/vs/platform/files/common/files.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export const IElevatedFileService = createDecorator<IElevatedFileService>('elevatedFileService');
 

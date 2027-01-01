@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { equals, tail } from '@vswork/core/common/arrays.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { equals, tail } from '@/vs/base/common/arrays.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 import { IBoundarySashes, Orientation } from '@/ui/base/sash/sash.js';
 import '@/ui/base/grid/gridview.css';
 import type { AutoSizing as SplitViewAutoSizing } from '@/ui/base/splitview/splitview.js';

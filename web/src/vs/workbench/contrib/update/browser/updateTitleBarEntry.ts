@@ -3,34 +3,34 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { BaseActionViewItem, IBaseActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { IHoverWidget, IManagedHoverContent, IManagedHoverOptions } from '@vswork/ui/base/hover/hover.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { BaseActionViewItem, IBaseActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
+import { IHoverWidget, IManagedHoverContent, IManagedHoverOptions } from '@/ui/base/hover/hover.js';
 import {
     IAction,
     WorkbenchActionExecutedClassification,
     WorkbenchActionExecutedEvent
-} from '@vswork/core/common/actions.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { AnchorAlignment } from '@vswork/core/common/layout.js';
-import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { localize } from '@vswork/core/nls.js';
-import { IActionViewItemService } from '@vswork/platform/actions/browser/actionViewItemService.js';
-import { Action2, IMenuItem, MenuId, MenuRegistry, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+} from '@/vs/base/common/actions.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { AnchorAlignment } from '@/vs/base/common/layout.js';
+import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { localize } from '@/vs/nls.js';
+import { IActionViewItemService } from '@/vs/platform/actions/browser/actionViewItemService.js';
+import { Action2, IMenuItem, MenuId, MenuRegistry, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ContextKeyExpr,
     ContextKeyExpression,
     IContextKey,
     IContextKeyService
-} from '@vswork/platform/contextkey/common/contextkey.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { DisablementReason, IUpdateService, State, StateType } from '@vswork/platform/update/common/update.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { DisablementReason, IUpdateService, State, StateType } from '@/vs/platform/update/common/update.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';

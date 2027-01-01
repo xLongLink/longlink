@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILinkDescriptor } from '@vswork/platform/opener/browser/link.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILinkDescriptor } from '@/vs/platform/opener/browser/link.js';
 
 export interface IBannerItem {
     readonly id: string;

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
+import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
 import '@/vs/editor/browser/viewParts/blockDecorations/blockDecorations.css';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import * as viewEvents from '@/vs/editor/common/viewEvents.js';

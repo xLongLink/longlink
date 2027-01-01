@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { EditorAction, IActionOptions, ServicesAccessor } from '@vswork/editor/browser/editorExtensions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorAction, IActionOptions, ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 
 import { builtinLanguages } from '@/vs/workbench/services/language/common/builtinLanguages.js';
 

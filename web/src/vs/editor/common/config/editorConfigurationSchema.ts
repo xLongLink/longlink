@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as nls from '@vswork/core/nls.js';
+import * as nls from '@/vs/nls.js';
 import {
     ConfigurationScope,
     Extensions,
     IConfigurationNode,
     IConfigurationPropertySchema,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { EDITOR_MODEL_DEFAULTS } from '@/vs/editor/common/core/misc/textModelDefaults.js';
 import { MULTI_DIFF_EDITOR_SYNC_SPLIT_VIEW_SETTING } from '@/vs/editor/common/multiDiffEditor.js';

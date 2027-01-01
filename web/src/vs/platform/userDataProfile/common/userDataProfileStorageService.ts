@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
 import {
     Disposable,
     DisposableMap,
     isDisposable,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { IStorage, IStorageDatabase, Storage } from '@vswork/core/parts/storage/common/storage.js';
+} from '@/vs/base/common/lifecycle.js';
+import { IStorage, IStorageDatabase, Storage } from '@/vs/base/parts/storage/common/storage.js';
 
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import { IRemoteService } from '@/vs/platform/ipc/common/services.js';

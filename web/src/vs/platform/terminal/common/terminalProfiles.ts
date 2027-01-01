@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isObject, isString, type SingleOrMany } from '@vswork/core/common/types.js';
-import { isUriComponents, URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isObject, isString, type SingleOrMany } from '@/vs/base/common/types.js';
+import { isUriComponents, URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
 
 import { IExtensionTerminalProfile, ITerminalProfile, TerminalIcon } from '@/vs/platform/terminal/common/terminal.js';
 

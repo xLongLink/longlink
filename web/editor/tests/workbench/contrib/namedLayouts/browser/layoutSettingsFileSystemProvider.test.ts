@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { FileChangeType, toFileSystemProviderErrorCode } from '@vswork/platform/files/common/files.js';
-import { StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { FileChangeType, toFileSystemProviderErrorCode } from '@/vs/platform/files/common/files.js';
+import { StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import {
     getLayoutSettingsResource,

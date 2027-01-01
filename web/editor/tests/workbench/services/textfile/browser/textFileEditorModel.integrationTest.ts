@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { bufferToStream, VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@vswork/core/tests/common/utils.js';
-import { createTextBufferFactoryFromStream } from '@vswork/editor/common/model/textModel.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { bufferToStream, VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@web/editor/tests/core/common/utils.js';
+import { createTextBufferFactoryFromStream } from '@/vs/editor/common/model/textModel.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { TextFileEditorModel } from '@/vs/workbench/services/textfile/common/textFileEditorModel.js';
 import { TextFileEditorModelManager } from '@/vs/workbench/services/textfile/common/textFileEditorModelManager.js';

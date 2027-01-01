@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { illegalArgument } from '@vswork/core/common/errors.js';
+import { illegalArgument } from '@/vs/base/common/errors.js';
 import type * as vscode from 'vscode';
 
 import { es5ClassCompat } from '@/vs/workbench/api/common/extHostTypes/es5ClassCompat.js';

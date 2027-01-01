@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedExternalError } from '@vswork/core/common/errors.js';
-import { matchesSomeScheme, Schemas } from '@vswork/core/common/network.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedExternalError } from '@/vs/base/common/errors.js';
+import { matchesSomeScheme, Schemas } from '@/vs/base/common/network.js';
 
 import { registerModelAndPositionCommand } from '@/vs/editor/browser/editorExtensions.js';
 import { Position } from '@/vs/editor/common/core/position.js';

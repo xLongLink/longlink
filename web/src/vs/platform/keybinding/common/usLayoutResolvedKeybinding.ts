@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Chord, Keybinding, KeyCodeChord, SingleModifierChord } from '@vswork/core/common/keybindings.js';
-import { IMMUTABLE_CODE_TO_KEY_CODE, KeyCode, KeyCodeUtils, ScanCode } from '@vswork/core/common/keyCodes.js';
-import { OperatingSystem } from '@vswork/core/common/platform.js';
+import { Chord, Keybinding, KeyCodeChord, SingleModifierChord } from '@/vs/base/common/keybindings.js';
+import { IMMUTABLE_CODE_TO_KEY_CODE, KeyCode, KeyCodeUtils, ScanCode } from '@/vs/base/common/keyCodes.js';
+import { OperatingSystem } from '@/vs/base/common/platform.js';
 
 import { BaseResolvedKeybinding } from '@/vs/platform/keybinding/common/baseResolvedKeybinding.js';
 import { toEmptyArrayIfContainsNull } from '@/vs/platform/keybinding/common/resolvedKeybindingItem.js';

@@ -3,27 +3,27 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isNonEmptyArray } from '@vswork/core/common/arrays.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { toErrorMessage } from '@vswork/core/common/errorMessage.js';
-import { isCancellationError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { revive } from '@vswork/core/common/marshalling.js';
-import { MarshalledId } from '@vswork/core/common/marshallingIds.js';
-import { cloneAndChange } from '@vswork/core/common/objects.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import { validateConstraint } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { IPosition, Position } from '@vswork/editor/common/core/position.js';
-import { IRange, Range } from '@vswork/editor/common/core/range.js';
-import { ISelection } from '@vswork/editor/common/core/selection.js';
-import * as languages from '@vswork/editor/common/languages.js';
-import { ICommandMetadata } from '@vswork/platform/commands/common/commands.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { TelemetryTrustedValue } from '@vswork/platform/telemetry/common/telemetryUtils.js';
+import { isNonEmptyArray } from '@/vs/base/common/arrays.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
+import { isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { revive } from '@/vs/base/common/marshalling.js';
+import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
+import { cloneAndChange } from '@/vs/base/common/objects.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { validateConstraint } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { ISelection } from '@/vs/editor/common/core/selection.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { ICommandMetadata } from '@/vs/platform/commands/common/commands.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { TelemetryTrustedValue } from '@/vs/platform/telemetry/common/telemetryUtils.js';
 import type * as vscode from 'vscode';
 
 import type { MarshalledCommentThread } from '@/vs/workbench/common/comments.js';

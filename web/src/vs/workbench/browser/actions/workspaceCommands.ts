@@ -3,31 +3,31 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { mnemonicButtonLabel } from '@vswork/core/common/labels.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { dirname } from '@vswork/core/common/resources.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { getIconClasses } from '@vswork/editor/common/services/getIconClasses.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ILocalizedString } from '@vswork/platform/action/common/action.js';
-import { CommandsRegistry, ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IFileDialogService, IPickAndOpenOptions } from '@vswork/platform/dialogs/common/dialogs.js';
-import { FileKind } from '@vswork/platform/files/common/files.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { IPickOptions, IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { mnemonicButtonLabel } from '@/vs/base/common/labels.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { dirname } from '@/vs/base/common/resources.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { getIconClasses } from '@/vs/editor/common/services/getIconClasses.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ILocalizedString } from '@/vs/platform/action/common/action.js';
+import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IFileDialogService, IPickAndOpenOptions } from '@/vs/platform/dialogs/common/dialogs.js';
+import { FileKind } from '@/vs/platform/files/common/files.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { IPickOptions, IQuickInputService, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
 import {
     IFileToOpen,
     IFolderToOpen,
     IOpenEmptyWindowOptions,
     IOpenWindowOptions,
     IWorkspaceToOpen
-} from '@vswork/platform/window/common/window.js';
-import { hasWorkspaceFileExtension, IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
-import { IRecent, IWorkspacesService } from '@vswork/platform/workspaces/common/workspaces.js';
+} from '@/vs/platform/window/common/window.js';
+import { hasWorkspaceFileExtension, IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { IRecent, IWorkspacesService } from '@/vs/platform/workspaces/common/workspaces.js';
 
 import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
 import { IWorkspaceEditingService } from '@/vs/workbench/services/workspaces/common/workspaceEditing.js';

@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { localize } from '@vswork/core/nls.js';
+import { localize } from '@/vs/nls.js';
 import {
     mergeCurrentHeaderBackground,
     mergeIncomingHeaderBackground,
     registerColor,
     transparent
-} from '@vswork/platform/theme/common/colorRegistry.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
 
 export const diff = registerColor(
     'mergeEditor.change.background',

@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { DisposableStore, disposeOnReturn } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { DisposableStore, disposeOnReturn } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import * as sinon from 'sinon';
 
 import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';

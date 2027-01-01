@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { DeferredPromise } from '@vswork/core/common/async.js';
-import * as errors from '@vswork/core/common/errors.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { DeferredPromise } from '@/vs/base/common/async.js';
+import * as errors from '@/vs/base/common/errors.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { FileQueryCacheState } from '@/vs/workbench/contrib/search/common/cacheState.js';
 import { IFileQuery, QueryType } from '@/vs/workbench/services/search/common/search.js';

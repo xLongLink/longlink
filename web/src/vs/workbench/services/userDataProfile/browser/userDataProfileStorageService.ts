@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { IStorageDatabase } from '@vswork/core/parts/storage/common/storage.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { IStorageDatabase } from '@/vs/base/parts/storage/common/storage.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import {
     IProfileStorageValueChangeEvent,
     isProfileUsingDefaultStorage,
     IStorageService,
     StorageScope
-} from '@vswork/platform/storage/common/storage.js';
-import { IUserDataProfile } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
+} from '@/vs/platform/storage/common/storage.js';
+import { IUserDataProfile } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 import {
     AbstractUserDataProfileStorageService,
     IProfileStorageChanges,
     IUserDataProfileStorageService
-} from '@vswork/platform/userDataProfile/common/userDataProfileStorageService.js';
+} from '@/vs/platform/userDataProfile/common/userDataProfileStorageService.js';
 
 import { IndexedDBStorageDatabase } from '@/vs/workbench/services/storage/browser/storageService.js';
 import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';

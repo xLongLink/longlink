@@ -3,31 +3,31 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { equals } from '@vswork/core/common/arrays.js';
-import { raceCancellationError } from '@vswork/core/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { CancellationError, onUnexpectedError, toError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { env } from '@vswork/core/common/process.js';
-import { escapeRegExpCharacters } from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IDialogService, IFileDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IFileService } from '@vswork/platform/files/common/files.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
-import { IProgressService, ProgressLocation } from '@vswork/platform/progress/common/progress.js';
-import { IQuickInputService, IQuickPickSeparator } from '@vswork/platform/quickinput/common/quickInput.js';
-import { ISecretStorageService } from '@vswork/platform/secrets/common/secrets.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
-import { UserDataSyncStoreTypeSynchronizer } from '@vswork/platform/userDataSync/common/globalStateSync.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { raceCancellationError } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { CancellationError, onUnexpectedError, toError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { env } from '@/vs/base/common/process.js';
+import { escapeRegExpCharacters } from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IDialogService, IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IProgressService, ProgressLocation } from '@/vs/platform/progress/common/progress.js';
+import { IQuickInputService, IQuickPickSeparator } from '@/vs/platform/quickinput/common/quickInput.js';
+import { ISecretStorageService } from '@/vs/platform/secrets/common/secrets.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { UserDataSyncStoreTypeSynchronizer } from '@/vs/platform/userDataSync/common/globalStateSync.js';
 import {
     IAuthenticationProvider,
     IResourcePreview,
@@ -40,10 +40,10 @@ import {
     SyncStatus,
     USER_DATA_SYNC_LOG_ID,
     USER_DATA_SYNC_SCHEME
-} from '@vswork/platform/userDataSync/common/userDataSync.js';
-import { IUserDataSyncAccountService } from '@vswork/platform/userDataSync/common/userDataSyncAccount.js';
-import { IUserDataSyncMachinesService } from '@vswork/platform/userDataSync/common/userDataSyncMachines.js';
-import { UserDataSyncStoreClient } from '@vswork/platform/userDataSync/common/userDataSyncStoreService.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
+import { IUserDataSyncAccountService } from '@/vs/platform/userDataSync/common/userDataSyncAccount.js';
+import { IUserDataSyncMachinesService } from '@/vs/platform/userDataSync/common/userDataSyncMachines.js';
+import { UserDataSyncStoreClient } from '@/vs/platform/userDataSync/common/userDataSyncStoreService.js';
 
 import { isDiffEditorInput } from '@/vs/workbench/common/editor.js';
 import { IViewDescriptorService } from '@/vs/workbench/common/views.js';

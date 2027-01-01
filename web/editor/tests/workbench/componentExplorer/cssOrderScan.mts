@@ -38,7 +38,7 @@ import {
     type FixtureEntry,
     readServeUrl,
     Renderer
-} from './cssOrderShared.mts';
+} from '@web/editor/tests/workbench/componentExplorer/cssOrderShared.mts';
 
 interface Args {
     readonly config: string;

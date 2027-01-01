@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { first } from '@vswork/core/common/async.js';
-import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
+import { first } from '@/vs/base/common/async.js';
+import { Disposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
 
 import { IProductService } from '@/vs/platform/product/common/productService.js';
 import { IOpenURLOptions, IURLHandler, IURLService } from '@/vs/platform/url/common/url.js';

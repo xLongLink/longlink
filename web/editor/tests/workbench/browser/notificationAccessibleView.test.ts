@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { toAction } from '@vswork/core/common/actions.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IAccessibleViewService } from '@vswork/platform/accessibility/browser/accessibleView.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IListService, WorkbenchList } from '@vswork/platform/list/browser/listService.js';
-import { INotification, Severity } from '@vswork/platform/notification/common/notification.js';
-import { NotificationText } from '@vswork/platform/notification/common/notificationMessage.js';
+import { toAction } from '@/vs/base/common/actions.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IAccessibleViewService } from '@/vs/platform/accessibility/browser/accessibleView.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IListService, WorkbenchList } from '@/vs/platform/list/browser/listService.js';
+import { INotification, Severity } from '@/vs/platform/notification/common/notification.js';
+import { NotificationText } from '@/vs/platform/notification/common/notificationMessage.js';
 import {
     NotificationActionTelemetryId,
     NotificationTelemetryId,
     withNotificationActionTelemetry
-} from '@vswork/platform/notification/common/notificationTelemetry.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+} from '@/vs/platform/notification/common/notificationTelemetry.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import { NotificationAccessibleView } from '@/vs/workbench/browser/parts/notifications/notificationAccessibleView.js';
 import { INotificationViewItem, NotificationsModel } from '@/vs/workbench/common/notifications.js';

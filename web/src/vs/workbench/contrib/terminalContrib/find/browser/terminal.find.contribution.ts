@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDimension } from '@vswork/core/browser/dom.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Lazy } from '@vswork/core/common/lazy.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { localize2 } from '@vswork/core/nls.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
+import { IDimension } from '@/vs/base/browser/dom.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { localize2 } from '@/vs/nls.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 import type { Terminal as RawXtermTerminal } from '@xterm/xterm';
 
 import { findInFilesCommand } from '@/vs/workbench/contrib/search/browser/searchActionsBase.js';
@@ -272,7 +272,7 @@ registerActiveInstanceAction({
 
 // #region Accessibility Help
 
-import { AccessibleViewRegistry } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
+import { AccessibleViewRegistry } from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
 
 import { TerminalFindAccessibilityHelp } from '@/vs/workbench/contrib/terminalContrib/find/browser/terminalFindAccessibilityHelp.js';
 

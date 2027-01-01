@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isNonEmptyArray } from '@vswork/core/common/arrays.js';
-import { disposableTimeout } from '@vswork/core/common/async.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { join } from '@vswork/core/common/path.js';
-import { isWindows } from '@vswork/core/common/platform.js';
-import { env } from '@vswork/core/common/process.js';
-import { IConfigBasedExtensionTip as IRawConfigBasedExtensionTip } from '@vswork/core/common/product.js';
-import { joinPath } from '@vswork/core/common/resources.js';
-import { isStringArray } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { isNonEmptyArray } from '@/vs/base/common/arrays.js';
+import { disposableTimeout } from '@/vs/base/common/async.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { join } from '@/vs/base/common/path.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import { env } from '@/vs/base/common/process.js';
+import { IConfigBasedExtensionTip as IRawConfigBasedExtensionTip } from '@/vs/base/common/product.js';
+import { joinPath } from '@/vs/base/common/resources.js';
+import { isStringArray } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 import {
     IExtensionRecommendationNotificationService,

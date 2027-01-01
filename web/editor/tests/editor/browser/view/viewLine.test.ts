@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ColorScheme } from '@vswork/platform/theme/common/theme.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
 
 import { DomReadingContext } from '@/vs/editor/browser/viewParts/viewLines/domReadingContext.js';
 import { ViewLine } from '@/vs/editor/browser/viewParts/viewLines/viewLine.js';

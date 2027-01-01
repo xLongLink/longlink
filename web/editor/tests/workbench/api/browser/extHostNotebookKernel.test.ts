@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { asPromise, Barrier } from '@vswork/core/common/async.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
+import { asPromise, Barrier } from '@/vs/base/common/async.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
 
 import {
     ICellExecuteUpdateDto,

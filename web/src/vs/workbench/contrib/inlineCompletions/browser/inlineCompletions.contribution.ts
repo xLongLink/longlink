@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { withoutDuplicates } from '@vswork/core/common/arrays.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { autorun, observableFromEvent } from '@vswork/core/common/observable.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
+import { withoutDuplicates } from '@/vs/base/common/arrays.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { autorun, observableFromEvent } from '@/vs/base/common/observable.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
 import {
     inlineCompletionProviderGetMatcher,
     providerIdSchemaUri
-} from '@vswork/editor/contrib/inlineCompletions/browser/controller/commands.js';
-import { Extensions, IJSONContributionRegistry } from '@vswork/platform/jsonschemas/common/jsonContributionRegistry.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/editor/contrib/inlineCompletions/browser/controller/commands.js';
+import { Extensions, IJSONContributionRegistry } from '@/vs/platform/jsonschemas/common/jsonContributionRegistry.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import {
     IWorkbenchContribution,

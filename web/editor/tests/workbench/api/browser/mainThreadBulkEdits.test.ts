@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { Event } from '@vswork/core/common/event.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IWorkspaceTextEdit } from '@vswork/editor/common/languages.js';
-import { FileSystemProviderCapabilities, IFileService } from '@vswork/platform/files/common/files.js';
-import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentityService.js';
+import { Event } from '@/vs/base/common/event.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IWorkspaceTextEdit } from '@/vs/editor/common/languages.js';
+import { FileSystemProviderCapabilities, IFileService } from '@/vs/platform/files/common/files.js';
+import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
 
 import { reviveWorkspaceEditDto } from '@/vs/workbench/api/browser/mainThreadBulkEdits.js';
 import { IWorkspaceTextEditDto } from '@/vs/workbench/api/common/extHost.protocol.js';

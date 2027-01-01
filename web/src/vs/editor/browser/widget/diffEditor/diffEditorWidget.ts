@@ -1,10 +1,10 @@
-import { addDisposableListener, getWindow, h } from '@vswork/core/browser/dom.js';
-import { IBoundarySashes } from '@vswork/ui/base/sash/sash.js';
-import { RunOnceScheduler } from '@vswork/core/common/async.js';
-import { BugIndicatingError, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { readHotReloadableExport } from '@vswork/core/common/hotReloadHelpers.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { addDisposableListener, getWindow, h } from '@/vs/base/browser/dom.js';
+import { IBoundarySashes } from '@/ui/base/sash/sash.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
+import { BugIndicatingError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { readHotReloadableExport } from '@/vs/base/common/hotReloadHelpers.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
 import {
     autorun,
     autorunWithStore,
@@ -18,21 +18,21 @@ import {
     recomputeInitiallyAndOnChange,
     subtransaction,
     transaction
-} from '@vswork/core/common/observable.js';
+} from '@/vs/base/common/observable.js';
 /*---------------------------------------------------------------------------------------------
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { hasKey } from '@vswork/core/common/types.js';
+import { hasKey } from '@/vs/base/common/types.js';
 import {
     AccessibilitySignal,
     IAccessibilitySignalService
-} from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
-import { bindContextKey } from '@vswork/platform/observable/common/platformObservableUtils.js';
-import { IEditorProgressService } from '@vswork/platform/progress/common/progress.js';
+} from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { bindContextKey } from '@/vs/platform/observable/common/platformObservableUtils.js';
+import { IEditorProgressService } from '@/vs/platform/progress/common/progress.js';
 
 import { IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
 import { IDimension } from '@/vs/editor/common/core/2d/dimension.js';

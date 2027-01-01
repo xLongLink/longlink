@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { disposableTimeout, TimeoutTimer } from '@vswork/core/common/async.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { FuzzyScoreOptions } from '@vswork/core/common/filters.js';
-import { DisposableStore, dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { registerAutorunSelfDisposable } from '@vswork/core/common/observable.js';
-import { getLeadingWhitespace, isHighSurrogate, isLowSurrogate } from '@vswork/core/common/strings.js';
-import { assertType } from '@vswork/core/common/types.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+import { disposableTimeout, TimeoutTimer } from '@/vs/base/common/async.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { FuzzyScoreOptions } from '@/vs/base/common/filters.js';
+import { DisposableStore, dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { registerAutorunSelfDisposable } from '@/vs/base/common/observable.js';
+import { getLeadingWhitespace, isHighSurrogate, isLowSurrogate } from '@/vs/base/common/strings.js';
+import { assertType } from '@/vs/base/common/types.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';

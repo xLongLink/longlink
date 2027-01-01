@@ -3,34 +3,34 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/contrib/processExplorer/browser/media/processExplorer.css';
-import { $, append, Dimension, getDocument } from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { IManagedHover } from '@vswork/ui/base/hover/hover.js';
-import { getDefaultHoverDelegate } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
-import { IIdentityProvider, IListVirtualDelegate } from '@vswork/ui/base/list/list.js';
-import { IListAccessibilityProvider } from '@vswork/ui/base/list/listWidget.js';
-import { RenderIndentGuides } from '@vswork/ui/base/tree/abstractTree.js';
-import { IDataSource, ITreeContextMenuEvent, ITreeNode, ITreeRenderer } from '@vswork/ui/base/tree/tree.js';
-import { IAction, Separator, toAction } from '@vswork/core/common/actions.js';
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { Delayer } from '@vswork/core/common/async.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { ProcessItem } from '@vswork/core/common/processes.js';
-import { localize } from '@vswork/core/nls.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IRemoteDiagnosticError, isRemoteDiagnosticError } from '@vswork/platform/diagnostics/common/diagnostics.js';
-import { ByteSize } from '@vswork/platform/files/common/files.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { WorkbenchDataTree } from '@vswork/platform/list/browser/listService.js';
-import { IResolvedProcessInformation } from '@vswork/platform/process/common/process.js';
-import { IProductService } from '@vswork/platform/product/common/productService.js';
+import { $, append, Dimension, getDocument } from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { IManagedHover } from '@/ui/base/hover/hover.js';
+import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { IIdentityProvider, IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
+import { RenderIndentGuides } from '@/ui/base/tree/abstractTree.js';
+import { IDataSource, ITreeContextMenuEvent, ITreeNode, ITreeRenderer } from '@/ui/base/tree/tree.js';
+import { IAction, Separator, toAction } from '@/vs/base/common/actions.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { Delayer } from '@/vs/base/common/async.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { ProcessItem } from '@/vs/base/common/processes.js';
+import { localize } from '@/vs/nls.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IRemoteDiagnosticError, isRemoteDiagnosticError } from '@/vs/platform/diagnostics/common/diagnostics.js';
+import { ByteSize } from '@/vs/platform/files/common/files.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { WorkbenchDataTree } from '@/vs/platform/list/browser/listService.js';
+import { IResolvedProcessInformation } from '@/vs/platform/process/common/process.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
 
 import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 

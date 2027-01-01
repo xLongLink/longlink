@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { getHoverAccessibleViewHint, HoverWidget } from '@vswork/ui/base/hover/hoverWidget.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { getHoverAccessibleViewHint, HoverWidget } from '@/ui/base/hover/hoverWidget.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 
 import {
     ContentWidgetPositionPreference,

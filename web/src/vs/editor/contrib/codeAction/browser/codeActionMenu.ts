@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import '@vswork/ui/base/codicons/codiconStyles.js'; // The codicon symbol styles are defined here and must be loaded
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
+import '@/ui/base/codicons/codiconStyles.js'; // The codicon symbol styles are defined here and must be loaded
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
 
 import { CodeAction } from '@/vs/editor/common/languages.js';
 import { CodeActionItem, CodeActionKind } from '@/vs/editor/contrib/codeAction/common/types.js';
 import '@/vs/editor/contrib/symbolIcons/browser/symbolIcons.js'; // The codicon symbol colors are defined here and must be loaded to get colors
-import { HierarchicalKind } from '@vswork/core/common/hierarchicalKind.js';
-import { localize } from '@vswork/core/nls.js';
-import { ActionListItemKind, IActionListItem } from '@vswork/platform/actionWidget/browser/actionList.js';
+import { HierarchicalKind } from '@/vs/base/common/hierarchicalKind.js';
+import { localize } from '@/vs/nls.js';
+import { ActionListItemKind, IActionListItem } from '@/vs/platform/actionWidget/browser/actionList.js';
 
 interface ActionGroup {
     readonly kind: HierarchicalKind;

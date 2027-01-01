@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { ExtUri, extUri } from '@vswork/core/common/resources.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { IMarkerData, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { ExtUri, extUri } from '@/vs/base/common/resources.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { IMarkerData, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
 import type * as vscode from 'vscode';
 
 import { IMarkerChange, MainThreadDiagnosticsShape } from '@/vs/workbench/api/common/extHost.protocol.js';

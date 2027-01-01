@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { IMatch } from '@vswork/core/common/filters.js';
-import { IJSONSchema, IJSONSchemaMap } from '@vswork/core/common/jsonSchema.js';
-import { ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IRange } from '@vswork/editor/common/core/range.js';
-import { IEditorContribution } from '@vswork/editor/common/editorCommon.js';
-import { ConfigurationTarget } from '@vswork/platform/configuration/common/configuration.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IMatch } from '@/vs/base/common/filters.js';
+import { IJSONSchema, IJSONSchemaMap } from '@/vs/base/common/jsonSchema.js';
+import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ConfigurationDefaultValueSource,
     ConfigurationScope,
     EditPresentationTypes,
     IExtensionInfo
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ResolvedKeybindingItem } from '@vswork/platform/keybinding/common/resolvedKeybindingItem.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ResolvedKeybindingItem } from '@/vs/platform/keybinding/common/resolvedKeybindingItem.js';
 
 import { DEFAULT_EDITOR_ASSOCIATION, IEditorPane } from '@/vs/workbench/common/editor.js';
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';

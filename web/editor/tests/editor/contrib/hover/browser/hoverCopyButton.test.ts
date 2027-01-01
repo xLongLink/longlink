@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { TestClipboardService } from '@vswork/platform/tests/clipboard/common/testClipboardService.js';
-import { NullHoverService } from '@vswork/platform/tests/hover/browser/nullHoverService.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { TestClipboardService } from '@web/editor/tests/platform/clipboard/common/testClipboardService.js';
+import { NullHoverService } from '@web/editor/tests/platform/hover/browser/nullHoverService.js';
 
 import { HoverCopyButton } from '@/vs/editor/contrib/hover/browser/hoverCopyButton.js';
 

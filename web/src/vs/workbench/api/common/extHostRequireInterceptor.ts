@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as performance from '@vswork/core/common/performance.js';
-import { escapeRegExpCharacters } from '@vswork/core/common/strings.js';
-import { hasKey } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ExtensionIdentifierMap } from '@vswork/platform/extensions/common/extensions.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import * as performance from '@/vs/base/common/performance.js';
+import { escapeRegExpCharacters } from '@/vs/base/common/strings.js';
+import { hasKey } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ExtensionIdentifierMap } from '@/vs/platform/extensions/common/extensions.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 import { nullExtensionDescription } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { IExtensionApiFactory, IExtensionRegistries } from '@/vs/workbench/api/common/extHost.api.impl.js';

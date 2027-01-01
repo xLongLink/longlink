@@ -3,30 +3,30 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as arrays from '@vswork/core/common/arrays.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { IJSONSchema } from '@vswork/core/common/jsonSchema.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { escapeRegExpCharacters, isFalsyOrWhitespace } from '@vswork/core/common/strings.js';
-import { isUndefinedOrNull } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
+import * as arrays from '@/vs/base/common/arrays.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { IJSONSchema } from '@/vs/base/common/jsonSchema.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { escapeRegExpCharacters, isFalsyOrWhitespace } from '@/vs/base/common/strings.js';
+import { isUndefinedOrNull } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
 import {
     ConfigurationTarget,
     getLanguageTagSettingPlainKey,
     IConfigurationValue
-} from '@vswork/platform/configuration/common/configuration.js';
+} from '@/vs/platform/configuration/common/configuration.js';
 import {
     ConfigurationDefaultValueSource,
     ConfigurationScope,
     EditPresentationTypes,
     Extensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { USER_LOCAL_AND_REMOTE_SETTINGS } from '@vswork/platform/request/common/request.js';
-import { AgentSandboxSettingId } from '@vswork/platform/sandbox/common/settings.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { USER_LOCAL_AND_REMOTE_SETTINGS } from '@/vs/platform/request/common/request.js';
+import { AgentSandboxSettingId } from '@/vs/platform/sandbox/common/settings.js';
 
 import {
     APPLICATION_SCOPES,

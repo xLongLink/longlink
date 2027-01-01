@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { SequencerByKey } from '@vswork/core/common/async.js';
-import { toError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Lazy } from '@vswork/core/common/lazy.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
+import { SequencerByKey } from '@/vs/base/common/async.js';
+import { toError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
 
 import { IEncryptionService } from '@/vs/platform/encryption/common/encryptionService.js';
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';

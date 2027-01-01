@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { doHash } from '@vswork/core/common/hash.js';
-import { LRUCache } from '@vswork/core/common/map.js';
-import { matchesScheme } from '@vswork/core/common/network.js';
-import { clamp, MovingAverage, SlidingWindowAverage } from '@vswork/core/common/numbers.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+import { doHash } from '@/vs/base/common/hash.js';
+import { LRUCache } from '@/vs/base/common/map.js';
+import { matchesScheme } from '@/vs/base/common/network.js';
+import { clamp, MovingAverage, SlidingWindowAverage } from '@/vs/base/common/numbers.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
 import { ITextModel } from '@/vs/editor/common/model.js';

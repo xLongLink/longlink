@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { equals } from '@vswork/core/common/arrays.js';
-import { ok } from '@vswork/core/common/assert.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { regExpLeadsToEndlessLoop } from '@vswork/core/common/strings.js';
-import { URI, UriComponents } from '@vswork/core/common/uri.js';
-import { ensureValidWordDefinition, getWordAtText } from '@vswork/editor/common/core/wordHelper.js';
-import { MirrorTextModel } from '@vswork/editor/common/model/mirrorTextModel.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { ok } from '@/vs/base/common/assert.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { regExpLeadsToEndlessLoop } from '@/vs/base/common/strings.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
+import { ensureValidWordDefinition, getWordAtText } from '@/vs/editor/common/core/wordHelper.js';
+import { MirrorTextModel } from '@/vs/editor/common/model/mirrorTextModel.js';
 import type * as vscode from 'vscode';
 
 import { Position } from '@/vs/workbench/api/common/extHostTypes/position.js';

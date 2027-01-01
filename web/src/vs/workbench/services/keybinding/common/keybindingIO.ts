@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { KeybindingParser } from '@vswork/core/common/keybindingParser.js';
-import { Keybinding } from '@vswork/core/common/keybindings.js';
-import { ContextKeyExpr, ContextKeyExpression } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ResolvedKeybindingItem } from '@vswork/platform/keybinding/common/resolvedKeybindingItem.js';
+import { KeybindingParser } from '@/vs/base/common/keybindingParser.js';
+import { Keybinding } from '@/vs/base/common/keybindings.js';
+import { ContextKeyExpr, ContextKeyExpression } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ResolvedKeybindingItem } from '@/vs/platform/keybinding/common/resolvedKeybindingItem.js';
 
 export interface IUserKeybindingItem {
     keybinding: Keybinding | null;

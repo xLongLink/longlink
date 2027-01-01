@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { BugIndicatingError } from '@vswork/core/common/errors.js';
-import { type IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
+import { BugIndicatingError } from '@/vs/base/common/errors.js';
+import { type IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 
 export const quadVertices = new Float32Array([1, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1, 0]);
 

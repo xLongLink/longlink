@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     FileOperationError,
     FileOperationResult,
     IFileStatWithPartialMetadata
-} from '@vswork/platform/files/common/files.js';
-import { testWorkspace } from '@vswork/platform/tests/workspace/common/testWorkspace.js';
-import { IWorkspacesService } from '@vswork/platform/workspaces/common/workspaces.js';
+} from '@/vs/platform/files/common/files.js';
+import { testWorkspace } from '@web/editor/tests/platform/workspace/common/testWorkspace.js';
+import { IWorkspacesService } from '@/vs/platform/workspaces/common/workspaces.js';
 
 import { pruneRecentRemoteFolderIfMissing } from '@/vs/workbench/contrib/workspaces/browser/recentRemoteFolderPruner.js';
 import { TestContextService, TestFileService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';

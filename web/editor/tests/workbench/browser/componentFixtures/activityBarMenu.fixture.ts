@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { ActionBar, ActionsOrientation } from '@vswork/ui/base/actionbar/actionbar.js';
-import { HorizontalDirection, VerticalDirection } from '@vswork/ui/base/menu/menu.js';
-import { MenuBar } from '@vswork/ui/base/menu/menubar.js';
-import { Action, Separator } from '@vswork/core/common/actions.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { combinedDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { defaultMenuStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { ActionBar, ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
+import { HorizontalDirection, VerticalDirection } from '@/ui/base/menu/menu.js';
+import { MenuBar } from '@/ui/base/menu/menubar.js';
+import { Action, Separator } from '@/vs/base/common/actions.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { combinedDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { defaultMenuStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 
 import { ActivitybarPart } from '@/vs/workbench/browser/parts/activitybar/activitybarPart.js';
 import { ComponentFixtureContext, defineComponentFixture, defineThemedFixtureGroup } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';

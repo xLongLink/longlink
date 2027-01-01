@@ -5,25 +5,25 @@
 
 import assert from 'assert';
 
-import { ElementsDragAndDropData } from '@vswork/ui/base/list/listView.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { VSDataTransfer } from '@vswork/core/common/dataTransfer.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Mimes } from '@vswork/core/common/mime.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { TreeViewsDnDService } from '@vswork/editor/common/services/treeViewsDnd.js';
-import { ITreeViewsDnDService } from '@vswork/editor/common/services/treeViewsDndService.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { INotification, INotificationHandle } from '@vswork/platform/notification/common/notification.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetryUtils.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { TestNotificationService } from '@vswork/platform/tests/notification/common/testNotificationService.js';
+import { ElementsDragAndDropData } from '@/ui/base/list/listView.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { VSDataTransfer } from '@/vs/base/common/dataTransfer.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Mimes } from '@/vs/base/common/mime.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { TreeViewsDnDService } from '@/vs/editor/common/services/treeViewsDnd.js';
+import { ITreeViewsDnDService } from '@/vs/editor/common/services/treeViewsDndService.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { INotification, INotificationHandle } from '@/vs/platform/notification/common/notification.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { TestNotificationService } from '@web/editor/tests/platform/notification/common/testNotificationService.js';
 
 import { MainThreadTreeViews } from '@/vs/workbench/api/browser/mainThreadTreeViews.js';
 import {

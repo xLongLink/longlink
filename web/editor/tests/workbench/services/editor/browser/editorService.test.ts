@@ -5,20 +5,20 @@
 
 import assert from 'assert';
 
-import { asPromise, timeout } from '@vswork/core/common/async.js';
-import { Event } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { PLAINTEXT_LANGUAGE_ID } from '@vswork/editor/common/languages/modesRegistry.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { EditorActivation, IResourceEditorInput } from '@vswork/platform/editor/common/editor.js';
-import { FileOperation, FileOperationEvent } from '@vswork/platform/files/common/files.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { NullCommandService } from '@vswork/platform/tests/commands/common/nullCommandService.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { MockScopableContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
-import { WorkspaceTrustUriResponse } from '@vswork/platform/workspace/common/workspaceTrust.js';
+import { asPromise, timeout } from '@/vs/base/common/async.js';
+import { Event } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { EditorActivation, IResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
+import { FileOperation, FileOperationEvent } from '@/vs/platform/files/common/files.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { NullCommandService } from '@web/editor/tests/platform/commands/common/nullCommandService.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { MockScopableContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
+import { WorkspaceTrustUriResponse } from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import { EditorPart } from '@/vs/workbench/browser/parts/editor/editorPart.js';
 import { ErrorPlaceholderEditor } from '@/vs/workbench/browser/parts/editor/editorPlaceholder.js';

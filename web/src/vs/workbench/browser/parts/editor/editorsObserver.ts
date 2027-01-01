@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { coalesce } from '@vswork/core/common/arrays.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, dispose } from '@vswork/core/common/lifecycle.js';
-import { LinkedMap, ResourceMap, Touch } from '@vswork/core/common/map.js';
-import { equals } from '@vswork/core/common/objects.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IResourceEditorInputIdentifier } from '@vswork/platform/editor/common/editor.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+import { coalesce } from '@/vs/base/common/arrays.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, dispose } from '@/vs/base/common/lifecycle.js';
+import { LinkedMap, ResourceMap, Touch } from '@/vs/base/common/map.js';
+import { equals } from '@/vs/base/common/objects.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IResourceEditorInputIdentifier } from '@/vs/platform/editor/common/editor.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import {
     EditorExtensions,

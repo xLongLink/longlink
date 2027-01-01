@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { parse } from '@vswork/core/common/marshalling.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { parse } from '@/vs/base/common/marshalling.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { IEditorSerializer } from '@/vs/workbench/common/editor.js';
 import { MergeEditorInput, MergeEditorInputData } from '@/vs/workbench/contrib/mergeEditor/browser/mergeEditorInput.js';

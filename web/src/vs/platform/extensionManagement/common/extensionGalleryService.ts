@@ -3,24 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { distinct } from '@vswork/core/common/arrays.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { CancellationError, getErrorMessage, isCancellationError } from '@vswork/core/common/errors.js';
-import { IPager } from '@vswork/core/common/paging.js';
-import { isWeb, platform } from '@vswork/core/common/platform.js';
-import { arch } from '@vswork/core/common/process.js';
-import * as semver from '@vswork/core/common/semver/semver.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import { format2 } from '@vswork/core/common/strings.js';
-import { isBoolean, isNumber, isString } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
+import { distinct } from '@/vs/base/common/arrays.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { CancellationError, getErrorMessage, isCancellationError } from '@/vs/base/common/errors.js';
+import { IPager } from '@/vs/base/common/paging.js';
+import { isWeb, platform } from '@/vs/base/common/platform.js';
+import { arch } from '@/vs/base/common/process.js';
+import * as semver from '@/vs/base/common/semver/semver.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { format2 } from '@/vs/base/common/strings.js';
+import { isBoolean, isNumber, isString } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
 import {
     IHeaders,
     IRequestContext,
     IRequestOptions,
     isOfflineError
-} from '@vswork/core/parts/request/common/request.js';
+} from '@/vs/base/parts/request/common/request.js';
 
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';

@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getWindow, getWindowById } from '@vswork/core/browser/dom.js';
-import { IMouseWheelEvent } from '@vswork/core/browser/mouseEvent.js';
-import { OverlayLayoutElement } from '@vswork/core/browser/overlayLayoutElement.js';
-import { CodeWindow } from '@vswork/core/browser/window.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { autorun, observableValue } from '@vswork/core/common/observable.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
+import { getWindow, getWindowById } from '@/vs/base/browser/dom.js';
+import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
+import { OverlayLayoutElement } from '@/vs/base/browser/overlayLayoutElement.js';
+import { CodeWindow } from '@/vs/base/browser/window.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { autorun, observableValue } from '@/vs/base/common/observable.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
 import {
     IContextKey,
     IContextKeyService,
     IScopedContextKeyService
-} from '@vswork/platform/contextkey/common/contextkey.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { ISizeService } from '@vswork/platform/theme/common/sizeService.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { ISizeService } from '@/vs/platform/theme/common/sizeService.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { PartOverlayCorners } from '@/vs/workbench/browser/part.js';
 import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';

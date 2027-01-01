@@ -5,26 +5,26 @@
 
 import assert from 'assert';
 
-import { $, Dimension } from '@vswork/core/browser/dom.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise, DeferredPromise } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { toDisposable } from '@vswork/core/common/lifecycle.js';
-import { isWeb } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock, upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { ConfirmResult, IFileDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IFileContent, IFileService } from '@vswork/platform/files/common/files.js';
-import { INotificationService } from '@vswork/platform/notification/common/notification.js';
+import { $, Dimension } from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise, DeferredPromise } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock, upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ConfirmResult, IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IFileContent, IFileService } from '@/vs/platform/files/common/files.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
 import {
     ISharedWebContentExtractorService,
     NullSharedWebContentExtractorService
-} from '@vswork/platform/webContentExtractor/common/webContentExtractor.js';
-import { IWebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerService.js';
+} from '@/vs/platform/webContentExtractor/common/webContentExtractor.js';
+import { IWebWorkerService } from '@/vs/platform/webWorker/browser/webWorkerService.js';
 import * as sinon from 'sinon';
 
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';

@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { isLinux, isMacintosh, isWindows } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { isLinux, isMacintosh, isWindows } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { OutputLinkComputer } from '@/vs/workbench/contrib/output/common/outputLinkComputer.js';
 import { TestContextService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';

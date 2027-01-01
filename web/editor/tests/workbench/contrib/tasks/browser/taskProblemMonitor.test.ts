@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IMarker, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IMarker, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
 
 import { TaskProblemMonitor } from '@/vs/workbench/contrib/tasks/browser/taskProblemMonitor.js';
 import { AbstractProblemCollector } from '@/vs/workbench/contrib/tasks/common/problemCollectors.js';

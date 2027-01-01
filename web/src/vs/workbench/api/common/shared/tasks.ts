@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { UriComponents } from '@vswork/core/common/uri.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
+import { UriComponents } from '@/vs/base/common/uri.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
 
 import { ITaskExecution } from '@/vs/workbench/contrib/tasks/common/tasks.js';
 import type { Dto } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';

@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { BroadcastDataChannel } from '@vswork/core/browser/broadcast.js';
-import { isSafari } from '@vswork/core/browser/browser.js';
-import { getActiveWindow } from '@vswork/core/browser/dom.js';
-import { IndexedDB } from '@vswork/core/browser/indexedDB.js';
-import { DeferredPromise, Promises } from '@vswork/core/common/async.js';
-import { toErrorMessage } from '@vswork/core/common/errorMessage.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { assertReturnsDefined } from '@vswork/core/common/types.js';
+import { BroadcastDataChannel } from '@/vs/base/browser/broadcast.js';
+import { isSafari } from '@/vs/base/browser/browser.js';
+import { getActiveWindow } from '@/vs/base/browser/dom.js';
+import { IndexedDB } from '@/vs/base/browser/indexedDB.js';
+import { DeferredPromise, Promises } from '@/vs/base/common/async.js';
+import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { assertReturnsDefined } from '@/vs/base/common/types.js';
 import {
     InMemoryStorageDatabase,
     isStorageItemsChangeEvent,
@@ -21,17 +21,17 @@ import {
     IStorageItemsChangeEvent,
     IUpdateRequest,
     Storage
-} from '@vswork/core/parts/storage/common/storage.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
+} from '@/vs/base/parts/storage/common/storage.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import {
     AbstractStorageService,
     IS_NEW_KEY,
     isProfileUsingDefaultStorage,
     StorageScope,
     StorageTarget
-} from '@vswork/platform/storage/common/storage.js';
-import { isUserDataProfile, IUserDataProfile } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
-import { IAnyWorkspaceIdentifier } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/storage/common/storage.js';
+import { isUserDataProfile, IUserDataProfile } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { IAnyWorkspaceIdentifier } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 

@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dimension } from '@vswork/core/browser/dom.js';
-import { ValueWithChangeEvent } from '@vswork/core/common/event.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { constObservable, observableValue } from '@vswork/core/common/observable.js';
-import { basename } from '@vswork/core/common/resources.js';
-import { IRange, Range } from '@vswork/editor/common/core/range.js';
+import { Dimension } from '@/vs/base/browser/dom.js';
+import { ValueWithChangeEvent } from '@/vs/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { constObservable, observableValue } from '@/vs/base/common/observable.js';
+import { basename } from '@/vs/base/common/resources.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
 import {
     StructuralDiff,
     StructuralDiffClassification,
@@ -18,10 +18,10 @@ import {
     StructuralDiffNode,
     StructuralDiffProvider,
     SymbolKind
-} from '@vswork/editor/common/languages.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
-import { TestDiffProviderFactoryService } from '@vswork/editor/tests/browser/diff/testDiffProviderFactoryService.js';
+} from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { TestDiffProviderFactoryService } from '@web/editor/tests/editor/browser/diff/testDiffProviderFactoryService.js';
 
 import { MultiDiffEditorWithFileListWidget } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorWithFileListWidget.js';
 import {

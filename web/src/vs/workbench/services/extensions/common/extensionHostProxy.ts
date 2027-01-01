@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
 import {
     IRemoteConnectionData,
     RemoteAuthorityResolverErrorCode,
     ResolverResult
-} from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
+} from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
 
 import { IExtensionDescriptionDelta } from '@/vs/workbench/services/extensions/common/extensionHostProtocol.js';
 import { ActivationKind, ExtensionActivationReason } from '@/vs/workbench/services/extensions/common/extensions.js';

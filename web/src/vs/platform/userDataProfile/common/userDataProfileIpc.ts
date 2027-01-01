@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { URI, UriDto } from '@vswork/core/common/uri.js';
-import { IURITransformer, transformIncomingURIs, transformOutgoingURIs } from '@vswork/core/common/uriIpc.js';
-import { IChannel, IServerChannel } from '@vswork/core/parts/ipc/common/ipc.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { URI, UriDto } from '@/vs/base/common/uri.js';
+import { IURITransformer, transformIncomingURIs, transformOutgoingURIs } from '@/vs/base/common/uriIpc.js';
+import { IChannel, IServerChannel } from '@/vs/base/parts/ipc/common/ipc.js';
 
 import { IAnyWorkspaceIdentifier } from '@/vs/platform/workspace/common/workspace.js';
 import {

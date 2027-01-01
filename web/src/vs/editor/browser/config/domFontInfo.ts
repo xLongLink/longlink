@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { FastDomNode } from '@vswork/core/browser/fastDomNode.js';
+import { FastDomNode } from '@/vs/base/browser/fastDomNode.js';
 
 import { BareFontInfo } from '@/vs/editor/common/config/fontInfo.js';
 

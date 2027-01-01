@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { IMouseWheelEvent, StandardWheelEvent } from '@vswork/core/browser/mouseEvent.js';
-import { MOUSE_CURSOR_TEXT_CSS_CLASS_NAME } from '@vswork/ui/base/mouseCursor/mouseCursor.js';
-import { MouseWheelClassifier } from '@vswork/ui/base/scrollbar/scrollableElement.js';
-import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
-import * as platform from '@vswork/core/common/platform.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { IMouseWheelEvent, StandardWheelEvent } from '@/vs/base/browser/mouseEvent.js';
+import { MOUSE_CURSOR_TEXT_CSS_CLASS_NAME } from '@/ui/base/mouseCursor/mouseCursor.js';
+import { MouseWheelClassifier } from '@/ui/base/scrollbar/scrollableElement.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import * as platform from '@/vs/base/common/platform.js';
 
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { EditorZoom } from '@/vs/editor/common/config/editorZoom.js';

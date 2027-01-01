@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/contrib/userDataProfile/browser/media/userDataProfilesEditor.css';
 import {
     $,
@@ -16,28 +16,28 @@ import {
     EventType,
     IDomPosition,
     trackFocus
-} from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { renderMarkdown } from '@vswork/core/browser/markdownRenderer.js';
-import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
-import { Button, ButtonBar, ButtonWithDropdown } from '@vswork/ui/base/button/button.js';
-import { DropdownMenuActionViewItem } from '@vswork/ui/base/dropdown/dropdownActionViewItem.js';
-import { IHoverWidget, IManagedHover } from '@vswork/ui/base/hover/hover.js';
-import { IHoverDelegate } from '@vswork/ui/base/hover/hoverDelegate.js';
+} from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { renderMarkdown } from '@/vs/base/browser/markdownRenderer.js';
+import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
+import { Button, ButtonBar, ButtonWithDropdown } from '@/ui/base/button/button.js';
+import { DropdownMenuActionViewItem } from '@/ui/base/dropdown/dropdownActionViewItem.js';
+import { IHoverWidget, IManagedHover } from '@/ui/base/hover/hover.js';
+import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
 import {
     createInstantHoverDelegate,
     getDefaultHoverDelegate
-} from '@vswork/ui/base/hover/hoverDelegateFactory.js';
-import { HoverPosition } from '@vswork/ui/base/hover/hoverWidget.js';
-import { InputBox, MessageType } from '@vswork/ui/base/inputbox/inputBox.js';
-import { CachedListVirtualDelegate, IListRenderer, IListVirtualDelegate } from '@vswork/ui/base/list/list.js';
-import { Radio } from '@vswork/ui/base/radio/radio.js';
-import { ISelectOptionItem, SelectBox, SeparatorSelectOption } from '@vswork/ui/base/selectBox/selectBox.js';
-import { Orientation, Sizing, SplitView } from '@vswork/ui/base/splitview/splitview.js';
-import { ITableRenderer, ITableVirtualDelegate } from '@vswork/ui/base/table/table.js';
-import { Checkbox } from '@vswork/ui/base/toggle/toggle.js';
-import { RenderIndentGuides } from '@vswork/ui/base/tree/abstractTree.js';
-import { IAsyncDataSource, ITreeNode, ITreeRenderer } from '@vswork/ui/base/tree/tree.js';
+} from '@/ui/base/hover/hoverDelegateFactory.js';
+import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
+import { InputBox, MessageType } from '@/ui/base/inputbox/inputBox.js';
+import { CachedListVirtualDelegate, IListRenderer, IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { Radio } from '@/ui/base/radio/radio.js';
+import { ISelectOptionItem, SelectBox, SeparatorSelectOption } from '@/ui/base/selectBox/selectBox.js';
+import { Orientation, Sizing, SplitView } from '@/ui/base/splitview/splitview.js';
+import { ITableRenderer, ITableVirtualDelegate } from '@/ui/base/table/table.js';
+import { Checkbox } from '@/ui/base/toggle/toggle.js';
+import { RenderIndentGuides } from '@/ui/base/tree/abstractTree.js';
+import { IAsyncDataSource, ITreeNode, ITreeRenderer } from '@/ui/base/tree/tree.js';
 import {
     Action,
     IAction,
@@ -45,41 +45,41 @@ import {
     Separator,
     SubmenuAction,
     toAction
-} from '@vswork/core/common/actions.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { hasDriveLetter } from '@vswork/core/common/extpath.js';
-import { MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { normalizeDriveLetter } from '@vswork/core/common/labels.js';
+} from '@/vs/base/common/actions.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { hasDriveLetter } from '@/vs/base/common/extpath.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { normalizeDriveLetter } from '@/vs/base/common/labels.js';
 import {
     Disposable,
     DisposableStore,
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { posix, win32 } from '@vswork/core/common/path.js';
-import { basename } from '@vswork/core/common/resources.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isString, isUndefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { WorkbenchToolBar } from '@vswork/platform/actions/browser/toolbar.js';
-import { IContextMenuService, IContextViewService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IFileDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
-import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
-import { IHoverService, WorkbenchHoverDelegate } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { WorkbenchAsyncDataTree, WorkbenchList, WorkbenchTable } from '@vswork/platform/list/browser/listService.js';
-import { IEditorProgressService } from '@vswork/platform/progress/common/progress.js';
-import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+} from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { posix, win32 } from '@/vs/base/common/path.js';
+import { basename } from '@/vs/base/common/resources.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isString, isUndefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { WorkbenchToolBar } from '@/vs/platform/actions/browser/toolbar.js';
+import { IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IHoverService, WorkbenchHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { WorkbenchAsyncDataTree, WorkbenchList, WorkbenchTable } from '@/vs/platform/list/browser/listService.js';
+import { IEditorProgressService } from '@/vs/platform/progress/common/progress.js';
+import { IQuickInputService, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 import {
     defaultButtonStyles,
     defaultCheckboxStyles,
@@ -87,16 +87,16 @@ import {
     defaultSelectBoxStyles,
     getInputBoxStyle,
     getListStyles
-} from '@vswork/platform/theme/browser/defaultStyles.js';
-import { editorBackground, foreground, registerColor } from '@vswork/platform/theme/common/colorRegistry.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
+} from '@/vs/platform/theme/browser/defaultStyles.js';
+import { editorBackground, foreground, registerColor } from '@/vs/platform/theme/common/colorRegistry.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 import {
     IUserDataProfile,
     IUserDataProfilesService,
     ProfileResourceType
-} from '@vswork/platform/userDataProfile/common/userDataProfile.js';
+} from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 
 import { DEFAULT_LABELS_CONTAINER, IResourceLabel, ResourceLabels } from '@/vs/workbench/browser/labels.js';
 import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';

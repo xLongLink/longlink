@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TunnelProtocol } from '@vswork/platform/tunnel/common/tunnel.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TunnelProtocol } from '@/vs/platform/tunnel/common/tunnel.js';
 
 import { OnPortForward, PortsAttributes } from '@/vs/workbench/services/remote/common/tunnelModel.js';
 

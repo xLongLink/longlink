@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isStandalone } from '@vswork/core/browser/browser.js';
-import { isLinux, isMacintosh, isNative, isWeb, isWindows } from '@vswork/core/common/platform.js';
-import { localize } from '@vswork/core/nls.js';
+import { isStandalone } from '@/vs/base/browser/browser.js';
+import { isLinux, isMacintosh, isNative, isWeb, isWindows } from '@/vs/base/common/platform.js';
+import { localize } from '@/vs/nls.js';
 import {
     ConfigurationScope,
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
-import product from '@vswork/platform/product/common/product.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import product from '@/vs/platform/product/common/product.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import {
     ConfigurationKeyValuePairs,

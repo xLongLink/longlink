@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { IQuickInputOptions } from '@vswork/platform/quickinput/browser/quickInput.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IQuickInputOptions } from '@/vs/platform/quickinput/browser/quickInput.js';
 import {
     IQuickInputControllerHost,
     QuickInputController
-} from '@vswork/platform/quickinput/browser/quickInputController.js';
-import { QuickInputService as BaseQuickInputService } from '@vswork/platform/quickinput/browser/quickInputService.js';
-import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/quickinput/browser/quickInputController.js';
+import { QuickInputService as BaseQuickInputService } from '@/vs/platform/quickinput/browser/quickInputService.js';
+import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { InQuickPickContextKey } from '@/vs/workbench/browser/quickaccess.js';
 

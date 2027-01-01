@@ -5,25 +5,25 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { CoreNavigationCommands } from '@vswork/editor/browser/coreCommands.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { IRange, Range } from '@vswork/editor/common/core/range.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { TextModel } from '@vswork/editor/common/model/textModel.js';
-import { LanguageService } from '@vswork/editor/common/services/languageService.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ModelService } from '@vswork/editor/common/services/modelService.js';
-import { createTestCodeEditor } from '@vswork/editor/tests/browser/testCodeEditor.js';
-import { createTextModel } from '@vswork/editor/tests/common/testTextModel.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
-import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { CoreNavigationCommands } from '@/vs/editor/browser/coreCommands.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { TextModel } from '@/vs/editor/common/model/textModel.js';
+import { LanguageService } from '@/vs/editor/common/services/languageService.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ModelService } from '@/vs/editor/common/services/modelService.js';
+import { createTestCodeEditor } from '@web/editor/tests/editor/browser/testCodeEditor.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { RangeHighlightDecorations } from '@/vs/workbench/browser/codeeditor.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';

@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { throttle } from '@vswork/core/common/decorators.js';
-import { onUnexpectedExternalError } from '@vswork/core/common/errors.js';
-import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { INotificationSource } from '@vswork/platform/notification/common/notification.js';
-import { NotificationTelemetryId } from '@vswork/platform/notification/common/notificationTelemetry.js';
-import { Progress } from '@vswork/platform/progress/common/progress.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { throttle } from '@/vs/base/common/decorators.js';
+import { onUnexpectedExternalError } from '@/vs/base/common/errors.js';
+import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { INotificationSource } from '@/vs/platform/notification/common/notification.js';
+import { NotificationTelemetryId } from '@/vs/platform/notification/common/notificationTelemetry.js';
+import { Progress } from '@/vs/platform/progress/common/progress.js';
 import { ProgressOptions } from 'vscode';
 
 import { checkProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';

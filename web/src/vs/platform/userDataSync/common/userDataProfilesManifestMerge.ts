@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { equals } from '@vswork/core/common/objects.js';
+import { equals } from '@/vs/base/common/objects.js';
 
 import { IUserDataProfile, UseDefaultProfileFlags } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 import { ISyncUserDataProfile } from '@/vs/platform/userDataSync/common/userDataSync.js';

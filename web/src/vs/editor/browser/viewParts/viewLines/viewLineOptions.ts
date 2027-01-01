@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type { ColorScheme } from '@vswork/platform/theme/common/theme.js';
+import type { ColorScheme } from '@/vs/platform/theme/common/theme.js';
 
 import type { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';

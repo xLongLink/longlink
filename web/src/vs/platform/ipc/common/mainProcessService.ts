@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IChannel, IPCServer, IServerChannel, StaticRouter } from '@vswork/core/parts/ipc/common/ipc.js';
+import { IChannel, IPCServer, IServerChannel, StaticRouter } from '@/vs/base/parts/ipc/common/ipc.js';
 
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import { IRemoteService } from '@/vs/platform/ipc/common/services.js';

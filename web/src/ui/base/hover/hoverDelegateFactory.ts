@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Lazy } from '@vswork/core/common/lazy.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
 import { IHoverDelegate, IScopedHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
 
 const nullHoverDelegateFactory = () => ({

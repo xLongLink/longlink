@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
 
 import * as descriptors from '@/vs/platform/instantiation/common/descriptors.js';
 import * as _util from '@/vs/platform/instantiation/common/instantiationUtil.js';

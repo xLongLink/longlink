@@ -3,32 +3,32 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { importAMDNodeModule } from '@vswork/core/amdX.js';
-import { CancelablePromise, createCancelablePromise, ProcessTimeRunOnceScheduler } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
+import { importAMDNodeModule } from '@/vs/amdX.js';
+import { CancelablePromise, createCancelablePromise, ProcessTimeRunOnceScheduler } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
 import {
     getErrorCode,
     getErrorMessage,
     handleAsync,
     isCancellationError,
     onUnexpectedError
-} from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { RemoteAuthorities } from '@vswork/core/common/network.js';
-import * as performance from '@vswork/core/common/performance.js';
-import { StopWatch } from '@vswork/core/common/stopwatch.js';
-import { isObject } from '@vswork/core/common/types.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { IIPCLogger, IPCClient } from '@vswork/core/parts/ipc/common/ipc.js';
+} from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { RemoteAuthorities } from '@/vs/base/common/network.js';
+import * as performance from '@/vs/base/common/performance.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { isObject } from '@/vs/base/common/types.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { IIPCLogger, IPCClient } from '@/vs/base/parts/ipc/common/ipc.js';
 import {
     Client,
     ISocket,
     PersistentProtocol,
     ProtocolConstants,
     SocketCloseEventType
-} from '@vswork/core/parts/ipc/common/ipc.net.js';
+} from '@/vs/base/parts/ipc/common/ipc.net.js';
 import type { Socket } from 'socket.io-client';
 
 import { ILogService } from '@/vs/platform/log/common/log.js';

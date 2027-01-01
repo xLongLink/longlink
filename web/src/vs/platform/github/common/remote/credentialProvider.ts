@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { isCancellationError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { scopesMatch } from '@vswork/core/common/oauth.js';
-import { IChannel } from '@vswork/core/parts/ipc/common/ipc.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { isCancellationError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { scopesMatch } from '@/vs/base/common/oauth.js';
+import { IChannel } from '@/vs/base/parts/ipc/common/ipc.js';
 
 import { parse } from '@/vs/platform/github/common/client/schema.js';
 import { normalizeReadApiBaseUri } from '@/vs/platform/github/common/githubEndpoints.js';

@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ObjectTree } from '@vswork/ui/base/tree/objectTree.js';
-import { ITreeRenderer, ITreeSorter } from '@vswork/ui/base/tree/tree.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { FuzzyScore } from '@vswork/core/common/filters.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { IWorkspaceFoldersChangeEvent } from '@vswork/platform/workspace/common/workspace.js';
+import { ObjectTree } from '@/ui/base/tree/objectTree.js';
+import { ITreeRenderer, ITreeSorter } from '@/ui/base/tree/tree.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { FuzzyScore } from '@/vs/base/common/filters.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { IWorkspaceFoldersChangeEvent } from '@/vs/platform/workspace/common/workspace.js';
 
 import {
     ITestTreeProjection,

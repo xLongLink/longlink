@@ -3,24 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@vswork/core/browser/dom.js';
-import { ActionBar, ActionsOrientation } from '@vswork/ui/base/actionbar/actionbar.js';
-import { ActionViewItem } from '@vswork/ui/base/actionbar/actionViewItems.js';
-import { renderIcon } from '@vswork/ui/base/iconLabel/iconLabels.js';
-import { Action } from '@vswork/core/common/actions.js';
-import { mapFindFirst } from '@vswork/core/common/arraysFind.js';
-import { assert, assertNever } from '@vswork/core/common/assert.js';
-import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { IMarkdownString, MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { KeyChord, KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Lazy } from '@vswork/core/common/lazy.js';
-import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { autorun, derived, observableFromEvent, observableValue } from '@vswork/core/common/observable.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isUriComponents, URI } from '@vswork/core/common/uri.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
+import * as dom from '@/vs/base/browser/dom.js';
+import { ActionBar, ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
+import { ActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
+import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
+import { Action } from '@/vs/base/common/actions.js';
+import { mapFindFirst } from '@/vs/base/common/arraysFind.js';
+import { assert, assertNever } from '@/vs/base/common/assert.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IMarkdownString, MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
+import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { autorun, derived, observableFromEvent, observableValue } from '@/vs/base/common/observable.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isUriComponents, URI } from '@/vs/base/common/uri.js';
+import { localize, localize2 } from '@/vs/nls.js';
 import {
     ICodeEditor,
     IOverlayWidget,
@@ -28,36 +28,36 @@ import {
     isCodeEditor,
     MouseTargetType,
     OverlayWidgetPositionPreference
-} from '@vswork/editor/browser/editorBrowser.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { EditorOption } from '@vswork/editor/common/config/editorOptions.js';
-import { Position } from '@vswork/editor/common/core/position.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { IEditorContribution } from '@vswork/editor/common/editorCommon.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
 import {
     IModelDecorationOptions,
     InjectedTextCursorStops,
     InjectedTextOptions,
     ITextModel,
     MinimapPosition
-} from '@vswork/editor/common/model.js';
-import { Categories } from '@vswork/platform/action/common/actionCommonCategories.js';
-import { Action2, MenuId, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpr, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { bindContextKey, observableConfigValue } from '@vswork/platform/observable/common/platformObservableUtils.js';
+} from '@/vs/editor/common/model.js';
+import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
+import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { bindContextKey, observableConfigValue } from '@/vs/platform/observable/common/platformObservableUtils.js';
 import {
     IQuickInputButton,
     IQuickInputService,
     QuickPickInput
-} from '@vswork/platform/quickinput/common/quickInput.js';
-import { themeColorFromId } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { themeColorFromId } from '@/vs/platform/theme/common/themeService.js';
 
 import { ActiveEditorContext } from '@/vs/workbench/common/contextkeys.js';
 import { TEXT_FILE_EDITOR_ID } from '@/vs/workbench/contrib/files/common/files.js';

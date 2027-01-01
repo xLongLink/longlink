@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { SandboxSettingsResolutionHelper } from '@/vs/platform/sandbox/common/sandboxSettingsResolutionHelper.js';
 import { AgentSandboxEnabledValue } from '@/vs/platform/sandbox/common/settings.js';

@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
-import { DEFAULT_CUSTOM_TITLEBAR_HEIGHT } from '@vswork/platform/window/common/window.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { DEFAULT_CUSTOM_TITLEBAR_HEIGHT } from '@/vs/platform/window/common/window.js';
 
 import {
     getNotificationCollapseIcon,

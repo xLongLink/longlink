@@ -3,24 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { LRUCache } from '@vswork/core/common/map.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { join } from '@vswork/core/common/path.js';
-import { isWindows, OperatingSystem } from '@vswork/core/common/platform.js';
-import { env } from '@vswork/core/common/process.js';
-import { isNumber } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { LRUCache } from '@/vs/base/common/map.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { join } from '@/vs/base/common/path.js';
+import { isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
+import { env } from '@/vs/base/common/process.js';
+import { isNumber } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     FileOperationError,
     FileOperationResult,
     IFileContent,
     IFileService
-} from '@vswork/platform/files/common/files.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { GeneralShellType, PosixShellType, TerminalShellType } from '@vswork/platform/terminal/common/terminal.js';
+} from '@/vs/platform/files/common/files.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { GeneralShellType, PosixShellType, TerminalShellType } from '@/vs/platform/terminal/common/terminal.js';
 
 import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { TerminalHistorySettingId } from '@/vs/workbench/contrib/terminalContrib/history/common/terminal.history.js';

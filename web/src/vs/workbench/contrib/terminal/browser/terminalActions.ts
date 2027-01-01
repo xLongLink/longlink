@@ -12,61 +12,61 @@ import {
     isKeyboardEvent,
     isMouseEvent,
     isPointerEvent
-} from '@vswork/core/browser/dom.js';
-import { IAnchor } from '@vswork/ui/base/contextview/contextview.js';
-import { SeparatorSelectOption } from '@vswork/ui/base/selectBox/selectBox.js';
-import { isAuxiliaryWindow } from '@vswork/core/browser/window.js';
-import { Action, toAction } from '@vswork/core/common/actions.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { getErrorMessage, onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { KeyChord, KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore, dispose, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isAbsolute } from '@vswork/core/common/path.js';
-import { isWindows } from '@vswork/core/common/platform.js';
-import { basename, dirname } from '@vswork/core/common/resources.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { hasKey, isObject, isString } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
-import { ILanguageService } from '@vswork/editor/common/languages/language.js';
-import { EndOfLinePreference } from '@vswork/editor/common/model.js';
-import { getIconClasses } from '@vswork/editor/common/services/getIconClasses.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { AccessibleViewProviderId } from '@vswork/platform/accessibility/browser/accessibleView.js';
-import { CONTEXT_ACCESSIBILITY_MODE_ENABLED } from '@vswork/platform/accessibility/common/accessibility.js';
-import { Action2, IAction2Options, MenuId, registerAction2 } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { FileKind } from '@vswork/platform/files/common/files.js';
+} from '@/vs/base/browser/dom.js';
+import { IAnchor } from '@/ui/base/contextview/contextview.js';
+import { SeparatorSelectOption } from '@/ui/base/selectBox/selectBox.js';
+import { isAuxiliaryWindow } from '@/vs/base/browser/window.js';
+import { Action, toAction } from '@/vs/base/common/actions.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { getErrorMessage, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore, dispose, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isAbsolute } from '@/vs/base/common/path.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import { basename, dirname } from '@/vs/base/common/resources.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { hasKey, isObject, isString } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { EndOfLinePreference } from '@/vs/editor/common/model.js';
+import { getIconClasses } from '@/vs/editor/common/services/getIconClasses.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { AccessibleViewProviderId } from '@/vs/platform/accessibility/browser/accessibleView.js';
+import { CONTEXT_ACCESSIBILITY_MODE_ENABLED } from '@/vs/platform/accessibility/common/accessibility.js';
+import { Action2, IAction2Options, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { FileKind } from '@/vs/platform/files/common/files.js';
 import {
     createDecorator,
     IInstantiationService,
     ServicesAccessor
-} from '@vswork/platform/instantiation/common/instantiation.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { IListService } from '@vswork/platform/list/browser/listService.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { IPickOptions, IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { TerminalCapability } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
+} from '@/vs/platform/instantiation/common/instantiation.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { IListService } from '@/vs/platform/list/browser/listService.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IPickOptions, IQuickInputService, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
 import {
     ITerminalProfile,
     TerminalExitReason,
     TerminalIcon,
     TerminalLocation,
     TerminalSettingId
-} from '@vswork/platform/terminal/common/terminal.js';
-import { createProfileSchemaEnums } from '@vswork/platform/terminal/common/terminalProfiles.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
-import { IWorkspaceContextService, IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
+} from '@/vs/platform/terminal/common/terminal.js';
+import { createProfileSchemaEnums } from '@/vs/platform/terminal/common/terminalProfiles.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IWorkspaceContextService, IWorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
 
 import { PICK_WORKSPACE_FOLDER_COMMAND_ID } from '@/vs/workbench/browser/actions/workspaceCommands.js';
 import {

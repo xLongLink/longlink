@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
 import { applyStandaloneMarkdownImagesDefault } from '@/vs/editor/standalone/browser/standaloneCodeEditor.js';

@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { LRUCachedFunction } from '@vswork/core/common/cache.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { basename, isEqual } from '@vswork/core/common/resources.js';
-import { truncate } from '@vswork/core/common/strings.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { hasKey, isObject, isString } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { generateUuid } from '@vswork/core/common/uuid.js';
-import { localize } from '@vswork/core/nls.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { LRUCachedFunction } from '@/vs/base/common/cache.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { basename, isEqual } from '@/vs/base/common/resources.js';
+import { truncate } from '@/vs/base/common/strings.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { hasKey, isObject, isString } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { localize } from '@/vs/nls.js';
 import {
     BrowserViewStorageScope,
     getBrowserViewPathComparer,
@@ -23,15 +23,15 @@ import {
     remoteUrlToFileUrl,
     splitUrlSuffix,
     toBrowserViewSessionOptions
-} from '@vswork/platform/browserView/common/browserView.js';
+} from '@/vs/platform/browserView/common/browserView.js';
 import {
     IntegratedBrowserOpenSource,
     logBrowserOpen
-} from '@vswork/platform/browserView/common/browserViewTelemetry.js';
-import { BrowserViewUri } from '@vswork/platform/browserView/common/browserViewUri.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/platform/browserView/common/browserViewTelemetry.js';
+import { BrowserViewUri } from '@/vs/platform/browserView/common/browserViewUri.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import {
     EditorInputCapabilities,

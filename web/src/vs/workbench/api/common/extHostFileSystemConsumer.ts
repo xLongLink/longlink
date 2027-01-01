@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ResourceQueue } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
-import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { extUri, extUriIgnorePathCase, IExtUri } from '@vswork/core/common/resources.js';
-import * as files from '@vswork/platform/files/common/files.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
+import { ResourceQueue } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { extUri, extUriIgnorePathCase, IExtUri } from '@/vs/base/common/resources.js';
+import * as files from '@/vs/platform/files/common/files.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import type * as vscode from 'vscode';
 
 import { MainContext, MainThreadFileSystemShape } from '@/vs/workbench/api/common/extHost.protocol.js';

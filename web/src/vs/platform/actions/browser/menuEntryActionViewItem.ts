@@ -3,26 +3,26 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asCSSUrl } from '@vswork/core/browser/cssValue.js';
-import { $, addDisposableListener, append, EventType, ModifierKeyEmitter, prepend } from '@vswork/core/browser/dom.js';
-import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
+import { asCSSUrl } from '@/vs/base/browser/cssValue.js';
+import { $, addDisposableListener, append, EventType, ModifierKeyEmitter, prepend } from '@/vs/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
 import {
     ActionViewItem,
     BaseActionViewItem,
     SelectActionViewItem
-} from '@vswork/ui/base/actionbar/actionViewItems.js';
+} from '@/ui/base/actionbar/actionViewItems.js';
 import {
     captureAnimationTarget,
     ClickAnimation,
     triggerClickAnimation
-} from '@vswork/ui/base/animations/animations.js';
-import { IActionProvider } from '@vswork/ui/base/dropdown/dropdown.js';
+} from '@/ui/base/animations/animations.js';
+import { IActionProvider } from '@/ui/base/dropdown/dropdown.js';
 import {
     DropdownMenuActionViewItem,
     IDropdownMenuActionViewItemOptions
-} from '@vswork/ui/base/dropdown/dropdownActionViewItem.js';
-import { IHoverDelegate } from '@vswork/ui/base/hover/hoverDelegate.js';
-import { SeparatorSelectOption } from '@vswork/ui/base/selectBox/selectBox.js';
+} from '@/ui/base/dropdown/dropdownActionViewItem.js';
+import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
+import { SeparatorSelectOption } from '@/ui/base/selectBox/selectBox.js';
 import {
     ActionRunner,
     IAction,
@@ -30,17 +30,17 @@ import {
     IRunEvent,
     Separator,
     SubmenuAction
-} from '@vswork/core/common/actions.js';
-import { toError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { UILabelProvider } from '@vswork/core/common/keybindingLabels.js';
-import { ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { combinedDisposable, DisposableStore, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { OS } from '@vswork/core/common/platform.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { assertType } from '@vswork/core/common/types.js';
-import { localize } from '@vswork/core/nls.js';
+} from '@/vs/base/common/actions.js';
+import { toError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { UILabelProvider } from '@/vs/base/common/keybindingLabels.js';
+import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { combinedDisposable, DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { OS } from '@/vs/base/common/platform.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { assertType } from '@/vs/base/common/types.js';
+import { localize } from '@/vs/nls.js';
 
 import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
 import { ICommandAction, isICommandActionToggleInfo } from '@/vs/platform/action/common/action.js';

@@ -3,27 +3,27 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { fromNow } from '@vswork/core/common/date.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ResourceSet } from '@vswork/core/common/map.js';
-import { isMacintosh, OperatingSystem } from '@vswork/core/common/platform.js';
-import { extUri, extUriIgnorePathCase } from '@vswork/core/common/resources.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { isObject } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { ITextModelContentProvider, ITextModelService } from '@vswork/editor/common/services/resolverService.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { fromNow } from '@/vs/base/common/date.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ResourceSet } from '@/vs/base/common/map.js';
+import { isMacintosh, OperatingSystem } from '@/vs/base/common/platform.js';
+import { extUri, extUriIgnorePathCase } from '@/vs/base/common/resources.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { isObject } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ITextModelContentProvider, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
 import {
     AccessibleViewProviderId,
     IAccessibleViewService
-} from '@vswork/platform/accessibility/browser/accessibleView.js';
-import { IContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { showWithPinnedItems } from '@vswork/platform/quickinput/browser/quickPickPin.js';
+} from '@/vs/platform/accessibility/browser/accessibleView.js';
+import { IContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { showWithPinnedItems } from '@/vs/platform/quickinput/browser/quickPickPin.js';
 import {
     IQuickInputButton,
     IQuickInputButtonWithToggle,
@@ -31,10 +31,10 @@ import {
     IQuickPickItem,
     IQuickPickSeparator,
     QuickInputButtonLocation
-} from '@vswork/platform/quickinput/common/quickInput.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITerminalCommand, TerminalCapability } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
-import { collapseTildePath } from '@vswork/platform/terminal/common/terminalEnvironment.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITerminalCommand, TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { collapseTildePath } from '@/vs/platform/terminal/common/terminalEnvironment.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';

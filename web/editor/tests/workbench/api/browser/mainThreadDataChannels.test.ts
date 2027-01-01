@@ -5,19 +5,19 @@
 
 import * as assert from 'assert';
 
-import { Emitter } from '@vswork/core/common/event.js';
-import { autorun, observableValue } from '@vswork/core/common/observable.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IConfigurationChangeEvent } from '@vswork/platform/configuration/common/configuration.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { autorun, observableValue } from '@/vs/base/common/observable.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IConfigurationChangeEvent } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ILinkPresentation,
     ILinkPresentationProviderRegistration
-} from '@vswork/platform/dataChannel/common/dataChannel.js';
-import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
-import { NullLogService } from '@vswork/platform/log/common/log.js';
-import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
+} from '@/vs/platform/dataChannel/common/dataChannel.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 import type * as vscode from 'vscode';
 
 import { MainThreadDataChannels } from '@/vs/workbench/api/browser/mainThreadDataChannels.js';

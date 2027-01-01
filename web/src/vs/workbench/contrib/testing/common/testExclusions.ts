@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@vswork/core/common/event.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { isStringArray } from '@vswork/core/common/types.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { isStringArray } from '@/vs/base/common/types.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import { MutableObservableValue } from '@/vs/workbench/contrib/testing/common/observableValue.js';
 import { StoredValue } from '@/vs/workbench/contrib/testing/common/storedValue.js';

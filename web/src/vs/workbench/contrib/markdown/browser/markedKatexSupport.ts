@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { importAMDNodeModule, resolveAmdNodeModulePath } from '@vswork/core/amdX.js';
-import * as domSanitize from '@vswork/core/browser/domSanitize.js';
-import { MarkdownSanitizerConfig } from '@vswork/core/browser/markdownRenderer.js';
-import { CodeWindow } from '@vswork/core/browser/window.js';
-import { Lazy } from '@vswork/core/common/lazy.js';
-import type * as marked from '@vswork/core/common/marked/marked.js';
+import { importAMDNodeModule, resolveAmdNodeModulePath } from '@/vs/amdX.js';
+import * as domSanitize from '@/vs/base/browser/domSanitize.js';
+import { MarkdownSanitizerConfig } from '@/vs/base/browser/markdownRenderer.js';
+import { CodeWindow } from '@/vs/base/browser/window.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
+import type * as marked from '@/vs/base/common/marked/marked.js';
 
 import {
     katexContainerLatexAttributeName,

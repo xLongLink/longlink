@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { compareBy, groupAdjacentBy, numberComparator } from '@vswork/core/common/arrays.js';
-import { assert, checkAdjacentItems } from '@vswork/core/common/assert.js';
-import { splitLines } from '@vswork/core/common/strings.js';
+import { compareBy, groupAdjacentBy, numberComparator } from '@/vs/base/common/arrays.js';
+import { assert, checkAdjacentItems } from '@/vs/base/common/assert.js';
+import { splitLines } from '@/vs/base/common/strings.js';
 
 import { Position } from '@/vs/editor/common/core/position.js';
 import { Range } from '@/vs/editor/common/core/range.js';

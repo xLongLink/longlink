@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { normalizeDriveLetter } from '@vswork/core/common/labels.js';
-import * as paths from '@vswork/core/common/path.js';
-import { IProcessEnvironment, isWindows } from '@vswork/core/common/platform.js';
-import * as process from '@vswork/core/common/process.js';
-import * as types from '@vswork/core/common/types.js';
-import { URI as uri } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { normalizeDriveLetter } from '@/vs/base/common/labels.js';
+import * as paths from '@/vs/base/common/path.js';
+import { IProcessEnvironment, isWindows } from '@/vs/base/common/platform.js';
+import * as process from '@/vs/base/common/process.js';
+import * as types from '@/vs/base/common/types.js';
+import { URI as uri } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
 
 import { ILabelService } from '@/vs/platform/label/common/label.js';
 import { IWorkspaceFolderData } from '@/vs/platform/workspace/common/workspace.js';

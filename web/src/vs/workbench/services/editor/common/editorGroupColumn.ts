@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 
 import { GroupIdentifier } from '@/vs/workbench/common/editor.js';
 import {

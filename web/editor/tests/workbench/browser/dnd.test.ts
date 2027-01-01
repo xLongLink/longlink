@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@vswork/core/browser/window.js';
-import { mock } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
-import { IPoint, IRectangle } from '@vswork/platform/window/common/window.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { mock } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { IPoint, IRectangle } from '@/vs/platform/window/common/window.js';
 
 import { getNewWindowBoundsAtDragEnd } from '@/vs/workbench/browser/dnd.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';

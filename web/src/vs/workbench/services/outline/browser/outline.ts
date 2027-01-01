@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IListVirtualDelegate } from '@vswork/ui/base/list/list.js';
-import { IDataSource, ITreeRenderer } from '@vswork/ui/base/tree/tree.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Event } from '@vswork/core/common/event.js';
-import { FuzzyScore } from '@vswork/core/common/filters.js';
-import { IDisposable } from '@vswork/core/common/lifecycle.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
-import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IWorkbenchDataTreeOptions } from '@vswork/platform/list/browser/listService.js';
+import { IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { IDataSource, ITreeRenderer } from '@/ui/base/tree/tree.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Event } from '@/vs/base/common/event.js';
+import { FuzzyScore } from '@/vs/base/common/filters.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IWorkbenchDataTreeOptions } from '@/vs/platform/list/browser/listService.js';
 
 import { IEditorPane } from '@/vs/workbench/common/editor.js';
 

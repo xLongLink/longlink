@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { localize } from '@vswork/core/nls.js';
-import { registerColor } from '@vswork/platform/theme/common/colorRegistry.js';
-import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { localize } from '@/vs/nls.js';
+import { registerColor } from '@/vs/platform/theme/common/colorRegistry.js';
+import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
 
 import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
 

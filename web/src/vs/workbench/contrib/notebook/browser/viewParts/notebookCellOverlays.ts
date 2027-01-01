@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 
 import { createNotebookDictionary } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {

@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { themeColorFromId, ThemeIcon } from '@vswork/core/common/themables.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { themeColorFromId, ThemeIcon } from '@/vs/base/common/themables.js';
 
 export type ChatPullRequestState = 'open' | 'closed' | 'merged' | 'draft';
 

@@ -5,20 +5,20 @@
 
 import assert from 'assert';
 
-import { Event } from '@vswork/core/common/event.js';
-import { DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { upcastPartial } from '@vswork/core/tests/common/mock.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { Event } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     BrowserViewStorageScope,
     browserZoomDefaultIndex,
     IBrowserViewAudience,
     IBrowserViewService,
     IBrowserViewState
-} from '@vswork/platform/browserView/common/browserView.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
+} from '@/vs/platform/browserView/common/browserView.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import {
     BrowserViewModel,

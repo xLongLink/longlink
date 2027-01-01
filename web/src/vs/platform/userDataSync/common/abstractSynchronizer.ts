@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { equals } from '@vswork/core/common/arrays.js';
-import { CancelablePromise, createCancelablePromise, ThrottledDelayer } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { parse, ParseError } from '@vswork/core/common/json.js';
-import { FormattingOptions } from '@vswork/core/common/jsonFormatter.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { IExtUri } from '@vswork/core/common/resources.js';
-import { uppercaseFirstLetter } from '@vswork/core/common/strings.js';
-import { isString, isUndefined } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { IHeaders } from '@vswork/core/parts/request/common/request.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { CancelablePromise, createCancelablePromise, ThrottledDelayer } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { parse, ParseError } from '@/vs/base/common/json.js';
+import { FormattingOptions } from '@/vs/base/common/jsonFormatter.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { IExtUri } from '@/vs/base/common/resources.js';
+import { uppercaseFirstLetter } from '@/vs/base/common/strings.js';
+import { isString, isUndefined } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { IHeaders } from '@/vs/base/parts/request/common/request.js';
 
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';

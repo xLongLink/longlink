@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { distinct } from '@vswork/core/common/arrays.js';
-import { IStringDictionary } from '@vswork/core/common/collections.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { IJSONSchema } from '@vswork/core/common/jsonSchema.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
+import { distinct } from '@/vs/base/common/arrays.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { IJSONSchema } from '@/vs/base/common/jsonSchema.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
 import {
     IPolicy,
     IPolicyReference,
     ManagedSettingsData,
     ManagedSettingValue,
     PolicyName
-} from '@vswork/core/common/policy.js';
-import * as types from '@vswork/core/common/types.js';
-import * as nls from '@vswork/core/nls.js';
+} from '@/vs/base/common/policy.js';
+import * as types from '@/vs/base/common/types.js';
+import * as nls from '@/vs/nls.js';
 
 import {
     Extensions as JSONExtensions,

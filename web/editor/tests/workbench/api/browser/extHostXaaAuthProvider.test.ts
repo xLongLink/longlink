@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { encodeBase64, VSBuffer } from '@vswork/core/common/buffer.js';
-import { IAuthorizationTokenResponse } from '@vswork/core/common/oauth.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { encodeBase64, VSBuffer } from '@/vs/base/common/buffer.js';
+import { IAuthorizationTokenResponse } from '@/vs/base/common/oauth.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { cacheKey, IDP_SCOPES, isExpired, toSession } from '@/vs/workbench/api/common/extHostXaaAuthProvider.js';
 

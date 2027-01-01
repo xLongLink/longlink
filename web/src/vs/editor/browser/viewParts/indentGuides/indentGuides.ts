@@ -4,10 +4,10 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/editor/browser/viewParts/indentGuides/indentGuides.css';
-import { ArrayQueue } from '@vswork/core/common/arrays.js';
-import { Color } from '@vswork/core/common/color.js';
-import { isDefined } from '@vswork/core/common/types.js';
-import { registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
+import { ArrayQueue } from '@/vs/base/common/arrays.js';
+import { Color } from '@/vs/base/common/color.js';
+import { isDefined } from '@/vs/base/common/types.js';
+import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
 
 import { EditorOption, InternalGuidesOptions } from '@/vs/editor/common/config/editorOptions.js';
 import {

@@ -3,56 +3,56 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
+import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/contrib/scm/browser/media/scm.css';
-import { $, append } from '@vswork/core/browser/dom.js';
-import { IActionViewItemProvider } from '@vswork/ui/base/actionbar/actionbar.js';
-import { IconLabel } from '@vswork/ui/base/iconLabel/iconLabel.js';
-import { IIdentityProvider, IListVirtualDelegate } from '@vswork/ui/base/list/list.js';
-import { Orientation } from '@vswork/ui/base/sash/sash.js';
-import { IAsyncDataTreeViewState, ITreeCompressionDelegate } from '@vswork/ui/base/tree/asyncDataTree.js';
-import { ICompressedTreeNode } from '@vswork/ui/base/tree/compressedObjectTreeModel.js';
-import { ICompressibleTreeRenderer } from '@vswork/ui/base/tree/objectTree.js';
+import { $, append } from '@/vs/base/browser/dom.js';
+import { IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
+import { IconLabel } from '@/ui/base/iconLabel/iconLabel.js';
+import { IIdentityProvider, IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { Orientation } from '@/ui/base/sash/sash.js';
+import { IAsyncDataTreeViewState, ITreeCompressionDelegate } from '@/ui/base/tree/asyncDataTree.js';
+import { ICompressedTreeNode } from '@/ui/base/tree/compressedObjectTreeModel.js';
+import { ICompressibleTreeRenderer } from '@/ui/base/tree/objectTree.js';
 import {
     IAsyncDataSource,
     ITreeContextMenuEvent,
     ITreeElementRenderDetails,
     ITreeEvent,
     ITreeNode
-} from '@vswork/ui/base/tree/tree.js';
-import { Sequencer, Throttler } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { fromNow } from '@vswork/core/common/date.js';
-import { FuzzyScore } from '@vswork/core/common/fuzzyScorer.js';
-import { Iterable } from '@vswork/core/common/iterator.js';
+} from '@/ui/base/tree/tree.js';
+import { Sequencer, Throttler } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { fromNow } from '@/vs/base/common/date.js';
+import { FuzzyScore } from '@/vs/base/common/fuzzyScorer.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
 import {
     combinedDisposable,
     Disposable,
     DisposableMap,
     DisposableStore,
     IDisposable
-} from '@vswork/core/common/lifecycle.js';
-import { autorun, IObservable, observableSignalFromEvent, runOnChange } from '@vswork/core/common/observable.js';
-import { basename } from '@vswork/core/common/resources.js';
-import { IResourceNode, ResourceTree } from '@vswork/core/common/resourceTree.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { WorkbenchToolBar } from '@vswork/platform/actions/browser/toolbar.js';
-import { IMenuService, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { IOpenEvent, WorkbenchCompressibleAsyncDataTree } from '@vswork/platform/list/browser/listService.js';
-import { observableConfigValue } from '@vswork/platform/observable/common/platformObservableUtils.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/base/common/lifecycle.js';
+import { autorun, IObservable, observableSignalFromEvent, runOnChange } from '@/vs/base/common/observable.js';
+import { basename } from '@/vs/base/common/resources.js';
+import { IResourceNode, ResourceTree } from '@/vs/base/common/resourceTree.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { WorkbenchToolBar } from '@/vs/platform/actions/browser/toolbar.js';
+import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { IOpenEvent, WorkbenchCompressibleAsyncDataTree } from '@/vs/platform/list/browser/listService.js';
+import { observableConfigValue } from '@/vs/platform/observable/common/platformObservableUtils.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { IViewPaneOptions, ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';
 import { IViewDescriptorService } from '@/vs/workbench/common/views.js';

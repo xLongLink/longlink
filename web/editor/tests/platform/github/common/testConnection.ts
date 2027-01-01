@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { ClientConnectionEvent, IChannel, IPCClient } from '@vswork/core/parts/ipc/common/ipc.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { ClientConnectionEvent, IChannel, IPCClient } from '@/vs/base/parts/ipc/common/ipc.js';
 
 import {
     GITHUB_CHANNEL_NAME,

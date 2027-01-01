@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IAction, toAction } from '@vswork/core/common/actions.js';
-import { createErrorWithActions, IErrorWithActions, isErrorWithActions } from '@vswork/core/common/errorMessage.js';
-import { onUnexpectedError, toError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { IExtUri } from '@vswork/core/common/resources.js';
-import Severity from '@vswork/core/common/severity.js';
-import { assertReturnsDefined, DeepRequiredNonNullable } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
+import { IAction, toAction } from '@/vs/base/common/actions.js';
+import { createErrorWithActions, IErrorWithActions, isErrorWithActions } from '@/vs/base/common/errorMessage.js';
+import { onUnexpectedError, toError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { IExtUri } from '@/vs/base/common/resources.js';
+import Severity from '@/vs/base/common/severity.js';
+import { assertReturnsDefined, DeepRequiredNonNullable } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
 import {
     ICodeEditorViewState,
     IDiffEditor,
     IDiffEditorViewState,
     IEditor,
     IEditorViewState
-} from '@vswork/editor/common/editorCommon.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
+} from '@/vs/editor/common/editorCommon.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import {
     IBaseTextResourceEditorInput,
     IBaseUntypedEditorInput,
@@ -29,17 +29,17 @@ import {
     IResourceEditorInput,
     ITextEditorOptions,
     ITextResourceEditorInput
-} from '@vswork/platform/editor/common/editor.js';
-import { FileType, IFileReadLimits, IFileService } from '@vswork/platform/files/common/files.js';
+} from '@/vs/platform/editor/common/editor.js';
+import { FileType, IFileReadLimits, IFileService } from '@/vs/platform/files/common/files.js';
 import {
     BrandedService,
     IConstructorSignature,
     IInstantiationService,
     ServicesAccessor
-} from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IPathData } from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IPathData } from '@/vs/platform/window/common/window.js';
 
 import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';

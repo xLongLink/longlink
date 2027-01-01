@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IFocusTracker } from '@vswork/core/browser/dom.js';
-import { Emitter } from '@vswork/core/common/event.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { constObservable, IObservable, IReader } from '@vswork/core/common/observable.js';
+import { IFocusTracker } from '@/vs/base/browser/dom.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { constObservable, IObservable, IReader } from '@/vs/base/common/observable.js';
 
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 

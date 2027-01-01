@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@vswork/core/common/lifecycle.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { DefaultEndOfLine, FindMatch, IReadonlyTextBuffer } from '@vswork/editor/common/model.js';
-import { PieceTreeTextBufferBuilder } from '@vswork/editor/common/model/pieceTreeTextBuffer/pieceTreeTextBufferBuilder.js';
-import { SearchParams } from '@vswork/editor/common/model/textModelSearch.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { DefaultEndOfLine, FindMatch, IReadonlyTextBuffer } from '@/vs/editor/common/model.js';
+import { PieceTreeTextBufferBuilder } from '@/vs/editor/common/model/pieceTreeTextBuffer/pieceTreeTextBufferBuilder.js';
+import { SearchParams } from '@/vs/editor/common/model/textModelSearch.js';
 
 interface RawOutputFindMatch {
     textBuffer: IReadonlyTextBuffer;

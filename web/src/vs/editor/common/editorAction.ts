@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ICommandMetadata } from '@vswork/platform/commands/common/commands.js';
-import { ContextKeyExpression, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
+import { ICommandMetadata } from '@/vs/platform/commands/common/commands.js';
+import { ContextKeyExpression, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 
 import { IEditorAction } from '@/vs/editor/common/editorCommon.js';
 

@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@vswork/core/common/async.js';
-import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { Disposable, DisposableMap, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { ISocket, SocketCloseEventType } from '@vswork/core/parts/ipc/common/ipc.net.js';
-import { connectManagedSocket, ManagedSocket, RemoteSocketHalf } from '@vswork/platform/remote/common/managedSocket.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, DisposableMap, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ISocket, SocketCloseEventType } from '@/vs/base/parts/ipc/common/ipc.net.js';
+import { connectManagedSocket, ManagedSocket, RemoteSocketHalf } from '@/vs/platform/remote/common/managedSocket.js';
 import {
     ManagedRemoteConnection,
     RemoteConnectionType
-} from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
+} from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
 import {
     IRemoteSocketFactoryService,
     ISocketFactory
-} from '@vswork/platform/remote/common/remoteSocketFactoryService.js';
+} from '@/vs/platform/remote/common/remoteSocketFactoryService.js';
 
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {

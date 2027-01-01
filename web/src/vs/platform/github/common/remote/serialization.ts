@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationError, isCancellationError } from '@vswork/core/common/errors.js';
+import { CancellationError, isCancellationError } from '@/vs/base/common/errors.js';
 
 import { parseGitHubRequestId } from '@/vs/platform/github/common/client/headers.js';
 import { parse, SchemaError } from '@/vs/platform/github/common/client/schema.js';

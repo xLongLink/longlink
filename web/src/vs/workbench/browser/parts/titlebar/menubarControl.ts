@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/vs/workbench/browser/parts/titlebar/media/menubarControl.css';
-import { isFullscreen, onDidChangeFullscreen } from '@vswork/core/browser/browser.js';
-import { BrowserFeatures } from '@vswork/core/browser/canIUse.js';
-import { addDisposableListener, Dimension, EventType } from '@vswork/core/browser/dom.js';
-import { HorizontalDirection, IMenuDirection, VerticalDirection } from '@vswork/ui/base/menu/menu.js';
-import { IMenuBarOptions, MenuBar } from '@vswork/ui/base/menu/menubar.js';
-import { mainWindow } from '@vswork/core/browser/window.js';
+import { isFullscreen, onDidChangeFullscreen } from '@/vs/base/browser/browser.js';
+import { BrowserFeatures } from '@/vs/base/browser/canIUse.js';
+import { addDisposableListener, Dimension, EventType } from '@/vs/base/browser/dom.js';
+import { HorizontalDirection, IMenuDirection, VerticalDirection } from '@/ui/base/menu/menu.js';
+import { IMenuBarOptions, MenuBar } from '@/ui/base/menu/menubar.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
 import {
     Action,
     ActionRunner,
@@ -21,19 +21,19 @@ import {
     toAction,
     WorkbenchActionExecutedClassification,
     WorkbenchActionExecutedEvent
-} from '@vswork/core/common/actions.js';
-import { asPromise, RunOnceScheduler } from '@vswork/core/common/async.js';
-import { Emitter, Event } from '@vswork/core/common/event.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
-import { mnemonicMenuLabel, unmnemonicLabel } from '@vswork/core/common/labels.js';
-import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
-import { isIOS, isMacintosh, isNative, isWeb } from '@vswork/core/common/platform.js';
-import { truncateMiddle } from '@vswork/core/common/strings.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize, localize2 } from '@vswork/core/nls.js';
-import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
-import { isICommandActionToggleInfo } from '@vswork/platform/action/common/action.js';
-import { getFlatContextMenuActions } from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
+} from '@/vs/base/common/actions.js';
+import { asPromise, RunOnceScheduler } from '@/vs/base/common/async.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { mnemonicMenuLabel, unmnemonicLabel } from '@/vs/base/common/labels.js';
+import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { isIOS, isMacintosh, isNative, isWeb } from '@/vs/base/common/platform.js';
+import { truncateMiddle } from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { isICommandActionToggleInfo } from '@/vs/platform/action/common/action.js';
+import { getFlatContextMenuActions } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
 import {
     Action2,
     IMenu,
@@ -42,36 +42,36 @@ import {
     MenuItemAction,
     registerAction2,
     SubmenuItemAction
-} from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
+} from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IsWebContext } from '@vswork/platform/contextkey/common/contextkeys.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
-import { ILabelService, Verbosity } from '@vswork/platform/label/common/label.js';
-import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { defaultMenuStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
-import { IUpdateService, StateType } from '@vswork/platform/update/common/update.js';
+} from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IsWebContext } from '@/vs/platform/contextkey/common/contextkeys.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { ILabelService, Verbosity } from '@/vs/platform/label/common/label.js';
+import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { defaultMenuStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { IUpdateService, StateType } from '@/vs/platform/update/common/update.js';
 import {
     getMenuBarVisibility,
     hasNativeMenu,
     IWindowOpenable,
     MenuBarVisibility,
     MenuSettings
-} from '@vswork/platform/window/common/window.js';
+} from '@/vs/platform/window/common/window.js';
 import {
     IRecent,
     IRecentlyOpened,
     isRecentFolder,
     isRecentWorkspace,
     IWorkspacesService
-} from '@vswork/platform/workspaces/common/workspaces.js';
+} from '@/vs/platform/workspaces/common/workspaces.js';
 
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';

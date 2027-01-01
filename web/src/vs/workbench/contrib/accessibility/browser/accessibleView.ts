@@ -9,34 +9,34 @@ import {
     getActiveWindow,
     getWindow,
     isActiveElement
-} from '@vswork/core/browser/dom.js';
-import { IKeyboardEvent, StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { ActionsOrientation } from '@vswork/ui/base/actionbar/actionbar.js';
-import { alert } from '@vswork/ui/base/aria/aria.js';
-import { IAction } from '@vswork/core/common/actions.js';
-import { asPromise } from '@vswork/core/common/async.js';
-import { Codicon } from '@vswork/core/common/codicons.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { KeyCode } from '@vswork/core/common/keyCodes.js';
-import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import * as marked from '@vswork/core/common/marked/marked.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { isMacintosh, isWindows } from '@vswork/core/common/platform.js';
-import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { localize } from '@vswork/core/nls.js';
-import { IEditorConstructionOptions } from '@vswork/editor/browser/config/editorConfiguration.js';
-import { EditorExtensionsRegistry } from '@vswork/editor/browser/editorExtensions.js';
+} from '@/vs/base/browser/dom.js';
+import { IKeyboardEvent, StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
+import { alert } from '@/ui/base/aria/aria.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import * as marked from '@/vs/base/common/marked/marked.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { isMacintosh, isWindows } from '@/vs/base/common/platform.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { IEditorConstructionOptions } from '@/vs/editor/browser/config/editorConfiguration.js';
+import { EditorExtensionsRegistry } from '@/vs/editor/browser/editorExtensions.js';
 import {
     CodeEditorWidget,
     ICodeEditorWidgetOptions
-} from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { IPosition, Position } from '@vswork/editor/common/core/position.js';
-import { ITextModel } from '@vswork/editor/common/model.js';
-import { IModelService } from '@vswork/editor/common/services/model.js';
-import { AccessibilityHelpNLS } from '@vswork/editor/common/standaloneStrings.js';
-import { CodeActionController } from '@vswork/editor/contrib/codeAction/browser/codeActionController.js';
-import { FloatingEditorToolbar } from '@vswork/editor/contrib/floatingMenu/browser/floatingMenu.js';
+} from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { AccessibilityHelpNLS } from '@/vs/editor/common/standaloneStrings.js';
+import { CodeActionController } from '@/vs/editor/contrib/codeAction/browser/codeActionController.js';
+import { FloatingEditorToolbar } from '@/vs/editor/contrib/floatingMenu/browser/floatingMenu.js';
 import {
     AccessibleContentProvider,
     AccessibleViewProviderId,
@@ -45,34 +45,34 @@ import {
     IAccessibleViewService,
     IAccessibleViewSymbol,
     isIAccessibleViewContentProvider
-} from '@vswork/platform/accessibility/browser/accessibleView.js';
+} from '@/vs/platform/accessibility/browser/accessibleView.js';
 import {
     ACCESSIBLE_VIEW_SHOWN_STORAGE_PREFIX,
     IAccessibilityService
-} from '@vswork/platform/accessibility/common/accessibility.js';
+} from '@/vs/platform/accessibility/common/accessibility.js';
 import {
     AccessibilitySignal,
     IAccessibilitySignalService
-} from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { getFlatActionBarActions } from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
-import { WorkbenchToolBar } from '@vswork/platform/actions/browser/toolbar.js';
-import { IMenu, IMenuService, MenuId } from '@vswork/platform/actions/common/actions.js';
-import { ICommandService } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IContextViewDelegate, IContextViewService } from '@vswork/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
-import { ResultKind } from '@vswork/platform/keybinding/common/keybindingResolver.js';
-import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
-import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
+} from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { getFlatActionBarActions } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { WorkbenchToolBar } from '@/vs/platform/actions/browser/toolbar.js';
+import { IMenu, IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextViewDelegate, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 import {
     IQuickInputService,
     IQuickPick,
     IQuickPickItem,
     QuickInputHideReason
-} from '@vswork/platform/quickinput/common/quickInput.js';
-import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import { FloatingEditorClickMenu } from '@/vs/workbench/browser/codeeditor.js';
 import { getSimpleEditorOptions } from '@/vs/workbench/contrib/codeEditor/browser/simpleEditorOptions.js';

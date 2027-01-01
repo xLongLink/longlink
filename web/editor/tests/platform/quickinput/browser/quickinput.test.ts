@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { $, addDisposableListener, append, EventType, registerWindow } from '@vswork/core/browser/dom.js';
-import { unthemedButtonStyles } from '@vswork/ui/base/button/button.js';
-import { unthemedCountStyles } from '@vswork/ui/base/countBadge/countBadge.js';
-import { unthemedInboxStyles } from '@vswork/ui/base/inputbox/inputBox.js';
-import { unthemedKeybindingLabelOptions } from '@vswork/ui/base/keybindingLabel/keybindingLabel.js';
-import { unthemedListStyles } from '@vswork/ui/base/list/listWidget.js';
-import { unthemedProgressBarOptions } from '@vswork/ui/base/progressbar/progressbar.js';
-import { unthemedToggleStyles } from '@vswork/ui/base/toggle/toggle.js';
-import { ObjectTree } from '@vswork/ui/base/tree/objectTree.js';
-import { ensureCodeWindow, mainWindow } from '@vswork/core/browser/window.js';
-import { asPromise, DeferredPromise, raceTimeout, timeout } from '@vswork/core/common/async.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { Event } from '@vswork/core/common/event.js';
-import { IMarkdownString, MarkdownString } from '@vswork/core/common/htmlContent.js';
-import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { $, addDisposableListener, append, EventType, registerWindow } from '@/vs/base/browser/dom.js';
+import { unthemedButtonStyles } from '@/ui/base/button/button.js';
+import { unthemedCountStyles } from '@/ui/base/countBadge/countBadge.js';
+import { unthemedInboxStyles } from '@/ui/base/inputbox/inputBox.js';
+import { unthemedKeybindingLabelOptions } from '@/ui/base/keybindingLabel/keybindingLabel.js';
+import { unthemedListStyles } from '@/ui/base/list/listWidget.js';
+import { unthemedProgressBarOptions } from '@/ui/base/progressbar/progressbar.js';
+import { unthemedToggleStyles } from '@/ui/base/toggle/toggle.js';
+import { ObjectTree } from '@/ui/base/tree/objectTree.js';
+import { ensureCodeWindow, mainWindow } from '@/vs/base/browser/window.js';
+import { asPromise, DeferredPromise, raceTimeout, timeout } from '@/vs/base/common/async.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import { IMarkdownString, MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import sinon from 'sinon';
 
 import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';

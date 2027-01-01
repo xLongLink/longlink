@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ProgressBar } from '@vswork/ui/base/progressbar/progressbar.js';
-import { defaultProgressBarStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
+import { ProgressBar } from '@/ui/base/progressbar/progressbar.js';
+import { defaultProgressBarStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 
 import { NotebookCellExecutionState } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {

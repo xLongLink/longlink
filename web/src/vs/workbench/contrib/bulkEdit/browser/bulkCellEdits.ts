@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { groupBy } from '@vswork/core/common/arrays.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { compare } from '@vswork/core/common/strings.js';
-import { isObject } from '@vswork/core/common/types.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ResourceEdit } from '@vswork/editor/browser/services/bulkEditService.js';
-import { WorkspaceEditMetadata } from '@vswork/editor/common/languages.js';
-import { IProgress } from '@vswork/platform/progress/common/progress.js';
-import { UndoRedoGroup, UndoRedoSource } from '@vswork/platform/undoRedo/common/undoRedo.js';
+import { groupBy } from '@/vs/base/common/arrays.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { compare } from '@/vs/base/common/strings.js';
+import { isObject } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ResourceEdit } from '@/vs/editor/browser/services/bulkEditService.js';
+import { WorkspaceEditMetadata } from '@/vs/editor/common/languages.js';
+import { IProgress } from '@/vs/platform/progress/common/progress.js';
+import { UndoRedoGroup, UndoRedoSource } from '@/vs/platform/undoRedo/common/undoRedo.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { getNotebookEditorFromEditorPane } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';

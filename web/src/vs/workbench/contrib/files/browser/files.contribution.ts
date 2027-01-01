@@ -3,24 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { EXCLUDE_EXCEPTION_KEY_PATTERN } from '@vswork/core/common/glob.js';
-import { Schemas } from '@vswork/core/common/network.js';
-import { sep } from '@vswork/core/common/path.js';
-import { isNative, isWeb, isWindows } from '@vswork/core/common/platform.js';
-import { URI } from '@vswork/core/common/uri.js';
-import * as nls from '@vswork/core/nls.js';
-import { RedoCommand, UndoCommand } from '@vswork/editor/browser/editorExtensions.js';
-import { editorConfigurationBaseNode } from '@vswork/editor/common/config/editorConfigurationSchema.js';
-import { ModesRegistry } from '@vswork/editor/common/languages/modesRegistry.js';
-import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { EXCLUDE_EXCEPTION_KEY_PATTERN } from '@/vs/base/common/glob.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { sep } from '@/vs/base/common/path.js';
+import { isNative, isWeb, isWindows } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as nls from '@/vs/nls.js';
+import { RedoCommand, UndoCommand } from '@/vs/editor/browser/editorExtensions.js';
+import { editorConfigurationBaseNode } from '@/vs/editor/common/config/editorConfigurationSchema.js';
+import { ModesRegistry } from '@/vs/editor/common/languages/modesRegistry.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ConfigurationScope,
     Extensions as ConfigurationExtensions,
     IConfigurationPropertySchema,
     IConfigurationRegistry
-} from '@vswork/platform/configuration/common/configurationRegistry.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
 import {
     AutoSaveConfiguration,
     FILES_ASSOCIATIONS_CONFIG,
@@ -29,13 +29,13 @@ import {
     FILES_READONLY_FROM_PERMISSIONS_CONFIG,
     FILES_READONLY_INCLUDE_CONFIG,
     HotExitConfiguration
-} from '@vswork/platform/files/common/files.js';
-import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
-import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
-import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@vswork/platform/label/common/label.js';
-import { Registry } from '@vswork/platform/registry/common/platform.js';
-import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
+} from '@/vs/platform/files/common/files.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IUndoRedoService } from '@/vs/platform/undoRedo/common/undoRedo.js';
 
 import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
 import {

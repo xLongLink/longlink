@@ -3,40 +3,40 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@vswork/core/browser/dom.js';
-import { CancellationToken } from '@vswork/core/common/cancellation.js';
-import { Disposable, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
-import { autorun, derived, IObservable, observableValue } from '@vswork/core/common/observable.js';
-import { URI } from '@vswork/core/common/uri.js';
-import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
-import { MultiDiffEditorLogger } from '@vswork/editor/browser/widget/multiDiffEditor/multiDiffEditorLogging.js';
-import { MultiDiffEditorViewModel } from '@vswork/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
-import { MultiDiffEditorWidget } from '@vswork/editor/browser/widget/multiDiffEditor/multiDiffEditorWidget.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Disposable, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { autorun, derived, IObservable, observableValue } from '@/vs/base/common/observable.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { MultiDiffEditorLogger } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorLogging.js';
+import { MultiDiffEditorViewModel } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
+import { MultiDiffEditorWidget } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidget.js';
 import {
     IMultiDiffEditorLayoutDebugState,
     IMultiDiffEditorViewState
-} from '@vswork/editor/browser/widget/multiDiffEditor/multiDiffEditorWidgetImpl.js';
+} from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidgetImpl.js';
 import {
     IResourceLabel,
     IWorkbenchUIElementFactory,
     MultiDiffEditorItemLabelKind
-} from '@vswork/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
-import { DiffEditorViewMode } from '@vswork/editor/common/config/editorOptions.js';
-import { Range } from '@vswork/editor/common/core/range.js';
-import { IDiffEditor } from '@vswork/editor/common/editorCommon.js';
-import { IMultiDiffEditorOptions } from '@vswork/editor/common/multiDiffEditor.js';
-import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
-import { FloatingEditorToolbarWidget } from '@vswork/editor/contrib/floatingMenu/browser/floatingMenu.js';
-import { MenuId } from '@vswork/platform/actions/common/actions.js';
-import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
-import { InstantiationService } from '@vswork/platform/instantiation/common/instantiationService.js';
-import { ILogService } from '@vswork/platform/log/common/log.js';
-import { IEditorProgressService } from '@vswork/platform/progress/common/progress.js';
-import { IStorageService } from '@vswork/platform/storage/common/storage.js';
-import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
+} from '@/vs/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
+import { DiffEditorViewMode } from '@/vs/editor/common/config/editorOptions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IDiffEditor } from '@/vs/editor/common/editorCommon.js';
+import { IMultiDiffEditorOptions } from '@/vs/editor/common/multiDiffEditor.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { FloatingEditorToolbarWidget } from '@/vs/editor/contrib/floatingMenu/browser/floatingMenu.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { InstantiationService } from '@/vs/platform/instantiation/common/instantiationService.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IEditorProgressService } from '@/vs/platform/progress/common/progress.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { ResourceLabel } from '@/vs/workbench/browser/labels.js';
 import { AbstractEditorWithViewState } from '@/vs/workbench/browser/parts/editor/editorWithViewState.js';

@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
+import { dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 /**
  * Tests for the dedicated entry deduplication logic used in LanguageStatus._update.
