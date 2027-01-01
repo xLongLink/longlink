@@ -28,7 +28,7 @@ export interface Engine {
     };
     create(container: HTMLElement, options: object): void;
     window: {
-        createTerminal(options: { name: string; pty: object }): Promise<void>;
+        createTerminal(options: { name: string; createPty(): object }): Promise<void>;
         showInformationMessage(text: string, ...choices: string[]): Promise<string | undefined>;
     };
 }

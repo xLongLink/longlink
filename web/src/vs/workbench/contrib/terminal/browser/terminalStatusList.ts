@@ -24,8 +24,6 @@ import { ITerminalStatus } from '@/vs/workbench/contrib/terminal/common/terminal
 export const TerminalStatus = {
     Bell: 'bell',
     Disconnected: 'disconnected',
-    RelaunchNeeded: 'relaunch-needed',
-    EnvironmentVariableInfoChangesActive: 'env-var-info-changes-active',
     ShellIntegrationInfo: 'shell-integration-info',
     ShellIntegrationAttentionNeeded: 'shell-integration-attention-needed'
 } as const;

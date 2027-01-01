@@ -51,11 +51,14 @@ export function workspaceTerminals(
     function create(config: Config = {}, resumeId?: string) {
         const cwd = typeof config.cwd === 'string' ? config.cwd : config.cwd?.path;
         const write = new engine.Emitter<string>();
+        const ready = new engine.Emitter<{ pid: number; cwd: string; windowsPty: undefined }>();
+        const connected = new engine.Emitter<boolean>();
         const close = new engine.Emitter<number>();
         const id = resumeId ?? crypto.randomUUID();
         let socket: WebSocket | undefined;
         let retry: ReturnType<typeof setTimeout> | undefined;
         let finished = false;
+        let started = false;
         let dimensions = { columns: 80, rows: 24 };
         function send(frame: TerminalInput) {
             if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(frame));
@@ -80,15 +83,23 @@ export function workspaceTerminals(
             socket = ws;
             ws.binaryType = 'arraybuffer';
             ws.onopen = () => {
+                if (finished) return;
                 send(dimensions);
                 remember(id, true);
                 if (resume) write.fire('\x1bc');
+                if (!started) {
+                    started = true;
+                    ready.fire({ pid: -1, cwd: cwd ?? '', windowsPty: undefined });
+                }
+                connected.fire(true);
             };
-            ws.onmessage = (event: MessageEvent<ArrayBuffer>) =>
-                write.fire(decoder.decode(event.data, { stream: true }));
+            ws.onmessage = (event: MessageEvent<ArrayBuffer>) => {
+                if (!finished) write.fire(decoder.decode(event.data, { stream: true }));
+            };
             ws.onclose = (event) => {
                 if (finished) return;
                 if (event.code === 1006 || event.code === 1001) {
+                    connected.fire(false);
                     retry = setTimeout(() => connect(true), 1500);
                     return;
                 }
@@ -98,9 +109,11 @@ export function workspaceTerminals(
             };
         }
         return {
-            onDidWrite: write.event,
-            onDidClose: close.event,
-            async open() {
+            onProcessData: write.event,
+            onProcessReady: ready.event,
+            onProcessExit: close.event,
+            onConnectionChange: connected.event,
+            async start(): Promise<undefined> {
                 const args = typeof config.args === 'string' ? [config.args] : (config.args ?? []);
                 const command: Credentials['command'] = config.executable ? [config.executable, ...args] : undefined;
                 if (
@@ -120,15 +133,15 @@ export function workspaceTerminals(
                 });
                 connect(!!resumeId, command);
             },
-            handleInput(input: string) {
+            input(input: string) {
                 send({ input });
             },
-            setDimensions(columns: number, rows: number) {
+            resize(columns: number, rows: number) {
                 if (!Number.isInteger(columns) || !Number.isInteger(rows) || columns <= 0 || rows <= 0) return;
                 dimensions = { columns, rows };
                 send(dimensions);
             },
-            close() {
+            shutdown() {
                 if (finished) return;
                 if (unloading) socket?.close();
                 else socket?.close(4001, 'Terminate');
@@ -137,7 +150,15 @@ export function workspaceTerminals(
         };
     }
     function attach(item: WorkspaceProcess) {
-        return engine.window.createTerminal({ name: item.name, pty: create({}, item.id) });
+        let resumeId: string | undefined = item.id;
+        return engine.window.createTerminal({
+            name: item.name,
+            createPty() {
+                const pty = create({}, resumeId);
+                resumeId = undefined;
+                return pty;
+            }
+        });
     }
     let keys: string[] = [];
     try {

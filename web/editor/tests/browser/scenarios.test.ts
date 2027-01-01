@@ -616,6 +616,18 @@ test('terminal state survives a reload and appears in the process manager', asyn
     await first.getByRole('option', { name: /Manage Workspace Processes/ }).click();
     await first.getByRole('option', { name: /Attached.*PID/ }).waitFor();
     await page.keyboard.press('Escape');
+    await page.keyboard.press('F1');
+    await first.locator('.quick-input-widget input:visible').fill('>Relaunch Active Terminal');
+    const relaunched = page.waitForEvent('websocket', socket => socket.url().endsWith('/v1/terminal'));
+    await first.getByRole('option', { name: /Relaunch Active Terminal/ }).click();
+    await relaunched;
+    await shell('touch "relaunched-${VSWORK_TEST:-fresh}"');
+    await first.getByRole('treeitem', { name: 'relaunched-fresh' }).waitFor();
+    await page.keyboard.press('Control+Shift+5');
+    await first.locator('.xterm-screen:visible').nth(1).click();
+    await page.keyboard.type('touch split-ready');
+    await page.keyboard.press('Enter');
+    await first.getByRole('treeitem', { name: 'split-ready' }).waitFor();
 });
 
 test('editor components support keyboard selection, dialog dismissal and tree navigation', async () => {
