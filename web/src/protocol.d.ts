@@ -122,9 +122,6 @@ export type Reply =
       };
     }
   | {
-      clips: string[];
-    }
-  | {
       output: string;
     }
   | GitStatus
@@ -203,7 +200,6 @@ export interface Workspace {
   terminal?: boolean;
   editor?: number;
   chats?: "storage" | "opencode";
-  importFormats?: string[];
   status: "running" | "idle";
 }
 export interface Credentials {

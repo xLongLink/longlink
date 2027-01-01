@@ -8,7 +8,7 @@ let dir: string;
 let url: string;
 let server: Bun.Subprocess;
 
-async function start(lifecycle = 'persistent', terminal?: '0' | '1', gridcraft?: string) {
+async function start(lifecycle = 'persistent', terminal?: '0' | '1') {
     dir = mkdtempSync(join(import.meta.dir, 'fixture-'));
     mkdirSync(join(dir, 'project'));
     writeFileSync(join(dir, 'project/note.txt'), 'original');
@@ -20,8 +20,6 @@ async function start(lifecycle = 'persistent', terminal?: '0' | '1', gridcraft?:
             XDG_STATE_HOME: dir,
             PORT: '0',
             VSWORK_TOKEN: token,
-            VSWORK_GRIDCRAFT: gridcraft,
-            VSWORK_CADCRAFT: gridcraft,
             IDLE_MS: '300',
             LIFECYCLE: lifecycle,
             VSWORK_TERMINAL: terminal
@@ -170,30 +168,6 @@ test('binary transfers require authentication and protect changes by external to
     expect(readFileSync(join(dir, 'project', path), 'utf8')).toBe('external');
 });
 
-test('film projects resolve unique sibling videos and respect the restored draft', async () => {
-    await start();
-    const folder = join(dir, 'project/video');
-    mkdirSync(folder);
-    writeFileSync(join(folder, 'one.MP4'), 'clip');
-    writeFileSync(join(folder, 'two.mov'), 'clip');
-    writeFileSync(join(folder, 'note.txt'), 'note');
-    symlinkSync('one.MP4', join(folder, 'alias.mp4'));
-    const film = (...paths: string[]) => JSON.stringify({
-        project: { items: paths.map(path => ({ kind: { Media: { media: { File: { path } } } } })) }
-    });
-    writeFileSync(join(folder, 'test.fcproj'), film('/one.MP4', '/one.MP4', '/alias.mp4', '/missing.mov', '/note.txt', '/../two.mov'));
-    const endpoint = url + 'v1/file?path=video/test.fcproj&filmMedia';
-    const headers = { Authorization: `Bearer ${token}` };
-
-    const draft = await fetch(endpoint, { method: 'POST', headers, body: Buffer.from(film('/two.mov')) });
-    const saved = await fetch(endpoint, { headers });
-
-    expect(await saved.json()).toEqual({ clips: ['one.MP4'] });
-    expect(await draft.json()).toEqual({ clips: ['two.mov'] });
-    expect((await fetch(endpoint, { headers: { ...headers, 'If-Match': '"stale"' } })).status).toBe(412);
-    expect((await fetch(endpoint, { method: 'POST', headers, body: 'bad' })).status).toBe(422);
-});
-
 test('recovery survives separate requests without sharing drafts or saving project files', async () => {
     await start();
     const headers = { Authorization: `Bearer ${token}` };
@@ -210,22 +184,6 @@ test('recovery survives separate requests without sharing drafts or saving proje
     expect((await fetch(endpoint, { method: 'POST', headers, body: JSON.stringify({ op: 'delete', path: '' }) })).ok).toBe(true);
     expect((await fetch(file, { headers })).status).toBe(404);
     expect(readFileSync(join(dir, 'project/note.txt'), 'utf8')).toBe('original');
-});
-
-test('ArtCraft imports convert isolated copies without altering the originals', async () => {
-    const engine = join(import.meta.dir, 'gridcraft-fixture.sh');
-    await start('persistent', '0', engine);
-    const headers = { Authorization: `Bearer ${token}` };
-    const csv = 'Item,Price\nTea,17\n';
-    writeFileSync(join(dir, 'project/data.csv'), csv);
-    const converted = await fetch(url + 'v1/file?path=data.csv&import', { headers });
-    expect(await converted.text()).toBe('converted');
-    expect(readFileSync(join(dir, 'project/data.csv'), 'utf8')).toBe(csv);
-    writeFileSync(join(dir, 'project/plan.DWG'), 'drawing');
-    const drawing = await fetch(url + 'v1/file?path=plan.DWG&import', { headers });
-    expect(await drawing.text()).toBe('converted drawing');
-    expect(readFileSync(join(dir, 'project/plan.DWG'), 'utf8')).toBe('drawing');
-    expect((await fetch(url + 'v1/file?path=note.txt&import', { headers })).status).toBe(422);
 });
 
 test('rejects multiple roots instead of exposing another workspace', async () => {

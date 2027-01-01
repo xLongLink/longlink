@@ -24,7 +24,6 @@ export async function recovery(
     }
     const store = createWorkspace(directory);
     if (req.method !== 'POST') {
-        if (params.has('filmMedia') || params.has('import')) return invalid();
         return store.file(req, params, headers);
     }
     const message: unknown = await req.json().catch(() => null);

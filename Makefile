@@ -1,4 +1,4 @@
-.PHONY: install apt check format build test up image down clear api stripe tunnel web web-deps sdk-deps sample sdk seed main editor ide ide-deps contract test-contract test-ide test-editor test-browser test-artcraft
+.PHONY: install apt check format build test up image down clear api stripe tunnel web web-deps sdk-deps sample sdk seed main editor ide ide-deps contract test-contract test-ide test-editor test-browser
 
 # Keep user-installed development tools available across separate make invocations.
 export PATH := $(HOME)/.bun/bin:$(HOME)/.local/bin:$(PATH)
@@ -73,11 +73,6 @@ test-browser: ide-deps web-deps
 	bun run --cwd ide build
 	bun run --cwd web build:editor
 	bash web/editor/tests/browser.sh
-
-test-artcraft: web-deps
-	bun run --cwd web artcraft:check
-	bun run --cwd web artcraft:lint
-	bun run --cwd web artcraft:test
 
 sdk-deps:
 	cd sdk && bun install --frozen-lockfile

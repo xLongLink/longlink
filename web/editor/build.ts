@@ -1,7 +1,5 @@
 import { copyFile, mkdir, rm } from 'node:fs/promises';
 
-import { $ } from 'bun';
-
 import { buildBrowserLibraries } from '@web/editor/build/core/browserLibraries';
 import { copyCodicons } from '@web/editor/build/core/codicons';
 import { copyRuntime } from '@web/editor/build/runtime';
@@ -17,7 +15,6 @@ export async function build() {
         copyRuntime('dist'),
         copyFile('../../LICENSE', 'dist/LICENSE'),
         copyFile('../../ide/install.sh', 'dist/install.sh'),
-        $`bash artcraft/build/install.sh dist`,
         Bun.build({
             entrypoints: ['../src/workspace.html'],
             outdir: 'dist',

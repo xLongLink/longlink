@@ -20,11 +20,7 @@
         "test:platform": "bun test --parallel=4 ./tests",
         "test:editor": "bun editor/build/core/browserLibraries.ts && bun test ./editor/tests/*.test.ts ./editor/tests/build && bun run --shell=bun test:workbench && bun test ./editor/tests/notebook",
         "test:workbench": "bun test --tsconfig-override=editor/tsconfig.json ./editor/tests/workbench/**/*.bun.test.ts",
-        "test:components": "bun run --bun playwright test --config editor/tests/workbench/componentExplorer/playwright/playwright.config.ts",
-        "artcraft:build": "cd editor/artcraft && bun build/build.ts",
-        "artcraft:check": "cd editor/artcraft && cargo check --locked && bun build/build.ts --check",
-        "artcraft:test": "cd editor && cargo test --locked --manifest-path artcraft/Cargo.toml && bun artcraft/build/verify.ts",
-        "artcraft:lint": "cd editor/artcraft && cargo clippy --locked -- -D warnings"
+        "test:components": "bun run --bun playwright test --config editor/tests/workbench/componentExplorer/playwright/playwright.config.ts"
     },
     "dependencies": {
         "@vscode/codicons": "^0.0.46-54",

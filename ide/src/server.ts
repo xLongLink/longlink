@@ -4,7 +4,6 @@ import Ajv from 'ajv';
 import type { ServerWebSocket } from 'bun';
 
 import protocol from '../protocol.json';
-import { importFormats } from './artcraft';
 import { workspaceRoot } from './cli';
 import { createChats, openCodeMode } from './chats';
 import { compare } from './diff';
@@ -154,8 +153,7 @@ const server = Bun.serve<Client['data']>({
                 ...(searchParams.has('chats') && { chats: await openCodeMode(terminals) ? 'opencode' : 'storage' }),
                 editor: protocol.properties.workspace.properties.editor.default,
                 status: clients.size ? 'running' : 'idle',
-                ...(terminals && { terminal: true }),
-                ...(importFormats.length && { importFormats })
+                ...(terminals && { terminal: true })
             };
             return Response.json(info, { headers });
         }

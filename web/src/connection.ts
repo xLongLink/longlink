@@ -48,9 +48,7 @@ export class WorkspaceError extends Error {
 }
 
 export type FileRequest = { path: string } & (
-    | { op: 'bytes' }
-    | { op: 'importDocument' }
-    | { op: 'put'; create: boolean; overwrite: boolean; revision?: string; data: Uint8Array }
+    { op: 'bytes' } | { op: 'put'; create: boolean; overwrite: boolean; revision?: string; data: Uint8Array }
 );
 
 export class Connection {
@@ -107,25 +105,6 @@ export class Connection {
         throw new Error(`Workspace request failed (${response.status}).`);
     }
 
-    private fileUrl(path: string) {
-        const url = new URL('/v1/file', this.address);
-        url.searchParams.set('path', path);
-        return url;
-    }
-
-    async filmMedia(path: string, revision?: string, draft?: Uint8Array) {
-        await this.queue;
-        const url = this.fileUrl(path);
-        url.searchParams.set('filmMedia', 'true');
-        const response = await this.http(url, {
-            headers: !draft && revision ? { 'If-Match': `"${revision}"` } : undefined,
-            ...(draft && { method: 'POST', body: new Uint8Array(draft) })
-        });
-        const reply: unknown = await response.json();
-        if (!isReply(reply) || !('clips' in reply)) throw new Error('Missing FilmCraft media list.');
-        return reply.clips;
-    }
-
     async diff(input: DiffRequest) {
         const limit = 16 * 1024 * 1024;
         if (input.original.length + input.modified.length > limit) return undefined;
@@ -179,7 +158,6 @@ export class Connection {
     private async transfer(message: FileRequest, url = new URL('/v1/file', this.address)) {
         url.searchParams.set('path', message.path);
         const headers = new Headers();
-        if (message.op === 'importDocument') url.searchParams.set('import', 'true');
         if (message.op === 'put') {
             url.searchParams.set('create', String(message.create));
             url.searchParams.set('overwrite', String(message.overwrite));

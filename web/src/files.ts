@@ -38,7 +38,7 @@ type Transport = Pick<Connection, 'send'>;
 export function workspaceFiles(
     engine: Pick<Engine, 'files' | 'Emitter' | 'Event'>,
     root: Resource,
-    session: () => Pick<Connection, 'send' | 'file'> & Partial<Pick<Connection, 'filmMedia'>>
+    session: () => Pick<Connection, 'send' | 'file'>
 ) {
     const { files } = engine;
     const changes = new engine.Emitter<Change[]>();
@@ -66,7 +66,7 @@ export function workspaceFiles(
 
     async function request(message: Operation | FileRequest) {
         try {
-            if (message.op === 'bytes' || message.op === 'put' || message.op === 'importDocument') {
+            if (message.op === 'bytes' || message.op === 'put') {
                 return await session().file(message);
             }
             return await session().send(message);
@@ -127,22 +127,6 @@ export function workspaceFiles(
         const reply = await session().send({ op: 'packages', path: relative(folder) });
         if (!('packages' in reply)) throw new Error('Missing package versions.');
         return reply.packages;
-    }
-
-    async function filmMedia(uri: Resource, backup?: Uint8Array) {
-        const path = relative(uri);
-        const connection = session();
-        if (!connection.filmMedia) throw new Error('Media unavailable.');
-        return connection.filmMedia(path, revisions.get(path), backup);
-    }
-
-    async function importDocument(uri: Resource) {
-        const path = relative(uri);
-        const reply = await request({ op: 'importDocument', path });
-        if (!('data' in reply) || !reply.data) {
-            throw new Error('Missing converted document.');
-        }
-        return reply.data;
     }
 
     const provider = {
@@ -262,5 +246,5 @@ export function workspaceFiles(
             if (pending.length) changes.fire(pending);
         };
     }
-    return { provider, relative, find, symbols, packages, configuration, filmMedia, importDocument, onChange, refresh };
+    return { provider, relative, find, symbols, packages, configuration, onChange, refresh };
 }
