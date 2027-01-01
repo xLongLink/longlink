@@ -18,8 +18,8 @@ export class IgnoreFile {
         if (location[location.length - 1] === '\\') {
             throw Error('Unexpected path format, do not use trailing backslashes');
         }
-        if (location[location.length - 1] !== '/') {
-            location += '/';
+        if (!location.endsWith('/')) {
+            this.location += '/';
         }
         this.isPathIgnored = this.parseIgnoreFile(contents, this.location);
     }
@@ -150,20 +150,8 @@ export class IgnoreFile {
     private gitignoreLineToGlob(line: string, dirPath: string): string {
         const firstSep = line.indexOf('/');
         if (firstSep === -1 || firstSep === line.length - 1) {
-            line = '**/' + line;
-        } else {
-            if (firstSep === 0) {
-                if (dirPath.slice(-1) === '/') {
-                    line = line.slice(1);
-                }
-            } else {
-                if (dirPath.slice(-1) !== '/') {
-                    line = '/' + line;
-                }
-            }
-            line = dirPath + line;
+            return '**/' + line;
         }
-
-        return line;
+        return dirPath + (firstSep === 0 ? line.slice(1) : line);
     }
 }

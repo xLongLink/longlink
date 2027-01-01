@@ -83,6 +83,16 @@ function assertNoIgnoreMatch(ignoreFile: string, ignoreFileLocation: string, inp
 }
 
 suite('Parsing .gitignore files', () => {
+    test('ignore rules stay inside their directory after updates', () => {
+        const matcher = new IgnoreFile('*.log', '/app');
+        assert.strictEqual(matcher.isArbitraryPathIgnored('/apple/file.log', false), false);
+
+        matcher.updateContents('/build/output');
+
+        assert.strictEqual(matcher.isArbitraryPathIgnored('/app/build/output', false), true);
+        assert.strictEqual(matcher.isArbitraryPathIgnored('/apple/build/output', false), false);
+    });
+
     ensureNoDisposablesAreLeakedInTestSuite();
 
     test('paths with trailing slashes do not match files', () => {
