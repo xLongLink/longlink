@@ -34,7 +34,7 @@ import { Emitter, Event, Relay } from '@/vs/base/common/event.js';
 import { hash } from '@/vs/base/common/hash.js';
 import { DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 import { Schemas } from '@/vs/base/common/network.js';
-import { isLinux, isMacintosh, isNative, isWindows } from '@/vs/base/common/platform.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
 import { extname, isEqual } from '@/vs/base/common/resources.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { localize } from '@/vs/nls.js';
@@ -2263,19 +2263,6 @@ export class EditorGroupView extends Themable implements IEditorGroupView {
                 autoSave = true;
                 confirmation = ConfirmResult.SAVE;
                 saveReason = SaveReason.FOCUS_CHANGE;
-            }
-
-            // Auto-save on window change: save, because on Windows and Linux, a
-            // native dialog triggers the window focus change
-            // (see https://github.com/microsoft/vscode/issues/134250)
-            else if (
-                isNative &&
-                (isWindows || isLinux) &&
-                this.filesConfigurationService.getAutoSaveMode(editor).mode === AutoSaveMode.ON_WINDOW_CHANGE
-            ) {
-                autoSave = true;
-                confirmation = ConfirmResult.SAVE;
-                saveReason = SaveReason.WINDOW_CHANGE;
             }
         }
 

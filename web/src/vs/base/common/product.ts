@@ -147,16 +147,6 @@ export interface IProductConfiguration {
     readonly settingsSearchBuildId?: number;
     readonly settingsSearchUrl?: string;
 
-    readonly extensionsGallery?: {
-        readonly serviceUrl: string;
-        readonly controlUrl: string;
-        readonly extensionUrlTemplate: string;
-        readonly resourceUrlTemplate: string;
-        readonly nlsBaseUrl: string;
-        readonly accessSKUs?: string[];
-        readonly accessScopes?: string[];
-    };
-
     readonly agentSdks?: { readonly [packageId: string]: IAgentSdkProductConfig };
 
     readonly copilotVersions?: { readonly runtime: string; readonly sdk: string };

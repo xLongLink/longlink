@@ -2,7 +2,6 @@ import { VSDataTransfer } from '@/vs/base/common/dataTransfer.js';
 import { Mimes } from '@/vs/base/common/mime.js';
 import { isWindows } from '@/vs/base/common/platform.js';
 import { generateUuid } from '@/vs/base/common/uuid.js';
-import { getPathForFile } from '@/vs/platform/dnd/browser/dnd.js';
 import { ILogService } from '@/vs/platform/log/common/log.js';
 
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
@@ -139,8 +138,7 @@ interface InMemoryClipboardMetadata {
 
 const ClipboardEventUtils = {
     getTextData(
-        clipboardData: IReadableClipboardData | DataTransfer,
-        getFilePath: (file: File) => string | undefined
+        clipboardData: IReadableClipboardData | DataTransfer
     ): [string, ClipboardStoredMetadata | null] {
         const text = clipboardData.getData(Mimes.text);
         let metadata: ClipboardStoredMetadata | null = null;
@@ -158,9 +156,8 @@ const ClipboardEventUtils = {
         if (text.length === 0 && metadata === null && clipboardData.files.length > 0) {
             // No textual data pasted. This is what Chromium does when files copied in a file manager are pasted:
             // it only exposes the files and withholds the text (which on Linux contains their full paths).
-            // Generate text from the file paths, or from the file names when the paths are not available (e.g. web).
             const files = Array.from(clipboardData.files);
-            return [files.map((file) => getFilePath(file) || file.name).join('\n'), null];
+            return [files.map((file) => file.name).join('\n'), null];
         }
         return [text, metadata];
     },
@@ -329,13 +326,10 @@ export function createClipboardCopyEvent(
 /**
  * Creates an IClipboardPasteEvent from a DOM ClipboardEvent.
  */
-export function createClipboardPasteEvent(
-    e: ClipboardEvent,
-    getFilePath: (file: File) => string | undefined = getPathForFile
-): IClipboardPasteEvent {
+export function createClipboardPasteEvent(e: ClipboardEvent): IClipboardPasteEvent {
     let handled = false;
     const [text, initialMetadata] = e.clipboardData
-        ? ClipboardEventUtils.getTextData(e.clipboardData, getFilePath)
+        ? ClipboardEventUtils.getTextData(e.clipboardData)
         : ['', null];
     const metadata = initialMetadata || InMemoryClipboardMetadataManager.INSTANCE.get(text);
     return {

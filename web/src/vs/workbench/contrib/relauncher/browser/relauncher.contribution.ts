@@ -44,7 +44,6 @@ export class SettingsChangeRelauncher extends Disposable implements IWorkbenchCo
     ) {
         super();
 
-        if (productService.quality !== 'stable') this.settings.set('_extensionsGallery.enablePPE', undefined);
         this.update(false);
         this._register(this.configurationService.onDidChangeConfiguration((e) => this.onConfigurationChange(e)));
     }

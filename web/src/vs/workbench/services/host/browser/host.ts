@@ -7,7 +7,6 @@ import { VSBuffer } from '@/vs/base/common/buffer.js';
 import { CancellationToken } from '@/vs/base/common/cancellation.js';
 import { Event } from '@/vs/base/common/event.js';
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
-import { FocusMode } from '@/vs/platform/native/common/native.js';
 import {
     IOpenedAuxiliaryWindow,
     IOpenedMainWindow,
@@ -46,12 +45,6 @@ export interface IToastResult {
     readonly actionIndex?: number;
 }
 
-/**
- * A set of methods supported in both web and native environments.
- *
- * @see {@link INativeHostService} for methods that are specific to native
- * environments.
- */
 export interface IHostService {
     readonly _serviceBrand: undefined;
 
@@ -80,10 +73,8 @@ export interface IHostService {
 
     /**
      * Attempt to bring the window to the foreground and focus it.
-     *
-     * @param options How to focus the window, defaults to {@link FocusMode.Transfer}
      */
-    focus(targetWindow: Window, options?: { mode?: FocusMode }): Promise<void>;
+    focus(targetWindow: Window): Promise<void>;
 
     //#endregion
 

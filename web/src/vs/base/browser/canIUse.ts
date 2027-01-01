@@ -3,7 +3,6 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as platform from '@/vs/base/common/platform.js';
 import * as browser from '@/vs/base/browser/browser.js';
 import { mainWindow } from '@/vs/base/browser/window.js';
 
@@ -19,13 +18,12 @@ export const enum KeyboardSupport {
 export const BrowserFeatures = {
     clipboard: {
         writeText:
-            platform.isNative ||
             (document.queryCommandSupported && document.queryCommandSupported('copy')) ||
             !!(navigator && navigator.clipboard && navigator.clipboard.writeText),
-        readText: platform.isNative || !!(navigator && navigator.clipboard && navigator.clipboard.readText)
+        readText: !!(navigator && navigator.clipboard && navigator.clipboard.readText)
     },
     keyboard: (() => {
-        if (platform.isNative || browser.isStandalone()) {
+        if (browser.isStandalone()) {
             return KeyboardSupport.Always;
         }
 

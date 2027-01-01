@@ -21,7 +21,6 @@ import {
     DisposableStore,
     IDisposable
 } from '@/vs/base/common/lifecycle.js';
-import { isNative } from '@/vs/base/common/platform.js';
 import { ThemeIcon } from '@/vs/base/common/themables.js';
 import { hasKey, isString } from '@/vs/base/common/types.js';
 import { URI, UriComponents } from '@/vs/base/common/uri.js';
@@ -721,11 +720,7 @@ export class PaneCompositeBar extends Disposable {
             }
         }
 
-        // Check cache only if extensions are not yet registered and current window is not native (desktop) remote connection window
-        if (
-            !this.hasExtensionsRegistered &&
-            !(this.part === Parts.SIDEBAR_PART && this.environmentService.remoteAuthority && isNative)
-        ) {
+        if (!this.hasExtensionsRegistered) {
             cachedViewContainer =
                 cachedViewContainer || this.cachedViewContainers.find(({ id }) => id === viewContainerId);
 

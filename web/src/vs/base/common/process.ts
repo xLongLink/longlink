@@ -8,28 +8,8 @@ import { INodeProcess, isMacintosh, isWindows } from '@/vs/base/common/platform.
 let safeProcess: Omit<INodeProcess, 'arch'> & { arch: string | undefined };
 declare const process: INodeProcess;
 
-// Native sandbox environment
-const vscodeGlobal = (globalThis as { vscode?: { process?: INodeProcess } }).vscode;
-if (typeof vscodeGlobal !== 'undefined' && typeof vscodeGlobal.process !== 'undefined') {
-    const sandboxProcess: INodeProcess = vscodeGlobal.process;
-    safeProcess = {
-        get platform() {
-            return sandboxProcess.platform;
-        },
-        get arch() {
-            return sandboxProcess.arch;
-        },
-        get env() {
-            return sandboxProcess.env;
-        },
-        cwd() {
-            return sandboxProcess.cwd();
-        }
-    };
-}
-
 // Native node.js environment
-else if (typeof process !== 'undefined' && typeof process?.versions?.node === 'string') {
+if (typeof process !== 'undefined' && typeof process?.versions?.node === 'string') {
     safeProcess = {
         get platform() {
             return process.platform;
