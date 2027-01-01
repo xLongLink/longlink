@@ -10,7 +10,6 @@ import { isCodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { ILogService } from '@/vs/platform/log/common/log.js';
 import { IProductService } from '@/vs/platform/product/common/productService.js';
 import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IUpdateService } from '@/vs/platform/update/common/update.js';
 import { IWorkspaceTrustManagementService } from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
@@ -28,12 +27,11 @@ export abstract class StartupTimings {
         @IPaneCompositePartService
         private readonly _paneCompositeService: IPaneCompositePartService,
         @ILifecycleService private readonly _lifecycleService: ILifecycleService,
-        @IUpdateService private readonly _updateService: IUpdateService,
         @IWorkspaceTrustManagementService
         private readonly _workspaceTrustService: IWorkspaceTrustManagementService
     ) {}
 
-    protected async _isStandardStartup(): Promise<string | undefined> {
+    protected _isStandardStartup(): string | undefined {
         // check for standard startup:
         // * new window (no reload)
         // * workspace is trusted
@@ -62,10 +60,6 @@ export abstract class StartupTimings {
         if (activePanel) {
             return `Current active panel : ${this._paneCompositeService.getPaneComposite(activePanel.getId(), ViewContainerLocation.Panel)?.name}`;
         }
-        const isLatestVersion = await this._updateService.isLatestVersion();
-        if (isLatestVersion === false) {
-            return 'Not on latest version, updates available';
-        }
         return undefined;
     }
 }
@@ -77,7 +71,6 @@ export class BrowserStartupTimings extends StartupTimings implements IWorkbenchC
         @IEditorService editorService: IEditorService,
         @IPaneCompositePartService paneCompositeService: IPaneCompositePartService,
         @ILifecycleService lifecycleService: ILifecycleService,
-        @IUpdateService updateService: IUpdateService,
         @IWorkspaceTrustManagementService
         workspaceTrustService: IWorkspaceTrustManagementService,
         @ITimerService private readonly timerService: ITimerService,
@@ -87,7 +80,7 @@ export class BrowserStartupTimings extends StartupTimings implements IWorkbenchC
         @ITelemetryService private readonly telemetryService: ITelemetryService,
         @IProductService private readonly productService: IProductService
     ) {
-        super(editorService, paneCompositeService, lifecycleService, updateService, workspaceTrustService);
+        super(editorService, paneCompositeService, lifecycleService, workspaceTrustService);
 
         this.logPerfMarks()?.catch(onUnexpectedError);
     }
@@ -99,7 +92,7 @@ export class BrowserStartupTimings extends StartupTimings implements IWorkbenchC
 
         await this.timerService.whenReady();
 
-        const standardStartupError = await this._isStandardStartup();
+        const standardStartupError = this._isStandardStartup();
         const perfBaseline = await this.timerService.perfBaseline;
         const [from, to] = this.environmentService.profDurationMarkers;
         const content = `${this.timerService.getDuration(from, to)}\t${this.productService.nameShort}\t${(this.productService.commit || '').slice(0, 10) || '0000000000'}\t${this.telemetryService.sessionId}\t${standardStartupError === undefined ? 'standard_start' : 'NO_standard_start : ' + standardStartupError}\t${String(perfBaseline).padStart(4, '0')}ms\n`;
