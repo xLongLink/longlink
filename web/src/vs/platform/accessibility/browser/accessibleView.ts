@@ -76,7 +76,6 @@ export const AccessibleViewProviderId = {
     SessionPorts: 'sessionPorts',
     SessionDesktop: 'sessionDesktop',
     BrowserElementCommenting: 'browserElementCommenting',
-    ScreenshotTool: 'screenshotTool',
     ChatPetAchievements: 'chatPetAchievements',
     /** Shared by the jump game's accessibility help and current-state view. */
     ChatPetJumpGame: 'chatPetJumpGame',

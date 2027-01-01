@@ -15,16 +15,6 @@ import { IViewModel } from '@/vs/editor/common/viewModel.js';
 import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
 import { toExternalVSDataTransfer } from '@/vs/editor/browser/dataTransfer.js';
 
-export function generateDataToCopyAndStoreInMemory(
-    viewModel: IViewModel,
-    id: string | undefined,
-    isFirefox: boolean
-): { dataToCopy: ClipboardDataToCopy; metadata: ClipboardStoredMetadata } {
-    const { dataToCopy, metadata } = generateDataToCopy(viewModel);
-    storeMetadataInMemory(dataToCopy.text, metadata, isFirefox);
-    return { dataToCopy, metadata };
-}
-
 function storeMetadataInMemory(textToCopy: string, metadata: ClipboardStoredMetadata, isFirefox: boolean): void {
     InMemoryClipboardMetadataManager.INSTANCE.set(
         // When writing "LINE\r\n" to the clipboard and then pasting,
@@ -140,7 +130,7 @@ export interface ClipboardStoredMetadata {
     mode: string | null;
 }
 
-export const CopyOptions = { forceCopyWithSyntaxHighlighting: false, electronBugWorkaroundCopyEventHasFired: false };
+export const CopyOptions = { forceCopyWithSyntaxHighlighting: false };
 
 interface InMemoryClipboardMetadata {
     lastCopiedValue: string;
