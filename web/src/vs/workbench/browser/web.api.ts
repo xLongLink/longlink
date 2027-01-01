@@ -304,15 +304,6 @@ export interface IWorkbenchConstructionOptions {
 
     //#endregion
 
-    //#region Update/Quality related
-
-    /**
-     * Support for product quality switching
-     */
-    readonly productQualityChangeHandler?: IProductQualityChangeHandler;
-
-    //#endregion
-
     //#region Branding
 
     /**
@@ -571,14 +562,6 @@ export interface IDefaultLayout {
      * the first time the workspace has been opened
      */
     readonly force?: boolean;
-}
-
-export interface IProductQualityChangeHandler {
-    /**
-     * Handler is being called when the user wants to switch between
-     * `insider` or `stable` product qualities.
-     */
-    (newQuality: 'insider' | 'stable'): void;
 }
 
 export interface IDevelopmentOptions {

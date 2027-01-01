@@ -21,7 +21,6 @@ const knownEditorIds: ReadonlySet<string> = new Set([
     'workbench.editor.agentSessions.sessionChanges',
     'workbench.editorinputs.searchEditorInput',
     'workbench.editorinputs.sidebysideEditorInput', // split JSON settings editor
-    'workbench.input.survey',
     'sessions.editor.canvas',
     'sessions.editor.windowCanvas',
     'imagePreview.previewEditor',

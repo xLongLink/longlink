@@ -117,7 +117,6 @@ export const AccessibilityVerbositySettingId = {
     SessionsGetStarted: 'accessibility.verbosity.sessionsGetStarted',
     SessionCanvas: 'accessibility.verbosity.sessionCanvas',
     ChatQuestionCarousel: 'accessibility.verbosity.chatQuestionCarousel',
-    Survey: 'accessibility.verbosity.survey',
     Automations: 'accessibility.verbosity.automations',
     AgentsWindowExtensions: 'accessibility.verbosity.agentsWindowExtensions',
     CustomizationsPanel: 'accessibility.verbosity.mcpServersPanel',
@@ -322,13 +321,6 @@ const configuration: IConfigurationNode = {
             description: localize(
                 'verbosity.find',
                 'Provide information about how to access the find accessibility help menu when the find input is focused.'
-            ),
-            ...baseVerbosityProperty
-        },
-        [AccessibilityVerbositySettingId.Survey]: {
-            description: localize(
-                'verbosity.survey',
-                'Provide information about how to navigate and interact with the survey editor pane.'
             ),
             ...baseVerbosityProperty
         },

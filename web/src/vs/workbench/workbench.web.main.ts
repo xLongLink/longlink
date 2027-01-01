@@ -134,8 +134,6 @@ import '@/vs/workbench/contrib/tags/browser/workspaceTagsService.js';
 // Issues
 import '@/vs/workbench/contrib/issue/browser/issue.contribution.js';
 
-// Surveys
-
 // Splash
 import '@/vs/workbench/contrib/splash/browser/splash.contribution.js';
 

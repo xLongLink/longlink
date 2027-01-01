@@ -98,11 +98,6 @@ export interface IStartupMetrics {
     readonly emptyWorkbench: boolean;
 
     /**
-     * This is the latest (stable/insider) version. Iff not we should ignore this
-     * measurement.
-     */
-
-    /**
      * Whether we asked for and V8 accepted cached data.
      */
     readonly didUseCachedData: boolean;

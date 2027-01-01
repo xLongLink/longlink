@@ -31,7 +31,7 @@ export abstract class StartupTimings {
         private readonly _workspaceTrustService: IWorkspaceTrustManagementService
     ) {}
 
-    protected async _isStandardStartup(): Promise<string | undefined> {
+    protected _isStandardStartup(): string | undefined {
         // check for standard startup:
         // * new window (no reload)
         // * workspace is trusted
@@ -92,7 +92,7 @@ export class BrowserStartupTimings extends StartupTimings implements IWorkbenchC
 
         await this.timerService.whenReady();
 
-        const standardStartupError = await this._isStandardStartup();
+        const standardStartupError = this._isStandardStartup();
         const perfBaseline = await this.timerService.perfBaseline;
         const [from, to] = this.environmentService.profDurationMarkers;
         const content = `${this.timerService.getDuration(from, to)}\t${this.productService.nameShort}\t${(this.productService.commit || '').slice(0, 10) || '0000000000'}\t${this.telemetryService.sessionId}\t${standardStartupError === undefined ? 'standard_start' : 'NO_standard_start : ' + standardStartupError}\t${String(perfBaseline).padStart(4, '0')}ms\n`;

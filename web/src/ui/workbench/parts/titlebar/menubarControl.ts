@@ -485,16 +485,6 @@ export class CustomMenubarControl extends MenubarControl {
         return disableMenuBarAltBehavior;
     }
 
-    private insertActionsBefore(nextAction: IAction, target: IAction[]): void {
-        switch (nextAction.id) {
-            case OpenRecentAction.ID:
-                target.push(...this.getOpenRecentActions());
-                break;
-            default:
-                break;
-        }
-    }
-
     private get currentEnableMenuBarMnemonics(): boolean {
         let enableMenuBarMnemonics = this.configurationService.getValue<boolean>('window.enableMenuBarMnemonics');
         if (typeof enableMenuBarMnemonics !== 'boolean') {
@@ -614,7 +604,9 @@ export class CustomMenubarControl extends MenubarControl {
             target.splice(0);
 
             for (const menuItem of menuActions) {
-                this.insertActionsBefore(menuItem, target);
+                if (menuItem.id === OpenRecentAction.ID) {
+                    target.push(...this.getOpenRecentActions());
+                }
 
                 if (menuItem instanceof Separator) {
                     target.push(menuItem);

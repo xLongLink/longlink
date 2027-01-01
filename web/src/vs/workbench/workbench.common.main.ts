@@ -327,10 +327,6 @@ import '@/vs/workbench/contrib/inlayHints/browser/inlayHintsAccessibilty.js';
 // Themes
 import '@/vs/workbench/contrib/themes/browser/themes.contribution.js';
 
-// Surveys
-import '@/vs/workbench/contrib/surveys/browser/nps.contribution.js';
-import '@/vs/workbench/contrib/surveys/browser/languageSurveys.contribution.js';
-
 // Startup and empty views
 import '@/vs/workbench/contrib/files/browser/startupEditor.js';
 import '@/vs/workbench/contrib/welcomeViews/common/viewsWelcome.contribution.js';
