@@ -19,7 +19,6 @@
     },
     "include": ["src", "scripts", "tests"],
     "exclude": [
-        "scripts/editor/core/monacoCore.js",
         "scripts/editor/workbench/seti",
         "scripts/validators.ts",
         "tests/editor",

@@ -2,8 +2,8 @@ import { develop } from '@web/scripts/editor/develop';
 import { missing, pages } from '@web/scripts/pages';
 
 import platform from '@/platform/index.html';
+import workspace from '@/workspace.html';
 
-const editor = await develop();
 const documents = await pages();
 function redirectEditor(request: Request) {
     const url = new URL(request.url);
@@ -19,7 +19,8 @@ const server = Bun.serve({
         '/index.html': redirectEditor,
         '/editor': platform,
         '/editor/': platform,
-        '/editor/*': editor,
+        '/editor/workspace.html': workspace,
+        ...develop(),
         '/login': platform,
         '/auth/*': platform,
         '/admin/*': platform,

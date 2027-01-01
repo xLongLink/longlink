@@ -1,26 +1,28 @@
 import type { WorkspaceWindow } from '@/session';
 import { open } from '@/workbench';
 
-declare const VSWORK_DEV: boolean;
-
 const workspace: WorkspaceWindow = window;
 workspace.startWorkspace = open;
 
-if (VSWORK_DEV) {
+if (import.meta.hot) {
+    const state: { dirty?: () => boolean } = import.meta.hot.data;
+    const reload = () => {
+        if (!state.dirty?.()) location.reload();
+    };
+    import.meta.hot.accept(reload);
     const updates = new EventSource('./__updates');
-    let dirty: (() => boolean) | undefined;
     workspace.startWorkspace = async (session) => {
         await open({
             ...session,
             onReady: (editor) => {
-                dirty = editor.hasDirty;
+                state.dirty = editor.hasDirty;
                 session.onReady?.(editor);
             }
         });
     };
     updates.onmessage = ({ data }) => {
         if (data !== 'css') {
-            if (dirty && !dirty()) location.reload();
+            reload();
             return;
         }
         const sheet = document.querySelector<HTMLLinkElement>('link[href*="workbench.web.main.internal.css"]');
@@ -30,5 +32,10 @@ if (VSWORK_DEV) {
         next.onload = () => sheet.remove();
         sheet.after(next);
     };
-    window.addEventListener('pagehide', () => updates.close(), { once: true });
+    const close = () => updates.close();
+    window.addEventListener('pagehide', close, { once: true });
+    import.meta.hot.dispose(() => {
+        window.removeEventListener('pagehide', close);
+        close();
+    });
 }
