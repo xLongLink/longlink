@@ -33,24 +33,6 @@ class OAuthIdentity:
     avatar: str
 
 
-def login_destination(value: str | None) -> str:
-    """Continue provider login only to first-party MCP approval, never an arbitrary callback.
-
-    Returns:
-        The allowed MCP approval path, or the editor.
-
-    """
-    if (
-        value is not None
-        and value.startswith("/mcp/authorize?")
-        and len(value) <= MAX_LOGIN_DESTINATION_LENGTH
-        and "\r" not in value
-        and "\n" not in value
-    ):
-        return value
-    return "/"
-
-
 def is_configured(provider: OAuthProvider) -> bool:
     """Return whether one OAuth provider has complete runtime credentials.
 

@@ -105,11 +105,11 @@ def create_password_reset_token(user: User) -> str:
     )
 
 
-def create_oauth_state_token(provider: OAuthProvider, state: str, verifier: str, return_to: str = "/") -> str:
+def create_oauth_state_token(provider: OAuthProvider, state: str, verifier: str) -> str:
     """Create browser-only OAuth state bound to one provider and PKCE verifier.
 
     Returns:
-        The expiring OAuth-state JWT containing provider, state, verifier, and first-party continuation.
+        The expiring OAuth-state JWT containing provider, state, and verifier.
 
     """
     # Keep the anti-forgery state and reusable verifier out of browser-accessible storage and redirect URLs.
@@ -118,7 +118,6 @@ def create_oauth_state_token(provider: OAuthProvider, state: str, verifier: str,
             "provider": provider,
             "state": state,
             "verifier": verifier,
-            "return_to": return_to,
             # OAuth proof cannot be reused as a browser session or email token.
             "aud": OAUTH_STATE_AUDIENCE,
             "exp": datetime.now(UTC) + timedelta(seconds=OAUTH_STATE_TOKEN_LIFETIME_SECONDS),
@@ -128,11 +127,11 @@ def create_oauth_state_token(provider: OAuthProvider, state: str, verifier: str,
     )
 
 
-def oauth_state_claims(token: str, provider: OAuthProvider) -> tuple[str, str, str]:
-    """Decode and validate OAuth callback proof and its optional continuation once.
+def oauth_state_claims(token: str, provider: OAuthProvider) -> tuple[str, str]:
+    """Decode and validate OAuth callback proof.
 
     Returns:
-        The callback state, PKCE verifier, and continuation path, defaulting to user Organizations.
+        The callback state and PKCE verifier.
 
     Raises:
         InvalidTokenError: If the JWT, provider binding, state, or PKCE verifier is invalid.
@@ -146,9 +145,7 @@ def oauth_state_claims(token: str, provider: OAuthProvider) -> tuple[str, str, s
         msg = "Invalid OAuth state token claims"
         raise jwt.InvalidTokenError(msg)
 
-    # Older credentials without a navigation hint retain the standard login destination.
-    return_to = data.get("return_to")
-    return state, verifier, return_to if isinstance(return_to, str) else "/"
+    return state, verifier
 
 
 def _password_bound_claims(token: str, *, audience: str, claims_error: str, user_error: str) -> tuple[UUID, str]:

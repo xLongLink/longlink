@@ -47,28 +47,16 @@ export function navigation(
             });
         }
     }
-    const personal = path === '/user/settings';
     groups.push({
         label: 'Personal settings',
         icon: 'settings-gear',
         entries: [
-            {
-                label: 'Account',
-                icon: 'account',
-                href: `/user/settings${scope}`,
-                current: personal && hash !== '#connections'
-            },
+            { label: 'Account', icon: 'account', href: `/user/settings${scope}`, current: path === '/user/settings' },
             {
                 label: 'Organizations',
                 icon: 'organization',
                 href: `/user/organizations${scope}`,
                 current: path === '/user/organizations'
-            },
-            {
-                label: 'Connected apps',
-                icon: 'plug',
-                href: `/user/settings${scope}#connections`,
-                current: personal && hash === '#connections'
             }
         ]
     });

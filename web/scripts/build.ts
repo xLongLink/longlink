@@ -40,7 +40,6 @@ const routes = [
     '/user/settings',
     ...adminPages.map((page) => `/admin/${page.path}`),
     '/login',
-    '/mcp/authorize',
     '/auth/register',
     '/auth/verify-email',
     '/auth/forgot-password',

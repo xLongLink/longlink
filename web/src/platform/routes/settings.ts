@@ -74,59 +74,9 @@ async function organizations({ organizations, signal, refresh }: Page) {
         }`;
 }
 
-async function connections({ signal, refresh }: Page) {
-    const path = '/api/v1/mcp/tokens';
-    const [metadata, tokens, choices] = await Promise.all([
-        read('/.well-known/oauth-protected-resource/api/v1/mcp', schema.zResourceMetadata, signal),
-        read(path, schema.zTokenSummary.array(), signal),
-        read('/api/v1/mcp/solutions', schema.zSolutionChoice.array(), signal)
-    ]);
-    const status = document.createElement('span');
-    status.role = 'status';
-    return html`<h1>Connected apps</h1>
-        <code>${metadata.resource}</code> ${action('Copy MCP server URL', async () => {
-            await navigator.clipboard.writeText(metadata.resource);
-            status.textContent = 'Copied';
-        })}${status}
-        ${!tokens.length ? html`<p>No connected apps.</p>` : null}
-        ${tokens.map((token) => {
-            const endpoint = `${path}/${token.id}`;
-            const disconnect = async () => {
-                if (!confirm(`Revoke ${token.client_name}'s access?`)) return;
-                await api(endpoint, 'DELETE');
-                await refresh();
-            };
-            return html`<section>
-                <h2>${token.client_name}</h2>
-                <p>Expires ${new Date(token.expires_at).toLocaleDateString()}</p>
-                ${form(
-                    html`${token.solution_ids.map(
-                        (id) =>
-                            html` <label
-                                ><input
-                                    type="checkbox"
-                                    name="solution"
-                                    value=${id}
-                                    checked
-                                />${choices.find((choice) => choice.id === id)?.name ?? id}</label
-                            >`
-                    )}`,
-                    async (data) => {
-                        const ids = data.getAll('solution');
-                        if (!ids.length) return await disconnect();
-                        await api(endpoint, 'PATCH', { solution_ids: ids });
-                        await refresh();
-                    },
-                    'Update access'
-                )}
-                ${action('Disconnect', disconnect)}
-            </section>`;
-        })}`;
-}
-
 export async function settings(page: Page) {
     const path = location.pathname.replace(/\/$/, '');
-    if (path === '/user/settings') return location.hash === '#connections' ? await connections(page) : account(page);
+    if (path === '/user/settings') return account(page);
     if (path === '/user/organizations') return await organizations(page);
     const org = path.match(/^\/orgs\/([0-9a-f-]{36})\/settings$/i);
     if (org) return await organization(org[1], page);

@@ -1,4 +1,4 @@
-.PHONY: install apt check format build test up image down clear api mcp stripe tunnel web web-deps sdk-deps sample sdk seed main editor ide ide-deps contract test-contract test-ide test-editor test-browser test-artcraft
+.PHONY: install apt check format build test up image down clear api stripe tunnel web web-deps sdk-deps sample sdk seed main editor ide ide-deps contract test-contract test-ide test-editor test-browser test-artcraft
 
 # Keep user-installed development tools available across separate make invocations.
 export PATH := $(HOME)/.bun/bin:$(HOME)/.local/bin:$(PATH)
@@ -181,10 +181,6 @@ clear:
 api: api/.env
 	cd api && uv run --locked alembic upgrade head
 	cd api && DEV_SERVER=true uv run --locked uvicorn main:app --host 127.0.0.1 --port 8000 --reload
-
-
-mcp:
-	bunx --bun -p @modelcontextprotocol/inspector inspector
 
 
 # Install the pinned Stripe CLI locally and forward card-registration webhooks.

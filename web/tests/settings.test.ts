@@ -76,7 +76,7 @@ it('rejects external return URLs for provider login', async () => {
     // Assert
     await vi.waitFor(() =>
         expect(root.querySelector<HTMLAnchorElement>('a[href*="oauth/github"]')?.href).toBe(
-            'http://localhost/api/v1/auth/oauth/github?return_to=%2F'
+            'http://localhost/api/v1/auth/oauth/github'
         )
     );
 });
@@ -102,40 +102,6 @@ it('prevents an administrator from changing the owner role', async () => {
     expect(owner.textContent).toContain(user.name);
     expect(owner.querySelector('button')).toBeNull();
     expect(member.querySelector('button')).not.toBeNull();
-});
-
-it('deletes a grant when the last checked Solution is removed and confirmed', async () => {
-    // Arrange
-    history.replaceState(null, '', '/user/settings#connections');
-    const path = '/api/v1/mcp/tokens';
-    const context = page();
-    const fetch = vi.fn(async (url: string) => {
-        if (url === path)
-            return Response.json([
-                {
-                    id,
-                    client_id: id,
-                    client_name: 'Client',
-                    expires_at: '2030-01-01T00:00:00Z',
-                    solution_ids: [other],
-                    organization_id: id
-                }
-            ]);
-        if (url.includes('well-known'))
-            return Response.json({ resource: 'https://example.org/', scopes_supported: [], authorization_servers: [] });
-        return Response.json([]);
-    });
-    vi.stubGlobal('fetch', fetch);
-    vi.stubGlobal('confirm', () => true);
-    const root = mount();
-    render(await settings(context), root);
-    // Act
-    const checkbox = root.querySelector('input')!;
-    checkbox.click();
-    checkbox.form!.querySelector('button')!.click();
-    // Assert
-    await vi.waitFor(() => expect(context.refresh).toHaveBeenCalledOnce());
-    expect(fetch).toHaveBeenLastCalledWith(`${path}/${id}`, expect.objectContaining({ method: 'DELETE' }));
 });
 
 it('blocks administration before making a privileged request', async () => {
@@ -238,32 +204,4 @@ it('keeps a rejected account edit and retries it without sending unrelated user 
         '/api/v1/me',
         expect.objectContaining({ method: 'PATCH', body: JSON.stringify({ name: 'New', theme: 'system' }) })
     );
-});
-
-it('drops checked grants when changing organizations in an MCP request', async () => {
-    // Arrange
-    history.replaceState(null, '', '/mcp/authorize');
-    const root = mount();
-    const solutions = [id, other].map((value, index) => ({
-        id: value,
-        name: `Project ${index}`,
-        organization_id: value,
-        organization_name: `Team ${index}`
-    }));
-    vi.stubGlobal('fetch', async () =>
-        Response.json({ client_name: 'Client', redirect_uri: 'https://example.org/', expires_in: 86400, solutions })
-    );
-    render(await auth('/mcp/authorize', new AbortController().signal, true), root);
-    const select = root.querySelector('select')!;
-    select.value = id;
-    select.dispatchEvent(new Event('change'));
-    root.querySelector('input')!.click();
-    expect(root.querySelector('input')!.checked).toBe(true);
-    // Act
-    select.value = other;
-    select.dispatchEvent(new Event('change'));
-    // Assert
-    expect(root.textContent).not.toContain('Project 0');
-    expect(root.querySelector('input')!.value).toBe(other);
-    expect(root.querySelector('input')!.checked).toBe(false);
 });
