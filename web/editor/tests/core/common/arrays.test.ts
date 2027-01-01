@@ -241,48 +241,6 @@ suite('Arrays', () => {
         assert.deepStrictEqual(arrays.top([4, 6, 2, 7, 8, 3, 5, 1], cmp, 3), [1, 2, 3]);
     });
 
-    test('topAsync', async () => {
-        const cmp = (a: number, b: number) => {
-            assert.strictEqual(typeof a, 'number', 'typeof a');
-            assert.strictEqual(typeof b, 'number', 'typeof b');
-            return a - b;
-        };
-
-        await testTopAsync(cmp, 1);
-        return testTopAsync(cmp, 2);
-    });
-
-    async function testTopAsync(cmp: (a: number, b: number) => number, m: number) {
-        {
-            const result = await arrays.topAsync([], cmp, 1, m);
-            assert.deepStrictEqual(result, []);
-        }
-        {
-            const result = await arrays.topAsync([1], cmp, 0, m);
-            assert.deepStrictEqual(result, []);
-        }
-        {
-            const result = await arrays.topAsync([1, 2], cmp, 1, m);
-            assert.deepStrictEqual(result, [1]);
-        }
-        {
-            const result = await arrays.topAsync([2, 1], cmp, 1, m);
-            assert.deepStrictEqual(result, [1]);
-        }
-        {
-            const result = await arrays.topAsync([1, 3, 2], cmp, 2, m);
-            assert.deepStrictEqual(result, [1, 2]);
-        }
-        {
-            const result = await arrays.topAsync([3, 2, 1], cmp, 3, m);
-            assert.deepStrictEqual(result, [1, 2, 3]);
-        }
-        {
-            const result = await arrays.topAsync([4, 6, 2, 7, 8, 3, 5, 1], cmp, 3, m);
-            assert.deepStrictEqual(result, [1, 2, 3]);
-        }
-    }
-
     test('coalesce', () => {
         const a: Array<number | null> = arrays.coalesce([null, 1, null, 2, 3]);
         assert.strictEqual(a.length, 3);

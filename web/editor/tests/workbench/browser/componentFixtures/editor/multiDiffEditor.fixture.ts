@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { Dimension } from '@/vs/base/browser/dom.js';
-import { createTimeout, timeout } from '@/vs/base/common/async.js';
+import { disposableTimeout, timeout } from '@/vs/base/common/async.js';
 import { CancellationToken } from '@/vs/base/common/cancellation.js';
 import { Event, ValueWithChangeEvent } from '@/vs/base/common/event.js';
 import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
@@ -96,9 +96,9 @@ function renderMultiDiffEditorIncrementalUpdate() {
         // At T=900ms: add doc2 and doc3. Their diffs take 800ms (resolve at T=1700ms).
         // The 1s gate means they appear at min(T=1700ms, T=1900ms) = T=1700ms.
         disposableStore.add(
-            createTimeout(900, () => {
+            disposableTimeout(() => {
                 documents.value = [doc1, doc2, doc3];
-            })
+            }, 900)
         );
     };
 }
@@ -153,11 +153,11 @@ function renderMultiDiffEditorDocumentSwap() {
         // C has the same content as B but a different URI.
         // D is a new document.
         disposableStore.add(
-            createTimeout(900, () => {
+            disposableTimeout(() => {
                 const docC = makeDoc(codeB_orig, codeB_mod, 'config-v2.ts');
                 const docD = makeDoc(codeD_orig, codeD_mod, 'server.ts');
                 documents.value = [docA, docC, docD];
-            })
+            }, 900)
         );
 
         disposableStackStore.add(toDisposable(() => widget.setViewModel(undefined)));

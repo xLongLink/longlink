@@ -21,12 +21,6 @@ export interface IStackFrame {
     column: number;
 }
 
-export function isRemoteConsoleLog(obj: unknown): obj is IRemoteConsoleLog {
-    const entry = obj as IRemoteConsoleLog;
-
-    return entry && typeof entry.type === 'string' && typeof entry.severity === 'string';
-}
-
 type ConsoleArgument = string | number | boolean | null | object | undefined;
 export function parse(entry: IRemoteConsoleLog): { args: ConsoleArgument[]; stack?: string } {
     const args: ConsoleArgument[] = [];

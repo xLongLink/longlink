@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { asPromise, AsyncIterableObject } from '@/vs/base/common/async.js';
+import { asPromise, AsyncIterableProducer } from '@/vs/base/common/async.js';
 import { CancellationToken } from '@/vs/base/common/cancellation.js';
 import { CancellationError } from '@/vs/base/common/errors.js';
 import { Disposable } from '@/vs/base/common/lifecycle.js';
@@ -104,7 +104,7 @@ suite('ExternalUriOpenerService', () => {
         externalUriOpenerService.registerExternalOpenerProvider(
             new (class implements IExternalOpenerProvider {
                 getOpeners(_targetUri: URI): AsyncIterable<IExternalUriOpener> {
-                    return AsyncIterableObject.fromArray<IExternalUriOpener>([
+                    return AsyncIterableProducer.fromArray<IExternalUriOpener>([
                         {
                             id: 'disabled-id',
                             label: 'disabled',
@@ -146,7 +146,7 @@ suite('ExternalUriOpenerService', () => {
         externalUriOpenerService.registerExternalOpenerProvider(
             new (class implements IExternalOpenerProvider {
                 getOpeners(_targetUri: URI): AsyncIterable<IExternalUriOpener> {
-                    return AsyncIterableObject.fromArray<IExternalUriOpener>([
+                    return AsyncIterableProducer.fromArray<IExternalUriOpener>([
                         {
                             id: 'other-id',
                             label: 'other',
@@ -211,7 +211,7 @@ suite('ExternalUriOpenerService', () => {
                                         })
                                 });
                             }
-                            return AsyncIterableObject.fromArray(openers);
+                            return AsyncIterableProducer.fromArray(openers);
                         }
                     })()
                 )
@@ -275,7 +275,7 @@ suite('ExternalUriOpenerService', () => {
             externalUriOpenerService.registerExternalOpenerProvider(
                 new (class implements IExternalOpenerProvider {
                     getOpeners(_targetUri: URI): AsyncIterable<IExternalUriOpener> {
-                        return AsyncIterableObject.fromArray<IExternalUriOpener>([
+                        return AsyncIterableProducer.fromArray<IExternalUriOpener>([
                             {
                                 id: 'optional',
                                 label: 'optional',
@@ -315,7 +315,7 @@ suite('ExternalUriOpenerService', () => {
             externalUriOpenerService.registerExternalOpenerProvider(
                 new (class implements IExternalOpenerProvider {
                     getOpeners(_targetUri: URI): AsyncIterable<IExternalUriOpener> {
-                        return AsyncIterableObject.fromArray<IExternalUriOpener>([
+                        return AsyncIterableProducer.fromArray<IExternalUriOpener>([
                             {
                                 id: 'cancelled',
                                 label: 'cancelled',
@@ -376,7 +376,7 @@ suite('ExternalUriOpenerService', () => {
                                     openExternalUri: () => Promise.resolve(true)
                                 });
                             }
-                            return AsyncIterableObject.fromArray(openers);
+                            return AsyncIterableProducer.fromArray(openers);
                         }
                     })()
                 )
@@ -441,7 +441,7 @@ suite('ExternalUriOpenerService', () => {
             externalUriOpenerService.registerExternalOpenerProvider(
                 new (class implements IExternalOpenerProvider {
                     getOpeners(_targetUri: URI): AsyncIterable<IExternalUriOpener> {
-                        return AsyncIterableObject.fromArray<IExternalUriOpener>([
+                        return AsyncIterableProducer.fromArray<IExternalUriOpener>([
                             {
                                 id: 'pr-target-uri',
                                 label: 'Open PR',
@@ -508,7 +508,7 @@ suite('ExternalUriOpenerService', () => {
             externalUriOpenerService.registerExternalOpenerProvider(
                 new (class implements IExternalOpenerProvider {
                     getOpeners(_targetUri: URI): AsyncIterable<IExternalUriOpener> {
-                        return AsyncIterableObject.fromArray<IExternalUriOpener>([
+                        return AsyncIterableProducer.fromArray<IExternalUriOpener>([
                             {
                                 id: 'bad-target-uri',
                                 label: 'Bad Opener',
@@ -538,7 +538,7 @@ suite('ExternalUriOpenerService', () => {
             upperOpenerService.registerExternalOpenerProvider(
                 new (class implements IExternalOpenerProvider {
                     getOpeners(_targetUri: URI): AsyncIterable<IExternalUriOpener> {
-                        return AsyncIterableObject.fromArray<IExternalUriOpener>([
+                        return AsyncIterableProducer.fromArray<IExternalUriOpener>([
                             {
                                 id: 'upper-http-target-uri',
                                 label: 'Upper HTTPS Opener',
@@ -581,7 +581,7 @@ suite('ExternalUriOpenerService', () => {
             externalUriOpenerService.registerExternalOpenerProvider(
                 new (class implements IExternalOpenerProvider {
                     getOpeners(_targetUri: URI): AsyncIterable<IExternalUriOpener> {
-                        return AsyncIterableObject.fromArray<IExternalUriOpener>([
+                        return AsyncIterableProducer.fromArray<IExternalUriOpener>([
                             {
                                 id: 'pr-target-uri',
                                 label: 'Open PR',

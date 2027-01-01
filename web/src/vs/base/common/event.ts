@@ -5,7 +5,6 @@
 
 import { CancelablePromise } from '@/vs/base/common/async.js';
 import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { diffSets } from '@/vs/base/common/collections.js';
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { createSingleCallFunction } from '@/vs/base/common/functional.js';
 import {
@@ -2149,39 +2148,6 @@ class ConstValueWithChangeEvent<T> implements IValueWithChangeEvent<T> {
     public readonly onDidChange: Event<void> = Event.None;
 
     constructor(readonly value: T) {}
-}
-
-/**
- * @param handleItem Is called for each item in the set (but only the first time the item is seen in the set).
- * 	The returned disposable is disposed if the item is no longer in the set.
- */
-export function trackSetChanges<T>(
-    getData: () => ReadonlySet<T>,
-    onDidChangeData: Event<unknown>,
-    handleItem: (d: T) => IDisposable
-): IDisposable {
-    const map = new DisposableMap<T, IDisposable>();
-    let oldData = new Set(getData());
-    for (const d of oldData) {
-        map.set(d, handleItem(d));
-    }
-
-    const store = new DisposableStore();
-    store.add(
-        onDidChangeData(() => {
-            const newData = getData();
-            const diff = diffSets(oldData, newData);
-            for (const r of diff.removed) {
-                map.deleteAndDispose(r);
-            }
-            for (const a of diff.added) {
-                map.set(a, handleItem(a));
-            }
-            oldData = new Set(newData);
-        })
-    );
-    store.add(map);
-    return store;
 }
 
 function addToDisposables(result: IDisposable, disposables: DisposableStore | IDisposable[] | undefined) {

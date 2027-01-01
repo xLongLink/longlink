@@ -4,8 +4,6 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { findFirstIdxMonotonousOrArrLen } from '@/vs/base/common/arraysFind.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { CancellationError } from '@/vs/base/common/errors.js';
 import { ISplice } from '@/vs/base/common/sequence.js';
 
 /**
@@ -324,50 +322,6 @@ export function top<T>(array: ReadonlyArray<T>, compare: (a: T, b: T) => number,
     const result = array.slice(0, n).sort(compare);
     topStep(array, compare, result, n, array.length);
     return result;
-}
-
-/**
- * Asynchronous variant of `top()` allowing for splitting up work in batches between which the event loop can run.
- *
- * Returns the top N elements from the array.
- *
- * Faster than sorting the entire array when the array is a lot larger than N.
- *
- * @param array The unsorted array.
- * @param compare A sort function for the elements.
- * @param n The number of elements to return.
- * @param batch The number of elements to examine before yielding to the event loop.
- * @return The first n elements from array when sorted with compare.
- */
-export function topAsync<T>(
-    array: T[],
-    compare: (a: T, b: T) => number,
-    n: number,
-    batch: number,
-    token?: CancellationToken
-): Promise<T[]> {
-    if (n === 0) {
-        return Promise.resolve([]);
-    }
-
-    return new Promise((resolve, reject) => {
-        (async () => {
-            const o = array.length;
-            const result = array.slice(0, n).sort(compare);
-            for (let i = n, m = Math.min(n + batch, o); i < o; i = m, m = Math.min(m + batch, o)) {
-                if (i > n) {
-                    await new Promise((resolve) => {
-                        setTimeout(resolve);
-                    }); // any other delay function would starve I/O
-                }
-                if (token && token.isCancellationRequested) {
-                    throw new CancellationError();
-                }
-                topStep(array, compare, result, i, m);
-            }
-            return result;
-        })().then(resolve, reject);
-    });
 }
 
 function topStep<T>(array: ReadonlyArray<T>, compare: (a: T, b: T) => number, result: T[], i: number, m: number): void {
@@ -977,24 +931,6 @@ export class Permutation {
         }
         return new Permutation(inverseIndexMap);
     }
-}
-
-/**
- * Asynchronous variant of `Array.find()`, returning the first element in
- * the array for which the predicate returns true.
- *
- * This implementation does not bail early and waits for all promises to
- * resolve before returning.
- */
-export async function findAsync<T>(
-    array: readonly T[],
-    predicate: (element: T, index: number) => Promise<boolean>
-): Promise<T | undefined> {
-    const results = await Promise.all(
-        array.map(async (element, index) => ({ element, ok: await predicate(element, index) }))
-    );
-
-    return results.find((r) => r.ok)?.element;
 }
 
 export function sum(array: readonly number[]): number {

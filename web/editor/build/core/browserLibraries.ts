@@ -15,7 +15,8 @@ const browserLibraries = [
     'vs/base/common/marked/marked',
     'vs/base/common/semver/semver',
     'vs/base/common/jsonc-parser',
-    'vs/base/common/webLanguages'
+    'vs/base/common/webLanguages',
+    'vs/base/common/zod'
 ];
 
 export async function buildBrowserLibraries() {

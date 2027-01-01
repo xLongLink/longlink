@@ -83,3 +83,4 @@ TEMP
 /web/src/vs/base/common/jsonc-parser.js
 /web/src/vs/base/common/monacoCore.js
 /web/src/vs/base/common/webLanguages.js
+/web/src/vs/base/common/zod.js

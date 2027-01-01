@@ -144,37 +144,6 @@ export function truncateMiddle(value: string, maxLength: number, suffix = Ellips
 }
 
 /**
- * Truncates each line of the value that is longer than `maxLineLength` characters, keeping
- * the line breaks. Returns the value itself when no line exceeds the limit.
- */
-export function truncateLongLines(value: string, maxLineLength: number, suffix = Ellipsis): string {
-    if (value.length <= maxLineLength) {
-        return value;
-    }
-    let result: string | undefined;
-    let copiedUpTo = 0;
-    let lineStart = 0;
-    while (lineStart < value.length) {
-        let lineEnd = value.indexOf('\n', lineStart);
-        if (lineEnd === -1) {
-            lineEnd = value.length;
-        }
-        // The CR of a CRLF line break is not part of the line.
-        const contentEnd =
-            lineEnd > lineStart && lineEnd < value.length && value[lineEnd - 1] === '\r' ? lineEnd - 1 : lineEnd;
-        if (contentEnd - lineStart > maxLineLength) {
-            result =
-                (result ?? '') +
-                value.substring(copiedUpTo, lineStart) +
-                truncate(value.substring(lineStart, contentEnd), maxLineLength, suffix);
-            copiedUpTo = contentEnd;
-        }
-        lineStart = lineEnd + 1;
-    }
-    return result === undefined ? value : result + value.substring(copiedUpTo);
-}
-
-/**
  * Removes all occurrences of needle from the beginning and end of haystack.
  * @param haystack string to trim
  * @param needle the thing to trim (default is a blank)
@@ -304,23 +273,6 @@ export function splitLines(str: string): string[] {
     return str.split(/\r\n|\r|\n/);
 }
 
-export function splitLinesIncludeSeparators(str: string): string[] {
-    const linesWithSeparators: string[] = [];
-    const splitLinesAndSeparators = str.split(/(\r\n|\r|\n)/);
-    for (let i = 0; i < Math.ceil(splitLinesAndSeparators.length / 2); i++) {
-        linesWithSeparators.push(splitLinesAndSeparators[2 * i] + (splitLinesAndSeparators[2 * i + 1] ?? ''));
-    }
-    return linesWithSeparators;
-}
-
-export function indexOfPattern(str: string, re: RegExp) {
-    const match = re.exec(str);
-    if (match) {
-        return match.index;
-    }
-    return -1;
-}
-
 /**
  * Returns first index of the string that is not whitespace.
  * If string is empty or contains only whitespaces, returns -1
@@ -361,41 +313,6 @@ export function lastNonWhitespaceIndex(str: string, startIndex: number = str.len
         }
     }
     return -1;
-}
-
-export function getIndentationLength(str: string): number {
-    const idx = firstNonWhitespaceIndex(str);
-    if (idx === -1) {
-        return str.length;
-    }
-    return idx;
-}
-
-/**
- * Function that works identically to String.prototype.replace, except, the
- * replace function is allowed to be async and return a Promise.
- */
-export function replaceAsync(
-    str: string,
-    search: RegExp,
-    replacer: (match: string, ...args: unknown[]) => Promise<string>
-): Promise<string> {
-    const parts: (string | Promise<string>)[] = [];
-
-    let last = 0;
-    for (const match of str.matchAll(search)) {
-        parts.push(str.slice(last, match.index));
-        if (match.index === undefined) {
-            throw new Error('match.index should be defined');
-        }
-
-        last = match.index + match[0].length;
-        parts.push(replacer(match[0], ...match.slice(1), match.index, str, match.groups));
-    }
-
-    parts.push(str.slice(last));
-
-    return Promise.all(parts.map((value) => Promise.resolve(value))).then((p) => p.join(''));
 }
 
 export function compare(a: string, b: string): number {
@@ -653,16 +570,6 @@ export function containsUnusualLineTerminators(str: string): boolean {
     return UNUSUAL_LINE_TERMINATORS.test(str);
 }
 
-/**
- * Replaces control, format (such as bidirectional overrides and zero-width
- * characters) and line or paragraph separator characters with visible
- * `\u{…}` escapes, so displayed text cannot hide characters, break a line,
- * or reorder how it reads.
- */
-export function escapeControlAndFormatCharacters(str: string): string {
-    return str.replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, (character) => `\\u{${character.codePointAt(0)?.toString(16)}}`);
-}
-
 export function isFullWidthCharacter(charCode: number): boolean {
     // Do a cheap trick to better support wrapping of wide characters, treat them as 2 columns
     // http://jrgraphix.net/research/unicode_blocks.php
@@ -761,53 +668,6 @@ export function lcut(text: string, n: number, prefix = ''): string {
     }
 
     return prefix + trimmed.substring(i).trimStart();
-}
-
-/**
- * Given a string and a max length returns a shortened version keeping the beginning.
- * Shortening happens at favorable positions - such as whitespace or punctuation characters.
- * Trailing whitespace is always trimmed.
- */
-export function rcut(text: string, n: number, suffix = ''): string {
-    const trimmed = text.trimEnd();
-
-    if (trimmed.length <= n) {
-        return trimmed;
-    }
-
-    const re = /\b/g;
-    let lastGoodBreak = 0;
-    let foundBoundaryAfterN = false;
-    while (re.test(trimmed)) {
-        if (re.lastIndex > n) {
-            foundBoundaryAfterN = true;
-            break;
-        }
-        lastGoodBreak = re.lastIndex;
-        re.lastIndex += 1;
-    }
-
-    // If no boundary was found after n, return the full trimmed string
-    // (there's no good place to cut)
-    if (!foundBoundaryAfterN) {
-        return trimmed;
-    }
-
-    // If the only boundary <= n is at position 0 (start of string),
-    // cutting there gives empty string, so just return the suffix
-    if (lastGoodBreak === 0) {
-        return suffix;
-    }
-
-    const result = trimmed.substring(0, lastGoodBreak).trimEnd();
-
-    // If trimEnd removed more than half of what we cut (meaning we cut
-    // mostly through whitespace), return the full string instead
-    if (result.length < lastGoodBreak / 2) {
-        return trimmed;
-    }
-
-    return result + suffix;
 }
 
 // Defacto standard: https://invisible-island.net/xterm/ctlseqs/ctlseqs.html
@@ -926,10 +786,6 @@ export function containsUppercaseCharacter(target: string, ignoreEscapedChars = 
     }
 
     return target.toLowerCase() !== target;
-}
-
-export function uppercaseFirstLetter(str: string): string {
-    return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
 export function getNLines(str: string, n = 1): string {
