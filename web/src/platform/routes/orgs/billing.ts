@@ -22,7 +22,6 @@ function capacity(base: string, usage: OrganizationUsage, owner: boolean, page: 
         page.signal.addEventListener('abort', () => clearTimeout(timer), { once: true });
     }
     return html`<h1>Usage</h1>
-        <a href="/pricing/" target="_blank">See prices</a>
         ${usage.status === 'creating' ? html`<p role="status">Applying capacity changes…</p>` : null}
         ${usage.status === 'failed' ? html`<p role="alert">Capacity update failed.</p>` : null}
         ${Object.entries(sections).map(([key, { title, fields }]) => {

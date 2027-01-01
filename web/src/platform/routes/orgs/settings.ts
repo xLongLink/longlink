@@ -16,7 +16,7 @@ export async function organization(id: string, page: Page) {
     const panel = settingsPanel(location.hash);
     const owner = role === 'owner';
     const maintain = canMaintain(role);
-    const leave = () => navigate('/editor/user/organizations');
+    const leave = () => navigate('/user/organizations');
     const roles = assignableRoleSchema.options;
     if (panel === 'general')
         return html`<h1>General</h1>

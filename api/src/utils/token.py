@@ -105,7 +105,7 @@ def create_password_reset_token(user: User) -> str:
     )
 
 
-def create_oauth_state_token(provider: OAuthProvider, state: str, verifier: str, return_to: str = "/editor/") -> str:
+def create_oauth_state_token(provider: OAuthProvider, state: str, verifier: str, return_to: str = "/") -> str:
     """Create browser-only OAuth state bound to one provider and PKCE verifier.
 
     Returns:
@@ -148,7 +148,7 @@ def oauth_state_claims(token: str, provider: OAuthProvider) -> tuple[str, str, s
 
     # Older credentials without a navigation hint retain the standard login destination.
     return_to = data.get("return_to")
-    return state, verifier, return_to if isinstance(return_to, str) else "/editor/"
+    return state, verifier, return_to if isinstance(return_to, str) else "/"
 
 
 def _password_bound_claims(token: str, *, audience: str, claims_error: str, user_error: str) -> tuple[UUID, str]:

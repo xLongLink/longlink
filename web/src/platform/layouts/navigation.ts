@@ -3,7 +3,7 @@ import { organizationGroups, settingsPanel } from '@/platform/routes/orgs/naviga
 import type { NavigationGroup } from '@/session';
 
 export function editorsPath(id: string) {
-    return `/editor/?organization=${encodeURIComponent(id)}`;
+    return `/?organization=${encodeURIComponent(id)}`;
 }
 
 export function navigation(
@@ -13,7 +13,7 @@ export function navigation(
 ) {
     const { pathname, search, hash } = location;
     const path = pathname.replace(/\/$/, '');
-    const home = path === '/editor';
+    const home = pathname === '/';
     const scope = `?organization=${encodeURIComponent(id)}`;
     const groups: NavigationGroup[] = [
         {
@@ -30,9 +30,9 @@ export function navigation(
             ]
         }
     ];
-    if (!user) return groups;
+    if (!user) return [];
     if (id) {
-        const base = `/editor/orgs/${encodeURIComponent(id)}/settings`;
+        const base = `/orgs/${encodeURIComponent(id)}/settings`;
         const panel = path === base ? settingsPanel(hash) : undefined;
         for (const group of organizationGroups) {
             groups.push({
@@ -47,7 +47,7 @@ export function navigation(
             });
         }
     }
-    const personal = path === '/editor/user/settings';
+    const personal = path === '/user/settings';
     groups.push({
         label: 'Personal settings',
         icon: 'settings-gear',
@@ -55,19 +55,19 @@ export function navigation(
             {
                 label: 'Account',
                 icon: 'account',
-                href: `/editor/user/settings${scope}`,
+                href: `/user/settings${scope}`,
                 current: personal && hash !== '#connections'
             },
             {
                 label: 'Organizations',
                 icon: 'organization',
-                href: `/editor/user/organizations${scope}`,
-                current: path === '/editor/user/organizations'
+                href: `/user/organizations${scope}`,
+                current: path === '/user/organizations'
             },
             {
                 label: 'Connected apps',
                 icon: 'plug',
-                href: `/editor/user/settings${scope}#connections`,
+                href: `/user/settings${scope}#connections`,
                 current: personal && hash === '#connections'
             }
         ]
@@ -79,8 +79,8 @@ export function navigation(
             entries: adminPages.map(({ path: page, label, icon }) => ({
                 label,
                 icon,
-                href: `/editor/admin/${page}${scope}`,
-                current: path === `/editor/admin/${page}`
+                href: `/admin/${page}${scope}`,
+                current: path === `/admin/${page}`
             }))
         });
     return groups;

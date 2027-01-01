@@ -274,36 +274,42 @@ def test_static_sitemap_lists_public_pages() -> None:
     # Assert
     assert response.status_code == HTTPStatus.OK
     assert "xml" in response.headers["content-type"]
-    assert "/pricing/</loc>" in response.text
+    assert "https://www.longlink.dev/</loc>" in response.text
+    assert "/editor/" not in response.text
+    assert "/pricing/" not in response.text
     assert "/explore/" not in response.text
     assert "/solutions/" not in response.text
     assert "/docs/" not in response.text
     assert "/ch/" not in response.text
 
 
-def test_static_web_bundle_serves_root() -> None:
-    """Serve the built API web bundle at the root path."""
-    response = TestClient(main.app).get("/")
-
-    assert response.status_code == HTTPStatus.OK
-    assert "text/html" in response.headers["content-type"]
-    assert 'href="/editor/"' in response.text
-    assert "<script" not in response.text
-
-
-def test_editor_loads_from_its_own_directory() -> None:
-    """Resolve editor resources relative to the canonical editor URL."""
+@pytest.mark.parametrize("path", ["/", "/index.html"])
+def test_root_opens_editor_without_login(path: str) -> None:
+    """Send visitors directly to the editor while retaining the query string."""
     # Arrange
     client = TestClient(main.app)
 
     # Act
-    page = client.get("/editor?organization=example")
-    workbench = client.get(page.url.join("out/vs/workbench/workbench.web.main.internal.js"))
+    response = client.get(f"{path}?organization=example")
+
+    # Assert
+    assert response.status_code == HTTPStatus.OK
+    assert response.url.path == "/"
+    assert response.url.params["organization"] == "example"
+
+
+def test_editor_loads_without_redirect() -> None:
+    """Serve the editor at the root and its workbench assets separately."""
+    # Arrange
+    client = TestClient(main.app)
+
+    # Act
+    page = client.get("/", follow_redirects=False)
+    workbench = client.get("/editor/out/vs/workbench/workbench.web.main.internal.js")
 
     # Assert
     assert page.status_code == HTTPStatus.OK
-    assert page.url.path == "/editor/"
-    assert page.url.params["organization"] == "example"
+    assert 'id="root"' in page.text
     assert workbench.status_code == HTTPStatus.OK
     assert "javascript" in workbench.headers["content-type"]
 
@@ -340,13 +346,15 @@ def test_missing_asset_is_not_cached() -> None:
     [
         ("/auth/register", 200),
         ("/docs", 404),
+        ("/pricing", 404),
+        ("/pricing/", 404),
         ("/docs/api", 404),
         ("/docs/sdk/views/", 404),
         ("/favicon.ico", 200),
         ("/solutions", 404),
         ("/editor/admin/solutions", 404),
         ("/editor/orgs/acme/solutions/orders", 404),
-        ("/editor/orgs/acme/settings", 200),
+        ("/orgs/acme/settings", 200),
         ("/explore/companies", 404),
         ("/ch", 404),
         ("/ch/example", 404),

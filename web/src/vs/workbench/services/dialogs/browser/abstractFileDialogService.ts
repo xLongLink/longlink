@@ -44,7 +44,7 @@ import {
 import { IWorkspacesService } from '@/vs/platform/workspaces/common/workspaces.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
 import { IHistoryService } from '@/vs/workbench/services/history/common/history.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
@@ -59,8 +59,8 @@ export abstract class AbstractFileDialogService implements IFileDialogService {
         @IWorkspaceContextService
         protected readonly contextService: IWorkspaceContextService,
         @IHistoryService protected readonly historyService: IHistoryService,
-        @IWorkbenchEnvironmentService
-        protected readonly environmentService: IWorkbenchEnvironmentService,
+        @IBrowserWorkbenchEnvironmentService
+        protected readonly environmentService: IBrowserWorkbenchEnvironmentService,
         @IInstantiationService
         protected readonly instantiationService: IInstantiationService,
         @IConfigurationService

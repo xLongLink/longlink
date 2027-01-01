@@ -4,6 +4,7 @@ interface EditorEntry {
     origin: string;
     name: string;
     online?: boolean;
+    copy?: () => Promise<void>;
 }
 
 export interface LauncherModel {
@@ -23,18 +24,21 @@ class WorkspaceLauncher extends LitElement {
         return this;
     }
 
-    private editor({ origin, name, online }: EditorEntry) {
+    private editor({ origin, name, online, copy }: EditorEntry) {
         return html`
-            <button
-                class="flex cursor-pointer flex-wrap items-center gap-3 border-b p-3 text-left hover:bg-muted"
-                @click=${() => this.model.select(origin)}
-            >
-                <i aria-hidden="true" class="codicon codicon-folder"></i>
-                <span class="min-w-0 flex-1 truncate">${name}</span>
-                <span class="truncate text-xs text-muted-foreground">
-                    ${new URL(origin).host} · ${online ? 'Connected' : 'Offline'}
-                </span>
-            </button>
+            <div class="flex flex-wrap items-center gap-2 border-b">
+                <button
+                    class="flex min-w-0 flex-1 cursor-pointer flex-wrap items-center gap-3 p-3 text-left hover:bg-muted"
+                    @click=${() => this.model.select(origin)}
+                >
+                    <i aria-hidden="true" class="codicon codicon-folder"></i>
+                    <span class="min-w-0 flex-1 truncate">${name}</span>
+                    <span class="truncate text-xs text-muted-foreground">
+                        ${new URL(origin).host} · ${online ? 'Connected' : 'Offline'}
+                    </span>
+                </button>
+                ${copy ? html`<button class="cursor-pointer p-3 text-primary hover:bg-muted" @click=${copy}>Copy draft to project</button>` : null}
+            </div>
         `;
     }
 

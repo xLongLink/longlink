@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// @vitest-environment-options {"url":"http://localhost/editor/"}
+// @vitest-environment-options {"url":"http://localhost/"}
 import { render } from 'lit';
 import { afterEach, expect, it, vi } from 'vitest';
 
@@ -76,14 +76,14 @@ it('rejects external return URLs for provider login', async () => {
     // Assert
     await vi.waitFor(() =>
         expect(root.querySelector<HTMLAnchorElement>('a[href*="oauth/github"]')?.href).toBe(
-            'http://localhost/api/v1/auth/oauth/github?return_to=%2Feditor%2F'
+            'http://localhost/api/v1/auth/oauth/github?return_to=%2F'
         )
     );
 });
 
 it('prevents an administrator from changing the owner role', async () => {
     // Arrange
-    history.replaceState(null, '', `/editor/orgs/${id}/settings#members`);
+    history.replaceState(null, '', `/orgs/${id}/settings#members`);
     vi.stubGlobal('fetch', async (path: string) =>
         Response.json(
             path === base
@@ -106,7 +106,7 @@ it('prevents an administrator from changing the owner role', async () => {
 
 it('deletes a grant when the last checked Solution is removed and confirmed', async () => {
     // Arrange
-    history.replaceState(null, '', '/editor/user/settings#connections');
+    history.replaceState(null, '', '/user/settings#connections');
     const path = '/api/v1/mcp/tokens';
     const context = page();
     const fetch = vi.fn(async (url: string) => {
@@ -140,7 +140,7 @@ it('deletes a grant when the last checked Solution is removed and confirmed', as
 
 it('blocks administration before making a privileged request', async () => {
     // Arrange
-    history.replaceState(null, '', '/editor/admin/users');
+    history.replaceState(null, '', '/admin/users');
     const fetch = vi.fn();
     vi.stubGlobal('fetch', fetch);
     const root = mount();
@@ -153,7 +153,7 @@ it('blocks administration before making a privileged request', async () => {
 
 it('edits compute capacity in display units while preserving database and storage allocations', async () => {
     // Arrange
-    history.replaceState(null, '', `/editor/orgs/${id}/settings#usage`);
+    history.replaceState(null, '', `/orgs/${id}/settings#usage`);
     const allocation = {
         compute_cpu_millicores: 500,
         compute_ram_bytes: 536870912,
@@ -199,7 +199,7 @@ it.each(['invoices', 'payment-methods'])(
     'keeps %s records private when membership has been downgraded',
     async (panel) => {
         // Arrange
-        history.replaceState(null, '', `/editor/orgs/${id}/settings#${panel}`);
+        history.replaceState(null, '', `/orgs/${id}/settings#${panel}`);
         const fetch = vi.fn(() => Response.json({ organization, role: 'read' }));
         vi.stubGlobal('fetch', fetch);
         const root = mount();
@@ -214,7 +214,7 @@ it.each(['invoices', 'payment-methods'])(
 
 it('keeps a rejected account edit and retries it without sending unrelated user data', async () => {
     // Arrange
-    history.replaceState(null, '', '/editor/user/settings');
+    history.replaceState(null, '', '/user/settings');
     const context = page();
     const root = mount();
     const fetch = vi

@@ -1,3 +1,0 @@
-# MCP
-
-Coming Soon

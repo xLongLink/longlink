@@ -230,6 +230,6 @@ process.on('SIGINT', stop);
 scheduleShutdown();
 console.log(`VSWork API ${server.url}`);
 if (!Bun.env.VSWORK_TOKEN) {
-    console.log(`Open ${origin}/editor/ and choose Connect to Server.`);
+    console.log(`Open ${origin}/ and choose Connect to Server.`);
     console.log(`Session token: ${token}`);
 }

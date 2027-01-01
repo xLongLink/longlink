@@ -12,13 +12,15 @@ const password = html`<label
 /></label>`;
 const login = html`<a href="/login">Sign in</a>`;
 
-async function providers(destination: string, signal: AbortSignal) {
+async function providers(destination: string, signal: AbortSignal, target: string) {
     const available = await read(`${base}/oauth`, schema.zOAuthAvailability, signal);
     return (['github', 'google'] as const)
         .filter((key) => available[key])
         .map(
             (key) =>
-                html` <a href=${`${apiOrigin}${base}/oauth/${key}?${new URLSearchParams({ return_to: destination })}`}
+                html` <a
+                    target=${target}
+                    href=${`${apiOrigin}${base}/oauth/${key}?${new URLSearchParams({ return_to: destination })}`}
                     >Continue with ${key === 'github' ? 'GitHub' : 'Google'}</a
                 >`
         );
@@ -61,7 +63,7 @@ async function verification(register: boolean, signal: AbortSignal) {
                     Object.fromEntries(data),
                     signal
                 );
-                location.replace(register ? '/editor/' : '/login');
+                location.replace(register ? '/' : '/login');
             },
             register ? 'Create account' : 'Reset password'
         )}${login}`;
@@ -121,7 +123,7 @@ async function consent(params: URLSearchParams, signal: AbortSignal) {
         )}`;
 }
 
-export async function auth(path: string, signal: AbortSignal, signedIn: boolean) {
+export async function auth(path: string, signal: AbortSignal, signedIn: boolean, complete?: () => Promise<void>) {
     const params = new URLSearchParams(location.search);
     if (path === '/mcp/authorize') {
         if (signedIn) return await consent(params, signal);
@@ -152,8 +154,9 @@ export async function auth(path: string, signal: AbortSignal, signedIn: boolean)
     if (path !== '/login')
         return html`<h1>Page not found</h1>
             <a href="/">Home</a>`;
-    const requested = params.get('return_to');
-    const destination = requested?.startsWith('/mcp/authorize?') ? requested : '/editor/';
+    const target = complete ? '_blank' : '_self';
+    const requested = complete ? null : params.get('return_to');
+    const destination = requested?.startsWith('/mcp/authorize?') ? requested : '/';
     if (signedIn) {
         location.replace(destination);
         return;
@@ -171,10 +174,12 @@ export async function auth(path: string, signal: AbortSignal, signedIn: boolean)
                 /></label>`,
             async (data) => {
                 await api(`${base}/password/login`, 'POST', Object.fromEntries(data), signal);
+                if (complete) return await complete();
                 location.replace(destination);
             },
             'Sign in'
         )}
-        ${until(providers(destination, signal).catch(() => null))}
-        <a href="/auth/forgot-password">Forgot password?</a><a href="/auth/register">Create account</a>`;
+        ${until(providers(destination, signal, target).catch(() => null))}
+        <a target=${target} href="/auth/forgot-password">Forgot password?</a
+        ><a target=${target} href="/auth/register">Create account</a>`;
 }

@@ -160,9 +160,11 @@ export class BrowserWorkspacesService extends Disposable implements IWorkspacesS
 
         for (const recent of recents) {
             if (isRecentFile(recent)) {
+                if (recent.fileUri.scheme === Schemas.tmp) continue;
                 this.doRemoveRecentlyOpened(recentlyOpened, [recent.fileUri]);
                 recentlyOpened.files.unshift(recent);
             } else if (isRecentFolder(recent)) {
+                if (recent.folderUri.scheme === Schemas.tmp) continue;
                 this.doRemoveRecentlyOpened(recentlyOpened, [recent.folderUri]);
                 recentlyOpened.workspaces.unshift(recent);
             } else {

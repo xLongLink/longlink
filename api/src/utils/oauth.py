@@ -48,7 +48,7 @@ def login_destination(value: str | None) -> str:
         and "\n" not in value
     ):
         return value
-    return "/editor/"
+    return "/"
 
 
 def is_configured(provider: OAuthProvider) -> bool:

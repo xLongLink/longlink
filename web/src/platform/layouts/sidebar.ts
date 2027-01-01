@@ -11,6 +11,7 @@ export interface SidebarModel {
     user?: { name: string; email: string; avatar: string } | null;
     navigate(href: string): void;
     create(): void;
+    signIn(): void;
     signOut(): Promise<void>;
 }
 
@@ -41,7 +42,7 @@ class EditorSidebar extends LitElement {
         if (value === 'create') return this.model.create();
         this.model.navigate(
             value === 'manage'
-                ? `/editor/user/organizations?organization=${encodeURIComponent(this.model.id)}`
+                ? `/user/organizations?organization=${encodeURIComponent(this.model.id)}`
                 : editorsPath(value)
         );
     }
@@ -123,9 +124,9 @@ class EditorSidebar extends LitElement {
     private profile() {
         const { user, groups } = this.model;
         if (!user)
-            return html`<a aria-label="Sign in" title="Sign in" href="/login"
-                ><i aria-hidden="true" class="codicon codicon-account"></i
-            ></a>`;
+            return html`<button aria-label="Sign in" title="Sign in" @click=${this.model.signIn}>
+                <i aria-hidden="true" class="codicon codicon-account"></i>
+            </button>`;
         return html`
             <button title=${user.name} aria-label="Account" popovertarget="editor-account">
                 ${this.avatar(user.name, user.avatar)}
@@ -138,9 +139,6 @@ class EditorSidebar extends LitElement {
                 ${groups
                     .filter((group) => group.label === 'Personal settings' || group.label === 'Administration')
                     .map((group) => html`<div class="mb-1 border-b pb-1">${this.links(group)}</div>`)}
-                <a href="https://github.com/xLongLink/longlink/tree/main/docs" target="_blank" rel="noopener noreferrer"
-                    ><i aria-hidden="true" class="codicon codicon-book"></i>Documentation</a
-                >
                 ${this.logout === 'failed' ? html`<p role="alert" class="px-3 text-destructive">Sign out failed. Please try again.</p>` : nothing}
                 <button ?disabled=${this.logout === 'pending'} @click=${this.signOut}>
                     <i aria-hidden="true" class="codicon codicon-sign-out"></i>

@@ -62,7 +62,7 @@ export async function administration({ path, label }: { path: keyof typeof listi
                                         <dd>${String(value)}</dd>`
                             )}
                     </dl>
-                    ${path === 'organizations' ? html`<a href=${`/editor/orgs/${row.id}/settings`}>Settings</a>` : null}
+                    ${path === 'organizations' ? html`<a href=${`/orgs/${row.id}/settings`}>Settings</a>` : null}
                     ${
                         path === 'organizations' || path === 'compute'
                             ? action(
