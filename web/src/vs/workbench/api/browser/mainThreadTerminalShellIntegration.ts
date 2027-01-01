@@ -114,7 +114,6 @@ export class MainThreadTerminalShellIntegration extends Disposable implements Ma
                 const instanceId = e.instance.instanceId;
                 this._proxy.$shellExecutionStart(
                     instanceId,
-                    instanceSupportsExecuteCommandApi(e.instance),
                     e.data.command,
                     convertToExtHostCommandLineConfidence(e.data),
                     e.data.isTrusted,
@@ -183,7 +182,7 @@ export class MainThreadTerminalShellIntegration extends Disposable implements Ma
                 .activateByEvent(`onTerminalShellIntegration:${instance.shellType}`)
                 ?.catch(onUnexpectedError);
         }
-        this._proxy.$shellIntegrationChange(instance.instanceId, instanceSupportsExecuteCommandApi(instance));
+        this._proxy.$shellIntegrationChange(instance.instanceId);
         const cwdDetection = instance.capabilities.get(TerminalCapability.CwdDetection);
         if (cwdDetection) {
             this._proxy.$cwdChange(instance.instanceId, cwdDetection.getCwd());
@@ -201,8 +200,4 @@ function convertToExtHostCommandLineConfidence(command: ITerminalCommand): Termi
         default:
             return TerminalShellExecutionCommandLineConfidence.Low;
     }
-}
-
-function instanceSupportsExecuteCommandApi(instance: ITerminalInstance): boolean {
-    return instance.shellLaunchConfig.type !== 'Task';
 }

@@ -236,7 +236,7 @@
           "type": "object", "additionalProperties": false, "required": ["configuration"],
           "properties": {
             "configuration": {
-              "type": "object", "propertyNames": { "enum": ["settings","tasks","launch","mcp"] },
+              "type": "object", "propertyNames": { "enum": ["settings","launch","mcp"] },
               "additionalProperties": {
                 "type": "object", "additionalProperties": false, "required": ["revision","values"],
                 "properties": {

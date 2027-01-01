@@ -456,11 +456,12 @@ test('folder configuration reads JSONC together, skips symlinks and preserves di
     const text = '\uFEFF{ // folder override\n "editor.tabSize": 8, }';
     writeFileSync(join(folder, 'settings.json'), text);
     writeFileSync(join(folder, 'tasks.json'), '{"tasks":[{"label":"test"}]}');
+    writeFileSync(join(folder, 'mcp.json'), '{"servers":{}}');
     symlinkSync('settings.json', join(folder, 'launch.json'));
     const revision = (await file('.vscode/settings.json')).headers.get('etag')!.slice(1, -1);
     expect(await send(ws, request)).toEqual({ configuration: {
         settings: { values: { 'editor.tabSize': 8 }, revision },
-        tasks: { values: { tasks: [{ label: 'test' }] }, revision: expect.any(String) }
+        mcp: { values: { servers: {} }, revision: expect.any(String) }
     } });
     expect(await send(ws, { ...request, path: '../.vscode' })).toHaveProperty('error');
 });

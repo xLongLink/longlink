@@ -33,13 +33,11 @@ export class WorkspaceConfigurationModelParser extends ConfigurationModelParser 
     private _transient: boolean = false;
     private _settingsModelParser: ConfigurationModelParser;
     private _launchModel: ConfigurationModel;
-    private _tasksModel: ConfigurationModel;
 
     constructor(name: string, logService: ILogService) {
         super(name, logService);
         this._settingsModelParser = new ConfigurationModelParser(name, logService);
         this._launchModel = ConfigurationModel.createEmptyModel(logService);
-        this._tasksModel = ConfigurationModel.createEmptyModel(logService);
     }
 
     get folders(): IStoredWorkspaceFolder[] {
@@ -58,10 +56,6 @@ export class WorkspaceConfigurationModelParser extends ConfigurationModelParser 
         return this._launchModel;
     }
 
-    get tasksModel(): ConfigurationModel {
-        return this._tasksModel;
-    }
-
     reparseWorkspaceSettings(configurationParseOptions: ConfigurationParseOptions): void {
         this._settingsModelParser.reparse(configurationParseOptions);
     }
@@ -78,7 +72,6 @@ export class WorkspaceConfigurationModelParser extends ConfigurationModelParser 
         this._transient = isBoolean(raw.transient) && raw.transient;
         this._settingsModelParser.parseRaw(raw.settings as IStringDictionary<unknown>, configurationParseOptions);
         this._launchModel = this.createConfigurationModelFrom(raw, 'launch');
-        this._tasksModel = this.createConfigurationModelFrom(raw, 'tasks');
         return super.doParseRaw(raw, configurationParseOptions);
     }
 

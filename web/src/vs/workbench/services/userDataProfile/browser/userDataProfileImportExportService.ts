@@ -62,14 +62,12 @@ import {
 } from '@/vs/workbench/services/userDataProfile/browser/globalStateResource.js';
 import { KeybindingsResource, KeybindingsResourceTreeItem } from '@/vs/workbench/services/userDataProfile/browser/keybindingsResource.js';
 import { SettingsResource, SettingsResourceTreeItem } from '@/vs/workbench/services/userDataProfile/browser/settingsResource.js';
-import { TasksResource, TasksResourceTreeItem } from '@/vs/workbench/services/userDataProfile/browser/tasksResource.js';
 
 interface IUserDataProfileTemplate {
     readonly name: string;
     readonly icon?: string;
     readonly settings?: string;
     readonly keybindings?: string;
-    readonly tasks?: string;
     readonly globalState?: string;
 }
 
@@ -261,10 +259,6 @@ export class UserDataProfileImportExportService extends Disposable implements IU
         if (token.isCancellationRequested) {
             return;
         }
-        if (profileTemplate.tasks && (options.resourceTypeFlags?.tasks ?? true) && !profile.useDefaultFlags?.tasks) {
-            reportProgress(localize('create tasks', 'Creating Tasks...'));
-            await this.instantiationService.createInstance(TasksResource).apply(profileTemplate.tasks, profile);
-        }
         if (token.isCancellationRequested) {
             return;
         }
@@ -403,10 +397,6 @@ export class UserDataProfileImportExportService extends Disposable implements IU
 
         if (options?.resourceTypeFlags?.keybindings === false) {
             profileTemplate.keybindings = undefined;
-        }
-
-        if (options?.resourceTypeFlags?.tasks === false) {
-            profileTemplate.tasks = undefined;
         }
 
         if (options?.resourceTypeFlags?.globalState === false) {
@@ -647,7 +637,6 @@ abstract class UserDataProfileImportExportState extends Disposable implements IT
         const roots = await this.getRoots();
         let settings: string | undefined;
         let keybindings: string | undefined;
-        let tasks: string | undefined;
         let globalState: string | undefined;
         for (const root of roots) {
             if (!this.isSelected(root)) {
@@ -657,14 +646,12 @@ abstract class UserDataProfileImportExportState extends Disposable implements IT
                 settings = await root.getContent();
             } else if (root instanceof KeybindingsResourceTreeItem) {
                 keybindings = await root.getContent();
-            } else if (root instanceof TasksResourceTreeItem) {
-                tasks = await root.getContent();
             } else if (root instanceof GlobalStateResourceTreeItem) {
                 globalState = await root.getContent();
             }
         }
 
-        return { name, icon, settings, keybindings, tasks, globalState };
+        return { name, icon, settings, keybindings, globalState };
     }
 
     private isSelected(treeItem: IProfileResourceTreeItem): boolean {
@@ -732,19 +719,6 @@ class UserDataProfileExportState extends UserDataProfileImportExportState {
             }
         }
 
-        if (this.exportFlags?.tasks ?? true) {
-            const tasksResource = this.instantiationService.createInstance(TasksResource);
-            const tasksContent = await tasksResource.getContent(this.profile);
-            await tasksResource.apply(tasksContent, exportPreviewProfle);
-            const tasksResourceTreeItem = this.instantiationService.createInstance(
-                TasksResourceTreeItem,
-                exportPreviewProfle
-            );
-            if (await tasksResourceTreeItem.hasContent()) {
-                roots.push(tasksResourceTreeItem);
-            }
-        }
-
         if (this.exportFlags?.globalState ?? true) {
             const globalStateResource = joinPath(exportPreviewProfle.globalStorageHome, 'globalState.json').with({
                 scheme: USER_DATA_PROFILE_EXPORT_PREVIEW_SCHEME
@@ -781,7 +755,6 @@ class UserDataProfileExportState extends UserDataProfileImportExportState {
             globalStorageHome: profile.globalStorageHome,
             settingsResource: profile.settingsResource.with({ scheme: USER_DATA_PROFILE_EXPORT_SCHEME }),
             keybindingsResource: profile.keybindingsResource.with({ scheme: USER_DATA_PROFILE_EXPORT_SCHEME }),
-            tasksResource: profile.tasksResource.with({ scheme: USER_DATA_PROFILE_EXPORT_SCHEME }),
             mcpResource: profile.mcpResource.with({ scheme: USER_DATA_PROFILE_EXPORT_SCHEME }),
             languageModelsResource: profile.languageModelsResource.with({ scheme: USER_DATA_PROFILE_EXPORT_SCHEME }),
             promptsHome: profile.promptsHome.with({ scheme: USER_DATA_PROFILE_EXPORT_SCHEME }),

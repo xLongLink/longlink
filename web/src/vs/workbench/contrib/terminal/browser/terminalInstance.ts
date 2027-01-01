@@ -77,7 +77,6 @@ import {
     GeneralShellType,
     IProcessDataEvent,
     IProcessPropertyMap,
-    IReconnectionProperties,
     IShellLaunchConfig,
     ITerminalDimensionsOverride,
     ITerminalLaunchError,
@@ -376,12 +375,6 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
             this.shellLaunchConfig.attachPersistentProcess?.hasChildProcesses || this._processManager.hasChildProcesses
         );
     }
-    get reconnectionProperties(): IReconnectionProperties | undefined {
-        return (
-            this.shellLaunchConfig.attachPersistentProcess?.reconnectionProperties ||
-            this.shellLaunchConfig.reconnectionProperties
-        );
-    }
     get areLinksReady(): boolean {
         return this._areLinksReady;
     }
@@ -456,14 +449,7 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
             return this._description;
         }
         const type = this.shellLaunchConfig.attachPersistentProcess?.type || this.shellLaunchConfig.type;
-        switch (type) {
-            case 'Task':
-                return terminalStrings.typeTask;
-            case 'Local':
-                return terminalStrings.typeLocal;
-            default:
-                return undefined;
-        }
+        return type === 'Local' ? terminalStrings.typeLocal : undefined;
     }
     get userHome(): string | undefined {
         return this._userHome;
@@ -1040,11 +1026,7 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
         return this._processManager.persistentProcessId;
     }
     get shouldPersist(): boolean {
-        return (
-            this._processManager.shouldPersist &&
-            !this.shellLaunchConfig.isTransient &&
-            (!this.reconnectionProperties || this._configurationService.getValue('task.reconnection') === true)
-        );
+        return this._processManager.shouldPersist && !this.shellLaunchConfig.isTransient;
     }
 
     public static async getXtermConstructor(keybindingService: IKeybindingService, contextKeyService: IContextKeyService) {
@@ -1661,14 +1643,6 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
     }
 
     override dispose(reason?: TerminalExitReason): void {
-        if (
-            this.shellLaunchConfig.type === 'Task' &&
-            reason === TerminalExitReason.Process &&
-            this._exitCode !== 0 &&
-            !this.shellLaunchConfig.waitOnExit
-        ) {
-            return;
-        }
         if (this.isDisposed) {
             return;
         }
@@ -2132,7 +2106,7 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
 
     /**
      * Called when either a process tied to a terminal has exited or when a terminal renderer
-     * simulates a process exiting (e.g. custom execution task).
+     * simulates a process exiting.
      * @param exitCode The exit code of the process, this is undefined when the terminal was exited
      * through user action.
      */
@@ -2387,8 +2361,6 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
             }
         }
 
-        // The previous process may have exited without disposing the terminal (e.g. a task that
-        // failed), so clear the exiting state to ensure the new process's exit is handled.
         this._isExiting = false;
 
         // Dispose the environment info widget if it exists
@@ -2915,9 +2887,7 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
             this._terminalConfigurationService.config.environmentChangesRelaunch &&
             // Has not been interacted with
             !this._processManager.hasWrittenData &&
-            // Not a feature terminal or is a reconnecting task terminal (TODO: Need to explain the latter case)
-            (!this._shellLaunchConfig.isFeatureTerminal ||
-                (this.reconnectionProperties && this._configurationService.getValue('task.reconnection') === true)) &&
+            !this._shellLaunchConfig.isFeatureTerminal &&
             // Not a custom pty
             !this._shellLaunchConfig.customPtyImplementation &&
             // Not an extension owned terminal
@@ -3009,7 +2979,7 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
 
     private _setTitle(title: string | undefined, eventSource: TitleEventSource): void {
         if (
-            (this._shellLaunchConfig?.type === 'Task' || this._titleSource === TitleEventSource.Api) &&
+            this._titleSource === TitleEventSource.Api &&
             eventSource === TitleEventSource.Process
         ) {
             return;
@@ -3319,7 +3289,6 @@ interface ITerminalLabelTemplateProperties {
     process?: string | null | undefined;
     sequence?: string | null | undefined;
     progress?: string | null | undefined;
-    task?: string | null | undefined;
     fixedDimensions?: string | null | undefined;
     separator?: string | ISeparator | null | undefined;
     shellType?: string | undefined;
@@ -3412,7 +3381,7 @@ export class TerminalLabelComputer extends Disposable {
         const type = instance.shellLaunchConfig.attachPersistentProcess?.type || instance.shellLaunchConfig.type;
         const commandDetection = instance.capabilities.get(TerminalCapability.CommandDetection);
         const promptInputModel = commandDetection?.promptInputModel;
-        const nonTaskSpinner = type === 'Task' ? '' : ' $(loading~spin)';
+        const spinner = ' $(loading~spin)';
 
         let cwd = instance.cwd || instance.initialCwd || '';
         const os = instance.os ?? OS;
@@ -3430,7 +3399,6 @@ export class TerminalLabelComputer extends Disposable {
             host: instance.shellLaunchConfig.hostLabel,
             process: instance.processName,
             sequence: instance.sequence,
-            task: type === 'Task' ? terminalStrings.typeTask : undefined,
             fixedDimensions: instance.fixedCols
                 ? instance.fixedRows
                     ? `\u2194${instance.fixedCols} \u2195${instance.fixedRows}`
@@ -3445,12 +3413,12 @@ export class TerminalLabelComputer extends Disposable {
                 commandDetection?.executingCommand &&
                 commandDetection.executingCommandConfidence === 'high' &&
                 promptInputModel
-                    ? promptInputModel.value + nonTaskSpinner
+                    ? promptInputModel.value + spinner
                     : undefined,
             // Shell prompt input does not require high confidence as it's largely for VS Code developers
             shellPromptInput:
                 commandDetection?.executingCommand && promptInputModel
-                    ? promptInputModel.getCombinedString(true) + nonTaskSpinner
+                    ? promptInputModel.getCombinedString(true) + spinner
                     : promptInputModel?.getCombinedString(true),
             progress: this._getProgressStateString(instance.progressState)
         };

@@ -84,10 +84,6 @@ suite('UserDataProfileService (Common)', () => {
             joinPath(environmentService.userRoamingDataHome, 'settings.json').toString()
         );
         assert.strictEqual(
-            testObject.defaultProfile.tasksResource.toString(),
-            joinPath(environmentService.userRoamingDataHome, 'tasks.json').toString()
-        );
-        assert.strictEqual(
             testObject.defaultProfile.extensionsResource.toString(),
             joinPath(environmentService.userRoamingDataHome, 'extensions.json').toString()
         );
@@ -218,14 +214,6 @@ suite('UserDataProfileService (Common)', () => {
             profile.keybindingsResource.toString(),
             testObject.defaultProfile.keybindingsResource.toString()
         );
-    });
-
-    test('profile using default profile for tasks', async () => {
-        const profile = await testObject.createNamedProfile('name', { useDefaultFlags: { tasks: true } });
-
-        assert.strictEqual(profile.isDefault, false);
-        assert.deepStrictEqual(profile.useDefaultFlags, { tasks: true });
-        assert.strictEqual(profile.tasksResource.toString(), testObject.defaultProfile.tasksResource.toString());
     });
 
     test('profile using default profile for global state', async () => {

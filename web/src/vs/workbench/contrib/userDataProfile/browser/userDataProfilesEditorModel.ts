@@ -60,7 +60,6 @@ import {
     SettingsResource,
     SettingsResourceTreeItem
 } from '@/vs/workbench/services/userDataProfile/browser/settingsResource.js';
-import { TasksResource, TasksResourceTreeItem } from '@/vs/workbench/services/userDataProfile/browser/tasksResource.js';
 import {
     IProfileResourceChildTreeItem,
     IProfileTemplateInfo,
@@ -262,7 +261,7 @@ export abstract class AbstractUserDataProfileElement extends Disposable {
             this.message = localize('profileExists', 'Profile with name {0} already exists.', this.name);
             return;
         }
-        if (this.flags && this.flags.settings && this.flags.keybindings && this.flags.tasks && this.flags.mcp) {
+        if (this.flags && this.flags.settings && this.flags.keybindings && this.flags.mcp) {
             this.message = localize('invalid configurations', 'The profile should contain at least one configuration.');
             return;
         }
@@ -273,7 +272,6 @@ export abstract class AbstractUserDataProfileElement extends Disposable {
         const resourceTypes = [
             ProfileResourceType.Settings,
             ProfileResourceType.Keybindings,
-            ProfileResourceType.Tasks,
             ProfileResourceType.Mcp
         ];
         return Promise.all(
@@ -316,9 +314,6 @@ export abstract class AbstractUserDataProfileElement extends Disposable {
                 children = await this.instantiationService
                     .createInstance(KeybindingsResourceTreeItem, profile)
                     .getChildren();
-                break;
-            case ProfileResourceType.Tasks:
-                children = await this.instantiationService.createInstance(TasksResourceTreeItem, profile).getChildren();
                 break;
             case ProfileResourceType.Mcp:
                 children = await this.instantiationService.createInstance(McpResourceTreeItem, profile).getChildren();
@@ -415,7 +410,7 @@ export abstract class AbstractUserDataProfileElement extends Disposable {
             return;
         }
         const useDefaultFlags: UseDefaultProfileFlags | undefined = this.flags
-            ? this.flags.settings && this.flags.keybindings && this.flags.tasks && this.flags.globalState
+            ? this.flags.settings && this.flags.keybindings && this.flags.globalState
                 ? undefined
                 : this.flags
             : undefined;
@@ -664,7 +659,7 @@ export class NewProfileElement extends AbstractUserDataProfileElement {
     }
 
     private getCopyFlagsFrom(copyFrom: URI | IUserDataProfile | undefined): ProfileResourceTypeFlags | undefined {
-        return copyFrom ? { settings: true, keybindings: true, tasks: true, mcp: true } : undefined;
+        return copyFrom ? { settings: true, keybindings: true, mcp: true } : undefined;
     }
 
     private async initialize(): Promise<void> {
@@ -682,7 +677,6 @@ export class NewProfileElement extends AbstractUserDataProfileElement {
                     }
                     this.setCopyFlag(ProfileResourceType.Settings, !!this.template.settings);
                     this.setCopyFlag(ProfileResourceType.Keybindings, !!this.template.keybindings);
-                    this.setCopyFlag(ProfileResourceType.Tasks, !!this.template.tasks);
                     this.setCopyFlag(ProfileResourceType.Mcp, !!this.template.mcp);
                     this._onDidChange.fire({ copyFromInfo: true });
                 }
@@ -698,7 +692,6 @@ export class NewProfileElement extends AbstractUserDataProfileElement {
                 }
                 this.setCopyFlag(ProfileResourceType.Settings, true);
                 this.setCopyFlag(ProfileResourceType.Keybindings, true);
-                this.setCopyFlag(ProfileResourceType.Tasks, true);
                 this.setCopyFlag(ProfileResourceType.Mcp, true);
                 this._onDidChange.fire({ copyFromInfo: true });
                 return;
@@ -712,7 +705,6 @@ export class NewProfileElement extends AbstractUserDataProfileElement {
             }
             this.setCopyFlag(ProfileResourceType.Settings, false);
             this.setCopyFlag(ProfileResourceType.Keybindings, false);
-            this.setCopyFlag(ProfileResourceType.Tasks, false);
             this.setCopyFlag(ProfileResourceType.Mcp, false);
             this._onDidChange.fire({ copyFromInfo: true });
         } finally {
@@ -817,12 +809,6 @@ export class NewProfileElement extends AbstractUserDataProfileElement {
                     await this.instantiationService
                         .createInstance(KeybindingsResource)
                         .apply(profileTemplate.keybindings, profile);
-                    return this.getChildrenFromProfile(profile, resourceType);
-                }
-                return [];
-            case ProfileResourceType.Tasks:
-                if (profileTemplate.tasks) {
-                    await this.instantiationService.createInstance(TasksResource).apply(profileTemplate.tasks, profile);
                     return this.getChildrenFromProfile(profile, resourceType);
                 }
                 return [];
@@ -1246,7 +1232,7 @@ export class UserDataProfilesEditorModel extends EditorModel {
             } else {
                 const { flags, icon, name, copyFrom } = this.newProfileElement;
                 const useDefaultFlags: UseDefaultProfileFlags | undefined = flags
-                    ? flags.settings && flags.keybindings && flags.tasks && flags.globalState
+                    ? flags.settings && flags.keybindings && flags.globalState
                         ? undefined
                         : flags
                     : undefined;

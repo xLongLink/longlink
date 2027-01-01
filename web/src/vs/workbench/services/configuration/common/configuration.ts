@@ -32,7 +32,6 @@ export const workspaceSettingsSchemaId = 'vscode://schemas/settings/workspace';
 export const folderSettingsSchemaId = 'vscode://schemas/settings/folder';
 export const layoutSettingsSchemaId = 'vscode://schemas/settings/layout';
 export const launchSchemaId = 'vscode://schemas/launch';
-export const tasksSchemaId = 'vscode://schemas/tasks';
 export const mcpSchemaId = 'vscode://schemas/mcp';
 
 export const APPLICATION_SCOPES = [ConfigurationScope.APPLICATION, ConfigurationScope.APPLICATION_MACHINE];
@@ -69,18 +68,15 @@ export const FOLDER_SCOPES = [
     ConfigurationScope.MACHINE_OVERRIDABLE
 ];
 
-export const TASKS_CONFIGURATION_KEY = 'tasks';
 export const LAUNCH_CONFIGURATION_KEY = 'launch';
 export const MCP_CONFIGURATION_KEY = 'mcp';
 
 export const WORKSPACE_STANDALONE_CONFIGURATIONS = {
-    [TASKS_CONFIGURATION_KEY]: `${FOLDER_CONFIG_FOLDER_NAME}/${TASKS_CONFIGURATION_KEY}.json`,
     [LAUNCH_CONFIGURATION_KEY]: `${FOLDER_CONFIG_FOLDER_NAME}/${LAUNCH_CONFIGURATION_KEY}.json`,
     [MCP_CONFIGURATION_KEY]: `${FOLDER_CONFIG_FOLDER_NAME}/${MCP_CONFIGURATION_KEY}.json`
 };
 Object.setPrototypeOf(WORKSPACE_STANDALONE_CONFIGURATIONS, null);
 export const USER_STANDALONE_CONFIGURATIONS = {
-    [TASKS_CONFIGURATION_KEY]: `${TASKS_CONFIGURATION_KEY}.json`,
     [MCP_CONFIGURATION_KEY]: `${MCP_CONFIGURATION_KEY}.json`
 };
 Object.setPrototypeOf(USER_STANDALONE_CONFIGURATIONS, null);
@@ -244,7 +240,5 @@ export interface IEditableWorkspaceContextService extends IWorkbenchWorkspaceCon
         }
     ): Promise<boolean>;
 }
-
-export const TASKS_DEFAULT = '{\n\t"version": "2.0.0",\n\t"tasks": []\n}';
 
 export const APPLY_ALL_PROFILES_SETTING = 'workbench.settings.applyToAllProfiles';
