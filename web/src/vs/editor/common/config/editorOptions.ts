@@ -7626,7 +7626,7 @@ export const EditorOptions = {
                 'editContext',
                 'Sets whether the EditContext API should be used instead of the text area to power input in the editor.'
             ),
-            included: platform.isChrome || platform.isEdge || platform.isNative
+            included: platform.isChrome || platform.isEdge
         })
     ),
     renderRichScreenReaderContent: register(

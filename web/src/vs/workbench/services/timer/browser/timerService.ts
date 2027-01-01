@@ -13,7 +13,6 @@ import { Registry } from '@/vs/platform/registry/common/platform.js';
 import { ITelemetryData, ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 import { TelemetryTrustedValue } from '@/vs/platform/telemetry/common/telemetryUtils.js';
 import { ITerminalBackendRegistry, TerminalExtensions } from '@/vs/platform/terminal/common/terminal.js';
-import { IUpdateService } from '@/vs/platform/update/common/update.js';
 import { createBlobWorker } from '@/vs/platform/webWorker/browser/webWorkerServiceImpl.js';
 import { IWorkspaceContextService, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
 
@@ -40,7 +39,6 @@ export interface IMemoryInfo {
 /* __GDPR__FRAGMENT__
 	"IStartupMetrics" : {
 		"ellapsed" : { "classification": "SystemMetaData", "purpose": "PerformanceAndHealth", "isMeasurement": true },
-		"isLatestVersion": { "classification": "SystemMetaData", "purpose": "PerformanceAndHealth" },
 		"didUseCachedData": { "classification": "SystemMetaData", "purpose": "PerformanceAndHealth" },
 		"windowKind": { "classification": "SystemMetaData", "purpose": "PerformanceAndHealth" },
 		"windowCount": { "classification": "SystemMetaData", "purpose": "PerformanceAndHealth" },
@@ -103,7 +101,6 @@ export interface IStartupMetrics {
      * This is the latest (stable/insider) version. Iff not we should ignore this
      * measurement.
      */
-    readonly isLatestVersion: boolean;
 
     /**
      * Whether we asked for and V8 accepted cached data.
@@ -533,7 +530,6 @@ export abstract class AbstractTimerService implements ITimerService {
         @IWorkspaceContextService
         private readonly _contextService: IWorkspaceContextService,
         @IExtensionService private readonly _extensionService: IExtensionService,
-        @IUpdateService private readonly _updateService: IUpdateService,
         @IPaneCompositePartService
         private readonly _paneCompositeService: IPaneCompositePartService,
         @IEditorService private readonly _editorService: IEditorService,
@@ -715,7 +711,6 @@ export abstract class AbstractTimerService implements ITimerService {
             ellapsed: this._marks.getDuration(startMark, 'code/didStartWorkbench'),
 
             // reflections
-            isLatestVersion: Boolean(await this._updateService.isLatestVersion()),
             didUseCachedData: this._didUseCachedData(),
             windowKind: this._lifecycleService.startupKind,
             windowCount: await this._getWindowCount(),

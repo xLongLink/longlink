@@ -17,7 +17,7 @@ import { RunOnceScheduler, timeout } from '@/vs/base/common/async.js';
 import { onUnexpectedError, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
 import { Emitter, Event, setGlobalLeakWarningThreshold } from '@/vs/base/common/event.js';
 import { mark } from '@/vs/base/common/performance.js';
-import { isLinux, isMacintosh, isNative, isWeb, isWindows } from '@/vs/base/common/platform.js';
+import { isLinux, isMacintosh, isWeb, isWindows } from '@/vs/base/common/platform.js';
 import { FontMeasurements, ISerializedFontInfo } from '@/vs/editor/browser/config/fontMeasurements.js';
 import { EditorMarkdownCodeBlockRenderer } from '@/ui/editor/widget/markdownRenderer/editorMarkdownCodeBlockRenderer.js';
 import { createBareFontInfoFromRawSettings } from '@/vs/editor/common/config/fontInfoFromSettings.js';
@@ -41,7 +41,6 @@ import {
     IStorageService,
     StorageScope,
     StorageTarget,
-    WillSaveStateReason
 } from '@/vs/platform/storage/common/storage.js';
 
 import { Extensions as WorkbenchExtensions, IWorkbenchContributionsRegistry } from '@/vs/workbench/common/contributions.js';
@@ -244,17 +243,7 @@ export class Workbench extends Layout {
         );
 
         // Font Info
-        if (isNative) {
-            this._register(
-                storageService.onWillSaveState((e) => {
-                    if (e.reason === WillSaveStateReason.SHUTDOWN) {
-                        this.storeFontInfo(storageService);
-                    }
-                })
-            );
-        } else {
-            this._register(lifecycleService.onWillShutdown(() => this.storeFontInfo(storageService)));
-        }
+        this._register(lifecycleService.onWillShutdown(() => this.storeFontInfo(storageService)));
 
         // Lifecycle
         this._register(lifecycleService.onWillShutdown((event) => this._onWillShutdown.fire(event)));

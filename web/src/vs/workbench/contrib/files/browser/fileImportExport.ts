@@ -4,54 +4,42 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { getActiveWindow, isDragEvent, triggerDownload } from '@/vs/base/browser/dom.js';
-import { coalesce } from '@/vs/base/common/arrays.js';
 import { Limiter, Promises, RunOnceWorker } from '@/vs/base/common/async.js';
 import { newWriteableBufferStream, VSBuffer } from '@/vs/base/common/buffer.js';
 import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
 import { canceled, handleAsync, onUnexpectedError, toError } from '@/vs/base/common/errors.js';
 import { createSingleCallFunction } from '@/vs/base/common/functional.js';
 import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { FileAccess, Schemas } from '@/vs/base/common/network.js';
-import { isWeb } from '@/vs/base/common/platform.js';
-import { basename, dirname, joinPath } from '@/vs/base/common/resources.js';
+import { FileAccess } from '@/vs/base/common/network.js';
+import { basename, joinPath } from '@/vs/base/common/resources.js';
 import { listenStream } from '@/vs/base/common/stream.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { localize } from '@/vs/nls.js';
 import { ResourceFileEdit } from '@/vs/editor/browser/services/bulkEditService.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     getFileNamesMessage,
     IConfirmation,
-    IDialogService,
-    IFileDialogService,
-    IPromptButton
+    IDialogService
 } from '@/vs/platform/dialogs/common/dialogs.js';
-import { extractEditorsAndFilesDropData } from '@/vs/platform/dnd/browser/dnd.js';
 import { WebFileSystemAccess } from '@/vs/platform/files/browser/webFileSystemAccess.js';
 import {
     ByteSize,
-    FileSystemProviderCapabilities,
     IFileService,
     IFileStat,
     IFileStatWithMetadata
 } from '@/vs/platform/files/common/files.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import { ILogService } from '@/vs/platform/log/common/log.js';
-import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
+import { Severity } from '@/vs/platform/notification/common/notification.js';
 import {
     IProgress,
     IProgressService,
     IProgressStep,
     ProgressLocation
 } from '@/vs/platform/progress/common/progress.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { IWorkspaceEditingService } from '@/vs/workbench/services/workspaces/common/workspaceEditing.js';
 import { ExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
-import { IFilesConfiguration, UndoConfirmLevel, VIEW_ID } from '@/vs/workbench/contrib/files/common/files.js';
+import { VIEW_ID } from '@/vs/workbench/contrib/files/common/files.js';
 import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
 
 //#region Browser File Upload (drag and drop, input element)
@@ -461,310 +449,7 @@ export class BrowserFileUpload {
 
 //#endregion
 
-//#region External File Import (drag and drop)
-
-export class ExternalFileImport {
-    constructor(
-        @IFileService private readonly fileService: IFileService,
-        @IHostService private readonly hostService: IHostService,
-        @IWorkspaceContextService
-        private readonly contextService: IWorkspaceContextService,
-        @IConfigurationService
-        private readonly configurationService: IConfigurationService,
-        @IDialogService private readonly dialogService: IDialogService,
-        @IWorkspaceEditingService
-        private readonly workspaceEditingService: IWorkspaceEditingService,
-        @IExplorerService private readonly explorerService: IExplorerService,
-        @IEditorService private readonly editorService: IEditorService,
-        @IProgressService private readonly progressService: IProgressService,
-        @INotificationService
-        private readonly notificationService: INotificationService,
-        @IInstantiationService
-        private readonly instantiationService: IInstantiationService
-    ) {}
-
-    async import(target: ExplorerItem, source: DragEvent, targetWindow: Window): Promise<void> {
-        const cts = new CancellationTokenSource();
-
-        // Indicate progress globally. The title is reported as a message so that
-        // it can be replaced with the resources being copied once they are known.
-        const importPromise = this.progressService.withProgress(
-            { location: ProgressLocation.Window, delay: 800, cancellable: true },
-            async (progress) => {
-                progress.report({ message: localize('copyingFiles', 'Copying...') });
-                await this.doImport(target, source, targetWindow, progress, cts.token);
-            },
-            () => cts.dispose(true)
-        );
-
-        // Also indicate progress in the files view
-        this.progressService
-            .withProgress({ location: VIEW_ID, delay: 500 }, () => importPromise)
-            .catch(onUnexpectedError);
-
-        return importPromise;
-    }
-
-    private async doImport(
-        target: ExplorerItem,
-        source: DragEvent,
-        targetWindow: Window,
-        progress: IProgress<IProgressStep>,
-        token: CancellationToken
-    ): Promise<void> {
-        // Activate all providers for the resources dropped
-        const candidateFiles = coalesce(
-            (
-                await this.instantiationService.invokeFunction((accessor) =>
-                    extractEditorsAndFilesDropData(accessor, source)
-                )
-            ).map((editor) => editor.resource)
-        );
-        await Promise.all(candidateFiles.map((resource) => this.fileService.activateProvider(resource.scheme)));
-
-        // Check for dropped external files to be folders
-        const files = coalesce(candidateFiles.filter((resource) => this.fileService.hasProvider(resource)));
-        const resolvedFiles = await this.fileService.resolveAll(files.map((file) => ({ resource: file })));
-
-        if (token.isCancellationRequested) {
-            return;
-        }
-
-        // Pass focus to window
-        this.hostService.focus(targetWindow).catch(onUnexpectedError);
-
-        // Handle folders by adding to workspace if we are in workspace context and if dropped on top
-        const folders = resolvedFiles
-            .filter((resolvedFile) => resolvedFile.success && resolvedFile.stat?.isDirectory)
-            .map((resolvedFile) => ({ uri: resolvedFile.stat!.resource }));
-        if (folders.length > 0 && target.isRoot) {
-            enum ImportChoice {
-                Copy = 1,
-                Add = 2
-            }
-
-            const buttons: IPromptButton<ImportChoice | undefined>[] = [
-                {
-                    label:
-                        folders.length > 1
-                            ? localize('copyFolders', '&&Copy Folders')
-                            : localize('copyFolder', '&&Copy Folder'),
-                    run: () => ImportChoice.Copy
-                }
-            ];
-
-            let message: string;
-
-            // We only allow to add a folder to the workspace if there is already a workspace folder with that scheme
-            const workspaceFolderSchemas = this.contextService
-                .getWorkspace()
-                .folders.map((folder) => folder.uri.scheme);
-            if (folders.some((folder) => workspaceFolderSchemas.indexOf(folder.uri.scheme) >= 0)) {
-                buttons.unshift({
-                    label:
-                        folders.length > 1
-                            ? localize('addFolders', '&&Add Folders to Workspace')
-                            : localize('addFolder', '&&Add Folder to Workspace'),
-                    run: () => ImportChoice.Add
-                });
-                message =
-                    folders.length > 1
-                        ? localize(
-                              'dropFolders',
-                              'Do you want to copy the folders or add the folders to the workspace?'
-                          )
-                        : localize(
-                              'dropFolder',
-                              "Do you want to copy '{0}' or add '{0}' as a folder to the workspace?",
-                              basename(folders[0].uri)
-                          );
-            } else {
-                message =
-                    folders.length > 1
-                        ? localize('copyfolders', 'Are you sure to want to copy folders?')
-                        : localize('copyfolder', "Are you sure to want to copy '{0}'?", basename(folders[0].uri));
-            }
-
-            const { result } = await this.dialogService.prompt({
-                type: Severity.Info,
-                message,
-                buttons,
-                cancelButton: true
-            });
-
-            // Add folders
-            if (result === ImportChoice.Add) {
-                return this.workspaceEditingService.addFolders(folders);
-            }
-
-            // Copy resources
-            if (result === ImportChoice.Copy) {
-                return this.importResources(target, files, progress, token);
-            }
-        }
-
-        // Handle dropped files (only support FileStat as target)
-        else if (target instanceof ExplorerItem) {
-            return this.importResources(target, files, progress, token);
-        }
-    }
-
-    private async importResources(
-        target: ExplorerItem,
-        resources: URI[],
-        progress: IProgress<IProgressStep>,
-        token: CancellationToken
-    ): Promise<void> {
-        if (resources && resources.length > 0) {
-            // Resolve target to check for name collisions and ask user
-            const targetStat = await this.fileService.resolve(target.resource);
-
-            if (token.isCancellationRequested) {
-                return;
-            }
-
-            // Check for name collisions
-            const targetNames = new Set<string>();
-            const caseSensitive = this.fileService.hasCapability(
-                target.resource,
-                FileSystemProviderCapabilities.PathCaseSensitive
-            );
-            if (targetStat.children) {
-                targetStat.children.forEach((child) => {
-                    targetNames.add(caseSensitive ? child.name : child.name.toLowerCase());
-                });
-            }
-
-            let inaccessibleFileCount = 0;
-            const resourcesFiltered = coalesce(
-                await Promises.settled(
-                    resources.map(async (resource) => {
-                        const fileDoesNotExist = !(await this.fileService.exists(resource));
-                        if (fileDoesNotExist) {
-                            inaccessibleFileCount++;
-                            return undefined;
-                        }
-
-                        if (targetNames.has(caseSensitive ? basename(resource) : basename(resource).toLowerCase())) {
-                            const targetFile = joinPath(target.resource, basename(resource));
-                            if (await canMergeFolders(this.fileService, resource, targetFile)) {
-                                const choice = await confirmMergeOrReplace(this.dialogService, [targetFile]);
-                                if (choice === FolderConflictChoice.Cancel) {
-                                    return undefined;
-                                }
-
-                                return { resource, merge: choice === FolderConflictChoice.Merge };
-                            }
-
-                            const confirmationResult = await this.dialogService.confirm(
-                                getFileOverwriteConfirm(basename(resource))
-                            );
-                            if (!confirmationResult.confirmed) {
-                                return undefined;
-                            }
-                        }
-
-                        return { resource, merge: false };
-                    })
-                )
-            );
-
-            if (inaccessibleFileCount > 0) {
-                this.notificationService.error(
-                    inaccessibleFileCount > 1
-                        ? localize(
-                              'filesInaccessible',
-                              'Some or all of the dropped files could not be accessed for import.'
-                          )
-                        : localize('fileInaccessible', 'The dropped file could not be accessed for import.')
-                );
-            }
-
-            // Copy resources through bulk edit API
-            const resourceFileEdits = (
-                await Promise.all(
-                    resourcesFiltered.map(async ({ resource, merge }) => {
-                        if (merge) {
-                            return getMergeFileEdits(this.fileService, [resource], target.resource, true);
-                        }
-
-                        const sourceFileName = basename(resource);
-                        const targetFile = joinPath(target.resource, sourceFileName);
-
-                        return [new ResourceFileEdit(resource, targetFile, { overwrite: true, copy: true })];
-                    })
-                )
-            ).flat();
-
-            const undoLevel = this.configurationService.getValue<IFilesConfiguration>().explorer.confirmUndo;
-            const progressLabel =
-                resourcesFiltered.length === 1
-                    ? localize(
-                          {
-                              comment: ['substitution will be the name of the file that was copied'],
-                              key: 'copyingFile'
-                          },
-                          'Copying {0}',
-                          basename(resourcesFiltered[0].resource)
-                      )
-                    : localize(
-                          {
-                              comment: ['substitution will be the number of files that were copied'],
-                              key: 'copyingnFile'
-                          },
-                          'Copying {0} resources',
-                          resourcesFiltered.length
-                      );
-            progress.report({ message: progressLabel });
-
-            // The import notification is cancellable and shows the progress, so
-            // only indicate the progress of the copy in the Explorer
-            await this.explorerService.applyBulkEdit(resourceFileEdits, {
-                undoLabel:
-                    resourcesFiltered.length === 1
-                        ? localize(
-                              {
-                                  comment: ['substitution will be the name of the file that was imported'],
-                                  key: 'importFile'
-                              },
-                              'Import {0}',
-                              basename(resourcesFiltered[0].resource)
-                          )
-                        : localize(
-                              {
-                                  comment: ['substitution will be the number of files that were imported'],
-                                  key: 'importnFile'
-                              },
-                              'Import {0} resources',
-                              resourcesFiltered.length
-                          ),
-                progressLabel,
-                progressLocation: ProgressLocation.Explorer,
-                confirmBeforeUndo: undoLevel === UndoConfirmLevel.Verbose || undoLevel === UndoConfirmLevel.Default,
-                token
-            });
-
-            if (token.isCancellationRequested) {
-                return;
-            }
-
-            // if we only add one file, just open it directly
-            const autoOpen = this.configurationService.getValue<IFilesConfiguration>().explorer.autoOpenDroppedFile;
-            if (autoOpen && resourcesFiltered.length === 1 && !resourcesFiltered[0].merge) {
-                const item = this.explorerService.findClosest(resourceFileEdits[0].newResource!);
-                if (item && !item.isDirectory) {
-                    this.editorService
-                        .openEditor({ resource: item.resource, options: { pinned: true } })
-                        .catch(onUnexpectedError);
-                }
-            }
-        }
-    }
-}
-
-//#endregion
-
-//#region Download (web, native)
+//#region Download
 
 interface IDownloadOperation {
     startTime: number;
@@ -784,15 +469,10 @@ interface IDownloadSource {
 }
 
 export class FileDownload {
-    private static readonly LAST_USED_DOWNLOAD_PATH_STORAGE_KEY = 'workbench.explorer.downloadPath';
-
     constructor(
         @IFileService private readonly fileService: IFileService,
-        @IExplorerService private readonly explorerService: IExplorerService,
         @IProgressService private readonly progressService: IProgressService,
-        @ILogService private readonly logService: ILogService,
-        @IFileDialogService private readonly fileDialogService: IFileDialogService,
-        @IStorageService private readonly storageService: IStorageService
+        @ILogService private readonly logService: ILogService
     ) {}
 
     download(source: readonly IDownloadSource[]): Promise<void> {
@@ -828,16 +508,7 @@ export class FileDownload {
                 return;
             }
 
-            // Web: use DOM APIs to download files with optional support
-            // for folders and large files
-            if (isWeb) {
-                await this.doDownloadBrowser(source.resource, progress, cts);
-            }
-
-            // Native: use working copy file service to get at the contents
-            else {
-                await this.doDownloadNative(source, progress, cts);
-            }
+            await this.doDownloadBrowser(source.resource, progress, cts);
         }
     }
 
@@ -1058,61 +729,6 @@ export class FileDownload {
 
         // Report progress but limit to update only once per second
         operation.progressScheduler.work({ message });
-    }
-
-    private async doDownloadNative(
-        explorerItem: IDownloadSource,
-        progress: IProgress<IProgressStep>,
-        cts: CancellationTokenSource
-    ): Promise<void> {
-        progress.report({ message: explorerItem.name });
-
-        let defaultUri: URI;
-        const lastUsedDownloadPath = this.storageService.get(
-            FileDownload.LAST_USED_DOWNLOAD_PATH_STORAGE_KEY,
-            StorageScope.APPLICATION
-        );
-        if (lastUsedDownloadPath) {
-            defaultUri = joinPath(URI.file(lastUsedDownloadPath), explorerItem.name);
-        } else {
-            defaultUri = joinPath(
-                explorerItem.isDirectory
-                    ? await this.fileDialogService.defaultFolderPath(Schemas.file)
-                    : await this.fileDialogService.defaultFilePath(Schemas.file),
-                explorerItem.name
-            );
-        }
-
-        const destination = await this.fileDialogService.showSaveDialog({
-            availableFileSystems: [Schemas.file],
-            saveLabel: localize('downloadButton', 'Download'),
-            title: localize('chooseWhereToDownload', 'Choose Where to Download'),
-            defaultUri
-        });
-
-        if (destination) {
-            // Remember as last used download folder
-            this.storageService.store(
-                FileDownload.LAST_USED_DOWNLOAD_PATH_STORAGE_KEY,
-                dirname(destination).fsPath,
-                StorageScope.APPLICATION,
-                StorageTarget.MACHINE
-            );
-
-            // Perform download. The download notification is cancellable and shows
-            // the progress, so only indicate the progress of the copy in the Explorer
-            await this.explorerService.applyBulkEdit(
-                [new ResourceFileEdit(explorerItem.resource, destination, { overwrite: true, copy: true })],
-                {
-                    undoLabel: localize('downloadBulkEdit', 'Download {0}', explorerItem.name),
-                    progressLabel: localize('downloadingBulkEdit', 'Downloading {0}', explorerItem.name),
-                    progressLocation: ProgressLocation.Explorer,
-                    token: cts.token
-                }
-            );
-        } else {
-            cts.cancel(); // User canceled a download. In case there were multiple files selected we should cancel the remainder of the prompts #86100
-        }
     }
 }
 

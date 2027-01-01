@@ -9,7 +9,6 @@ import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'fs
 import { setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
 import { FileAccess, nodeModulesPath } from '@/vs/base/common/network.js';
 import { join } from '@/vs/base/common/path.js';
-import { isElectron } from '@/vs/base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { TextEdit, TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
@@ -206,14 +205,11 @@ suite('diffing fixtures', () => {
         return createExternalLinesDiffComputer(externalModule, useWasm);
     }
 
-    // The wasm loader of @vscode/diff takes its node code path in the electron renderer, which cannot import `node:fs`.
     test('all diff algorithms produce valid diffs on all fixtures', async () => {
         const algorithms: [string, ILinesDiffComputer][] = [
             ['advanced', new DefaultLinesDiffComputer()],
             ['advanced-external', await loadExternalComputer(false)],
-            ...(isElectron
-                ? []
-                : [['advanced-wasm', await loadExternalComputer(true)] satisfies [string, ILinesDiffComputer]])
+            ['advanced-wasm', await loadExternalComputer(true)]
         ];
         const invalid: string[] = [];
         for (const folder of folders) {

@@ -19,7 +19,6 @@ import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.j
 import { ILabelService } from '@/vs/platform/label/common/label.js';
 import { INotificationService } from '@/vs/platform/notification/common/notification.js';
 import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { IUpdateService, State } from '@/vs/platform/update/common/update.js';
 import { IRecentlyOpened, IWorkspacesService } from '@/vs/platform/workspaces/common/workspaces.js';
 
 import { IOpenRecentAction, MenubarControl } from '@/ui/workbench/parts/titlebar/menubarControl.js';
@@ -42,7 +41,6 @@ class TestMenubarControl extends MenubarControl {
         @IKeybindingService keybindingService: IKeybindingService,
         @IConfigurationService configurationService: IConfigurationService,
         @ILabelService labelService: ILabelService,
-        @IUpdateService updateService: IUpdateService,
         @IStorageService storageService: IStorageService,
         @INotificationService notificationService: INotificationService,
         @IPreferencesService preferencesService: IPreferencesService,
@@ -59,7 +57,6 @@ class TestMenubarControl extends MenubarControl {
             keybindingService,
             configurationService,
             labelService,
-            updateService,
             storageService,
             notificationService,
             preferencesService,
@@ -87,13 +84,6 @@ suite('MenubarControl', () => {
     test('bounds open recent menu labels without splitting surrogate pairs', () => {
         const instantiationService = workbenchInstantiationService(undefined, disposables);
         instantiationService.stub(IMenuService, new TestMenubarMenuService());
-        instantiationService.stub(
-            IUpdateService,
-            new (class extends mock<IUpdateService>() {
-                override readonly onStateChange = Event.None;
-                override readonly state = State.Uninitialized;
-            })()
-        );
         instantiationService.stub(IPreferencesService, new (class extends mock<IPreferencesService>() {})());
         instantiationService.stub(ICommandService, new (class extends mock<ICommandService>() {})());
 

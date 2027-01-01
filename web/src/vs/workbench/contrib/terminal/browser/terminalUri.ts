@@ -7,7 +7,7 @@ import { DataTransfers } from '@/vs/base/browser/dnd.js';
 import { Schemas } from '@/vs/base/common/network.js';
 import { isStringArray } from '@/vs/base/common/types.js';
 import { URI } from '@/vs/base/common/uri.js';
-import { CodeDataTransfers, getPathForFile } from '@/vs/platform/dnd/browser/dnd.js';
+import { CodeDataTransfers } from '@/vs/platform/dnd/browser/dnd.js';
 
 import { ITerminalInstance, TerminalDataTransfers } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 
@@ -72,7 +72,7 @@ export function getDroppedResource(transfer: DataTransfer): URI | undefined {
         return URI.parse(resource);
     }
     const files = transfer.getData(CodeDataTransfers.FILES);
-    const path = (files && parseDroppedStrings(files)[0]) || (transfer.files[0] && getPathForFile(transfer.files[0]));
+    const path = files && parseDroppedStrings(files)[0];
     return path ? URI.file(path) : undefined;
 }
 

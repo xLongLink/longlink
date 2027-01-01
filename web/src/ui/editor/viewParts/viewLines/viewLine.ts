@@ -32,11 +32,6 @@ import { RangeUtil } from '@/ui/editor/viewParts/viewLines/rangeUtil.js';
 import type { ViewLineOptions } from '@/ui/editor/viewParts/viewLines/viewLineOptions.js';
 
 const canUseFastRenderedViewLine = (function () {
-    if (platform.isNative) {
-        // In VSCode we know very well when the zoom level changes
-        return true;
-    }
-
     if (platform.isLinux || browser.isFirefox || browser.isSafari) {
         // On Linux, it appears that zooming affects char widths (in pixels), which is unexpected.
         // --

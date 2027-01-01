@@ -8,7 +8,6 @@ import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/can
 import { isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
 import { Disposable, DisposableMap, IDisposable } from '@/vs/base/common/lifecycle.js';
 import { revive } from '@/vs/base/common/marshalling.js';
-import { isNative } from '@/vs/base/common/platform.js';
 import { URI, UriComponents } from '@/vs/base/common/uri.js';
 import { localize } from '@/vs/nls.js';
 import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
@@ -102,7 +101,7 @@ export class MainThreadWorkspace extends Disposable implements MainThreadWorkspa
         const workspace = this._contextService.getWorkspace();
         // The workspace file is provided be a unknown file system provider. It might come
         // from the extension host. So initialize now knowing that `rootPath` is undefined.
-        if (workspace.configuration && !isNative && !fileService.hasProvider(workspace.configuration)) {
+        if (workspace.configuration && !fileService.hasProvider(workspace.configuration)) {
             this._proxy.$initializeWorkspace(
                 this.getWorkspaceData(workspace),
                 this._contextService.getWorkbenchMode(),

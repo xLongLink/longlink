@@ -13,7 +13,7 @@ import {
 } from '@/vs/base/common/dataTransfer.js';
 import { Mimes } from '@/vs/base/common/mime.js';
 import { URI } from '@/vs/base/common/uri.js';
-import { CodeDataTransfers, getPathForFile } from '@/vs/platform/dnd/browser/dnd.js';
+import { CodeDataTransfers } from '@/vs/platform/dnd/browser/dnd.js';
 
 export function toVSDataTransfer(dataTransfer: DataTransfer): VSDataTransfer {
     const vsDataTransfer = new VSDataTransfer();
@@ -35,9 +35,7 @@ export function toVSDataTransfer(dataTransfer: DataTransfer): VSDataTransfer {
 }
 
 function createFileDataTransferItemFromFile(file: File): IDataTransferItem {
-    const path = getPathForFile(file);
-    const uri = path ? URI.file(path) : undefined;
-    return createFileDataTransferItem(file.name, uri, async () => {
+    return createFileDataTransferItem(file.name, undefined, async () => {
         return new Uint8Array(await file.arrayBuffer());
     });
 }
@@ -63,13 +61,8 @@ export function toExternalVSDataTransfer(sourceDataTransfer: DataTransfer, overw
             for (const item of sourceDataTransfer.items) {
                 const file = item.getAsFile();
                 if (file) {
-                    const path = getPathForFile(file);
                     try {
-                        if (path) {
-                            editorData.push(URI.file(path).toString());
-                        } else {
-                            editorData.push(URI.parse(file.name, true).toString());
-                        }
+                        editorData.push(URI.parse(file.name, true).toString());
                     } catch {
                         // Parsing failed. Leave out from list
                     }

@@ -39,7 +39,6 @@ import {
     TreeDragOverBubble,
     TreeVisibility
 } from '@/ui/base/tree/tree.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
 import { CancellationToken } from '@/vs/base/common/cancellation.js';
 import {
     compareFileExtensionsDefault,
@@ -62,7 +61,7 @@ import { ResourceMap, ResourceSet } from '@/vs/base/common/map.js';
 import { Schemas } from '@/vs/base/common/network.js';
 import { deepClone, equals } from '@/vs/base/common/objects.js';
 import { posix, relative, sep } from '@/vs/base/common/path.js';
-import { isMacintosh, isWeb } from '@/vs/base/common/platform.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
 import { dirname, distinctParents, joinPath, relativePath } from '@/vs/base/common/resources.js';
 import { TernarySearchTree } from '@/vs/base/common/ternarySearchTree.js';
 import { isNumber } from '@/vs/base/common/types.js';
@@ -76,7 +75,6 @@ import {
 import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import { getFileNamesMessage, IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
 import { CodeDataTransfers, containsDragType } from '@/vs/platform/dnd/browser/dnd.js';
-import { WebFileSystemAccess } from '@/vs/platform/files/browser/webFileSystemAccess.js';
 import {
     FileChangesEvent,
     FileChangeType,
@@ -100,7 +98,6 @@ import { asCssVariable } from '@/vs/platform/theme/common/colorUtils.js';
 import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 import {
-    isTemporaryWorkspace,
     IWorkspaceContextService,
     WorkbenchState
 } from '@/vs/platform/workspace/common/workspace.js';
@@ -138,7 +135,6 @@ import {
     BrowserFileUpload,
     canMergeFolders,
     confirmMergeOrReplace,
-    ExternalFileImport,
     FolderConflictChoice,
     getMergeFileEdits,
     getMultipleFilesOverwriteConfirm
@@ -2175,20 +2171,8 @@ export class FileDragAndDrop implements ITreeDragAndDrop<ExplorerItem> {
         try {
             // External file DND (Import/Upload file)
             if (data instanceof NativeDragAndDropData) {
-                // Use local file import when supported
-                if (
-                    !isWeb ||
-                    (isTemporaryWorkspace(this.contextService.getWorkspace()) &&
-                        WebFileSystemAccess.supported(mainWindow))
-                ) {
-                    const fileImport = this.instantiationService.createInstance(ExternalFileImport);
-                    await fileImport.import(resolvedTarget, originalEvent, mainWindow);
-                }
-                // Otherwise fallback to browser based file upload
-                else {
-                    const browserUpload = this.instantiationService.createInstance(BrowserFileUpload);
-                    await browserUpload.upload(target, originalEvent);
-                }
+                const browserUpload = this.instantiationService.createInstance(BrowserFileUpload);
+                await browserUpload.upload(target, originalEvent);
             }
 
             // In-Explorer DND (Move/Copy file)

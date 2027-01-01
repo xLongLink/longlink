@@ -79,7 +79,6 @@ import '@/vs/workbench/services/commands/common/commandService.js';
 import '@/vs/workbench/services/themes/browser/workbenchThemeService.js';
 import '@/vs/workbench/services/label/common/labelService.js';
 import '@/vs/workbench/services/extensions/common/extensionManifestPropertiesService.js';
-import '@/vs/workbench/services/extensionManagement/common/extensionGalleryService.js';
 import '@/vs/workbench/services/extensionManagement/browser/extensionEnablementService.js';
 import '@/vs/workbench/services/extensionManagement/browser/builtinExtensionsScannerService.js';
 import '@/vs/workbench/services/extensionManagement/common/extensionFeaturesManagemetService.js';
@@ -327,9 +326,6 @@ import '@/vs/workbench/contrib/inlayHints/browser/inlayHintsAccessibilty.js';
 
 // Themes
 import '@/vs/workbench/contrib/themes/browser/themes.contribution.js';
-
-// Update
-import '@/vs/workbench/contrib/update/browser/update.contribution.js';
 
 // Surveys
 import '@/vs/workbench/contrib/surveys/browser/nps.contribution.js';

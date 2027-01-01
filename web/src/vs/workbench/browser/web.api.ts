@@ -33,7 +33,6 @@ import type {
     IEmbedderTerminalOptions,
     IEmbedderTerminalPty
 } from '@/vs/workbench/services/terminal/common/embedderTerminalService.js';
-import type { IUpdateProvider } from '@/vs/workbench/services/update/browser/updateService.js';
 import type { IURLCallbackProvider } from '@/vs/workbench/services/url/browser/urlService.js';
 
 /**
@@ -306,11 +305,6 @@ export interface IWorkbenchConstructionOptions {
     //#endregion
 
     //#region Update/Quality related
-
-    /**
-     * Support for update reporting
-     */
-    readonly updateProvider?: IUpdateProvider;
 
     /**
      * Support for product quality switching

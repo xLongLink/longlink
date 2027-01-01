@@ -14,7 +14,6 @@ let _isLinuxSnap = false;
 let _isChromeOS = false;
 let _isNative = false;
 let _isWeb = false;
-let _isElectron = false;
 let _isIOS = false;
 let _isCI = false;
 let _isMobile = false;
@@ -40,26 +39,19 @@ export interface INodeProcess {
     platform: string;
     arch: string;
     env: IProcessEnvironment;
-    versions?: { node?: string; electron?: string; chrome?: string };
-    type?: string;
+    versions?: { node?: string; chrome?: string };
     cwd: () => string;
 }
 
 declare const process: INodeProcess;
 
-const $globalThis = globalThis as typeof globalThis & { vscode?: { process?: INodeProcess }; importScripts?: unknown };
+const $globalThis = globalThis as typeof globalThis & { importScripts?: unknown };
 
 let nodeProcess: INodeProcess | undefined = undefined;
-if (typeof $globalThis.vscode !== 'undefined' && typeof $globalThis.vscode.process !== 'undefined') {
-    // Native environment (sandboxed)
-    nodeProcess = $globalThis.vscode.process;
-} else if (typeof process !== 'undefined' && typeof process?.versions?.node === 'string') {
-    // Native environment (non-sandboxed)
+if (typeof process !== 'undefined' && typeof process?.versions?.node === 'string') {
     nodeProcess = process;
 }
 
-const isElectronProcess = typeof nodeProcess?.versions?.electron === 'string';
-const isElectronRenderer = isElectronProcess && nodeProcess?.type === 'renderer';
 
 interface INavigator {
     userAgent: string;
@@ -74,7 +66,6 @@ if (typeof nodeProcess === 'object') {
     _isMacintosh = nodeProcess.platform === 'darwin';
     _isLinux = nodeProcess.platform === 'linux';
     _isLinuxSnap = _isLinux && !!nodeProcess.env.SNAP && !!nodeProcess.env.SNAP_REVISION;
-    _isElectron = isElectronProcess;
     _isCI =
         !!nodeProcess.env.CI || !!nodeProcess.env.BUILD_ARTIFACTSTAGINGDIRECTORY || !!nodeProcess.env.GITHUB_WORKSPACE;
     _locale = LANGUAGE_DEFAULT;
@@ -96,7 +87,7 @@ if (typeof nodeProcess === 'object') {
 }
 
 // Web environment
-else if (typeof navigator === 'object' && !isElectronRenderer) {
+else if (typeof navigator === 'object') {
     _userAgent = navigator.userAgent;
     _isWindows = _userAgent.indexOf('Windows') >= 0;
     _isMacintosh = _userAgent.indexOf('Macintosh') >= 0;
@@ -157,7 +148,6 @@ export const isLinux = _isLinux;
 export const isLinuxSnap = _isLinuxSnap;
 export const isChromeOS = _isChromeOS;
 export const isNative = _isNative;
-export const isElectron = _isElectron;
 export const isWeb = _isWeb;
 export const isWebWorker = _isWeb && typeof $globalThis.importScripts === 'function';
 export const webWorkerOrigin = isWebWorker ? $globalThis.origin : undefined;
@@ -289,7 +279,6 @@ export const isFirefox = !!(userAgent && userAgent.indexOf('Firefox') >= 0);
 export const isSafari = !!(!isChrome && userAgent && userAgent.indexOf('Safari') >= 0);
 export const isEdge = !!(userAgent && userAgent.indexOf('Edg/') >= 0);
 export const isAndroid = !!(userAgent && userAgent.indexOf('Android') >= 0);
-export const hasElectronUserAgent = !!(userAgent && userAgent.indexOf('Electron') >= 0);
 
 export function isTahoeOrNewer(osVersion: string): boolean {
     return parseFloat(osVersion) >= 25;

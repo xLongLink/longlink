@@ -14,7 +14,7 @@ import { onUnexpectedError, toError } from '@/vs/base/common/errors.js';
 import { KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
 import { dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
 import { Schemas } from '@/vs/base/common/network.js';
-import { basename, extname, isAbsolute } from '@/vs/base/common/path.js';
+import { basename, extname } from '@/vs/base/common/path.js';
 import { isWindows, OperatingSystem, OS } from '@/vs/base/common/platform.js';
 import * as resources from '@/vs/base/common/resources.js';
 import { rtrim, trim } from '@/vs/base/common/strings.js';
@@ -35,7 +35,6 @@ import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { ContextKeyExpr, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
 import { getFileNamesMessage, IConfirmationResult, IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { getPathForFile } from '@/vs/platform/dnd/browser/dnd.js';
 import { IFileService } from '@/vs/platform/files/common/files.js';
 import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
@@ -1406,13 +1405,6 @@ export const pasteFileHandler = async (accessor: ServicesAccessor, fileList?: Fi
                               return item.fsPath;
                           }
 
-                          if (toPaste.type === 'paths') {
-                              const path = getPathForFile(item);
-                              if (path) {
-                                  return path;
-                              }
-                          }
-
                           return item.name;
                       })
                   )
@@ -1675,17 +1667,7 @@ async function getFilesToPaste(
     _hostService: IHostService
 ): Promise<FilesToPaste> {
     if (fileList && fileList.length > 0) {
-        // with a `fileList` we support natively pasting file from disk from clipboard
-        const resources = [...fileList]
-            .map((file) => getPathForFile(file))
-            .filter((filePath) => !!filePath && isAbsolute(filePath))
-            .map((filePath) => URI.file(filePath!));
-        if (resources.length) {
-            return { type: 'paths', files: resources };
-        }
-
-        // Support pasting files that we can't read from disk
-        return { type: 'data', files: [...fileList].filter((file) => !getPathForFile(file)) };
+        return { type: 'data', files: [...fileList] };
     } else {
         // otherwise we fallback to reading resources from our clipboard service
         return {

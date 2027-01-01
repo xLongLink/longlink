@@ -5,7 +5,6 @@
 
 import { DataTransfers } from '@/vs/base/browser/dnd.js';
 import { DragMouseEvent } from '@/vs/base/browser/mouseEvent.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
 import { coalesce } from '@/vs/base/common/arrays.js';
 import { asPromise, DeferredPromise } from '@/vs/base/common/async.js';
 import { VSBuffer } from '@/vs/base/common/buffer.js';
@@ -14,16 +13,14 @@ import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 import { ResourceMap } from '@/vs/base/common/map.js';
 import { parse } from '@/vs/base/common/marshalling.js';
 import { Schemas } from '@/vs/base/common/network.js';
-import { isNative, isWeb } from '@/vs/base/common/platform.js';
+import { isWeb } from '@/vs/base/common/platform.js';
 import { URI, UriComponents } from '@/vs/base/common/uri.js';
 import { localize } from '@/vs/nls.js';
 
 import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
 import { IBaseTextResourceEditorInput, ITextEditorSelection } from '@/vs/platform/editor/common/editor.js';
-import { HTMLFileSystemProvider } from '@/vs/platform/files/browser/htmlFileSystemProvider.js';
-import { WebFileSystemAccess } from '@/vs/platform/files/browser/webFileSystemAccess.js';
-import { ByteSize, IFileService } from '@/vs/platform/files/common/files.js';
-import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ByteSize } from '@/vs/platform/files/common/files.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 import { IMarker } from '@/vs/platform/markers/common/markers.js';
 import { extractSelection } from '@/vs/platform/opener/common/opener.js';
 import { Registry } from '@/vs/platform/registry/common/platform.js';
@@ -78,24 +75,6 @@ export function extractEditorsDropData(e: DragEvent): Array<IDraggedResourceEdit
                 editors.push(...createDraggedEditorInputFromRawResourcesData(rawResourcesData));
             } catch {
                 // Invalid transfer
-            }
-        }
-
-        // Check for native file transfer
-        if (e.dataTransfer?.files) {
-            for (let i = 0; i < e.dataTransfer.files.length; i++) {
-                const file = e.dataTransfer.files[i];
-                if (file && getPathForFile(file)) {
-                    try {
-                        editors.push({
-                            resource: URI.file(getPathForFile(file)!),
-                            isExternal: true,
-                            allowWorkspaceOpen: true
-                        });
-                    } catch {
-                        // Invalid URI
-                    }
-                }
             }
         }
 
@@ -154,12 +133,9 @@ export async function extractEditorsAndFilesDropData(
 
     // Web: Check for file transfer
     if (e.dataTransfer && isWeb && containsDragType(e, DataTransfers.FILES)) {
-        const files = e.dataTransfer.items;
+        const files = e.dataTransfer.files;
         if (files) {
-            const instantiationService = accessor.get(IInstantiationService);
-            const filesData = await instantiationService.invokeFunction((accessor) =>
-                extractFilesDropData(accessor, e)
-            );
+            const filesData = await extractFileListData(accessor, files);
             for (const fileData of filesData) {
                 editors.push({
                     resource: fileData.resource,
@@ -197,72 +173,6 @@ interface IFileTransferData {
     resource: URI;
     isDirectory?: boolean;
     contents?: VSBuffer;
-}
-
-async function extractFilesDropData(accessor: ServicesAccessor, event: DragEvent): Promise<IFileTransferData[]> {
-    // Try to extract via `FileSystemHandle`
-    if (WebFileSystemAccess.supported(mainWindow)) {
-        const items = event.dataTransfer?.items;
-        if (items) {
-            return extractFileTransferData(accessor, items);
-        }
-    }
-
-    // Try to extract via `FileList`
-    const files = event.dataTransfer?.files;
-    if (!files) {
-        return [];
-    }
-
-    return extractFileListData(accessor, files);
-}
-
-async function extractFileTransferData(
-    accessor: ServicesAccessor,
-    items: DataTransferItemList
-): Promise<IFileTransferData[]> {
-    const fileSystemProvider = accessor.get(IFileService).getProvider(Schemas.file);
-    if (!(fileSystemProvider instanceof HTMLFileSystemProvider)) {
-        return []; // only supported when running in web
-    }
-
-    const results: DeferredPromise<IFileTransferData | undefined>[] = [];
-
-    for (let i = 0; i < items.length; i++) {
-        const file = items[i];
-        if (file) {
-            const result = new DeferredPromise<IFileTransferData | undefined>();
-            results.push(result);
-
-            (async () => {
-                try {
-                    const handle = await file.getAsFileSystemHandle();
-                    if (!handle) {
-                        void result.complete(undefined);
-                        return;
-                    }
-
-                    if (WebFileSystemAccess.isFileSystemFileHandle(handle)) {
-                        void result.complete({
-                            resource: await fileSystemProvider.registerFileHandle(handle),
-                            isDirectory: false
-                        });
-                    } else if (WebFileSystemAccess.isFileSystemDirectoryHandle(handle)) {
-                        void result.complete({
-                            resource: await fileSystemProvider.registerDirectoryHandle(handle),
-                            isDirectory: true
-                        });
-                    } else {
-                        void result.complete(undefined);
-                    }
-                } catch {
-                    void result.complete(undefined);
-                }
-            })().catch(onUnexpectedError);
-        }
-    }
-
-    return coalesce(await Promise.all(results.map((result) => result.p)));
 }
 
 export async function extractFileListData(accessor: ServicesAccessor, files: FileList): Promise<IFileTransferData[]> {
@@ -587,22 +497,6 @@ export function fillInChatReferenceDragData(data: ChatReferenceTransferData, e: 
 /** Clears the chat reference of the drag in progress, so that it does not leak into a later, unrelated drag. */
 export function clearChatReferenceDragData(): void {
     draggedChatReference = undefined;
-}
-
-interface IElectronWebUtils {
-    vscode?: { webUtils?: { getPathForFile(file: File): string } };
-}
-
-/**
- * A helper to get access to Electrons `webUtils.getPathForFile` function
- * in a safe way without crashing the application when running in the web.
- */
-export function getPathForFile(file: File): string | undefined {
-    if (isNative && typeof (globalThis as IElectronWebUtils).vscode?.webUtils?.getPathForFile === 'function') {
-        return (globalThis as IElectronWebUtils).vscode?.webUtils?.getPathForFile(file);
-    }
-
-    return undefined;
 }
 
 //#endregion
