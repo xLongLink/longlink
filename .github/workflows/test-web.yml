@@ -32,15 +32,17 @@ jobs:
               with:
                   filters: |
                       frontend:
-                          - 'web/*'
-                          - 'web/!(editor)/**'
+                          - 'web/**'
                           - 'sdk/**'
                           - 'api/src/.static/kubernetes/solution.yml'
                           - '.github/workflows/test-web.yml'
                       ide:
                           - 'ide/**'
                       editor:
-                          - 'web/editor/**'
+                          - 'web/scripts/editor/**'
+                          - 'web/scripts/validators.ts'
+                          - 'web/tests/editor/**'
+                          - 'web/tsconfig.editor.json'
                           - 'web/src/vs/**'
                           - 'web/src/ui/**'
                           - 'web/src/*.ts'

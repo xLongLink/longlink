@@ -1,0 +1,213 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+import assert from 'assert';
+
+import { asPromise } from '@/vs/base/common/async.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { extUri } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import {
+    FileOperationError,
+    FileOperationResult,
+    IFileService,
+    IFileStatWithPartialMetadata
+} from '@/vs/platform/files/common/files.js';
+import { IOpener, IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+
+import { REVEAL_IN_EXPLORER_COMMAND_ID } from '@/vs/workbench/contrib/files/browser/fileConstants.js';
+import { WorkbenchOpenerContribution } from '@/vs/workbench/contrib/opener/browser/opener.contribution.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+
+suite('WorkbenchOpenerContribution', () => {
+    const store = ensureNoDisposablesAreLeakedInTestSuite();
+    const root = URI.file('/workspace/project');
+
+    function createOpener(
+        options: {
+            sessions?: boolean;
+            roots?: URI[];
+            isDirectory?: boolean;
+            statError?: Error;
+            externalResult?: boolean;
+        } = {}
+    ) {
+        const instantiation = store.add(new TestInstantiationService());
+        const calls: object[] = [];
+        let registered: IOpener | undefined;
+        instantiation.stub(
+            IOpenerService,
+            upcastPartial<IOpenerService>({
+                registerOpener: (opener) => {
+                    registered = opener;
+                    return toDisposable(() => {
+                        registered = undefined;
+                    });
+                },
+                open: async (uri, openOptions) => {
+                    calls.push({ external: uri.toString(), options: openOptions });
+                    assert.strictEqual(await registered!.open(uri, openOptions), false);
+                    return options.externalResult ?? true;
+                }
+            })
+        );
+        instantiation.stub(
+            ICommandService,
+            upcastPartial<ICommandService>({
+                executeCommand: (id, uri: URI) =>
+                    asPromise(() => {
+                        calls.push({ command: id, uri: uri.toString() });
+                        return undefined;
+                    })
+            })
+        );
+        instantiation.stub(
+            IWorkbenchEnvironmentService,
+            upcastPartial<IWorkbenchEnvironmentService>({ isSessionsWindow: options.sessions ?? true })
+        );
+        instantiation.stub(
+            IWorkspaceContextService,
+            upcastPartial<IWorkspaceContextService>({
+                isInsideWorkspace: (uri) =>
+                    (options.roots ?? [root]).some((folder) => extUri.isEqualOrParent(uri, folder))
+            })
+        );
+        instantiation.stub(
+            IFileService,
+            upcastPartial<IFileService>({
+                hasProvider: (uri) => [Schemas.file, Schemas.vscodeRemote].includes(uri.scheme),
+                stat: (uri) =>
+                    asPromise(() => {
+                        calls.push({ stat: uri.toString() });
+                        if (options.statError) {
+                            throw options.statError;
+                        }
+                        return upcastPartial<IFileStatWithPartialMetadata>({
+                            isDirectory: options.isDirectory ?? true
+                        });
+                    })
+            })
+        );
+        const opener = store.add(instantiation.createInstance(WorkbenchOpenerContribution));
+        return {
+            opener,
+            calls,
+            get registered() {
+                return registered;
+            }
+        };
+    }
+
+    for (const sessions of [false, true]) {
+        for (const uri of [
+            root,
+            URI.file('/workspace/project/nested/'),
+            URI.from({ scheme: Schemas.vscodeRemote, authority: 'ssh-remote+host', path: '/project/src' })
+        ]) {
+            test(`reveals workspace folders through the existing command (sessions: ${sessions}, ${uri.toString()})`, async () => {
+                const { opener, calls } = createOpener({ sessions, roots: [root, uri.with({ path: '/project' })] });
+                assert.deepStrictEqual(
+                    { handled: await opener.open(uri), calls },
+                    {
+                        handled: true,
+                        calls: [
+                            { stat: uri.toString() },
+                            { command: REVEAL_IN_EXPLORER_COMMAND_ID, uri: uri.toString() }
+                        ]
+                    }
+                );
+            });
+        }
+        test(`preserves file opening (sessions: ${sessions})`, async () => {
+            const { opener, calls } = createOpener({ sessions, isDirectory: false });
+            assert.deepStrictEqual(
+                { handled: await opener.open(root), calls },
+                { handled: false, calls: [{ stat: root.toString() }] }
+            );
+        });
+    }
+
+    test('normalizes paths and strips line selections before checking folders', async () => {
+        const { opener, calls } = createOpener();
+        await opener.open(URI.file('/workspace/project/src/../nested').with({ fragment: 'L12' }).toString());
+        const uri = URI.file('/workspace/project/nested').toString();
+        assert.deepStrictEqual(calls, [{ stat: uri }, { command: REVEAL_IN_EXPLORER_COMMAND_ID, uri }]);
+    });
+
+    for (const { uri, roots } of [
+        { uri: URI.file('/elsewhere/folder with spaces'), roots: [root] },
+        { uri: URI.file('/workspace/project-other'), roots: [root] },
+        { uri: root, roots: [] }
+    ]) {
+        test(`opens external local folders only in Sessions (${uri.toString()}, roots: ${roots.length})`, async () => {
+            const results = [];
+            for (const sessions of [false, true]) {
+                const { opener, calls } = createOpener({ sessions, roots });
+                results.push({ handled: await opener.open(uri, { fromUserGesture: true }), calls });
+            }
+            assert.deepStrictEqual(results, [
+                { handled: false, calls: [] },
+                {
+                    handled: true,
+                    calls: [
+                        { stat: uri.toString() },
+                        { external: uri.toString(), options: { openExternal: true, fromUserGesture: true } }
+                    ]
+                }
+            ]);
+        });
+    }
+
+    for (const uri of [
+        URI.parse('https://example.com'),
+        URI.parse('command:example'),
+        URI.parse('untitled:example'),
+        URI.parse('vscode-remote://host/elsewhere')
+    ]) {
+        test(`does not intercept unrelated links: ${uri.toString()}`, async () => {
+            const { opener, calls } = createOpener();
+            assert.deepStrictEqual({ handled: await opener.open(uri), calls }, { handled: false, calls: [] });
+        });
+    }
+
+    test('does not intercept explicitly external links', async () => {
+        const { opener, calls } = createOpener();
+        assert.deepStrictEqual(
+            { handled: await opener.open(root, { openExternal: true }), calls },
+            { handled: false, calls: [] }
+        );
+    });
+
+    test('leaves missing paths to the default opener', async () => {
+        const { opener } = createOpener({
+            statError: new FileOperationError('Missing', FileOperationResult.FILE_NOT_FOUND)
+        });
+        assert.strictEqual(await opener.open(root), false);
+    });
+
+    test('propagates unexpected stat errors', async () => {
+        const error = new FileOperationError('Permission denied', FileOperationResult.FILE_PERMISSION_DENIED);
+        const { opener } = createOpener({ statError: error });
+        await assert.rejects(opener.open(root), error);
+    });
+
+    test('reports external opening failures', async () => {
+        const { opener } = createOpener({ roots: [], externalResult: false });
+        await assert.rejects(opener.open(root), /Unable to open the folder/);
+    });
+
+    test('unregisters on disposal', () => {
+        const fixture = createOpener();
+        assert.strictEqual(fixture.registered, fixture.opener);
+        fixture.opener.dispose();
+        assert.strictEqual(fixture.registered, undefined);
+    });
+});
