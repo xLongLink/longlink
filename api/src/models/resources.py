@@ -31,9 +31,6 @@ class OrganizationSolutionSummary(BaseModel):
     public: bool = False
     description: str | None = None
 
-    # Categories
-    tag_ids: list[UUID] = Field(default_factory=list)
-
     # State
     status: Status
     deployment_pending: bool
