@@ -3,6 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+import { registerTreeViewActions } from '@/vs/workbench/browser/parts/views/treeViewActions.js';
 import * as cssJs from '@/vs/base/browser/cssValue.js';
 import { DataTransfers, IDragAndDropData } from '@/vs/base/browser/dnd.js';
 import * as DOM from '@/vs/base/browser/dom.js';
@@ -26,7 +27,6 @@ import { ActionRunner, IAction, Separator } from '@/vs/base/common/actions.js';
 import { asArray } from '@/vs/base/common/arrays.js';
 import { asPromise, timeout } from '@/vs/base/common/async.js';
 import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
 import { isCancellationError, onUnexpectedError, toError } from '@/vs/base/common/errors.js';
 import { Emitter, Event } from '@/vs/base/common/event.js';
 import { createMatches, FuzzyScore } from '@/vs/base/common/filters.js';
@@ -62,23 +62,10 @@ import {
     createActionViewItem,
     getContextMenuActions
 } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import {
-    Action2,
-    IMenuService,
-    MenuId,
-    MenuRegistry,
-    registerAction2
-} from '@/vs/platform/actions/common/actions.js';
+import { IMenuService, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
 import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import {
-    ContextKeyExpr,
-    ContextKeyExpression,
-    IContextKey,
-    IContextKeyChangeEvent,
-    IContextKeyService,
-    RawContextKey
-} from '@/vs/platform/contextkey/common/contextkey.js';
+import { ContextKeyExpression, IContextKey, IContextKeyChangeEvent, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
 import { CodeDataTransfers, LocalSelectionTransfer } from '@/vs/platform/dnd/browser/dnd.js';
 import { FileKind } from '@/vs/platform/files/common/files.js';
@@ -705,57 +692,18 @@ abstract class AbstractTreeView extends Disposable implements ITreeView {
     }
 
     private registerActions() {
-        const { id, refreshContextKey, collapseAllContextKey, collapseAllToggleContextKey } = this;
-        const refresh = () => this.refresh();
-        const getTree = () => this.tree;
-        this._register(
-            registerAction2(
-                class extends Action2 {
-                    constructor() {
-                        super({
-                            id: `workbench.actions.treeView.${id}.refresh`,
-                            title: localize('refresh', 'Refresh'),
-                            menu: {
-                                id: MenuId.ViewTitle,
-                                when: ContextKeyExpr.and(ContextKeyExpr.equals('view', id), refreshContextKey),
-                                group: 'navigation',
-                                order: Number.MAX_SAFE_INTEGER - 1
-                            },
-                            icon: Codicon.refresh
-                        });
-                    }
-                    async run(): Promise<void> {
-                        return refresh();
-                    }
+        this._register(registerTreeViewActions(
+            this.id,
+            this.refreshContextKey,
+            this.collapseAllContextKey,
+            this.collapseAllToggleContextKey,
+            () => this.refresh(),
+            async () => {
+                if (this.tree) {
+                    await new CollapseAllAction<ITreeItem, ITreeItem, FuzzyScore>(this.tree, true).run();
                 }
-            )
-        );
-        this._register(
-            registerAction2(
-                class extends Action2 {
-                    constructor() {
-                        super({
-                            id: `workbench.actions.treeView.${id}.collapseAll`,
-                            title: localize('collapseAll', 'Collapse All'),
-                            menu: {
-                                id: MenuId.ViewTitle,
-                                when: ContextKeyExpr.and(ContextKeyExpr.equals('view', id), collapseAllContextKey),
-                                group: 'navigation',
-                                order: Number.MAX_SAFE_INTEGER
-                            },
-                            precondition: collapseAllToggleContextKey,
-                            icon: Codicon.collapseAll
-                        });
-                    }
-                    async run(): Promise<void> {
-                        const tree = getTree();
-                        if (tree) {
-                            return new CollapseAllAction<ITreeItem, ITreeItem, FuzzyScore>(tree, true).run();
-                        }
-                    }
-                }
-            )
-        );
+            }
+        ));
     }
 
     setVisibility(isVisible: boolean): void {

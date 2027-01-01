@@ -25,7 +25,6 @@ import {
 } from '@/vs/base/common/lifecycle.js';
 import { ThemeIcon } from '@/vs/base/common/themables.js';
 import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
 import { Range } from '@/vs/editor/common/core/range.js';
 import { IModelDeltaDecoration } from '@/vs/editor/common/model.js';
 import { getIconClassesForLanguageId } from '@/vs/editor/common/services/getIconClasses.js';
@@ -36,38 +35,17 @@ import {
 } from '@/ui/base/actions/menuEntryActionViewItem.js';
 import { IMenu, IMenuService, MenuId, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import {
-    Extensions as ConfigurationExtensions,
-    IConfigurationRegistry
-} from '@/vs/platform/configuration/common/configurationRegistry.js';
 import { IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
 import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
 import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import { IWorkbenchDataTreeOptions } from '@/vs/platform/list/browser/listService.js';
 import { MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
 import { listErrorForeground, listWarningForeground } from '@/vs/platform/theme/common/colorRegistry.js';
 import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
-import { IEditorPane } from '@/vs/workbench/common/editor.js';
 import { IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
-import {
-    IBreadcrumbsDataSource,
-    IBreadcrumbsOutlineElement,
-    IOutline,
-    IOutlineComparator,
-    IOutlineCreator,
-    IOutlineListConfig,
-    IOutlineService,
-    IQuickPickDataSource,
-    IQuickPickOutlineElement,
-    OutlineChangeEvent,
-    OutlineConfigCollapseItemsValues,
-    OutlineConfigKeys,
-    OutlineTarget
-} from '@/vs/workbench/services/outline/browser/outline.js';
+import { IBreadcrumbsDataSource, IBreadcrumbsOutlineElement, IOutline, IOutlineComparator, IOutlineListConfig, IQuickPickDataSource, IQuickPickOutlineElement, OutlineChangeEvent, OutlineConfigCollapseItemsValues, OutlineConfigKeys, OutlineTarget } from '@/vs/workbench/services/outline/browser/outline.js';
 import { CellKind, NotebookCellsChangeType, NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     INotebookExecutionStateService,
@@ -85,7 +63,6 @@ import {
     INotebookEditorPane,
     INotebookViewModel
 } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookEditor } from '@/ui/features/notebook/notebookEditor.js';
 import { MarkupCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
 import {
     INotebookCellOutlineDataSource,
@@ -1021,39 +998,6 @@ export class NotebookCellOutline implements IOutline<OutlineEntry> {
     }
 }
 
-export class NotebookOutlineCreator implements IOutlineCreator<NotebookEditor, OutlineEntry> {
-    static readonly ID = 'workbench.contrib.notebookOutlineCreator';
-
-    readonly dispose: () => void;
-
-    constructor(
-        @IOutlineService outlineService: IOutlineService,
-        @IInstantiationService
-        private readonly _instantiationService: IInstantiationService
-    ) {
-        const reg = outlineService.registerOutlineCreator(this);
-        this.dispose = () => reg.dispose();
-    }
-
-    matches(candidate: IEditorPane): candidate is NotebookEditor {
-        return candidate.getId() === NotebookEditor.ID;
-    }
-
-    async createOutline(
-        editor: INotebookEditorPane,
-        target: OutlineTarget,
-        cancelToken: CancellationToken
-    ): Promise<IOutline<OutlineEntry> | undefined> {
-        const outline = this._instantiationService.createInstance(NotebookCellOutline, editor, target);
-        if (target === OutlineTarget.QuickPick) {
-            // The quickpick creates the outline on demand
-            // so we need to ensure the symbols are pre-cached before the entries are syncronously requested
-            await outline.doComputeSymbols(cancelToken);
-        }
-        return outline;
-    }
-}
-
 export const NotebookOutlineContext = {
     CellKind: new RawContextKey<CellKind>('notebookCellKind', undefined),
     CellHasChildren: new RawContextKey<boolean>('notebookCellHasChildren', false),
@@ -1061,50 +1005,3 @@ export const NotebookOutlineContext = {
     CellFoldingState: new RawContextKey<CellFoldingState>('notebookCellFoldingState', CellFoldingState.None),
     OutlineElementTarget: new RawContextKey<OutlineTarget>('notebookOutlineElementTarget', undefined)
 };
-
-registerWorkbenchContribution2(NotebookOutlineCreator.ID, NotebookOutlineCreator, WorkbenchPhase.Eventually);
-
-Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Configuration).registerConfiguration({
-    id: 'notebook',
-    order: 100,
-    type: 'object',
-    properties: {
-        [NotebookSetting.outlineShowMarkdownHeadersOnly]: {
-            type: 'boolean',
-            default: true,
-            markdownDescription: localize(
-                'outline.showMarkdownHeadersOnly',
-                'When enabled, notebook outline will show only markdown cells containing a header.'
-            )
-        },
-        [NotebookSetting.outlineShowCodeCells]: {
-            type: 'boolean',
-            default: false,
-            markdownDescription: localize('outline.showCodeCells', 'When enabled, notebook outline shows code cells.')
-        },
-        [NotebookSetting.outlineShowCodeCellSymbols]: {
-            type: 'boolean',
-            default: true,
-            markdownDescription: localize(
-                'outline.showCodeCellSymbols',
-                'When enabled, notebook outline shows code cell symbols. Relies on `#notebook.outline.showCodeCells#` being enabled.'
-            )
-        },
-        [NotebookSetting.breadcrumbsShowCodeCells]: {
-            type: 'boolean',
-            default: true,
-            markdownDescription: localize(
-                'breadcrumbs.showCodeCells',
-                'When enabled, notebook breadcrumbs contain code cells.'
-            )
-        },
-        [NotebookSetting.gotoSymbolsAllSymbols]: {
-            type: 'boolean',
-            default: true,
-            markdownDescription: localize(
-                'notebook.gotoSymbols.showAllSymbols',
-                'When enabled, the Go to Symbol Quick Pick will display full code symbols from the notebook, as well as Markdown headers.'
-            )
-        }
-    }
-});

@@ -108,7 +108,8 @@ import '@/vs/workbench/contrib/notebook/browser/contrib/saveParticipants/savePar
 import '@/vs/workbench/contrib/notebook/browser/contrib/layout/layoutActions.js';
 import '@/vs/workbench/contrib/notebook/browser/contrib/marker/markerProvider.js';
 import '@/vs/workbench/contrib/notebook/browser/contrib/navigation/arrow.js';
-import '@/ui/features/notebook/contrib/outline/notebookOutline.js';
+import '@/vs/workbench/contrib/notebook/browser/contrib/outline/notebookOutline.contribution.js';
+import '@/vs/workbench/contrib/notebook/browser/outputEditor/notebookOutputEditor.contribution.js';
 import '@/vs/workbench/contrib/notebook/browser/contrib/profile/notebookProfile.js';
 import '@/vs/workbench/contrib/notebook/browser/contrib/cellStatusBar/statusBarProviders.js';
 import '@/vs/workbench/contrib/notebook/browser/contrib/cellStatusBar/contributedStatusBarItemController.js';

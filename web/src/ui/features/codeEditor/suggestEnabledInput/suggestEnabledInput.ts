@@ -34,7 +34,7 @@ import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common
 import {
     IHistoryNavigationContext,
     registerAndCreateHistoryNavigationContext
-} from '@/ui/base/history/contextScopedHistoryWidget.js';
+} from '@/vs/platform/history/browser/historyNavigation.js';
 import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
 import {

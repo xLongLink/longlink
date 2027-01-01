@@ -9,12 +9,8 @@ import { IBoundarySashes } from '@/ui/base/sash/sash.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import { Registry } from '@/vs/platform/registry/common/platform.js';
 
-import {
-    Extensions,
-    PaneComposite,
-    PaneCompositeDescriptor,
-    PaneCompositeRegistry
-} from '@/ui/workbench/panecomposite.js';
+import { PaneComposite } from '@/ui/workbench/panecomposite.js';
+import { Extensions, PaneCompositeDescriptor, PaneCompositeRegistry } from '@/vs/workbench/browser/paneCompositeRegistry.js';
 
 suite('Viewlets', () => {
     class TestViewlet extends PaneComposite {

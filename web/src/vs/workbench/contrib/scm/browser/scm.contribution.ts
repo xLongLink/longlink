@@ -55,7 +55,9 @@ import { SCMAccessibilityHelp } from '@/vs/workbench/contrib/scm/browser/scmAcce
 import { SCMHistoryViewPane } from '@/ui/features/scm/scmHistoryViewPane.js';
 import { SCMInputContextKeys } from '@/ui/features/scm/scmInput.js';
 import { SCMRepositoriesViewPane } from '@/ui/features/scm/scmRepositoriesViewPane.js';
-import { ContextKeys, SCMViewPane } from '@/ui/features/scm/scmViewPane.js';
+import { ContextKeys } from '@/vs/workbench/contrib/scm/browser/scmViewActions.js';
+import { SCMViewPane } from '@/ui/features/scm/scmViewPane.js';
+
 import { SCMViewPaneContainer } from '@/ui/features/scm/scmViewPaneContainer.js';
 import { RepositoryPicker } from '@/vs/workbench/contrib/scm/browser/scmViewService.js';
 import { isSCMRepository } from '@/vs/workbench/contrib/scm/browser/util.js';

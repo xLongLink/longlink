@@ -3,10 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+import { Codicon } from '@/vs/base/common/codicons.js';
 import { IAction } from '@/vs/base/common/actions.js';
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { ILocalizedString, localize, localize2 } from '@/vs/nls.js';
-import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { Action2, MenuId, MenuRegistry, registerAction2 } from '@/vs/platform/actions/common/actions.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ContextKeyExpr,
@@ -386,3 +387,10 @@ export const ACCOUNTS_ACTIVITY_TILE_ACTION: IAction = {
     enabled: true,
     run: function (): void {}
 };
+
+MenuRegistry.appendMenuItem(MenuId.CommandCenter, {
+    submenu: MenuId.CommandCenterCenter,
+    title: localize('title3', 'Command Center'),
+    icon: Codicon.shield,
+    order: 101
+});

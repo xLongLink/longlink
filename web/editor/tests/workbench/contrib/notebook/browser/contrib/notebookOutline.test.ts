@@ -20,9 +20,9 @@ import { IFileIconTheme, IThemeService } from '@/vs/platform/theme/common/themeS
 
 import { IEditorPaneSelectionChangeEvent } from '@/vs/workbench/common/editor.js';
 import {
-    NotebookCellOutline,
-    NotebookOutlineCreator
+    NotebookCellOutline
 } from '@/ui/features/notebook/contrib/outline/notebookOutline.js';
+import { NotebookOutlineCreator } from '@/vs/workbench/contrib/notebook/browser/contrib/outline/notebookOutline.contribution.js';
 import {
     IActiveNotebookEditor,
     INotebookEditorPane

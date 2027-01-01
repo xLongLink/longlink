@@ -26,16 +26,14 @@ import {
 import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
 import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
 import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ViewPaneContainerAction } from '@/vs/workbench/browser/parts/views/viewPaneContainerActions.js';
 import { ILogger, ILoggerService } from '@/vs/platform/log/common/log.js';
 import { Registry } from '@/vs/platform/registry/common/platform.js';
 import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
-import {
-    ViewPaneContainer,
-    ViewPaneContainerAction,
-    ViewsSubMenu
-} from '@/ui/workbench/parts/views/viewPaneContainer.js';
+import { ViewPaneContainer } from '@/ui/workbench/parts/views/viewPaneContainer.js';
+import { ViewsSubMenu } from '@/vs/workbench/browser/parts/views/viewMenuActions.js';
 import {
     defaultViewIcon,
     Extensions as ViewExtensions,

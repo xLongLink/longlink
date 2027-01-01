@@ -21,7 +21,7 @@ import {
     MenuWorkbenchToolBar,
     WorkbenchToolBar
 } from '@/ui/base/actions/toolbar.js';
-import { MenuId, MenuRegistry, SubmenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { MenuId, SubmenuItemAction } from '@/vs/platform/actions/common/actions.js';
 import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
 import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
@@ -276,10 +276,3 @@ class CommandCenterCenterViewItem extends BaseActionViewItem {
         return title;
     }
 }
-
-MenuRegistry.appendMenuItem(MenuId.CommandCenter, {
-    submenu: MenuId.CommandCenterCenter,
-    title: localize('title3', 'Command Center'),
-    icon: Codicon.shield,
-    order: 101
-});

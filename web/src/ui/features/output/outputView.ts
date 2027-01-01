@@ -2,14 +2,14 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
+import { registerOutputCategoryAction } from '@/vs/workbench/contrib/output/browser/outputCategoryAction.js';
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/ui/features/output/output.css';
 import { Dimension } from '@/vs/base/browser/dom.js';
 import { pushMany } from '@/vs/base/common/arrays.js';
-import { asPromise, CancelablePromise, createCancelablePromise } from '@/vs/base/common/async.js';
+import { CancelablePromise, createCancelablePromise } from '@/vs/base/common/async.js';
 import { CancellationToken } from '@/vs/base/common/cancellation.js';
 import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { escapeRegExpCharacters } from '@/vs/base/common/strings.js';
 import * as nls from '@/vs/nls.js';
 import { localize } from '@/vs/nls.js';
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
@@ -27,9 +27,8 @@ import { IEditorContribution, IEditorDecorationsCollection } from '@/vs/editor/c
 import { IModelDeltaDecoration, ITextModel } from '@/vs/editor/common/model.js';
 import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
 import { FindDecorations } from '@/vs/editor/contrib/find/browser/findDecorations.js';
-import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { ContextKeyExpr, IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
 import { ITextEditorOptions } from '@/vs/platform/editor/common/editor.js';
 import { IFileService } from '@/vs/platform/files/common/files.js';
@@ -46,7 +45,6 @@ import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 import { computeEditorAriaLabel } from '@/vs/workbench/browser/editor.js';
 import { IEditorConfiguration } from '@/ui/workbench/parts/editor/textEditor.js';
 import { AbstractTextResourceEditor } from '@/ui/workbench/parts/editor/textResourceEditor.js';
-import { viewFilterSubmenu } from '@/ui/workbench/parts/views/viewFilter.js';
 import { FilterViewPane, IViewPaneOptions } from '@/ui/workbench/parts/views/viewPane.js';
 import { ResourceContextKey } from '@/vs/workbench/common/contextkeys.js';
 import { IEditorOpenContext } from '@/vs/workbench/common/editor.js';
@@ -55,17 +53,7 @@ import { Memento } from '@/vs/workbench/common/memento.js';
 import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
 import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import {
-    CONTEXT_IN_OUTPUT,
-    CONTEXT_OUTPUT_SCROLL_LOCK,
-    HIDE_CATEGORY_FILTER_CONTEXT,
-    ILogEntry,
-    IOutputChannel,
-    IOutputService,
-    IOutputViewFilters,
-    OUTPUT_FILTER_FOCUS_CONTEXT,
-    OUTPUT_VIEW_ID
-} from '@/vs/workbench/services/output/common/output.js';
+import { CONTEXT_IN_OUTPUT, CONTEXT_OUTPUT_SCROLL_LOCK, ILogEntry, IOutputChannel, IOutputService, IOutputViewFilters, OUTPUT_FILTER_FOCUS_CONTEXT, OUTPUT_VIEW_ID } from '@/vs/workbench/services/output/common/output.js';
 import { Markers } from '@/vs/workbench/contrib/markers/common/markers.js';
 
 interface IOutputViewState {
@@ -503,28 +491,7 @@ export class FilterController extends Disposable implements IEditorContribution 
                 }
                 this.categories.set(categoryFilter, categoryName);
                 this.modelDisposables.add(
-                    registerAction2(
-                        class extends Action2 {
-                            constructor() {
-                                super({
-                                    id: `workbench.actions.${OUTPUT_VIEW_ID}.toggle.${categoryFilter}`,
-                                    title: categoryName,
-                                    toggled: ContextKeyExpr.regex(
-                                        HIDE_CATEGORY_FILTER_CONTEXT.key,
-                                        new RegExp(`.*,${escapeRegExpCharacters(categoryFilter)},.*`)
-                                    ).negate(),
-                                    menu: {
-                                        id: viewFilterSubmenu,
-                                        group: '1_category_filter',
-                                        when: ContextKeyExpr.and(ContextKeyExpr.equals('view', OUTPUT_VIEW_ID))
-                                    }
-                                });
-                            }
-                            run(): Promise<void> {
-                                return asPromise(() => outputService.filters.toggleCategory(categoryFilter));
-                            }
-                        }
-                    )
+                    registerOutputCategoryAction(outputService, categoryFilter, categoryName)
                 );
             }
         }

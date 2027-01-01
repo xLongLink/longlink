@@ -25,7 +25,7 @@ import { TestThemeService } from '@web/editor/tests/platform/theme/common/testTh
 import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
-import { PaneCompositeRegistry } from '@/ui/workbench/panecomposite.js';
+import { PaneCompositeRegistry } from '@/vs/workbench/browser/paneCompositeRegistry.js';
 import { getEnabledViewContainerContextKey, LayoutModeContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     IView,
@@ -38,7 +38,7 @@ import {
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IExtensionService, NullExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
 import { ViewsService } from '@/vs/workbench/services/views/browser/viewsService.js';
 import { TestContextService, TestStorageService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 

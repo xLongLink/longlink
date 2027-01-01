@@ -42,7 +42,7 @@ import { IColorTheme, IThemeService } from '@/vs/platform/theme/common/themeServ
 
 import { ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import { IActivity, IBadge, IconBadge, NumberBadge, ProgressBadge } from '@/vs/workbench/services/activity/common/activity.js';
-import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
 import { Before2D, CompositeDragAndDropObserver, ICompositeDragAndDrop, toggleDropEffect } from '@/vs/workbench/browser/dnd.js';
 
 export interface ICompositeBar {

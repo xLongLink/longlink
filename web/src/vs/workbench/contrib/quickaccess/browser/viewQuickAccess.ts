@@ -24,10 +24,10 @@ import {
     ItemActivation
 } from '@/vs/platform/quickinput/common/quickInput.js';
 
-import { PaneCompositeDescriptor } from '@/ui/workbench/panecomposite.js';
+import { PaneCompositeDescriptor } from '@/vs/workbench/browser/paneCompositeRegistry.js';
 import { IViewDescriptorService, ViewContainer, ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import { IOutputService } from '@/vs/workbench/services/output/common/output.js';
-import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import { ITerminalGroupService, ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 

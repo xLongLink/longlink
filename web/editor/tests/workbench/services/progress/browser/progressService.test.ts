@@ -34,7 +34,7 @@ import { IViewDescriptor, IViewDescriptorService } from '@/vs/workbench/common/v
 import { IActivityService } from '@/vs/workbench/services/activity/common/activity.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import { NotificationService } from '@/vs/workbench/services/notification/common/notificationService.js';
-import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
 import { ProgressService } from '@/vs/workbench/services/progress/browser/progressService.js';
 import {
     IStatusbarEntry,

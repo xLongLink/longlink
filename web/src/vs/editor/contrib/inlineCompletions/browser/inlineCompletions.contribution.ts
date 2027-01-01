@@ -32,7 +32,7 @@ import {
     TriggerInlineSuggestionAction
 } from '@/vs/editor/contrib/inlineCompletions/browser/controller/commands.js';
 import { InlineCompletionsController } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
-import { InlineCompletionsHoverParticipant } from '@/vs/editor/contrib/inlineCompletions/browser/hintsWidget/hoverParticipant.js';
+import { InlineCompletionsHoverParticipant } from '@/ui/editor/inlineCompletions/hintsWidget/hoverParticipant.js';
 import { InlineCompletionsAccessibleView } from '@/vs/editor/contrib/inlineCompletions/browser/inlineCompletionsAccessibleView.js';
 
 registerEditorContribution(

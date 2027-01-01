@@ -41,7 +41,7 @@ import { searchViewIcon } from '@/vs/workbench/contrib/search/browser/searchIcon
 import { SearchViewModelWorkbenchService } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchModel.js';
 import { ISearchViewModelWorkbenchService } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchViewModelWorkbenchService.js';
 import { SearchView } from '@/ui/features/search/searchView.js';
-import { registerContributions as searchWidgetContributions } from '@/ui/features/search/searchWidget.js';
+import { registerContributions as searchWidgetContributions } from '@/vs/workbench/contrib/search/browser/searchWidgetActions.js';
 
 import '@/vs/workbench/contrib/search/browser/searchActionsCopy.js';
 import '@/vs/workbench/contrib/search/browser/searchActionsFind.js';

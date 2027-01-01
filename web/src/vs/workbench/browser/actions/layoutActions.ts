@@ -73,7 +73,7 @@ import {
     positionToString,
     ZenModeSettings
 } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
 import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import { ToggleAuxiliaryBarAction } from '@/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarActions.js';
