@@ -1,10 +1,6 @@
 import { siteUrl } from '@/site';
 
-const legalPages = [
-    { url: '/terms', title: 'Terms of Service' },
-    { url: '/privacy', title: 'Privacy Policy' },
-    { url: '/impressum', title: 'Impressum' }
-];
+const legalPages = [{ url: '/impressum', title: 'Impressum' }];
 const links = legalPages.map((page) => `<a href="${page.url}/">${page.title}</a>`).join('');
 
 function document(path: string, title: string, body: string) {
