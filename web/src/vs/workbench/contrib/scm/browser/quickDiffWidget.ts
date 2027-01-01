@@ -190,7 +190,7 @@ class QuickDiffWidget extends PeekViewWidget {
         @IThemeService private readonly themeService: IThemeService,
         @IInstantiationService instantiationService: IInstantiationService,
         @IMenuService private readonly menuService: IMenuService,
-        @IContextKeyService private contextKeyService: IContextKeyService,
+        @IContextKeyService private readonly contextKeyService: IContextKeyService,
         @IQuickDiffService private readonly quickDiffService: IQuickDiffService
     ) {
         super(
@@ -201,16 +201,6 @@ class QuickDiffWidget extends PeekViewWidget {
 
         this._disposables.add(themeService.onDidColorThemeChange(this._applyTheme.bind(this)));
         this._applyTheme(themeService.getColorTheme());
-
-        if (!Iterable.isEmpty(this.model.originalTextModels)) {
-            contextKeyService = contextKeyService.createOverlay([
-                ['originalResourceScheme', Iterable.first(this.model.originalTextModels)?.uri.scheme],
-                [
-                    'originalResourceSchemes',
-                    Iterable.map(this.model.originalTextModels, (textModel) => textModel.uri.scheme)
-                ]
-            ]);
-        }
 
         this.create();
         if (editor.hasModel()) {
