@@ -139,9 +139,6 @@ suite('TerminalTabbedView', () => {
                 override readonly onDidChangeInstances = Event.None;
                 override readonly onDidDisposeInstance = Event.None;
                 override setContainers(): void {}
-                override getPrimaryBackend() {
-                    return undefined;
-                }
             })()
         );
         instantiationService.stub(
