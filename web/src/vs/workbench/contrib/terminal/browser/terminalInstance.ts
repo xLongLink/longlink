@@ -68,10 +68,8 @@ import {
 import { PromptInputState } from '@/vs/platform/terminal/common/capabilities/commandDetection/promptInputModel.js';
 import { TerminalCapabilityStoreMultiplexer } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
 import {
-    IEnvironmentVariableCollection,
     IMergedEnvironmentVariableCollection
 } from '@/vs/platform/terminal/common/environmentVariable.js';
-import { deserializeEnvironmentVariableCollections } from '@/vs/platform/terminal/common/environmentVariableShared.js';
 import {
     GeneralShellType,
     IProcessDataEvent,
@@ -113,7 +111,6 @@ import { IPreferencesService } from '@/vs/workbench/services/preferences/common/
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 import { AccessibilityCommandId } from '@/vs/workbench/contrib/accessibility/common/accessibilityCommands.js';
-import { IEnvironmentVariableInfo } from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';
 import {
     ITerminalProcessManager,
     ITerminalProfileResolverService,
@@ -126,7 +123,6 @@ import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/term
 import {
     getShellIntegrationTimeout,
     getUriLabelForShell,
-    getWorkspaceForTerminal,
     preparePathForShell
 } from '@/vs/workbench/contrib/terminal/common/terminalEnvironment.js';
 import { getTerminalAccessibleTitle, terminalStrings } from '@/vs/workbench/contrib/terminal/common/terminalStrings.js';
@@ -669,13 +665,12 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
                             )(refreshInfo)
                         );
                         store.add(
-                            e.capability.onCommandExecuted(async (command) => {
+                            e.capability.onCommandExecuted((command) => {
                                 // Only generate ID if command doesn't already have one (i.e., it's a manual command, not Copilot-initiated)
                                 // The tool terminal sets the command ID before command start, so this won't override it
                                 if (!command.id && command.command) {
                                     const commandId = generateUuid();
                                     this.xterm?.shellIntegration.setNextCommandId(command.command, commandId);
-                                    await this._processManager.setNextCommandId(command.command, commandId);
                                 }
                             })
                         );
@@ -761,11 +756,6 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
                     this.setShellType(guessShellTypeFromExecutable(os, this.shellLaunchConfig.executable));
                 }
 
-                // Starts the window handle lookup early; createProcess waits for it before starting the shell
-                this._processManager
-                    .setParentWindow(dom.getWindow(this._container).vscodeWindowId)
-                    ?.catch(onUnexpectedError);
-
                 await this._createProcess();
 
                 // Re-establish the title after reconnect
@@ -795,7 +785,6 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
                     this._setAriaLabel(this.xterm?.raw, this._instanceId, this.title);
                 }
                 if (e.affectsConfiguration('terminal.integrated')) {
-                    this.updateConfig();
                     this.setVisible(this._isVisible);
                 }
                 const layoutSettings: string[] = [
@@ -1336,7 +1325,6 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
         if (commandId && commandDetection) {
             const commandLineToReport = commandLineForMetadata ?? commandLine;
             this.xterm?.shellIntegration.setNextCommandId(commandLineToReport, commandId);
-            await this._processManager.setNextCommandId(commandLineToReport, commandId);
         }
 
         // Determine whether to send ETX (ctrl+c) before running the command. Only do this when the
@@ -1371,7 +1359,6 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
         // The container changed, reattach
         this._container = container;
         this._container.appendChild(this._host.element);
-        this._processManager.setParentWindow(dom.getWindow(container).vscodeWindowId)?.catch(onUnexpectedError);
 
         // If xterm is already attached, call open again to pick up any changes to the window.
         if (this.xterm?.raw.element) {
@@ -1548,7 +1535,6 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
         if (this._lastLayoutDimensions) {
             this.layout(this._lastLayoutDimensions);
         }
-        this.updateConfig();
 
         // If IShellLaunchConfig.waitOnExit was true and the process finished before the terminal
         // panel was initialized.
@@ -1818,17 +1804,8 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
     }
 
     protected _createProcessManager(): TerminalProcessManager {
-        let deserializedCollections: ReadonlyMap<string, IEnvironmentVariableCollection> | undefined;
-        if (this.shellLaunchConfig.attachPersistentProcess?.environmentVariableCollections) {
-            deserializedCollections = deserializeEnvironmentVariableCollections(
-                this.shellLaunchConfig.attachPersistentProcess.environmentVariableCollections
-            );
-        }
-        const processManager = this._scopedInstantiationService.createInstance(
-            TerminalProcessManager,
+        const processManager = new TerminalProcessManager(
             this._instanceId,
-            this.shellLaunchConfig?.cwd,
-            deserializedCollections,
             this.shellLaunchConfig.shellIntegrationNonce ??
                 this.shellLaunchConfig.attachPersistentProcess?.shellIntegrationNonce
         );
@@ -1936,9 +1913,6 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
             this._initialDataEvents?.push(ev.data)
         );
         this._register(processManager.onProcessReplayComplete(() => this._onProcessReplayComplete.fire()));
-        this._register(
-            processManager.onEnvironmentVariableInfoChanged((e) => this._onEnvironmentVariableInfoChanged(e))
-        );
         this._register(
             processManager.onPtyDisconnect(() => {
                 if (this.xterm) {
@@ -2335,18 +2309,6 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
 
         this._isExiting = false;
 
-        // Dispose the environment info widget if it exists
-        this.statusList.remove(TerminalStatus.RelaunchNeeded);
-
-        if (!reset) {
-            // HACK: Force initialText to be non-falsy for reused terminals such that the
-            // conptyInheritCursor flag is passed to the node-pty, this flag can cause a Window to stop
-            // responding in Windows 10 1903 so we only want to use it when something is definitely written
-            // to the terminal.
-            shell.initialText = ' ';
-        }
-
-        // Set the new shell launch config
         this._shellLaunchConfig = shell; // Must be done before calling _createProcess()
         await this._processManager
             .relaunch(
@@ -2434,12 +2396,6 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
             }
             throw e;
         }
-    }
-
-    updateConfig(): void {
-        this._refreshEnvironmentVariableInfoWidgetState(this._processManager.environmentVariableInfo)?.catch(
-            onUnexpectedError
-        );
     }
 
     private _updateUnicodeVersion(): void {
@@ -2824,59 +2780,6 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
         this._shellLaunchConfig.cwd = shellLaunchConfig.cwd;
         this._shellLaunchConfig.executable = shellLaunchConfig.executable;
         this._shellLaunchConfig.env = shellLaunchConfig.env;
-    }
-
-    private _onEnvironmentVariableInfoChanged(info: IEnvironmentVariableInfo | undefined): void {
-        if (info?.requiresAction) {
-            this.xterm?.raw.textarea?.setAttribute(
-                'aria-label',
-                nls.localize(
-                    'terminalStaleTextBoxAriaLabel',
-                    "Terminal {0} environment is stale, run the 'Show Environment Information' command for more information",
-                    this._instanceId
-                )
-            );
-        } else {
-            this._setAriaLabel(this.xterm?.raw, this._instanceId, this._title);
-        }
-        this._refreshEnvironmentVariableInfoWidgetState(info)?.catch(onUnexpectedError);
-    }
-
-    private async _refreshEnvironmentVariableInfoWidgetState(info?: IEnvironmentVariableInfo): Promise<void> {
-        // Check if the status should exist
-        if (!info) {
-            this.statusList.remove(TerminalStatus.RelaunchNeeded);
-            this.statusList.remove(TerminalStatus.EnvironmentVariableInfoChangesActive);
-            return;
-        }
-
-        // Recreate the process seamlessly without informing the use if the following conditions are
-        // met.
-        if (
-            // The change requires a relaunch
-            info.requiresAction &&
-            // The feature is enabled
-            this._terminalConfigurationService.config.environmentChangesRelaunch &&
-            // Has not been interacted with
-            !this._processManager.hasWrittenData &&
-            !this._shellLaunchConfig.isFeatureTerminal &&
-            // Not a custom pty
-            !this._shellLaunchConfig.customPtyImplementation &&
-            // Not an extension owned terminal
-            !this._shellLaunchConfig.isExtensionOwnedTerminal &&
-            // Not a reconnected or revived terminal
-            !this._shellLaunchConfig.attachPersistentProcess
-        ) {
-            this.relaunch();
-            return;
-        }
-        // Re-create statuses
-        const workspaceFolder = getWorkspaceForTerminal(
-            this.shellLaunchConfig.cwd,
-            this._workspaceContextService,
-            this._historyService
-        );
-        this.statusList.add(info.getStatus({ workspaceFolder }));
     }
 
     getInitialCwd(): Promise<string> {

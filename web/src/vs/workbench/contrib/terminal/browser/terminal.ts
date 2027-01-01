@@ -430,13 +430,6 @@ export interface ITerminalService extends ITerminalInstanceHost {
      */
     getInstanceFromId(terminalId: number): ITerminalInstance | undefined;
 
-    /**
-     * An owner of terminals might be created after reconnection has occurred,
-     * so store them to be requested/adopted later
-     * @deprecated Use {@link onDidReconnectToSession}
-     */
-    getReconnectedTerminals(reconnectionOwner: string): ITerminalInstance[] | undefined;
-
     getActiveOrCreateInstance(options?: { acceptsInput?: boolean }): Promise<ITerminalInstance>;
     revealTerminal(source: ITerminalInstance, preserveFocus?: boolean): Promise<void>;
     /**
@@ -455,8 +448,6 @@ export interface ITerminalService extends ITerminalInstanceHost {
     moveToEditor(source: ITerminalInstance, group?: GroupIdentifier): void;
     moveIntoNewEditor(source: ITerminalInstance): void;
     moveToTerminalView(source: ITerminalInstance | URI): Promise<void>;
-    getPrimaryBackend(): ITerminalBackend | undefined;
-    setNextCommandId(id: number, commandLine: string, commandId: string): Promise<void>;
 
     /**
      * Fire the onActiveTabChanged event, this will trigger the terminal dropdown to be updated,
@@ -480,7 +471,6 @@ export interface ITerminalService extends ITerminalInstanceHost {
     getInstanceHost(target: ITerminalLocationOptions | undefined): Promise<ITerminalInstanceHost>;
 
     resolveLocation(location?: ITerminalLocationOptions): Promise<TerminalLocation | undefined>;
-    setNativeDelegate(nativeCalls: ITerminalServiceNativeDelegate): void;
 
     /**
      * Creates an instance event listener that listens to all instances, dynamically adding new
@@ -543,9 +533,6 @@ export interface ITerminalConfigurationService {
 }
 
 export class TerminalLinkQuickPickEvent extends MouseEvent {}
-export interface ITerminalServiceNativeDelegate {
-    getWindowCount(): Promise<number>;
-}
 
 /**
  * This service is responsible for integrating with the editor service and managing terminal

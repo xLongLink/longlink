@@ -21,17 +21,14 @@ import type {
     IProgressWindowOptions
 } from '@/vs/platform/progress/common/progress.js';
 import type { ISecretStorageProvider } from '@/vs/platform/secrets/common/secrets.js';
-import type { IShellLaunchConfig } from '@/vs/platform/terminal/common/terminal.js';
+import type { IShellLaunchConfig, ITerminalPty } from '@/vs/platform/terminal/common/terminal.js';
 import type { IFolderToOpen, IWorkspaceToOpen } from '@/vs/platform/window/common/window.js';
 
 import type { ChatRequest, GitRequest, GitStatus, ProcessRequest, ProcessResult, WorkspaceChat, WorkspaceProcess } from '@/protocol.js';
 import type { EditorGroupLayout } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import type { DiffRequest, DiffResult, Operation, Reply } from '@/protocol.js';
 import type { Session } from '@/session.js';
-import type {
-    IEmbedderTerminalOptions,
-    IEmbedderTerminalPty
-} from '@/vs/workbench/services/terminal/common/embedderTerminalService.js';
+import type { IEmbedderTerminalOptions } from '@/vs/workbench/services/terminal/common/embedderTerminalService.js';
 import type { IURLCallbackProvider } from '@/vs/workbench/services/url/browser/urlService.js';
 
 /**
@@ -187,7 +184,7 @@ export interface IWorkbenchConstructionOptions {
         canDetach(id: string): boolean;
         detach(id: string): void;
     };
-    readonly workspaceTerminal?: (config: IShellLaunchConfig) => IEmbedderTerminalPty;
+    readonly workspaceTerminal?: (config: IShellLaunchConfig) => ITerminalPty;
 
     /** Host-supplied storage for an API-backed workspace. */
     readonly workspaceFileSystem?: IFileSystemProvider;

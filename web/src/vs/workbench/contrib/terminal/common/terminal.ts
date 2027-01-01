@@ -43,7 +43,6 @@ import {
 import { IExtensionPointDescriptor } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
 import { AccessibilityCommandId } from '@/vs/workbench/contrib/accessibility/common/accessibilityCommands.js';
 import { defaultTerminalContribCommandsToSkipShell } from '@/vs/workbench/contrib/terminal/terminalContribExports.js';
-import { IEnvironmentVariableInfo } from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';
 
 export const TERMINAL_VIEW_ID = 'terminal';
 
@@ -207,11 +206,9 @@ export interface ITerminalConfiguration {
     confirmOnKill: ConfirmOnKill;
     enableBell: boolean;
     env: { linux: { [key: string]: string }; osx: { [key: string]: string }; windows: { [key: string]: string } };
-    environmentChangesRelaunch: boolean;
     showExitAlert: boolean;
     splitCwd: 'workspaceRoot' | 'initial' | 'inherited';
     windowsUseConptyDll?: boolean;
-    windowsReparentConsoleWindow?: boolean;
     wordSeparators: string;
     enableFileLinks: 'off' | 'on' | 'notRemote';
     allowedLinkSchemes: string[];
@@ -290,10 +287,8 @@ export interface ITerminalProcessInfo {
     readonly os: OperatingSystem | undefined;
     readonly userHome: string | undefined;
     readonly initialCwd: string;
-    readonly environmentVariableInfo: IEnvironmentVariableInfo | undefined;
     readonly persistentProcessId: number | undefined;
     readonly shouldPersist: boolean;
-    readonly hasWrittenData: boolean;
     readonly hasChildProcesses: boolean;
     readonly backend: ITerminalBackend | undefined;
     readonly capabilities: ITerminalCapabilityStore;
@@ -316,7 +311,6 @@ export interface ITerminalProcessManager extends IDisposable, ITerminalProcessIn
     readonly onBeforeProcessData: Event<IBeforeProcessDataEvent>;
     readonly onProcessData: Event<IProcessDataEvent>;
     readonly onProcessReplayComplete: Event<void>;
-    readonly onEnvironmentVariableInfoChanged: Event<IEnvironmentVariableInfo | undefined>;
     readonly onDidChangeProperty: Event<IProcessProperty>;
     readonly onProcessExit: Event<number | undefined>;
     readonly onRestoreCommands: Event<ISerializedCommandDetectionCapability>;
@@ -346,12 +340,7 @@ export interface ITerminalProcessManager extends IDisposable, ITerminalProcessIn
     setDimensions(cols: number, rows: number, sync: false, pixelWidth?: number, pixelHeight?: number): Promise<void>;
     setDimensions(cols: number, rows: number, sync: true, pixelWidth?: number, pixelHeight?: number): void;
     clearBuffer(): Promise<void>;
-    /**
-     * Sets the window hosting the terminal so the console window is owned by it (Windows only).
-     */
-    setParentWindow(windowId: number): Promise<void>;
     setUnicodeVersion(version: '6' | '11'): Promise<void>;
-    setNextCommandId(commandLine: string, commandId: string): Promise<void>;
     acknowledgeDataEvent(charCount: number): void;
     processBinary(data: string): void | Promise<void>;
 

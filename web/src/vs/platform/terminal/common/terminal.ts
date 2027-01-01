@@ -97,11 +97,9 @@ export const enum TerminalSettingId {
     EnvMacOs = 'terminal.integrated.env.osx',
     EnvLinux = 'terminal.integrated.env.linux',
     EnvWindows = 'terminal.integrated.env.windows',
-    EnvironmentChangesRelaunch = 'terminal.integrated.environmentChangesRelaunch',
     ShowExitAlert = 'terminal.integrated.showExitAlert',
     SplitCwd = 'terminal.integrated.splitCwd',
     WindowsUseConptyDll = 'terminal.integrated.windowsUseConptyDll',
-    WindowsReparentConsoleWindow = 'terminal.integrated.windowsReparentConsoleWindow',
     WordSeparators = 'terminal.integrated.wordSeparators',
     EnableFileLinks = 'terminal.integrated.enableFileLinks',
     AllowedLinkSchemes = 'terminal.integrated.allowedLinkSchemes',
@@ -574,7 +572,7 @@ export interface IShellLaunchConfig {
     /**
      * Custom PTY/pseudoterminal process to use.
      */
-    customPtyImplementation?: (terminalId: number, cols: number, rows: number) => ITerminalChildProcess;
+    customPtyImplementation?: (terminalId: number, cols: number, rows: number) => ITerminalPty;
 
     /**
      * This is a terminal that attaches to an already running terminal.
@@ -788,6 +786,12 @@ export interface IProcessReadyWindowsPty {
      */
     buildNumber: number;
 }
+
+export type ITerminalPty = Pick<
+    ITerminalChildProcess,
+    'onProcessData' | 'onProcessReady' | 'onProcessExit' | 'start' | 'shutdown' | 'input' | 'resize'
+> &
+    Partial<ITerminalChildProcess> & { readonly onConnectionChange?: Event<boolean> };
 
 /**
  * An interface representing a raw terminal child process, this contains a subset of the

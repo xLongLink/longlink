@@ -16,7 +16,6 @@ import { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilit
 import { IMergedEnvironmentVariableCollection } from '@/vs/platform/terminal/common/environmentVariable.js';
 import { ITerminalBackend } from '@/vs/platform/terminal/common/terminal.js';
 
-import { IEnvironmentVariableInfo } from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';
 import { ITerminalProcessInfo, ProcessState } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import {
     IDetachedTerminalInstance,
@@ -148,10 +147,8 @@ export class DetachedProcessInfo extends Disposable implements ITerminalProcessI
     os: OperatingSystem | undefined;
     userHome: string | undefined;
     initialCwd = '';
-    environmentVariableInfo: IEnvironmentVariableInfo | undefined;
     persistentProcessId: number | undefined;
     shouldPersist = false;
-    hasWrittenData = false;
     hasChildProcesses = false;
     backend: ITerminalBackend | undefined;
     capabilities: ITerminalCapabilityStore;
