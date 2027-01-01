@@ -10,8 +10,7 @@ export function serve(port: number) {
         routes: {
             '/editor/': platform,
             '/editor/user/*': platform,
-            '/editor/orgs/*': platform,
-            '/00000000-0000-4000-8000-000000000002/*': platform
+            '/editor/orgs/*': platform
         },
         async fetch(request) {
             let path: string;

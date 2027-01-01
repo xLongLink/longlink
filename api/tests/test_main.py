@@ -1,11 +1,10 @@
+import re
 import main
 import runpy
 import pytest
 from http import HTTPStatus
-from uuid import uuid4
 from httpx2 import AsyncClient
 from pathlib import Path
-from datetime import UTC, datetime
 from sqlmodel import col, select
 from factories import add_member, create_compute, create_solution, fetch_operations, create_organization, assert_no_new_operations
 from src.utils import images
@@ -276,8 +275,9 @@ def test_static_sitemap_lists_public_pages() -> None:
     # Assert
     assert response.status_code == HTTPStatus.OK
     assert "xml" in response.headers["content-type"]
-    assert "/explore/</loc>" in response.text
-    assert "/explore/companies" not in response.text
+    assert "/pricing/</loc>" in response.text
+    assert "/explore/" not in response.text
+    assert not re.search(r"<loc>https?://[^/]+/solutions/</loc>", response.text)
     assert "/ch/" not in response.text
 
 
@@ -339,15 +339,18 @@ def test_missing_asset_is_not_cached() -> None:
         ("/auth/register", 200),
         ("/docs/api", 200),
         ("/favicon.ico", 200),
-        ("/solutions", 200),
+        ("/solutions", 404),
+        ("/editor/admin/solutions", 404),
+        ("/editor/orgs/acme/solutions/orders", 404),
+        ("/editor/orgs/acme/settings", 200),
         ("/explore/companies", 404),
         ("/ch", 404),
         ("/ch/example", 404),
         ("/api/v1/companies", 404),
         ("/api/v1/companies/example", 404),
         ("/api/v1/companies/example/logo", 404),
-        ("/explore", 200),
-        ("/explore/", 200),
+        ("/explore", 404),
+        ("/explore/", 404),
         ("/explore/catalog", 404),
         ("/api/v1/unknown", 404),
         ("/api/unknown", 404),
@@ -360,7 +363,7 @@ def test_missing_asset_is_not_cached() -> None:
     ],
 )
 def test_frontend_namespaces_and_retired_public_routes(path: str, status: int) -> None:
-    """Keep specific frontend routes and missing namespaces outside public UUID matching."""
+    """Serve active frontend routes and reject retired pages."""
     # Arrange
     client = TestClient(main.app)
 
@@ -373,8 +376,8 @@ def test_frontend_namespaces_and_retired_public_routes(path: str, status: int) -
         assert response.headers["x-robots-tag"] == "noindex"
 
 
-async def test_public_browser_route_checks_ownership_and_current_publication(client: AsyncClient, users: tuple[User, User, User]) -> None:
-    """Serve public deep links without admitting wrong owners or unpublished targets."""
+async def test_public_solution_api_without_browser_routes(client: AsyncClient, users: tuple[User, User, User]) -> None:
+    """Keep published metadata accessible through the API after retiring browser deep links."""
     # Arrange
     organization = await create_organization(users[0])
     solution = await create_solution(organization)
@@ -385,48 +388,17 @@ async def test_public_browser_route_checks_ownership_and_current_publication(cli
         persisted.public = True
         await session.commit()
 
-    # Act and assert public roots, trailing slashes, deep links, and HEAD all reach the SPA.
+    # Act
+    metadata = await client.get(f"/api/v1/public/solutions/{solution.id}")
+
+    # Assert
+    assert metadata.status_code == HTTPStatus.OK
+    assert metadata.json()["id"] == str(solution.id)
     for suffix in ("", "/", "/nested/view"):
         for method in ("GET", "HEAD"):
             response = await client.request(method, f"{path}{suffix}")
-            assert response.status_code == HTTPStatus.OK
-            assert response.headers["content-type"].startswith("text/html")
-            assert response.headers["cache-control"] == "no-store"
-    for missing in (f"/{uuid4()}/{solution.id}", f"/{organization.id}/{uuid4()}", "/organization/solution"):
-        response = await client.get(missing)
-        assert response.status_code == HTTPStatus.NOT_FOUND
-
-    # Act and assert unpublishing revokes an existing deep link immediately.
-    async with session_scope() as session:
-        persisted = await session.get(Solution, solution.id)
-        assert persisted is not None
-        persisted.public = False
-        await session.commit()
-    response = await client.get(f"{path}/nested/view")
-    assert response.status_code == HTTPStatus.NOT_FOUND
-    assert response.headers["x-robots-tag"] == "noindex"
-
-    # Act and assert a public tombstoned Solution cannot regain browser access.
-    async with session_scope() as session:
-        persisted = await session.get(Solution, solution.id)
-        assert persisted is not None
-        persisted.public = True
-        persisted.deleted_at = datetime.now(UTC)
-        await session.commit()
-    response = await client.get(path)
-    assert response.status_code == HTTPStatus.NOT_FOUND
-
-    # Act and assert tombstoning the Organization also revokes a published Solution.
-    async with session_scope() as session:
-        persisted = await session.get(Solution, solution.id)
-        owner = await session.get(Organization, organization.id)
-        assert persisted is not None
-        assert owner is not None
-        persisted.deleted_at = None
-        owner.deleted_at = datetime.now(UTC)
-        await session.commit()
-    response = await client.get(path)
-    assert response.status_code == HTTPStatus.NOT_FOUND
+            assert response.status_code == HTTPStatus.NOT_FOUND
+            assert response.headers["x-robots-tag"] == "noindex"
 
 
 def test_main_skips_static_routes_when_web_bundle_is_absent(monkeypatch: pytest.MonkeyPatch) -> None:

@@ -8,7 +8,7 @@ import { expect, it, vi } from 'vitest';
 
 import { ApiErrorContext } from '@/lib/errors';
 import Layout from '@/platform/layouts/organization-access';
-import Solutions from '@/platform/routes/orgs/organization';
+import Settings from '@/platform/routes/orgs/settings';
 
 import { mockFetch } from '../../http';
 import { waitForRender, withMounted } from '../../render';
@@ -16,22 +16,13 @@ import { membership, TestAccountProvider } from '../render';
 
 const other = '00000000-0000-4000-8000-000000000005';
 const base = `/api/v1/organizations/${membership.organization.id}`;
-const tags = [{ id: '00000000-0000-4000-8000-000000000003', name: 'Company', kind: 'all', icon: 'app-window' }];
-const solution = {
-    id: '00000000-0000-4000-8000-000000000004',
-    name: 'Orders',
-    status: 'running',
-    deployment_pending: false,
-    desired_revision_id: null,
-    deployed_version: null
-};
 function Navigation() {
     const navigate = useNavigate();
     return (
         <button
             type="button"
             onClick={() => {
-                void navigate(`/orgs/${other}`);
+                void navigate(`/editor/orgs/${other}/settings`);
             }}
         >
             Switch test organization
@@ -75,33 +66,31 @@ async function loadShell(output: HTMLElement, { respond }: Session) {
 
     // Act
     await respond(base, membership);
-    await respond(`${base}/tags`, tags);
+    await waitForRender(() => expect(output.textContent).toContain('Acme'));
 
     // Assert
     expect(output.querySelector('main')).toBe(main);
-    expect(output.querySelector('[aria-label="Loading organization"]')).not.toBeNull();
+    expect(output.querySelector('[aria-label="Loading organization"]')).toBeNull();
     return main;
 }
 
-async function refreshOrders(output: HTMLElement, { respond, client }: Session, main: HTMLElement | null) {
+async function refreshMembership(output: HTMLElement, { client }: Session, main: HTMLElement | null) {
     // Act
-    await respond(`${base}/solutions`, [solution]);
-    await waitForRender(() => expect(output.textContent).toContain('Orders'));
     await act(async () => {
-        void client.invalidateQueries({ queryKey: ['api', `${base}/solutions`] });
+        void client.invalidateQueries({ queryKey: ['api', base] });
     });
 
     // Assert
     await waitForRender(() => expect(output.querySelector('[aria-label="Refreshing organization"]')).not.toBeNull());
-    expect(output.textContent).toContain('Orders');
+    expect(output.textContent).toContain('Acme');
     expect(output.querySelector('[aria-label="Loading organization"]')).toBeNull();
     expect(output.querySelector('main')).toBe(main);
 }
 
 async function switchOrganization(output: HTMLElement, { respond, pending }: Session) {
     // Act
-    await respond(`${base}/solutions`, [{ ...solution, name: 'Updated orders' }]);
-    await waitForRender(() => expect(output.textContent).toContain('Updated orders'));
+    await respond(base, { ...membership, organization: { ...membership.organization, name: 'Updated company' } });
+    await waitForRender(() => expect(output.textContent).toContain('Updated company'));
     await act(async () =>
         [...output.querySelectorAll('button')]
             .find((button) => button.textContent === 'Switch test organization')
@@ -110,27 +99,21 @@ async function switchOrganization(output: HTMLElement, { respond, pending }: Ses
 
     // Assert
     await waitForRender(() => expect(pending.has(`/api/v1/organizations/${other}`)).toBe(true));
-    expect(output.textContent).not.toContain('Updated orders');
+    expect(output.textContent).not.toContain('Updated company');
     expect(output.textContent).not.toContain('Acme');
     expect(output.querySelector('[aria-label="Loading organization"]')).not.toBeNull();
     expect(output.querySelectorAll('main')).toHaveLength(1);
 }
 
-async function loadOther(output: HTMLElement, { respond, pending }: Session) {
+async function loadOther(output: HTMLElement, { respond }: Session) {
     // Act
     await respond(`/api/v1/organizations/${other}`, {
         ...membership,
         organization: { ...membership.organization, id: other, name: 'Other company' }
     });
-    await waitForRender(() => expect(pending.has(`/api/v1/organizations/${other}/tags`)).toBe(true));
-    await respond(`/api/v1/organizations/${other}/solutions`, []);
-    expect(output.querySelector('[aria-label="Loading organization"]')).not.toBeNull();
-    expect(output.textContent).not.toContain('No tabs configured');
-    await respond(`/api/v1/organizations/${other}/tags`, tags);
-
     // Assert
-    await waitForRender(() => expect(output.textContent).toContain('No solutions yet.'));
-    expect(output.textContent).not.toContain('Updated orders');
+    await waitForRender(() => expect(output.textContent).toContain('Other company'));
+    expect(output.textContent).not.toContain('Updated company');
 }
 
 it('keeps the shell and current content during refresh, but clears content when switching organizations', async () => {
@@ -144,17 +127,17 @@ it('keeps the shell and current content during refresh, but clears content when 
                 <Navigation />
                 <Routes>
                     <Route element={<Layout />}>
-                        <Route path="/orgs/:organization" element={<Solutions />} />
+                        <Route path="/editor/orgs/:organization/settings" element={<Settings />} />
                     </Route>
                 </Routes>
             </TestAccountProvider>
         </ApiErrorContext>,
         async (output) => {
             const main = await loadShell(output, session);
-            await refreshOrders(output, session, main);
+            await refreshMembership(output, session, main);
             await switchOrganization(output, session);
             await loadOther(output, session);
         },
-        { path: `/orgs/${membership.organization.id}`, client }
+        { path: `/editor/orgs/${membership.organization.id}/settings`, client }
     );
 });

@@ -8,7 +8,8 @@ import { apiQueryOptions } from '@/lib/react-query';
 import { useCurrentUser } from '@/platform/hooks/use-user';
 import CreateOrganization from '@/platform/routes/user/dialogs/create-organization';
 import { useWorkspaceAccount } from '@/platform/workspaces/account';
-import Connections from '@/platform/workspaces/connections';
+import '@/platform/workspaces/workspaces';
+import type { WorkspaceHost } from '@/platform/workspaces/workspaces';
 
 import { navigation } from './navigation';
 import './sidebar';
@@ -18,6 +19,7 @@ declare module 'react' {
     namespace JSX {
         interface IntrinsicElements {
             'x-editor-sidebar': { model: SidebarModel };
+            'x-workspaces': { host: WorkspaceHost };
         }
     }
 }
@@ -41,12 +43,22 @@ export default function Editor() {
     const navigate = useNavigate();
     const home = !!useMatch('/editor');
     const requested = organization ?? new URLSearchParams(location.search).get('organization');
-    const selected =
-        user &&
-        (requested === null ? memberships?.[0] : memberships?.find((item) => item.organization.id === requested));
-    const id = selected?.organization.id ?? '';
     const organizations = user ? (memberships ?? []).map((item) => item.organization) : [];
+    const id = (requested === null ? organizations[0] : organizations.find((org) => org.id === requested))?.id ?? '';
     const groups = navigation(id, user, location);
+    const host: WorkspaceHost = {
+        home,
+        account,
+        groups,
+        organizations,
+        organization: id,
+        user: user?.id ?? '',
+        navigate,
+        connecting: location.hash === '#connect',
+        address: typeof location.state === 'string' ? location.state : undefined,
+        dismiss: () => void navigate({ search: location.search, hash: '' }, { replace: true }),
+        showForm: (origin) => void navigate({ search: location.search, hash: '#connect' }, { state: origin })
+    };
     const model: SidebarModel = {
         id,
         organizations,
@@ -65,13 +77,7 @@ export default function Editor() {
             <x-editor-sidebar model={model} />
             <div className="editor-content">
                 {error && user && <button onClick={() => void refetch()}>Unable to load organizations. Retry</button>}
-                <Connections
-                    home={home}
-                    account={account}
-                    groups={groups}
-                    membership={selected ?? undefined}
-                    organizations={organizations}
-                />
+                <x-workspaces host={host} />
                 {!home && <Outlet />}
                 {user && creation.isOpen && <CreateOrganization onSaved={refresh} onClose={creation.close} />}
             </div>

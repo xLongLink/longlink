@@ -4,50 +4,26 @@ interface EditorEntry {
     origin: string;
     name: string;
     online?: boolean;
-    ids: string[];
 }
 
 export interface LauncherModel {
     editors: EditorEntry[];
-    organization: string;
-    solutions(): Promise<{ id: string; name: string }[]>;
     recent: string[];
     error: string;
     select(origin: string): void;
     showForm(origin?: string): void;
     forget(origin: string): void;
-    navigate(href: string): void;
 }
 
 class WorkspaceLauncher extends LitElement {
     static properties = { model: { attribute: false } };
     declare model: LauncherModel;
-    private solutions: { id: string; name: string }[] = [];
-
-    protected async firstUpdated() {
-        if (!this.model.editors.some((editor) => editor.ids.length)) return;
-        try {
-            this.solutions = await this.model.solutions();
-            if (this.isConnected) this.requestUpdate();
-        } catch {
-            // A failed shortcut lookup must not block local workspace access.
-        }
-    }
 
     protected createRenderRoot() {
         return this;
     }
 
-    private follow(event: MouseEvent, href: string) {
-        if (event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-        event.preventDefault();
-        this.model.navigate(href);
-    }
-
-    private editor({ origin, name, online, ids }: EditorEntry) {
-        const shortcuts = this.solutions
-            .filter((item) => ids.includes(item.id))
-            .map((item) => ({ name: item.name, href: `/editor/orgs/${this.model.organization}/solutions/${item.id}` }));
+    private editor({ origin, name, online }: EditorEntry) {
         return html`
             <button
                 class="flex cursor-pointer flex-wrap items-center gap-3 border-b p-3 text-left hover:bg-muted"
@@ -59,18 +35,6 @@ class WorkspaceLauncher extends LitElement {
                     ${new URL(origin).host} · ${online ? 'Connected' : 'Offline'}
                 </span>
             </button>
-            ${shortcuts.map(
-                ({ name, href }) => html`
-                    <a
-                        class="flex items-center gap-2 border-b py-2 pr-3 pl-10 hover:bg-muted"
-                        href=${href}
-                        @click=${(event: MouseEvent) => this.follow(event, href)}
-                    >
-                        <i aria-hidden="true" class="codicon codicon-extensions"></i>
-                        <span class="truncate">${name}</span>
-                    </a>
-                `
-            )}
         `;
     }
 

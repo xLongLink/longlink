@@ -6,15 +6,7 @@ import type { Project, Session } from './session';
 import { workspaceTerminals } from './terminal';
 import type { ICommand } from './vs/workbench/browser/web.api';
 
-export const configurationDefaults = {
-    'window.autoDetectColorScheme': true,
-    'window.commandCenter': false,
-    'window.menuBarVisibility': 'hidden',
-    'workbench.layoutControl.enabled': false,
-    'workbench.startupEditor': 'none',
-    'terminal.integrated.enablePersistentSessions': false
-};
-export async function loadEngine(): Promise<Engine> {
+async function loadEngine(): Promise<Engine> {
     const out = new URL('./out/', location.href).href;
     Object.assign(globalThis, { _VSCODE_FILE_ROOT: out });
     const style = document.createElement('link');
@@ -81,7 +73,12 @@ export async function open(session: Session) {
     start(engine, folderUri, session, {
         // Avoid launching an extra default shell while the saved panel is being restored.
         configurationDefaults: {
-            ...configurationDefaults,
+            'window.autoDetectColorScheme': true,
+            'window.commandCenter': false,
+            'window.menuBarVisibility': 'hidden',
+            'workbench.layoutControl.enabled': false,
+            'workbench.startupEditor': 'none',
+            'terminal.integrated.enablePersistentSessions': false,
             'files.autoSave': 'off',
             ...(terminals?.restoring && { 'terminal.integrated.hideOnStartup': 'whenEmpty' })
         },
@@ -217,9 +214,7 @@ function start<T extends { commands: object[] }>(engine: Engine, folderUri: Reso
     const location = folderUri.authority;
     engine.create(document.body, {
         platformAccount: session.account,
-        solutions: session.solutions,
         workspaceProvider: { workspace: { folderUri }, trusted: false, open: () => Promise.resolve(false) },
-        configurationDefaults,
         ...options,
         commands: [switchProject, ...options.commands],
         windowIndicator: {

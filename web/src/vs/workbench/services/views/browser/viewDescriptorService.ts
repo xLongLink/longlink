@@ -52,7 +52,6 @@ import {
     WindowEnablement
 } from '../../../common/views.js';
 import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
-import type { IBrowserWorkbenchEnvironmentService } from '../../environment/browser/environmentService.js';
 import { IExtensionService } from '../../extensions/common/extensions.js';
 import { windowLogGroup } from '../../log/common/logConstants.js';
 import { getViewsStateStorageId, ViewContainerModel } from '../common/viewContainerModel.js';
@@ -136,12 +135,11 @@ export class ViewDescriptorService extends Disposable implements IViewDescriptor
     );
     readonly onDidChangeViewContainers = this._onDidChangeViewContainers.event;
     get viewContainers(): ReadonlyArray<ViewContainer> {
-        return this.viewContainersRegistry.all.filter((vc) => this.isViewContainerEnabled(vc));
+        return this.viewContainersRegistry.all.filter((vc) => this.isEnabled(vc.windowEnablement));
     }
 
     private readonly logger: Lazy<ILogger>;
     private readonly isSessionsWindow: boolean;
-    private readonly solutionOnly: boolean;
 
     constructor(
         @IInstantiationService
@@ -160,7 +158,6 @@ export class ViewDescriptorService extends Disposable implements IViewDescriptor
             loggerService.createLogger(VIEWS_LOG_ID, { name: VIEWS_LOG_NAME, group: windowLogGroup })
         );
         this.isSessionsWindow = environmentService.isSessionsWindow;
-        this.solutionOnly = !!(environmentService as IBrowserWorkbenchEnvironmentService).options?.solutions?.standalone;
 
         this.activeViewContextKeys = new Map<string, IContextKey<boolean>>();
         this.movableViewContextKeys = new Map<string, IContextKey<boolean>>();
@@ -199,7 +196,7 @@ export class ViewDescriptorService extends Disposable implements IViewDescriptor
 
         this._register(
             this.viewContainersRegistry.onDidRegister(({ viewContainer }) => {
-                if (!this.isViewContainerEnabled(viewContainer)) {
+                if (!this.isEnabled(viewContainer.windowEnablement)) {
                     return;
                 }
                 this.onDidRegisterViewContainer(viewContainer);
@@ -212,7 +209,7 @@ export class ViewDescriptorService extends Disposable implements IViewDescriptor
 
         this._register(
             this.viewContainersRegistry.onDidDeregister(({ viewContainer, viewContainerLocation }) => {
-                if (!this.isViewContainerEnabled(viewContainer)) {
+                if (!this.isEnabled(viewContainer.windowEnablement)) {
                     return;
                 }
                 this.onDidDeregisterViewContainer(viewContainer);
@@ -411,7 +408,7 @@ export class ViewDescriptorService extends Disposable implements IViewDescriptor
 
     getViewDescriptorById(viewId: string): IViewDescriptor | null {
         const view = this.viewsRegistry.getView(viewId);
-        if (view && !this.isViewEnabled(view)) {
+        if (view && !this.isEnabled(view.windowEnablement)) {
             return null;
         }
         return view;
@@ -429,7 +426,7 @@ export class ViewDescriptorService extends Disposable implements IViewDescriptor
     getViewContainerByViewId(viewId: string): ViewContainer | null {
         // Check if the view itself should be visible in current workspace
         const view = this.viewsRegistry.getView(viewId);
-        if (view && !this.isViewEnabled(view)) {
+        if (view && !this.isEnabled(view.windowEnablement)) {
             return null;
         }
 
@@ -465,16 +462,6 @@ export class ViewDescriptorService extends Disposable implements IViewDescriptor
         return this.viewContainers.filter((v) => this.getViewContainerLocation(v) === location);
     }
 
-    private isViewContainerEnabled(viewContainer: ViewContainer): boolean {
-        if (this.solutionOnly) return viewContainer.id.startsWith('longlink.solution.');
-        return this.isEnabled(viewContainer.windowEnablement);
-    }
-
-    private isViewEnabled(view: IViewDescriptor): boolean {
-        if (this.solutionOnly) return view.id.startsWith('longlink.solution.');
-        return this.isEnabled(view.windowEnablement);
-    }
-
     private isEnabled(enablement: WindowEnablement | undefined): boolean {
         if (this.isSessionsWindow) {
             return enablement === WindowEnablement.Sessions || enablement === WindowEnablement.Both;
@@ -484,7 +471,7 @@ export class ViewDescriptorService extends Disposable implements IViewDescriptor
 
     getDefaultViewContainer(location: ViewContainerLocation): ViewContainer | undefined {
         const viewContainers = this.viewContainersRegistry.getDefaultViewContainers(location);
-        return viewContainers.find((viewContainer) => this.isViewContainerEnabled(viewContainer));
+        return viewContainers.find((viewContainer) => this.isEnabled(viewContainer.windowEnablement));
     }
 
     canMoveViews(): boolean {

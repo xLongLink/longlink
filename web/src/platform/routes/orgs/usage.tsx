@@ -114,15 +114,6 @@ function CapacityCard({ base, ...actions }: CapacityActionsProps & { base: strin
     return (
         <Card title={title} action={<CapacityActions {...actions} />}>
             <Stack gap={4}>
-                {section === 'compute' && (
-                    <Progress
-                        value={usage.solutions}
-                        max={usage.max_solutions}
-                        label="Solutions"
-                        showValue
-                        valueText={`${usage.solutions} / ${usage.max_solutions}`}
-                    />
-                )}
                 {fields.map(({ key, label, scale, unit, field }) => {
                     if (key === 'storage') return null;
                     return (

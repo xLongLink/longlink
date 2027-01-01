@@ -6,7 +6,7 @@ import { hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { expect, it, vi } from 'vitest';
 
-import { AppearanceProvider, CachedAppearanceProvider } from '@/components/appearance';
+import { AppearanceProvider } from '@/components/appearance';
 import { appearanceBootstrap } from '@/lib/appearance';
 
 // @vitest-environment happy-dom
@@ -26,9 +26,9 @@ function setHostTheme(html: HTMLElement) {
 function hydrateAppearance(html: HTMLElement) {
     const content = (
         <StrictMode>
-            <CachedAppearanceProvider>
+            <AppearanceProvider>
                 <p>Account</p>
-            </CachedAppearanceProvider>
+            </AppearanceProvider>
         </StrictMode>
     );
 
@@ -51,27 +51,6 @@ function hydrateAppearance(html: HTMLElement) {
             expectHostStyles(html);
         }
     };
-}
-
-async function changePreferences(html: HTMLElement) {
-    // A system preference releases the explicit mode so browser color-scheme follows OS changes.
-    await act(async () => {
-        localStorage.setItem('longlink:appearance', JSON.stringify({ theme: 'system' }));
-        window.dispatchEvent(new StorageEvent('storage', { key: 'longlink:appearance' }));
-    });
-    expect(html.dataset.theme).toBeUndefined();
-
-    await act(async () => {
-        localStorage.setItem('longlink:appearance', JSON.stringify({ theme: 'dark' }));
-        window.dispatchEvent(new StorageEvent('storage', { key: 'longlink:appearance' }));
-    });
-    expect(html.dataset.theme).toBe('dark');
-
-    await act(async () => {
-        localStorage.removeItem('longlink:appearance');
-        window.dispatchEvent(new StorageEvent('storage', { key: null }));
-    });
-    expect(html.dataset.theme).toBeUndefined();
 }
 
 async function applyPreference(html: HTMLElement, root: ReturnType<typeof hydrateRoot>) {
@@ -120,7 +99,7 @@ function saveHost() {
     };
 }
 
-it('hydrates cached appearance, follows cross-tab mode changes, and restores host styles after StrictMode cleanup', async () => {
+it('hydrates startup appearance and restores host styles after StrictMode cleanup', async () => {
     using environment = actEnvironment();
     using host = saveHost();
     await using hydration = hydrateAppearance(host.html);
@@ -129,7 +108,6 @@ it('hydrates cached appearance, follows cross-tab mode changes, and restores hos
     expect(host.html.dataset.theme).toBe('dark');
     expect(hydration.recover).not.toHaveBeenCalled();
 
-    await changePreferences(host.html);
     await applyPreference(host.html, hydration.root);
 });
 

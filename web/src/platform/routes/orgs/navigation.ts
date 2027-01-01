@@ -23,25 +23,16 @@ export const organizationGroups = [
             ['members', 'Members', 'organization'],
             ['invitations', 'Invitations', 'mail']
         ]
-    },
-    {
-        label: 'Solutions',
-        icon: 'extensions',
-        entries: [
-            ['browse', 'Browse solutions', 'extensions'],
-            ['solutions', 'Manage solutions', 'settings-gear']
-        ]
     }
 ] as const;
 
-type Destination = (typeof organizationGroups)[number]['entries'][number][0];
-export type SettingsPanel = Exclude<Destination, 'browse'>;
+export type SettingsPanel = (typeof organizationGroups)[number]['entries'][number][0];
 
 export function settingsPanel(hash: string): SettingsPanel {
     const panel = hash.slice(1);
     for (const { entries } of organizationGroups) {
         for (const [id] of entries) {
-            if (id !== 'browse' && id === panel) return id;
+            if (id === panel) return id;
         }
     }
     return 'general';

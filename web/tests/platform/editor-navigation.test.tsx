@@ -41,7 +41,7 @@ it.each([false, true])(
             expect(docs.relList.contains('noopener')).toBe(true);
 
             await act(async () => sidebar.querySelector<HTMLButtonElement>(`button[aria-label="${group}"]`)!.click());
-            const link = sidebar.querySelector<HTMLAnchorElement>(`a[href^="${target}"]`)!;
+            const link = sidebar.querySelector<HTMLAnchorElement>(`#editor-options a[href^="${target}"]`)!;
             const modified = new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true });
             await act(async () => {
                 link.dispatchEvent(modified);

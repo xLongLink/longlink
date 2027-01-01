@@ -34,7 +34,7 @@ it('keeps pending feedback and its dismissal when document appearance and direct
         html.dir = 'ltr';
 
         await withMounted(
-            <ApiProvider platformSession>
+            <ApiProvider>
                 <InitialFailure failure={new ApiError('Update rejected', 403)} />
             </ApiProvider>,
             async () => {
@@ -73,7 +73,7 @@ it('keeps initial direct-error feedback through the document StrictMode effect r
     try {
         await root.render(
             <StrictMode>
-                <ApiProvider platformSession>
+                <ApiProvider>
                     <InitialFailure failure={failure} />
                 </ApiProvider>
             </StrictMode>
@@ -130,7 +130,7 @@ async function replay(root: ReturnType<typeof mountRoot>, pending: ReturnType<ty
     // Act
     await root.render(
         <StrictMode>
-            <ApiProvider platformSession={false}>
+            <ApiProvider>
                 <PendingQuery />
             </ApiProvider>
         </StrictMode>
@@ -228,7 +228,7 @@ it('reports one failed GET shared by observers, supports dismissal, and recovers
     try {
         // Act
         await root.render(
-            <ApiProvider platformSession>
+            <ApiProvider>
                 <Orders />
                 <Orders />
             </ApiProvider>

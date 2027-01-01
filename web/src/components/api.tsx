@@ -11,22 +11,19 @@ import { ApiErrorContext, useApiError } from '@/lib/errors';
 import { createNotifications, NotificationContext } from '@/lib/notifications';
 import { createQueryRuntime } from '@/lib/react-query';
 
-function createRuntime(toasterId: string, platformSession: boolean) {
+function createRuntime(toasterId: string) {
     const notifications = createNotifications(toasterId);
-    const query = createQueryRuntime(notifications.notify, platformSession, notifications.dismiss);
+    const query = createQueryRuntime(notifications.notify, notifications.dismiss);
     return { ...query, notifications };
 }
 
 /** Connects cache and direct-request failures to the notification layer. */
-export function ApiProvider({ children, platformSession }: { children: ReactNode; platformSession: boolean }) {
+export function ApiProvider({ children }: { children: ReactNode }) {
     const toasterId = useId();
     const active = useRef<QueryClient | null>(null);
 
     // Keep notifications and deduplication local to this document's API runtime.
-    const { client, notifications, reportError } = useMemo(
-        () => createRuntime(toasterId, platformSession),
-        [toasterId, platformSession]
-    );
+    const { client, notifications, reportError } = useMemo(() => createRuntime(toasterId), [toasterId]);
 
     // Late direct requests must not publish after this provider unmounts.
     useEffect(() => {

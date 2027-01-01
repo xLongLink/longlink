@@ -61,28 +61,6 @@
 	margin-bottom: auto;
 }
 
-.monaco-workbench .activitybar .composite-bar:has(> button.create-solution) > .monaco-action-bar {
-	height: auto;
-}
-
-.monaco-workbench .activitybar .composite-bar > button.create-solution {
-	display: grid;
-	place-items: center;
-	margin-top: var(--activity-bar-action-gap, 0px);
-	width: var(--activity-bar-width, 48px);
-	height: var(--activity-bar-action-height, 48px);
-	font-size: var(--activity-bar-icon-size, 24px);
-	color: var(--vscode-activityBar-inactiveForeground);
-	background: transparent;
-	border: none;
-	padding: 0;
-	cursor: pointer;
-}
-
-.monaco-workbench .activitybar button.create-solution:is(:hover, :focus-visible) {
-	color: var(--vscode-activityBar-foreground);
-}
-
 /** Menu Bar */
 
 .monaco-workbench .activitybar .menubar {

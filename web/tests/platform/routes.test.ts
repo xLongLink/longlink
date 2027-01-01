@@ -21,6 +21,11 @@ it.each([
     '/branding/comunication',
     '/ch',
     '/ch/example-company',
+    '/solutions',
+    '/explore',
+    '/editor/admin/solutions',
+    '/editor/orgs/organization/solutions/orders',
+    '/00000000-0000-4000-8000-000000000004/00000000-0000-4000-8000-000000000003/orders/123',
     '/explore/companies',
     '/explore/solutions',
     '/explore/solutions/old',
@@ -31,17 +36,4 @@ it.each([
 
     // Assert
     expect(route).toMatchObject({ handle: 'not-found' });
-});
-
-it.each(['', '/orders/123'])('resolves UUID public solution routes with suffix %s', (suffix) => {
-    // Arrange
-    const organization = '00000000-0000-4000-8000-000000000004';
-    const solution = '00000000-0000-4000-8000-000000000003';
-
-    // Act
-    const match = matchRoutes(routes, `/${organization}/${solution}${suffix}`)?.at(-1);
-
-    // Assert
-    expect(match?.route).toMatchObject({ id: 'public-solution' });
-    expect(match?.params).toMatchObject({ organization, solution });
 });

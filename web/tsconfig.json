@@ -35,8 +35,6 @@
     "exclude": [
         "src/vs",
         "src/ui",
-        "src/solutions/registry.ts",
-        "src/solutions/editor.ts",
         "src/client.ts",
         "src/connection.ts",
         "src/files.ts",

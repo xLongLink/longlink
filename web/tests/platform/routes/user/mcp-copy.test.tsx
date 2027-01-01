@@ -109,7 +109,7 @@ it('blocks duplicate account MCP copies, reports failure, and permits a successf
     // Arrange
     using session = copySession();
     await withMounted(
-        <ApiProvider platformSession>
+        <ApiProvider>
             <Suspense fallback={<p>Loading connections</p>}>
                 <Connections />
             </Suspense>

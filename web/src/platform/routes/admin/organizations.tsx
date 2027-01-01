@@ -16,7 +16,7 @@ const columns: ListingColumns<OrganizationRow> = [
             <Stack direction="horizontal" gap={3} align="center">
                 <Avatar shape="rounded" name={organization.name} />
                 <Stack direction="horizontal" gap={1} align="center">
-                    <Link href={`/editor/orgs/${organization.id}`}>{organization.name}</Link>
+                    <Link href={`/editor/orgs/${organization.id}/settings`}>{organization.name}</Link>
                     <StatusBadge status={organization.status} />
                 </Stack>
             </Stack>

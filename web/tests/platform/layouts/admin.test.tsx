@@ -61,14 +61,15 @@ it.each([false, true])(
 
                 expect(mounted).toHaveBeenCalledOnce();
                 expect(output.textContent).toContain('Protected administration');
-                expect(output.querySelector('nav a[aria-current="page"]')?.textContent).toBe('Users');
+                const options = output.querySelector('#editor-options')!;
+                expect(options.querySelector('a[aria-current="page"]')?.textContent).toBe('Users');
                 const shield = output.querySelector<HTMLButtonElement>('button[aria-label="Administration"]')!;
                 await act(async () => shield.click());
-                expect(output.querySelector('a[href*="/admin/compute"]')).toBeNull();
+                expect(options.querySelector('a[href*="/admin/compute"]')).toBeNull();
                 await act(async () => shield.click());
-                await act(async () => output.querySelector<HTMLAnchorElement>('a[href*="/admin/compute"]')!.click());
+                await act(async () => options.querySelector<HTMLAnchorElement>('a[href*="/admin/compute"]')!.click());
                 expect(output.querySelector('main h1')?.textContent).toBe('Compute');
-                expect(output.querySelector('nav a[aria-current="page"]')?.textContent).toBe('Compute');
+                expect(options.querySelector('a[aria-current="page"]')?.textContent).toBe('Compute');
             },
             { path: '/editor/admin/users', client }
         );

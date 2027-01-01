@@ -5,7 +5,7 @@ import { AppearanceContext } from '@/components/appearance';
 import { ThemePreview } from '@/components/svg/theme-preview';
 import { useUpdateUser } from '@/platform/hooks/use-user';
 
-/** Previews and saves personal appearance without changing any Solution configuration. */
+/** Previews and saves personal appearance. */
 export default function AppearanceSettings() {
     const appearance = useContext(AppearanceContext);
     const userUpdate = useUpdateUser();

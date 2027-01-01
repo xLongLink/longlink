@@ -11,52 +11,8 @@ type Runtime = ReturnType<typeof createQueryRuntime>;
 
 const identityKey = ['api', '/api/v1/me'];
 const privateKey = ['api', '/api/v1/organizations'];
-const pendingKey = ['api', '/api/v1/organizations/private-id/solutions'];
+const pendingKey = ['api', '/api/v1/organizations/private-id/members'];
 const runtimeKey = ['preferences', 'theme'];
-const publicKeys = [
-    apiQueryOptions('/api/v1/public/solutions?page=1', z.string().array()).queryKey,
-    ['api', '/api/v1/public/solutions/public-id']
-];
-
-function observePublic(runtime: Runtime) {
-    const publicSignals: AbortSignal[] = [];
-    const { promise: publicResponse, resolve: releasePublic } = Promise.withResolvers<string[]>();
-    const publicObservers = publicKeys.map(
-        (queryKey) =>
-            new QueryObserver(runtime.client, {
-                queryKey,
-                retry: false,
-                queryFn: async ({ signal }) => {
-                    publicSignals.push(signal);
-
-                    return publicResponse;
-                }
-            })
-    );
-    const unsubscribePublic = publicObservers.map((observer) => observer.subscribe(vi.fn<() => void>()));
-    return {
-        publicObservers,
-        publicSignals,
-        releasePublic,
-        [Symbol.dispose]() {
-            for (const unsubscribe of unsubscribePublic) unsubscribe();
-            for (const observer of publicObservers) observer.destroy();
-            releasePublic(['public-data']);
-        }
-    };
-}
-
-async function finishPublic({ publicObservers, publicSignals, releasePublic }: ReturnType<typeof observePublic>) {
-    expect(publicSignals.every((signal) => !signal.aborted)).toBe(true);
-    expect(publicObservers.every((observer) => observer.getCurrentResult().fetchStatus === 'fetching')).toBe(true);
-    releasePublic(['public-data']);
-    await vi.waitFor(() =>
-        expect(publicObservers.map((observer) => observer.getCurrentResult().data)).toEqual(
-            publicKeys.map(() => ['public-data'])
-        )
-    );
-}
-
 function startPrivate(runtime: Runtime) {
     const observed: { pendingSignal?: AbortSignal } = {};
 
@@ -108,48 +64,23 @@ async function switchIdentity(runtime: Runtime, { observed, pending }: ReturnTyp
 
 it('automatically cancels and removes prior-account API queries when a new identity is published', async () => {
     // Arrange
-    const runtime = createQueryRuntime(vi.fn<() => void>(), true, vi.fn<() => void>());
-    using shared = observePublic(runtime);
+    const runtime = createQueryRuntime(vi.fn<() => void>(), vi.fn<() => void>());
     await using account = startPrivate(runtime);
     await switchIdentity(runtime, account);
-    await finishPublic(shared);
 });
 
 function sessionQueries() {
     const messages: string[] = [];
-    const runtime = createQueryRuntime(
-        (message) => {
-            messages.push(message);
-        },
-        true,
-        vi.fn<() => void>()
-    );
+    const runtime = createQueryRuntime((message) => {
+        messages.push(message);
+    }, vi.fn<() => void>());
     const identityOptions = apiQueryOptions('/api/v1/me', z.object({ id: z.string() }).nullable());
-    const publicKey = apiQueryOptions('/api/v1/public/solutions', z.string().array()).queryKey;
-    const observed: { publicSignal?: AbortSignal } = {};
-    const { promise: publicResponse, resolve: releasePublic } = Promise.withResolvers<string[]>();
-    const publicObserver = new QueryObserver(runtime.client, {
-        queryKey: publicKey,
-        retry: false,
-        queryFn: async ({ signal }) => {
-            observed.publicSignal = signal;
-
-            return publicResponse;
-        }
-    });
-    const unsubscribePublic = publicObserver.subscribe(vi.fn<() => void>());
     const observer = new QueryObserver(runtime.client, identityOptions);
     return {
         runtime,
         messages,
-        observed,
-        publicObserver,
         observer,
-        releasePublic,
         [Symbol.dispose]() {
-            unsubscribePublic();
-            publicObserver.destroy();
-            releasePublic(['public-data']);
             observer.destroy();
             runtime.client.clear();
         }
@@ -169,10 +100,8 @@ function mockSession() {
         .mockResolvedValueOnce(Response.json({ detail: 'Session expired' }, { status: 401 }));
 }
 
-async function signIn({ runtime, observer, observed, publicObserver }: Session) {
+async function signIn({ runtime, observer }: Session) {
     await vi.waitFor(() => expect(observer.getCurrentResult().data).toBeNull());
-    expect(observed.publicSignal?.aborted).toBe(false);
-    expect(publicObserver.getCurrentResult().fetchStatus).toBe('fetching');
     await observer.refetch();
     await vi.waitFor(() => expect(observer.getCurrentResult().isSuccess).toBe(true));
     runtime.client.setQueryData(privateKey, ['private-a']);
@@ -215,13 +144,6 @@ async function expireSession({ runtime, observer, messages }: Session, transport
     expect(messages).toEqual(['Resource credentials expired']);
 }
 
-async function completePublic({ observed, publicObserver, releasePublic }: Session) {
-    expect(observed.publicSignal?.aborted).toBe(false);
-    expect(publicObserver.getCurrentResult().fetchStatus).toBe('fetching');
-    releasePublic(['public-data']);
-    await vi.waitFor(() => expect(publicObserver.getCurrentResult().data).toEqual(['public-data']));
-}
-
 it('revalidates resource 401s without losing a valid session, but clears private data on an identity 401', async () => {
     // Arrange
     using transport = mockSession();
@@ -231,7 +153,6 @@ it('revalidates resource 401s without losing a valid session, but clears private
         await signIn(session);
         await denyResource(session, transport);
         await expireSession(session, transport);
-        await completePublic(session);
     } finally {
         unsubscribe();
     }

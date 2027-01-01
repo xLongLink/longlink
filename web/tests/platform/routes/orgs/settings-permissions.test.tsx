@@ -28,7 +28,7 @@ const owner = {
 
 /** Supplies the resolved caller identity without mounting unrelated organization queries. */
 function settingsFor(role: OrganizationContext['role']) {
-    const access = { ...membership, role, tags: [], activeTag: undefined } satisfies OrganizationContext;
+    const access = { ...membership, role } satisfies OrganizationContext;
 
     return (
         <ApiErrorContext

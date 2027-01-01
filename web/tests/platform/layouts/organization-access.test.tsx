@@ -7,7 +7,6 @@ import { expect, it, vi } from 'vitest';
 import { ApiError } from '@/lib/api';
 import { ApiErrorContext } from '@/lib/errors';
 import Layout from '@/platform/layouts/organization-access';
-import Organization from '@/platform/routes/orgs/organization';
 
 import { mockFetch } from '../../http';
 import { waitForRender, withMounted } from '../../render';
@@ -18,78 +17,6 @@ function ProtectedContent({ onMount, label }: { onMount: () => void; label: stri
 
     return <h1>{label}</h1>;
 }
-
-function expectSolutionLoading(output: HTMLElement) {
-    expect(output.querySelector('[role="status"][aria-label="Loading solution"] svg')).not.toBeNull();
-    expect(output.querySelector('nav')).toBeNull();
-    expect(output.textContent).not.toContain('Protected solution content');
-}
-
-function expectSolutionBlocked(output: HTMLElement) {
-    expect(output.textContent).not.toContain('Protected solution content');
-    expect(output.textContent).not.toContain("We couldn't load this organization.");
-    expect(output.querySelector('nav[aria-label="Section navigation"]')).toBeNull();
-}
-
-function solutionRequest() {
-    const { promise: response, resolve: respond } = Promise.withResolvers<Response>();
-    const transport = mockFetch(async (request, path) => {
-        if (request.method !== 'GET' || path !== `/api/v1/organizations/${membership.organization.id}`) {
-            throw new Error(`Unexpected request: ${request.method} ${request.url}`);
-        }
-
-        return await response;
-    });
-    return { transport, respond };
-}
-
-it.each([
-    { status: 403, title: 'Unable to load solution' },
-    { status: 404, title: "We can't find that page" }
-])('blocks nested solution content when membership returns $status', async ({ status, title }) => {
-    // Arrange
-    const errors: unknown[] = [];
-    const mounted = vi.fn<() => void>();
-    const { transport, respond } = solutionRequest();
-    try {
-        // Act
-        await withMounted(
-            <ApiErrorContext
-                value={(error) => {
-                    errors.push(error);
-                }}
-            >
-                <TestAccountProvider>
-                    <Routes>
-                        <Route element={<Layout />}>
-                            <Route
-                                path="/orgs/:organization/solutions/:solution/*"
-                                element={<ProtectedContent onMount={mounted} label="Protected solution content" />}
-                            />
-                        </Route>
-                    </Routes>
-                </TestAccountProvider>
-            </ApiErrorContext>,
-            async (output) => {
-                // Assert
-                expectSolutionLoading(output);
-                expect(mounted).not.toHaveBeenCalled();
-                // Act
-                await act(async () => respond(Response.json({ detail: 'Denied' }, { status })));
-
-                // Assert
-                await waitForRender(() => expect(output.querySelector('h1')?.textContent).toBe(title));
-                expect(mounted).not.toHaveBeenCalled();
-                expectSolutionBlocked(output);
-                expect(errors).toHaveLength(1);
-                expect(errors[0]).toMatchObject({ status });
-            },
-            { path: `/orgs/${membership.organization.id}/solutions/solution/nested` }
-        );
-    } finally {
-        transport.mockRestore();
-    }
-});
 
 function membershipRequest() {
     const base = `/api/v1/organizations/${membership.organization.id}`;
@@ -104,8 +31,6 @@ function membershipRequest() {
             return await response;
         }
 
-        if (request.method === 'GET' && path === `${base}/tags`) return Response.json([]);
-
         throw new Error(`Unexpected request: ${request.method} ${path}`);
     });
     return { base, requests, errors, respond, transport };
@@ -115,13 +40,13 @@ function expectLoading(output: HTMLElement) {
     expect(output.querySelector('main [role="status"][aria-label="Loading organization"] svg')).not.toBeNull();
     expect(output.querySelector('[data-sidebar="header"] button')).toBeNull();
     expect(output.querySelector('nav a')).toBeNull();
-    expect(output.querySelector('[aria-label="Solutions"]')).toBeNull();
+    expect(output.textContent).not.toContain('Private settings');
     expect(output.querySelectorAll('main')).toHaveLength(1);
 }
 
 function expectBlocked(output: HTMLElement, description: string) {
     expect(output.textContent).toContain(description);
-    expect(output.querySelector('[aria-label="Solutions"]')).toBeNull();
+    expect(output.textContent).not.toContain('Private settings');
     expect(output.querySelector('[aria-label="Loading organization"]')).toBeNull();
     expect(output.querySelector('button[aria-label="Organization"]')).toBeNull();
     expect(output.querySelector('nav a')).toBeNull();
@@ -140,6 +65,7 @@ it.each([
 ])('blocks nested organization content when membership returns $status', async ({ status, title, description }) => {
     // Arrange
     const { base, requests, errors, respond, transport } = membershipRequest();
+    const mounted = vi.fn<() => void>();
     try {
         // Act
         await withMounted(
@@ -151,7 +77,10 @@ it.each([
                 <TestAccountProvider>
                     <Routes>
                         <Route element={<Layout />}>
-                            <Route path="/orgs/:organization" element={<Organization />} />
+                            <Route
+                                path="/editor/orgs/:organization/settings"
+                                element={<ProtectedContent onMount={mounted} label="Private settings" />}
+                            />
                         </Route>
                     </Routes>
                 </TestAccountProvider>
@@ -164,53 +93,13 @@ it.each([
                 // Assert
                 await waitForRender(() => expect(output.querySelector('h1')?.textContent).toBe(title));
                 expectBlocked(output, description);
+                expect(mounted).not.toHaveBeenCalled();
                 expect(requests).toEqual([`GET ${base}`]);
                 expect(errors).toHaveLength(1);
                 expect(errors[0]).toBeInstanceOf(ApiError);
                 expect(errors[0]).toMatchObject({ status, url: `http://localhost${base}` });
             },
-            { path: `/orgs/${membership.organization.id}` }
-        );
-    } finally {
-        transport.mockRestore();
-    }
-});
-
-it('mounts nested solution content only after membership is admitted', async () => {
-    // Arrange
-    const mounted = vi.fn<() => void>();
-    const reportError = vi.fn<(error: unknown) => void>();
-    const { transport, respond } = solutionRequest();
-    try {
-        // Act
-        await withMounted(
-            <ApiErrorContext value={reportError}>
-                <TestAccountProvider>
-                    <Routes>
-                        <Route element={<Layout />}>
-                            <Route
-                                path="/orgs/:organization/solutions/:solution/*"
-                                element={<ProtectedContent onMount={mounted} label="Protected solution content" />}
-                            />
-                        </Route>
-                    </Routes>
-                </TestAccountProvider>
-            </ApiErrorContext>,
-            async (output) => {
-                // Assert
-                expect(output.querySelector('[aria-label="Loading solution"]')).not.toBeNull();
-                expect(mounted).not.toHaveBeenCalled();
-
-                // Act
-                await act(async () => respond(Response.json(membership)));
-
-                // Assert
-                await waitForRender(() => expect(mounted).toHaveBeenCalledOnce());
-                expect(output.querySelector('h1')?.textContent).toBe('Protected solution content');
-                expect(output.querySelector('[aria-label="Loading solution"]')).toBeNull();
-                expect(reportError).not.toHaveBeenCalled();
-            },
-            { path: `/orgs/${membership.organization.id}/solutions/solution/nested` }
+            { path: `/editor/orgs/${membership.organization.id}/settings` }
         );
     } finally {
         transport.mockRestore();

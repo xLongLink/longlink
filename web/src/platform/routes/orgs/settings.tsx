@@ -1,6 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useConfirm } from '@xlonglink/core/hooks';
-import { DashboardLoading } from '@xlonglink/core/layouts';
 import { Box, Button, Card, Heading, Separator, Stack, Text } from '@xlonglink/core/ui';
 import { useLocation, useNavigate, useOutletContext } from 'react-router';
 
@@ -15,15 +14,13 @@ import MembersSection from './members';
 import { type SettingsPanel, settingsPanel } from './navigation';
 import PaymentMethods from './payment-methods';
 import Registries from './registries';
-import SolutionSettings from './solution-settings';
-import TabsSection from './tags';
 import Usage from './usage';
 
 /** Shares organization identity and permissions while sections own resource lifetimes. */
 export default function OrganizationSettings() {
     const { hash } = useLocation();
     const membership = useOutletContext<OrganizationContext>();
-    const { organization, role, tags } = membership;
+    const { organization, role } = membership;
     const base = `/api/v1/organizations/${organization.id}`;
     const canMaintain = permissions.canMaintain(role);
     const isOwner = role === 'owner';
@@ -36,11 +33,7 @@ export default function OrganizationSettings() {
                 </Heading>
             </Box>
             <Separator />
-            {tags ? (
-                <TabsSection base={base} tags={tags} canMaintain={canMaintain} />
-            ) : (
-                <DashboardLoading label="Loading tabs" />
-            )}
+            <Text>{organization.name}</Text>
             {isOwner && <DeleteOrganization base={base} name={organization.name} />}
         </Stack>
     );
@@ -52,8 +45,7 @@ export default function OrganizationSettings() {
         'payment-methods': <PaymentMethods base={base} canManage={isOwner} />,
         invoices: <Invoices base={base} canManage={isOwner} />,
         members: <MembersSection base={base} role={role} />,
-        invitations: <InvitationsSection base={base} role={role} />,
-        solutions: <SolutionSettings membership={membership} />
+        invitations: <InvitationsSection base={base} role={role} />
     } satisfies Record<SettingsPanel, React.ReactNode>;
     return (
         <ApiBoundary key={hash}>

@@ -93,7 +93,7 @@ export default function OrganizationManagement() {
                             {invited ? (
                                 <Text>{organization.name}</Text>
                             ) : (
-                                <Link href={`/editor/orgs/${organization.id}`}>{organization.name}</Link>
+                                <Link href={`/editor/orgs/${organization.id}/settings`}>{organization.name}</Link>
                             )}
                             <Text size="xs" tone="muted">
                                 {invited ? `Invitation · ${role}` : role}

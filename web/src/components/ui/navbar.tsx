@@ -3,8 +3,7 @@ import * as Core from '@xlonglink/core/ui';
 import type { ComponentProps } from 'react';
 
 const publicLinks: Core.NavbarItem[] = [
-    { href: '/solutions/', label: 'Solutions' },
-    { href: '/explore/', label: 'Explore' },
+    { href: '/editor/', label: 'Editor' },
     { href: '/docs/', label: 'Documentation' },
     { href: '/pricing/', label: 'Pricing' },
     { href: 'https://github.com/xLongLink/longlink', label: 'GitHub', isExternalLink: true },

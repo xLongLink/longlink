@@ -35,7 +35,7 @@ function scheduled(id: number, name: string | null) {
 
 async function withOperations(check: (output: HTMLElement) => Promise<void>) {
     await withMounted(
-        <ApiProvider platformSession>
+        <ApiProvider>
             <ApiBoundary>
                 <TestAccountProvider>
                     <Page />

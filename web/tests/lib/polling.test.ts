@@ -24,13 +24,9 @@ function pollingFailures() {
 
 function pollDeployment() {
     const messages: string[] = [];
-    const runtime = createQueryRuntime(
-        (message) => {
-            messages.push(message);
-        },
-        false,
-        vi.fn<() => void>()
-    );
+    const runtime = createQueryRuntime((message) => {
+        messages.push(message);
+    }, vi.fn<() => void>());
     const clock = vi.spyOn(Date, 'now').mockReturnValue(10_000);
     return {
         runtime,

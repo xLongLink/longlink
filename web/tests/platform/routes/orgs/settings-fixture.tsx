@@ -62,7 +62,6 @@ export async function withOrganizationSettings(
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0, refetchOnMount: false } } });
 
     client.setQueryData(['api', base], access);
-    client.setQueryData(['api', `${base}/tags`], []);
     client.setQueryData(['api', `${base}/members`], memberRows);
     client.setQueryData(['api', `${base}/invitations`], []);
     client.setQueryData(['api', '/api/v1/me/organizations'], [access]);
