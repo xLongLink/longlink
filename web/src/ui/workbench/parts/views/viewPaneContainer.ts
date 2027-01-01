@@ -18,29 +18,17 @@ import { IActionViewItem } from '@/ui/base/actionbar/actionbar.js';
 import { IBoundarySashes, Orientation } from '@/ui/base/sash/sash.js';
 import { IPaneViewOptions, PaneView } from '@/ui/base/splitview/paneview.js';
 import { IAction } from '@/vs/base/common/actions.js';
-import { asPromise, RunOnceScheduler } from '@/vs/base/common/async.js';
+import { RunOnceScheduler } from '@/vs/base/common/async.js';
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { Emitter, Event } from '@/vs/base/common/event.js';
-import { KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
 import { combinedDisposable, DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 import { assertReturnsDefined } from '@/vs/base/common/types.js';
 import '@/ui/workbench/parts/views/media/paneviewlet.css';
 import { IBaseActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
-import * as nls from '@/vs/nls.js';
 import { createActionViewItem } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import {
-    Action2,
-    IAction2Options,
-    ISubmenuItem,
-    MenuId,
-    MenuRegistry,
-    registerAction2
-} from '@/vs/platform/actions/common/actions.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
-import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import { ILogService } from '@/vs/platform/log/common/log.js';
 import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
@@ -49,7 +37,6 @@ import { IThemeService, Themable } from '@/vs/platform/theme/common/themeService
 import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { Component } from '@/vs/workbench/common/component.js';
-import { FocusedViewContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     PANEL_SECTION_BORDER,
     PANEL_SECTION_DRAG_AND_DROP_BACKGROUND,
@@ -61,19 +48,7 @@ import {
     SIDE_BAR_SECTION_HEADER_BORDER,
     SIDE_BAR_SECTION_HEADER_FOREGROUND
 } from '@/vs/workbench/common/theme.js';
-import {
-    IAddedViewDescriptorRef,
-    ICustomViewDescriptor,
-    IView,
-    IViewContainerModel,
-    IViewDescriptor,
-    IViewDescriptorRef,
-    IViewDescriptorService,
-    IViewPaneContainer,
-    ViewContainer,
-    ViewContainerLocation,
-    ViewVisibilityState
-} from '@/vs/workbench/common/views.js';
+import { IAddedViewDescriptorRef, ICustomViewDescriptor, IView, IViewContainerModel, IViewDescriptor, IViewDescriptorRef, IViewDescriptorService, IViewPaneContainer, ViewContainer, ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     COMPACT_FLOATING_PANEL_MARGIN,
@@ -83,18 +58,10 @@ import {
     LayoutSettings,
     Position
 } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import { CompositeDragAndDropObserver, toggleDropEffect } from '@/vs/workbench/browser/dnd.js';
 import { ViewContainerMenuActions } from '@/vs/workbench/browser/parts/views/viewMenuActions.js';
 import { ViewPane } from '@/ui/workbench/parts/views/viewPane.js';
 import { IViewletViewOptions } from '@/ui/workbench/parts/views/viewsViewlet.js';
-
-export const ViewsSubMenu = new MenuId('Views');
-MenuRegistry.appendMenuItem(MenuId.ViewContainerTitle, {
-    submenu: ViewsSubMenu,
-    title: nls.localize('views', 'Views'),
-    order: 1
-} satisfies ISubmenuItem);
 
 export interface IViewPaneContainerOptions extends IPaneViewOptions {
     mergeViewWithContainerWhenSingleView: boolean;
@@ -1425,169 +1392,3 @@ export class ViewPaneContainer<MementoType extends object = object>
         }
     }
 }
-
-export abstract class ViewPaneContainerAction<T extends IViewPaneContainer> extends Action2 {
-    override readonly desc: Readonly<IAction2Options> & { viewPaneContainerId: string };
-    constructor(desc: Readonly<IAction2Options> & { viewPaneContainerId: string }) {
-        super(desc);
-        this.desc = desc;
-    }
-
-    run(accessor: ServicesAccessor, ...args: unknown[]): unknown {
-        const viewPaneContainer = accessor
-            .get(IViewsService)
-            .getActiveViewPaneContainerWithId(this.desc.viewPaneContainerId);
-        if (viewPaneContainer) {
-            return this.runInViewPaneContainer(accessor, <T>viewPaneContainer, ...args);
-        }
-        return undefined;
-    }
-
-    abstract runInViewPaneContainer(accessor: ServicesAccessor, viewPaneContainer: T, ...args: unknown[]): unknown;
-}
-
-class MoveViewPosition extends Action2 {
-    constructor(
-        desc: Readonly<IAction2Options>,
-        private readonly offset: number
-    ) {
-        super(desc);
-    }
-
-    run(accessor: ServicesAccessor): Promise<void> {
-        return asPromise(() => {
-            const viewDescriptorService = accessor.get(IViewDescriptorService);
-            const contextKeyService = accessor.get(IContextKeyService);
-
-            const viewId = FocusedViewContext.getValue(contextKeyService);
-            if (viewId === undefined) {
-                return;
-            }
-
-            const viewContainer = viewDescriptorService.getViewContainerByViewId(viewId)!;
-            const model = viewDescriptorService.getViewContainerModel(viewContainer);
-
-            const viewDescriptor = model.visibleViewDescriptors.find((vd) => vd.id === viewId)!;
-            const currentIndex = model.visibleViewDescriptors.indexOf(viewDescriptor);
-            if (currentIndex + this.offset < 0 || currentIndex + this.offset >= model.visibleViewDescriptors.length) {
-                return;
-            }
-
-            const newPosition = model.visibleViewDescriptors[currentIndex + this.offset];
-
-            model.move(viewDescriptor.id, newPosition.id);
-        });
-    }
-}
-
-registerAction2(
-    class MoveViewUp extends MoveViewPosition {
-        constructor() {
-            super(
-                {
-                    id: 'views.moveViewUp',
-                    title: nls.localize('viewMoveUp', 'Move View Up'),
-                    keybinding: {
-                        primary: KeyChord(KeyMod.CtrlCmd + KeyCode.KeyK, KeyCode.UpArrow),
-                        weight: KeybindingWeight.WorkbenchContrib + 1,
-                        when: FocusedViewContext.notEqualsTo('')
-                    }
-                },
-                -1
-            );
-        }
-    }
-);
-
-registerAction2(
-    class MoveViewLeft extends MoveViewPosition {
-        constructor() {
-            super(
-                {
-                    id: 'views.moveViewLeft',
-                    title: nls.localize('viewMoveLeft', 'Move View Left'),
-                    keybinding: {
-                        primary: KeyChord(KeyMod.CtrlCmd + KeyCode.KeyK, KeyCode.LeftArrow),
-                        weight: KeybindingWeight.WorkbenchContrib + 1,
-                        when: FocusedViewContext.notEqualsTo('')
-                    }
-                },
-                -1
-            );
-        }
-    }
-);
-
-registerAction2(
-    class MoveViewDown extends MoveViewPosition {
-        constructor() {
-            super(
-                {
-                    id: 'views.moveViewDown',
-                    title: nls.localize('viewMoveDown', 'Move View Down'),
-                    keybinding: {
-                        primary: KeyChord(KeyMod.CtrlCmd + KeyCode.KeyK, KeyCode.DownArrow),
-                        weight: KeybindingWeight.WorkbenchContrib + 1,
-                        when: FocusedViewContext.notEqualsTo('')
-                    }
-                },
-                1
-            );
-        }
-    }
-);
-
-registerAction2(
-    class MoveViewRight extends MoveViewPosition {
-        constructor() {
-            super(
-                {
-                    id: 'views.moveViewRight',
-                    title: nls.localize('viewMoveRight', 'Move View Right'),
-                    keybinding: {
-                        primary: KeyChord(KeyMod.CtrlCmd + KeyCode.KeyK, KeyCode.RightArrow),
-                        weight: KeybindingWeight.WorkbenchContrib + 1,
-                        when: FocusedViewContext.notEqualsTo('')
-                    }
-                },
-                1
-            );
-        }
-    }
-);
-
-registerAction2(
-    class MoveViews extends Action2 {
-        constructor() {
-            super({ id: 'vscode.moveViews', title: nls.localize('viewsMove', 'Move Views') });
-        }
-
-        async run(accessor: ServicesAccessor, options: { viewIds: string[]; destinationId: string }): Promise<void> {
-            if (!Array.isArray(options?.viewIds) || typeof options?.destinationId !== 'string') {
-                return Promise.reject(new Error('Invalid arguments'));
-            }
-
-            const viewDescriptorService = accessor.get(IViewDescriptorService);
-
-            const destination = viewDescriptorService.getViewContainerById(options.destinationId);
-            if (!destination) {
-                return;
-            }
-
-            // FYI, don't use `moveViewsToContainer` in 1 shot, because it expects all views to have the same current location
-            for (const viewId of options.viewIds) {
-                const viewDescriptor = viewDescriptorService.getViewDescriptorById(viewId);
-                if (viewDescriptor?.canMoveView) {
-                    viewDescriptorService.moveViewsToContainer(
-                        [viewDescriptor],
-                        destination,
-                        ViewVisibilityState.Default,
-                        this.desc.id
-                    );
-                }
-            }
-
-            await accessor.get(IViewsService).openViewContainer(destination.id, true);
-        }
-    }
-);

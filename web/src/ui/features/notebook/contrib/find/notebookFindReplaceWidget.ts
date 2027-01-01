@@ -44,10 +44,8 @@ import { IMenu } from '@/vs/platform/actions/common/actions.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import {
-    ContextScopedReplaceInput,
-    registerAndCreateHistoryNavigationContext
-} from '@/ui/base/history/contextScopedHistoryWidget.js';
+import { ContextScopedReplaceInput } from '@/ui/base/history/contextScopedHistoryWidget.js';
+import { registerAndCreateHistoryNavigationContext } from '@/vs/platform/history/browser/historyNavigation.js';
 import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
 import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import {

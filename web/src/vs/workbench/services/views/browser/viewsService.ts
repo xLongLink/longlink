@@ -35,7 +35,8 @@ import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
-import { PaneComposite, PaneCompositeDescriptor, PaneCompositeRegistry } from '@/ui/workbench/panecomposite.js';
+import { PaneComposite } from '@/ui/workbench/panecomposite.js';
+import { PaneCompositeDescriptor, PaneCompositeRegistry } from '@/vs/workbench/browser/paneCompositeRegistry.js';
 import { ViewPaneContainer } from '@/ui/workbench/parts/views/viewPaneContainer.js';
 import { FilterViewPaneContainer } from '@/ui/workbench/parts/views/viewsViewlet.js';
 import {
@@ -57,7 +58,7 @@ import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/edit
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 
 export class ViewsService extends Disposable implements IViewsService {

@@ -3,6 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+import { hexInputFocused } from '@/vs/workbench/browser/appearanceCustomization/appearanceKeybindings.js';
 import * as dom from '@/vs/base/browser/dom.js';
 import { PixelRatio } from '@/vs/base/browser/pixelRatio.js';
 import { status } from '@/ui/base/aria/aria.js';
@@ -12,8 +13,7 @@ import { IconSelectBox, IIconSelectBoxOptions } from '@/ui/base/icons/iconSelect
 import { InputBox } from '@/ui/base/inputbox/inputBox.js';
 import { IMenuContent, IMenuContentDelegate } from '@/ui/base/menu/menu.js';
 import { Codicon } from '@/vs/base/common/codicons.js';
-import { Color, HSVA } from '@/vs/base/common/color.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { Color, HSVA, getContrastRatio } from '@/vs/base/common/color.js';
 import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
 import { ThemeIcon } from '@/vs/base/common/themables.js';
 import { generateUuid } from '@/vs/base/common/uuid.js';
@@ -22,9 +22,8 @@ import { ColorPickerModel } from '@/vs/editor/contrib/colorPicker/browser/colorP
 import { ColorPickerWidgetType } from '@/vs/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
 import { ColorPickerWidget } from '@/ui/editor/colorPicker/colorPickerWidget.js';
 import { AccessibleViewType } from '@/vs/platform/accessibility/browser/accessibleView.js';
-import { IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { KeybindingsRegistry, KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 import { defaultInputBoxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 import { asCssVariable } from '@/vs/platform/theme/common/colorRegistry.js';
 import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
@@ -62,15 +61,6 @@ interface IAppearanceServices {
     readonly themeService: IThemeService;
     readonly contextKeyService: IContextKeyService;
 }
-
-const hexInputFocused = new RawContextKey<boolean>('appearanceCustomizationHexInputFocus', false);
-// Let the field handle Escape before its containing modal's close command.
-KeybindingsRegistry.registerKeybindingRule({
-    id: '',
-    primary: KeyCode.Escape,
-    when: hexInputFocused,
-    weight: KeybindingWeight.WorkbenchContrib + 20
-});
 
 /** Size of an icon option and of a preset. */
 const iconSize = 32;
@@ -674,7 +664,7 @@ class AppearanceColorEditor extends Disposable {
         // Dark text on light colors and light text on dark ones, whichever contrasts more with the color
         this.header.classList.toggle(
             'light',
-            !!color && color.getContrastRatio(Color.black) > color.getContrastRatio(Color.white)
+            !!color && getContrastRatio(color, Color.black) > getContrastRatio(color, Color.white)
         );
         this.header.style.backgroundColor = hex ?? '';
         this.headerValue.textContent =

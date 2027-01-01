@@ -22,7 +22,7 @@ import { IsSessionsWindowContext } from '@/vs/workbench/common/contextkeys.js';
 import { ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
 import { resolveResourcesForSearchIncludes } from '@/vs/workbench/services/search/common/queryBuilder.js';
 import { ISearchConfiguration, ISearchConfigurationProperties } from '@/vs/workbench/services/search/common/search.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';

@@ -9,7 +9,6 @@ import * as platform from '@/vs/base/common/platform.js';
 import * as nls from '@/vs/nls.js';
 import { MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
 import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
-import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
 import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 import { ILogService } from '@/vs/platform/log/common/log.js';
@@ -127,19 +126,6 @@ MenuRegistry.appendMenuItem(MenuId.EditorContext, {
     title: nls.localize2('copy as', 'Copy As'),
     group: CLIPBOARD_CONTEXT_MENU_GROUP,
     order: 3
-});
-MenuRegistry.appendMenuItem(MenuId.EditorContext, {
-    submenu: MenuId.EditorContextShare,
-    title: nls.localize2('share', 'Share'),
-    group: '11_share',
-    order: -1,
-    when: ContextKeyExpr.and(ContextKeyExpr.notEquals('resourceScheme', 'output'), EditorContextKeys.editorTextFocus)
-});
-MenuRegistry.appendMenuItem(MenuId.ExplorerContext, {
-    submenu: MenuId.ExplorerContextShare,
-    title: nls.localize2('share', 'Share'),
-    group: '11_share',
-    order: -1
 });
 
 export const PasteAction = supportsPaste

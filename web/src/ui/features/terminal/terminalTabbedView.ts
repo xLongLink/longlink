@@ -20,7 +20,6 @@ import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
 import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 import { TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
-import type { IProcessDetails } from '@/vs/platform/terminal/common/terminalProcess.js';
 
 import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
 import { TerminalStorageKeys } from '@/vs/workbench/contrib/terminal/common/terminalStorageKeys.js';
@@ -36,7 +35,7 @@ import { ITerminalAppearanceCustomization } from '@/vs/workbench/contrib/termina
 import { openContextMenu } from '@/vs/workbench/contrib/terminal/browser/terminalContextMenu.js';
 import { TerminalTabList, TerminalTabsListSizes } from '@/ui/features/terminal/terminalTabsList.js';
 import { getInstanceHoverInfo } from '@/vs/workbench/contrib/terminal/browser/terminalTooltip.js';
-import { getTerminalResourcesFromDragEvent, parseTerminalUri } from '@/vs/workbench/contrib/terminal/browser/terminalUri.js';
+import { getTerminalResourcesFromDragEvent } from '@/vs/workbench/contrib/terminal/browser/terminalUri.js';
 
 const $ = dom.$;
 
@@ -647,10 +646,8 @@ export class TerminalTabbedView extends Disposable {
         event.preventDefault();
         event.stopPropagation();
         this._resetEmptyAreaDropState();
-        const primaryBackend = this._terminalService.getPrimaryBackend();
         const resources = getTerminalResourcesFromDragEvent(event);
         let sourceInstances: ITerminalInstance[] | undefined;
-        const promises: Promise<IProcessDetails | undefined>[] = [];
         if (resources) {
             for (const uri of resources) {
                 const instance = this._terminalService.getInstanceFromResource(uri);
@@ -661,29 +658,8 @@ export class TerminalTabbedView extends Disposable {
                         sourceInstances = [instance];
                     }
                     this._terminalService.moveToTerminalView(instance)?.catch(onUnexpectedError);
-                } else if (primaryBackend) {
-                    const terminalIdentifier = parseTerminalUri(uri);
-                    if (terminalIdentifier.instanceId) {
-                        promises.push(
-                            primaryBackend.requestDetachInstance(
-                                terminalIdentifier.workspaceId,
-                                terminalIdentifier.instanceId
-                            )
-                        );
-                    }
                 }
             }
-        }
-        if (promises.length) {
-            const processes = (await Promise.all(promises)).filter((process): process is IProcessDetails => !!process);
-            let lastInstance: ITerminalInstance | undefined;
-            for (const attachPersistentProcess of processes) {
-                lastInstance = await this._terminalService.createTerminal({ config: { attachPersistentProcess } });
-            }
-            if (lastInstance) {
-                this._terminalService.setActiveInstance(lastInstance);
-            }
-            return;
         }
         if (!sourceInstances || !sourceInstances.length) {
             sourceInstances = this._tabList.getSelectedElements();

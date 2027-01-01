@@ -7,7 +7,7 @@ import * as DOM from '@/vs/base/browser/dom.js';
 import { Button } from '@/ui/base/button/button.js';
 import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
 import { InputBox } from '@/ui/base/inputbox/inputBox.js';
-import { Color } from '@/vs/base/common/color.js';
+import { Color, getContrastRatio } from '@/vs/base/common/color.js';
 import { KeyCode } from '@/vs/base/common/keyCodes.js';
 import { Disposable } from '@/vs/base/common/lifecycle.js';
 import { isWindows } from '@/vs/base/common/platform.js';
@@ -193,7 +193,7 @@ export class AppearanceEditorWidget extends Disposable {
         }
         const textColor = foreground && background ? foreground.makeOpaque(background) : undefined;
         this.nameInput.inputElement.style.color =
-            textColor && background && textColor.getContrastRatio(background) < 4.5 ? '' : color;
+            textColor && background && getContrastRatio(textColor, background) < 4.5 ? '' : color;
     }
 
     focus(): void {

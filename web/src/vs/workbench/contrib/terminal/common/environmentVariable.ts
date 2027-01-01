@@ -7,12 +7,10 @@ import { Event } from '@/vs/base/common/event.js';
 import { OperatingSystem } from '@/vs/base/common/platform.js';
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import {
-    EnvironmentVariableScope,
     IEnvironmentVariableCollection,
     IMergedEnvironmentVariableCollection
 } from '@/vs/platform/terminal/common/environmentVariable.js';
 
-import { ITerminalStatus } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 
 export const IEnvironmentVariableService = createDecorator<IEnvironmentVariableService>('environmentVariableService');
 
@@ -67,9 +65,4 @@ export interface IEnvironmentVariableCollectionWithPersistence extends IEnvironm
      * unknown origin and must not be treated as local.
      */
     readonly remoteAuthority?: string | null;
-}
-
-export interface IEnvironmentVariableInfo {
-    readonly requiresAction: boolean;
-    getStatus(scope: EnvironmentVariableScope | undefined): ITerminalStatus;
 }

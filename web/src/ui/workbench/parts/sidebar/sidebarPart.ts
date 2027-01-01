@@ -3,6 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+import { registerActivityBarVisibilityAction } from '@/vs/workbench/browser/parts/sidebar/activityBarVisibilityAction.js';
 import '@/ui/workbench/parts/sidebar/media/sidebarpart.css';
 import '@/vs/workbench/browser/parts/sidebar/sidebarActions.js';
 import { ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
@@ -13,8 +14,7 @@ import { IBoundarySashes } from '@/ui/base/sash/sash.js';
 import { Separator } from '@/vs/base/common/actions.js';
 import { MutableDisposable } from '@/vs/base/common/lifecycle.js';
 import { assertReturnsDefined } from '@/vs/base/common/types.js';
-import { localize2 } from '@/vs/nls.js';
-import { Action2, IMenuService, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
@@ -50,8 +50,7 @@ import {
     Parts,
     Position as SideBarPosition
 } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { ToggleActivityBarVisibilityActionId } from '@/vs/workbench/browser/actions/layoutActions.js';
-import { Extensions } from '@/ui/workbench/panecomposite.js';
+import { Extensions } from '@/vs/workbench/browser/paneCompositeRegistry.js';
 import { ActivityBarCompositeBar, ActivitybarPart } from '@/ui/workbench/parts/activitybar/activitybarPart.js';
 import { IPaneCompositeBarOptions } from '@/ui/workbench/parts/paneCompositeBar.js';
 import { AbstractPaneCompositePart, CompositeBarPosition } from '@/ui/workbench/parts/paneCompositePart.js';
@@ -162,7 +161,7 @@ export class SidebarPart extends AbstractPaneCompositePart {
             })
         );
 
-        this.registerActions();
+        this._register(registerActivityBarVisibilityAction(this.configurationService, () => this.getRememberedActivityBarVisiblePosition()));
     }
 
     private onDidChangeAutoHideViewContainers(e: { before: number; after: number }): void {
@@ -400,31 +399,6 @@ export class SidebarPart extends AbstractPaneCompositePart {
 
             this.activityBarPart.show(true);
         }
-    }
-
-    private registerActions(): void {
-        const { configurationService } = this;
-        const getVisiblePosition = () => this.getRememberedActivityBarVisiblePosition();
-        this._register(
-            registerAction2(
-                class extends Action2 {
-                    constructor() {
-                        super({
-                            id: ToggleActivityBarVisibilityActionId,
-                            title: localize2('toggleActivityBar', 'Toggle Activity Bar Visibility')
-                        });
-                    }
-                    run(): Promise<void> {
-                        const value =
-                            configurationService.getValue(LayoutSettings.ACTIVITY_BAR_LOCATION) ===
-                            ActivityBarPosition.HIDDEN
-                                ? getVisiblePosition()
-                                : ActivityBarPosition.HIDDEN;
-                        return configurationService.updateValue(LayoutSettings.ACTIVITY_BAR_LOCATION, value);
-                    }
-                }
-            )
-        );
     }
 
     toJSON(): object {

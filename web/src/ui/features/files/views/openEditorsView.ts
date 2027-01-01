@@ -35,29 +35,26 @@ import {
     WorkbenchActionExecutedEvent
 } from '@/vs/base/common/actions.js';
 import { RunOnceScheduler } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
 import { compareFileNamesDefault } from '@/vs/base/common/comparers.js';
 import { memoize } from '@/vs/base/common/decorators.js';
-import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
 import { DisposableMap, dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
 import { Schemas } from '@/vs/base/common/network.js';
 import { extUriIgnorePathCase } from '@/vs/base/common/resources.js';
 import * as nls from '@/vs/nls.js';
 import { ILocalizedString } from '@/vs/platform/action/common/action.js';
-import { Action2, MenuId, MenuRegistry, registerAction2 } from '@/vs/platform/actions/common/actions.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
 } from '@/vs/platform/configuration/common/configuration.js';
-import { ContextKeyExpr, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
 import { CodeDataTransfers, containsDragType } from '@/vs/platform/dnd/browser/dnd.js';
 import { IFileService } from '@/vs/platform/files/common/files.js';
 import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 import { WorkbenchList } from '@/vs/platform/list/browser/listService.js';
 import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
@@ -71,15 +68,11 @@ import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { fillEditorsDragData, ResourcesDropHandler } from '@/vs/workbench/browser/dnd.js';
 import { IResourceLabel, ResourceLabels } from '@/ui/workbench/labels.js';
-import {
-    CloseAllEditorsAction,
-    CloseEditorAction,
-    UnpinEditorAction
-} from '@/vs/workbench/browser/parts/editor/editorActions.js';
+import { CloseEditorAction, UnpinEditorAction } from '@/vs/workbench/browser/parts/editor/editorActions.js';
 import { EditorGroupView } from '@/ui/workbench/parts/editor/editorGroupView.js';
 import { ViewPane } from '@/ui/workbench/parts/views/viewPane.js';
 import { IViewletViewOptions } from '@/ui/workbench/parts/views/viewsViewlet.js';
-import { MultipleEditorGroupsContext, ResourceContextKey } from '@/vs/workbench/common/contextkeys.js';
+import { ResourceContextKey } from '@/vs/workbench/common/contextkeys.js';
 import {
     EditorCloseMethod,
     EditorResourceAccessor,
@@ -91,12 +84,7 @@ import {
 } from '@/vs/workbench/common/editor.js';
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
-import {
-    GroupOrientation,
-    GroupsOrder,
-    IEditorGroup,
-    IEditorGroupsService
-} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { GroupsOrder, IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
 import { IWorkingCopy, WorkingCopyCapabilities } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
 import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
@@ -107,15 +95,7 @@ import {
     OpenEditorsFocusedContext
 } from '@/vs/workbench/contrib/files/common/files.js';
 import { CloseGroupAction, SaveAllInGroupAction } from '@/vs/workbench/contrib/files/browser/fileActions.js';
-import {
-    NEW_UNTITLED_FILE_COMMAND_ID,
-    OpenEditorsDirtyEditorContext,
-    OpenEditorsGroupContext,
-    OpenEditorsReadonlyEditorContext,
-    OpenEditorsSelectedFileOrUntitledContext,
-    SAVE_ALL_COMMAND_ID,
-    SAVE_ALL_LABEL
-} from '@/vs/workbench/contrib/files/browser/fileConstants.js';
+import { OpenEditorsDirtyEditorContext, OpenEditorsGroupContext, OpenEditorsReadonlyEditorContext, OpenEditorsSelectedFileOrUntitledContext } from '@/vs/workbench/contrib/files/browser/fileConstants.js';
 
 const $ = dom.$;
 
@@ -1156,131 +1136,3 @@ class OpenEditorsAccessibilityProvider implements IListAccessibilityProvider<Ope
         return element.ariaLabel;
     }
 }
-
-const toggleEditorGroupLayoutId = 'workbench.action.toggleEditorGroupLayout';
-registerAction2(
-    class extends Action2 {
-        constructor() {
-            super({
-                id: 'workbench.action.toggleEditorGroupLayout',
-                title: nls.localize2('flipLayout', 'Toggle Vertical/Horizontal Editor Layout'),
-                f1: true,
-                keybinding: {
-                    primary: KeyMod.Shift | KeyMod.Alt | KeyCode.Digit0,
-                    mac: { primary: KeyMod.CtrlCmd | KeyMod.Alt | KeyCode.Digit0 },
-                    weight: KeybindingWeight.WorkbenchContrib
-                },
-                icon: Codicon.editorLayout,
-                menu: {
-                    id: MenuId.ViewTitle,
-                    group: 'navigation',
-                    when: ContextKeyExpr.and(
-                        ContextKeyExpr.equals('view', OpenEditorsView.ID),
-                        MultipleEditorGroupsContext
-                    ),
-                    order: 10
-                }
-            });
-        }
-
-        run(accessor: ServicesAccessor): Promise<void> {
-            const editorGroupService = accessor.get(IEditorGroupsService);
-            const newOrientation =
-                editorGroupService.orientation === GroupOrientation.VERTICAL
-                    ? GroupOrientation.HORIZONTAL
-                    : GroupOrientation.VERTICAL;
-            editorGroupService.setGroupOrientation(newOrientation);
-            editorGroupService.activeGroup.focus();
-            return Promise.resolve();
-        }
-    }
-);
-
-MenuRegistry.appendMenuItem(MenuId.MenubarLayoutMenu, {
-    group: '5_flip',
-    command: {
-        id: toggleEditorGroupLayoutId,
-        title: {
-            ...nls.localize2('miToggleEditorLayoutWithoutMnemonic', 'Flip Layout'),
-            mnemonicTitle: nls.localize(
-                { key: 'miToggleEditorLayout', comment: ['&& denotes a mnemonic'] },
-                'Flip &&Layout'
-            )
-        }
-    },
-    order: 1
-});
-
-registerAction2(
-    class extends Action2 {
-        constructor() {
-            super({
-                id: 'workbench.action.files.saveAll',
-                title: SAVE_ALL_LABEL,
-                f1: true,
-                icon: Codicon.saveAll,
-                menu: {
-                    id: MenuId.ViewTitle,
-                    group: 'navigation',
-                    when: ContextKeyExpr.equals('view', OpenEditorsView.ID),
-                    order: 20
-                }
-            });
-        }
-
-        async run(accessor: ServicesAccessor): Promise<void> {
-            const commandService = accessor.get(ICommandService);
-            await commandService.executeCommand(SAVE_ALL_COMMAND_ID);
-        }
-    }
-);
-
-registerAction2(
-    class extends Action2 {
-        constructor() {
-            super({
-                id: 'openEditors.closeAll',
-                title: CloseAllEditorsAction.LABEL,
-                f1: false,
-                icon: Codicon.closeAll,
-                menu: {
-                    id: MenuId.ViewTitle,
-                    group: 'navigation',
-                    when: ContextKeyExpr.equals('view', OpenEditorsView.ID),
-                    order: 30
-                }
-            });
-        }
-
-        async run(accessor: ServicesAccessor): Promise<void> {
-            const instantiationService = accessor.get(IInstantiationService);
-
-            const closeAll = new CloseAllEditorsAction();
-            await instantiationService.invokeFunction((accessor) => closeAll.run(accessor));
-        }
-    }
-);
-
-registerAction2(
-    class extends Action2 {
-        constructor() {
-            super({
-                id: 'openEditors.newUntitledFile',
-                title: nls.localize2('newUntitledFile', 'New Untitled Text File'),
-                f1: false,
-                icon: Codicon.newFile,
-                menu: {
-                    id: MenuId.ViewTitle,
-                    group: 'navigation',
-                    when: ContextKeyExpr.equals('view', OpenEditorsView.ID),
-                    order: 5
-                }
-            });
-        }
-
-        async run(accessor: ServicesAccessor): Promise<void> {
-            const commandService = accessor.get(ICommandService);
-            await commandService.executeCommand(NEW_UNTITLED_FILE_COMMAND_ID);
-        }
-    }
-);

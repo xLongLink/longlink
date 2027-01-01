@@ -51,7 +51,7 @@ import {
 import { Registry } from '@/vs/platform/registry/common/platform.js';
 import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
 
-import { viewFilterSubmenu } from '@/ui/workbench/parts/views/viewFilter.js';
+import { viewFilterSubmenu } from '@/vs/workbench/browser/parts/views/viewMenuActions.js';
 import { ViewAction } from '@/ui/workbench/parts/views/viewPane.js';
 import { ViewPaneContainer } from '@/ui/workbench/parts/views/viewPaneContainer.js';
 import { FocusedViewContext } from '@/vs/workbench/common/contextkeys.js';

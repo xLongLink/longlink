@@ -131,12 +131,6 @@ export interface ICodeActionContribution {
     readonly actions: readonly ICodeActionContributionAction[];
 }
 
-export interface IAuthenticationContribution {
-    readonly id: string;
-    readonly label: string;
-    readonly authorizationServerGlobs?: string[];
-}
-
 export interface IWalkthroughStep {
     readonly id: string;
     readonly title: string;
@@ -269,7 +263,6 @@ export interface IExtensionContributions {
     localizations?: ILocalizationContribution[];
     readonly customEditors?: readonly IWebviewEditor[];
     readonly codeActions?: readonly ICodeActionContribution[];
-    authentication?: IAuthenticationContribution[];
     walkthroughs?: IWalkthrough[];
     startEntries?: IStartEntry[];
     readonly notebooks?: INotebookEntry[];
@@ -615,12 +608,6 @@ export function isApplicationScopedExtension(manifest: IExtensionManifest): bool
 export function isLanguagePackExtension(manifest: IExtensionManifest): boolean {
     return manifest.contributes && manifest.contributes.localizations
         ? manifest.contributes.localizations.length > 0
-        : false;
-}
-
-export function isAuthenticationProviderExtension(manifest: IExtensionManifest): boolean {
-    return manifest.contributes && manifest.contributes.authentication
-        ? manifest.contributes.authentication.length > 0
         : false;
 }
 

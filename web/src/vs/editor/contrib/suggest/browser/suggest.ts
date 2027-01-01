@@ -16,7 +16,7 @@ import { MenuId } from '@/vs/platform/actions/common/actions.js';
 import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
 import { RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
 import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
-import { historyNavigationVisible } from '@/ui/base/history/contextScopedHistoryWidget.js';
+import { historyNavigationVisible } from '@/vs/platform/history/browser/historyNavigation.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { InternalQuickSuggestionsOptions, QuickSuggestionsValue } from '@/vs/editor/common/config/editorOptions.js';

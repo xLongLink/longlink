@@ -26,11 +26,11 @@ GENERAL RULES:
 - When duplication improves clarity, PREFER explicit duplication to helpers or shared code.
 - When they simplify implementation, PREFER the standard/established library over handwritten implementations.
 
-WORKSPACE EDITOR (`web/editor` and `ide`):
+WORKSPACE EDITOR (`web/src` and `ide`):
 - DO use the installed IDE as the only authority for project files, workspace policy and execution.
 - DO keep typing, selection, cursor movement, scrolling, undo, redo and canvas interaction in the browser so input never waits for a network round trip.
 - DO keep rendering, accessibility, prompts, keyboard shortcuts and temporary view state in the browser.
-- DO translate IDE results into editor ranges, markers, decorations and undoable edits in `web/editor`.
+- DO translate IDE results into editor ranges, markers, decorations and undoable edits in `web/src`.
 - DO keep filesystem access, revision checks, change detection, reconnect reconciliation, search, indexing and Git in `ide`.
 - DO run workspace language analysis, diagnostics, completion, formatting, refactoring and document comparisons in `ide`.
 - DO resolve workspace configuration and project dependencies in `ide`; keep display preferences in the browser.

@@ -14,7 +14,7 @@ import '@/platform/layouts/sidebar';
 import '@/platform/workspaces/workspaces';
 import { form, message } from '@/platform/forms';
 import type { SidebarModel } from '@/platform/layouts/sidebar';
-import type { WorkspaceHost } from '@/platform/workspaces/workspaces';
+import type { WorkspaceHost, Workspaces } from '@/platform/workspaces/workspaces';
 import '@/index.css';
 import '@vscode/codicons/dist/codicon.css';
 import '@/platform/editor.css';
@@ -23,6 +23,11 @@ const root = document.getElementById('root')!;
 const account: Session['account'] = Object.assign(new EventTarget(), {
     signIn: () => void signIn(),
     signOut: async () => {
+        if (
+            root.querySelector<Workspaces>('x-workspaces')?.hasDirty &&
+            !confirm('Sign out and close all editors? Unsaved changes may be lost.')
+        )
+            return;
         await api('/api/v1/auth/logout', 'POST');
         setUser(null);
         history.replaceState(null, '', '/');
@@ -84,9 +89,6 @@ async function signIn() {
     const complete = async () => {
         if (!dialog.open) return;
         dialog.close();
-        if (location.pathname === '/') {
-            history.replaceState(null, '', location.pathname + location.search + '#untitled');
-        }
         await route(true);
     };
     try {
@@ -142,7 +144,6 @@ function shell(error = false) {
     const address = typeof history.state === 'string' ? history.state : undefined;
     const host: WorkspaceHost = {
         home,
-        untitled: location.hash === '#untitled',
         account,
         groups,
         organizations,

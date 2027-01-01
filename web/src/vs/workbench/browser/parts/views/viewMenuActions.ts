@@ -3,6 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { localize } from '@/vs/nls.js';
 import { IAction } from '@/vs/base/common/actions.js';
 import { Emitter, Event } from '@/vs/base/common/event.js';
 import { Disposable } from '@/vs/base/common/lifecycle.js';
@@ -10,10 +12,26 @@ import {
     getActionBarActions,
     PrimaryAndSecondaryActions
 } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import { IMenu, IMenuActionOptions, IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IMenu, IMenuActionOptions, IMenuService, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
 import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 
 import { IViewDescriptorService, ViewContainer, ViewContainerLocationToString } from '@/vs/workbench/common/views.js';
+
+export const ViewsSubMenu = new MenuId('Views');
+MenuRegistry.appendMenuItem(MenuId.ViewContainerTitle, {
+    submenu: ViewsSubMenu,
+    title: localize('views', 'Views'),
+    order: 1
+});
+
+export const viewFilterMenu = new MenuId('menu.view.filter');
+export const viewFilterSubmenu = new MenuId('submenu.view.filter');
+MenuRegistry.appendMenuItem(viewFilterMenu, {
+    submenu: viewFilterSubmenu,
+    title: localize('more filters', 'More Filters...'),
+    group: 'navigation',
+    icon: Codicon.filter
+});
 
 export interface IViewMenuActionsOptions {
     readonly primaryActionGroups?: string[];

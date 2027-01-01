@@ -41,7 +41,7 @@ import { IActivityService } from '@/vs/workbench/services/activity/common/activi
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { IWorkbenchLayoutService, LayoutSettings, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { IPinnedViewContainerState } from '@/ui/workbench/services/panecomposite/panecomposite.js';
+import { IPinnedViewContainerState } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import { Before2D, ICompositeDragAndDrop } from '@/vs/workbench/browser/dnd.js';
 import { CompositeBar, CompositeDragAndDrop, ICompositeBarItem } from '@/ui/workbench/parts/compositeBar.js';

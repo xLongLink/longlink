@@ -7,15 +7,8 @@ import * as cssValue from '@/vs/base/browser/cssValue.js';
 import { getActiveWindow } from '@/vs/base/browser/dom.js';
 import * as domStylesheets from '@/vs/base/browser/domStylesheets.js';
 import { isAuxiliaryWindow, mainWindow } from '@/vs/base/browser/window.js';
-import {
-    asPromise,
-    DeferredPromise,
-    disposableTimeout,
-    type MaybePromise,
-    RunOnceScheduler,
-    timeout
-} from '@/vs/base/common/async.js';
-import { debounce, memoize } from '@/vs/base/common/decorators.js';
+import { asPromise, DeferredPromise, disposableTimeout } from '@/vs/base/common/async.js';
+import { memoize } from '@/vs/base/common/decorators.js';
 import { getErrorMessage, onUnexpectedError } from '@/vs/base/common/errors.js';
 import {
     DynamicListEventMultiplexer,
@@ -26,7 +19,6 @@ import {
 import { Disposable, DisposableMap, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
 import { Schemas } from '@/vs/base/common/network.js';
 import { mark } from '@/vs/base/common/performance.js';
-import { isMacintosh, isWeb } from '@/vs/base/common/platform.js';
 import { ThemeIcon } from '@/vs/base/common/themables.js';
 import { hasKey, isString } from '@/vs/base/common/types.js';
 import { URI } from '@/vs/base/common/uri.js';
@@ -47,19 +39,11 @@ import { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilit
 import {
     ICreateContributedTerminalProfileOptions,
     IExtensionTerminalProfile,
-    IPtyHostAttachTarget,
-    IRawTerminalInstanceLayoutInfo,
-    IRawTerminalTabLayoutInfo,
     IShellLaunchConfig,
-    ITerminalBackend,
-    ITerminalLaunchError,
     ITerminalLogService,
-    ITerminalsLayoutInfo,
-    ITerminalsLayoutInfoById,
     TerminalExitReason,
     TerminalLocation,
-    TerminalSettingId,
-    TitleEventSource
+    TerminalSettingId
 } from '@/vs/platform/terminal/common/terminal.js';
 import { formatMessageForTerminal } from '@/vs/platform/terminal/common/terminalStrings.js';
 import { iconForeground } from '@/vs/platform/theme/common/colorRegistry.js';
@@ -86,12 +70,9 @@ import {
     ShutdownReason,
     WillShutdownEvent
 } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { embedderProcess, workspaceTerminal } from '@/vs/workbench/services/terminal/common/embedderTerminalService.js';
-import { ITimerService } from '@/vs/workbench/services/timer/browser/timerService.js';
+import { workspaceTerminal } from '@/vs/workbench/services/terminal/common/embedderTerminalService.js';
 import {
     IRemoteTerminalAttachTarget,
-    IStartExtensionTerminalRequest,
-    ITerminalProcessExtHostProxy,
     ITerminalProfileService
 } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
@@ -110,7 +91,6 @@ import {
     ITerminalInstanceService,
     ITerminalLocationOptions,
     ITerminalService,
-    ITerminalServiceNativeDelegate,
     TerminalConnectionState,
     TerminalEditorLocation
 } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
@@ -120,7 +100,7 @@ import { createInstanceCapabilityEventMultiplexer } from '@/vs/workbench/contrib
 import { getColorStyleContent, getUriClasses } from '@/vs/workbench/contrib/terminal/browser/terminalIcon.js';
 import { TerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminalInstance.js';
 import { TerminalProfileQuickpick } from '@/vs/workbench/contrib/terminal/browser/terminalProfileQuickpick.js';
-import { getInstanceFromResource, getTerminalUri, parseTerminalUri } from '@/vs/workbench/contrib/terminal/browser/terminalUri.js';
+import { getInstanceFromResource } from '@/vs/workbench/contrib/terminal/browser/terminalUri.js';
 import { XtermTerminal } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal.js';
 
 interface IBackgroundTerminal {
@@ -142,13 +122,8 @@ export class TerminalService extends Disposable implements ITerminalService {
     private readonly _backgroundedTerminalDisposables = this._register(new DisposableMap<number>());
     private _processSupportContextKey: IContextKey<boolean>;
 
-    private _primaryBackend?: ITerminalBackend;
-    private readonly _pendingIconUpdates = new Map<ITerminalInstance, boolean>();
-    private readonly _iconUpdateScheduler = this._register(new RunOnceScheduler(() => this._flushIconUpdates(), 500));
     private _terminalHasBeenCreated: IContextKey<boolean>;
     private _terminalCountContextKey: IContextKey<number>;
-    private _nativeDelegate?: ITerminalServiceNativeDelegate;
-    private _shutdownWindowCount?: number;
     private _panelDefaultCwd: Promise<URI> | undefined;
 
     get isProcessSupportRegistered(): boolean {
@@ -191,12 +166,6 @@ export class TerminalService extends Disposable implements ITerminalService {
         return this._detachedXterms;
     }
 
-    private _reconnectedTerminalGroups: Promise<ITerminalGroup[]> | undefined;
-
-    private _reconnectedTerminals: Map<string, ITerminalInstance[]> = new Map();
-    getReconnectedTerminals(reconnectionOwner: string): ITerminalInstance[] | undefined {
-        return this._reconnectedTerminals.get(reconnectionOwner);
-    }
 
     private _activeInstance: ITerminalInstance | undefined;
     get activeInstance(): ITerminalInstance | undefined {
@@ -227,12 +196,6 @@ export class TerminalService extends Disposable implements ITerminalService {
     private readonly _onDidChangeConnectionState = this._register(new Emitter<void>());
     get onDidChangeConnectionState(): Event<void> {
         return this._onDidChangeConnectionState.event;
-    }
-    private readonly _onDidRequestStartExtensionTerminal = this._register(
-        new Emitter<IStartExtensionTerminalRequest>()
-    );
-    get onDidRequestStartExtensionTerminal(): Event<IStartExtensionTerminalRequest> {
-        return this._onDidRequestStartExtensionTerminal.event;
     }
 
     // ITerminalInstanceHost events
@@ -333,7 +296,6 @@ export class TerminalService extends Disposable implements ITerminalService {
         private readonly _workspaceContextService: IWorkspaceContextService,
         @ICommandService private readonly _commandService: ICommandService,
         @IKeybindingService private readonly _keybindingService: IKeybindingService,
-        @ITimerService private readonly _timerService: ITimerService,
         @IThemeService private readonly _themeService: IThemeService
     ) {
         super();
@@ -373,18 +335,20 @@ export class TerminalService extends Disposable implements ITerminalService {
         this._handleInstanceContextKeys();
         this._terminalShellTypeContextKey = TerminalContextKeys.shellType.bindTo(this._contextKeyService);
         this._processSupportContextKey = TerminalContextKeys.processSupported.bindTo(this._contextKeyService);
-        this._processSupportContextKey.set(
-            !isWeb || !!workspaceTerminal(this._environmentService)
-        );
+        this._processSupportContextKey.set(!!workspaceTerminal(this._environmentService));
         this._terminalHasBeenCreated = TerminalContextKeys.terminalHasBeenCreated.bindTo(this._contextKeyService);
         this._terminalCountContextKey = TerminalContextKeys.count.bindTo(this._contextKeyService);
 
-        this._register(
-            _lifecycleService.onBeforeShutdown((e) => e.veto(this._onBeforeShutdown(e.reason), 'veto.terminal'))
-        );
+        this._register(_lifecycleService.onBeforeShutdown(() => {
+            this._isShuttingDown = true;
+        }));
         this._register(_lifecycleService.onWillShutdown((e) => this._onWillShutdown(e)));
 
-        this._initializePrimaryBackend()?.catch(onUnexpectedError);
+        queueMicrotask(() => {
+            this._connectionState = TerminalConnectionState.Connected;
+            this._onDidChangeConnectionState.fire();
+            void this._whenConnected.complete();
+        });
 
         // Create async as the class depends on `this`
         disposableTimeout(
@@ -443,92 +407,6 @@ export class TerminalService extends Disposable implements ITerminalService {
             }
         }
         return undefined;
-    }
-
-    private async _initializePrimaryBackend() {
-        mark('code/terminal/willGetTerminalBackend');
-        this._primaryBackend = await this._terminalInstanceService.getBackend(this._environmentService.remoteAuthority);
-        mark('code/terminal/didGetTerminalBackend');
-        const enableTerminalReconnection = this._terminalConfigurationService.config.enablePersistentSessions;
-
-        // Connect to the extension host if it's there, set the connection state to connected when
-        // it's done. This should happen even when there is no extension host.
-        this._connectionState = TerminalConnectionState.Connecting;
-
-        if (this._primaryBackend) {
-            this._register(
-                this._primaryBackend.onDidRequestDetach(async (e) => {
-                    const instanceToDetach = this.getInstanceFromResource(getTerminalUri(e.workspaceId, e.instanceId));
-                    if (instanceToDetach) {
-                        const persistentProcessId = instanceToDetach?.persistentProcessId;
-                        if (
-                            persistentProcessId &&
-                            !instanceToDetach.shellLaunchConfig.isFeatureTerminal &&
-                            !instanceToDetach.shellLaunchConfig.customPtyImplementation
-                        ) {
-                            if (instanceToDetach.target === TerminalLocation.Editor) {
-                                this._terminalEditorService.detachInstance(instanceToDetach);
-                            } else {
-                                this._terminalGroupService
-                                    .getGroupForInstance(instanceToDetach)
-                                    ?.removeInstance(instanceToDetach);
-                            }
-                            await instanceToDetach.detachProcessAndDispose(TerminalExitReason.User);
-                            await this._primaryBackend?.acceptDetachInstanceReply(e.requestId, persistentProcessId);
-                        } else {
-                            // will get rejected without a persistentProcessId to attach to
-                            await this._primaryBackend?.acceptDetachInstanceReply(e.requestId, undefined);
-                        }
-                    }
-                })
-            );
-        }
-
-        mark('code/terminal/willReconnect');
-        const reconnectedPromise = enableTerminalReconnection ? this._reconnectToLocalTerminals() : Promise.resolve();
-        reconnectedPromise
-            .then(async () => {
-                this._setConnected();
-                mark('code/terminal/didReconnect');
-                mark('code/terminal/willReplay');
-                const instances =
-                    (await this._reconnectedTerminalGroups?.then((groups) =>
-                        groups.map((e) => e.terminalInstances).flat()
-                    )) ?? [];
-                await Promise.all(
-                    instances.map(
-                        (e) =>
-                            new Promise<void>((r) => {
-                                Event.once(e.onProcessReplayComplete)(r);
-                            })
-                    )
-                );
-                mark('code/terminal/didReplay');
-                mark('code/terminal/willGetPerformanceMarks');
-                await Promise.all(
-                    Array.from(this._terminalInstanceService.getRegisteredBackends()).map(async (backend) => {
-                        this._timerService.setPerformanceMarks(
-                            backend.remoteAuthority === undefined ? 'localPtyHost' : 'remotePtyHost',
-                            await backend.getPerformanceMarks()
-                        );
-                        backend.setReady();
-                    })
-                );
-                mark('code/terminal/didGetPerformanceMarks');
-                void this._whenConnected.complete();
-            })
-            .catch(onUnexpectedError);
-    }
-
-    getPrimaryBackend(): ITerminalBackend | undefined {
-        return this._primaryBackend;
-    }
-
-    async setNextCommandId(id: number, commandLine: string, commandId: string): Promise<void> {
-        if (!this._primaryBackend || id <= 0) {
-            return;
-        }
-        await this._primaryBackend.setNextCommandId(id, commandLine, commandId);
     }
 
     private _forwardInstanceHostEvents(host: ITerminalInstanceHost) {
@@ -641,121 +519,6 @@ export class TerminalService extends Disposable implements ITerminalService {
         });
     }
 
-    private _setConnected() {
-        this._connectionState = TerminalConnectionState.Connected;
-        this._onDidChangeConnectionState.fire();
-        this._logService.trace('Pty host ready');
-    }
-
-    private async _reconnectToLocalTerminals(): Promise<void> {
-        const localBackend = await this._terminalInstanceService.getBackend();
-        if (!localBackend) {
-            return;
-        }
-        mark('code/terminal/willGetTerminalLayoutInfo');
-        const layoutInfo = await localBackend.getTerminalLayoutInfo();
-        mark('code/terminal/didGetTerminalLayoutInfo');
-        if (layoutInfo && (layoutInfo.tabs.length > 0 || layoutInfo?.background?.length)) {
-            mark('code/terminal/willRecreateTerminalGroups');
-            this._reconnectedTerminalGroups = this._recreateTerminalGroups(layoutInfo);
-            const revivedInstances = await this._reviveBackgroundTerminalInstances(layoutInfo.background || []);
-            this._backgroundedTerminalInstances = revivedInstances.map((instance) => ({ instance }));
-            mark('code/terminal/didRecreateTerminalGroups');
-        }
-        // now that terminals have been restored,
-        // attach listeners to update local state when terminals are changed
-        this._attachProcessLayoutListeners();
-
-        this._logService.trace('Reconnected to local terminals');
-    }
-
-    private _recreateTerminalGroups(layoutInfo?: ITerminalsLayoutInfo): Promise<ITerminalGroup[]> {
-        const groupPromises: Promise<ITerminalGroup | undefined>[] = [];
-        let activeGroup: Promise<ITerminalGroup | undefined> | undefined;
-        if (layoutInfo) {
-            for (const tabLayout of layoutInfo.tabs) {
-                const terminalLayouts = tabLayout.terminals.filter((t) => t.terminal && t.terminal.isOrphan);
-                if (terminalLayouts.length) {
-                    this._restoredGroupCount += terminalLayouts.length;
-                    const promise = this._recreateTerminalGroup(tabLayout, terminalLayouts);
-                    groupPromises.push(promise);
-                    if (tabLayout.isActive) {
-                        activeGroup = promise;
-                    }
-                    const activeInstance = this.instances.find(
-                        (t) => t.shellLaunchConfig.attachPersistentProcess?.id === tabLayout.activePersistentProcessId
-                    );
-                    if (activeInstance) {
-                        this.setActiveInstance(activeInstance);
-                    }
-                }
-            }
-            if (layoutInfo.tabs.length) {
-                activeGroup
-                    ?.then((group) => (this._terminalGroupService.activeGroup = group))
-                    ?.catch(onUnexpectedError);
-            }
-        }
-        return Promise.all(groupPromises).then((result) => result.filter((e) => !!e));
-    }
-
-    private async _reviveBackgroundTerminalInstances(
-        bgTerminals: (IPtyHostAttachTarget | null)[]
-    ): Promise<ITerminalInstance[]> {
-        const instances: ITerminalInstance[] = [];
-        for (const bg of bgTerminals) {
-            const attachPersistentProcess = bg;
-            if (!attachPersistentProcess) {
-                continue;
-            }
-            const instance = await this.createTerminal({
-                config: { attachPersistentProcess, hideFromUser: true, forcePersist: true },
-                location: TerminalLocation.Panel
-            });
-            instances.push(instance);
-        }
-        return instances;
-    }
-
-    private async _recreateTerminalGroup(
-        tabLayout: IRawTerminalTabLayoutInfo<IPtyHostAttachTarget | null>,
-        terminalLayouts: IRawTerminalInstanceLayoutInfo<IPtyHostAttachTarget | null>[]
-    ): Promise<ITerminalGroup | undefined> {
-        let lastInstance: Promise<ITerminalInstance> | undefined;
-        for (const terminalLayout of terminalLayouts) {
-            const attachPersistentProcess = terminalLayout.terminal!;
-            mark(`code/terminal/willRecreateTerminal/${attachPersistentProcess.id}-${attachPersistentProcess.pid}`);
-            lastInstance = this.createTerminal({
-                config: { attachPersistentProcess },
-                location: lastInstance ? { parentTerminal: lastInstance } : TerminalLocation.Panel
-            });
-            lastInstance
-                .then(() =>
-                    mark(
-                        `code/terminal/didRecreateTerminal/${attachPersistentProcess.id}-${attachPersistentProcess.pid}`
-                    )
-                )
-                .catch(onUnexpectedError);
-        }
-        const group = lastInstance?.then((instance) => {
-            const g = this._terminalGroupService.getGroupForInstance(instance);
-            g?.resizePanes(tabLayout.terminals.map((terminal) => terminal.relativeSize));
-            return g;
-        });
-        return group;
-    }
-
-    private _attachProcessLayoutListeners(): void {
-        this._register(this.onDidChangeActiveGroup(() => this._saveState()));
-        this._register(this.onDidChangeActiveInstance(() => this._saveState()));
-        this._register(this.onDidChangeInstances(() => this._saveState()));
-        // The state must be updated when the terminal is relaunched, otherwise the persistent
-        // terminal ID will be stale and the process will be leaked.
-        this._register(this.onAnyInstanceProcessIdReady(() => this._saveState()));
-        this._register(this.onAnyInstanceTitleChange((instance) => this._updateTitle(instance)));
-        this._register(this.onAnyInstanceIconChange((e) => this._updateIcon(e.instance, e.userInitiated)));
-    }
-
     private _handleInstanceContextKeys(): void {
         const terminalIsOpenContext = TerminalContextKeys.isOpen.bindTo(this._contextKeyService);
         const updateTerminalContextKeys = () => {
@@ -798,103 +561,6 @@ export class TerminalService extends Disposable implements ITerminalService {
         await this.revealTerminal(instance, preserveFocus);
     }
 
-    requestStartExtensionTerminal(
-        proxy: ITerminalProcessExtHostProxy,
-        cols: number,
-        rows: number
-    ): Promise<ITerminalLaunchError | undefined> {
-        // The initial request came from the extension host, no need to wait for it
-        return new Promise<ITerminalLaunchError | undefined>((callback) => {
-            this._onDidRequestStartExtensionTerminal.fire({ proxy, cols, rows, callback });
-        });
-    }
-
-    private _onBeforeShutdown(reason: ShutdownReason): MaybePromise<boolean> {
-        // Never veto on web as this would block all windows from being closed. This disables
-        // process revive as we can't handle it on shutdown.
-        if (isWeb) {
-            this._isShuttingDown = true;
-            return false;
-        }
-        return this._onBeforeShutdownAsync(reason);
-    }
-
-    private async _onBeforeShutdownAsync(reason: ShutdownReason): Promise<boolean> {
-        if (this.instances.length === 0) {
-            // No terminal instances, don't veto
-            return false;
-        }
-
-        // Persist terminal _buffer state_, note that even if this happens the dirty terminal prompt
-        // still shows as that cannot be revived
-        try {
-            this._shutdownWindowCount = await this._nativeDelegate?.getWindowCount();
-            const shouldReviveProcesses = this._shouldReviveProcesses(reason);
-            if (shouldReviveProcesses) {
-                // Attempt to persist the terminal state but only allow 2000ms as we can't block
-                // shutdown. This can happen when in a remote workspace but the other side has been
-                // suspended and is in the process of reconnecting, the message will be put in a
-                // queue in this case for when the connection is back up and running. Aborting the
-                // process is preferable in this case.
-                await Promise.race([this._primaryBackend?.persistTerminalState(), timeout(2000)]);
-            }
-
-            // Persist terminal _processes_
-            const shouldPersistProcesses =
-                this._terminalConfigurationService.config.enablePersistentSessions && reason === ShutdownReason.RELOAD;
-            if (!shouldPersistProcesses) {
-                const hasDirtyInstances =
-                    (this._terminalConfigurationService.config.confirmOnExit === 'always' &&
-                        this.foregroundInstances.length > 0) ||
-                    (this._terminalConfigurationService.config.confirmOnExit === 'hasChildProcesses' &&
-                        this.foregroundInstances.some((e) => e.hasChildProcesses));
-                if (hasDirtyInstances) {
-                    return this._onBeforeShutdownConfirmation(reason);
-                }
-            }
-        } catch (err: unknown) {
-            // Swallow as exceptions should not cause a veto to prevent shutdown
-            this._logService.warn('Exception occurred during terminal shutdown', err);
-        }
-
-        this._isShuttingDown = true;
-
-        return false;
-    }
-
-    setNativeDelegate(nativeDelegate: ITerminalServiceNativeDelegate): void {
-        this._nativeDelegate = nativeDelegate;
-    }
-
-    private _shouldReviveProcesses(reason: ShutdownReason): boolean {
-        if (!this._terminalConfigurationService.config.enablePersistentSessions) {
-            return false;
-        }
-        switch (this._terminalConfigurationService.config.persistentSessionReviveProcess) {
-            case 'onExit': {
-                // Allow on close if it's the last window on Windows or Linux
-                if (reason === ShutdownReason.CLOSE && this._shutdownWindowCount === 1 && !isMacintosh) {
-                    return true;
-                }
-                return reason === ShutdownReason.LOAD || reason === ShutdownReason.QUIT;
-            }
-            case 'onExitAndWindowClose':
-                return reason !== ShutdownReason.RELOAD;
-            default:
-                return false;
-        }
-    }
-
-    private async _onBeforeShutdownConfirmation(_reason: ShutdownReason): Promise<boolean> {
-        // veto if configured to show confirmation and the user chose not to exit
-        const veto = await this._showTerminalCloseConfirmation();
-        if (!veto) {
-            this._isShuttingDown = true;
-        }
-
-        return veto;
-    }
-
     private _onWillShutdown(e: WillShutdownEvent): void {
         // Don't touch processes if the shutdown was a result of reload as they will be reattached
         const shouldPersistTerminals =
@@ -909,83 +575,6 @@ export class TerminalService extends Disposable implements ITerminalService {
             } else {
                 instance.dispose(TerminalExitReason.Shutdown);
             }
-        }
-
-        // Clear terminal layout info only when not persisting
-        if (!shouldPersistTerminals && !this._shouldReviveProcesses(e.reason)) {
-            this._primaryBackend?.setTerminalLayoutInfo(undefined)?.catch(onUnexpectedError);
-        }
-    }
-
-    @debounce(500)
-    private _saveState(): void {
-        // Avoid saving state when shutting down as that would override process state to be revived
-        if (this._isShuttingDown) {
-            return;
-        }
-        if (!this._terminalConfigurationService.config.enablePersistentSessions) {
-            return;
-        }
-        const tabs = this._terminalGroupService.groups.map((g) =>
-            g.getLayoutInfo(g === this._terminalGroupService.activeGroup)
-        );
-        const state: ITerminalsLayoutInfoById = {
-            tabs,
-            background: this._backgroundedTerminalInstances
-                .map((bg) => bg.instance)
-                .filter((i) => i.shellLaunchConfig.forcePersist)
-                .map((i) => i.persistentProcessId)
-                .filter((e): e is number => e !== undefined)
-        };
-        this._primaryBackend?.setTerminalLayoutInfo(state)?.catch(onUnexpectedError);
-    }
-
-    @debounce(500)
-    private _updateTitle(instance: ITerminalInstance | undefined): void {
-        if (
-            !this._terminalConfigurationService.config.enablePersistentSessions ||
-            !instance ||
-            instance.shellLaunchConfig.customPtyImplementation ||
-            !instance.persistentProcessId ||
-            !instance.title ||
-            instance.isDisposed
-        ) {
-            return;
-        }
-        if (instance.staticTitle) {
-            this._primaryBackend
-                ?.updateTitle(instance.persistentProcessId, instance.staticTitle, TitleEventSource.Api)
-                ?.catch(onUnexpectedError);
-        } else {
-            this._primaryBackend
-                ?.updateTitle(instance.persistentProcessId, instance.title, instance.titleSource)
-                ?.catch(onUnexpectedError);
-        }
-    }
-
-    private _updateIcon(instance: ITerminalInstance, userInitiated: boolean): void {
-        // A user-initiated change in the window marks the session as interacted, even if a later change was not user-initiated
-        this._pendingIconUpdates.set(instance, userInitiated || this._pendingIconUpdates.get(instance) === true);
-        this._iconUpdateScheduler.schedule();
-    }
-
-    private _flushIconUpdates(): void {
-        const updates = [...this._pendingIconUpdates];
-        this._pendingIconUpdates.clear();
-        for (const [instance, userInitiated] of updates) {
-            if (
-                !this._terminalConfigurationService.config.enablePersistentSessions ||
-                !instance ||
-                instance.shellLaunchConfig.customPtyImplementation ||
-                !instance.persistentProcessId ||
-                !instance.icon ||
-                instance.isDisposed
-            ) {
-                continue;
-            }
-            this._primaryBackend
-                ?.updateIcon(instance.persistentProcessId, userInitiated, instance.icon, instance.color)
-                ?.catch(onUnexpectedError);
         }
     }
 
@@ -1099,12 +688,6 @@ export class TerminalService extends Disposable implements ITerminalService {
         instanceDisposables.add(
             instance.onDimensionsChanged(() => {
                 this._onDidChangeInstanceDimensions.fire(instance);
-                if (
-                    this._terminalConfigurationService.config.enablePersistentSessions &&
-                    this.isProcessSupportRegistered
-                ) {
-                    this._saveState();
-                }
             })
         );
         instanceDisposables.add(instance.onDidFocus((event) => this._onDidChangeActiveInstance.fire(event)));
@@ -1134,28 +717,7 @@ export class TerminalService extends Disposable implements ITerminalService {
     }
 
     private async _addInstanceToGroup(instance: ITerminalInstance, e: IRequestAddInstanceToGroupEvent): Promise<void> {
-        const terminalIdentifier = parseTerminalUri(e.uri);
-        if (terminalIdentifier.instanceId === undefined) {
-            return;
-        }
-
-        let sourceInstance: ITerminalInstance | undefined = this.getInstanceFromResource(e.uri);
-
-        // Terminal from a different window
-        if (!sourceInstance) {
-            const attachPersistentProcess = await this._primaryBackend?.requestDetachInstance(
-                terminalIdentifier.workspaceId,
-                terminalIdentifier.instanceId
-            );
-            if (attachPersistentProcess) {
-                sourceInstance = await this.createTerminal({ config: { attachPersistentProcess }, resource: e.uri });
-                this._terminalGroupService.moveInstance(sourceInstance, instance, e.side);
-                return;
-            }
-        }
-
-        // View terminals
-        sourceInstance = this._terminalGroupService.getInstanceFromResource(e.uri);
+        let sourceInstance = this._terminalGroupService.getInstanceFromResource(e.uri);
         if (sourceInstance) {
             this._terminalGroupService.moveInstance(sourceInstance, instance, e.side);
             return;
@@ -1263,7 +825,7 @@ export class TerminalService extends Disposable implements ITerminalService {
                 ? {}
                 : this._terminalInstanceService.convertProfileToShellLaunchConfig(config || {});
         if (factory && !shellLaunchConfig.customPtyImplementation) {
-            shellLaunchConfig.customPtyImplementation = embedderProcess(factory(shellLaunchConfig));
+            shellLaunchConfig.customPtyImplementation = () => factory(shellLaunchConfig);
         }
 
         // Get the contributed profile if it was provided
@@ -1518,7 +1080,6 @@ export class TerminalService extends Disposable implements ITerminalService {
             } else if (
                 useDefaultCwd &&
                 !shellLaunchConfig.hideFromUser &&
-                !shellLaunchConfig.extHostTerminalId &&
                 ((await this.resolveLocation(options?.location)) ??
                     this._terminalConfigurationService.defaultLocation) === TerminalLocation.Panel
             ) {

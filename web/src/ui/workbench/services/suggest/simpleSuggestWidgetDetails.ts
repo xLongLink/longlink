@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+import { SuggestDetailsPopup } from '@/ui/base/suggestDetailsPopup.js';
 import * as dom from '@/vs/base/browser/dom.js';
-import { ResizableHTMLElement } from '@/ui/base/resizable/resizable.js';
 import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
 import { Codicon } from '@/vs/base/common/codicons.js';
 import { Emitter, Event } from '@/vs/base/common/event.js';
@@ -31,10 +31,10 @@ export function canExpandCompletionItem(item: SimpleCompletionItem | undefined):
 export const SuggestDetailsClassName = 'suggest-details';
 
 export const enum SimpleSuggestDetailsPlacement {
-    East = 0,
-    West = 1,
-    South = 2,
-    North = 3
+    East = 'right',
+    West = 'left',
+    South = 'bottom',
+    North = 'top'
 }
 
 export class SimpleSuggestDetailsWidget {
@@ -285,297 +285,47 @@ export class SimpleSuggestDetailsWidget {
     }
 }
 
-export class SimpleSuggestDetailsOverlay {
-    private readonly _disposables = new DisposableStore();
-    private readonly _resizable: ResizableHTMLElement;
-
-    private _added: boolean = false;
-    private _anchorBox?: dom.IDomNodePagePosition;
-    // private _preferAlignAtTop: boolean = true;
-    private _userSize?: dom.Dimension;
-    private _topLeft?: TopLeftPosition;
-    private readonly _preventPlacements?: ReadonlySet<SimpleSuggestDetailsPlacement>;
+export class SimpleSuggestDetailsOverlay extends SuggestDetailsPopup<SimpleSuggestDetailsWidget> {
+    private readonly allowedSides: readonly SimpleSuggestDetailsPlacement[];
 
     constructor(
-        readonly widget: SimpleSuggestDetailsWidget,
-        private _container: HTMLElement,
+        widget: SimpleSuggestDetailsWidget,
+        private readonly container: HTMLElement,
         preventPlacements?: readonly SimpleSuggestDetailsPlacement[]
     ) {
-        this._resizable = this._disposables.add(new ResizableHTMLElement());
-        this._resizable.domNode.classList.add('suggest-details-container');
-        this._resizable.domNode.appendChild(widget.domNode);
-        this._resizable.enableSashes(false, true, true, false);
-        this._preventPlacements =
-            preventPlacements && preventPlacements.length ? new Set(preventPlacements) : undefined;
-
-        let topLeftNow: TopLeftPosition | undefined;
-        let sizeNow: dom.Dimension | undefined;
-        let deltaTop: number = 0;
-        let deltaLeft: number = 0;
-        this._disposables.add(
-            this._resizable.onDidWillResize(() => {
-                topLeftNow = this._topLeft;
-                sizeNow = this._resizable.size;
-            })
-        );
-
-        this._disposables.add(
-            this._resizable.onDidResize((e) => {
-                if (topLeftNow && sizeNow) {
-                    this.widget.layout(e.dimension.width, e.dimension.height);
-
-                    let updateTopLeft = false;
-                    if (e.west) {
-                        deltaLeft = sizeNow.width - e.dimension.width;
-                        updateTopLeft = true;
-                    }
-                    if (e.north) {
-                        deltaTop = sizeNow.height - e.dimension.height;
-                        updateTopLeft = true;
-                    }
-                    if (updateTopLeft) {
-                        this._applyTopLeft({ top: topLeftNow.top + deltaTop, left: topLeftNow.left + deltaLeft });
-                    }
-                }
-                if (e.done) {
-                    topLeftNow = undefined;
-                    sizeNow = undefined;
-                    deltaTop = 0;
-                    deltaLeft = 0;
-                    this._userSize = e.dimension;
-                }
-            })
-        );
-
-        this._disposables.add(
-            this.widget.onDidChangeContents(() => {
-                if (this._anchorBox) {
-                    this._placeAtAnchor(this._anchorBox, this._userSize ?? this.widget.size);
-                }
-            })
-        );
+        super(widget);
+        const sides = [
+            SimpleSuggestDetailsPlacement.East,
+            SimpleSuggestDetailsPlacement.South,
+            SimpleSuggestDetailsPlacement.North,
+            SimpleSuggestDetailsPlacement.West
+        ];
+        const allowed = sides.filter(side => !preventPlacements?.includes(side));
+        this.allowedSides = allowed.length ? allowed : sides;
     }
 
-    dispose(): void {
-        this.widget.dispose();
-        this._disposables.dispose();
-        this.hide();
-    }
-
-    getId(): string {
-        return 'suggest.details';
-    }
-
-    getDomNode(): HTMLElement {
-        return this._resizable.domNode;
+    protected getContainer() {
+        return this.container;
     }
 
     show(): void {
-        if (!this._added) {
-            this._container.appendChild(this._resizable.domNode);
-            this._added = true;
-        }
+        const node = this.getDomNode();
+        if (node.parentNode !== this.container) this.container.appendChild(node);
     }
 
-    hide(sessionEnded: boolean = false): void {
-        this._resizable.clearSashHoverState();
-
-        if (this._added) {
-            this._container.removeChild(this._resizable.domNode);
-            this._added = false;
-            this._anchorBox = undefined;
-            // this._topLeft = undefined;
-        }
-        if (sessionEnded) {
-            this._userSize = undefined;
-            this.widget.clearContents();
-        }
+    protected detach(): void {
+        this.getDomNode().remove();
     }
 
-    placeAtAnchor(anchor: HTMLElement) {
-        const anchorBox = anchor.getBoundingClientRect();
-        this._anchorBox = anchorBox;
-        this.widget.layout(this._resizable.size.width, this._resizable.size.height);
-        this._placeAtAnchor(this._anchorBox, this._userSize ?? this.widget.size);
+    placeAtAnchor(anchor: HTMLElement): void {
+        this.widget.layout(this.resizable.size.width, this.resizable.size.height);
+        this.place(anchor, this.allowedSides, true);
     }
 
-    _placeAtAnchor(anchorBox: dom.IDomNodePagePosition, size: dom.Dimension) {
-        const bodyBox = dom.getClientArea(this.getDomNode().ownerDocument.body);
-
-        const info = this.widget.getLayoutInfo();
-
-        const defaultMinSize = new dom.Dimension(220, 2 * info.lineHeight);
-        const defaultTop = anchorBox.top;
-
-        type Placement = {
-            top: number;
-            left: number;
-            fit: number;
-            maxSizeTop: dom.Dimension;
-            maxSizeBottom: dom.Dimension;
-            minSize: dom.Dimension;
-        };
-
-        // EAST
-        const eastPlacement: Placement = (function () {
-            const width =
-                bodyBox.width - (anchorBox.left + anchorBox.width + info.borderWidth + info.horizontalPadding);
-            const left = -info.borderWidth + anchorBox.left + anchorBox.width;
-            const maxSizeTop = new dom.Dimension(
-                width,
-                bodyBox.height - anchorBox.top - info.borderHeight - info.verticalPadding
-            );
-            const maxSizeBottom = maxSizeTop.with(
-                undefined,
-                anchorBox.top + anchorBox.height - info.borderHeight - info.verticalPadding
-            );
-            return {
-                top: defaultTop,
-                left,
-                fit: width - size.width,
-                maxSizeTop,
-                maxSizeBottom,
-                minSize: defaultMinSize.with(Math.min(width, defaultMinSize.width))
-            };
-        })();
-
-        // WEST
-        const westPlacement: Placement = (function () {
-            const width = anchorBox.left - info.borderWidth - info.horizontalPadding;
-            const left = Math.max(info.horizontalPadding, anchorBox.left - size.width - info.borderWidth);
-            const maxSizeTop = new dom.Dimension(
-                width,
-                bodyBox.height - anchorBox.top - info.borderHeight - info.verticalPadding
-            );
-            const maxSizeBottom = maxSizeTop.with(
-                undefined,
-                anchorBox.top + anchorBox.height - info.borderHeight - info.verticalPadding
-            );
-            return {
-                top: defaultTop,
-                left,
-                fit: width - size.width,
-                maxSizeTop,
-                maxSizeBottom,
-                minSize: defaultMinSize.with(Math.min(width, defaultMinSize.width))
-            };
-        })();
-
-        // SOUTH
-        const southPlacement: Placement = (function () {
-            const left = anchorBox.left;
-            const top = -info.borderWidth + anchorBox.top + anchorBox.height;
-            const maxSizeBottom = new dom.Dimension(
-                anchorBox.width - info.borderHeight,
-                bodyBox.height - anchorBox.top - anchorBox.height - info.verticalPadding
-            );
-            return {
-                top,
-                left,
-                fit: maxSizeBottom.height - size.height,
-                maxSizeBottom,
-                maxSizeTop: maxSizeBottom,
-                minSize: defaultMinSize.with(maxSizeBottom.width)
-            };
-        })();
-
-        // NORTH
-        const northPlacement: Placement = (function () {
-            const width = Math.max(anchorBox.width - info.borderHeight, 0);
-            const left = anchorBox.left;
-            const maxHeightAbove = Math.max(anchorBox.top - info.verticalPadding, 0);
-            const heightForTop = Math.min(size.height, maxHeightAbove);
-            const top = anchorBox.top - info.borderWidth - heightForTop;
-            const maxSize = new dom.Dimension(width, Math.max(maxHeightAbove, 0));
-            return {
-                top,
-                left,
-                fit: maxSize.height - size.height,
-                maxSizeTop: maxSize,
-                maxSizeBottom: maxSize,
-                minSize: defaultMinSize.with(maxSize.width)
-            };
-        })();
-
-        // take first placement that fits or the first with "least bad" fit
-        const placementEntries: [SimpleSuggestDetailsPlacement, Placement][] = [
-            [SimpleSuggestDetailsPlacement.East, eastPlacement],
-            [SimpleSuggestDetailsPlacement.South, southPlacement],
-            [SimpleSuggestDetailsPlacement.North, northPlacement],
-            [SimpleSuggestDetailsPlacement.West, westPlacement]
-        ];
-        const orientations = (
-            this._preventPlacements
-                ? placementEntries.filter(([direction]) => !this._preventPlacements!.has(direction))
-                : placementEntries
-        ).map(([, entry]) => entry);
-        const candidates = orientations.length ? orientations : placementEntries.map(([, entry]) => entry);
-        const placement =
-            candidates.find((p) => p.fit >= 0) ??
-            candidates.reduce<Placement | undefined>(
-                (best, current) => (!best || current.fit > best.fit ? current : best),
-                undefined
-            ) ??
-            eastPlacement;
-
-        // top/bottom placement
-        const bottom = anchorBox.top + anchorBox.height - info.borderHeight;
-        let alignAtTop: boolean;
-        let height = size.height;
-        const maxHeight = Math.max(placement.maxSizeTop.height, placement.maxSizeBottom.height);
-        if (height > maxHeight) {
-            height = maxHeight;
-        }
-        let maxSize: dom.Dimension;
-        // if (preferAlignAtTop) {
-        if (height <= placement.maxSizeTop.height) {
-            alignAtTop = true;
-            maxSize = placement.maxSizeTop;
-        } else {
-            alignAtTop = false;
-            maxSize = placement.maxSizeBottom;
-        }
-        // } else {
-        // 	if (height <= placement.maxSizeBottom.height) {
-        // 		alignAtTop = false;
-        // 		maxSize = placement.maxSizeBottom;
-        // 	} else {
-        // 		alignAtTop = true;
-        // 		maxSize = placement.maxSizeTop;
-        // 	}
-        // }
-
-        let { top, left } = placement;
-        if (!alignAtTop && height > anchorBox.height) {
-            top = bottom - height;
-        }
-        const editorDomNode = this._container;
-        if (editorDomNode) {
-            // get bounding rectangle of the suggest widget relative to the editor
-            const editorBoundingBox = editorDomNode.getBoundingClientRect();
-            top -= editorBoundingBox.top;
-            left -= editorBoundingBox.left;
-        }
-        this._applyTopLeft({ left, top });
-
-        this._resizable.enableSashes(!alignAtTop, placement === eastPlacement, alignAtTop, placement !== eastPlacement);
-
-        this._resizable.minSize = placement.minSize;
-        this._resizable.maxSize = maxSize;
-        this._resizable.layout(height, Math.min(maxSize.width, size.width));
-        this.widget.layout(this._resizable.size.width, this._resizable.size.height);
+    protected applyPosition({ top, left }: { top: number; left: number }): void {
+        const style = this.getDomNode().style;
+        style.top = `${top}px`;
+        style.left = `${left}px`;
+        style.position = 'absolute';
     }
-
-    private _applyTopLeft(topLeft: { left: number; top: number }): void {
-        this._topLeft = topLeft;
-        // this._editor.layoutOverlayWidget(this);
-        this._resizable.domNode.style.top = `${topLeft.top}px`;
-        this._resizable.domNode.style.left = `${topLeft.left}px`;
-        this._resizable.domNode.style.position = 'absolute';
-    }
-}
-
-interface TopLeftPosition {
-    top: number;
-    left: number;
 }

@@ -85,32 +85,14 @@ const apiMenus: IAPIMenu[] = [
         description: localize('menus.editorContextCopyAs', "'Copy as' submenu in the editor context menu")
     },
     {
-        key: 'editor/context/share',
-        id: MenuId.EditorContextShare,
-        description: localize('menus.editorContextShare', "'Share' submenu in the editor context menu"),
-        proposed: 'contribShareMenu'
-    },
-    {
         key: 'explorer/context',
         id: MenuId.ExplorerContext,
         description: localize('menus.explorerContext', 'The file explorer context menu')
     },
     {
-        key: 'explorer/context/share',
-        id: MenuId.ExplorerContextShare,
-        description: localize('menus.explorerContextShare', "'Share' submenu in the file explorer context menu"),
-        proposed: 'contribShareMenu'
-    },
-    {
         key: 'editor/title/context',
         id: MenuId.EditorTitleContext,
         description: localize('menus.editorTabContext', 'The editor tabs context menu')
-    },
-    {
-        key: 'editor/title/context/share',
-        id: MenuId.EditorTitleContextShare,
-        description: localize('menus.editorTitleContextShare', "'Share' submenu inside the editor title context menu"),
-        proposed: 'contribShareMenu'
     },
     {
         key: 'notebook/variables/context',
@@ -310,12 +292,6 @@ const apiMenus: IAPIMenu[] = [
         key: 'webview/context',
         id: MenuId.WebviewContext,
         description: localize('webview.context', 'The webview context menu')
-    },
-    {
-        key: 'file/share',
-        id: MenuId.MenubarShare,
-        description: localize('menus.share', 'Share submenu shown in the top level File menu.'),
-        proposed: 'contribShareMenu'
     },
     {
         key: 'editor/inlineCompletions/actions',

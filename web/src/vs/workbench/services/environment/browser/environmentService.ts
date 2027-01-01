@@ -203,11 +203,6 @@ export class BrowserWorkbenchEnvironmentService implements IBrowserWorkbenchEnvi
         return joinPath(this.userRoamingDataHome, 'machineid');
     }
 
-    @memoize
-    get extHostLogsPath(): URI {
-        return joinPath(this.logsHome, 'exthost');
-    }
-
     private extensionHostDebugEnvironment: IExtensionHostDebugEnvironment | undefined = undefined;
 
     @memoize

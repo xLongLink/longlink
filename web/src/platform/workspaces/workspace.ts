@@ -6,7 +6,7 @@ export class Workspace {
     readonly organization: string;
     online = false;
     ready = false;
-    openDraft?: (contents: string) => Promise<void>;
+    hasDirty?: () => boolean;
     private timer?: number;
     private generation = 0;
 
@@ -32,9 +32,8 @@ export class Workspace {
             try {
                 await target.startWorkspace({
                     ...session,
-                    onReady: ({ openDraft }) => {
-                        this.openDraft = openDraft;
-                        update();
+                    onReady: ({ hasDirty }) => {
+                        this.hasDirty = hasDirty;
                     }
                 });
                 if (generation !== this.generation) return;

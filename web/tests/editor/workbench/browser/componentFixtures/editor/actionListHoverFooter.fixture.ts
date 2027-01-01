@@ -1,0 +1,125 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+import * as dom from '@/vs/base/browser/dom.js';
+import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import {
+    ActionListItemKind,
+    ActionListWidget,
+    IActionListDelegate,
+    IActionListItem
+} from '@/ui/base/actionWidget/actionList.js';
+import { HoverWidget } from '@/ui/base/hover/workbenchHoverWidget.js';
+import {
+    IMarkdownRendererService,
+    MarkdownRendererService
+} from '@/vs/platform/markdown/browser/markdownRenderer.js';
+
+import {
+    ComponentFixtureContext,
+    createEditorServices,
+    defineComponentFixture,
+    defineThemedFixtureGroup,
+    registerWorkbenchServices
+} from '@web/tests/editor/workbench/browser/componentFixtures/fixtureUtils.js';
+
+import '@/ui/base/hover/hoverWidget.css';
+import '@/ui/base/actionWidget/actionWidget.css';
+import '@/ui/base/hover/hover.css';
+
+function renderHoverFooterComparison({ container, disposableStore, theme }: ComponentFixtureContext): void {
+    container.style.width = '960px';
+    container.style.padding = '24px';
+    container.style.backgroundColor = 'var(--vscode-editor-background)';
+
+    const instantiationService = createEditorServices(disposableStore, {
+        colorTheme: theme,
+        additionalServices: (registration) => {
+            registerWorkbenchServices(registration);
+            registration.define(IMarkdownRendererService, MarkdownRendererService);
+        }
+    });
+    const columns = dom.append(container, dom.$('.action-list-hover-footer-comparison'));
+    columns.style.display = 'flex';
+    columns.style.alignItems = 'flex-start';
+    columns.style.gap = '340px';
+
+    const submenuColumn = dom.append(columns, dom.$('.action-list-hover-footer-column'));
+    dom.append(submenuColumn, dom.$('h3', undefined, 'Dropdown hover'));
+    const actionWidget = dom.append(submenuColumn, dom.$('.action-widget'));
+    actionWidget.style.width = '260px';
+    const submenuContent = dom.$('.action-list-hover-footer-content', undefined, 'Reference details');
+    submenuContent.style.width = '240px';
+    const item: IActionListItem<string> = {
+        kind: ActionListItemKind.Action,
+        item: 'reference',
+        label: 'Reference',
+        hover: {
+            content: submenuContent,
+            expandable: true,
+            showIndicator: false,
+            actions: [
+                {
+                    commandId: 'copyRelativePath',
+                    label: 'Copy Relative Path',
+                    iconClass: ThemeIcon.asClassName(Codicon.copy),
+                    run: () => {}
+                }
+            ]
+        }
+    };
+    const delegate: IActionListDelegate<string> = { onHide: () => {}, onSelect: () => {} };
+    const actionList = disposableStore.add(
+        instantiationService.createInstance(
+            ActionListWidget<string>,
+            'actionListHoverFooterFixture',
+            false,
+            [item],
+            delegate,
+            undefined,
+            { showFilter: false, reserveSubmenuSpace: false }
+        )
+    );
+    actionWidget.appendChild(actionList.domNode);
+    actionList.layout(24, 260);
+    actionList.focus();
+    actionList.domNode.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+
+    const directColumn = dom.append(columns, dom.$('.action-list-hover-footer-column'));
+    dom.append(directColumn, dom.$('h3', undefined, 'Single-pill hover'));
+    const target = dom.append(directColumn, dom.$('.action-list-hover-footer-target'));
+    const directContent = dom.$('.action-list-hover-footer-content', undefined, 'Reference details');
+    directContent.style.width = '240px';
+    const directHover = disposableStore.add(
+        instantiationService.createInstance(HoverWidget, {
+            content: directContent,
+            target,
+            appearance: { compact: true },
+            position: { hoverPosition: HoverPosition.BELOW },
+            actions: [
+                {
+                    commandId: 'copyRelativePath',
+                    label: 'Copy Relative Path',
+                    iconClass: ThemeIcon.asClassName(Codicon.copy),
+                    run: () => {}
+                }
+            ]
+        })
+    );
+    directHover.domNode.style.position = 'static';
+    directColumn.appendChild(directHover.domNode);
+}
+
+export default defineThemedFixtureGroup(
+    { path: 'editor/' },
+    {
+        ActionListHoverFooter: defineComponentFixture({
+            labels: { kind: 'screenshot' },
+            render: renderHoverFooterComparison
+        })
+    }
+);

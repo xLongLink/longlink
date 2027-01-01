@@ -4,18 +4,18 @@ import { repeat } from 'lit/directives/repeat.js';
 
 import { discover } from '@/discovery';
 import { editorsPath } from '@/platform/layouts/navigation';
-import type { NavigationGroup, Project, Session, WorkspaceWindow } from '@/session';
+import type { NavigationGroup, Project, Session } from '@/session';
 
 import '@/platform/workspaces/connection-form';
 import type { ConnectionFormModel } from '@/platform/workspaces/connection-form';
 import '@/platform/workspaces/launcher';
+import '@/platform/workspaces/viewer';
 import type { LauncherModel } from '@/platform/workspaces/launcher';
 import { recentServers, saveServers } from '@/platform/workspaces/recent-servers';
 import { Workspace } from '@/platform/workspaces/workspace';
 
 export interface WorkspaceHost {
     home: boolean;
-    untitled: boolean;
     connecting: boolean;
     address?: string;
     organization: string;
@@ -28,52 +28,28 @@ export interface WorkspaceHost {
     navigate(href: string): void;
 }
 
-class Workspaces extends LitElement {
+export class Workspaces extends LitElement {
     static properties = { host: { attribute: false } };
     declare host: WorkspaceHost;
     private editors = new Map<string, Workspace>();
     private owner = '';
     private active?: Workspace;
-    private draft?: HTMLIFrameElement;
-    private readDraft?: () => string | undefined;
-    private draftFailed = false;
     private recent = recentServers();
     private error = '';
+
+    get hasDirty() {
+        return [...this.editors.values()].some((editor) => editor.hasDirty?.());
+    }
+
     protected willUpdate(changes: Map<PropertyKey, unknown>) {
         if (!changes.has('host')) return;
         const { account, groups, organizations, user } = this.host;
-        if (user && user !== this.owner) {
+        if (user !== this.owner) {
             for (const editor of this.editors.values()) editor.dispose();
             this.editors.clear();
             this.active = undefined;
             this.error = '';
             this.owner = user;
-        }
-        if (this.showDraft && !this.draft) {
-            const frame = document.createElement('iframe');
-            frame.title = 'Untitled editor';
-            frame.dataset.workspace = '';
-            frame.src = '/editor/workspace.html';
-            frame.onload = async () => {
-                const target: WorkspaceWindow | null = frame.contentWindow;
-                try {
-                    if (!target?.startWorkspace) throw new Error('Unable to open editor');
-                    await target.startWorkspace({
-                        account,
-                        projects: () => {
-                            this.select();
-                            this.host.dismiss();
-                        },
-                        onReady: ({ readDraft }) => {
-                            this.readDraft = readDraft;
-                        }
-                    });
-                } catch {
-                    this.draftFailed = true;
-                    this.requestUpdate();
-                }
-            };
-            this.draft = frame;
         }
         account.navigation = {
             groups,
@@ -156,23 +132,15 @@ class Workspaces extends LitElement {
     }
 
     private get current() {
-        return this.host.home && !this.showDraft && !this.host.connecting && this.active && this.visible(this.active)
+        return this.host.home && this.host.user && !this.host.connecting && this.active && this.visible(this.active)
             ? this.active
             : undefined;
     }
 
-    private get showDraft() {
-        return this.host.home && (this.host.untitled || !this.host.user);
-    }
-
     protected updated() {
         const current = this.current;
-        if (this.draft) {
-            this.draft.hidden = !this.showDraft || this.draftFailed;
-            if (!this.draft.hidden) this.draft.contentWindow?.focus();
-        }
         if (this.host.home)
-            document.title = `${this.showDraft ? 'Untitled' : (current?.frame.title ?? 'Connected editors')} | LongLink`;
+            document.title = `${this.host.user ? (current?.frame.title ?? 'Connected editors') : 'Document viewer'} | LongLink`;
         for (const editor of this.editors.values()) {
             const visible = editor === current && editor.ready;
             if (visible && !editor.frame.hidden) continue;
@@ -187,24 +155,9 @@ class Workspaces extends LitElement {
             const form: ConnectionFormModel = { address, connect: this.connect.bind(this), cancel: dismiss };
             return keyed(`${user}:${organization}`, html`<x-connection-form .model=${form}></x-connection-form>`);
         }
-        const draft = this.readDraft?.();
         const editors = [...this.editors.values()]
             .filter((editor) => this.visible(editor))
-            .map((editor) => {
-                const { project, online, openDraft } = editor;
-                const entry = { name: project.workspace.name, origin: project.origin, online };
-                if (!draft || !openDraft || !online) return entry;
-                const copy = async () => {
-                    this.select(editor);
-                    try {
-                        await openDraft(draft);
-                    } catch {
-                        this.select();
-                        this.error = 'Could not open a copy. Your original draft is still available.';
-                    }
-                };
-                return { ...entry, copy };
-            });
+            .map(({ project, online }) => ({ name: project.workspace.name, origin: project.origin, online }));
         const model: LauncherModel = {
             editors,
             error: this.error,
@@ -220,28 +173,14 @@ class Workspaces extends LitElement {
                 this.requestUpdate();
             }
         };
-        return html` ${
-                this.draft
-                    ? html`<button
-                          class="mb-4 cursor-pointer text-primary"
-                          @click=${() => {
-                              this.select();
-                              this.host.navigate(editorsPath(organization) + '#untitled');
-                          }}
-                      >
-                          Return to untitled editor
-                      </button>`
-                    : null
-            }
-            <x-workspace-launcher .model=${model}></x-workspace-launcher>`;
+        return html`<x-workspace-launcher .model=${model}></x-workspace-launcher>`;
     }
 
     render() {
         const current = this.current;
         return html`
-            ${this.draft}
-            ${this.showDraft && this.draftFailed ? html`<p role="alert">Unable to open editor. Reload the page to retry.</p>` : null}
-            ${this.host.home && !current && !this.showDraft ? html`<main data-editor-settings>${this.launcher()}</main>` : null}
+            ${this.host.home && !this.host.user ? html`<x-document-viewer .signIn=${this.host.account.signIn}></x-document-viewer>` : null}
+            ${this.host.home && this.host.user && !current ? html`<main data-editor-settings>${this.launcher()}</main>` : null}
             ${current && !current.ready ? html`<main data-editor-settings role="status">Opening…</main>` : null}
             ${repeat(
                 this.editors.values(),

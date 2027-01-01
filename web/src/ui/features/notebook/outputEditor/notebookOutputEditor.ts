@@ -23,21 +23,11 @@ import { IInstantiationService } from '@/vs/platform/instantiation/common/instan
 import { IStorageService } from '@/vs/platform/storage/common/storage.js';
 import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
-import {
-    IWorkbenchContribution,
-    registerWorkbenchContribution2,
-    WorkbenchPhase
-} from '@/vs/workbench/common/contributions.js';
 import { IEditorOpenContext } from '@/vs/workbench/common/editor.js';
 import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import {
-    IEditorResolverService,
-    RegisteredEditorPriority
-} from '@/vs/workbench/services/editor/common/editorResolverService.js';
-import { CellUri, NOTEBOOK_OUTPUT_EDITOR_ID } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { NOTEBOOK_OUTPUT_EDITOR_ID } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
 import {
     CellEditState,
@@ -337,63 +327,3 @@ export class NotebookOutputEditor extends EditorPane implements INotebookDelegat
         super.dispose();
     }
 }
-
-export class NotebookOutputEditorContribution implements IWorkbenchContribution {
-    static readonly ID = 'workbench.contribution.notebookOutputEditorContribution';
-
-    constructor(
-        @IEditorResolverService editorResolverService: IEditorResolverService,
-        @IInstantiationService
-        private readonly instantiationService: IInstantiationService,
-        @IUriIdentityService
-        private readonly uriIdentityService: IUriIdentityService
-    ) {
-        editorResolverService.registerEditor(
-            `${Schemas.vscodeNotebookCellOutput}:/**`,
-            { id: 'notebookOutputEditor', label: 'Notebook Output Editor', priority: RegisteredEditorPriority.default },
-            {
-                canSupportResource: (resource: URI) => {
-                    if (resource.scheme === Schemas.vscodeNotebookCellOutput) {
-                        const params = new URLSearchParams(resource.query);
-                        return params.get('openIn') === 'notebookOutputEditor';
-                    }
-                    return false;
-                }
-            },
-            {
-                createEditorInput: ({ resource, options }) => {
-                    const outputUriData = CellUri.parseCellOutputUri(resource);
-                    if (
-                        !outputUriData ||
-                        !outputUriData.notebook ||
-                        outputUriData.cellIndex === undefined ||
-                        outputUriData.outputIndex === undefined ||
-                        !outputUriData.outputId
-                    ) {
-                        throw new Error('Invalid output uri for notebook output editor');
-                    }
-
-                    const notebookUri = this.uriIdentityService.asCanonicalUri(outputUriData.notebook);
-                    const cellIndex = outputUriData.cellIndex;
-                    const outputId = outputUriData.outputId;
-                    const outputIndex = outputUriData.outputIndex;
-
-                    const editorInput = this.instantiationService.createInstance(
-                        NotebookOutputEditorInput,
-                        notebookUri,
-                        cellIndex,
-                        outputId,
-                        outputIndex
-                    );
-                    return Promise.resolve({ editor: editorInput, options: options });
-                }
-            }
-        );
-    }
-}
-
-registerWorkbenchContribution2(
-    NotebookOutputEditorContribution.ID,
-    NotebookOutputEditorContribution,
-    WorkbenchPhase.BlockRestore
-);

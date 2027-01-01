@@ -54,7 +54,7 @@ import { ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
 import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import { IWorkingCopy } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
