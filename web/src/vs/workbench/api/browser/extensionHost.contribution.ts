@@ -67,7 +67,6 @@ import '@/vs/workbench/api/browser/mainThreadNotebookDocumentsAndEditors.js';
 import '@/vs/workbench/api/browser/mainThreadNotebookRenderers.js';
 import '@/vs/workbench/api/browser/mainThreadNotebookSaveParticipant.js';
 import '@/vs/workbench/api/browser/mainThreadInteractive.js';
-import '@/vs/workbench/api/browser/mainThreadTask.js';
 import '@/vs/workbench/api/browser/mainThreadLabelService.js';
 import '@/vs/workbench/api/browser/mainThreadAuthentication.js';
 import '@/vs/workbench/api/browser/mainThreadTimeline.js';

@@ -84,7 +84,6 @@ import { LayoutSettings } from '@/vs/workbench/services/layout/browser/layoutSer
 import {
     ILifecycleService,
     ShutdownReason,
-    StartupKind,
     WillShutdownEvent
 } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
 import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
@@ -308,7 +307,7 @@ export class TerminalService extends Disposable implements ITerminalService {
 
     constructor(
         @IContextKeyService private _contextKeyService: IContextKeyService,
-        @ILifecycleService private readonly _lifecycleService: ILifecycleService,
+        @ILifecycleService _lifecycleService: ILifecycleService,
         @ITerminalLogService private readonly _logService: ITerminalLogService,
         @IDialogService private _dialogService: IDialogService,
         @IInstantiationService private _instantiationService: IInstantiationService,
@@ -759,12 +758,6 @@ export class TerminalService extends Disposable implements ITerminalService {
         let lastInstance: Promise<ITerminalInstance> | undefined;
         for (const terminalLayout of terminalLayouts) {
             const attachPersistentProcess = terminalLayout.terminal!;
-            if (
-                this._lifecycleService.startupKind !== StartupKind.ReloadedWindow &&
-                attachPersistentProcess.type === 'Task'
-            ) {
-                continue;
-            }
             mark(`code/terminal/willRecreateTerminal/${attachPersistentProcess.id}-${attachPersistentProcess.pid}`);
             lastInstance = this.createTerminal({
                 config: { attachPersistentProcess },

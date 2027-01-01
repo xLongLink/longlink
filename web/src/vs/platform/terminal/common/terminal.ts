@@ -199,7 +199,6 @@ export interface IPtyHostAttachTarget {
     icon: TerminalIcon | undefined;
     fixedDimensions: IFixedTerminalDimensions | undefined;
     environmentVariableCollections: ISerializableEnvironmentVariableCollections | undefined;
-    reconnectionProperties?: IReconnectionProperties;
     waitOnExit?: WaitOnExitValue;
     hideFromUser?: boolean;
     isFeatureTerminal?: boolean;
@@ -209,12 +208,7 @@ export interface IPtyHostAttachTarget {
     tabActions?: ITerminalTabAction[];
 }
 
-export interface IReconnectionProperties {
-    ownerId: string;
-    data?: unknown;
-}
-
-export type TerminalType = 'Task' | 'Local' | undefined;
+export type TerminalType = 'Local' | undefined;
 
 export enum TitleEventSource {
     /** From the API or the rename command that overrides any other type */
@@ -528,7 +522,7 @@ export interface IShellLaunchConfig {
     /**
      * A string to follow the name of the terminal with, indicating the type of terminal
      */
-    type?: 'Task' | 'Local';
+    type?: 'Local';
 
     /**
      * The name of the machine the terminal runs on, when it differs from the window's.
@@ -566,11 +560,6 @@ export interface IShellLaunchConfig {
      */
     ignoreConfigurationCwd?: boolean;
 
-    /**
-     * The reconnection properties for this terminal
-     */
-    reconnectionProperties?: IReconnectionProperties;
-
     /** Whether to wait for a key press before closing the terminal. */
     waitOnExit?: WaitOnExitValue;
 
@@ -607,7 +596,6 @@ export interface IShellLaunchConfig {
         hasChildProcesses?: boolean;
         fixedDimensions?: IFixedTerminalDimensions;
         environmentVariableCollections?: ISerializableEnvironmentVariableCollections;
-        reconnectionProperties?: IReconnectionProperties;
         type?: TerminalType;
         waitOnExit?: WaitOnExitValue;
         hideFromUser?: boolean;
@@ -702,7 +690,7 @@ export interface IShellLaunchConfig {
     ignoreShellIntegration?: boolean;
 
     /**
-     * Actions to include inline on hover of the terminal tab. E.g. the "Rerun task" action
+     * Actions to include inline on hover of the terminal tab.
      */
     tabActions?: ITerminalTabAction[];
     /**
@@ -760,8 +748,7 @@ export interface IShellLaunchConfigDto {
     env?: ITerminalEnvironment;
     useShellEnvironment?: boolean;
     hideFromUser?: boolean;
-    reconnectionProperties?: IReconnectionProperties;
-    type?: 'Task' | 'Local';
+    type?: 'Local';
     isFeatureTerminal?: boolean;
     forceShellIntegration?: boolean;
     tabActions?: ITerminalTabAction[];
@@ -1081,7 +1068,7 @@ export const enum ShellIntegrationInjectionFailureReason {
      */
     NoExecutable = 'noExecutable',
     /**
-     * It's a feature terminal (tasks, debug), unless it's explicitly being forced.
+     * It's a feature terminal (debug), unless it's explicitly being forced.
      */
     FeatureTerminal = 'featureTerminal',
     /**

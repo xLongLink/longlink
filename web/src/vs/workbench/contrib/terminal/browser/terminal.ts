@@ -29,7 +29,6 @@ import { IMergedEnvironmentVariableCollection } from '@/vs/platform/terminal/com
 import {
     type IDecorationAddon,
     IExtensionTerminalProfile,
-    IReconnectionProperties,
     IShellIntegration,
     IShellLaunchConfig,
     ITerminalBackend,
@@ -592,7 +591,6 @@ interface ITerminalEditorInputObject {
     readonly type?: TerminalType;
     readonly isFeatureTerminal?: boolean;
     readonly hideFromUser?: boolean;
-    readonly reconnectionProperties?: IReconnectionProperties;
     readonly shellIntegrationNonce: string;
 }
 
@@ -787,7 +785,6 @@ export interface ITerminalInstance extends IBaseTerminalInstance {
     readonly isVisible: boolean;
     readonly icon?: TerminalIcon;
     readonly color?: string;
-    readonly reconnectionProperties?: IReconnectionProperties;
     readonly processName: string;
     readonly sequence?: string;
     readonly staticTitle?: string;

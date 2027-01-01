@@ -10,10 +10,8 @@ import { IStringDictionary } from '@/vs/base/common/collections.js';
 import { IDefaultAccountAuthenticationProvider } from '@/vs/base/common/defaultAccount.js';
 import { handleAsync } from '@/vs/base/common/errors.js';
 import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
 import { Schemas } from '@/vs/base/common/network.js';
-import { ValidationStatus } from '@/vs/base/common/parsers.js';
-import { platform } from '@/vs/base/common/platform.js';
 import { isUndefinedOrNull } from '@/vs/base/common/types.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { mock, upcastPartial } from '@web/editor/tests/core/common/mock.js';
@@ -22,7 +20,6 @@ import {
     IConfigurationChangeEvent,
     IConfigurationService
 } from '@/vs/platform/configuration/common/configuration.js';
-import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
 import { IDefaultAccountService } from '@/vs/platform/defaultAccount/common/defaultAccount.js';
 import { AllowedExtensionsService } from '@/vs/platform/extensionManagement/common/allowedExtensionsService.js';
 import { GlobalExtensionEnablementService } from '@/vs/platform/extensionManagement/common/extensionEnablementService.js';
@@ -84,8 +81,6 @@ import {
 import * as sinon from 'sinon';
 
 import { ExtensionEnablementWorkspaceTrustTransitionParticipant } from '@/vs/workbench/contrib/extensions/browser/extensionEnablementWorkspaceTrustTransitionParticipant.js';
-import { parse, TaskConfigSource } from '@/vs/workbench/contrib/tasks/common/taskConfiguration.js';
-import { ShellExecutionSupportedContext } from '@/vs/workbench/contrib/tasks/common/taskService.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { ExtensionEnablementService } from '@/vs/workbench/services/extensionManagement/browser/extensionEnablementService.js';
 import {
@@ -101,11 +96,7 @@ import {
     EXTENSIONS_SUPPORT_AGENTS_WINDOW,
     IExtensionManifestPropertiesService
 } from '@/vs/workbench/services/extensions/common/extensionManifestPropertiesService.js';
-import { IExtensionService, toExtensionDescription } from '@/vs/workbench/services/extensions/common/extensions.js';
-import {
-    ExtensionMessageCollector,
-    ExtensionsRegistry
-} from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
 import { CanonicalUriService } from '@/vs/workbench/services/workspaces/common/canonicalUriService.js';
@@ -2578,90 +2569,6 @@ suite('ExtensionEnablementService Test', () => {
             }
         );
     });
-
-    for (const isSessionsWindow of [false, true]) {
-        test(`test built-in npm tasks are parsed in ${isSessionsWindow ? 'sessions' : 'editor'} window`, () => {
-            instantiationService.stub(IWorkbenchEnvironmentService, { isSessionsWindow });
-            testObject = disposableStore.add(new TestExtensionEnablementService(instantiationService));
-            const contributes = {
-                views: { explorer: [{ id: 'npm', name: 'Npm Scripts' }] },
-                taskDefinitions: [
-                    {
-                        type: 'npm',
-                        required: ['script'],
-                        properties: { script: { type: 'string' }, path: { type: 'string' } },
-                        when: 'shellExecutionSupported'
-                    }
-                ]
-            };
-            const npm = aLocalExtension2(
-                'vscode.npm',
-                {
-                    main: './out/npmMain',
-                    capabilities: { agentsWindow: { supported: true } },
-                    activationEvents: ['onTaskType:npm'],
-                    contributes
-                },
-                { type: ExtensionType.System }
-            );
-            const enabled = testObject.isEnabled(npm) ? [toExtensionDescription(npm)] : [];
-            const taskDefinitions = ExtensionsRegistry.getExtensionPoints().find(
-                (point) => point.name === 'taskDefinitions'
-            );
-            assert.ok(taskDefinitions);
-            const messages: string[] = [];
-            const reportMessage = (message: string) => {
-                messages.push(message);
-            };
-            const contextKeyService = disposableStore.add(instantiationService.createInstance(ContextKeyService));
-            ShellExecutionSupportedContext.bindTo(contextKeyService).set(true);
-
-            disposableStore.add(toDisposable(() => taskDefinitions.acceptUsers([])));
-            taskDefinitions.acceptUsers(
-                enabled.map((description) => ({
-                    description,
-                    value: contributes.taskDefinitions,
-                    collector: new ExtensionMessageCollector(
-                        (message) => reportMessage(message.message),
-                        description,
-                        'taskDefinitions'
-                    )
-                }))
-            );
-            const configuration = {
-                version: '2.0.0',
-                tasks: [{ type: 'npm', script: 'build', path: 'client', label: 'npm: build' }]
-            };
-            const result = parse(
-                TestWorkspace.folders[0],
-                undefined,
-                platform,
-                configuration,
-                {
-                    status: new ValidationStatus(),
-                    info: reportMessage,
-                    warn: reportMessage,
-                    error: reportMessage,
-                    fatal: reportMessage
-                },
-                TaskConfigSource.TasksJson,
-                contextKeyService
-            );
-
-            assert.deepStrictEqual(
-                {
-                    messages,
-                    tasks: result.configured.map((task) => ({
-                        type: task.type,
-                        script: task.configures.script,
-                        path: task.configures.path,
-                        label: task._label
-                    }))
-                },
-                { messages: [], tasks: [{ type: 'npm', script: 'build', path: 'client', label: 'npm: build' }] }
-            );
-        });
-    }
 
     for (const [scope, state] of [
         ['globally', EnablementState.DisabledGlobally],

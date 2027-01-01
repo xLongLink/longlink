@@ -1057,7 +1057,6 @@ class UnsupportedSettingsRenderer extends Disposable implements languages.CodeAc
 class WorkspaceConfigurationRenderer extends Disposable {
     private static readonly supportedKeys = [
         'folders',
-        'tasks',
         'launch',
         'extensions',
         'settings',

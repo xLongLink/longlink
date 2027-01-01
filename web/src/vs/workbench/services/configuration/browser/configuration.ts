@@ -64,7 +64,6 @@ import {
     LAUNCH_CONFIGURATION_KEY,
     MCP_CONFIGURATION_KEY,
     REMOTE_MACHINE_SCOPES,
-    TASKS_CONFIGURATION_KEY,
     WORKSPACE_SCOPES
 } from '@/vs/workbench/services/configuration/common/configuration.js';
 import {
@@ -315,13 +314,12 @@ export class UserConfiguration extends Disposable {
     private readonly userConfigurationChangeDisposable = this._register(new MutableDisposable<IDisposable>());
     private readonly reloadConfigurationScheduler: RunOnceScheduler;
 
-    get hasTasksLoaded(): boolean {
+    get hasMcpConfigurationLoaded(): boolean {
         return this.userConfiguration.value instanceof FileServiceBasedConfiguration;
     }
 
     constructor(
         private settingsResource: URI,
-        private tasksResource: URI | undefined,
         private mcpResource: URI | undefined,
         private configurationParseOptions: ConfigurationParseOptions,
         private readonly fileService: IFileService,
@@ -352,12 +350,10 @@ export class UserConfiguration extends Disposable {
 
     async reset(
         settingsResource: URI,
-        tasksResource: URI | undefined,
         mcpResource: URI | undefined,
         configurationParseOptions: ConfigurationParseOptions
     ): Promise<ConfigurationModel> {
         this.settingsResource = settingsResource;
-        this.tasksResource = tasksResource;
         this.mcpResource = mcpResource;
         this.configurationParseOptions = configurationParseOptions;
         return this.doReset();
@@ -365,17 +361,10 @@ export class UserConfiguration extends Disposable {
 
     private async doReset(settingsConfiguration?: ConfigurationModel): Promise<ConfigurationModel> {
         const folder = this.uriIdentityService.extUri.dirname(this.settingsResource);
-        const standAloneConfigurationResources: [string, URI][] = [];
-        if (this.tasksResource) {
-            standAloneConfigurationResources.push([TASKS_CONFIGURATION_KEY, this.tasksResource]);
-        }
-        if (this.mcpResource) {
-            standAloneConfigurationResources.push([MCP_CONFIGURATION_KEY, this.mcpResource]);
-        }
         const fileServiceBasedConfiguration = new FileServiceBasedConfiguration(
             folder.toString(),
             this.settingsResource,
-            standAloneConfigurationResources,
+            this.mcpResource ? [[MCP_CONFIGURATION_KEY, this.mcpResource]] : [],
             this.configurationParseOptions,
             this.fileService,
             this.uriIdentityService,
@@ -399,7 +388,7 @@ export class UserConfiguration extends Disposable {
     }
 
     async reload(settingsConfiguration?: ConfigurationModel): Promise<ConfigurationModel> {
-        if (this.hasTasksLoaded) {
+        if (this.hasMcpConfigurationLoaded) {
             return this.userConfiguration.value!.loadConfiguration();
         }
         return this.doReset(settingsConfiguration);
@@ -1151,8 +1140,7 @@ class FileServiceBasedWorkspaceConfiguration extends Disposable {
 
     private consolidate(): void {
         this.workspaceSettings = this.workspaceConfigurationModelParser.settingsModel.merge(
-            this.workspaceConfigurationModelParser.launchModel,
-            this.workspaceConfigurationModelParser.tasksModel
+            this.workspaceConfigurationModelParser.launchModel
         );
     }
 
@@ -1230,8 +1218,7 @@ class CachedWorkspaceConfiguration {
 
     private consolidate(): void {
         this.workspaceSettings = this.workspaceConfigurationModelParser.settingsModel.merge(
-            this.workspaceConfigurationModelParser.launchModel,
-            this.workspaceConfigurationModelParser.tasksModel
+            this.workspaceConfigurationModelParser.launchModel
         );
     }
 
@@ -1456,7 +1443,6 @@ export class FolderConfiguration extends Disposable {
             `${FOLDER_SETTINGS_NAME}.json`
         );
         const standAloneConfigurationResources: [string, URI][] = [
-            TASKS_CONFIGURATION_KEY,
             LAUNCH_CONFIGURATION_KEY,
             MCP_CONFIGURATION_KEY
         ].map((name) => [name, uriIdentityService.extUri.joinPath(this.configurationFolder, `${name}.json`)]);

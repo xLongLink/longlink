@@ -24,7 +24,6 @@ import { GlobalStateResourceInitializer } from '@/vs/workbench/services/userData
 import { KeybindingsResourceInitializer } from '@/vs/workbench/services/userDataProfile/browser/keybindingsResource.js';
 import { McpResourceInitializer } from '@/vs/workbench/services/userDataProfile/browser/mcpProfileResource.js';
 import { SettingsResourceInitializer } from '@/vs/workbench/services/userDataProfile/browser/settingsResource.js';
-import { TasksResourceInitializer } from '@/vs/workbench/services/userDataProfile/browser/tasksResource.js';
 
 export class UserDataProfileInitializer implements IUserDataInitializer {
     _serviceBrand: undefined;
@@ -99,15 +98,6 @@ export class UserDataProfileInitializer implements IUserDataInitializer {
                         ),
                         profileTemplate.keybindings,
                         ProfileResourceType.Keybindings
-                    )
-                );
-            }
-            if (profileTemplate?.tasks) {
-                promises.push(
-                    this.initialize(
-                        new TasksResourceInitializer(this.userDataProfileService, this.fileService, this.logService),
-                        profileTemplate.tasks,
-                        ProfileResourceType.Tasks
                     )
                 );
             }

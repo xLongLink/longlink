@@ -19,7 +19,7 @@ import { completionSpan } from '@/vs/workbench/contrib/preferences/common/config
 const variables = [
     'workspaceFolder', 'workspaceFolderBasename', 'fileWorkspaceFolderBasename', 'relativeFile', 'relativeFileDirname',
     'file', 'cwd', 'lineNumber', 'selectedText', 'fileDirname', 'fileDirnameBasename', 'fileExtname', 'fileBasename',
-    'fileBasenameNoExtension', 'defaultBuildTask', 'pathSeparator', 'extensionInstallFolder:publisher.extension'
+    'fileBasenameNoExtension', 'pathSeparator', 'extensionInstallFolder:publisher.extension'
 ];
 const windowTitle = [
     'activeEditorShort', 'activeEditorMedium', 'activeEditorLong', 'activeEditorLanguageId', 'activeFolderShort',
@@ -42,7 +42,6 @@ class ConfigurationEditing extends Disposable {
             '**/argv.json': 'argv',
             '**/.vscode/settings.json': 'settings/folder',
             '**/.vscode/launch.json': 'launch',
-            '**/.vscode/tasks.json': 'tasks',
             '**/.vscode/extensions.json': 'extensions',
             '**/.vscode/mcp.json': 'mcp',
             '**/*language-configuration.json': 'language-configuration',
@@ -59,11 +58,10 @@ class ConfigurationEditing extends Disposable {
         for (const [resource, schema] of [
             [profile.settingsResource, profile.isDefault ? 'settings/user' : 'settings/profile'],
             [profile.keybindingsResource, 'keybindings'],
-            [profile.tasksResource, 'tasks']
         ] as const) {
             this._register(schemas.registerSchemaAssociation('vscode://schemas/' + schema, resource.toString()));
         }
-        const patterns = ['launch.json', 'tasks.json', '*.code-workspace', 'keybindings.json', 'package.json', 'settings.json'];
+        const patterns = ['launch.json', '*.code-workspace', 'keybindings.json', 'package.json', 'settings.json'];
         this._register(features.completionProvider.register(patterns.map(file => ({ pattern: '**/' + file })), {
             _debugDisplayName: 'configurationEditing',
             triggerCharacters: ['$'],
@@ -111,7 +109,7 @@ class ConfigurationEditing extends Disposable {
                     if (key === 'files.defaultLanguage') labels = [...labels, '${activeEditorLanguage}'];
                     kind = 'language';
                 } else {
-                    if (file.endsWith('.code-workspace') && key !== 'launch' && key !== 'tasks') return;
+                    if (file.endsWith('.code-workspace') && key !== 'launch') return;
                     let names = variables;
                     if (file === 'settings.json') {
                         if (key === 'window.title') names = windowTitle;

@@ -12,7 +12,6 @@ import { Schemas } from '@/vs/base/common/network.js';
 import { isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { generateUuid } from '@/vs/base/common/uuid.js';
-import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     IResourceEditorInputIdentifier,
@@ -278,14 +277,8 @@ suite('Workbench - TerminalLinkOpeners', () => {
         const customPtyImplementation = () => {
             throw new Error('not started in this test');
         };
-        const taskAttachment = upcastPartial<NonNullable<IShellLaunchConfig['attachPersistentProcess']>>({
-            reconnectionProperties: { ownerId: 'Task', data: {} }
-        });
         for (const [kind, config] of [
             ['custom pty', { customPtyImplementation }],
-            ['shell task', { type: 'Task' }],
-            ['custom task', { type: 'Task', customPtyImplementation }],
-            ['restored task', { attachPersistentProcess: taskAttachment }],
             ['feature terminal', { isFeatureTerminal: true }],
             ['detached terminal', undefined]
         ] as const) {

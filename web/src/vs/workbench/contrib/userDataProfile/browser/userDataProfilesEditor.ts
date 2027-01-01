@@ -1031,8 +1031,6 @@ class AbstractProfileResourceTreeRenderer extends Disposable {
                 return localize('settings', 'Settings');
             case ProfileResourceType.Keybindings:
                 return localize('keybindings', 'Keyboard Shortcuts');
-            case ProfileResourceType.Tasks:
-                return localize('tasks', 'Tasks');
             case ProfileResourceType.Mcp:
                 return localize('mcp', 'MCP Servers');
         }

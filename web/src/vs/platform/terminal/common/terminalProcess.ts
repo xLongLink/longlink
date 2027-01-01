@@ -12,7 +12,6 @@ import {
 import {
     IFixedTerminalDimensions,
     IRawTerminalTabLayoutInfo,
-    IReconnectionProperties,
     ITerminalEnvironment,
     ITerminalTabAction,
     ITerminalTabLayoutInfoById,
@@ -67,7 +66,6 @@ export interface IProcessDetails {
     color: string | undefined;
     fixedDimensions: IFixedTerminalDimensions | undefined;
     environmentVariableCollections: ISerializableEnvironmentVariableCollections | undefined;
-    reconnectionProperties?: IReconnectionProperties;
     waitOnExit?: WaitOnExitValue;
     hideFromUser?: boolean;
     isFeatureTerminal?: boolean;
