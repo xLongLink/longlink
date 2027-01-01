@@ -177,8 +177,9 @@ test('canceling sign out keeps unsaved work open', async () => {
     // Arrange
     const project = await connect(port, token);
     await project.getByRole('treeitem', { name: 'example.txt' }).dblclick();
-    await project.locator('.view-lines:visible').first().click();
+    await project.locator('.view-lines .view-line').filter({ hasText: 'browser fixture' }).first().click();
     await page.keyboard.type('keep this');
+    await project.locator('.view-lines').filter({ hasText: /keep\s+this/ }).first().waitFor();
     const prompt = page.waitForEvent('dialog');
     await project.locator('[data-initials="EU"]').click();
 
@@ -595,11 +596,11 @@ test('terminal state survives a reload and appears in the process manager', asyn
         await page.keyboard.type(command);
         await page.keyboard.press('Enter');
     }
-    await shell('export VSWORK_TEST=retained; touch ready');
+    await shell('export VSWORK_TEST=retained; echo "state:$VSWORK_TEST"; touch ready');
     await first.getByRole('treeitem', { name: 'ready' }).waitFor();
     await page.keyboard.press('Control+f');
     const find = first.locator('.simple-find-part.visible');
-    await find.locator('input').first().fill('VSWORK_TEST=retained');
+    await find.locator('input').first().fill('state:retained');
     await find.locator('.matchesCount').filter({ hasText: '1 of 1' }).waitFor();
     await page.keyboard.press('Escape');
     await page.reload();
