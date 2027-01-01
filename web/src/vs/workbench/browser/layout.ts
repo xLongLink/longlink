@@ -4,7 +4,6 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { isFullscreen, isWCOEnabled, onDidChangeFullscreen } from '@/vs/base/browser/browser.js';
-import { Schemas } from '@/vs/base/common/network.js';
 import {
     addDisposableListener,
     computeScreenAwareSize,
@@ -1212,8 +1211,7 @@ export abstract class Layout extends Disposable implements IWorkbenchLayoutServi
 
         // Empty workbench configured to open untitled file if empty
         else if (
-            (this.contextService.getWorkbenchState() === WorkbenchState.EMPTY ||
-                this.contextService.getWorkspace().folders[0]?.uri.scheme === Schemas.tmp) &&
+            this.contextService.getWorkbenchState() === WorkbenchState.EMPTY &&
             this.configurationService.getValue('workbench.startupEditor') === 'newUntitledFile'
         ) {
             if (this.editorGroupService.hasRestorableState) {

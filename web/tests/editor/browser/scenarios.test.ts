@@ -155,7 +155,7 @@ test('switching organizations from the workbench keeps the original project scop
     await project.getByRole('tab', { name: /^Explorer/ }).waitFor();
 });
 
-test('signing out hides connected projects without closing either editor', async () => {
+test('signing out removes connected projects before showing the guest viewer', async () => {
     // Arrange
     const first = await connect(port, token);
     await first.locator('[data-initials="EU"]').waitFor();
@@ -169,10 +169,29 @@ test('signing out hides connected projects without closing either editor', async
     await second.getByText('Sign Out', { exact: true }).click();
 
     // Assert
-    await second.locator('[data-initials="EU"]').waitFor({ state: 'detached' });
-    await page.frameLocator('iframe[title="Untitled editor"]').getByRole('button',{name:'Sign in',exact:true}).waitFor();
-    expect(await first.locator('[data-initials="EU"]').count()).toBe(0);
-    expect(await page.locator('iframe[data-workspace][hidden]').count()).toBe(2);
+    await page.getByRole('heading', { name: 'Document viewer' }).waitFor();
+    expect(await page.locator('iframe[data-workspace]').count()).toBe(0);
+});
+
+test('canceling sign out keeps unsaved work open', async () => {
+    // Arrange
+    const project = await connect(port, token);
+    await project.getByRole('treeitem', { name: 'example.txt' }).dblclick();
+    await project.locator('.view-lines:visible').first().click();
+    await page.keyboard.type('keep this');
+    const prompt = page.waitForEvent('dialog');
+    await project.locator('[data-initials="EU"]').click();
+
+    // Act
+    const signOut = project.getByText('Sign Out', { exact: true }).click();
+    const dialog = await prompt;
+    await dialog.dismiss();
+    await signOut;
+
+    // Assert
+    expect(dialog.message()).toContain('Unsaved changes');
+    await project.locator('.view-lines').filter({ hasText: /keep\s+this/ }).first().waitFor();
+    expect(await page.locator('x-document-viewer').count()).toBe(0);
 });
 
 test('a failed workspace load can be retried from recent servers', async () => {
@@ -218,54 +237,52 @@ test('canceling discovery discards the pending connection and clears the token',
     expect(await page.locator('iframe[data-workspace]').count()).toBe(0);
 });
 
-test('guest Explorer files stay in the tab and disappear after a confirmed reload', async () => {
+test('guests can preview and download a document without opening a workspace or loading embedded content', async () => {
     // Arrange
-    page.setDefaultTimeout(8000);
     await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }));
-    await page.reload();
-    const draft = page.frameLocator('iframe[title="Untitled editor"]');
-    const files = draft.getByRole('heading', { name: 'Untitled', exact: true });
-    await files.waitFor();
-    expect(await draft.getByRole('treeitem').count()).toBe(0);
-
-    // Act
-    await draft.getByRole('button', { name: 'New Folder...' }).click();
-    await page.keyboard.type('drafts');
-    await page.keyboard.press('Enter');
-    await draft.getByRole('treeitem', { name: 'drafts' }).click();
-    await draft.getByRole('button', { name: 'New File...' }).click();
-    await page.keyboard.type('notes.txt');
-    await page.keyboard.press('Enter');
-    const notes = draft.getByRole('treeitem', { name: 'notes.txt' });
-    await notes.waitFor();
-    await draft.locator('.view-lines:visible').first().click();
-    await page.keyboard.type('temporary text');
-    await page.keyboard.press('Control+s');
-    await page.keyboard.press('Control+w');
-    await notes.dblclick();
-    await draft.locator('.view-lines').filter({ hasText: /temporary\s+text/ }).first().waitFor();
-    await notes.click();
-    await page.keyboard.press('F2');
-    await page.keyboard.type('renamed');
-    await page.keyboard.press('Enter');
-    await draft.getByRole('treeitem', { name: 'renamed.txt' }).waitFor();
-    let warned = false;
-    page.once('dialog', async dialog => {
-        warned = dialog.type() === 'beforeunload';
-        await dialog.accept();
+    const requests: string[] = [];
+    page.on('request', request => {
+        if (request.method() !== 'GET' || /workspace.html|embedded.invalid/.test(request.url())) requests.push(request.url());
     });
     await page.reload();
+    const input = page.getByLabel('Choose document');
+    const text = '# Notes\n\n![image](https://embedded.invalid/x)\n\n<script>alert(1)</script>';
+
+    // Act
+    await input.setInputFiles({ name: 'notes.md', mimeType: 'text/markdown', buffer: Buffer.from(text) });
+    await page.getByRole('heading', { name: 'Notes', exact: true }).waitFor();
+    const download = page.waitForEvent('download');
+    await page.getByRole('link', { name: 'Download' }).click();
 
     // Assert
-    expect(warned).toBe(true);
-    await files.waitFor();
-    expect(await draft.getByRole('treeitem').count()).toBe(0);
-    expect(await draft.getByRole('tab', { name: /notes.txt/ }).count()).toBe(0);
+    expect(await Bun.file(await (await download).path()).text()).toBe(text);
+    expect(await page.locator('article script, article img, iframe[data-workspace], [contenteditable=true]').count()).toBe(0);
+    expect(requests).toEqual([]);
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
+    expect(await page.locator('article').count()).toBe(0);
 });
 
-test('a guest can sign in, save a copy through the IDE and return to the original draft', async () => {
+test('guest preview switches between source and CSV and clears on reload', async () => {
     // Arrange
-    page.setDefaultTimeout(8000);
+    await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }));
+    await page.reload();
+    const input = page.getByLabel('Choose document');
+
+    // Act
+    await input.setInputFiles({ name: 'code.ts', mimeType: 'text/plain', buffer: Buffer.from('const value = 1;') });
+    await page.locator('code .hljs-keyword').waitFor();
+    await input.setInputFiles({ name: 'list.csv', mimeType: 'text/csv', buffer: Buffer.from('name,count\n"one, two",2') });
+
+    // Assert
+    await page.getByRole('cell', { name: 'one, two' }).waitFor();
+    expect(await page.locator('pre').count()).toBe(0);
+    await page.reload();
+    await page.getByRole('heading', { name: 'Document viewer' }).waitFor();
+    expect(await page.locator('table').count()).toBe(0);
+});
+
+test('a guest can sign in and connect an IDE to edit a project', async () => {
+    // Arrange
     let authenticated = false;
     await page.route('**/api/v1/me', route => authenticated ? route.fallback() : route.fulfill({ status: 401 }));
     await page.route('**/api/v1/auth/oauth', route => route.fulfill({ json: { github: false, google: false } }));
@@ -274,40 +291,18 @@ test('a guest can sign in, save a copy through the IDE and return to the origina
         return route.fulfill({ status: 204 });
     });
     await page.reload();
-    const draft = page.frameLocator('iframe[title="Untitled editor"]');
-    const text = draft.locator('.monaco-editor .view-lines').first();
 
     // Act
-    await text.click();
-    expect(new URL(page.url()).pathname).toBe('/');
-    await page.keyboard.type('guest draft');
-    await page.keyboard.press('Control+s');
+    await page.getByRole('button', { name: 'Sign in to connect an IDE' }).click();
     const dialog = page.getByRole('dialog', { name: 'Sign in' });
-    await dialog.getByRole('button', { name: 'Cancel' }).click();
-    await draft.getByRole('button', { name: 'Sign in', exact: true }).click();
     await dialog.getByLabel('Email').fill('editor@example.com');
     await dialog.getByLabel('Password').fill('test');
     await dialog.getByRole('button', { name: 'Sign in' }).click();
-    await draft.getByRole('button', { name: 'Switch Project', exact: true }).click();
     const project = await connect(port, token);
-    await project.getByRole('button', { name: 'Switch Project' }).click();
-    await page.getByRole('button', { name: 'Copy draft to project' }).click();
-    await project.locator('.view-lines').filter({ hasText: /guest\s+draft/ }).first().click();
-    const file = Bun.file(`${fixture}/guest.txt`);
-    expect(await file.exists()).toBe(false);
-    await page.keyboard.press('Control+s');
-    const path = project.locator('.quick-input-widget input:visible').first();
-    await path.fill('/project/guest.txt');
-    await path.press('Enter');
-    await project.getByRole('tab', { name: /^guest.txt/ }).waitFor();
-    await project.getByRole('button', { name: 'Switch Project' }).click();
-    await page.getByRole('button', { name: 'Return to untitled editor' }).click();
 
     // Assert
-    await text.waitFor();
-    expect(await file.text()).toBe('guest draft');
-    expect(await text.innerText()).toMatch(/guest\s+draft/);
-    expect(await page.locator('iframe[data-workspace]').count()).toBe(2);
+    await project.getByRole('treeitem', { name: 'example.txt' }).waitFor();
+    expect(await page.locator('x-document-viewer').count()).toBe(0);
 });
 
 test('signed-in users can retry a rejected connection without reloading the app', async () => {
